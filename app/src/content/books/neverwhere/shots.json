@@ -1566,14 +1566,13 @@
         "aurie"
       ],
       "place": "tube-rush",
-      "keyframe": "Medium-wide, side-on, beside a Tube train: Aurie in her suit (black trouser suit, white shirt, black coat) has one arm inside the carriage as the doors hiss shut on her coat sleeve; her briefcase in the other hand; commuters push past, none looking at her.",
+      "keyframe": "Medium-wide, side-on, on a crowded Tube platform: the train doors have just closed on the sleeve of Aurie's black coat; Aurie in her suit (black trouser suit, white shirt, black coat) is pulled half off balance beside the carriage, her trapped arm at a natural length against the closed doors, her other hand gripping her briefcase; commuters push past, nobody looking at her.",
       "source": "novel ch. 3 lines 1563-1580",
       "location": "A crowded London Underground platform, Monday morning rush hour, curved tiled walls, a train at the platform.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors are about 1.9 m high: a standing adult's head comes close to the top of the door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "kind": "still",
       "audited": true,
-      "heldClip": "nw-4.1-sleeve-v held back: face drifts while she is dragged (restored 0.24 to 0.40, worst 0.17)",
-      "heldMotion": "The train pulls away; Aurie is dragged along the platform, stumbling faster and faster, drops the briefcase, tugs at the trapped sleeve; it rips and she falls forward onto the platform as the train is gone. Nobody turns. Seen side-on and from behind; her face strained but not distorted."
+      "heldClip": "nw-4.1-sleeve-v dropped by the owner (2026-10-24): the model stretched her arm like rubber along the train"
     },
     "nw-5.3-hall": {
       "scene": "5.3",

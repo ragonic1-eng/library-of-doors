@@ -210,6 +210,11 @@ for (const dir of readdirSync(BOOKS)) {
   if (haveMedia && existsSync(shotsFile) && existsSync(join(ROOT_DIR, "assets", "clips", book.id))) {
     const shotList = JSON.parse(readFileSync(shotsFile, "utf8")).shots ?? {};
     const checks = existsSync(checksFile) ? JSON.parse(readFileSync(checksFile, "utf8")) : {};
+    // Every published clip was looked at (frame strip and cut report) before it reached the game.
+    for (const [sid, sh] of Object.entries(shotList)) {
+      if (sh.kind === "clip" && !sh.made && !sh.reuse && existsSync(join(media, `${sid}.mp4`)) && !checks[sid]?.reviewed)
+        err(`${book.id} ${sid}: published without a review of its frames (nw-clips --approve after looking at assets/review/clips/${sid}.jpg)`);
+    }
     for (const [sid, sh] of Object.entries(shotList)) {
       if (sh.kind !== "clip" || sh.made || sh.reuse || !(sh.cast ?? []).some((c) => c.startsWith("aurie"))) continue;
       if (existsSync(join(media, `${sid}.mp4`)) && !checks[sid]?.restore) err(`${book.id} ${sid}: published with Aurie in it but never face-restored (LIKENESS rule 8; run nw-clips, which restores automatically)`);

@@ -21,13 +21,15 @@ const MODEL = process.env.MODEL_VIDEO_NW ?? "wan2.7-i2v", YUAN_PER_SEC = 0.6, QU
 const H = () => ({ Authorization: `Bearer ${KEY}` });
 const argv = process.argv.slice(2), dry = argv.includes("--dry");
 const budget = argv.includes("--budget") ? Number(argv[argv.indexOf("--budget") + 1]) : 30;
-const want = argv.filter((a, i) => !a.startsWith("--") && argv[i - 1] !== "--budget");
+const want = argv.filter((a, i) => !a.startsWith("--") && !["--budget", "--approve", "--trim"].includes(argv[i - 1]));
 
 const shots = JSON.parse(readFileSync(join(ROOT, "app", "src", "content", "books", "neverwhere", "shots.json"), "utf8")).shots;
 const KF = (id) => join(ROOT, "assets", "keyframes", "neverwhere", id, "keyframe.png");
 const RAW = join(ROOT, "assets", "clips", "neverwhere"), PUB = join(ROOT, "app", "public", "clips", "neverwhere");
 for (const d of [RAW, join(PUB, "react")]) mkdirSync(d, { recursive: true });
 const LEDGER = join(RAW, "_tasks.json");
+const READY = join(RAW, "ready"), STRIPS = join(ROOT, "assets", "review", "clips");
+for (const d of [READY, STRIPS]) mkdirSync(d, { recursive: true });
 const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {};
 const save = () => writeFileSync(LEDGER, JSON.stringify({ ...(existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {}), ...ledger }, null, 2));
 // Every clip's checks (restore verdict, likeness, seam), read by check-story: a published Aurie clip with no restore record fails it.
@@ -65,6 +67,7 @@ let baseline;
 async function run(id, sh) {
   const raw = join(RAW, `${id}.mp4`), pub = published(id, sh), secs = Math.min(sh.seconds ?? 5, 10);
   if (existsSync(pub)) return console.log(`✓ ${id} already published`);
+  if (existsSync(join(READY, `${id}.mp4`))) return console.log(`… ${id} is ready and waits for review (--approve ${id})`);
   if (!existsSync(KF(id))) return console.log(`… ${id} waits for its approved first frame`);
   if (dry) return console.log(`▶ ${id} ${MODEL} ${secs}s (about ¥${(secs * YUAN_PER_SEC).toFixed(2)})`);
   if (!existsSync(raw)) {
@@ -113,15 +116,38 @@ async function run(id, sh) {
     record(id, "likeness", line.split(/\s{2,}/).slice(0, 3).join("  "));
     if (!(worst >= 0.3)) return console.log(`✗ ${id} held back: her face drifts (worst frame ${worst}); kept in ${rel(raw)} for review`);
   }
+  // Nothing goes to the game unreviewed (owner, 2026-10-24: a rubber-armed clip reached him): the finished clip waits in
+  // ready/ with a frame strip and a camera-cut report; `--approve <id> [--trim <frames>]` publishes it after a look.
+  const ready = join(READY, sh.kind === "loop" ? `${id}.mp4` : `${id}.mp4`);
   if (sh.kind === "loop") {
-    pingpong(clip, pub);
-    const seam = py("loop_seam.py", pub);
+    pingpong(clip, ready);
+    const seam = py("loop_seam.py", ready);
     record(id, "seam", seam);
     console.log(`   ${id} loop ${seam}${Number(seam.match(/seam ([\d.]+)/)?.[1]) >= 6 ? "  ✗ seam over 6: not for play" : ""}`);
-  } else copyFileSync(clip, pub);
+  } else copyFileSync(clip, ready);
+  const cuts = py("clip_strip.py", ready, join(STRIPS, `${id}.jpg`));
+  record(id, "cuts", cuts);
+  console.log(`… ${id} ready for review: ${rel(join(STRIPS, `${id}.jpg`))} (${cuts})`);
+}
+
+// --approve <id> [--trim <frames>]: publish a reviewed clip (optionally only its first frames, before a bad cut).
+function approve(id, trim) {
+  const sh = shots[id], src = join(READY, `${id}.mp4`);
+  if (!sh || !existsSync(src)) { console.error(`${id}: nothing ready to approve`); process.exit(1); }
+  const pub = published(id, sh);
+  if (trim) execFileSync(join(ROOT, "tools", "venv", "Scripts", "python"), ["-c", `
+import subprocess, imageio_ffmpeg, sys
+subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-i", sys.argv[1], "-vf", f"trim=end_frame={sys.argv[3]},setpts=PTS-STARTPTS", "-an", "-c:v", "libx264", "-crf", "20", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", sys.argv[2]], check=True)
+`, src, pub, String(trim)], { stdio: "inherit" });
+  else copyFileSync(src, pub);
+  record(id, "reviewed", `approved after looking at the frame strip${trim ? `, trimmed to ${trim} frames` : ""}`);
   console.log(`✓ ${id} published ${rel(pub)}`);
 }
 
+if (argv.includes("--approve")) {
+  const id = argv[argv.indexOf("--approve") + 1], trim = argv.includes("--trim") ? Number(argv[argv.indexOf("--trim") + 1]) : 0;
+  approve(id, trim); process.exit(0);
+}
 if (!selected.length) { console.error(`Nothing matches ${want.join(" ")}.`); process.exit(1); }
 if (!KEY && !dry) { console.error("No INFISTAR_API_KEY. Nothing sent."); process.exit(1); }
 if (!dry) baseline = await used();
