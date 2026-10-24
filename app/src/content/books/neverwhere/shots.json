@@ -825,7 +825,8 @@
       "why": "",
       "audited": false,
       "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "travel: she carries the girl home to her flat"
     },
     "nw-1.3-midnight": {
       "kind": "still",
@@ -840,7 +841,8 @@
       "why": "",
       "audited": false,
       "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "travel: walking home past the wall at midnight"
     },
     "nw-2.1-flat-morning": {
       "kind": "still",
@@ -1590,6 +1592,432 @@
       "audited": true,
       "heldClip": "nw-5.3-hall-v held back: face drifts (restored 0.18 to 0.33, worst below 0)",
       "heldMotion": "Her hand closes on the glass; the Rat-speaker's hand closes over hers first, slow and certain; the rat does not move; the fires gutter and the frame darkens."
+    },
+    "nw-0.2-letterbox": {
+      "kind": "still",
+      "scene": "0.2",
+      "cast": [],
+      "place": "library",
+      "keyframe": "Close shot of the dark plank door marked NEVERWHERE in Lucienne's library: peeling black paint, a tarnished brass letterbox, a London Underground roundel worn into the wood, lantern light raking across it, dust in the air.",
+      "source": "bridge (bridges.md)",
+      "audited": false,
+      "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
+      "scale": "Scale: Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.2-becoming": {
+      "kind": "still",
+      "scene": "0.2",
+      "cast": [
+        "aurie-dream"
+      ],
+      "place": "library",
+      "keyframe": "Medium shot: Aurie as Dream of the Endless (long black high-collared gown with a faint starry shimmer, raven-black hair, starlight in her eyes) stands before a tall dark window between the bookshelves; her reflection in the glass is the same woman as an ordinary Londoner in a plain black office suit, looking back at her.",
+      "source": "bridge (bridges.md)",
+      "audited": false,
+      "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.3-window": {
+      "kind": "still",
+      "scene": "0.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "scottish-street",
+      "keyframe": "Night, rain: through the steamed, glowing window of the pub, a blurred leaving party of friends with pints and paper bunting; outside, Aurie in her leaving party clothes (black going-out top, black jeans, black coat, wet hair) stands on the wet cobbles with her back to the camera, looking in.",
+      "source": "novel prologue lines 25-45",
+      "audited": false,
+      "location": "A narrow street in a small Scottish town at night, outside a pub with glowing windows; pelting rain, wet cobbles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pub door is about 2 m high; the umbrella opens about 1 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.3-alone": {
+      "kind": "still",
+      "scene": "0.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "scottish-street",
+      "keyframe": "Night, pelting rain: Aurie in her leaving party clothes (black going-out top, black jeans, black coat, wet hair) sits alone on the kerb outside the pub, hugging a rolled-up white umbrella, sick and shivering, pub light on the cobbles.",
+      "source": "novel prologue lines 25-45",
+      "audited": false,
+      "location": "A narrow street in a small Scottish town at night, outside a pub with glowing windows; pelting rain, wet cobbles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pub door is about 2 m high; the umbrella opens about 1 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.3-walk-v": {
+      "kind": "clip",
+      "scene": "0.3",
+      "cast": [
+        "oldwoman"
+      ],
+      "place": "scottish-street",
+      "keyframe": "Night, rain, seen from behind: the old woman with the umbrella (tiny, very old, sharp eyes in a beaky grimy face, wool hat, layers of coats and shawls) walks away down the wet cobbled street, bent almost double, hugging the open white umbrella printed with the London Underground map.",
+      "motion": "She wobbles away down the street into the rain and the dark, a round white shape covered in Tube station names, growing smaller; rain falls; the pub light behind the camera flickers on the cobbles. Locked-off or slow camera; no cut.",
+      "seconds": 6,
+      "source": "novel prologue lines 105-112",
+      "audited": false,
+      "location": "A narrow street in a small Scottish town at night, outside a pub with glowing windows; pelting rain, wet cobbles.",
+      "scale": "Scale: People and creatures: the old woman with the umbrella 1.45 m. The pub door is about 2 m high; the umbrella opens about 1 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.1-burrow": {
+      "kind": "still",
+      "scene": "1.1",
+      "cast": [
+        "door"
+      ],
+      "place": "tunnels",
+      "keyframe": "In the low stone burrow cut into the tunnel wall: Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) sleeps curled up on her side, exhausted, one hand under her cheek, a faint lamp far off down the tunnel.",
+      "source": "novel ch. 1 lines 150-160",
+      "audited": false,
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.1-ross-tear": {
+      "kind": "still",
+      "scene": "1.1",
+      "cast": [
+        "door",
+        "ross"
+      ],
+      "place": "tunnels",
+      "keyframe": "In the burrow by lamplight: Mr Ross (huge, hairless, grubby, filthy T-shirt and crusted jeans) looms over Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted), tearing at her rags; his knife has just caught her arm and it bleeds; she stares up at him.",
+      "source": "novel ch. 1 lines 420-440",
+      "audited": false,
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.1-knee-v": {
+      "kind": "clip",
+      "scene": "1.1",
+      "cast": [
+        "door",
+        "croup",
+        "vandemar"
+      ],
+      "place": "tunnels",
+      "keyframe": "In the tunnel: Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted), bleeding from her arm, is running straight at Mr Croup (thin, pallid, lank orange hair, greasy black suit with wrong seams), who blocks her way, smiling; Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same suit) stands a few steps behind him.",
+      "motion": "Door drives her knee hard into Mr Croup as she reaches him; he doubles over; she dodges past Mr Vandemar's reaching hand and runs off down the tunnel into the dark, bleeding. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 1 lines 440-460",
+      "audited": false,
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m; Mr Croup 1.68 m, about half a head taller than Door; Mr Vandemar 2.05 m, about two and a half heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-postit": {
+      "kind": "still",
+      "scene": "1.2",
+      "cast": [],
+      "place": "office",
+      "keyframe": "Close shot on Aurie's desk at dusk: a framed photograph of a woman with long dark chestnut curls, a yellow Post-it stuck to the glass reading TONIGHT, a row of little plastic trolls with wild bright hair along the monitor, a late report.",
+      "source": "novel ch. 1 lines 320-395",
+      "audited": false,
+      "location": "Aurie's open-plan office off the Strand on a Friday evening: rows of desks with grey monitors and in-trays, strip lights, windows onto wet London streets at dusk.",
+      "scale": "Scale: Desks waist-high; the ceiling about 2.8 m; the windows about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-run-v": {
+      "kind": "clip",
+      "scene": "1.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "brick-wall",
+      "keyframe": "Dusk, wet pavement, seen from behind: Aurie in her suit (black trouser suit, white shirt, black coat) is already running away from the camera down the street past the high brick wall, coat flying, briefcase in hand.",
+      "motion": "She runs on down the wet pavement under the street lamps, dodging a pedestrian, coat flapping, away from the camera. Seen only from behind. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 1 lines 395-420",
+      "audited": false,
+      "newPlace": "travel: out of the office into the street",
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-jessica": {
+      "kind": "still",
+      "scene": "1.2",
+      "cast": [
+        "jessica"
+      ],
+      "place": "brick-wall",
+      "keyframe": "Medium shot under a street lamp by the high brick wall: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) waits, beautiful and furious, checking her watch, already planning the evening.",
+      "source": "novel ch. 1 lines 560-575",
+      "audited": false,
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-step": {
+      "kind": "still",
+      "scene": "1.2",
+      "cast": [
+        "jessica",
+        "door"
+      ],
+      "place": "brick-wall",
+      "keyframe": "Low angle on the pavement: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) steps elegantly over Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted), who lies face down in her bulky jacket; Jessica does not look down.",
+      "source": "novel ch. 1 lines 641-645",
+      "audited": false,
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m; Door 1.52 m, about half a head shorter than Jessica Bartram. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-eyes": {
+      "kind": "still",
+      "scene": "1.2",
+      "cast": [
+        "door"
+      ],
+      "place": "brick-wall",
+      "keyframe": "Close shot on the pavement under the street lamp: Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) lies on her side; her eyes have just opened, white and wide in a face that is a smudge of dust and blood, pleading.",
+      "source": "novel ch. 1 lines 670-680",
+      "audited": false,
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-lift": {
+      "kind": "still",
+      "scene": "1.2",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "brick-wall",
+      "keyframe": "Night by the wall: Aurie in her suit (black trouser suit, white shirt, black coat) rises from the pavement with Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) in her arms, the girl surprisingly light, her head against Aurie's shoulder; blood soaks Aurie's white shirt.",
+      "source": "novel ch. 1 lines 685-690",
+      "audited": false,
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-tears-v": {
+      "kind": "clip",
+      "scene": "1.2",
+      "cast": [
+        "jessica",
+        "aurie",
+        "door"
+      ],
+      "place": "brick-wall",
+      "keyframe": "Night under the street lamp: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) stands in the foreground, stung, tears on her face; behind her, small in the distance and seen from behind, Aurie in her suit (black trouser suit, white shirt, black coat) walks away along the wall carrying Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted).",
+      "motion": "Jessica's face crumples; she wipes her eyes, furious and hurt, and does not move; behind her Aurie keeps walking away into the dark, carrying the girl, growing smaller. Aurie is seen only from behind. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 1 lines 690-697",
+      "audited": false,
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m, about the same height as Aurie; Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.3-dinner": {
+      "kind": "still",
+      "scene": "1.3",
+      "cast": [
+        "aurie",
+        "jessica",
+        "stockton"
+      ],
+      "place": "restaurant",
+      "keyframe": "An expensive London restaurant at night: Mr Stockton (British Hong Kong media magnate of about sixty, silver hair, rimless glasses, charcoal three-piece suit) holds forth at the head of the table; Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) laughs at his joke; Aurie in her suit (black trouser suit, white shirt, black coat) sits beside her, distracted, staring at the dark window.",
+      "source": "added (variant: she went to dinner)",
+      "audited": false,
+      "newPlace": "travel: to the restaurant",
+      "location": "An expensive London restaurant at night: white tablecloths, candles, silver, dark wood panelling, a tall window onto the wet street, quiet waiters.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Jessica Bartram 1.68 m, about the same height as Aurie; Mr Stockton 1.72 m, about half a head taller than Aurie. Tables waist-high; chairs seat height; the window about 2.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.1-wake": {
+      "kind": "still",
+      "scene": "2.1",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "flat-living",
+      "keyframe": "Dawn in the living room: Aurie in her rumpled suit (black trouser suit, white shirt, no coat) jolts awake on the sofa, gasping, a blanket half off her; through the open bedroom door behind, Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) sleeps in Aurie's bed.",
+      "source": "novel ch. 2 lines 765-790",
+      "audited": false,
+      "newPlace": "she wakes from the dream in her flat",
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.1-window": {
+      "kind": "still",
+      "scene": "2.1",
+      "cast": [
+        "door"
+      ],
+      "place": "flat-living",
+      "keyframe": "Morning: Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) stands at the window of the living room, her forehead almost on the glass, staring down at a red double-decker bus in the street below, amazed.",
+      "source": "novel ch. 2 lines 790-800",
+      "audited": false,
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.2-knock": {
+      "kind": "still",
+      "scene": "2.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "aurie-flat",
+      "keyframe": "The narrow hallway, morning: Aurie in her rumpled suit (black trouser suit, white shirt, no coat) walks toward the front door, wary, as a shadow moves behind its frosted glass; a knock.",
+      "source": "novel ch. 2 lines 860-870",
+      "audited": false,
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.3-pigeon-v": {
+      "kind": "clip",
+      "scene": "2.3",
+      "cast": [],
+      "place": "flat-living",
+      "keyframe": "From inside Aurie's living room: a grey pigeon with a tiny rolled note on its leg sits on the sill of the open window, London rooftops and a red bus beyond.",
+      "motion": "The pigeon shuffles, opens its wings and flies out of the window, away over the wet London rooftops until it is a speck. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 2 lines 1045-1060",
+      "audited": false,
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.3-remote": {
+      "kind": "still",
+      "scene": "2.3",
+      "cast": [
+        "aurie",
+        "rat"
+      ],
+      "place": "flat-living",
+      "keyframe": "The living room: a brown rat darts out from the shelves of videotapes; Aurie in her rumpled suit (black trouser suit, white shirt, no coat) has just flung the TV remote at it, her arm still out; the remote is in the air.",
+      "source": "novel ch. 2 lines 1088-1100",
+      "audited": false,
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.1-alley": {
+      "kind": "still",
+      "scene": "3.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "orme-passage",
+      "keyframe": "Dusk, seen from behind: Aurie in her suit (black trouser suit, white shirt, black coat) stands at the mouth of Orme Passage holding a folded note, looking down the narrow alley lit by one hissing gas jet toward a dustbin at the dead end.",
+      "source": "novel ch. 2 lines 1195-1205",
+      "audited": false,
+      "newPlace": "travel: to Orme Passage",
+      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.2-down-v": {
+      "kind": "clip",
+      "scene": "3.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "orme-passage",
+      "keyframe": "Looking straight down an open manhole from above: Aurie in her suit (black trouser suit, white shirt, black coat) is on the rusted rungs just below the rim, climbing down into total darkness, red flare light on her shoulders and the top of her head.",
+      "motion": "She climbs down rung by rung into the black; the red flare light from above fades on her as she sinks into the dark until only the rungs show. Seen from above, her face never turned up. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 2 lines 1310-1325",
+      "audited": false,
+      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.2-cupboard": {
+      "kind": "still",
+      "scene": "3.2",
+      "cast": [
+        "aurie",
+        "marquis"
+      ],
+      "place": "aurie-flat",
+      "keyframe": "A narrow broom-cupboard door in the stairwell of Aurie's building swings open from inside: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat) steps out with a flourish, and Aurie in her suit (black trouser suit, white shirt, black coat) behind him, blinking at her own staircase.",
+      "source": "novel ch. 2 lines 1420-1430",
+      "audited": false,
+      "newPlace": "travel: out of a broom cupboard into her own building",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the marquis de Carabas 1.88 m, about one head taller than Aurie. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.3-washed": {
+      "kind": "still",
+      "scene": "3.3",
+      "cast": [
+        "door"
+      ],
+      "place": "flat-living",
+      "keyframe": "Aurie's living room, lamplight: Door (washed, her short choppy hair shining dark auburn and copper, the enormous brown leather flying jacket over her patchwork corset bodice) stands by the window, clean at last, almost shy, towelling the ends of her hair.",
+      "source": "novel ch. 2 lines 1450-1460",
+      "audited": false,
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.3-kneel": {
+      "kind": "still",
+      "scene": "3.3",
+      "cast": [
+        "door",
+        "marquis"
+      ],
+      "place": "flat-living",
+      "keyframe": "The living room: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat) goes down on one knee before Door (washed, her short choppy hair shining dark auburn and copper, the enormous brown leather flying jacket over her patchwork corset bodice), head bowed, one hand on his heart: my lady.",
+      "source": "novel ch. 2 lines 1460-1470",
+      "audited": false,
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Door 1.52 m; the marquis de Carabas 1.88 m, about one and a half heads taller than Door. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-lucienne-0.2": {
+      "kind": "loop",
+      "scene": "0.2",
+      "key": "lucienne-0.2",
+      "cast": [
+        "lucienne"
+      ],
+      "place": "library",
+      "keyframe": "First frame of a talking loop. Medium shot in Lucienne's library: Lucienne, exactly as in her Sandman sheet, holds up her lantern beside the dark door marked NEVERWHERE, facing the camera at a slight angle, eyes on someone beside the lens, mouth closed.",
+      "motion": "Lucienne speaks quietly and gravely to someone just beside the camera, small nods, the lantern steady. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "bridge (bridges.md)",
+      "audited": false,
+      "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
+      "scale": "Scale: People and creatures: Lucienne 1.8 m. Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-oldwoman-0.3": {
+      "kind": "loop",
+      "scene": "0.3",
+      "key": "oldwoman-0.3",
+      "cast": [
+        "oldwoman"
+      ],
+      "place": "scottish-street",
+      "keyframe": "First frame of a talking loop. Medium shot at night in the rain outside the pub: the old woman with the umbrella (tiny, very old, sharp eyes in a beaky grimy face, wool hat, layers of coats and shawls) bends toward the camera, holding someone's hand palm up just out of frame, eyes on the palm, mouth closed.",
+      "motion": "The old woman speaks, peering at the palm, small shakes of her head, a sudden sharp look up, rain dripping from her hat. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "novel prologue lines 45-95",
+      "audited": false,
+      "location": "A narrow street in a small Scottish town at night, outside a pub with glowing windows; pelting rain, wet cobbles.",
+      "scale": "Scale: People and creatures: the old woman with the umbrella 1.45 m. The pub door is about 2 m high; the umbrella opens about 1 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-jessica-1.2": {
+      "kind": "loop",
+      "scene": "1.2",
+      "key": "jessica-1.2",
+      "cast": [
+        "jessica"
+      ],
+      "place": "brick-wall",
+      "keyframe": "First frame of a talking loop. Medium shot at night under the street lamp by the high brick wall: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) faces the camera at a slight angle, impatient, arms folded, mouth closed.",
+      "motion": "Jessica talks briskly and impatiently to someone just beside the camera, a sharp gesture toward the street, a glance at her watch. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "novel ch. 1 lines 645-690",
+      "audited": false,
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-door-3.3": {
+      "kind": "loop",
+      "scene": "3.3",
+      "key": "door-3.3",
+      "cast": [
+        "door"
+      ],
+      "place": "flat-living",
+      "keyframe": "First frame of a talking loop. Medium shot in Aurie's lamplit living room: Door (washed, her short choppy hair shining dark auburn and copper, the enormous brown leather flying jacket over her patchwork corset bodice) faces the camera at a slight angle, eyes on someone just beside the lens, sorry and fond, mouth closed.",
+      "motion": "Door speaks softly and awkwardly to someone beside the camera, a small shrug, a shy look down and back up. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "novel ch. 2 lines 1460-1485",
+      "audited": false,
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

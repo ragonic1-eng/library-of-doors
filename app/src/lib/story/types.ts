@@ -117,6 +117,7 @@ export interface Book {
   scenes: Record<string, Scene>;
   status?: "planning"; // a branch skeleton: visible in the Developer menu, its door still locked on the title page
   signedOff?: Record<string, string>; // batch letter -> when and by whom it was signed off (plan rule 12: no narration before)
+  dense?: string[]; // batches rebuilt to the Sandman's density: one short sentence per beat, a picture on most beats
 }
 
 export interface CharacterCard {

@@ -220,6 +220,25 @@ for (const dir of readdirSync(BOOKS)) {
       if (existsSync(join(media, `${sid}.mp4`)) && !checks[sid]?.restore) err(`${book.id} ${sid}: published with Aurie in it but never face-restored (LIKENESS rule 8; run nw-clips, which restores automatically)`);
     }
   }
+  // Owner's rule (2026-10-25): tell the story at the Sandman's density, one short sentence per beat and a picture on most
+  // beats, never a paragraph over one still. Batches rebuilt to it (book.dense) must hold it; the rest are reported.
+  if (book.status === "planning") {
+    const batchOf = (s) => "AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number(s.split(".")[0]) || 0, 23)];
+    const by = {};
+    for (const [sid, sc] of Object.entries(S)) {
+      if (!/^\d/.test(sid)) continue;
+      const k = batchOf(sid), r = (by[k] ??= { long: 0, beats: 0, pics: 0 });
+      for (const bt of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
+        if (!bt.text) continue;
+        r.beats++; if (bt.still || bt.clip) r.pics++;
+        if (bt.text.split(/\s+/).length > 25) { r.long++; if (book.dense?.includes(k)) err(`${book.id} ${sid}: a beat of ${bt.text.split(/\s+/).length} words in batch ${k} (keep beats to one short sentence, 25 words at most)`); }
+      }
+    }
+    for (const [k, r] of Object.entries(by)) {
+      if (book.dense?.includes(k) && r.pics / r.beats < 0.5) err(`${book.id} batch ${k}: pictures on ${Math.round(100 * r.pics / r.beats)}% of beats (the standard is most beats; Sandman about 75%)`);
+      if (!book.dense?.includes(k) && r.long) warn(`${book.id} batch ${k}: not yet rebuilt to the Sandman's density (${r.long} long beats)`);
+    }
+  }
   if (notYet) warn(`${book.id}: still being built, ${notYet} pictures, recordings or sounds not made yet`);
 }
 
