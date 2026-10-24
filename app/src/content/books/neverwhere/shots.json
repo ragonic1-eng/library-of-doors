@@ -1238,7 +1238,8 @@
       "source": "novel ch. 3 lines 1700-1760",
       "audited": false,
       "location": "Aurie's small bathroom: white tiles, a bathtub with a shower curtain pushed back, a sink and a mirror, spotlessly empty.",
-      "scale": "Scale: The bath about 1.7 m long and knee-high; the sink waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: The bath about 1.7 m long and knee-high; the sink waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "she hides in the bathroom"
     },
     "nw-4.2-phone": {
       "kind": "still",
@@ -1322,33 +1323,6 @@
       "audited": false,
       "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-5.1-cellar": {
-      "kind": "still",
-      "scene": "5.1",
-      "cast": [
-        "croup",
-        "vandemar"
-      ],
-      "place": "hospital-cellar",
-      "keyframe": "In a rotting room of the hospital cellar, oily water underfoot: Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings) has driven his knife through his own left hand into the plaster wall and stands pinned there, blank; Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) watches, pleased.",
-      "source": "novel ch. 4 lines 1884-1960",
-      "audited": false,
-      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
-      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-5.1-hand": {
-      "kind": "still",
-      "scene": "5.1",
-      "cast": [
-        "vandemar"
-      ],
-      "place": "hospital-cellar",
-      "keyframe": "Close on Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings)'s big hand, raven-skull rings: he spits on the wound in his palm and it is closing.",
-      "source": "novel ch. 4 lines 1950-1965",
-      "audited": false,
-      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
-      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "nw-5.2-hall": {
       "kind": "still",
@@ -2018,6 +1992,322 @@
       "audited": false,
       "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
       "scale": "Scale: People and creatures: Door 1.52 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.1-cellar-v": {
+      "kind": "clip",
+      "scene": "5.1",
+      "cast": [
+        "croup",
+        "vandemar"
+      ],
+      "place": "hospital-cellar",
+      "keyframe": "In a rotting room of the hospital cellar, oily water underfoot: Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings) has driven his knife through his own left hand into the plaster wall and stands pinned there, blank; Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) watches, pleased.",
+      "source": "novel ch. 4 lines 1884-1960",
+      "audited": false,
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "motion": "Mr Vandemar, pinned to the wall by his own knife through his hand, looks at it with mild interest, then pulls the knife out of the plaster and his hand; Mr Croup nods, pleased. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "why": "That's how it's done: Vandemar's indifference to pain."
+    },
+    "nw-5.1-hand-v": {
+      "kind": "clip",
+      "scene": "5.1",
+      "cast": [
+        "vandemar"
+      ],
+      "place": "hospital-cellar",
+      "keyframe": "Close on Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings)'s big hand, raven-skull rings: he spits on the wound in his palm and it is closing.",
+      "source": "novel ch. 4 lines 1950-1965",
+      "audited": false,
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "motion": "Mr Vandemar spits into the wound in his palm; the torn skin draws together and closes, leaving only a smear of blood. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "why": "The two gentlemen are not quite human."
+    },
+    "nw-4.1-platform": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "tube-rush",
+      "keyframe": "Monday rush hour, seen from behind: Aurie in her suit (black trouser suit, white shirt, black coat) pushes into the packed crowd on the platform toward an open Tube train, briefcase in hand.",
+      "source": "novel ch. 3 lines 1555-1565",
+      "audited": false,
+      "location": "A crowded London Underground platform, Monday morning rush hour, curved tiled walls, a train at the platform.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors are about 1.9 m high: a standing adult's head comes close to the top of the door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-fall": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "tube-rush",
+      "keyframe": "The train is gone: Aurie in her suit (black trouser suit, white shirt, black coat with one sleeve torn, a graze on her hand) is on her hands and knees on the platform edge, her coat sleeve ripped away at the shoulder, her hand grazed, her briefcase dropped; commuters walk past without looking down.",
+      "source": "novel ch. 3 lines 1572-1578",
+      "audited": false,
+      "location": "A crowded London Underground platform, Monday morning rush hour, curved tiled walls, a train at the platform.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors are about 1.9 m high: a standing adult's head comes close to the top of the door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-tower": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "jessica-tower",
+      "keyframe": "Seen from behind: Aurie in her suit (black trouser suit, white shirt, black coat with one sleeve torn, a graze on her hand) hurries across the cold marble lobby of the mirrored tower toward the lifts, past uniformed security guards who do not turn their heads, Angels over England posters on the walls.",
+      "source": "novel ch. 3 lines 1632-1636",
+      "audited": false,
+      "newPlace": "travel: up the road to Jessica's building",
+      "location": "A large crystalline mirrored office tower in the City of London: a cold marble lobby with uniformed security guards, mirrored lift doors, glass, and posters for an exhibition called Angels over England.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The lobby about 6 m high; the lift doors about 2.2 m; the posters about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-lift": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "jessica-tower",
+      "keyframe": "Inside the mirrored lift: Aurie in her suit (black trouser suit, white shirt, black coat with one sleeve torn, a graze on her hand) stares at her reflection, dishevelled and grazed, her hair a sweaty mess, the mirror walls repeating her.",
+      "source": "novel ch. 3 lines 1636-1640",
+      "audited": false,
+      "location": "A large crystalline mirrored office tower in the City of London: a cold marble lobby with uniformed security guards, mirrored lift doors, glass, and posters for an exhibition called Angels over England.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The lobby about 6 m high; the lift doors about 2.2 m; the posters about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.2-agent": {
+      "kind": "still",
+      "scene": "4.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "flat-living",
+      "keyframe": "Aurie's living room: a young estate agent in a camel coat shows a middle-aged couple round, pointing at the window; Aurie in her suit (black trouser suit, white shirt, black coat with one sleeve torn, a graze on her hand) stands in the middle of the room between them, and none of them sees her.",
+      "source": "novel ch. 3 lines 1700-1730",
+      "audited": false,
+      "newPlace": "travel: home to her flat",
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.4-door": {
+      "kind": "still",
+      "scene": "4.4",
+      "cast": [
+        "aurie"
+      ],
+      "place": "aurie-flat",
+      "keyframe": "Seen from behind in the hallway: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) stands at the open front door, looking back over her shoulder at the dark, empty flat.",
+      "source": "novel ch. 3 lines 1795-1805",
+      "audited": false,
+      "newPlace": "she walks to the front door to leave",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.4-atm": {
+      "kind": "still",
+      "scene": "4.4",
+      "cast": [
+        "aurie"
+      ],
+      "place": "cashpoint-street",
+      "keyframe": "Night at the glowing cash machine in the wall: over the shoulder of Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), the machine's screen reads CARD REJECTED and her card slides back out.",
+      "source": "novel ch. 3 lines 1806-1815",
+      "audited": false,
+      "newPlace": "travel: out into the night streets",
+      "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.4-lamp-v": {
+      "kind": "clip",
+      "scene": "4.4",
+      "cast": [
+        "iliaster"
+      ],
+      "place": "cashpoint-street",
+      "keyframe": "In the pitch-dark basement doorway at the bottom of the steps: Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) holds a struck match, its flame just flaring, beside the wick of his railwayman's lamp.",
+      "motion": "The match flame flares; he touches it to the lamp's wick and the lamp blooms with warm light, showing the damp brick around him and his wary, kindly face. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 3 lines 1840-1845",
+      "audited": false,
+      "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
+      "scale": "Scale: People and creatures: Iliaster 1.55 m. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.1-hospital": {
+      "kind": "still",
+      "scene": "5.1",
+      "cast": [
+        "croup",
+        "vandemar"
+      ],
+      "place": "hospital-cellar",
+      "keyframe": "Wide shot in the rotting cellar of the closed hospital, oily water on the floor: Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) sits in an old armchair with a Bakelite telephone beside him on a crate; Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings) stands by the iron furnace, idly sharpening a knife.",
+      "source": "novel ch. 4 lines 1884-1905",
+      "audited": false,
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.1-phone": {
+      "kind": "still",
+      "scene": "5.1",
+      "cast": [
+        "croup"
+      ],
+      "place": "hospital-cellar",
+      "keyframe": "Medium shot: Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) holds the Bakelite telephone receiver to his ear and cringes, shoulders hunched, his grin gone, listening to someone he is afraid of.",
+      "source": "novel ch. 4 lines 1920-1945",
+      "audited": false,
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.2-arrive": {
+      "kind": "still",
+      "scene": "5.2",
+      "cast": [
+        "aurie",
+        "iliaster"
+      ],
+      "place": "ratspeaker-hall",
+      "keyframe": "Seen from behind: Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) leads Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) out of a tunnel mouth into the vaulted hall of greasy fires and spits; heads turn toward her.",
+      "source": "novel ch. 4 lines 2010-2025",
+      "audited": false,
+      "newPlace": "travel: down the basement into the tunnels",
+      "location": "The Rat-speakers' hall under London: greasy fires, rat holes in every wall, people lying prostrate before a single rat.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Iliaster 1.55 m, about half a head shorter than Aurie. Rat holes are fist-sized; a rat is about 25 to 30 cm nose to rump; trestles are waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.2-longtail-v": {
+      "kind": "clip",
+      "scene": "5.2",
+      "cast": [
+        "longtail"
+      ],
+      "place": "ratspeaker-hall",
+      "keyframe": "In the firelit hall, low angle near the floor: Master Longtail, a large old dark brown rat with a long pink tail, a grizzled muzzle and a torn left ear, is just coming out of a fist-sized hole at the base of the wall, whiskers and head first; around it ragged people are beginning to bow down.",
+      "motion": "Master Longtail, a large old dark brown rat with a long pink tail, a grizzled muzzle and a torn left ear, walks out of the hole into the firelight; all around, the people drop flat to the floor; he sits up and looks about, amused. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 4 lines 2040-2060",
+      "audited": false,
+      "location": "The Rat-speakers' hall under London: greasy fires, rat holes in every wall, people lying prostrate before a single rat.",
+      "scale": "Scale: People and creatures: Master Longtail 0.3 m (nose to rump, the tail as long again). Rat holes are fist-sized; a rat is about 25 to 30 cm nose to rump; trestles are waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.4-brother-v": {
+      "kind": "clip",
+      "scene": "5.4",
+      "cast": [
+        "arch-family"
+      ],
+      "place": "portico-hall",
+      "keyframe": "Close on one framed picture in the white hall of the House Without Doors: inside it, a Victorian pool room, and Door's brother, a young man of the House of the Arch, faintly translucent like a memory, standing at the pool's edge.",
+      "motion": "The picture moves like a memory: the young man turns, a shadow passes, and then he is floating face down in the still water of the pool; the frame stays still around it. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 3 lines 2210-2240",
+      "audited": false,
+      "location": "The white entrance chamber of the House Without Doors: walls hung edge to edge with framed pictures, each picture a different room of the house, soft even light, a white floor.",
+      "scale": "Scale: People and creatures: Door's mother, sister and brother 1.6 m. The chamber about 4 m high; each picture about the size of a door, about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.4-mother": {
+      "kind": "still",
+      "scene": "5.4",
+      "cast": [
+        "arch-family",
+        "croup"
+      ],
+      "place": "portico-hall",
+      "keyframe": "Close on another framed picture in the white hall: inside it a glass conservatory, Door's mother and sister, faintly translucent like memories, watering plants; in the conservatory doorway Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) has just stepped in, smiling.",
+      "source": "novel ch. 3 lines 2240-2260",
+      "audited": false,
+      "location": "The white entrance chamber of the House Without Doors: walls hung edge to edge with framed pictures, each picture a different room of the house, soft even light, a white floor.",
+      "scale": "Scale: People and creatures: Door's mother, sister and brother 1.6 m; Mr Croup 1.68 m, about half a head taller than Door's mother, sister and brother. The chamber about 4 m high; each picture about the size of a door, about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.2-hunter-v": {
+      "kind": "clip",
+      "scene": "6.2",
+      "cast": [
+        "hunter"
+      ],
+      "place": "nights-bridge",
+      "keyframe": "The dark at the head of Night's Bridge, a little torchlight on the stones: Hunter (tall Asian woman, very long dark braid fading to tawny bronze, thin sleeveless dappled suede top, leather leggings, quarterstaff) is half out of the black, just stepping into the light.",
+      "motion": "Hunter (tall Asian woman, very long dark braid fading to tawny bronze, thin sleeveless dappled suede top, leather leggings, quarterstaff, wrist torch) steps out of the darkness into the torchlight, unhurried, quarterstaff in hand, and stops at the head of the bridge, looking at someone off camera without a word. Locked-off or slow camera; no cut.",
+      "seconds": 5,
+      "source": "novel ch. 4 lines 2786-2800",
+      "audited": false,
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.2-candle": {
+      "kind": "still",
+      "scene": "6.2",
+      "cast": [],
+      "place": "nights-bridge",
+      "keyframe": "Close on two hands at the start of Night's Bridge: a woman's hand in a black sweater sleeve holds a candle in a lemonade bottle; a small thin hand with a quartz-bead bracelet grips her other hand tightly.",
+      "source": "novel ch. 4 lines 2800-2810",
+      "audited": false,
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.3-empty": {
+      "kind": "still",
+      "scene": "6.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "nights-bridge",
+      "keyframe": "At the far end of the bridge, seen from behind: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) stands with the candle-lamp in one hand and her other hand open and empty at her side, staring back into the total black.",
+      "source": "novel ch. 4 lines 2878-2882",
+      "audited": false,
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-jessica-4.1": {
+      "kind": "loop",
+      "scene": "4.1",
+      "key": "jessica-4.1",
+      "cast": [
+        "jessica"
+      ],
+      "place": "jessica-tower",
+      "keyframe": "First frame of a talking loop. Medium shot in the marble lobby of the mirrored tower: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) faces the camera at a slight angle, polite and puzzled, a folder in her arms, mouth closed.",
+      "motion": "Jessica speaks politely and a little awkwardly to a stranger just beside the camera, an apologetic smile, a small frown as something nags at her. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "novel ch. 3 lines 1640-1700",
+      "audited": false,
+      "location": "A large crystalline mirrored office tower in the City of London: a cold marble lobby with uniformed security guards, mirrored lift doors, glass, and posters for an exhibition called Angels over England.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The lobby about 6 m high; the lift doors about 2.2 m; the posters about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-iliaster-4.4": {
+      "kind": "loop",
+      "scene": "4.4",
+      "key": "iliaster-4.4",
+      "cast": [
+        "iliaster"
+      ],
+      "place": "cashpoint-street",
+      "keyframe": "First frame of a talking loop. Medium shot at night by the glowing cash machine: Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) faces the camera at a slight angle, wary, glancing aside, mouth closed.",
+      "motion": "Iliaster speaks in a low, furtive way to someone just beside the camera, quick glances up and down the street, a nervous rub of his beard. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "novel ch. 3 lines 1815-1840",
+      "audited": false,
+      "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
+      "scale": "Scale: People and creatures: Iliaster 1.55 m. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-hunter-6.3": {
+      "kind": "loop",
+      "scene": "6.3",
+      "key": "hunter-6.3",
+      "cast": [
+        "hunter"
+      ],
+      "place": "nights-bridge",
+      "keyframe": "First frame of a talking loop. Medium shot at the far end of Night's Bridge by torchlight: Hunter (tall Asian woman, very long dark braid fading to tawny bronze, thin sleeveless dappled suede top, leather leggings, quarterstaff, wrist torch) faces the camera at a slight angle, calm and still, eyes on someone just beside the lens, mouth closed.",
+      "motion": "Hunter speaks a few flat, exact words to someone just beside the camera, barely moving, a slow blink. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
+      "seconds": 5,
+      "source": "novel ch. 4 lines 2880-2915",
+      "audited": false,
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

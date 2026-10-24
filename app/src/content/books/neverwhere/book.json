@@ -7,7 +7,8 @@
   "start": "0.1",
   "status": "planning",
   "dense": [
-    "A"
+    "A",
+    "B"
   ],
   "_plan": [
     "PHASE 1 SKELETON (2026-10-24): the branch spine from story-map-neverwhere.md, locked before any script, picture or voice. Each beat is a picture slot (still nw-<scene>-<word>, clip nw-<scene>-<word>-v) with a one-line caption and the people in frame (cast), not the final narration.",
@@ -1278,32 +1279,75 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Monday. On the Tube her sleeve catches in the closing doors; the train drags her along the platform until the cloth tears and she falls. Nobody looks.",
+          "text": "Monday morning. The Tube is packed.",
+          "still": "nw-4.1-platform",
           "cast": [
             "aurie"
-          ],
-          "still": "nw-4.1-sleeve"
+          ]
         },
         {
-          "text": "Taxis glide past her raised hand. Coins fall straight through the ticket machine. In the office her desk is being carried out, and Sylvia asks politely: and you are?",
+          "text": "Her coat sleeve catches in the closing doors.",
+          "still": "nw-4.1-sleeve",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The train drags her along the platform until the cloth tears, and she falls.",
+          "still": "nw-4.1-fall",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Nobody looks."
+        },
+        {
+          "text": "Taxis glide past her raised hand. Coins fall straight through the ticket machine."
+        },
+        {
+          "text": "At the office, two men are carrying her desk away.",
           "still": "nw-4.1-office",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "Only one person in London looks straight at her: a man outside the White Horse, who has drunk in that pub since 1389. He raises his glass. I know you, he says, puzzled. From somewhere.",
-          "if": [
-            "sandman:HOB_FRIEND"
-          ],
+          "text": "Sylvia from accounts asks politely: and you are?"
+        },
+        {
+          "text": "Only one man in London looks straight at her: Hob Gadling, in the window of the White Horse.",
           "still": "nw-4.1-hob",
           "cast": [
             "aurie",
             "hob"
+          ],
+          "if": [
+            "sandman:HOB_FRIEND"
           ]
         },
         {
-          "text": "Jessica's mirrored tower, Angels over England posters. Aurie says she is sorry, not for what she did, but for upsetting her. Jessica apologises for her dreadful memory for faces.",
+          "text": "He raises his glass, puzzled. I know you, he says. From somewhere.",
+          "if": [
+            "sandman:HOB_FRIEND"
+          ]
+        },
+        {
+          "text": "She runs to Jessica's mirrored tower, under posters for Angels over England.",
+          "still": "nw-4.1-tower",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "In the mirrored lift she sees herself: coat torn, hand grazed, hair a mess.",
+          "still": "nw-4.1-lift",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Jessica looks at her politely, as at a stranger.",
           "still": "nw-4.1-jessica",
           "cast": [
             "aurie",
@@ -1319,7 +1363,7 @@
           "next": "4.2",
           "aftermath": [
             {
-              "text": "She calls after her: Aurie... Maybury?",
+              "text": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
               "still": "nw-4.1-jessica",
               "cast": [
                 "aurie",
@@ -1339,7 +1383,7 @@
           "next": "4.2",
           "aftermath": [
             {
-              "text": "She calls after her: Aurie... Maybury?",
+              "text": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
               "still": "nw-4.1-jessica",
               "cast": [
                 "aurie",
@@ -1349,7 +1393,22 @@
           ]
         }
       ],
-      "source": "story map 2.1 · novel ch. 3, pp. 43 to 47"
+      "source": "story map 2.1 · novel ch. 3, pp. 43 to 47",
+      "conversation": {
+        "character": "jessica",
+        "loop": "jessica-4.1",
+        "maxTurns": 3,
+        "canon": [
+          "Jessica does not remember Aurie at all; she is polite and a little embarrassed.",
+          "Something nags at her, and she cannot say what.",
+          "She is busy with the Angels over England exhibition."
+        ],
+        "opening": "I'm so sorry. I have the most dreadful memory for faces. Have we met?",
+        "exits": {
+          "4.1.A": "Aurie tells her it's okay and to forget it.",
+          "4.1.B": "Aurie says she is sorry she upset her, but would stop for the girl again."
+        }
+      }
     },
     "4.2": {
       "id": "4.2",
@@ -1358,16 +1417,29 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Through the bathroom door, from the bath: a young agent in a camel coat and a middle-aged couple. The woman runs a finger along the sink. We'll take it.",
+          "text": "Home. Strangers are walking through her flat.",
+          "still": "nw-4.2-agent",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "She hides in the bath, absurdly, and listens.",
           "still": "nw-4.2-bath",
           "cast": []
         },
         {
-          "text": "The phone. Through static, Mr Croup asks whether she knows what her own liver tastes like.",
+          "text": "The woman runs a finger along the sink. We'll take it."
+        },
+        {
+          "text": "When they have gone, the phone rings.",
           "still": "nw-4.2-phone",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "Through the static, a small oily voice: Mistress Mayhew."
         }
       ],
       "conversation": {
@@ -1438,7 +1510,7 @@
       "retryFrom": "2.2",
       "beats": [
         {
-          "text": "Croup, delighted: twice helpful, Mistress Mayhew. Vandemar: we don't need the other one. The line goes dead; the flat door opens on its own.",
+          "text": "Croup, delighted: twice helpful, Mistress Mayhew.",
           "clip": "nw-4.3-door-v",
           "cast": [
             "aurie",
@@ -1447,28 +1519,38 @@
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "Vandemar: we don't need the other one."
+        },
+        {
+          "text": "The line goes dead. The flat door opens on its own."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says. This isn't that. Go back.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Giving her away once was weakness. Twice was a contract, and they collect. The story goes back to the two gentlemen at the door.",
-          "style": "hook"
+          "text": "Giving her away once was weakness. Twice was a contract, and they collect. The story goes back to the two gentlemen at the door."
         }
       ],
       "source": "story map dead-2.2"
@@ -1480,14 +1562,31 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Jeans, trainers, her thick black sweater. Into a black sports bag: socks, passport, wallet, fruit from the bowl. You knew, she tells the empty flat. You knew this would happen.",
+          "text": "Jeans, trainers, her thick black sweater."
+        },
+        {
+          "text": "Into a black sports bag: socks, passport, wallet, fruit from the bowl.",
           "still": "nw-4.4-packing",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "The card is rejected. Aurie gives it to a short old homeless man: fifteen hundred in there, if you can get to it. He hands it back. He can see her.",
+          "text": "You knew, she tells the empty flat. You knew this would happen.",
+          "still": "nw-4.4-door",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "At the cash machine, her card is rejected.",
+          "still": "nw-4.4-atm",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "She gives it to a short old homeless man: fifteen hundred in there, if you can get to it.",
           "still": "nw-4.4-iliaster",
           "cast": [
             "aurie",
@@ -1495,7 +1594,10 @@
           ]
         },
         {
-          "text": "He has a yellow-grey beard; she gave him a coin once. Have you heard of the Floating Market? A girl called Door? He backs away."
+          "text": "He hands it back. He can see her."
+        },
+        {
+          "text": "A yellow-grey beard. She gave him a coin once."
         }
       ],
       "choices": [
@@ -1510,10 +1612,17 @@
           "next": "5.1",
           "aftermath": [
             {
-              "text": "Iliaster hisses her back and leads her down basement steps.",
+              "text": "Iliaster hisses her back and leads her down the basement steps.",
               "still": "nw-4.4-steps",
               "cast": [
                 "aurie",
+                "iliaster"
+              ]
+            },
+            {
+              "text": "A match flares in the dark; he lights an old railwayman's lamp.",
+              "clip": "nw-4.4-lamp-v",
+              "cast": [
                 "iliaster"
               ]
             }
@@ -1527,10 +1636,30 @@
               "loyalty": -1
             }
           },
-          "next": "4.5"
+          "next": "4.5",
+          "aftermath": [
+            {
+              "text": "He tears his sleeve free and runs."
+            }
+          ]
         }
       ],
-      "source": "story map 2.3 · novel ch. 3, pp. 51 to 53"
+      "source": "story map 2.3 · novel ch. 3, pp. 51 to 53",
+      "conversation": {
+        "character": "iliaster",
+        "loop": "iliaster-4.4",
+        "maxTurns": 3,
+        "canon": [
+          "Iliaster is from London Below; he should not be able to see her, and she should not see him.",
+          "He is frightened of the Floating Market talk in the open street, and of who might be listening.",
+          "He remembers her coin."
+        ],
+        "opening": "You shouldn't be able to see me, girl. And I shouldn't see you.",
+        "exits": {
+          "4.4.A": "Aurie says she is sorry she troubled him.",
+          "4.4.B": "Aurie grabs his sleeve and demands the Floating Market."
+        }
+      }
     },
     "4.5": {
       "id": "4.5",
@@ -1539,32 +1668,32 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "He flees. Aurie sleeps on a bench.",
+          "text": "Aurie sleeps on a bench, her bag under her head.",
           "still": "nw-4.5-bench",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "Near dawn a rat leads her to the same basement door.",
-          "if": [
-            "RAT_RESPECT"
-          ],
+          "text": "Near dawn a rat sits watching her, then leads her to the same basement door.",
           "still": "nw-4.5-rat",
           "cast": [
             "aurie",
             "rat"
+          ],
+          "if": [
+            "RAT_RESPECT"
           ]
         },
         {
           "text": "Near dawn Iliaster comes back, grumbling, and leads her to the basement door after all.",
-          "unless": [
-            "RAT_RESPECT"
-          ],
           "still": "nw-4.4-steps",
           "cast": [
             "aurie",
             "iliaster"
+          ],
+          "unless": [
+            "RAT_RESPECT"
           ]
         }
       ],
@@ -1579,19 +1708,31 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "In a sub-cellar of rot and dripping water, Vandemar drives his knife through his own hand into the plaster. That's how it's done.",
-          "still": "nw-5.1-cellar",
+          "text": "Under a closed Victorian hospital, two gentlemen keep house in the cellar.",
+          "still": "nw-5.1-hospital",
           "cast": [
             "croup",
             "vandemar"
           ]
         },
         {
-          "text": "Croup takes the call on a Bakelite phone and cringes: the employer wants the Door girl alive."
+          "text": "Vandemar drives his knife through his own hand, into the plaster. That's how it's done.",
+          "clip": "nw-5.1-cellar-v",
+          "cast": [
+            "croup",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "Croup takes a call on a Bakelite phone, and cringes: the employer wants the girl alive.",
+          "still": "nw-5.1-phone",
+          "cast": [
+            "croup"
+          ]
         },
         {
           "text": "Vandemar spits on the wound, and it closes.",
-          "still": "nw-5.1-hand",
+          "clip": "nw-5.1-hand-v",
           "cast": [
             "vandemar"
           ]
@@ -1610,7 +1751,15 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "A vaulted hall of greasy fires and spits. A glass dagger at her throat, a thin girl tipping out her bag, and across the hall people drop flat as a small black rat comes on: the one she threw the remote at. It seems to wink.",
+          "text": "Down the basement steps, through tunnels, into a vaulted hall of greasy fires and spits.",
+          "still": "nw-5.2-arrive",
+          "cast": [
+            "aurie",
+            "iliaster"
+          ]
+        },
+        {
+          "text": "A glass dagger at her throat.",
           "still": "nw-5.2-hall",
           "cast": [
             "aurie",
@@ -1619,6 +1768,19 @@
             "anaesthesia",
             "iliaster"
           ]
+        },
+        {
+          "text": "A thin girl tips out her bag onto the floor."
+        },
+        {
+          "text": "Across the hall people drop flat as a large old brown rat comes out of the wall.",
+          "clip": "nw-5.2-longtail-v",
+          "cast": [
+            "longtail"
+          ]
+        },
+        {
+          "text": "The one she threw the remote at. It seems to wink."
         }
       ],
       "conversation": {
@@ -1648,7 +1810,10 @@
           "next": "5.4",
           "aftermath": [
             {
-              "text": "Horror in the room, amusement in the rat. The bag goes; a thin girl is told to guide her to the market.",
+              "text": "Horror in the room, amusement in the rat."
+            },
+            {
+              "text": "The bag is taken. A thin girl is told to guide her to the market.",
               "still": "nw-5.2-girl",
               "cast": [
                 "aurie",
@@ -1665,17 +1830,17 @@
           "aftermath": [
             {
               "text": "Longtail hesitates a moment too long, and the glass leaves a thin red line under her jaw.",
-              "unless": [
-                "RAT_RESPECT"
-              ],
               "still": "nw-5.2-nick",
               "cast": [
                 "aurie",
                 "ratspeaker"
+              ],
+              "unless": [
+                "RAT_RESPECT"
               ]
             },
             {
-              "text": "The bag goes; a thin girl is told to guide her to the market.",
+              "text": "The bag is taken. A thin girl is told to guide her to the market.",
               "still": "nw-5.2-girl",
               "cast": [
                 "aurie",
@@ -1701,7 +1866,15 @@
           ],
           "aftermath": [
             {
-              "text": "A cut on the neck before Longtail stops it. The bag goes; a thin girl is told to guide her to the market.",
+              "text": "A cut on the neck before Longtail stops it.",
+              "still": "nw-5.2-nick",
+              "cast": [
+                "aurie",
+                "ratspeaker"
+              ]
+            },
+            {
+              "text": "The bag is taken. A thin girl is told to guide her to the market.",
               "still": "nw-5.2-girl",
               "cast": [
                 "aurie",
@@ -1722,7 +1895,7 @@
       "retryFrom": "4.4",
       "beats": [
         {
-          "text": "Her hand closes on the glass; the Rat-speaker's closes first. Master Longtail does not stop him, because no one in this hall has ever seen her be polite to a rat.",
+          "text": "Her hand closes on the glass. The Rat-speaker's closes first.",
           "cast": [
             "aurie",
             "ratspeaker",
@@ -1731,28 +1904,35 @@
           "still": "nw-5.3-hall"
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "Master Longtail does not stop him: no one here has ever seen her be polite to a rat."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says. This isn't that. Go back.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "The story goes back to the cash machine.",
-          "style": "hook"
+          "text": "The story goes back to the cash machine."
         }
       ],
       "source": "story map dead-2.4"
@@ -1764,12 +1944,30 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Before dawn, a boarded door in a misty court; Door takes the marquis's hand and it falls into darkness. Inside, a white hall hung with pictures of rooms, and the walls remember: her brother floating in a Victorian pool, her mother and sister watering plants until Croup steps in.",
+          "text": "Before dawn, a boarded door in a misty court. Door takes the marquis's hand, and it falls into darkness."
+        },
+        {
+          "text": "Inside: a white hall hung with pictures of rooms.",
           "still": "nw-5.4-hall",
           "cast": [
             "door",
             "marquis",
             "arch-family"
+          ]
+        },
+        {
+          "text": "The walls remember. Her brother, floating face down in a Victorian pool.",
+          "clip": "nw-5.4-brother-v",
+          "cast": [
+            "arch-family"
+          ]
+        },
+        {
+          "text": "Her mother and sister watering plants, until Mr Croup steps in.",
+          "still": "nw-5.4-mother",
+          "cast": [
+            "arch-family",
+            "croup"
           ]
         },
         {
@@ -1781,7 +1979,7 @@
           ]
         },
         {
-          "text": "The marquis snaps open Lord Portico's gold watch and fastens it to his own waistcoat. He's not using it any more.",
+          "text": "He snaps open Lord Portico's gold watch. He's not using it any more.",
           "still": "nw-5.4-watch",
           "cast": [
             "marquis",
@@ -1789,16 +1987,22 @@
           ]
         },
         {
-          "text": "The journal machine: a cabinet of walnut, brass and prisms. Lord Portico, bleeding, on its little screen: go to Islington. Trust Islington. Avenge us. He steps out of frame, and blood arcs across the white wall.",
+          "text": "The journal machine: a cabinet of walnut, brass and prisms.",
+          "clip": "nw-5.4-journal-v",
           "cast": [
             "portico",
             "door",
             "marquis"
-          ],
-          "clip": "nw-5.4-journal-v"
+          ]
         },
         {
-          "text": "Elsewhere, Croup and Vandemar hire Varney by pulling his morning-star apart link by link.",
+          "text": "Lord Portico, bleeding, on its little screen: go to Islington. Trust Islington. Avenge us."
+        },
+        {
+          "text": "He steps out of frame, and blood arcs across the white wall."
+        },
+        {
+          "text": "Elsewhere, Croup and Vandemar hire Varney by pulling his morning-star apart, link by link.",
           "still": "nw-5.4-varney",
           "cast": [
             "croup",
@@ -1818,7 +2022,7 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "By the hall's spits the thin girl, a stained badge on her rags reading I AM 11, finishes Aurie's last banana. Do you like cat? Thigh or breast?",
+          "text": "By the hall's spits, the thin girl finishes Aurie's last banana.",
           "still": "nw-6.1-hall",
           "cast": [
             "aurie",
@@ -1826,7 +2030,10 @@
           ]
         },
         {
-          "text": "A bench on the Embankment, the city's lights doubled in the Thames and the Albert Bridge strung with tiny white lights. Quartz beads at the girl's throat. Nobody ever gets both.",
+          "text": "A stained badge on her rags reads I AM 11. Do you like cat? Thigh or breast?"
+        },
+        {
+          "text": "Then up through a grating, onto the Embankment at night.",
           "still": "nw-6.1-embankment",
           "cast": [
             "aurie",
@@ -1834,7 +2041,10 @@
           ]
         },
         {
-          "text": "And where is this nasty neighbourhood? Knightsbridge. Aurie laughs, and the girl turns away: I said you'd laugh."
+          "text": "The Albert Bridge is strung with tiny white lights, doubled in the Thames."
+        },
+        {
+          "text": "Where is this nasty neighbourhood? Knightsbridge. Aurie laughs, and the girl turns away: I said you'd laugh."
         }
       ],
       "conversation": {
@@ -1897,7 +2107,7 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Varney's gang shoves Aurie down; Anaesthesia hisses like a cornered rat and Varney backs off, spits at her shoes and leads his gang over the bridge first. A tall woman in mottled leather joins them. Anaesthesia puts the candle-lamp in Aurie's hand.",
+          "text": "At the bridge, Varney's gang shoves Aurie to the stones.",
           "still": "nw-6.2-varney",
           "cast": [
             "aurie",
@@ -1907,9 +2117,33 @@
           ]
         },
         {
-          "text": "A stone bridge over a void, no sky and no water. The dark is turned up until it touches the skin. Jessica's contempt; a labyrinth; a spear; the Beast charging slowly out of the black. Anaesthesia's hand shakes in hers. The candle flares so bright it hurts.",
+          "text": "Anaesthesia hisses like a cornered rat. Varney spits at her shoes and leads his gang over first."
+        },
+        {
+          "text": "A tall woman in mottled leather steps out of the dark, and joins them without a word.",
+          "clip": "nw-6.2-hunter-v",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Anaesthesia puts the candle-lamp in Aurie's hand, and holds the other.",
+          "still": "nw-6.2-candle",
+          "cast": []
+        },
+        {
+          "text": "A stone bridge over a void. No sky, no water.",
           "clip": "nw-6.2-dark-v",
           "cast": []
+        },
+        {
+          "text": "The dark is turned up until it touches the skin."
+        },
+        {
+          "text": "Jessica's contempt. A labyrinth. A spear. The Beast, charging slowly out of the black."
+        },
+        {
+          "text": "Anaesthesia's hand shakes in hers. The candle flares so bright it hurts."
         },
         {
           "text": "From somewhere, a song she cannot place: from Brig o' Dread when thou may'st pass, every night and all."
@@ -1967,12 +2201,19 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Nobody is holding her hand. Beads patter down the bridge. The woman in leather: the bridge takes its toll.",
+          "text": "Nobody is holding her hand.",
+          "still": "nw-6.3-empty",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Beads patter down the bridge.",
+          "clip": "nw-6.3-beads-v",
           "cast": [
             "aurie",
             "hunter"
-          ],
-          "clip": "nw-6.3-beads-v"
+          ]
         }
       ],
       "choices": [
@@ -2028,7 +2269,23 @@
           ]
         }
       ],
-      "source": "story map 2.6b · novel ch. 4, pp. 75 to 80"
+      "source": "story map 2.6b · novel ch. 4, pp. 75 to 80",
+      "conversation": {
+        "character": "hunter",
+        "loop": "hunter-6.3",
+        "maxTurns": 3,
+        "canon": [
+          "Hunter never lies; she withholds.",
+          "The dark took Anaesthesia; nobody comes back from Night's Bridge once it takes them.",
+          "Hunter is bodyguard to the Lady Door and is on her way to the market; she will not let Aurie throw her life away on the bridge."
+        ],
+        "opening": "The bridge takes its toll. It always has.",
+        "exits": {
+          "6.3.A": "Aurie keeps one bead.",
+          "6.3.B": "Aurie tries to go back onto the bridge for her.",
+          "6.3.C": "Aurie walks on without looking."
+        }
+      }
     },
     "6.4": {
       "id": "6.4",
@@ -2039,35 +2296,42 @@
       "retryFrom": "6.1",
       "beats": [
         {
-          "text": "She let go in the dark and would not look back for the beads. The bridge takes its toll, and tonight it takes two. The woman in leather walks on alone.",
+          "text": "She let go in the dark, and would not look back for the beads.",
           "clip": "nw-6.4-bridge-v",
           "cast": [
             "hunter"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "The bridge takes its toll, and tonight it takes two. The woman in leather walks on alone."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says. This isn't that. Go back.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "The story goes back to the Embankment, and Anaesthesia.",
-          "style": "hook"
+          "text": "The story goes back to the Embankment, and Anaesthesia."
         }
       ],
       "source": "story map dead-2.6"
