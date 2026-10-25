@@ -15,10 +15,11 @@ const DELIVERY: Record<string, string> = {
   grieving: "grief-stricken, the voice close to breaking",
 };
 
-/** The nearest Gemini voice to each gpt-audio voice, so a character keeps their sex and colour on the backup. */
+/** The Gemini voice for each gpt-audio voice. Every man gets one of the two deepest (Charon, Enceladus), so a male
+ *  character never comes out in a woman's register on the backup (owner, 2026-10-25). */
 const GEMINI_VOICE: Record<string, string> = {
-  marin: "Sulafat", cedar: "Orus", ash: "Charon", ballad: "Algenib", coral: "Leda", echo: "Iapetus", fable: "Puck",
-  onyx: "Alnilam", nova: "Zephyr", sage: "Achernar", shimmer: "Vindemiatrix", alloy: "Kore", verse: "Enceladus",
+  marin: "Sulafat", coral: "Leda", nova: "Zephyr", sage: "Achernar", shimmer: "Vindemiatrix", alloy: "Kore",
+  ash: "Charon", onyx: "Enceladus", cedar: "Charon", ballad: "Enceladus", echo: "Charon", fable: "Charon", verse: "Enceladus",
 };
 
 /** 16-bit mono PCM -> a WAV file the phone can play. */

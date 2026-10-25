@@ -45,7 +45,7 @@
       "He never answers a question directly.",
       "He never admits to being afraid."
     ],
-    "ttsVoice": "verse",
+    "ttsVoice": "onyx",
     "voiceDirection": "A deep, smooth British man's voice, amused and theatrical, silk over a blade, every line a small performance."
   },
   "croup-vandemar": {
@@ -122,7 +122,7 @@
       "He never lets the glass dagger leave his hand to an Upworlder.",
       "He never treats a rat with disrespect, and punishes anyone who does."
     ],
-    "ttsVoice": "ballad",
+    "ttsVoice": "ash",
     "voiceDirection": "A thin, hissing British man's voice, ceremonious and wheedling, always half glancing at the rat he serves."
   },
   "anaesthesia": {
@@ -156,7 +156,7 @@
     "knows": [],
     "secrets": [],
     "redLines": [],
-    "ttsVoice": "ballad",
+    "ttsVoice": "onyx",
     "voiceDirection": "An old man's booming, warm British voice, forgetful and kindly, with a soldier's danger under it."
   },
   "jessica": {
@@ -222,7 +222,7 @@
     "knows": [],
     "secrets": [],
     "redLines": [],
-    "ttsVoice": "echo",
+    "ttsVoice": "onyx",
     "voiceDirection": "An old man's deep, melodious, unhurried voice, blind and serene, every word weighed."
   },
   "other-aurie": {
@@ -255,7 +255,7 @@
     "knows": [],
     "secrets": [],
     "redLines": [],
-    "ttsVoice": "fable",
+    "ttsVoice": "ash",
     "voiceDirection": "A young British man's kind, worried voice, out of his depth and trying to sound sensible."
   },
   "lucienne": {
@@ -321,7 +321,7 @@
       "He never takes her card or money.",
       "He runs if he is grabbed or threatened."
     ],
-    "ttsVoice": "fable",
+    "ttsVoice": "ash",
     "voiceDirection": "A wheezing, furtive old London man's voice, kindly underneath, always low and quick."
   },
   "oldbailey": {
@@ -343,7 +343,7 @@
       "He never says what is in the marquis's silver box.",
       "He never goes underground if he can help it."
     ],
-    "ttsVoice": "ballad",
+    "ttsVoice": "ash",
     "voiceDirection": "An old London man's voice, cheery and quick, a market trader's patter, a chuckle under it."
   }
 }

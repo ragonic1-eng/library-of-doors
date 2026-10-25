@@ -40,7 +40,11 @@ function checkVoice(where, voice, direction) {
   const man = SAYS_MAN.test(direction), woman = SAYS_WOMAN.test(direction);
   if (man && !woman && WOMEN_VOICES.has(voice)) err(`${where}: a man's voice direction on the woman's voice "${voice}"`);
   if (woman && !man && MEN_VOICES.has(voice)) err(`${where}: a woman's voice direction on the man's voice "${voice}"`);
+  // Owner, 2026-10-25 (Neverwhere): men spoke in a lady's voice. On lively lines ballad, verse, fable and echo rise to
+  // 153-182 Hz median, into the female range; only onyx and ash stay clearly male. The Sandman keeps its voices.
+  if (man && !woman && !where.startsWith("sandman") && !STEADY_MEN.has(voice)) err(`${where}: a man on "${voice}", which drifts into a woman's register on lively lines (use onyx or ash)`);
 }
+const STEADY_MEN = new Set(["onyx", "ash"]);
 
 // Every book's scenes and the flags its choices can set, so one book may remember another ("sandman:HOB_FRIEND").
 const ALL = {};

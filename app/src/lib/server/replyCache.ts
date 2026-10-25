@@ -21,8 +21,8 @@ export function replyKey(bookId: string, scene: Scene, card: unknown, profile: P
   if (!ideas.includes(line)) return null; // typed in her own words: always a live reply
   const sceneText = JSON.stringify({ conv, choices: scene.choices, beats: scene.beats });
   const flags = Object.entries(profile.flags[bookId] ?? {}).filter(([k, v]) => v && sceneText.includes(k)).map(([k]) => k).sort();
-  // "voice2": replies saved before unlabelled lines took the first speaker's voice are never replayed.
-  return createHash("sha1").update(JSON.stringify(["voice2", bookId, scene.id, line, intent ?? "", flags, sceneText, card])).digest("hex").slice(0, 24);
+  // "voice3": replies saved before unlabelled lines took the first speaker's voice, or before the men moved to onyx and ash (2026-10-25), are never replayed.
+  return createHash("sha1").update(JSON.stringify(["voice3", bookId, scene.id, line, intent ?? "", flags, sceneText, card])).digest("hex").slice(0, 24);
 }
 
 const path = (bookId: string, key: string) => `replies/${bookId}/${key}.json`;
