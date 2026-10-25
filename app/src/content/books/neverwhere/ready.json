@@ -40,8 +40,6 @@
     "4.1": {
       "ready": false,
       "missing": [
-        "picture nw-4.1-platform",
-        "picture nw-4.1-fall",
         "picture nw-4.1-tower",
         "picture nw-4.1-lift",
         "picture nw-4.1-jessica",
@@ -51,7 +49,6 @@
     "4.2": {
       "ready": false,
       "missing": [
-        "picture nw-4.2-agent",
         "talking loop croup-4.2"
       ]
     },
@@ -61,7 +58,6 @@
     "4.4": {
       "ready": false,
       "missing": [
-        "picture nw-4.4-door",
         "picture nw-4.4-atm",
         "picture nw-4.4-iliaster",
         "picture nw-4.4-steps",
@@ -87,11 +83,7 @@
       ]
     },
     "5.2": {
-      "ready": false,
-      "missing": [
-        "picture nw-5.2-arrive",
-        "video nw-5.2-longtail-v"
-      ]
+      "ready": true
     },
     "5.3": {
       "ready": true
@@ -112,18 +104,10 @@
       ]
     },
     "6.2": {
-      "ready": false,
-      "missing": [
-        "video nw-6.2-hunter-v",
-        "picture nw-6.2-candle"
-      ]
+      "ready": true
     },
     "6.3": {
-      "ready": false,
-      "missing": [
-        "picture nw-6.3-empty",
-        "talking loop hunter-6.3"
-      ]
+      "ready": true
     },
     "6.4": {
       "ready": true

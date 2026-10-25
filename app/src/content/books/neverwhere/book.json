@@ -1806,10 +1806,10 @@
         },
         {
           "text": "Across the hall people drop flat as a large old brown rat comes out of the wall.",
-          "clip": "nw-5.2-longtail-v",
           "cast": [
             "longtail"
-          ]
+          ],
+          "still": "nw-5.2-longtail"
         },
         {
           "text": "The one she threw the remote at. It seems to wink."
@@ -1935,7 +1935,7 @@
             "ratspeaker",
             "longtail"
           ],
-          "still": "nw-5.3-hall"
+          "clip": "nw-5.3-hall-v"
         },
         {
           "text": "Master Longtail does not stop him: no one here has ever seen her be polite to a rat."
