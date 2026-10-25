@@ -175,8 +175,8 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const people = sh.cast.filter((w) => nw.characters[w]);
     const aurie = people.includes("aurie"), dream = people.includes("aurie-dream");
     const smiling = aurie && /Aurie[^.;]*\b(smil|grin|laugh)/i.test(sh.keyframe);
-    // Her four best face photos (not all seven): with too many references the model stops copying her face
-    // (batch B, 2026-10-25: likeness fell to 0.01-0.07 with twelve references).
+    // Her face photos and sheet, but never her head-angle sheet: with it her likeness fell to 0.01-0.07 (batch B, 2026-10-25).
+    const look = aurie ? (nw.characters.aurie.looks ?? []).find((l) => cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
     const faces = aurie ? [...AURIE_NOW, ...(smiling ? AURIE_SMILE.slice(0, 2) : [])] : dream ? AURIE_FACES : [];
     const plate = join(ROOT, nw.places[sh.place].plate ?? `assets/plates/nw-${sh.place}/plate.png`);
     // Each person's approved sheet, plus their head-angle sheet when it exists (shots of up to three people), so a face
@@ -185,11 +185,18 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     for (const w of people) {
       label.set(sheetOf(w), `the approved sheet for ${nw.characters[w].name}`);
       const heads = join(dirname(sheetOf(w)), "heads.png");
-      // Head angles only for Aurie when she is in the shot, otherwise for up to three people: keeps references few.
+      // Head angles only in shots without Aurie (up to three people): attached with her, they pulled her face away.
       if (!(aurie || dream) && people.length <= 3 && existsSync(heads)) label.set(heads, `head angles of ${nw.characters[w].name} (the same face from six sides)`);
     }
+    // Costume continuity (owner, 2026-10-25: her coat and hair changed between two shots of one night): the earliest
+    // approved picture of Aurie in this same look goes in too, so every later shot copies the same clothes and hair.
+    if (aurie && look) {
+      const inLook = (s) => s.cast?.includes("aurie") && cmp(s.scene, look.from) >= 0 && cmp(s.scene, look.to) <= 0;
+      const earlier = Object.entries(shots).filter(([oid, s]) => oid !== id && inLook(s) && !s.reuse && existsSync(join(K(oid), "keyframe.png")))
+        .sort(([, x], [, y]) => cmp(x.scene, y.scene))[0];
+      if (earlier) label.set(join(K(earlier[0]), "keyframe.png"), "an approved earlier picture of Aurie in this same outfit: copy her clothes, coat, shoes and hair exactly from it (not the setting)");
+    }
     const refs = [...faces, ...label.keys(), plate];
-    const look = aurie ? (nw.characters.aurie.looks ?? []).find((l) => cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
     const guide = refs.map((r, i) => `(${i + 1}) ${faces.includes(r) ? "a real photograph of Aurie (her face)" : r === plate ? "the location plate: match its architecture, light and colours exactly, take no people from it" : label.get(r)}`).join("; ");
     const locks = people.map((w) => nw.characters[w].lock + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
     const faceVisible = !/from behind|back to (the )?camera|seen from behind/i.test(sh.keyframe);
