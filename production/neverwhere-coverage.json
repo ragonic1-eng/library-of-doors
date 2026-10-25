@@ -27,16 +27,16 @@
       "10"
     ],
     "8": [
+      "9",
+      "10"
+    ],
+    "9": [
       "10",
       "11"
     ],
-    "9": [
+    "10": [
       "11",
       "12"
-    ],
-    "10": [
-      "13",
-      "14"
     ],
     "11": [
       "14"
@@ -476,5 +476,133 @@
   "7-10": {
     "scene": "9.5",
     "beat": "There isn't a British Museum station"
+  },
+  "8-01": {
+    "scene": "9.6",
+    "beat": "The Great Beast of London"
+  },
+  "8-02": {
+    "scene": "9.6",
+    "beat": "The rats will tell you what to do"
+  },
+  "8-03": {
+    "scene": "10.1",
+    "beat": "Sometimes they come back"
+  },
+  "8-04": {
+    "scene": "10.2",
+    "beat": "my family are openers"
+  },
+  "8-05": {
+    "scene": "10.2",
+    "beat": "I cannot go with you Above"
+  },
+  "8-06": {
+    "scene": "10.3",
+    "beat": "A storeroom of museum junk"
+  },
+  "8-07": {
+    "scene": "10.3",
+    "beat": "there's a traitor in your nest"
+  },
+  "8-08": {
+    "scene": "10.4",
+    "beat": "she has opened too many doors today"
+  },
+  "8-09": {
+    "scene": "10.4",
+    "beat": "That we should be brought to this"
+  },
+  "8-10": {
+    "scene": "10.5",
+    "beat": "The Angelus has an angel on it"
+  },
+  "9-01": {
+    "scene": "10.5",
+    "beat": "running the whole night"
+  },
+  "9-02": {
+    "scene": "10.5",
+    "beat": "London Above forgets us"
+  },
+  "9-03": {
+    "scene": "10.5",
+    "beat": "ANGELS OVER ENGLAND"
+  },
+  "9-04": {
+    "scene": "10.5",
+    "beat": "she's very... clean"
+  },
+  "9-05": {
+    "scene": "10.5",
+    "beat": "Journalists, her assistant guesses"
+  },
+  "9-06": {
+    "scene": "10.5",
+    "beat": "my assistant didn't note which paper"
+  },
+  "9-07": {
+    "scene": "10.6",
+    "beat": "the angel he loved when he was a poor boy"
+  },
+  "9-08": {
+    "scene": "10.6",
+    "beat": "screams into the microphone"
+  },
+  "9-09": {
+    "scene": "10.6",
+    "beat": "light pours out like fireworks"
+  },
+  "9-10": {
+    "scene": "11.1",
+    "beat": "I am the Angel Islington"
+  },
+  "9-11": {
+    "scene": "11.3",
+    "beat": "Hello, boys"
+  },
+  "10-01": {
+    "scene": "11.1",
+    "beat": "wine from Atlantis"
+  },
+  "10-02": {
+    "scene": "11.1",
+    "beat": "Your father was a good man"
+  },
+  "10-03": {
+    "scene": "11.1",
+    "beat": "That can happen"
+  },
+  "10-04": {
+    "scene": "11.1",
+    "beat": "A black Beast statuette for Door"
+  },
+  "10-05": {
+    "scene": "11.2",
+    "beat": "my father had one of these"
+  },
+  "10-06": {
+    "scene": "11.2",
+    "beat": "they tumble together at the bottom"
+  },
+  "10-07": {
+    "scene": "11.3",
+    "beat": "Three answers, or it's dust"
+  },
+  "10-08": {
+    "scene": "11.3",
+    "beat": "Her father saved his life"
+  },
+  "10-09": {
+    "scene": "11.3",
+    "beat": "bites its head off"
+  },
+  "10-10": {
+    "scene": "11.2",
+    "beat": "You have been gone eight hours"
+  },
+  "10-11": {
+    "scene": "11.3",
+    "beat": "Is it an hour yet"
   }
 }

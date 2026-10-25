@@ -55,6 +55,7 @@ TRACKS = {
     "market": "bustling dark folk market music, hurdy-gurdy and fiddle over a low frame drum, a strange bazaar at night, lively but uncanny, cinematic, moderate tempo",
     "angel": "hushed sacred stillness, high soft wordless female choir and a glass harmonica, candlelight in a vast rock hall, beautiful and cold, very slow, no drums",
     "earl": "pompous faded medieval court music, crumhorn and lute and a slow processional drum, comic and melancholy, an old king in a moving train, cinematic, slow",
+    "gala": "elegant string quartet at a glittering evening reception, a graceful classical piece with a faint unease underneath, cinematic, moderate tempo, no drums",
 }
 
 def parse():

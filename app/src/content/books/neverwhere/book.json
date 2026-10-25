@@ -9,7 +9,8 @@
   "dense": [
     "A",
     "B",
-    "C"
+    "C",
+    "D"
   ],
   "_plan": [
     "PHASE 1 SKELETON (2026-10-24): the branch spine from story-map-neverwhere.md, locked before any script, picture or voice. Each beat is a picture slot (still nw-<scene>-<word>, clip nw-<scene>-<word>-v) with a one-line caption and the people in frame (cast), not the final narration.",
@@ -3629,14 +3630,24 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "A sealed station, 1930s posters for malted drinks. A rat, Miss Whiskers. Door opens an iron door: we're openers.",
+          "text": "BRITISH MUSEUM: a sealed platform, posters for malted drinks from the nineteen-thirties, dust lying like snow.",
           "still": "nw-10.1-station",
           "cast": [
             "aurie",
             "door",
-            "hunter",
+            "hunter"
+          ]
+        },
+        {
+          "text": "Door crouches. Hello! A brown rat steps into the light. Door listens: I'm glad you aren't dead, too.",
+          "still": "nw-10.1-whiskers",
+          "cast": [
+            "door",
             "misswhiskers"
           ]
+        },
+        {
+          "text": "Miss Whiskers says if you've something to tell her, says Door, you can tell her yourself."
         }
       ],
       "choices": [
@@ -3654,14 +3665,7 @@
           "next": "10.2",
           "aftermath": [
             {
-              "text": "The rats don't blame her, Miss Whiskers says. Anaesthesia was taken by the night, as tribute. Sometimes they come back.",
-              "still": "nw-10.1-station",
-              "cast": [
-                "aurie",
-                "door",
-                "hunter",
-                "misswhiskers"
-              ]
+              "text": "The rats don't blame her, Miss Whiskers says. Anaesthesia was taken by the night, as tribute. Sometimes they come back."
             }
           ]
         },
@@ -3669,10 +3673,17 @@
           "id": "10.1.B",
           "text": "Say nothing.",
           "effects": {},
-          "next": "10.2"
+          "next": "10.2",
+          "aftermath": [
+            {
+              "text": "Aurie says nothing. Miss Whiskers looks at her for a long moment, then is gone."
+            }
+          ]
         }
       ],
-      "source": "story map 5.1 · novel ch. 8, pp. 126 to 129"
+      "source": "story map 5.1 · novel ch. 8, pp. 126 to 129",
+      "music": "below",
+      "ambience": "tube"
     },
     "10.2": {
       "id": "10.2",
@@ -3681,13 +3692,24 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "At the foot of the stairs Hunter stops. She guards Door in London Below and cannot follow her Above: a curse, she admits, like an embarrassing illness.",
-          "still": "nw-10.2-hunter",
+          "text": "A rusted iron door. Door lays her hand on it: my family are openers. It's our Talent. It crashes open on stairs going up.",
+          "still": "nw-10.2-door",
           "cast": [
             "aurie",
+            "door",
+            "hunter"
+          ]
+        },
+        {
+          "text": "At the foot of the stairs Hunter stops. I am your bodyguard in London Below, my lady. I cannot go with you Above.",
+          "still": "nw-10.2-hunter",
+          "cast": [
             "hunter",
             "door"
           ]
+        },
+        {
+          "text": "For the first time, Hunter looks afraid. A curse, she admits at last, like an embarrassing illness."
         }
       ],
       "choices": [
@@ -3695,7 +3717,12 @@
           "id": "10.2.A",
           "text": "Don't be silly.",
           "effects": {},
-          "next": "10.3"
+          "next": "10.3",
+          "aftermath": [
+            {
+              "text": "Hunter only shakes her head, and sits down on the bottom step."
+            }
+          ]
         },
         {
           "id": "10.2.B",
@@ -3705,7 +3732,12 @@
               "loyalty": 1
             }
           },
-          "next": "10.3"
+          "next": "10.3",
+          "aftermath": [
+            {
+              "text": "Hunter almost smiles. I'll be here."
+            }
+          ]
         },
         {
           "id": "10.2.C",
@@ -3715,10 +3747,33 @@
               "HUNTER_SUSPECT": 1
             }
           },
-          "next": "10.3"
+          "next": "10.3",
+          "aftermath": [
+            {
+              "text": "Things, says Hunter. Bad things. She will not say another word."
+            }
+          ]
         }
       ],
-      "source": "story map 5.1b · novel ch. 8, pp. 126 to 129"
+      "source": "story map 5.1b · novel ch. 8, pp. 126 to 129",
+      "music": "door",
+      "ambience": "tunnels",
+      "conversation": {
+        "character": "hunter",
+        "loop": "hunter-10.2",
+        "maxTurns": 3,
+        "canon": [
+          "Hunter will not go up into London Above; she calls it a curse and will not explain it.",
+          "She is Door's bodyguard below and will wait at the foot of the stairs.",
+          "Hunter never lies; she withholds."
+        ],
+        "opening": "Don't ask me why, my lady. I cannot follow you up there. I will be here when you come down.",
+        "exits": {
+          "10.2.A": "Aurie tells her not to be silly.",
+          "10.2.B": "Aurie tells her to wait; they will come back for her.",
+          "10.2.C": "Aurie asks what happens to her up there."
+        }
+      }
     },
     "10.3": {
       "id": "10.3",
@@ -3727,7 +3782,18 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "In a storeroom of priceless junk, two figures stand on plinths like exhibits. Then Croup smiles.",
+          "text": "Close your eyes, says Door. Nothing to it. A breeze; the sound of a much bigger room."
+        },
+        {
+          "text": "A storeroom of museum junk: Egyptian cats, broken urns, plaster saints. When people say nothing to it in films, Aurie says, something awful happens.",
+          "still": "nw-10.3-open",
+          "cast": [
+            "aurie",
+            "door"
+          ]
+        },
+        {
+          "text": "Round a corner, on two plinths like exhibits: Mr Croup and Mr Vandemar, perfectly still.",
           "still": "nw-10.3-plinths",
           "cast": [
             "aurie",
@@ -3737,15 +3803,14 @@
           ]
         },
         {
-          "text": "Croup thanks Mistress Mayhew for her help, in front of Door.",
-          "if": [
-            "TOLD_CV"
-          ],
+          "text": "Croup steps down and thanks Mistress Mayhew most warmly for her earlier help, right in front of Door.",
           "still": "nw-10.3-thanks",
           "cast": [
-            "aurie",
-            "door",
-            "croup"
+            "croup",
+            "door"
+          ],
+          "if": [
+            "TOLD_CV"
           ]
         }
       ],
@@ -3789,7 +3854,7 @@
           "next": "10.4",
           "aftermath": [
             {
-              "text": "Vandemar, pleased: all right. Thanks. Croup leans to Door alone: there's a traitor in your nest. A cuckoo. They run; behind them, cuckoo calls and a wolf's howl.",
+              "text": "Vandemar, pleased: all right. Thanks. Croup leans to Door alone: there's a traitor in your nest. A cuckoo. They run.",
               "cast": [
                 "aurie",
                 "door",
@@ -3830,7 +3895,9 @@
           ]
         }
       ],
-      "source": "story map 5.2 · novel ch. 8, pp. 129 to 133"
+      "source": "story map 5.2 · novel ch. 8, pp. 129 to 133",
+      "music": "gentlemen",
+      "ambience": "dreaming"
     },
     "10.4": {
       "id": "10.4",
@@ -3839,12 +3906,31 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Great Russell Street at night. The side gate won't open for Door; she has opened too many doors today. Unseen in the queue of furs and dinner jackets on the museum steps, Aurie asks: a traitor?",
+          "text": "Out into Great Russell Street, running. Behind them a cuckoo calls, and something howls like a wolf.",
+          "still": "nw-10.4-street",
+          "cast": [
+            "aurie",
+            "door"
+          ]
+        },
+        {
+          "text": "The side gate will not open for her. Door has gone grey: she has opened too many doors today.",
+          "still": "nw-10.4-gate",
+          "cast": [
+            "door",
+            "aurie"
+          ]
+        },
+        {
+          "text": "So they climb the museum steps among the furs and dinner jackets, and nobody sees them at all.",
           "still": "nw-10.4-steps",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "A traitor, says Aurie, on the steps. What did he mean, a cuckoo in your nest?"
         }
       ],
       "choices": [
@@ -3856,7 +3942,20 @@
               "MARQUIS_TRUST": -1
             }
           },
-          "next": "10.5"
+          "next": "10.5",
+          "aftermath": [
+            {
+              "text": "Door shakes her head. My father trusted him. So do I."
+            },
+            {
+              "text": "Across the road, Croup fumes. Scare her, he mutters. That we should be brought to this. Vandemar feeds the pigeons, then eats one.",
+              "still": "nw-10.4-watch",
+              "cast": [
+                "croup",
+                "vandemar"
+              ]
+            }
+          ]
         },
         {
           "id": "10.4.B",
@@ -3866,16 +3965,60 @@
               "HUNTER_SUSPECT": 1
             }
           },
-          "next": "10.5"
+          "next": "10.5",
+          "aftermath": [
+            {
+              "text": "Door frowns. Hunter saved your life. Twice."
+            },
+            {
+              "text": "Across the road, Croup fumes. Scare her, he mutters. That we should be brought to this. Vandemar feeds the pigeons, then eats one.",
+              "still": "nw-10.4-watch",
+              "cast": [
+                "croup",
+                "vandemar"
+              ]
+            }
+          ]
         },
         {
           "id": "10.4.C",
           "text": "They're winding us up.",
           "effects": {},
-          "next": "10.5"
+          "next": "10.5",
+          "aftermath": [
+            {
+              "text": "Door nods, unconvinced. Maybe."
+            },
+            {
+              "text": "Across the road, Croup fumes. Scare her, he mutters. That we should be brought to this. Vandemar feeds the pigeons, then eats one.",
+              "still": "nw-10.4-watch",
+              "cast": [
+                "croup",
+                "vandemar"
+              ]
+            }
+          ]
         }
       ],
-      "source": "story map 5.2b · novel ch. 8, pp. 129 to 133"
+      "source": "story map 5.2b · novel ch. 8, pp. 129 to 133",
+      "music": "london",
+      "ambience": "rain",
+      "conversation": {
+        "character": "door",
+        "loop": "door-10.4",
+        "maxTurns": 3,
+        "canon": [
+          "Door does not know who the traitor is, if there is one; Croup lies the way other people breathe.",
+          "She trusts the marquis because her father did, and Hunter because Hunter saved them.",
+          "She is exhausted: every door she opens costs her."
+        ],
+        "opening": "Croup lies the way other people breathe. But he never lies for nothing. Who would sell me?",
+        "exits": {
+          "10.4.A": "Aurie says the marquis.",
+          "10.4.B": "Aurie says Hunter.",
+          "10.4.C": "Aurie says they are only winding her up."
+        }
+      }
     },
     "10.5": {
       "id": "10.5",
@@ -3884,12 +4027,37 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "The exhibition launch: a string quartet, champagne, a room crowded with angels, Jessica in green silk running the night. She half-recognises Aurie.",
+          "text": "Door leads her through the dark Egyptian rooms, reading the scroll. The Angelus has an angel on it. That's all it says.",
+          "still": "nw-10.5-search",
+          "cast": [
+            "door",
+            "aurie"
+          ]
+        },
+        {
+          "text": "A guard's torch sweeps straight across them, and on. London Above forgets us, Door says, unless we speak. But I saw you. Isn't that odd?",
+          "still": "nw-10.5-guard",
+          "cast": [
+            "door",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Under a banner, ANGELS OVER ENGLAND: a string quartet, champagne, a room crowded with angels.",
           "still": "nw-10.5-gallery",
           "cast": [
             "aurie",
-            "jessica",
             "door"
+          ]
+        },
+        {
+          "text": "And Jessica, in green silk, running the whole night. That's her, Aurie says. Door looks a long time: she's very... clean."
+        },
+        {
+          "text": "Jessica notices them across the room, and cannot think why they seem familiar. Journalists, her assistant guesses.",
+          "still": "nw-10.5-jessica",
+          "cast": [
+            "jessica"
           ]
         }
       ],
@@ -3937,7 +4105,9 @@
           "next": "10.6"
         }
       ],
-      "source": "story map 5.3 · novel ch. 9, pp. 134 to 143"
+      "source": "story map 5.3 · novel ch. 9, pp. 134 to 143",
+      "music": "gala",
+      "ambience": "crowd"
     },
     "10.6": {
       "id": "10.6",
@@ -3946,36 +4116,37 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "Stockton pulls the rope. The curtain parts on a cathedral door twice a man's height, carved with an angel in red, white and gold that stares with blank medieval eyes.",
-          "still": "nw-10.6-angelus",
+          "text": "Mr Stockton arrives, enormous and late, and talks about the angel he loved when he was a poor boy.",
+          "still": "nw-10.6-stockton",
           "cast": [
-            "aurie",
-            "door",
             "stockton"
           ]
         },
         {
-          "text": "Guards grip Aurie. Door screams into the microphone like a power drill.",
-          "if": [
-            "SECURITY"
-          ],
+          "text": "He pulls the rope. A cathedral door twice a man's height, carved with an angel in red, white and gold. Door: that's it!",
+          "still": "nw-10.6-angelus",
+          "cast": []
+        },
+        {
+          "text": "Guards grip Aurie's arms. Door, on the stage, screams into the microphone like a power drill.",
           "still": "nw-10.6-guards",
           "cast": [
-            "aurie",
-            "door",
-            "guards"
+            "door"
+          ],
+          "if": [
+            "SECURITY"
           ]
         },
         {
-          "text": "Nobody stops them. Door's hand on the carved door; it swings in and light pours out like fireworks; they walk into it and are gone.",
-          "unless": [
-            "SECURITY"
-          ],
+          "text": "Nobody stops them. Door's hand on the carved door; it swings in, and light pours out like fireworks.",
+          "clip": "nw-10.6-light-v",
           "cast": [
             "aurie",
             "door"
           ],
-          "clip": "nw-10.6-light-v"
+          "unless": [
+            "SECURITY"
+          ]
         }
       ],
       "choices": [
@@ -3991,7 +4162,7 @@
           "next": "11.1",
           "aftermath": [
             {
-              "text": "Wrong London. Door's hand on the carved door; it swings in and light pours out like fireworks; they walk into it, and the room agrees it never happened.",
+              "text": "Wrong London. Door's hand on the carved door; light pours out like fireworks. They walk into it, and the room agrees it never happened.",
               "cast": [
                 "aurie",
                 "door"
@@ -4019,7 +4190,7 @@
           "next": "11.1",
           "aftermath": [
             {
-              "text": "Door will not go without her. The scream has frozen the room; Aurie pulls free and takes her hand. The door swings in on light like fireworks; they walk into it.",
+              "text": "Door will not go without her. The scream has frozen the room; Aurie pulls free and takes her hand, and they walk into the light.",
               "cast": [
                 "aurie",
                 "door"
@@ -4050,7 +4221,9 @@
           ]
         }
       ],
-      "source": "story map 5.4 · novel ch. 9, pp. 143 to 146"
+      "source": "story map 5.4 · novel ch. 9, pp. 143 to 146",
+      "music": "angel",
+      "ambience": "crowd"
     },
     "11.1": {
       "id": "11.1",
@@ -4060,11 +4233,28 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "The rock hall again, candles lighting themselves down the miles of iron pillars. Islington pours wine from Atlantis, glowing like sun on a swimming pool. To former glories. The Angelus works once for each traveller.",
+          "text": "Dark and cold. In a vast rock hall candles flicker alight one by one, and someone walks toward them through them.",
+          "still": "nw-11.1-arrive",
           "cast": [
+            "aurie",
+            "door",
             "islington"
-          ],
-          "still": "nw-11.1-wine"
+          ]
+        },
+        {
+          "text": "I am the Angel Islington. You are welcome here, Lady Door. And you, Aurie Mayhew."
+        },
+        {
+          "text": "It pours wine from Atlantis, glowing like sunlight on a swimming pool. The way you came works once for each traveller.",
+          "still": "nw-11.1-wine",
+          "cast": [
+            "islington",
+            "aurie",
+            "door"
+          ]
+        },
+        {
+          "text": "Your father was a good man, Door, and my friend. Who had them killed? asks Door. The angel does not know."
         }
       ],
       "conversation": {
@@ -4096,21 +4286,14 @@
           "next": "11.2",
           "aftermath": [
             {
-              "text": "That can happen.",
-              "still": "nw-11.1-hall",
-              "cast": [
-                "aurie",
-                "door",
-                "islington"
-              ]
+              "text": "That can happen, says the angel. Aurie looks into eyes as old as stardust, and believes it."
             },
             {
-              "text": "She gives Door a black Beast statuette to bring her safely back, and asks for the key the Black Friars keep. Door pockets it: my father had one of these.",
+              "text": "A black Beast statuette for Door, to bring her safely back. And a task: bring me the key the Black Friars keep.",
               "still": "nw-11.1-hall",
               "cast": [
-                "aurie",
-                "door",
-                "islington"
+                "islington",
+                "door"
               ]
             }
           ]
@@ -4130,12 +4313,14 @@
           "next": "11.2",
           "aftermath": [
             {
-              "text": "She gives Door a black Beast statuette to bring her safely back, and asks for the key the Black Friars keep. Door pockets it: my father had one of these.",
+              "text": "The angel smiles. Then help her you shall."
+            },
+            {
+              "text": "A black Beast statuette for Door, to bring her safely back. And a task: bring me the key the Black Friars keep.",
               "still": "nw-11.1-hall",
               "cast": [
-                "aurie",
-                "door",
-                "islington"
+                "islington",
+                "door"
               ]
             }
           ]
@@ -4152,25 +4337,26 @@
           "next": "11.2",
           "aftermath": [
             {
-              "text": "She tells of the waves, and of a first city that sank.",
+              "text": "London Below is the second city I have cared for, it says. The first sank beneath the waves.",
               "still": "nw-11.1-atlantis",
               "cast": [
                 "islington"
               ]
             },
             {
-              "text": "She gives Door a black Beast statuette to bring her safely back, and asks for the key the Black Friars keep. Door pockets it: my father had one of these.",
+              "text": "A black Beast statuette for Door, to bring her safely back. And a task: bring me the key the Black Friars keep.",
               "still": "nw-11.1-hall",
               "cast": [
-                "aurie",
-                "door",
-                "islington"
+                "islington",
+                "door"
               ]
             }
           ]
         }
       ],
-      "source": "story map 5.5 · novel ch. 9 to 10, pp. 146 to 151"
+      "source": "story map 5.5 · novel ch. 9 to 10, pp. 146 to 151",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "11.2": {
       "id": "11.2",
@@ -4179,7 +4365,18 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "Dawn. They wake on the gallery floor beneath the Angelus, the party long over. Outside, the museum's stone steps run down to Great Russell Street, and the wine is still in them.",
+          "text": "Dawn. They wake beneath the Angelus, the party long over. Door turns the black statuette over: my father had one of these.",
+          "still": "nw-11.2-wake",
+          "cast": [
+            "aurie",
+            "door"
+          ]
+        },
+        {
+          "text": "The Black Friars? Aurie asks. People, says Door, and pockets it."
+        },
+        {
+          "text": "Outside, the museum's stone steps run down to Great Russell Street, and the wine is still in them.",
           "still": "nw-11.2-steps",
           "cast": [
             "aurie",
@@ -4199,12 +4396,21 @@
           "next": "11.3",
           "aftermath": [
             {
-              "text": "Aurie soft-shoes down the steps; Door giggles, joins in, dances better, and they tumble at the bottom laughing. Hunter, at the station: they are very drunk.",
+              "text": "Aurie soft-shoes down the steps; Door giggles, joins in, dances better, and they tumble together at the bottom. Door pulls away first.",
+              "still": "nw-11.2-tumble",
               "cast": [
                 "aurie",
                 "door"
-              ],
-              "still": "nw-11.2-tumble"
+              ]
+            },
+            {
+              "text": "Hunter is exactly where they left her, arms folded. You have been gone eight hours. Door giggles, and folds up asleep.",
+              "still": "nw-11.2-hunter",
+              "cast": [
+                "hunter",
+                "door",
+                "aurie"
+              ]
             }
           ]
         },
@@ -4215,17 +4421,23 @@
           "next": "11.3",
           "aftermath": [
             {
-              "text": "Dignity lasts eleven steps. Hunter, at the station: they are very drunk.",
-              "still": "nw-11.2-steps",
+              "text": "Dignity lasts eleven steps."
+            },
+            {
+              "text": "Hunter is exactly where they left her, arms folded. You have been gone eight hours. Door giggles, and folds up asleep.",
+              "still": "nw-11.2-hunter",
               "cast": [
-                "aurie",
-                "door"
+                "hunter",
+                "door",
+                "aurie"
               ]
             }
           ]
         }
       ],
-      "source": "story map 5.6 · novel ch. 10, pp. 151 to 157"
+      "source": "story map 5.6 · novel ch. 10, pp. 151 to 157",
+      "music": "door",
+      "ambience": "park"
     },
     "11.3": {
       "id": "11.3",
@@ -4234,7 +4446,14 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "In a cellar of drips and rustling maggots the marquis holds a hammer over a stolen T'ang figurine and buys three answers. Why not kill Door? She's the only one who can open the door. Why protect her? Her father saved his life.",
+          "text": "The marquis walks into the gentlemen's cellar, sweeps the razor blades off a chair, sits, and waits. Hello, boys.",
+          "still": "nw-11.3-enter",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "He holds a hammer over a stolen T'ang horse. Three answers, or it's dust.",
           "still": "nw-11.3-hammer",
           "cast": [
             "marquis",
@@ -4243,10 +4462,13 @@
           ]
         },
         {
-          "text": "Croup asks why the Upworlder travels with her. Sentimentality, says the marquis, and wonders whether that is the whole truth."
+          "text": "Why not kill the girl? She's the only one who can open the door. Why does he protect her? Her father saved his life."
         },
         {
-          "text": "Croup takes the figurine, grins far too wide, and bites its head off; china dust whitens his chin as he chews.",
+          "text": "And the Upworlder? Sentimentality, says the marquis, and wonders, as he says it, whether that is the whole truth."
+        },
+        {
+          "text": "Croup takes the figurine, grins far too wide, and bites its head off.",
           "clip": "nw-11.3-figurine-v",
           "cast": [
             "croup",
@@ -4254,16 +4476,24 @@
           ]
         },
         {
-          "text": "Thirty-five minutes later, on tunnel steps past Marble Arch, Vandemar sits picking his nails with a knife. Funny is not the same as harmless. A knife hilt to the temple.",
+          "text": "He promised an hour's start. After six minutes he sends Vandemar."
+        },
+        {
+          "text": "Thirty-five minutes later, on tunnel steps past Marble Arch, Vandemar sits picking his nails. Is it an hour yet?",
           "still": "nw-11.3-marble-arch",
           "cast": [
             "marquis",
             "vandemar"
           ]
+        },
+        {
+          "text": "A knife hilt to the temple. They drag the marquis back down into the dark."
         }
       ],
       "next": "12.1",
-      "source": "story map c10 · novel pp. 147 to 158"
+      "source": "story map c10 · novel pp. 147 to 158",
+      "music": "gentlemen",
+      "ambience": "cellar"
     },
     "12.1": {
       "id": "12.1",

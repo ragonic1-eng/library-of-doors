@@ -161,12 +161,15 @@ PL = {
  "earls-library": place("The earl's library of lost things",
    "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
    "Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf."),
+ "museum-steps": place("The British Museum's front and steps",
+   "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+   "The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base."),
  "penthouse": place("The penthouse",
    "Aurie's new penthouse flat on a Saturday morning: floor-to-ceiling windows over London, packing cases half emptied.",
    "The ceiling about 3 m; packing cases knee-high."),
 }
 import glob, re, shutil
-NEW_PLACES = set()  # owner approved batch C places (B, B) 2026-10-25
+NEW_PLACES = {"museum-steps"}  # batch D, awaiting the owner (2026-10-25); batch C places approved (B, B)
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:
