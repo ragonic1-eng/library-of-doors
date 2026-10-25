@@ -65,6 +65,13 @@ for (const [id, sh] of Object.entries(shots)) {
   }
   const kf = sh.keyframe ?? "", mo = sh.motion ?? "", all = `${kf}\n${mo}`;
   for (const f of ["keyframe", ...(moving ? ["motion"] : []), "location", "source"]) if (!sh[f]) fail(id, `missing ${f}`);
+  // Staging (owner, 2026-10-25): every shot says its camera, and where each person stands relative to the others,
+  // so the same scene keeps the same blocking from picture to picture and the builder is not left to guess.
+  // Required once a batch is rebuilt to Sandman density (book.dense); older batches get it at their rebuild.
+  const st = sh.staging ?? "";
+  const built = (book.dense ?? []).includes("AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number((sh.scene ?? "0").split(".")[0]) || 0, 23)]);
+  if (built && !/\b(wide|medium|close-up|close shot|two-shot|over[- ]the[- ]shoulder|POV|establishing)\b/i.test(st)) fail(id, "staging must name the camera (wide / medium / close-up / two-shot / over-the-shoulder / POV) and its angle");
+  if (built && (sh.cast ?? []).length >= 2 && !/\b(left|right|centre|center|beside|behind|across|facing|between|foreground|background|in front|next to|opposite|side-on|beyond|over)\b/i.test(st)) fail(id, "staging must say where each person is relative to the others (left/right, foreground/background, facing whom)");
   if (sh.source && !/lines?\s*\d+/i.test(sh.source) && !/bridge|added|dead end|ending/i.test(sh.source)) fail(id, "source must name the novel lines it is checked against");
   if ((sh.seconds ?? 5) > 10) fail(id, "longer than 10 seconds");
   const want = new Set(beat.cast), got = new Set(sh.cast ?? []);

@@ -384,6 +384,9 @@
               "cast": [
                 "oldwoman"
               ]
+            },
+            {
+              "text": "In the morning she takes the train south to London, feeling like death."
             }
           ]
         },
@@ -399,6 +402,9 @@
               "cast": [
                 "aurie"
               ]
+            },
+            {
+              "text": "In the morning she takes the train south to London, feeling like death."
             }
           ]
         }
@@ -453,6 +459,14 @@
         },
         {
           "text": "A rat crosses the tunnel. Mr Vandemar's knife pins it, thirty feet away.",
+          "clip": "nw-1.1-throw-v",
+          "cast": [
+            "croup",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "He eats it head first. Mr Croup slaps it from his hand: people to damage, Mr Vandemar.",
           "clip": "nw-1.1-rat-v",
           "cast": [
             "croup",
@@ -460,10 +474,15 @@
           ]
         },
         {
-          "text": "He eats it head first. Mr Croup slaps it from his hand: people to damage, Mr Vandemar."
+          "text": "Far ahead, their canary has followed her scent to the burrow where she sleeps.",
+          "clip": "nw-1.1-grab-v",
+          "cast": [
+            "door",
+            "ross"
+          ]
         },
         {
-          "text": "Ross finds her. He tears the rags off her, and his knife catches her arm.",
+          "text": "He pulls the rags off her and stabs at her heart. She rolls; the blade catches her arm.",
           "still": "nw-1.1-ross-tear",
           "cast": [
             "door",
@@ -506,17 +525,23 @@
           "text": "Friday, half past six, an office off the Strand. The Wandsworth report is late.",
           "still": "nw-1.2-office",
           "cast": [
-            "aurie"
+            "aurie",
+            "jessica"
           ],
           "ambience": "office"
         },
         {
-          "text": "A yellow Post-it on Jessica's photo says: tonight. Dinner with her boss. Aurie forgot.",
-          "still": "nw-1.2-postit",
-          "cast": []
+          "text": "Gary from the next desk picks up one of her little Eeyore toys: going anywhere nice tonight?"
         },
         {
-          "text": "She runs.",
+          "text": "A yellow Post-it on Jessica's photo says: tonight. Dinner with her boss. Aurie forgot.",
+          "still": "nw-1.2-postit",
+          "cast": [
+            "jessica"
+          ]
+        },
+        {
+          "text": "She runs home to change, drops her keys on the hall table so as not to forget them, and runs out again.",
           "clip": "nw-1.2-run-v",
           "cast": [
             "aurie"
@@ -706,8 +731,7 @@
           "text": "She wakes on the sofa, gasping. The girl is asleep in her bed.",
           "still": "nw-2.1-wake",
           "cast": [
-            "aurie",
-            "door"
+            "aurie"
           ]
         },
         {
@@ -805,19 +829,6 @@
         },
         {
           "text": "Mr Croup, small and orange-haired, smiles a fraction late. Mr Vandemar, huge, says nothing."
-        },
-        {
-          "text": "Vandemar sniffs, and walks straight to the bathroom. It is spotlessly empty.",
-          "clip": "nw-2.2-bathroom-v",
-          "cast": [
-            "vandemar"
-          ]
-        },
-        {
-          "text": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
-          "if": [
-            "sandman:ALEX_CURSED"
-          ]
         }
       ],
       "conversation": {
@@ -848,10 +859,34 @@
           "next": "2.3",
           "aftermath": [
             {
+              "text": "Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty.",
+              "clip": "nw-2.2-bathroom-v",
+              "cast": [
+                "vandemar"
+              ]
+            },
+            {
+              "text": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
+              "if": [
+                "sandman:ALEX_CURSED"
+              ]
+            },
+            {
               "text": "They thank her for her time, and leave."
             },
             {
-              "text": "Jessica's message on the machine ends the engagement."
+              "text": "The phone rings once and dies in her hand: the cord hangs in two pieces. From the answering machine, Jessica's voice.",
+              "still": "nw-2.2-machine",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "You embarrassed me very deeply last night, Aurie. Our engagement is at an end. I shan't be returning the ring. Bye."
+            },
+            {
+              "text": "Friday's dinner. The girl on the pavement. Aurie puts the dead receiver down very carefully."
             },
             {
               "text": "The girl is in the kitchen, making tea. I'm Door, she says.",
@@ -874,10 +909,34 @@
           "next": "2.3",
           "aftermath": [
             {
-              "text": "Croup cuts the phone line anyway, smiling, and they leave."
+              "text": "Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty.",
+              "clip": "nw-2.2-bathroom-v",
+              "cast": [
+                "vandemar"
+              ]
             },
             {
-              "text": "Jessica's message on the machine ends the engagement."
+              "text": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
+              "if": [
+                "sandman:ALEX_CURSED"
+              ]
+            },
+            {
+              "text": "They thank her for her time, smiling, and leave."
+            },
+            {
+              "text": "The phone rings once and dies in her hand: the cord hangs in two pieces. From the answering machine, Jessica's voice.",
+              "still": "nw-2.2-machine",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "You embarrassed me very deeply last night, Aurie. Our engagement is at an end. I shan't be returning the ring. Bye."
+            },
+            {
+              "text": "Friday's dinner. The girl on the pavement. Aurie puts the dead receiver down very carefully."
             },
             {
               "text": "The girl is in the kitchen, making tea. I'm Door, she says.",
@@ -908,10 +967,34 @@
           "next": "2.3",
           "aftermath": [
             {
+              "text": "Vandemar walks straight to the bathroom. It is spotlessly empty.",
+              "clip": "nw-2.2-bathroom-v",
+              "cast": [
+                "vandemar"
+              ]
+            },
+            {
+              "text": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
+              "if": [
+                "sandman:ALEX_CURSED"
+              ]
+            },
+            {
               "text": "They find nothing, and leave."
             },
             {
-              "text": "Jessica's message on the machine ends the engagement."
+              "text": "The phone rings once and dies in her hand: the cord hangs in two pieces. From the answering machine, Jessica's voice.",
+              "still": "nw-2.2-machine",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "You embarrassed me very deeply last night, Aurie. Our engagement is at an end. I shan't be returning the ring. Bye."
+            },
+            {
+              "text": "Friday's dinner. The girl on the pavement. Aurie puts the dead receiver down very carefully."
             },
             {
               "text": "The girl is simply there in the kitchen, making tea. She does not look at Aurie for a long time. I'm Door.",
@@ -1020,6 +1103,19 @@
       "pov": "3P",
       "fx": "mist",
       "beats": [
+        {
+          "card": "Sunday"
+        },
+        {
+          "text": "Sunday. Jessica's machine is off; so is her mobile. Aurie plays the message again and again, waiting for warmth in it. There is none.",
+          "still": "nw-3.1-sunday",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "What is real is the note in the girl's hand: find the marquis de Carabas. Orme Passage, after dark. Turn three times."
+        },
         {
           "text": "Orme Passage: an alley that should not exist, under one gas jet.",
           "still": "nw-3.1-alley",
@@ -1299,7 +1395,20 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Monday morning. The Tube is packed.",
+          "card": "Monday"
+        },
+        {
+          "text": "Monday. The flat is quiet and nobody's but hers. She puts on the suit and goes to work, because that is what Mondays are for.",
+          "still": "nw-4.1-morning",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A taxi slides past her raised hand. Then another. At the station her coins fall straight through the ticket machine."
+        },
+        {
+          "text": "The Tube is packed.",
           "still": "nw-4.1-platform",
           "cast": [
             "aurie"
@@ -1323,9 +1432,6 @@
           "text": "Nobody looks."
         },
         {
-          "text": "Taxis glide past her raised hand. Coins fall straight through the ticket machine."
-        },
-        {
           "text": "At the office, two men are carrying her desk away.",
           "still": "nw-4.1-office",
           "cast": [
@@ -1334,6 +1440,17 @@
         },
         {
           "text": "Sylvia from accounts asks politely: and you are?"
+        },
+        {
+          "text": "Gary looks round as if he heard something. She slams a hand on his phone. He smiles up: I'm Gary Perunu. Can I help?",
+          "still": "nw-4.1-gary",
+          "cast": [
+            "aurie",
+            "gary"
+          ]
+        },
+        {
+          "text": "Not a joke, then. Nobody is playing."
         },
         {
           "text": "Only one man in London looks straight at her: Hob Gadling, in the window of the White Horse.",
@@ -1389,6 +1506,9 @@
                 "aurie",
                 "jessica"
               ]
+            },
+            {
+              "text": "Mayhew, she says to the closing doors. Whatever this is, it is real."
             }
           ]
         },
@@ -1409,6 +1529,9 @@
                 "aurie",
                 "jessica"
               ]
+            },
+            {
+              "text": "Mayhew, she says to the closing doors. Whatever this is, it is real."
             }
           ]
         }
@@ -1439,11 +1562,14 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Home. Strangers are walking through her flat.",
+          "text": "Home. Her key still turns. Inside, an estate agent is showing a couple round her flat: her books, her mugs, her coat on the hook.",
           "still": "nw-4.2-agent",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "The last tenant? Gone, says the agent. Just gone, apparently. People do."
         },
         {
           "text": "She hides in the bath, absurdly, and listens.",
@@ -1452,6 +1578,9 @@
         },
         {
           "text": "The woman runs a finger along the sink. We'll take it."
+        },
+        {
+          "text": "Since Saturday, she thinks, in the bath. Since the girl walked out of here, nobody in London has seen me."
         },
         {
           "text": "When they have gone, the phone rings.",
@@ -1703,7 +1832,7 @@
           ]
         },
         {
-          "text": "Near dawn a rat sits watching her, then leads her to the same basement door.",
+          "text": "Near dawn a rat sits watching her, then leads her to a basement door.",
           "still": "nw-4.5-rat",
           "cast": [
             "aurie",
@@ -2015,6 +2144,9 @@
           ]
         },
         {
+          "text": "Croup and Vandemar are only hands, the marquis says. Somebody's head ordered this, and it wants her dead."
+        },
+        {
           "text": "He snaps open Lord Portico's gold watch. He's not using it any more.",
           "still": "nw-5.4-watch",
           "cast": [
@@ -2319,7 +2451,7 @@
         "canon": [
           "Hunter never lies; she withholds.",
           "The dark took Anaesthesia; nobody comes back from Night's Bridge once it takes them.",
-          "Hunter is bodyguard to the Lady Door and is on her way to the market; she will not let Aurie throw her life away on the bridge."
+          "Hunter is a stranger on her way to the market; she gives no name, and she will not let Aurie throw her life away on the bridge."
         ],
         "opening": "The bridge takes its toll. It always has.",
         "exits": {
@@ -2409,7 +2541,7 @@
       "choices": [
         {
           "id": "7.1.A",
-          "text": "Aunt Maude's handkerchief.",
+          "text": "My handkerchief. Aunt Maude gave it to me.",
           "effects": {
             "flags": {
               "OLD_BAILEY_FRIEND": true
@@ -2601,6 +2733,9 @@
             "hunter",
             "varney"
           ]
+        },
+        {
+          "text": "Door hires her on the spot: can you stop people from killing me? Hunter can."
         },
         {
           "text": "Varney staggers up, snatches the crowbar and hurls it at Hunter's head; she simply reaches out a hand and catches it.",
@@ -2833,17 +2968,6 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Hunter: there are shepherds in Shepherd's Bush; pray you never meet them. In the Bank tunnel the busker Lear can see them; the marquis buys his train schedule with a pennywhistle reel that sets passers-by tossing coins onto Lear's coat.",
-          "still": "nw-9.1-lear",
-          "cast": [
-            "aurie",
-            "hunter",
-            "door",
-            "marquis",
-            "lear"
-          ]
-        },
-        {
           "text": "He taps Angel on the Tube map: Islington. Aurie has heard enough about angels.",
           "still": "nw-9.1-map",
           "cast": [
@@ -2861,7 +2985,23 @@
               "faith": -1
             }
           },
-          "next": "9.2"
+          "next": "9.2",
+          "aftermath": [
+            {
+              "text": "Hunter: there are shepherds in Shepherd's Bush; pray you never meet them."
+            },
+            {
+              "text": "In the Bank tunnel the marquis buys the blind busker Lear's train schedule with a pennywhistle reel that sets passers-by tossing coins onto Lear's coat.",
+              "still": "nw-9.1-lear",
+              "cast": [
+                "aurie",
+                "hunter",
+                "door",
+                "marquis",
+                "lear"
+              ]
+            }
+          ]
         },
         {
           "id": "9.1.B",
@@ -2871,7 +3011,20 @@
               "faith": 1
             }
           },
-          "next": "9.2"
+          "next": "9.2",
+          "aftermath": [
+            {
+              "text": "In the Bank tunnel the marquis buys the blind busker Lear's train schedule with a pennywhistle reel that sets passers-by tossing coins onto Lear's coat.",
+              "still": "nw-9.1-lear",
+              "cast": [
+                "aurie",
+                "hunter",
+                "door",
+                "marquis",
+                "lear"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 4.1 · novel ch. 6, pp. 101 to 105"
@@ -2985,15 +3138,12 @@
           ]
         },
         {
-          "text": "The earl surges up, his head brushing the roof. De Carabas cost him a dozen men and an eye in the retreat from White City. Two ancient guards level crossbows at the marquis.",
+          "text": "The earl surges up, his head brushing the roof, his one eye fixed on the marquis. Two ancient guards level crossbows.",
           "still": "nw-9.4-seized",
           "cast": [
             "earl",
             "marquis"
           ]
-        },
-        {
-          "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
         }
       ],
       "conversation": {
@@ -3017,7 +3167,12 @@
           "id": "9.4.A",
           "text": "Say nothing. Let Door handle it.",
           "effects": {},
-          "next": "9.5"
+          "next": "9.5",
+          "aftermath": [
+            {
+              "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
+            }
+          ]
         },
         {
           "id": "9.4.B",
@@ -3030,7 +3185,12 @@
               "MARQUIS_TRUST": 1
             }
           },
-          "next": "9.5"
+          "next": "9.5",
+          "aftermath": [
+            {
+              "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
+            }
+          ]
         },
         {
           "id": "9.4.C",
@@ -3041,7 +3201,12 @@
               "DOOR_BOND": -1
             }
           },
-          "next": "9.5"
+          "next": "9.5",
+          "aftermath": [
+            {
+              "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
+            }
+          ]
         }
       ],
       "source": "story map 4.3 · novel ch. 6 to 7, pp. 110 to 118"
@@ -4131,7 +4296,7 @@
           ]
         },
         {
-          "text": "Gary tosses her the purple-haired troll from her old desk; it falls through her hands. She crawls after it through the crowd; someone stamps on her fingers; an old woman's foot knocks it into the gap. It lies by the third rail.",
+          "text": "Gary tosses her the little Eeyore toy from her old desk; it falls through her hands. She crawls after it through the crowd; someone stamps on her fingers; an old woman's foot knocks it into the gap. It lies by the third rail.",
           "still": "nw-14.1-troll",
           "cast": [
             "aurie",
@@ -4195,12 +4360,12 @@
         "canon": [
           "The other Aurie insists she has had a breakdown and has been wandering; she is persuasive.",
           "The train that comes carries the lost from the wall of faces.",
-          "Climbing down after the troll is the end."
+          "Climbing down after the Eeyore toy is the end."
         ],
-        "opening": "You had a breakdown, love. You've been sleeping rough. Come on. Come home.",
+        "opening": "Leave it, love. It's only a toy. You had a breakdown; you've been sleeping rough. Come on. Come home.",
         "exits": {
           "14.1.A": "Aurie holds on and steps onto the train when the doors open.",
-          "14.1.B": "Aurie climbs down onto the track after the troll."
+          "14.1.B": "Aurie climbs down onto the track after the Eeyore toy."
         },
         "loop": "other-aurie-14.1"
       },
@@ -4222,7 +4387,7 @@
         },
         {
           "id": "14.1.B",
-          "text": "Climb down for the troll.",
+          "text": "Climb down for the Eeyore toy.",
           "effects": {},
           "next": "14.2"
         }
@@ -4341,7 +4506,7 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "Ochre paintings of mammoths, then lorries and cats. Door ties the key on a string. Hunter lifts a boy painter's switchblade; the next market is Belfast, tonight.",
+          "text": "Ochre paintings of mammoths, then lorries and cats. Hunter lifts a boy painter's switchblade; the next market is Belfast, tonight.",
           "still": "nw-15.1-caves",
           "cast": [
             "aurie",
@@ -4350,10 +4515,19 @@
           ]
         },
         {
-          "text": "On the wall, still wet, a fresh and unflattering painting of the three of them."
+          "text": "Door ties the key on a string around her neck.",
+          "unless": [
+            "KEY_TAKEN"
+          ]
         },
         {
-          "text": "A very pale woman in thin white linen, eyes the colour of foxgloves, asks the same, and looks at Aurie as she says she'll see her there.",
+          "text": "Aurie ties the key on a string around her neck.",
+          "if": [
+            "KEY_TAKEN"
+          ]
+        },
+        {
+          "text": "A very pale woman in thin white linen, eyes the colour of foxgloves, asks when the next market is, and looks at Aurie as she says she'll see her there.",
           "if": [
             "LAMIA_NOTICED"
           ],
@@ -4364,7 +4538,7 @@
           ]
         },
         {
-          "text": "A very pale woman in thin white linen, eyes the colour of foxgloves, asks the same, and looks at Door as she says she'll see them there.",
+          "text": "A very pale woman in thin white linen, eyes the colour of foxgloves, asks when the next market is, and looks at Door as she says she'll see them there.",
           "unless": [
             "LAMIA_NOTICED"
           ],
@@ -4373,6 +4547,9 @@
             "door",
             "lamia"
           ]
+        },
+        {
+          "text": "On the wall, still wet, a fresh and unflattering painting of the three of them."
         }
       ],
       "choices": [
@@ -5126,7 +5303,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Croup takes the Beast token from Door and they lead her away. Then Croup tosses Hunter her payment in a fishing-rod bag: a five-foot spear, a curved bronze blade, little faces carved on a verdigris haft. She loves it on sight. I have bigger game to kill. The marquis, alive, with a crossbow: tell her, Hunter.",
+          "text": "Croup tosses Hunter her payment in a fishing-rod bag: a five-foot spear, a curved bronze blade, little faces carved on a verdigris haft. She loves it on sight. Croup takes the Beast token from Door and they lead her away. I have bigger game to kill. The marquis, alive, with a crossbow: tell her, Hunter.",
           "still": "nw-17.3-spear",
           "cast": [
             "aurie",
@@ -5246,7 +5423,7 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Alone, she hears Door's distant shout: hey! Beast! Here! She runs after them.",
+          "text": "Alone, she hears a distant shout echo through the tunnels. She runs after it.",
           "still": "nw-18.2-alone",
           "cast": [
             "aurie"
@@ -5750,10 +5927,7 @@
           ]
         },
         {
-          "text": "Key, door and opener, the angel explains, must be the three. Portico laughed at it, so it had him killed. Lucifer was an idiot. And then, mildly: not all of you, of course."
-        },
-        {
-          "text": "Atlantis drowning, four million voices; Islington waking and calling Croup through the rock pool.",
+          "text": "Lucifer was an idiot, she says. Atlantis drowning, four million voices; Islington waking and calling Croup through the rock pool.",
           "cast": [
             "islington"
           ],
@@ -5765,6 +5939,9 @@
           "cast": [
             "islington"
           ]
+        },
+        {
+          "text": "Key, door and opener, the angel explains, must be the three. Portico laughed at it, so it had him killed. Then, mildly: not all of you, of course."
         },
         {
           "text": "Vandemar recites Portico's real words in his voice: Door, child, fear Islington. A blade under Aurie's ear.",
@@ -6088,7 +6265,7 @@
           "next": "21.1",
           "aftermath": [
             {
-              "text": "She slams the true door on the struggle. Islington stays imprisoned; Croup and Vandemar walk out unpaid.",
+              "text": "She slams the true door on the struggle. Islington stays imprisoned.",
               "still": "nw-20.6-shut",
               "cast": [
                 "aurie",
@@ -6172,6 +6349,22 @@
             "door",
             "marquis",
             "abbot"
+          ],
+          "unless": [
+            "LATE"
+          ]
+        },
+        {
+          "text": "Aurie wakes in a grey robe. Door in a robe far too big, reading Mansfield Park; the marquis wheeled in like a swashbuckler. Hunter? There was no body.",
+          "still": "nw-21.1-robe",
+          "cast": [
+            "aurie",
+            "door",
+            "marquis",
+            "abbot"
+          ],
+          "if": [
+            "LATE"
           ]
         },
         {
@@ -6259,6 +6452,12 @@
       "fx": "dust",
       "beats": [
         {
+          "text": "She has said she is staying; Door sends her to be honoured all the same.",
+          "if": [
+            "KEY_RETURNED"
+          ]
+        },
+        {
           "text": "A ghost station reached from the friars' bell tower. Old Bailey waves Aurie's own handkerchief on a stick, me little flag, and gives her a black feather bound with red thread.",
           "if": [
             "OLD_BAILEY_FRIEND"
@@ -6273,12 +6472,6 @@
           "text": "The feather, Old Bailey says, came off a talking bird who works for a lady who dreams.",
           "if": [
             "sandman:MATTHEW_RAVEN"
-          ]
-        },
-        {
-          "text": "She has said she is staying; Door sends her to be honoured all the same.",
-          "if": [
-            "KEY_RETURNED"
           ]
         },
         {
@@ -6458,7 +6651,12 @@
               ],
               "clip": "nw-21.3-key-v"
             }
-          ]
+          ],
+          "requires": {
+            "notFlags": [
+              "KEY_RETURNED"
+            ]
+          }
         },
         {
           "id": "21.3.B",
@@ -6588,7 +6786,7 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "A brown rat on the bins behind Newton Mansions, cleaning its whiskers as if it owns the world. Across the road the Buchanans watch her.",
+          "text": "A brown rat on the bins behind Newton Mansions, cleaning its whiskers as if it owns the world. Across the road the couple who took her old flat watch her.",
           "still": "nw-22.2-rat",
           "cast": [
             "aurie",
@@ -6673,59 +6871,11 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Gary puts her in a taxi: this is reality; get used to it. She gets out at the next corner.",
+          "text": "Gary flags down a taxi for her: this is reality; get used to it.",
           "still": "nw-22.4-taxi",
           "cast": [
             "aurie",
             "gary"
-          ]
-        },
-        {
-          "text": "When she walks back, the feather is gone from the gutter.",
-          "unless": [
-            "KEPT_FEATHER"
-          ]
-        },
-        {
-          "text": "Ten pounds to an old woman asleep in a doorway, a once-white umbrella tied to her wrist; the faded Tube lines still show.",
-          "if": [
-            "UMBRELLA_GIVEN"
-          ],
-          "still": "nw-22.4-doorway",
-          "cast": [
-            "aurie",
-            "oldwoman"
-          ]
-        },
-        {
-          "text": "Ten pounds to an old woman asleep in a doorway, a dirty umbrella tied to her wrist.",
-          "unless": [
-            "UMBRELLA_GIVEN"
-          ],
-          "still": "nw-22.4-doorway",
-          "cast": [
-            "aurie",
-            "oldwoman"
-          ]
-        },
-        {
-          "text": "If this is all there is, she doesn't want to be sane. She draws Hunter's knife at a brick wall off Brewer Street.",
-          "still": "nw-22.4-wall",
-          "cast": [
-            "aurie"
-          ],
-          "if": [
-            "KNIFE"
-          ]
-        },
-        {
-          "text": "If this is all there is, she doesn't want to be sane. A brick wall off Brewer Street, and nothing in her hands.",
-          "unless": [
-            "KNIFE"
-          ],
-          "still": "nw-22.4-wall",
-          "cast": [
-            "aurie"
           ]
         }
       ],
@@ -6809,13 +6959,71 @@
               },
               "next": "23.2"
             }
+          ],
+          "aftermath": [
+            {
+              "text": "She gets out at the next corner, and walks back."
+            },
+            {
+              "text": "When she walks back, the feather is gone from the gutter.",
+              "unless": [
+                "KEPT_FEATHER"
+              ]
+            },
+            {
+              "text": "Ten pounds to an old woman asleep in a doorway, a once-white umbrella tied to her wrist; the faded Tube lines still show.",
+              "if": [
+                "UMBRELLA_GIVEN"
+              ],
+              "still": "nw-22.4-doorway",
+              "cast": [
+                "aurie",
+                "oldwoman"
+              ]
+            },
+            {
+              "text": "Ten pounds to an old woman asleep in a doorway, a dirty umbrella tied to her wrist.",
+              "unless": [
+                "UMBRELLA_GIVEN"
+              ],
+              "still": "nw-22.4-doorway",
+              "cast": [
+                "aurie",
+                "oldwoman"
+              ]
+            },
+            {
+              "text": "If this is all there is, she doesn't want to be sane. She draws Hunter's knife at a brick wall off Brewer Street.",
+              "still": "nw-22.4-wall",
+              "cast": [
+                "aurie"
+              ],
+              "if": [
+                "KNIFE"
+              ]
+            },
+            {
+              "text": "If this is all there is, she doesn't want to be sane. A brick wall off Brewer Street, and nothing in her hands.",
+              "unless": [
+                "KNIFE"
+              ],
+              "still": "nw-22.4-wall",
+              "cast": [
+                "aurie"
+              ]
+            }
           ]
         },
         {
           "id": "22.4.B",
           "text": "Take the next taxi home.",
           "effects": {},
-          "next": "23.4"
+          "next": "23.4",
+          "aftermath": [
+            {
+              "text": "She stays in the taxi, and lets it take her home."
+            }
+          ]
         }
       ],
       "source": "story map 8.9b · novel ch. 20, pp. 267 to 273"
@@ -6908,12 +7116,18 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "She never goes up. The next Floating Market: Aurie helping Door broker peace between baronies; Old Bailey waving his little flag.",
+          "text": "She never goes up. The next Floating Market: Aurie helping Door broker peace between baronies.",
           "clip": "nw-23.3-market-v",
           "cast": [
             "aurie",
             "door",
             "oldbailey"
+          ]
+        },
+        {
+          "text": "Old Bailey waves his little flag at her across the market.",
+          "if": [
+            "OLD_BAILEY_FRIEND"
           ]
         },
         {

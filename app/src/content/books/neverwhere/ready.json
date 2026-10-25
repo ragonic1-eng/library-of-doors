@@ -40,9 +40,8 @@
     "4.1": {
       "ready": false,
       "missing": [
-        "picture nw-4.1-tower",
-        "picture nw-4.1-lift",
-        "picture nw-4.1-jessica",
+        "picture nw-4.1-morning",
+        "picture nw-4.1-gary",
         "talking loop jessica-4.1"
       ]
     },
@@ -147,6 +146,7 @@
       "missing": [
         "picture nw-8.1-hunter",
         "narration \"A tall woman in mottled leather walks in\"",
+        "narration \"Door hires her on the spot: can you stop\"",
         "video nw-8.1-crowbar-v",
         "narration \"Varney staggers up, snatches the crowbar\"",
         "picture nw-8.1-bell",
@@ -196,10 +196,11 @@
     "9.1": {
       "ready": false,
       "missing": [
-        "picture nw-9.1-lear",
-        "narration \"Hunter: there are shepherds in Shepherd'\"",
         "picture nw-9.1-map",
-        "narration \"He taps Angel on the Tube map: Islington\""
+        "narration \"He taps Angel on the Tube map: Islington\"",
+        "narration \"Hunter: there are shepherds in Shepherd'\"",
+        "picture nw-9.1-lear",
+        "narration \"In the Bank tunnel the marquis buys the \""
       ]
     },
     "9.2": {
@@ -406,7 +407,7 @@
         "picture nw-14.1-window",
         "narration \"In the train window she sees herself: fi\"",
         "picture nw-14.1-troll",
-        "narration \"Gary tosses her the purple-haired troll \"",
+        "narration \"Gary tosses her the little Eeyore toy fr\"",
         "picture nw-14.1-bead",
         "narration \"Her hand finds the bead, and she hears A\"",
         "picture nw-14.1-dark",
@@ -441,9 +442,11 @@
       "missing": [
         "picture nw-15.1-caves",
         "narration \"Ochre paintings of mammoths, then lorrie\"",
-        "narration \"On the wall, still wet, a fresh and unfl\"",
+        "narration \"Door ties the key on a string around her\"",
+        "narration \"Aurie ties the key on a string around he\"",
         "picture nw-15.1-lamia",
         "narration \"A very pale woman in thin white linen, e\"",
+        "narration \"On the wall, still wet, a fresh and unfl\"",
         "narration \"Door: he won't let us down.\""
       ]
     },
@@ -561,7 +564,7 @@
       "ready": false,
       "missing": [
         "picture nw-17.3-spear",
-        "narration \"Croup takes the Beast token from Door an\"",
+        "narration \"Croup tosses Hunter her payment in a fis\"",
         "narration \"Hunter, at crossbow point: Islington.\"",
         "narration \"The marquis: death is so final. He bring\""
       ]
@@ -579,7 +582,7 @@
       "ready": false,
       "missing": [
         "picture nw-18.2-alone",
-        "narration \"Alone, she hears Door's distant shout: h\""
+        "narration \"Alone, she hears a distant shout echo th\""
       ]
     },
     "18.3": {
@@ -674,11 +677,11 @@
         "narration \"Door chained spread-eagled, a bruise on \"",
         "picture nw-20.3-finger",
         "narration \"Croup's fist; then Vandemar bends back h\"",
-        "narration \"Key, door and opener, the angel explains\"",
         "picture nw-20.3-atlantis",
-        "narration \"Atlantis drowning, four million voices; \"",
+        "narration \"Lucifer was an idiot, she says. Atlantis\"",
         "video nw-20.3-scream-v",
         "narration \"They deserved it, she screams, and for o\"",
+        "narration \"Key, door and opener, the angel explains\"",
         "picture nw-20.3-blade",
         "narration \"Vandemar recites Portico's real words in\"",
         "narration \"You asked nothing for yourself, she says\"",
@@ -736,6 +739,7 @@
         "narration \"In the labyrinth, a towering woman in wh\"",
         "picture nw-21.1-robe",
         "narration \"Aurie wakes in a grey robe, finger splin\"",
+        "narration \"Aurie wakes in a grey robe. Door in a ro\"",
         "narration \"You are the Warrior, the abbot says.\"",
         "picture nw-21.1-key",
         "narration \"She slipped the real key into Aurie's po\"",
@@ -746,10 +750,10 @@
     "21.2": {
       "ready": false,
       "missing": [
+        "narration \"She has said she is staying; Door sends \"",
         "picture nw-21.2-flag",
         "narration \"A ghost station reached from the friars'\"",
         "narration \"The feather, Old Bailey says, came off a\"",
-        "narration \"She has said she is staying; Door sends \"",
         "picture nw-21.2-feather",
         "picture nw-21.2-knighted",
         "narration \"The earl's train, a ragged fanfare: thou\"",
@@ -808,12 +812,14 @@
       "ready": false,
       "missing": [
         "picture nw-22.4-taxi",
-        "narration \"Gary puts her in a taxi: this is reality\"",
+        "narration \"Gary flags down a taxi for her: this is \"",
+        "narration \"She gets out at the next corner, and wal\"",
         "narration \"When she walks back, the feather is gone\"",
         "picture nw-22.4-doorway",
         "narration \"Ten pounds to an old woman asleep in a d\"",
         "picture nw-22.4-wall",
         "narration \"If this is all there is, she doesn't wan\"",
+        "narration \"She stays in the taxi, and lets it take \"",
         "talking loop gary-22.4"
       ]
     },
@@ -842,6 +848,7 @@
       "missing": [
         "video nw-23.3-market-v",
         "narration \"She never goes up. The next Floating Mar\"",
+        "narration \"Old Bailey waves his little flag at her \"",
         "picture nw-23.3-girl",
         "narration \"At the edge of the crowd, a rat-speaker \"",
         "picture nw-23.3-gate",

@@ -206,6 +206,7 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
       prompt: () => `Reference images, in order: ${guide}.
 ${locks}
 Scene${sh.kind === "loop" ? " (the first frame of a talking loop)" : sh.kind === "clip" ? " (the first frame of a video clip)" : ""}: ${sh.keyframe}
+${sh.staging ? `Staging: ${sh.staging}` : ""}
 Location: ${sh.location}
 ${sh.scale}
 All people must match their reference images exactly: same faces, hair, costumes and builds; never give one person another person's face.${aurie || dream ? " Aurie's face is the real woman of the photographs, a little slimmer in the face as in her sheet, instantly recognisable." : ""}

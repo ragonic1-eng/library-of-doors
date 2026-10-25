@@ -155,7 +155,9 @@
     "wants": "His court's honour kept; an opener's favour.",
     "knows": [],
     "secrets": [],
-    "redLines": []
+    "redLines": [],
+    "ttsVoice": "ballad",
+    "voiceDirection": "An old man's booming, warm British voice, forgetful and kindly, with a soldier's danger under it."
   },
   "jessica": {
     "name": "Jessica Bartram",
@@ -187,7 +189,8 @@
     "wants": "The key the Black Friars keep.",
     "knows": [],
     "secrets": [],
-    "redLines": []
+    "redLines": [],
+    "ttsVoice": "shimmer"
   },
   "hunter": {
     "name": "Hunter",
@@ -218,7 +221,9 @@
     "wants": "The key kept from the unworthy.",
     "knows": [],
     "secrets": [],
-    "redLines": []
+    "redLines": [],
+    "ttsVoice": "echo",
+    "voiceDirection": "An old man's deep, melodious, unhurried voice, blind and serene, every word weighed."
   },
   "other-aurie": {
     "name": "The other Aurie",
@@ -227,7 +232,9 @@
     "wants": "Her to give up.",
     "knows": [],
     "secrets": [],
-    "redLines": []
+    "redLines": [],
+    "ttsVoice": "coral",
+    "voiceDirection": "A woman's calm, reasonable, concerned voice, gently certain she is talking someone down from a breakdown."
   },
   "lamia": {
     "name": "Lamia",
@@ -236,7 +243,9 @@
     "wants": "Aurie's warmth, as payment.",
     "knows": [],
     "secrets": [],
-    "redLines": []
+    "redLines": [],
+    "ttsVoice": "sage",
+    "voiceDirection": "A young woman's soft, amused, very cold voice, a whisper with frost on it."
   },
   "gary": {
     "name": "Gary",
@@ -245,7 +254,9 @@
     "wants": "His friend back to normal.",
     "knows": [],
     "secrets": [],
-    "redLines": []
+    "redLines": [],
+    "ttsVoice": "fable",
+    "voiceDirection": "A young British man's kind, worried voice, out of his depth and trying to sound sensible."
   },
   "lucienne": {
     "name": "Lucienne",

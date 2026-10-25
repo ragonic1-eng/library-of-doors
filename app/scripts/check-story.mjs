@@ -78,6 +78,8 @@ for (const dir of readdirSync(BOOKS)) {
   const S = book.scenes;
   for (const [id, card] of Object.entries(cards)) {
     if (!card || typeof card !== "object") continue;
+    // No voice at all falls back to the default woman's voice: every card needs its own, or one per speaker.
+    if (!card.ttsVoice && !(card.speakers && Object.values(card.speakers).every((sp) => sp?.ttsVoice))) err(`${book.id} card ${id}: no ttsVoice (it would speak in the default woman's voice)`);
     checkVoice(`${book.id} card ${id}`, card.ttsVoice, card.voiceDirection);
     for (const [label, sp] of Object.entries(card.speakers ?? {})) checkVoice(`${book.id} card ${id} ${label}`, sp?.ttsVoice, sp?.voiceDirection);
   }

@@ -24,7 +24,9 @@ const DELIVERY: Record<string, string> = {
  */
 export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
   const card = getCharacter(bookId, character);
-  const part = speaker ? card?.speakers?.[speaker] : undefined;
+  // A line the model forgot to label ("Mr Vandemar, she means to…") is the first speaker's, never the default woman's
+  // voice (owner, 2026-10-25: Mr Croup spoke as a woman).
+  const part = card?.speakers ? (speaker && card.speakers[speaker]) || Object.values(card.speakers)[0] : undefined;
   const voice = part?.ttsVoice ?? process.env[`TTS_VOICE_${character}`] ?? card?.ttsVoice ?? "marin";
   const base = part?.voiceDirection ?? card?.voiceDirection ?? "Natural, unhurried, intimate, as if in the same room.";
   // Act the feeling of this moment, not just the character's usual voice.

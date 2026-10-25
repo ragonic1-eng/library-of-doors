@@ -43,9 +43,15 @@
         },
         {
           "from": "1.1",
-          "to": "4.3",
+          "to": "3.3",
           "key": "suit",
-          "look": "London office worker: a black trouser suit and white shirt with a black coat over it outdoors (coat off indoors at home), her long dark hair loose to mid-back; from 4.1 the coat's left sleeve torn and a graze on her right hand"
+          "look": "London office worker: a black trouser suit and white shirt with a black coat over it outdoors (coat off indoors at home), her long dark hair loose to mid-back; everything neat and whole, her hands clean and unmarked"
+        },
+        {
+          "from": "4.1",
+          "to": "4.3",
+          "key": "suit torn",
+          "look": "the same black trouser suit and white shirt, black coat over it outdoors, her long dark hair loose to mid-back; the coat's left sleeve torn and a graze on her right hand"
         },
         {
           "from": "4.4",
@@ -732,7 +738,7 @@
     },
     "office": {
       "name": "Aurie's office off the Strand",
-      "look": "Aurie's open-plan office off the Strand on a Friday evening: rows of desks with grey monitors and in-trays, strip lights, windows onto wet London streets at dusk.",
+      "look": "Aurie's open-plan office off the Strand on a Friday evening, in an old London building: tall wooden sash windows onto wet brick streets at dusk, a suspended ceiling with strip lights, rows of worn wooden desks with bulky beige CRT monitors, beige keyboards and in-trays, grey filing cabinets, tired carpet tiles.",
       "scale": "Desks waist-high; the ceiling about 2.8 m; the windows about 2 m tall.",
       "plate": "assets/plates/nw-office/plate.png",
       "approved": true,

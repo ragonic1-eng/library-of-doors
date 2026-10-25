@@ -1,0 +1,368 @@
+{
+  "_about": "Which beat shows each novel event (production/neverwhere-events.json). Checked by scripts/check-coverage.mjs.",
+  "_chapters": {
+    "1": [
+      "1"
+    ],
+    "2": [
+      "2",
+      "3"
+    ],
+    "3": [
+      "4"
+    ],
+    "4": [
+      "5",
+      "6"
+    ],
+    "5": [
+      "7",
+      "8"
+    ],
+    "6": [
+      "9"
+    ],
+    "7": [
+      "9",
+      "10"
+    ],
+    "8": [
+      "10",
+      "11"
+    ],
+    "9": [
+      "11",
+      "12"
+    ],
+    "10": [
+      "13",
+      "14"
+    ],
+    "11": [
+      "14"
+    ],
+    "12": [
+      "15"
+    ],
+    "13": [
+      "16"
+    ],
+    "14": [
+      "17"
+    ],
+    "15": [
+      "17",
+      "18"
+    ],
+    "16": [
+      "18",
+      "19"
+    ],
+    "17": [
+      "20"
+    ],
+    "18": [
+      "21"
+    ],
+    "19": [
+      "21",
+      "22"
+    ],
+    "20": [
+      "22",
+      "23"
+    ],
+    "prologue": [
+      "0"
+    ]
+  },
+  "p-01": {
+    "scene": "0.3",
+    "beat": "Her friends chipped in for it"
+  },
+  "p-02": {
+    "skip": "the umbrella gift carries the good-heart beat; the game's old woman takes nothing"
+  },
+  "p-03": {
+    "scene": "0.3",
+    "beat": "It starts with doors"
+  },
+  "p-04": {
+    "scene": "0.3",
+    "beat": "A good heart is sometimes enough"
+  },
+  "p-05": {
+    "scene": "0.3",
+    "beat": "takes the train south to London"
+  },
+  "1-01": {
+    "scene": "1.1",
+    "beat": "a girl has run for four days"
+  },
+  "1-02": {
+    "scene": "1.1",
+    "beat": "send their canary ahead"
+  },
+  "1-03": {
+    "scene": "1.1",
+    "beat": "knife pins it"
+  },
+  "1-04": {
+    "scene": "0.1",
+    "beat": "a fiancée called Jessica"
+  },
+  "1-05": {
+    "scene": "1.2",
+    "beat": "Gary from the next desk"
+  },
+  "1-06": {
+    "scene": "1.2",
+    "beat": "Dinner with her boss. Aurie forgot."
+  },
+  "1-07": {
+    "scene": "1.1",
+    "beat": "She lays her hand on his chest"
+  },
+  "1-08": {
+    "scene": "1.1",
+    "beat": "She knees Mr Croup"
+  },
+  "1-09": {
+    "skip": "the office exit and Figgis add nothing the player needs; the run clip covers the hurry"
+  },
+  "1-10": {
+    "skip": "cutaway of the blood trail cut for pace; 1.1 already shows them hunting her"
+  },
+  "1-11": {
+    "scene": "1.2",
+    "beat": "drops her keys on the hall table"
+  },
+  "1-12": {
+    "scene": "1.2",
+    "beat": "drop a coin to an old man"
+  },
+  "1-13": {
+    "scene": "1.1",
+    "beat": "Cornered at a blank wall, she prays"
+  },
+  "1-14": {
+    "scene": "1.2",
+    "beat": "a door opens in a high brick wall"
+  },
+  "1-15": {
+    "scene": "1.2",
+    "beat": "not a hospital"
+  },
+  "1-16": {
+    "scene": "1.2",
+    "beat": "Put that girl down"
+  },
+  "1-17": {
+    "scene": "1.2",
+    "beat": "the keys are locked inside"
+  },
+  "1-18": {
+    "scene": "2.1",
+    "beat": "She wakes on the sofa"
+  },
+  "2-01": {
+    "scene": "2.1",
+    "beat": "the first Beast dream"
+  },
+  "2-02": {
+    "scene": "2.1",
+    "beat": "I'm in London Above"
+  },
+  "2-03": {
+    "scene": "2.1",
+    "beat": "They bandage her arm at the sink"
+  },
+  "2-04": {
+    "scene": "2.2",
+    "beat": "HAVE YOU SEEN THIS GIRL"
+  },
+  "2-05": {
+    "scene": "2.2",
+    "beat": "walks straight past her to the bathroom"
+  },
+  "2-06": {
+    "scene": "2.2",
+    "beat": "the cord hangs in two pieces"
+  },
+  "2-07": {
+    "scene": "2.2",
+    "beat": "From the answering machine, Jessica's voice"
+  },
+  "2-08": {
+    "scene": "2.2",
+    "beat": "I'm Door, she says"
+  },
+  "2-09": {
+    "scene": "2.3",
+    "beat": "Door ties a note to a pigeon"
+  },
+  "2-10": {
+    "scene": "2.3",
+    "beat": "Door whistles it back"
+  },
+  "2-11": {
+    "scene": "3.1",
+    "beat": "She turns three times widdershins"
+  },
+  "2-12": {
+    "scene": "3.1",
+    "beat": "is the lady Door offering me"
+  },
+  "2-13": {
+    "scene": "3.2",
+    "beat": "lights a scarlet flare"
+  },
+  "2-14": {
+    "scene": "3.2",
+    "beat": "until the Floating Market, two days from now"
+  },
+  "2-15": {
+    "scene": "3.2",
+    "beat": "a thousand feet up"
+  },
+  "2-16": {
+    "scene": "3.2",
+    "beat": "Old Bailey offers starling stew"
+  },
+  "2-17": {
+    "scene": "3.2",
+    "beat": "little silver box"
+  },
+  "2-18": {
+    "scene": "3.2",
+    "beat": "A broom cupboard lets them out"
+  },
+  "2-19": {
+    "scene": "3.3",
+    "beat": "kisses Aurie's cheek"
+  },
+  "3-01": {
+    "scene": "3.1",
+    "beat": "Sunday. Jessica's machine is off"
+  },
+  "3-02": {
+    "scene": "4.1",
+    "beat": "A taxi slides past her raised hand"
+  },
+  "3-03": {
+    "scene": "4.1",
+    "beat": "Gary looks round"
+  },
+  "3-04": {
+    "scene": "4.1",
+    "beat": "Aurie... Maybury?"
+  },
+  "3-05": {
+    "scene": "4.2",
+    "beat": "The last tenant? Gone"
+  },
+  "3-06": {
+    "scene": "4.2",
+    "beat": "your own liver"
+  },
+  "3-07": {
+    "scene": "4.4",
+    "beat": "You knew, she tells the empty flat"
+  },
+  "3-08": {
+    "scene": "4.4",
+    "beat": "her card is rejected"
+  },
+  "3-09": {
+    "scene": "5.2",
+    "beat": "into a vaulted hall of greasy fires"
+  },
+  "3-10": {
+    "scene": "5.2",
+    "beat": "A glass dagger at her throat"
+  },
+  "4-01": {
+    "scene": "5.1",
+    "beat": "drives his knife through his own hand"
+  },
+  "4-02": {
+    "scene": "5.1",
+    "beat": "the employer wants the girl alive"
+  },
+  "4-03": {
+    "scene": "5.2",
+    "beat": "The one she threw the remote at"
+  },
+  "4-04": {
+    "scene": "6.1",
+    "beat": "I AM 11"
+  },
+  "4-05": {
+    "scene": "5.4",
+    "beat": "Door takes the marquis's hand"
+  },
+  "4-06": {
+    "scene": "5.4",
+    "beat": "Her brother, floating face down"
+  },
+  "4-07": {
+    "scene": "5.4",
+    "beat": "a white hall hung with pictures of rooms"
+  },
+  "4-08": {
+    "scene": "5.2",
+    "beat": "The bag is taken"
+  },
+  "4-09": {
+    "scene": "6.1",
+    "beat": "Anaesthesia tells her own history"
+  },
+  "4-10": {
+    "scene": "5.4",
+    "beat": "Her mother and sister watering plants"
+  },
+  "4-11": {
+    "scene": "5.4",
+    "beat": "Somebody's head ordered this"
+  },
+  "4-12": {
+    "scene": "5.4",
+    "beat": "small obsidian beast"
+  },
+  "4-13": {
+    "scene": "5.4",
+    "beat": "The journal machine"
+  },
+  "4-14": {
+    "scene": "6.1",
+    "beat": "Knightsbridge"
+  },
+  "4-15": {
+    "scene": "5.4",
+    "beat": "hire Varney"
+  },
+  "4-16": {
+    "scene": "5.4",
+    "beat": "go to Islington"
+  },
+  "4-17": {
+    "scene": "5.4",
+    "beat": "gold watch"
+  },
+  "4-18": {
+    "scene": "6.2",
+    "beat": "Varney's gang shoves Aurie"
+  },
+  "4-19": {
+    "scene": "6.2",
+    "beat": "A tall woman in mottled leather"
+  },
+  "4-20": {
+    "scene": "6.2",
+    "beat": "The Beast, charging slowly"
+  },
+  "4-21": {
+    "scene": "6.3",
+    "beat": "Beads patter down"
+  }
+}
