@@ -813,6 +813,14 @@
       "plate": null,
       "approved": false
     },
+    "restaurant": {
+      "name": "An expensive London restaurant",
+      "look": "An expensive London restaurant at night: white tablecloths, candles, silver, dark wood panelling, a tall window onto the wet street, quiet waiters.",
+      "scale": "Tables waist-high; chairs seat height; the window about 2.5 m tall.",
+      "plate": "assets/plates/nw-restaurant/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-restaurant/candidates/nw-place-restaurant-v1.png"
+    },
     "penthouse": {
       "name": "The penthouse",
       "look": "Aurie's new penthouse flat on a Saturday morning: floor-to-ceiling windows over London, packing cases half emptied.",
