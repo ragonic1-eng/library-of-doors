@@ -10,7 +10,8 @@
     "A",
     "B",
     "C",
-    "D"
+    "D",
+    "E"
   ],
   "_plan": [
     "PHASE 1 SKELETON (2026-10-24): the branch spine from story-map-neverwhere.md, locked before any script, picture or voice. Each beat is a picture slot (still nw-<scene>-<word>, clip nw-<scene>-<word>-v) with a one-line caption and the people in frame (cast), not the final narration.",
@@ -6181,27 +6182,76 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Three dreams: Hunter dancing with the Great Weasel under Bangkok; Door's father teaching her to open a padlock, all things want to open; Aurie's Beast, bigger, weapons bristling from its hide.",
-          "still": "nw-12.1-dreams",
+          "card": "Dreams"
+        },
+        {
+          "text": "They sleep where they fall. Hunter sleeps standing up, and dreams.",
+          "still": "nw-12.1-weasel",
           "cast": [
             "hunter",
-            "door",
-            "portico",
-            "weasel",
+            "weasel"
+          ]
+        },
+        {
+          "text": "Beneath Bangkok, she circles the Great Weasel in the dark."
+        },
+        {
+          "text": "Door dreams of her father, teaching her to open a padlock.",
+          "still": "nw-12.1-padlock",
+          "cast": [
+            "portico"
+          ]
+        },
+        {
+          "text": "All things want to open, he tells her."
+        },
+        {
+          "text": "In the dream she wonders who hid his journal, and why."
+        },
+        {
+          "text": "Aurie dreams the Beast again. Bigger now, and bristling with old spears.",
+          "still": "nw-12.1-beast",
+          "cast": [
             "beast"
           ]
         },
         {
-          "text": "A bucket of cold water in the face. Straw, a stable, and on the wall a snake-shaped S ringed by seven stars. Door goes white: Serpentine.",
-          "still": "nw-12.1-stable",
+          "text": "Cold water in the face.",
+          "still": "nw-12.1-bucket",
           "cast": [
-            "aurie",
-            "door",
             "hunter"
           ]
         },
         {
-          "text": "Breakfast on a twelve-foot Tube platform, trains roaring past feet away. Serpentine, towering in a white corset and a shredded wedding dress: how is your father? He's dead. See? Your hero can't hold her wine. She's not my hero. I'm afraid she is. Then, to Hunter: you'll need the spear, of course.",
+          "text": "A stable, and straw."
+        },
+        {
+          "text": "Her head is splitting."
+        },
+        {
+          "text": "On the wall, an S like a snake, ringed by seven stars.",
+          "still": "nw-12.1-mark",
+          "cast": []
+        },
+        {
+          "text": "Door has gone white. Serpentine, she whispers.",
+          "still": "nw-12.1-white",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Of the Seven Sisters."
+        },
+        {
+          "text": "Hunter served her once, long ago.",
+          "still": "nw-12.1-hunter",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Breakfast on a narrow platform. Trains roar past an arm's length away.",
           "still": "nw-12.1-breakfast",
           "cast": [
             "aurie",
@@ -6211,10 +6261,47 @@
           ]
         },
         {
-          "text": "On Old Bailey's roof the silver box begins to pulse red, like a heartbeat. He's in trouble.",
-          "still": "nw-12.1-box",
+          "text": "Serpentine towers over them, in a corset and a shredded wedding dress.",
+          "still": "nw-12.1-serpentine",
           "cast": [
-            "oldbailey"
+            "serpentine"
+          ]
+        },
+        {
+          "text": "How is your father? He's dead.",
+          "still": "nw-12.1-dead",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Serpentine shrugs."
+        },
+        {
+          "text": "He wanted London Below united. A fool's dream."
+        },
+        {
+          "text": "She nods at Aurie. Your hero can't hold her wine.",
+          "still": "nw-12.1-wine",
+          "cast": [
+            "serpentine",
+            "aurie"
+          ]
+        },
+        {
+          "text": "She's not my hero, says Door. I'm afraid she is.",
+          "still": "nw-12.1-hero",
+          "cast": [
+            "door",
+            "serpentine"
+          ]
+        },
+        {
+          "text": "Then, to Hunter, over the herrings: you'll need the spear, of course.",
+          "still": "nw-12.1-spear",
+          "cast": [
+            "serpentine",
+            "hunter"
           ]
         }
       ],
@@ -6230,14 +6317,10 @@
           "next": "12.2",
           "aftermath": [
             {
-              "text": "Eat your breakfast.",
-              "still": "nw-12.1-breakfast",
-              "cast": [
-                "aurie",
-                "door",
-                "hunter",
-                "serpentine"
-              ]
+              "text": "What spear? Aurie asks."
+            },
+            {
+              "text": "Hunter goes back to her herrings. Eat your breakfast."
             }
           ]
         },
@@ -6250,17 +6333,38 @@
             }
           },
           "next": "12.2",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Under the table, Aurie takes Door's hand.",
+              "still": "nw-12.1-hands",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Door's fingers are ice. She does not let go."
+            }
+          ]
         },
         {
           "id": "12.1.C",
           "text": "Eat your breakfast and let it pass.",
           "effects": {},
           "next": "12.2",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Aurie eats. The herring is very good."
+            },
+            {
+              "text": "Nobody says anything else about spears."
+            }
+          ]
         }
       ],
-      "source": "story map 6.1 · novel ch. 10, pp. 158 to 167"
+      "source": "story map 6.1 · novel ch. 10, pp. 158 to 167",
+      "music": "below",
+      "ambience": "tube"
     },
     "12.2": {
       "id": "12.2",
@@ -6269,13 +6373,60 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Along a slippery bank and past a black lake Hunter tells of the blind white alligator king under New York, the talking bear under Berlin, the black tiger under Calcutta, and the Beast of London, which she will kill or die trying. White shapes seem to writhe in the river mist. Then the mist turns to a yellow pea-souper that tastes of soot.",
-          "still": "nw-12.2-fog",
+          "text": "On a roof far above, Old Bailey's silver box begins to throb. Red, like a heartbeat.",
+          "clip": "nw-12.2-box",
           "cast": [
-            "aurie",
-            "hunter",
-            "door"
+            "oldbailey"
           ]
+        },
+        {
+          "text": "He's in trouble, says Old Bailey. It's the marquis."
+        },
+        {
+          "text": "In the hospital cellar, the marquis lies barely breathing.",
+          "still": "nw-12.2-broken",
+          "cast": [
+            "marquis",
+            "croup",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "I think I broke him, says Vandemar.",
+          "still": "nw-12.2-vandemar",
+          "cast": [
+            "vandemar"
+          ]
+        },
+        {
+          "text": "Be more careful with your toys, says Croup."
+        },
+        {
+          "text": "Which way to the Black Friars? The river way, says Door.",
+          "still": "nw-12.2-river",
+          "cast": [
+            "door",
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Along a slippery bank, past a black lake, Hunter talks.",
+          "still": "nw-12.2-lake",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "The blind white alligator king under New York. She killed him."
+        },
+        {
+          "text": "The bear under Berlin. It whispered as it died."
+        },
+        {
+          "text": "The black tiger under Calcutta. White shapes seem to move in the mist.",
+          "still": "nw-12.2-mist",
+          "cast": []
         }
       ],
       "conversation": {
@@ -6299,7 +6450,11 @@
           "text": "Say nothing.",
           "effects": {},
           "next": "13.1",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Aurie says nothing. The water laps at the stones."
+            }
+          ]
         },
         {
           "id": "12.2.B",
@@ -6312,13 +6467,7 @@
           "next": "13.1",
           "aftermath": [
             {
-              "text": "She stops talking for a mile.",
-              "still": "nw-12.2-fog",
-              "cast": [
-                "aurie",
-                "hunter",
-                "door"
-              ]
+              "text": "She stops talking for a mile."
             }
           ]
         },
@@ -6334,18 +6483,14 @@
           "next": "13.1",
           "aftermath": [
             {
-              "text": "Then perhaps it dreams of you.",
-              "still": "nw-12.2-fog",
-              "cast": [
-                "aurie",
-                "hunter",
-                "door"
-              ]
+              "text": "Then perhaps it dreams of you."
             }
           ]
         }
       ],
-      "source": "story map 6.2 · novel ch. 11, pp. 168 to 170"
+      "source": "story map 6.2 · novel ch. 11, pp. 168 to 170",
+      "music": "below",
+      "ambience": "river"
     },
     "13.1": {
       "id": "13.1",
@@ -6355,7 +6500,55 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A bridge rises out of a fogbound marsh. Brother Sable, tall, in black Dominican robes, nudges Aurie into the mud with his staff. Hunter takes him on: a faked stumble, then her staff across the backs of his knees.",
+          "text": "A bell, three times, across the water.",
+          "still": "nw-13.1-bell",
+          "cast": []
+        },
+        {
+          "text": "Then a yellow fog that tastes of soot. A London Particular, says Hunter.",
+          "still": "nw-13.1-fog",
+          "cast": [
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "They stopped years ago, says Aurie. Not here, says Hunter."
+        },
+        {
+          "text": "In the abbey, a blind old abbot hears the bell. He hopes for a clean death.",
+          "still": "nw-13.1-abbotwaits",
+          "cast": [
+            "abbot"
+          ]
+        },
+        {
+          "text": "The last pilgrim lasted a whole year, screaming."
+        },
+        {
+          "text": "A bridge rises out of the marsh. A tall friar bars it.",
+          "still": "nw-13.1-sable",
+          "cast": [
+            "sable"
+          ]
+        },
+        {
+          "text": "Your names, and your stations."
+        },
+        {
+          "text": "The Lady Door, of the House of the Arch. Hunter, her bodyguard.",
+          "still": "nw-13.1-names",
+          "cast": [
+            "door",
+            "hunter",
+            "sable"
+          ]
+        },
+        {
+          "text": "Aurie Mayhew, says Aurie. Wet."
+        },
+        {
+          "text": "His staff knocks Aurie into the mud. Hunter takes him on.",
           "clip": "nw-13.1-quarterstaff-v",
           "cast": [
             "hunter",
@@ -6365,13 +6558,56 @@
           ]
         },
         {
-          "text": "Door answers Brother Fuliginous's riddle: a key. The fog lifts on a ring of crossbows. The blind abbot: we are holy men; it is the ordeal that kills you. The last test falls to the one who neither fought nor answered.",
+          "text": "A faked stumble, then her staff across the backs of his knees."
+        },
+        {
+          "text": "A second friar, with a camera, poses a riddle.",
+          "still": "nw-13.1-riddle",
+          "cast": [
+            "fuliginous"
+          ]
+        },
+        {
+          "text": "I turn my head and you may go. Again, and you stay till you rot."
+        },
+        {
+          "text": "I live or die by my crooked teeth. Who am I?"
+        },
+        {
+          "text": "Door smiles. A key.",
+          "still": "nw-13.1-answer",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "The fog lifts on a ring of crossbows.",
+          "still": "nw-13.1-crossbows",
+          "cast": [
+            "door",
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "The blind abbot comes out of the fog. We are holy men, he says.",
           "still": "nw-13.1-abbot",
           "cast": [
-            "aurie",
+            "abbot"
+          ]
+        },
+        {
+          "text": "It is the Ordeal that kills you."
+        },
+        {
+          "text": "The key passes only to one who proves worthy."
+        },
+        {
+          "text": "The last test falls to the one who neither fought nor answered.",
+          "still": "nw-13.1-lasttest",
+          "cast": [
             "abbot",
-            "door",
-            "hunter"
+            "aurie"
           ]
         }
       ],
@@ -6440,7 +6676,9 @@
           ]
         }
       ],
-      "source": "story map 6.3 · novel ch. 11, pp. 170 to 174"
+      "source": "story map 6.3 · novel ch. 11, pp. 170 to 174",
+      "music": "below",
+      "ambience": "river"
     },
     "13.2": {
       "id": "13.2",
@@ -6449,28 +6687,52 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Smile! A Polaroid flash in a crypt. Her face goes up on a wall that runs back through sepia, daguerreotypes, pencil sketches and miniatures: everyone who failed.",
-          "still": "nw-13.2-wall",
+          "text": "Smile! A Polaroid flash in a crypt.",
+          "still": "nw-13.2-flash",
           "cast": [
-            "aurie",
             "fuliginous"
           ]
         },
         {
-          "text": "The first part of the Ordeal is a nice cup of tea. Lead on, Macduff.",
+          "text": "Her picture goes up on a long wall of faces.",
+          "still": "nw-13.2-wall",
+          "cast": []
+        },
+        {
+          "text": "Everyone who ever failed. Polaroids, then sepia, then pencil sketches and miniatures."
+        },
+        {
+          "text": "So that none of them is forgotten, says the abbot."
+        },
+        {
+          "text": "The first part of the Ordeal is a nice cup of tea.",
           "still": "nw-13.2-tea",
           "cast": [
-            "aurie",
             "abbot",
             "fuliginous"
           ]
         },
         {
-          "text": "The bolts slam behind her like gunshots. It's 'lay on', the abbot says sadly, but he hadn't the heart to correct her."
+          "text": "Do you take sugar?"
+        },
+        {
+          "text": "Lead on, Macduff, says Aurie, and steps through the door.",
+          "still": "nw-13.2-bolt",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The bolts slam behind her like gunshots."
+        },
+        {
+          "text": "It's lay on, the abbot says sadly. He hadn't the heart to correct her."
         }
       ],
       "next": "13.3",
-      "source": "story map 6.4 · novel ch. 11, pp. 174 to 178"
+      "source": "story map 6.4 · novel ch. 11, pp. 174 to 178",
+      "music": "library",
+      "ambience": "cellar"
     },
     "13.3": {
       "id": "13.3",
@@ -6479,25 +6741,53 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "On the bridge Door remembers turning five in the butterfly house at Kew: her father pointing out a dark man in a big coat, a fraud, a cheat, possibly a monster. If you're ever in trouble, go to him. He has to protect you. The man winks.",
-          "still": "nw-13.3-kew",
+          "text": "On the bridge, Door remembers being five. The butterfly house at Kew.",
+          "still": "nw-13.3-butterflies",
           "cast": [
-            "portico",
+            "portico"
+          ]
+        },
+        {
+          "text": "Her father points to a dark man in a big coat."
+        },
+        {
+          "text": "A fraud, he says, and a cheat."
+        },
+        {
+          "text": "Perhaps a monster."
+        },
+        {
+          "text": "But if you are ever in trouble, go to him. He has to protect you.",
+          "still": "nw-13.3-portico",
+          "cast": [
+            "portico"
+          ]
+        },
+        {
+          "text": "The man looks across, and winks at her.",
+          "still": "nw-13.3-man",
+          "cast": [
             "marquis"
           ]
         },
         {
-          "text": "The marquis nailed to an X of pallets in the hospital canteen, spitting blood at Vandemar.",
-          "still": "nw-13.3-pallets",
+          "text": "Far away, that man hangs on an X of nailed pallets.",
+          "still": "nw-13.3-cross",
           "cast": [
             "marquis",
-            "vandemar",
-            "croup"
-          ]
+            "croup",
+            "vandemar"
+          ],
+          "ambience": "cellar"
+        },
+        {
+          "text": "He spits blood in Vandemar's face."
         }
       ],
       "next": "14.1",
-      "source": "story map c12 · novel pp. 174 to 177"
+      "source": "story map c12 · novel pp. 174 to 177",
+      "music": "door",
+      "ambience": "dreaming"
     },
     "14.1": {
       "id": "14.1",
@@ -6507,34 +6797,116 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "BLACKFRIARS. An empty platform, a lonely mausoleum, newspaper pages skittering onto the rails. Then light and noise hit like a bottle: rush hour. Posters: GIVE UP. YOU WERE NEVER THERE.",
+          "text": "BLACKFRIARS. An empty platform.",
           "clip": "nw-14.1-platform-v",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "Gary sits down: I'm not really here. I'm you. His face runs like putty into her own.",
+          "text": "She cannot remember why she is here."
+        },
+        {
+          "text": "Newspaper pages skitter onto the rails."
+        },
+        {
+          "text": "A mother hurries her child past. People like that haven't the guts to end it.",
+          "still": "nw-14.1-mother",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Gary sits down beside her. You all right?",
           "still": "nw-14.1-gary",
           "cast": [
-            "aurie",
+            "gary",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Gary? You can see me?"
+        },
+        {
+          "text": "I'm not really here, he says. I'm you.",
+          "still": "nw-14.1-you",
+          "cast": [
             "gary"
           ]
         },
         {
-          "text": "In the train window she sees herself: filthy, black-eyed, a street sleeper. Jessica, who is also her, cries that she had a breakdown.",
+          "text": "His face runs like warm putty, into her own.",
+          "still": "nw-14.1-putty",
+          "cast": [
+            "gary"
+          ]
+        },
+        {
+          "text": "Then noise and light, like a bottle in the face. Rush hour.",
+          "still": "nw-14.1-rush",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "In the train window: a filthy street sleeper with a black eye. Her.",
           "still": "nw-14.1-window",
           "cast": [
-            "aurie",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Jessica holds her hand. You had a breakdown, darling.",
+          "still": "nw-14.1-jessica",
+          "cast": [
             "jessica"
           ]
         },
         {
-          "text": "Gary tosses her the little Eeyore toy from her old desk; it falls through her hands. She crawls after it through the crowd; someone stamps on her fingers; an old woman's foot knocks it into the gap. It lies by the third rail.",
+          "text": "Weeks ago."
+        },
+        {
+          "text": "I broke it off. You went into the streets."
+        },
+        {
+          "text": "But I'm still you, she says, and lets go."
+        },
+        {
+          "text": "Gary tosses her the little Eeyore toy from her old desk.",
           "still": "nw-14.1-troll",
           "cast": [
-            "aurie",
             "gary"
+          ]
+        },
+        {
+          "text": "It falls straight through her hands.",
+          "still": "nw-14.1-through",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "She crawls after it through the crowd. Someone stamps on her fingers.",
+          "still": "nw-14.1-crawl",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A foot knocks it into the gap. It lies by the third rail.",
+          "still": "nw-14.1-gap",
+          "cast": []
+        },
+        {
+          "text": "The posters across the tracks change. END IT ALL.",
+          "still": "nw-14.1-posters",
+          "cast": []
+        },
+        {
+          "text": "Aurie takes a step toward the edge.",
+          "still": "nw-14.1-edge",
+          "cast": [
+            "aurie"
           ]
         },
         {
@@ -6611,11 +6983,29 @@
           "next": "14.3",
           "aftermath": [
             {
-              "text": "Headlights glare out of the tunnel. The doors hiss open on grey, still passengers, the lost from the wall. She steps in, and every light goes out.",
+              "text": "She closes her hand on the bead, and steps back from the edge.",
+              "if": [
+                "BEAD_KEPT"
+              ]
+            },
+            {
+              "text": "She steps back from the edge.",
+              "unless": [
+                "BEAD_KEPT"
+              ]
+            },
+            {
+              "text": "Headlights glare out of the tunnel.",
               "clip": "nw-14.1-train-v",
               "cast": [
                 "aurie"
               ]
+            },
+            {
+              "text": "The doors hiss open on grey, still passengers: the lost from the wall."
+            },
+            {
+              "text": "She steps in, and every light goes out."
             }
           ]
         },
@@ -6627,7 +7017,9 @@
           "aftermath": []
         }
       ],
-      "source": "story map 6.5 · novel ch. 12, pp. 179 to 187"
+      "source": "story map 6.5 · novel ch. 12, pp. 179 to 187",
+      "music": "bridge",
+      "ambience": "tube"
     },
     "14.2": {
       "id": "14.2",
@@ -6637,32 +7029,62 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "A poor creature lifted from the shrine floor. Her Polaroid stays on the wall of those who failed. Door and Hunter are walked away into the fog.",
           "clip": "nw-14.2-polaroid-v",
           "cast": [
             "abbot",
             "fuliginous"
-          ]
+          ],
+          "text": "A poor creature is lifted from the shrine floor."
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "Her Polaroid stays on the wall of those who failed."
+        },
+        {
+          "text": "Door and Hunter are walked away into the fog."
+        },
+        {
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ],
           "clip": "nw-shared-death-v",
           "cast": [
             "death"
-          ]
+          ],
+          "text": "Her sister is waiting, in black, a silver ankh at her throat."
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "text": "You don't die in a dream, little sister, Death says. You wake."
+        },
+        {
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "text": "Go back, and choose better."
+        },
+        {
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ],
           "clip": "nw-shared-death-v",
           "cast": [
             "death"
-          ]
+          ],
+          "text": "Her sister is waiting, in black, a silver ankh at her throat."
+        },
+        {
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "text": "You did this properly once, Death says."
+        },
+        {
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "text": "This isn't that. Go back."
         },
         {
           "text": "The story goes back to the bridge of the Black Friars.",
@@ -6679,23 +7101,60 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "A small shrine, a silver key turning on a thread. The abbot comes for a body. She's not dead. One of those, then, a poor creature. Aurie stands: I am not a poor creature.",
-          "still": "nw-14.3-shrine",
+          "text": "Bolts crash back. A small shrine.",
+          "clip": "nw-14.3-key-v",
+          "cast": []
+        },
+        {
+          "text": "A silver key turns slowly on a thread."
+        },
+        {
+          "text": "Take the body, says the abbot.",
+          "still": "nw-14.3-abbot",
           "cast": [
-            "aurie",
             "abbot",
             "fuliginous"
           ]
         },
         {
-          "text": "On the bridge Fuliginous reminds her to take the key; she remembers the riddle. Out of the fog, beside the abbot, comes an Aurie who stands lower and steadier. Hunter sees that she has begun to grow up.",
-          "still": "nw-14.3-bridge",
+          "text": "But Father, she's not dead."
+        },
+        {
+          "text": "One of those, then. A poor creature."
+        },
+        {
+          "text": "Aurie gets to her feet. I am not a poor creature.",
+          "still": "nw-14.3-stand",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Take the key, Fuliginous reminds her. She remembers the riddle.",
+          "still": "nw-14.3-keyhand",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Out of the fog, beside the abbot, she walks back to them.",
+          "still": "nw-14.3-return",
           "cast": [
             "aurie",
             "abbot",
-            "fuliginous",
             "hunter",
             "door"
+          ],
+          "ambience": "river"
+        },
+        {
+          "text": "She stands lower now, and steadier."
+        },
+        {
+          "text": "Hunter sees it at once. She has begun to grow up.",
+          "still": "nw-14.3-hunter",
+          "cast": [
+            "hunter"
           ]
         }
       ],
@@ -6712,7 +7171,19 @@
             }
           },
           "next": "15.1",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "She tosses the key to Door. Door catches it, and flings her arms round her.",
+              "still": "nw-14.3-hug",
+              "cast": [
+                "door",
+                "aurie"
+              ]
+            },
+            {
+              "text": "Behind them the abbot murmurs: we have lost the key. God help us all."
+            }
+          ]
         },
         {
           "id": "14.3.B",
@@ -6730,10 +7201,22 @@
           },
           "remembered": "This will matter.",
           "next": "15.1",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "She keeps it. It's her ticket home."
+            },
+            {
+              "text": "Door says nothing at all."
+            },
+            {
+              "text": "The abbot murmurs: we have lost the key. God help us all."
+            }
+          ]
         }
       ],
-      "source": "story map 6.6 · novel ch. 12, pp. 186 to 188"
+      "source": "story map 6.6 · novel ch. 12, pp. 186 to 188",
+      "music": "door",
+      "ambience": "cellar"
     },
     "15.1": {
       "id": "15.1",
@@ -9503,7 +9986,8 @@
   "signedOff": {
     "A": "2026-10-25, owner, in chat",
     "B": "2026-10-25, owner, in chat",
-    "C": "2026-10-25, owner, in chat"
+    "C": "2026-10-25, owner, in chat",
+    "D": "2026-10-25, owner, in chat"
   },
   "shortFrom": "A"
 }

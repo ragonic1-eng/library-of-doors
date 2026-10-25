@@ -164,12 +164,24 @@ PL = {
  "museum-steps": place("The British Museum's front and steps",
    "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
    "The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base."),
+ "serpentine-house": place("Serpentine's house",
+   "The house of Serpentine of the Seven Sisters, inside a disused Tube station: a whitewashed stable room with straw on the floor and a black S like a snake ringed by seven stars painted on the wall; beyond it a narrow old platform where a long breakfast table is laid, trains roaring past an arm's length away.",
+   "The platform only about 3.7 m wide (twelve feet), a train passing within a metre of the table; the stable ceiling about 3 m."),
+ "river-way": place("The river way",
+   "An underground river in a vast old brick culvert: a slippery stone bank along black flowing water, opening into a still black lake with mist lying low on it, lit only by their lamps.",
+   "The culvert about 8 m high; the bank about 1.5 m wide; the lake too wide to see across in the mist."),
+ "kew-butterfly": place("The butterfly house at Kew, in Door's memory",
+   "A memory, warm and bright: a Victorian glasshouse at Kew full of tropical plants and hundreds of bright butterflies, a Floating Market's stalls among the plants, sunlight through the glass.",
+   "The glass roof about 8 m high; seen from a five-year-old's height, about 1 m."),
+ "bangkok-dream": place("The undercity beneath Bangkok, in Hunter's dream",
+   "A dream: the undercity beneath Bangkok, half maze and half jungle, the wilderness gone underground, humid and dark, lit by glowing green-grey fungus on the walls.",
+   "Passages about 5 m high; roots and vines as thick as a man."),
  "penthouse": place("The penthouse",
    "Aurie's new penthouse flat on a Saturday morning: floor-to-ceiling windows over London, packing cases half emptied.",
    "The ceiling about 3 m; packing cases knee-high."),
 }
 import glob, re, shutil
-NEW_PLACES = set()  # owner approved museum-steps (B) 2026-10-25
+NEW_PLACES = {"serpentine-house", "river-way", "kew-butterfly", "bangkok-dream"}  # batch E, awaiting the owner (2026-10-25)
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:

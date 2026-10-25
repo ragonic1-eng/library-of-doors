@@ -39,10 +39,11 @@
       "12"
     ],
     "11": [
-      "14"
+      "12",
+      "13"
     ],
     "12": [
-      "15"
+      "14"
     ],
     "13": [
       "16"
@@ -604,5 +605,113 @@
   "10-11": {
     "scene": "11.3",
     "beat": "Is it an hour yet"
+  },
+  "10-12": {
+    "scene": "12.1",
+    "beat": "she circles the Great Weasel"
+  },
+  "10-13": {
+    "scene": "12.1",
+    "beat": "an S like a snake, ringed by seven stars"
+  },
+  "10-14": {
+    "scene": "12.1",
+    "beat": "you'll need the spear, of course"
+  },
+  "10-15": {
+    "scene": "12.2",
+    "beat": "Old Bailey's silver box begins to throb"
+  },
+  "10-16": {
+    "scene": "12.2",
+    "beat": "I think I broke him"
+  },
+  "11-01": {
+    "scene": "12.2",
+    "beat": "alligator king under New York"
+  },
+  "11-02": {
+    "scene": "13.1",
+    "beat": "A London Particular"
+  },
+  "11-03": {
+    "scene": "13.1",
+    "beat": "He hopes for a clean death"
+  },
+  "11-04": {
+    "scene": "13.1",
+    "beat": "Hunter takes him on"
+  },
+  "11-05": {
+    "scene": "13.1",
+    "beat": "Door smiles. A key."
+  },
+  "11-06": {
+    "scene": "13.1",
+    "beat": "a ring of crossbows"
+  },
+  "11-07": {
+    "scene": "13.1",
+    "beat": "only to one who proves worthy"
+  },
+  "11-08": {
+    "scene": "13.2",
+    "beat": "a long wall of faces"
+  },
+  "11-09": {
+    "scene": "13.3",
+    "beat": "He has to protect you"
+  },
+  "11-10": {
+    "scene": "13.3",
+    "beat": "an X of nailed pallets"
+  },
+  "11-11": {
+    "scene": "13.2",
+    "beat": "a nice cup of tea"
+  },
+  "12-01": {
+    "scene": "14.1",
+    "beat": "haven't the guts to end it"
+  },
+  "12-02": {
+    "scene": "14.1",
+    "beat": "I'm not really here, he says. I'm you."
+  },
+  "12-03": {
+    "scene": "14.1",
+    "beat": "a filthy street sleeper"
+  },
+  "12-04": {
+    "scene": "14.1",
+    "beat": "You had a breakdown, darling"
+  },
+  "12-05": {
+    "scene": "14.1",
+    "beat": "END IT ALL"
+  },
+  "12-06": {
+    "scene": "14.1",
+    "beat": "It falls straight through her hands"
+  },
+  "12-07": {
+    "scene": "14.1",
+    "beat": "Aurie takes a step toward the edge"
+  },
+  "12-08": {
+    "scene": "14.1",
+    "beat": "Hold on"
+  },
+  "12-09": {
+    "scene": "14.1",
+    "beat": "grey, still passengers"
+  },
+  "12-10": {
+    "scene": "14.3",
+    "beat": "A silver key turns slowly on a thread"
+  },
+  "12-11": {
+    "scene": "14.3",
+    "beat": "we have lost the key"
   }
 }
