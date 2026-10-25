@@ -44,6 +44,11 @@ for (const [sid, sc] of Object.entries(S)) {
 const problems = [], warnings = [];
 const fail = (id, m) => problems.push(`${id}: ${m}`);
 const warn = (id, m) => warnings.push(`${id}: ${m}`);
+// The other way round too: a picture a beat names must be in the shot list, or nothing ever draws it (2026-10-25:
+// three aftermath stills left over from an old script were never made). Sandman reuses and the shared Death clip
+// are listed as reuse shots like any other.
+const builtBatch = (sid) => (book.dense ?? []).includes("AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number(sid.split(".")[0]) || 0, 23)]);
+for (const [pid, at] of [...stillBeats, ...clipBeats]) if (!shots[pid] && builtBatch(at.scene)) fail(pid, `scene ${at.scene} uses this picture but it is not in the shot list`);
 const has = (text, words) => words.some((w) => new RegExp(w, "i").test(text));
 
 for (const [clip, beat] of clipBeats) if (!shots[clip]) warn(clip, `clip beat in ${beat.scene} has no shot yet`);

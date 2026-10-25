@@ -8,7 +8,7 @@
 // (tools/loop_seam.py, under 6). Task ids go in a ledger so a rerun polls instead of paying again; nothing is
 // submitted once real spend in this run would pass --budget.
 // Published: clips to app/public/clips/neverwhere/<id>.mp4, loops to .../react/<key>-talking.mp4 (then `npm run upload`).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, renameSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -21,7 +21,7 @@ const MODEL = process.env.MODEL_VIDEO_NW ?? "wan2.7-i2v", YUAN_PER_SEC = 0.6, QU
 const H = () => ({ Authorization: `Bearer ${KEY}` });
 const argv = process.argv.slice(2), dry = argv.includes("--dry");
 const budget = argv.includes("--budget") ? Number(argv[argv.indexOf("--budget") + 1]) : 30;
-const want = argv.filter((a, i) => !a.startsWith("--") && !["--budget", "--approve", "--trim"].includes(argv[i - 1]));
+const want = argv.filter((a, i) => !a.startsWith("--") && !["--budget", "--approve", "--trim", "--reject"].includes(argv[i - 1]));
 
 const shots = JSON.parse(readFileSync(join(ROOT, "app", "src", "content", "books", "neverwhere", "shots.json"), "utf8")).shots;
 const KF = (id) => join(ROOT, "assets", "keyframes", "neverwhere", id, "keyframe.png");
@@ -31,7 +31,9 @@ const LEDGER = join(RAW, "_tasks.json");
 const READY = join(RAW, "ready"), STRIPS = join(ROOT, "assets", "review", "clips");
 for (const d of [READY, STRIPS]) mkdirSync(d, { recursive: true });
 const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {};
-const save = () => writeFileSync(LEDGER, JSON.stringify({ ...(existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {}), ...ledger }, null, 2));
+// Write back only the one entry this run changed: a whole-ledger merge from a long run would bring back a task that
+// --reject removed meanwhile (2026-10-25: a rejected loop came back as the same old render).
+const save = (id) => { const disk = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {}; if (ledger[id]) disk[id] = ledger[id]; else delete disk[id]; writeFileSync(LEDGER, JSON.stringify(disk, null, 2)); };
 // Every clip's checks (restore verdict, likeness, seam), read by check-story: a published Aurie clip with no restore record fails it.
 const CHECKS = join(RAW, "_checks.json");
 const record = (id, k, v) => { const c = existsSync(CHECKS) ? JSON.parse(readFileSync(CHECKS, "utf8")) : {}; (c[id] ??= {})[k] = v; writeFileSync(CHECKS, JSON.stringify(c, null, 2)); };
@@ -71,7 +73,7 @@ async function run(id, sh) {
   if (!existsSync(KF(id))) return console.log(`… ${id} waits for its approved first frame`);
   if (dry) return console.log(`▶ ${id} ${MODEL} ${secs}s (about ¥${(secs * YUAN_PER_SEC).toFixed(2)})`);
   if (!existsSync(raw)) {
-    let task = ledger[id]?.task;
+    let task = (existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {})[id]?.task; // read fresh: a --reject may have run meanwhile
     if (!task) {
       const spent = (await used() - baseline) / QUOTA_PER_CNY;
       if (spent + secs * YUAN_PER_SEC > budget) return console.log(`■ ${id} not sent: ¥${spent.toFixed(2)} spent of ¥${budget}`);
@@ -82,7 +84,7 @@ async function run(id, sh) {
       let r; try { r = await fetch(`${BASE}/videos`, { method: "POST", headers: H(), body: fd, signal: AbortSignal.timeout(120000) }); } catch (e) { return console.log(`✗ ${id} not submitted: ${e.message}`); }
       const t = await r.text();
       if (!r.ok) return console.log(`✗ ${id} refused: HTTP ${r.status} ${t.slice(0, 200)}`);
-      task = JSON.parse(t).id; ledger[id] = { task, at: new Date().toISOString() }; save();
+      task = JSON.parse(t).id; ledger[id] = { task, at: new Date().toISOString() }; save(id);
       console.log(`▶ ${id} submitted (${secs}s)`);
     }
     for (let i = 0; ; i++) {
@@ -92,9 +94,9 @@ async function run(id, sh) {
         // Every network call has a time limit: a hung connection becomes a retry on the next run, never a silent stop.
         let res; try { res = j.metadata?.url ? await fetch(j.metadata.url, { signal: AbortSignal.timeout(180000) }) : await fetch(`${BASE}/videos/${task}/content`, { headers: H(), signal: AbortSignal.timeout(180000) }); } catch (e) { return console.log(`✗ ${id}: download failed (${e.message}); run again to collect it`); }
         if (!res.ok) return console.log(`✗ ${id}: download HTTP ${res.status}`);
-        writeFileSync(raw, Buffer.from(await res.arrayBuffer())); ledger[id].done = true; save(); break;
+        writeFileSync(raw, Buffer.from(await res.arrayBuffer())); ledger[id].done = true; save(id); break;
       }
-      if (j.status === "failed") { delete ledger[id]; save(); return console.log(`✗ ${id} failed: ${JSON.stringify(j.error ?? j).slice(0, 200)}`); }
+      if (j.status === "failed") { delete ledger[id]; save(id); return console.log(`✗ ${id} failed: ${JSON.stringify(j.error ?? j).slice(0, 200)}`); }
       await sleep(10000);
     }
   }
@@ -144,6 +146,17 @@ subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-i", sys.
   console.log(`✓ ${id} published ${rel(pub)}`);
 }
 
+// --reject <id>: a reviewed clip is wrong; move it aside and forget its task, so the next run renders it again
+// (after its motion or first frame has been fixed).
+if (argv.includes("--reject")) {
+  const id = argv[argv.indexOf("--reject") + 1], gone = join(RAW, "rejected");
+  mkdirSync(gone, { recursive: true });
+  for (const f of [join(READY, `${id}.mp4`), join(RAW, `${id}.mp4`)]) if (existsSync(f)) renameSync(f, join(gone, `${id}-${Date.now()}.mp4`));
+  const all = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : {};
+  delete all[id]; writeFileSync(LEDGER, JSON.stringify(all, null, 2));
+  record(id, "rejected", "rejected after looking at the frame strip; will render again");
+  console.log(`✗ ${id} rejected; the next run renders it again`); process.exit(0);
+}
 if (argv.includes("--approve")) {
   const id = argv[argv.indexOf("--approve") + 1], trim = argv.includes("--trim") ? Number(argv[argv.indexOf("--trim") + 1]) : 0;
   approve(id, trim); process.exit(0);

@@ -52,6 +52,9 @@ TRACKS = {
     "marquis": "sly swaggering dark baroque jazz, cello and harpsichord over a soft brushed snare, charming and dangerous, cinematic, slow",
     "bridge": "dread drone, very low sustained strings and deep sub bass, faint distant whispering choir, total darkness, no melody, no drums",
     "rats": "earthy ritual underscore, a slow frame drum heartbeat, low drone, firelight in a vast cavern, mysterious, cinematic, slow",
+    "market": "bustling dark folk market music, hurdy-gurdy and fiddle over a low frame drum, a strange bazaar at night, lively but uncanny, cinematic, moderate tempo",
+    "angel": "hushed sacred stillness, high soft wordless female choir and a glass harmonica, candlelight in a vast rock hall, beautiful and cold, very slow, no drums",
+    "earl": "pompous faded medieval court music, crumhorn and lute and a slow processional drum, comic and melancholy, an old king in a moving train, cinematic, slow",
 }
 
 def parse():

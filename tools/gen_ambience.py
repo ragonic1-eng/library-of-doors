@@ -34,6 +34,7 @@ BEDS = {
     "stream": "A gentle stream flowing over stones in the evening, crickets, a light breeze",
     "tavern": "A busy old tavern, a crowd murmuring and talking, a fire crackling, mugs clinking",
     "crowd": "A large indoor crowd murmuring in a big hall, people talking quietly",
+    "court": "A log fire crackling inside a moving train carriage, chickens clucking, a dog panting, the train rattling and rumbling on rails",
     "park": "A city park in the morning, birds singing, pigeons cooing, distant traffic",
     "sea": "Gentle ocean waves lapping on a rocky shore, a light wind",
     "diner": "A quiet late night diner, fluorescent lights humming, a coffee machine, distant traffic outside",

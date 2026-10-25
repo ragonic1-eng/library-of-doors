@@ -19,6 +19,9 @@ const out = {};
 let ready = 0;
 for (const [sid, sc] of Object.entries(book.scenes)) {
   const miss = [];
+  // A scene with no bed assigned plays in silence (owner, 2026-10-25, twice): every scene needs music and ambience.
+  if (!sc.music) miss.push("no music assigned");
+  if (!sc.ambience && !sc.beats.some((b) => b.ambience)) miss.push("no ambience assigned");
   if (sc.music && sc.music !== "none" && !has("audio", "music", `${sc.music}.mp3`)) miss.push(`music ${sc.music}`);
   for (const a of [sc.ambience, ...[...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])].map((b) => b.ambience)])
     if (a && a !== "none" && !has("audio", "ambience", `${a}.mp3`) && !miss.includes(`ambience ${a}`)) miss.push(`ambience ${a}`);

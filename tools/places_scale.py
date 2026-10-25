@@ -166,7 +166,7 @@ PL = {
    "The ceiling about 3 m; packing cases knee-high."),
 }
 import glob, re, shutil
-NEW_PLACES = {"earls-carriage", "earls-library"}  # batch C, awaiting the owner (2026-10-25); batch B places approved 2026-10-25
+NEW_PLACES = set()  # owner approved batch C places (B, B) 2026-10-25
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:
@@ -194,8 +194,13 @@ WHERE = {"nw-2.1-beast-dream-v": "labyrinth", "nw-0.2-threshold-v": "library", "
  "nw-23.3-market-v": "market-b", "nw-23.4-penthouse-v": "penthouse"}
 
 # --- Fact-check fixes (second reader, 2026-10-24) -------------------------------------------------
+BATCH = "AAAABBBCCCDDEEEFFFGGGHHH"
+def built(cid):  # a batch rebuilt to density is edited directly; old one-off fixes must never overwrite it again
+    sc = shots.get(cid, {}).get("scene", "0")
+    return BATCH[min(int(sc.split(".")[0]), 23)] in book.get("dense", [])
 def fix(cid, cast_=None, kf=None, mo=None, src=None):
     if cid not in shots: return  # since turned into a still or dropped
+    if built(cid): return
     sh = shots[cid]
     if cast_ is not None:
         sh["cast"] = cast_
@@ -266,9 +271,12 @@ def scale_line(people, where):
     return f"Scale: {people_txt}{PL[where]['scale']} Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
 for cid, sh in shots.items():
     if sh.get("reuse"): continue  # a finished picture from the Sandman, used as it is
-    w = WHERE.get(cid, sh.get("place")); sh["place"] = w; sh["location"] = PL[w]["look"]; sh["scale"] = scale_line(sh["cast"], w)
+    w = sh.get("place") if built(cid) else WHERE.get(cid, sh.get("place")); sh["place"] = w; sh["location"] = PL[w]["look"]; sh["scale"] = scale_line(sh["cast"], w)
     if cid in WHERE: sh["audited"] = True  # the 42 clips: second reader's fourteen fixes applied above
 
 for f, d in ((C, cast), (B, book), (P, data)):
-    json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2); open(f, "a", encoding="utf-8").write("\n")
+    # Keep each file's own line endings (book.json is LF, the cast record and shot list CRLF): Windows text mode
+    # would turn every file CRLF and bury the real change in a whole-file diff.
+    crlf = b"\r\n" in open(f, "rb").read(200)
+    open(f, "w", encoding="utf-8", newline="\r\n" if crlf else "\n").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
 print(shots["nw-8.3-stairs-v"]["scale"]); print(shots["nw-19.1-strike-v"]["scale"]); print(shots["nw-16.1-plank-v"]["scale"])

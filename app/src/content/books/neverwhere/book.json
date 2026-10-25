@@ -2636,7 +2636,9 @@
           "7.1.B": "Aurie offers Anaesthesia's quartz bead.",
           "7.1.C": "Aurie offers nothing and goes to find them herself."
         }
-      }
+      },
+      "music": "market",
+      "ambience": "crowd"
     },
     "7.2": {
       "id": "7.2",
@@ -2692,7 +2694,9 @@
           ]
         }
       ],
-      "source": "story map 3.1 · novel ch. 5 (lines 3245 to 3254)"
+      "source": "story map 3.1 · novel ch. 5 (lines 3245 to 3254)",
+      "music": "market",
+      "ambience": "crowd"
     },
     "7.3": {
       "id": "7.3",
@@ -2810,7 +2814,9 @@
           ]
         }
       ],
-      "source": "story map 3.2 · novel pp. 87 to 94"
+      "source": "story map 3.2 · novel pp. 87 to 94",
+      "music": "market",
+      "ambience": "crowd"
     },
     "8.1": {
       "id": "8.1",
@@ -2849,8 +2855,7 @@
             "hunter",
             "varney",
             "door",
-            "marquis",
-            "aurie"
+            "marquis"
           ]
         },
         {
@@ -2879,7 +2884,8 @@
             "aurie",
             "marquis",
             "door"
-          ]
+          ],
+          "ambience": "tunnels"
         }
       ],
       "choices": [
@@ -2923,7 +2929,9 @@
           "8.1.A": "Aurie sits down where she is, alone.",
           "8.1.B": "Aurie follows them at a distance anyway."
         }
-      }
+      },
+      "music": "market",
+      "ambience": "crowd"
     },
     "8.2": {
       "id": "8.2",
@@ -2940,7 +2948,9 @@
         }
       ],
       "next": "8.3",
-      "source": "story map 3.3b · novel pp. 94 to 96"
+      "source": "story map 3.3b · novel pp. 94 to 96",
+      "music": "london",
+      "ambience": "tunnels"
     },
     "8.3": {
       "id": "8.3",
@@ -2976,7 +2986,8 @@
             "door",
             "marquis",
             "hunter"
-          ]
+          ],
+          "ambience": "tunnels"
         },
         {
           "text": "She saved my life. She could have left me on the pavement. She didn't."
@@ -2986,7 +2997,9 @@
         }
       ],
       "next": "8.4",
-      "source": "story map c5 · novel pp. 96 to 98"
+      "source": "story map c5 · novel pp. 96 to 98",
+      "music": "gentlemen",
+      "ambience": "tube"
     },
     "8.4": {
       "id": "8.4",
@@ -3087,7 +3100,9 @@
           ]
         }
       ],
-      "source": "story map 3.4 · novel pp. 98 to 100"
+      "source": "story map 3.4 · novel pp. 98 to 100",
+      "music": "door",
+      "ambience": "river"
     },
     "8.5": {
       "id": "8.5",
@@ -3114,7 +3129,9 @@
         }
       ],
       "next": "9.1",
-      "source": "story map c6 · novel p. 100"
+      "source": "story map c6 · novel p. 100",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "9.1": {
       "id": "9.1",
@@ -3162,7 +3179,8 @@
               "cast": [
                 "aurie",
                 "lear"
-              ]
+              ],
+              "ambience": "tube"
             },
             {
               "text": "The marquis trades him a tune for a train schedule: a pennywhistle reel, and coins rain onto the coat. Don't overuse it, he says."
@@ -3188,7 +3206,8 @@
               "cast": [
                 "aurie",
                 "lear"
-              ]
+              ],
+              "ambience": "tube"
             },
             {
               "text": "The marquis trades him a tune for a train schedule: a pennywhistle reel, and coins rain onto the coat. Don't overuse it, he says."
@@ -3211,7 +3230,9 @@
           "9.1.A": "Aurie says there are no such things as angels.",
           "9.1.B": "Aurie dares him to show her one."
         }
-      }
+      },
+      "music": "marquis",
+      "ambience": "tunnels"
     },
     "9.2": {
       "id": "9.2",
@@ -3281,7 +3302,9 @@
           ]
         }
       ],
-      "source": "story map 4.2 · novel ch. 6, pp. 105 to 107"
+      "source": "story map 4.2 · novel ch. 6, pp. 105 to 107",
+      "music": "below",
+      "ambience": "tube"
     },
     "9.3": {
       "id": "9.3",
@@ -3309,7 +3332,9 @@
         }
       ],
       "next": "9.4",
-      "source": "story map c7 · novel pp. 107 to 109"
+      "source": "story map c7 · novel pp. 107 to 109",
+      "music": "gentlemen",
+      "ambience": "cellar"
     },
     "9.4": {
       "id": "9.4",
@@ -3343,7 +3368,8 @@
             "earl",
             "tooley",
             "door"
-          ]
+          ],
+          "ambience": "court"
         },
         {
           "text": "I am the Lady Door. The Lord Portico was my father. The earl brightens: come-come-come. Let me look at you.",
@@ -3354,7 +3380,7 @@
           ]
         },
         {
-          "text": "And I, says the marquis, am de Carabas. Tooley blinks: de Carabas the thief? The bodysnatcher? The traitor?",
+          "text": "The marquis bows and gives his name. The jester blinks: the thief? The bodysnatcher? The traitor?",
           "still": "nw-9.4-tooley",
           "cast": [
             "marquis",
@@ -3466,7 +3492,9 @@
           ]
         }
       ],
-      "source": "story map 4.3 · novel ch. 6 to 7, pp. 110 to 118"
+      "source": "story map 4.3 · novel ch. 6 to 7, pp. 110 to 118",
+      "music": "earl",
+      "ambience": "tube"
     },
     "9.5": {
       "id": "9.5",
@@ -3515,7 +3543,8 @@
               "cast": [
                 "aurie",
                 "earl"
-              ]
+              ],
+              "ambience": "tube"
             }
           ]
         },
@@ -3544,12 +3573,15 @@
               "cast": [
                 "aurie",
                 "earl"
-              ]
+              ],
+              "ambience": "tube"
             }
           ]
         }
       ],
-      "source": "story map 4.4 · novel ch. 7, pp. 119 to 122"
+      "source": "story map 4.4 · novel ch. 7, pp. 119 to 122",
+      "music": "earl",
+      "ambience": "dreaming"
     },
     "9.6": {
       "id": "9.6",
@@ -3574,7 +3606,8 @@
           "cast": [
             "oldbailey",
             "marquis"
-          ]
+          ],
+          "ambience": "rain"
         },
         {
           "text": "The Great Beast of London, says Old Bailey: a butcher's animal that got into the Fleet Ditch, ate the sewers, and grew."
@@ -3584,7 +3617,9 @@
         }
       ],
       "next": "10.1",
-      "source": "story map c9 · novel ch. 8, pp. 123 to 126"
+      "source": "story map c9 · novel ch. 8, pp. 123 to 126",
+      "music": "marquis",
+      "ambience": "tube"
     },
     "10.1": {
       "id": "10.1",
@@ -7523,6 +7558,7 @@
   },
   "signedOff": {
     "A": "2026-10-25, owner, in chat",
-    "B": "2026-10-25, owner, in chat"
+    "B": "2026-10-25, owner, in chat",
+    "C": "2026-10-25, owner, in chat"
   }
 }

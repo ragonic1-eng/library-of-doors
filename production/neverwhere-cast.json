@@ -487,10 +487,11 @@
     },
     "ruislip": {
       "name": "Ruislip",
-      "approved": false,
+      "approved": true,
       "sheet": "characters/ruislip/sheet.png",
       "lock": "Ruislip exactly as in his sheet: a huge, fat Samoan Londoner of about thirty-five, shaved head with a small topknot, bare-chested, a grubby white cloth wrapped round his middle like a sumo belt, bare feet.",
-      "height": 1.85
+      "height": 1.85,
+      "approvedFrom": "characters/ruislip/candidates/ruislip-sheet-v2.png"
     }
   },
   "props": {
@@ -843,15 +844,17 @@
       "name": "The Earl's Court, inside a Tube carriage",
       "look": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
       "scale": "A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-earls-carriage/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-earls-carriage/candidates/nw-place-earls-carriage-v2.png"
     },
     "earls-library": {
       "name": "The earl's library of lost things",
       "look": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
       "scale": "Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-earls-library/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-earls-library/candidates/nw-place-earls-library-v2.png"
     },
     "penthouse": {
       "name": "The penthouse",
