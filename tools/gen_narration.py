@@ -158,7 +158,19 @@ def chatterbox_tts(text, voice, exaggeration=0.7, cfg=0.3):
 # The voice model sometimes reads its direction aloud, repeats a phrase, skips words, or goes quiet partway
 # through while claiming it read everything. Each gateway take is listened to (faster-whisper on this PC, free; gpt-audio as the backup transcriber)
 # and, when numpy is available (tools/venv), measured for dead air. A failed take is recorded again.
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def _num(n):
+    """Spell out 0..9999 the way a narrator says it (1500 -> fifteen hundred), so a transcriber's digits match the script."""
+    if n < 20: return _ONES[n]
+    if n < 100: return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    if n < 10000 and n % 100 == 0 and n // 100 < 100 and n % 1000 != 0: return _num(n // 100) + " hundred"
+    if 1100 <= n <= 1999 and n % 100: return _num(n // 100) + " " + _num(n % 100)  # a year: thirteen eighty nine
+    if n < 1000: return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " and " + _num(n % 100))
+    return _num(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _num(n % 1000))
+
 def _words(t):
+    t = re.sub(r"\d[\d,]*", lambda m: _num(int(m.group().replace(",", ""))) if int(m.group().replace(",", "") or 0) < 10000 else m.group(), t)
     t = t.lower().replace("’", "'").replace("‘", "'")
     t = re.sub(r"[-–—]", " ", t)
     t = re.sub(r"[^a-z0-9' ]+", " ", t)

@@ -1598,7 +1598,7 @@
         "aurie"
       ],
       "place": "scottish-street",
-      "keyframe": "Night, rain: through the steamed, glowing window of the pub, a blurred leaving party of friends with pints and paper bunting; outside, Aurie in her leaving party clothes (black going-out top, black jeans, black coat, wet hair) stands on the wet cobbles with her back to the camera, looking in.",
+      "keyframe": "Night, rain: through the steamed, glowing window of the pub, a blurred leaving party of friends with pints and paper bunting; outside on the wet cobbles, seen from behind, Aurie in her leaving party clothes (black going-out top, black jeans, black coat) stands looking in, the white umbrella still rolled up tight under her arm, not open.",
       "source": "novel prologue lines 25-45",
       "audited": false,
       "location": "A narrow street in a small Scottish town at night, outside a pub with glowing windows; pelting rain, wet cobbles.",
@@ -1653,28 +1653,11 @@
         "ross"
       ],
       "place": "tunnels",
-      "keyframe": "In the burrow by lamplight: Mr Ross (huge, hairless, grubby, filthy T-shirt and crusted jeans) looms over Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted), tearing at her rags; his knife has just caught her arm and it bleeds; she stares up at him.",
+      "keyframe": "In the low stone burrow by lamplight: Mr Ross (huge, hairless, grubby, filthy T-shirt and crusted jeans) looms over Door (filthy, blood-stained and tangled, the enormous brown leather flying jacket, short matted near-black hair), gripping her by the collar of her jacket; a thin cut on her forearm where his knife has nicked it; she stares up at him, defiant.",
       "source": "novel ch. 1 lines 420-440",
       "audited": false,
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-1.1-knee-v": {
-      "kind": "clip",
-      "scene": "1.1",
-      "cast": [
-        "door",
-        "croup",
-        "vandemar"
-      ],
-      "place": "tunnels",
-      "keyframe": "In the tunnel: Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted), bleeding from her arm, is running straight at Mr Croup (thin, pallid, lank orange hair, greasy black suit with wrong seams), who blocks her way, smiling; Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same suit) stands a few steps behind him.",
-      "motion": "Door drives her knee hard into Mr Croup as she reaches him; he doubles over; she dodges past Mr Vandemar's reaching hand and runs off down the tunnel into the dark, bleeding. Locked-off or slow camera; no cut.",
-      "seconds": 5,
-      "source": "novel ch. 1 lines 440-460",
-      "audited": false,
-      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
-      "scale": "Scale: People and creatures: Door 1.52 m; Mr Croup 1.68 m, about half a head taller than Door; Mr Vandemar 2.05 m, about two and a half heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "nw-1.2-postit": {
       "kind": "still",
@@ -1879,8 +1862,8 @@
         "aurie"
       ],
       "place": "orme-passage",
-      "keyframe": "Looking straight down an open manhole from above: Aurie in her suit (black trouser suit, white shirt, black coat) is on the rusted rungs just below the rim, climbing down into total darkness, red flare light on her shoulders and the top of her head.",
-      "motion": "She climbs down rung by rung into the black; the red flare light from above fades on her as she sinks into the dark until only the rungs show. Seen from above, her face never turned up. Locked-off or slow camera; no cut.",
+      "keyframe": "Looking straight down into an open manhole from directly above: far below the rim, Aurie in her suit (black trouser suit, white shirt, black coat) is climbing DOWN the rusted rungs away from the camera, seen only from above as the top of her head and her shoulders, her face turned down to the dark; red flare light from above on her hair; total darkness below her.",
+      "motion": "She keeps climbing down, rung by rung, away from the camera into the black; the red flare light fades on her until only the rungs show. Her face is never turned up. Locked-off or slow camera; no cut.",
       "seconds": 5,
       "source": "novel ch. 2 lines 1310-1325",
       "audited": false,
@@ -1937,7 +1920,7 @@
         "lucienne"
       ],
       "place": "library",
-      "keyframe": "First frame of a talking loop. Medium shot in Lucienne's library: Lucienne, exactly as in her Sandman sheet, holds up her lantern beside the dark door marked NEVERWHERE, facing the camera at a slight angle, eyes on someone beside the lens, mouth closed.",
+      "keyframe": "First frame of a talking loop. Medium shot, waist up, filling the frame: Lucienne, exactly as in her Sandman sheet, holds up her lantern, the dark door marked NEVERWHERE just behind her shoulder, facing the camera at a slight angle, eyes on someone just beside the lens, mouth closed.",
       "motion": "Lucienne speaks quietly and gravely to someone just beside the camera, small nods, the lantern steady. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
       "seconds": 5,
       "source": "bridge (bridges.md)",
@@ -1953,7 +1936,7 @@
         "oldwoman"
       ],
       "place": "scottish-street",
-      "keyframe": "First frame of a talking loop. Medium shot at night in the rain outside the pub: the old woman with the umbrella (tiny, very old, sharp eyes in a beaky grimy face, wool hat, layers of coats and shawls) bends toward the camera, holding someone's hand palm up just out of frame, eyes on the palm, mouth closed.",
+      "keyframe": "First frame of a talking loop. Medium shot, waist up, at night in the rain outside the pub: the old woman with the umbrella (tiny, very old, sharp eyes in a beaky grimy face, wool hat, layers of coats and shawls) bends toward the camera with NO umbrella of her own, rain on her hat, holding someone's hand palm up just out of frame, eyes on the palm, mouth closed.",
       "motion": "The old woman speaks, peering at the palm, small shakes of her head, a sudden sharp look up, rain dripping from her hat. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
       "seconds": 5,
       "source": "novel prologue lines 45-95",
@@ -1969,7 +1952,7 @@
         "jessica"
       ],
       "place": "brick-wall",
-      "keyframe": "First frame of a talking loop. Medium shot at night under the street lamp by the high brick wall: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) faces the camera at a slight angle, impatient, arms folded, mouth closed.",
+      "keyframe": "First frame of a talking loop. Medium shot, waist up, filling the frame, at night under the street lamp by the high brick wall: Jessica (British Korean, long dark chestnut corkscrew curls, camel city coat over a black dress) faces the camera at a slight angle, impatient, arms folded, mouth closed.",
       "motion": "Jessica talks briskly and impatiently to someone just beside the camera, a sharp gesture toward the street, a glance at her watch. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
       "seconds": 5,
       "source": "novel ch. 1 lines 645-690",
