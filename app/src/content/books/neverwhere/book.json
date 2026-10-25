@@ -49,7 +49,16 @@
           ]
         },
         {
-          "text": "On its far wall, one of the three new doors has begun to rattle, as if someone were knocking from the other side.",
+          "text": "On its far wall, one of the three new doors has begun to rattle.",
+          "unless": [
+            "sandman:@end-A",
+            "sandman:@end-B",
+            "sandman:@end-C",
+            "sandman:@end-R"
+          ]
+        },
+        {
+          "text": "As if someone were knocking from the other side.",
           "unless": [
             "sandman:@end-A",
             "sandman:@end-B",
@@ -76,7 +85,13 @@
           ]
         },
         {
-          "text": "The Dreaming kept her anyway, the way it keeps every dream it is not ready to lose.",
+          "text": "The Dreaming kept her anyway.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "It keeps every dream it is not ready to lose.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ]
@@ -92,7 +107,13 @@
           ]
         },
         {
-          "text": "You always wanted to know, he says, what it is like to be one of them. One life. No idea how it ends.",
+          "text": "You always wanted to know, he says, what it is like to be one of them.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "One life. No idea how it ends.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ]
@@ -108,7 +129,13 @@
           ]
         },
         {
-          "text": "The nightmares she can no longer hold drift out into the waking world. One of them has found a sleeper in London.",
+          "text": "The nightmares she can no longer hold drift out into the waking world.",
+          "if": [
+            "sandman:last=end-B|end-A|end-C|end-R"
+          ]
+        },
+        {
+          "text": "One of them has found a sleeper in London.",
           "if": [
             "sandman:last=end-B|end-A|end-C|end-R"
           ]
@@ -124,7 +151,13 @@
           ]
         },
         {
-          "text": "A flat over a bakery, an office off the Strand, a fiancée called Jessica, a name nobody questions.",
+          "text": "A flat over a bakery. An office off the Strand.",
+          "if": [
+            "sandman:last=end-C|end-A|end-B|end-R"
+          ]
+        },
+        {
+          "text": "A fiancée called Jessica, and a name nobody questions.",
           "if": [
             "sandman:last=end-C|end-A|end-B|end-R"
           ]
@@ -147,7 +180,13 @@
           ]
         },
         {
-          "text": "So Lucienne brings her the only new thing in the Dreaming: a door that was not on the wall yesterday.",
+          "text": "So Lucienne brings her the only new thing in the Dreaming.",
+          "if": [
+            "sandman:last=end-R|end-A|end-B|end-C"
+          ]
+        },
+        {
+          "text": "A door that was not on the wall yesterday.",
           "if": [
             "sandman:last=end-R|end-A|end-B|end-C"
           ]
@@ -159,7 +198,7 @@
           ]
         },
         {
-          "text": "Lucienne's report: a dream has come in from the waking world that belongs to no one here.",
+          "text": "Lucienne's report: a dream has come in from the waking world.",
           "unless": [
             "sandman:last=end-C|end-A|end-B|end-R"
           ],
@@ -169,7 +208,19 @@
           ]
         },
         {
-          "text": "A sewer. A boar the size of an ox. A spear, in a hand that is not quite a hand.",
+          "text": "It belongs to no one here.",
+          "unless": [
+            "sandman:last=end-C|end-A|end-B|end-R"
+          ]
+        },
+        {
+          "text": "A sewer. A boar the size of an ox.",
+          "unless": [
+            "sandman:last=end-C|end-A|end-B|end-R"
+          ]
+        },
+        {
+          "text": "A spear, in a hand that is not quite a hand.",
           "unless": [
             "sandman:last=end-C|end-A|end-B|end-R"
           ]
@@ -185,13 +236,24 @@
           ]
         },
         {
-          "text": "A sewer, a boar the size of an ox, a spear in a hand that is not quite a hand.",
+          "text": "A sewer, and a boar the size of an ox.",
           "if": [
             "sandman:last=end-C|end-A|end-B|end-R"
           ]
         },
         {
-          "text": "Someone in London dreams it every night and never reaches the end. A dream that nobody finishes becomes a door."
+          "text": "A spear, in a hand that is not quite a hand.",
+          "if": [
+            "sandman:last=end-C|end-A|end-B|end-R"
+          ]
+        },
+        {
+          "text": "Someone in London dreams it every night, and never reaches the end."
+        },
+        {
+          "text": "A dream that nobody finishes becomes a door.",
+          "still": "nw-0.1-newdoor",
+          "cast": []
         },
         {
           "text": "It is her nightmare. She will have to go in and fetch it back.",
@@ -340,7 +402,11 @@
           ]
         },
         {
-          "text": "Her friends chipped in for it: the whole London Underground, printed on the cloth."
+          "text": "Her friends chipped in for it: the whole London Underground, printed on the cloth.",
+          "still": "nw-0.3-umbrella",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "A cracked old voice: you want to keep an eye out. They'll move you on.",
@@ -351,7 +417,12 @@
           ]
         },
         {
-          "text": "The old woman takes her hand, turns the palm to the light, and blinks."
+          "text": "The old woman takes her hand, turns the palm to the light, and blinks.",
+          "still": "nw-0.3-palm",
+          "cast": [
+            "oldwoman",
+            "aurie"
+          ]
         }
       ],
       "choices": [
@@ -441,11 +512,14 @@
           "card": "Three years later · under London"
         },
         {
-          "text": "Under London, a girl has run for four days. At last she sleeps, in a burrow of stone.",
+          "text": "Under London, a girl has run for four days.",
           "still": "nw-1.1-burrow",
           "cast": [
             "door"
           ]
+        },
+        {
+          "text": "At last she sleeps, in a burrow of stone."
         },
         {
           "text": "Somewhere behind her, two gentlemen in elegant black suits send their canary ahead.",
@@ -457,7 +531,11 @@
           ]
         },
         {
-          "text": "Mr Ross: huge, hairless, and very fond of hurting things."
+          "text": "Mr Ross: huge, hairless, and very fond of hurting things.",
+          "still": "nw-1.1-ross",
+          "cast": [
+            "ross"
+          ]
         },
         {
           "text": "A rat crosses the tunnel. Mr Vandemar's knife pins it, thirty feet away.",
@@ -468,12 +546,15 @@
           ]
         },
         {
-          "text": "He eats it head first. Mr Croup slaps it from his hand: people to damage, Mr Vandemar.",
+          "text": "He eats it head first. Mr Croup slaps it from his hand.",
           "clip": "nw-1.1-rat-v",
           "cast": [
             "croup",
             "vandemar"
           ]
+        },
+        {
+          "text": "People to damage, Mr Vandemar."
         },
         {
           "text": "Far ahead, their canary has followed her scent to the burrow where she sleeps.",
@@ -484,12 +565,15 @@
           ]
         },
         {
-          "text": "He pulls the rags off her and stabs at her heart. She rolls; the blade catches her arm.",
+          "text": "He pulls the rags off her, and stabs at her heart.",
           "still": "nw-1.1-ross-tear",
           "cast": [
             "door",
             "ross"
           ]
+        },
+        {
+          "text": "She rolls. The blade catches her arm."
         },
         {
           "text": "She lays her hand on his chest, and opens him.",
@@ -502,7 +586,12 @@
           ]
         },
         {
-          "text": "She knees Mr Croup as she passes, and runs, bleeding."
+          "text": "She knees Mr Croup as she passes, and runs, bleeding.",
+          "still": "nw-1.1-knee",
+          "cast": [
+            "door",
+            "croup"
+          ]
         },
         {
           "text": "Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe.",
@@ -533,21 +622,44 @@
           "ambience": "office"
         },
         {
-          "text": "Gary from the next desk picks up one of her little Eeyore toys: going anywhere nice tonight?"
+          "text": "Gary from the next desk picks up one of her little Eeyore toys.",
+          "still": "nw-1.2-gary",
+          "cast": [
+            "gary",
+            "aurie"
+          ]
         },
         {
-          "text": "A yellow Post-it on Jessica's photo says: tonight. Dinner with her boss. Aurie forgot.",
+          "text": "Going anywhere nice tonight?"
+        },
+        {
+          "text": "A yellow Post-it on Jessica's photo says: tonight.",
           "still": "nw-1.2-postit",
           "cast": [
             "jessica"
           ]
         },
         {
-          "text": "She runs home to change, drops her keys on the hall table so as not to forget them, and runs out again.",
+          "text": "Dinner with her boss. Aurie forgot."
+        },
+        {
+          "text": "She runs home to change.",
           "clip": "nw-1.2-run-v",
           "cast": [
             "aurie"
           ],
+          "ambience": "rain"
+        },
+        {
+          "text": "She drops her keys on the hall table, so as not to forget them.",
+          "ambience": "rain",
+          "still": "nw-1.2-keys",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "And runs out again.",
           "ambience": "rain"
         },
         {
@@ -558,13 +670,16 @@
           ]
         },
         {
-          "text": "On the way Aurie stops to drop a coin to an old man in a doorway. There isn't time, says Jessica.",
+          "text": "On the way, Aurie drops a coin to an old man in a doorway.",
           "still": "nw-1.2-coin",
           "cast": [
             "aurie",
             "jessica",
             "iliaster"
           ]
+        },
+        {
+          "text": "There isn't time, says Jessica."
         },
         {
           "text": "Ahead of them, a door opens in a high brick wall where there was no door.",
@@ -594,8 +709,15 @@
           ]
         },
         {
-          "text": "The girl's eyes open, white in a smudge of dust and blood: not a hospital. They'll find me.",
+          "text": "The girl's eyes open, white in a smudge of dust and blood.",
           "still": "nw-1.2-eyes",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Not a hospital. They'll find me.",
+          "still": "nw-1.2-plea",
           "cast": [
             "door"
           ]
@@ -621,7 +743,11 @@
               ]
             },
             {
-              "text": "Put that girl down, says Jessica, or this engagement is at an end."
+              "text": "Put that girl down, says Jessica, or this engagement is at an end.",
+              "still": "nw-1.2-ultimatum",
+              "cast": [
+                "jessica"
+              ]
             },
             {
               "text": "Aurie walks on, and leaves her on the pavement in tears.",
@@ -633,10 +759,17 @@
               ]
             },
             {
-              "text": "At the flat the keys are locked inside. The girl touches the door, and it swings open.",
+              "text": "At the flat, the keys are locked inside.",
               "still": "nw-1.2-flat",
               "cast": [
                 "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "The girl touches the door, and it swings open.",
+              "still": "nw-1.2-touch",
+              "cast": [
                 "door"
               ]
             }
@@ -656,7 +789,12 @@
           "next": "1.3",
           "aftermath": [
             {
-              "text": "Aurie dials, gives no name, and lets Jessica take her arm."
+              "text": "Aurie dials, gives no name, and lets Jessica take her arm.",
+              "still": "nw-1.2-dial",
+              "cast": [
+                "aurie",
+                "jessica"
+              ]
             }
           ]
         }
@@ -704,7 +842,12 @@
           ]
         },
         {
-          "text": "Aurie carries her home after all."
+          "text": "Aurie carries her home after all.",
+          "still": "nw-1.3-carry",
+          "cast": [
+            "aurie",
+            "door"
+          ]
         }
       ],
       "next": "2.1",
@@ -727,7 +870,12 @@
           ]
         },
         {
-          "text": "A spear in her hand, a hand furred and clawed. The charge. Face down in bloody water."
+          "text": "A spear in her hand. A hand furred and clawed.",
+          "still": "nw-2.1-claw",
+          "cast": []
+        },
+        {
+          "text": "The charge. Face down in bloody water."
         },
         {
           "text": "She wakes on the sofa, gasping. The girl is asleep in her bed.",
@@ -821,7 +969,7 @@
           ]
         },
         {
-          "text": "Two gentlemen in black suits cut two centuries wrong, holding a poster: HAVE YOU SEEN THIS GIRL?",
+          "text": "Two gentlemen in black suits cut two centuries wrong.",
           "still": "nw-2.2-doorway",
           "cast": [
             "aurie",
@@ -830,7 +978,20 @@
           ]
         },
         {
-          "text": "Mr Croup, small and orange-haired, smiles a fraction late. Mr Vandemar, huge, says nothing."
+          "text": "They hold up a poster: HAVE YOU SEEN THIS GIRL?",
+          "still": "nw-2.2-poster",
+          "cast": [
+            "croup",
+            "door"
+          ]
+        },
+        {
+          "text": "Mr Croup, small and orange-haired, smiles a fraction late. Mr Vandemar, huge, says nothing.",
+          "still": "nw-2.2-croup",
+          "cast": [
+            "croup",
+            "vandemar"
+          ]
         }
       ],
       "conversation": {
@@ -877,7 +1038,7 @@
               "text": "They thank her for her time, and leave."
             },
             {
-              "text": "The phone rings once and dies in her hand: the cord hangs in two pieces. From the answering machine, Jessica's voice.",
+              "text": "The phone rings once, and dies in her hand.",
               "still": "nw-2.2-machine",
               "cast": [
                 "aurie",
@@ -885,10 +1046,35 @@
               ]
             },
             {
-              "text": "You embarrassed me very deeply last night, Aurie. Our engagement is at an end. I shan't be returning the ring. Bye."
+              "text": "The cord hangs in two pieces."
             },
             {
-              "text": "Friday's dinner. The girl on the pavement. Aurie puts the dead receiver down very carefully."
+              "text": "From the answering machine, Jessica's voice.",
+              "still": "nw-2.2-tape",
+              "cast": []
+            },
+            {
+              "text": "You embarrassed me very deeply last night, Aurie."
+            },
+            {
+              "text": "Our engagement is at an end.",
+              "still": "nw-2.2-jessphone",
+              "cast": [
+                "jessica"
+              ]
+            },
+            {
+              "text": "I shan't be returning the ring. Bye."
+            },
+            {
+              "text": "Friday's dinner. The girl on the pavement."
+            },
+            {
+              "text": "Aurie puts the dead receiver down very carefully.",
+              "still": "nw-2.2-receiver",
+              "cast": [
+                "aurie"
+              ]
             },
             {
               "text": "The girl is in the kitchen, making tea. I'm Door, she says.",
@@ -927,7 +1113,7 @@
               "text": "They thank her for her time, smiling, and leave."
             },
             {
-              "text": "The phone rings once and dies in her hand: the cord hangs in two pieces. From the answering machine, Jessica's voice.",
+              "text": "The phone rings once, and dies in her hand.",
               "still": "nw-2.2-machine",
               "cast": [
                 "aurie",
@@ -935,10 +1121,35 @@
               ]
             },
             {
-              "text": "You embarrassed me very deeply last night, Aurie. Our engagement is at an end. I shan't be returning the ring. Bye."
+              "text": "The cord hangs in two pieces."
             },
             {
-              "text": "Friday's dinner. The girl on the pavement. Aurie puts the dead receiver down very carefully."
+              "text": "From the answering machine, Jessica's voice.",
+              "still": "nw-2.2-tape",
+              "cast": []
+            },
+            {
+              "text": "You embarrassed me very deeply last night, Aurie."
+            },
+            {
+              "text": "Our engagement is at an end.",
+              "still": "nw-2.2-jessphone",
+              "cast": [
+                "jessica"
+              ]
+            },
+            {
+              "text": "I shan't be returning the ring. Bye."
+            },
+            {
+              "text": "Friday's dinner. The girl on the pavement."
+            },
+            {
+              "text": "Aurie puts the dead receiver down very carefully.",
+              "still": "nw-2.2-receiver",
+              "cast": [
+                "aurie"
+              ]
             },
             {
               "text": "The girl is in the kitchen, making tea. I'm Door, she says.",
@@ -985,7 +1196,7 @@
               "text": "They find nothing, and leave."
             },
             {
-              "text": "The phone rings once and dies in her hand: the cord hangs in two pieces. From the answering machine, Jessica's voice.",
+              "text": "The phone rings once, and dies in her hand.",
               "still": "nw-2.2-machine",
               "cast": [
                 "aurie",
@@ -993,18 +1204,49 @@
               ]
             },
             {
-              "text": "You embarrassed me very deeply last night, Aurie. Our engagement is at an end. I shan't be returning the ring. Bye."
+              "text": "The cord hangs in two pieces."
             },
             {
-              "text": "Friday's dinner. The girl on the pavement. Aurie puts the dead receiver down very carefully."
+              "text": "From the answering machine, Jessica's voice.",
+              "still": "nw-2.2-tape",
+              "cast": []
             },
             {
-              "text": "The girl is simply there in the kitchen, making tea. She does not look at Aurie for a long time. I'm Door.",
+              "text": "You embarrassed me very deeply last night, Aurie."
+            },
+            {
+              "text": "Our engagement is at an end.",
+              "still": "nw-2.2-jessphone",
+              "cast": [
+                "jessica"
+              ]
+            },
+            {
+              "text": "I shan't be returning the ring. Bye."
+            },
+            {
+              "text": "Friday's dinner. The girl on the pavement."
+            },
+            {
+              "text": "Aurie puts the dead receiver down very carefully.",
+              "still": "nw-2.2-receiver",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "The girl is simply there in the kitchen, making tea.",
               "still": "nw-2.2-tea",
               "cast": [
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "She does not look at Aurie for a long time."
+            },
+            {
+              "text": "I'm Door."
             }
           ]
         }
@@ -1028,7 +1270,9 @@
           ]
         },
         {
-          "text": "Find the marquis de Carabas, it says."
+          "text": "Find the marquis de Carabas, it says.",
+          "still": "nw-2.3-note",
+          "cast": []
         },
         {
           "text": "The pigeon goes out over the rooftops.",
@@ -1109,14 +1353,30 @@
           "card": "Sunday"
         },
         {
-          "text": "Sunday. Jessica's machine is off; so is her mobile. Aurie plays the message again and again, waiting for warmth in it. There is none.",
+          "text": "Sunday. Jessica's machine is off, and so is her mobile.",
           "still": "nw-3.1-sunday",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "What is real is the note in the girl's hand: find the marquis de Carabas. Orme Passage, after dark. Turn three times."
+          "text": "Aurie plays the message again and again, waiting for warmth in it."
+        },
+        {
+          "text": "There is none."
+        },
+        {
+          "text": "What is real is the note in the girl's hand.",
+          "still": "nw-3.1-note",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Find the marquis de Carabas. Orme Passage, after dark."
+        },
+        {
+          "text": "Turn three times."
         },
         {
           "text": "Orme Passage: an alley that should not exist, under one gas jet.",
@@ -1126,15 +1386,22 @@
           ]
         },
         {
-          "text": "She turns three times widdershins, feeling foolish."
+          "text": "She turns three times widdershins, feeling foolish.",
+          "still": "nw-3.1-turn",
+          "cast": [
+            "aurie"
+          ]
         },
         {
-          "text": "She tosses the note at a bin, and a pile of rags stands up and catches it.",
+          "text": "She tosses the note at a bin.",
           "clip": "nw-3.1-rags-v",
           "cast": [
             "aurie",
             "marquis"
           ]
+        },
+        {
+          "text": "A pile of rags stands up, and catches it."
         },
         {
           "text": "The marquis de Carabas: a huge black coat, high boots, rags beneath, eyes burning white.",
@@ -1216,7 +1483,11 @@
           ]
         },
         {
-          "text": "No questions, no buts: he will hide Door until the Floating Market, two days from now."
+          "text": "No questions, no buts: he will hide Door until the Floating Market, two days from now.",
+          "still": "nw-3.2-rules",
+          "cast": [
+            "marquis"
+          ]
         },
         {
           "text": "Rusted rungs, down into total darkness.",
@@ -1233,7 +1504,11 @@
           ]
         },
         {
-          "text": "Above her, the marquis lets go with both hands, and waggles his fingers."
+          "text": "Above her, the marquis lets go with both hands, and waggles his fingers.",
+          "still": "nw-3.2-fingers",
+          "cast": [
+            "marquis"
+          ]
         }
       ],
       "choices": [
@@ -1257,7 +1532,12 @@
               ]
             },
             {
-              "text": "The marquis forces a little silver box on him: keep it safe for me."
+              "text": "The marquis forces a little silver box on him: keep it safe for me.",
+              "still": "nw-3.2-box",
+              "cast": [
+                "marquis",
+                "oldbailey"
+              ]
             },
             {
               "text": "A broom cupboard lets them out into Aurie's own stairwell.",
@@ -1288,7 +1568,12 @@
               ]
             },
             {
-              "text": "The marquis forces a little silver box on him: keep it safe for me."
+              "text": "The marquis forces a little silver box on him: keep it safe for me.",
+              "still": "nw-3.2-box",
+              "cast": [
+                "marquis",
+                "oldbailey"
+              ]
             },
             {
               "text": "A broom cupboard lets them out into Aurie's own stairwell.",
@@ -1400,14 +1685,27 @@
           "card": "Monday"
         },
         {
-          "text": "Monday. The flat is quiet and nobody's but hers. She puts on the suit and goes to work, because that is what Mondays are for.",
+          "text": "Monday. The flat is quiet, and nobody's but hers.",
           "still": "nw-4.1-morning",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "A taxi slides past her raised hand. Then another. At the station her coins fall straight through the ticket machine."
+          "text": "She puts on the suit and goes to work."
+        },
+        {
+          "text": "That is what Mondays are for."
+        },
+        {
+          "text": "A taxi slides past her raised hand. Then another."
+        },
+        {
+          "text": "At the station, her coins fall straight through the ticket machine.",
+          "still": "nw-4.1-coins",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "The Tube is packed.",
@@ -1431,7 +1729,11 @@
           ]
         },
         {
-          "text": "Nobody looks."
+          "text": "Nobody looks.",
+          "still": "nw-4.1-nobody",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "At the office, two men are carrying her desk away.",
@@ -1441,20 +1743,31 @@
           ]
         },
         {
-          "text": "Sylvia from accounts asks politely: and you are?"
+          "text": "Sylvia from accounts asks politely: and you are?",
+          "still": "nw-4.1-sylvia",
+          "cast": []
         },
         {
-          "text": "Gary looks round as if he heard something. She slams a hand on his phone. He smiles up: I'm Gary Perunu. Can I help?",
+          "text": "Gary looks round, as if he heard something.",
           "still": "nw-4.1-gary",
           "cast": [
             "gary"
           ]
         },
         {
+          "text": "She slams a hand on his phone."
+        },
+        {
+          "text": "He smiles up at her."
+        },
+        {
+          "text": "I'm Gary Perunu. Can I help?"
+        },
+        {
           "text": "Not a joke, then. Nobody is playing."
         },
         {
-          "text": "Only one man in London looks straight at her: Hob Gadling, in the window of the White Horse.",
+          "text": "Only one man in London looks straight at her.",
           "still": "nw-4.1-hob",
           "cast": [
             "aurie",
@@ -1465,7 +1778,19 @@
           ]
         },
         {
-          "text": "He raises his glass, puzzled. I know you, he says. From somewhere.",
+          "text": "Hob Gadling, in the window of the White Horse.",
+          "if": [
+            "sandman:HOB_FRIEND"
+          ]
+        },
+        {
+          "text": "He raises his glass, puzzled.",
+          "if": [
+            "sandman:HOB_FRIEND"
+          ]
+        },
+        {
+          "text": "I know you, he says. From somewhere.",
           "if": [
             "sandman:HOB_FRIEND"
           ]
@@ -1509,7 +1834,11 @@
               ]
             },
             {
-              "text": "Mayhew, she says to the closing doors. Whatever this is, it is real."
+              "text": "Mayhew, she says to the closing doors. Whatever this is, it is real.",
+              "still": "nw-4.1-doors",
+              "cast": [
+                "aurie"
+              ]
             }
           ]
         },
@@ -1532,7 +1861,11 @@
               ]
             },
             {
-              "text": "Mayhew, she says to the closing doors. Whatever this is, it is real."
+              "text": "Mayhew, she says to the closing doors. Whatever this is, it is real.",
+              "still": "nw-4.1-doors",
+              "cast": [
+                "aurie"
+              ]
             }
           ]
         }
@@ -1563,14 +1896,27 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Home. Her key still turns. Inside, an estate agent is showing a couple round her flat: her books, her mugs, her coat on the hook.",
+          "text": "Home. Her key still turns.",
           "still": "nw-4.2-agent",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "The last tenant? Gone, says the agent. Just gone, apparently. People do."
+          "text": "Inside, an estate agent is showing a couple round her flat."
+        },
+        {
+          "text": "Her books, her mugs, her coat on the hook.",
+          "still": "nw-4.2-things",
+          "cast": []
+        },
+        {
+          "text": "The last tenant? Gone, says the agent.",
+          "still": "nw-4.2-shrug",
+          "cast": []
+        },
+        {
+          "text": "Just gone, apparently. People do."
         },
         {
           "text": "She hides in the bath, absurdly, and listens.",
@@ -1578,10 +1924,15 @@
           "cast": []
         },
         {
-          "text": "The woman runs a finger along the sink. We'll take it."
+          "text": "The woman runs a finger along the sink. We'll take it.",
+          "still": "nw-4.2-sink",
+          "cast": []
         },
         {
-          "text": "Since Saturday, she thinks, in the bath. Since the girl walked out of here, nobody in London has seen me."
+          "text": "Since Saturday, she thinks, in the bath."
+        },
+        {
+          "text": "Since the girl walked out of here, nobody in London has seen me."
         },
         {
           "text": "When they have gone, the phone rings.",
@@ -1673,10 +2024,16 @@
           ]
         },
         {
-          "text": "Vandemar: we don't need the other one."
+          "text": "Vandemar: we don't need the other one.",
+          "still": "nw-4.3-vandemar",
+          "cast": [
+            "vandemar"
+          ]
         },
         {
-          "text": "The line goes dead. The flat door opens on its own."
+          "text": "The line goes dead. The flat door opens on its own.",
+          "still": "nw-4.3-door",
+          "cast": []
         },
         {
           "text": "Her sister is waiting, in black, a silver ankh at her throat.",
@@ -1698,13 +2055,25 @@
           ]
         },
         {
-          "text": "You did this properly once, Death says. This isn't that. Go back.",
+          "text": "You did this properly once, Death says.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ]
         },
         {
-          "text": "Giving her away once was weakness. Twice was a contract, and they collect. The story goes back to the two gentlemen at the door."
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Giving her away once was weakness."
+        },
+        {
+          "text": "Twice was a contract, and they collect."
+        },
+        {
+          "text": "The story goes back to the two gentlemen at the door."
         }
       ],
       "source": "story map dead-2.2",
@@ -1718,7 +2087,11 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Jeans, trainers, her thick black sweater."
+          "text": "Jeans, trainers, her thick black sweater.",
+          "still": "nw-4.4-dress",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "Into a black sports bag: socks, passport, wallet, fruit from the bowl.",
@@ -1742,7 +2115,7 @@
           ]
         },
         {
-          "text": "She gives it to a short old homeless man: fifteen hundred in there, if you can get to it.",
+          "text": "She gives it to a short old homeless man.",
           "still": "nw-4.4-iliaster",
           "cast": [
             "aurie",
@@ -1750,10 +2123,19 @@
           ]
         },
         {
+          "text": "Fifteen hundred in there, if you can get to it."
+        },
+        {
           "text": "He hands it back. He can see her."
         },
         {
-          "text": "A yellow-grey beard. She gave him a coin once."
+          "text": "A yellow-grey beard. She gave him a coin once.",
+          "still": "nw-1.2-coin",
+          "cast": [
+            "aurie",
+            "jessica",
+            "iliaster"
+          ]
         }
       ],
       "choices": [
@@ -1795,7 +2177,11 @@
           "next": "4.5",
           "aftermath": [
             {
-              "text": "He tears his sleeve free and runs."
+              "text": "He tears his sleeve free and runs.",
+              "still": "nw-4.4-runs",
+              "cast": [
+                "iliaster"
+              ]
             }
           ]
         }
@@ -1898,7 +2284,14 @@
           ]
         },
         {
-          "text": "If you cut us, do we not bleed? Vandemar thinks about it in the dark. No."
+          "text": "If you cut us, do we not bleed?"
+        },
+        {
+          "text": "Vandemar thinks about it in the dark. No.",
+          "still": "nw-5.1-thinks",
+          "cast": [
+            "vandemar"
+          ]
         }
       ],
       "next": "5.2",
@@ -1932,17 +2325,28 @@
           ]
         },
         {
-          "text": "A thin girl tips out her bag onto the floor."
+          "text": "A thin girl tips out her bag onto the floor.",
+          "still": "nw-5.2-bag",
+          "cast": [
+            "anaesthesia"
+          ]
         },
         {
-          "text": "Across the hall people drop flat as a large old brown rat comes out of the wall.",
+          "text": "Across the hall, people drop flat.",
           "cast": [
             "longtail"
           ],
           "still": "nw-5.2-longtail"
         },
         {
-          "text": "The one she threw the remote at. It seems to wink."
+          "text": "A large old brown rat comes out of the wall."
+        },
+        {
+          "text": "The one she threw the remote at. It seems to wink.",
+          "still": "nw-5.2-wink",
+          "cast": [
+            "longtail"
+          ]
         }
       ],
       "conversation": {
@@ -1991,12 +2395,18 @@
           "next": "5.4",
           "aftermath": [
             {
-              "text": "Longtail hesitates a moment too long, and the glass leaves a thin red line under her jaw.",
+              "text": "Longtail hesitates a moment too long.",
               "still": "nw-5.2-nick",
               "cast": [
                 "aurie",
                 "ratspeaker"
               ],
+              "unless": [
+                "RAT_RESPECT"
+              ]
+            },
+            {
+              "text": "The glass leaves a thin red line under her jaw.",
               "unless": [
                 "RAT_RESPECT"
               ]
@@ -2068,7 +2478,10 @@
           "clip": "nw-5.3-hall-v"
         },
         {
-          "text": "Master Longtail does not stop him: no one here has ever seen her be polite to a rat."
+          "text": "Master Longtail does not stop him."
+        },
+        {
+          "text": "No one here has ever seen her be polite to a rat."
         },
         {
           "text": "Her sister is waiting, in black, a silver ankh at her throat.",
@@ -2090,7 +2503,13 @@
           ]
         },
         {
-          "text": "You did this properly once, Death says. This isn't that. Go back.",
+          "text": "You did this properly once, Death says.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "This isn't that. Go back.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ]
@@ -2110,7 +2529,10 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Before dawn, a boarded door in a misty court. Door takes the marquis's hand, and it falls into darkness."
+          "text": "Before dawn, a boarded door in a misty court."
+        },
+        {
+          "text": "Door takes the marquis's hand, and it falls into darkness."
         },
         {
           "text": "Inside: a white hall hung with pictures of rooms.",
@@ -2145,7 +2567,15 @@
           ]
         },
         {
-          "text": "Croup and Vandemar are only hands, the marquis says. Somebody's head ordered this, and it wants her dead."
+          "text": "Croup and Vandemar are only hands, the marquis says.",
+          "still": "nw-5.4-hands",
+          "cast": [
+            "marquis",
+            "door"
+          ]
+        },
+        {
+          "text": "Somebody's head ordered this, and it wants her dead."
         },
         {
           "text": "He snaps open Lord Portico's gold watch. He's not using it any more.",
@@ -2165,7 +2595,17 @@
           ]
         },
         {
-          "text": "Lord Portico, bleeding, on its little screen: go to Islington. Trust Islington. Avenge us."
+          "text": "Lord Portico, bleeding, on its little screen.",
+          "still": "nw-5.4-portico",
+          "cast": [
+            "portico"
+          ]
+        },
+        {
+          "text": "Go to Islington. Trust Islington."
+        },
+        {
+          "text": "Avenge us."
         },
         {
           "text": "He steps out of frame, and blood arcs across the white wall."
@@ -2201,7 +2641,14 @@
           ]
         },
         {
-          "text": "A stained badge on her rags reads I AM 11. Do you like cat? Thigh or breast?"
+          "text": "A stained badge on her rags reads I AM 11.",
+          "still": "nw-6.1-badge",
+          "cast": [
+            "anaesthesia"
+          ]
+        },
+        {
+          "text": "Do you like cat? Thigh or breast?"
         },
         {
           "text": "Then up through a grating, onto the Embankment at night.",
@@ -2212,10 +2659,22 @@
           ]
         },
         {
-          "text": "The Albert Bridge is strung with tiny white lights, doubled in the Thames."
+          "text": "The Albert Bridge is strung with tiny white lights, doubled in the Thames.",
+          "still": "nw-6.1-bridge",
+          "cast": []
         },
         {
-          "text": "Where is this nasty neighbourhood? Knightsbridge. Aurie laughs, and the girl turns away: I said you'd laugh."
+          "text": "Where is this nasty neighbourhood? Knightsbridge."
+        },
+        {
+          "text": "Aurie laughs, and the girl turns away.",
+          "still": "nw-6.1-turnaway",
+          "cast": [
+            "anaesthesia"
+          ]
+        },
+        {
+          "text": "I said you'd laugh."
         }
       ],
       "conversation": {
@@ -2290,14 +2749,25 @@
           ]
         },
         {
-          "text": "Anaesthesia hisses like a cornered rat. Varney spits at her shoes and leads his gang over first."
+          "text": "Anaesthesia hisses like a cornered rat.",
+          "still": "nw-6.2-hiss",
+          "cast": [
+            "anaesthesia",
+            "varney"
+          ]
         },
         {
-          "text": "A tall woman in mottled leather steps out of the dark, and joins them without a word.",
+          "text": "Varney spits at her shoes, and leads his gang over first."
+        },
+        {
+          "text": "A tall woman in mottled leather steps out of the dark.",
           "clip": "nw-6.2-hunter-v",
           "cast": [
             "hunter"
           ]
+        },
+        {
+          "text": "She joins them without a word."
         },
         {
           "text": "Anaesthesia puts the candle-lamp in Aurie's hand, and holds the other.",
@@ -2310,16 +2780,38 @@
           "cast": []
         },
         {
-          "text": "The dark is turned up until it touches the skin."
+          "text": "The dark is turned up until it touches the skin.",
+          "still": "nw-6.2-dark",
+          "cast": [
+            "aurie",
+            "anaesthesia"
+          ]
         },
         {
-          "text": "Jessica's contempt. A labyrinth. A spear. The Beast, charging slowly out of the black."
+          "text": "Jessica's contempt. A labyrinth.",
+          "still": "nw-6.2-vision",
+          "cast": [
+            "jessica"
+          ]
+        },
+        {
+          "text": "A spear."
+        },
+        {
+          "text": "The Beast, charging slowly out of the black.",
+          "still": "nw-6.2-beast",
+          "cast": [
+            "beast"
+          ]
         },
         {
           "text": "Anaesthesia's hand shakes in hers. The candle flares so bright it hurts."
         },
         {
-          "text": "From somewhere, a song she cannot place: from Brig o' Dread when thou may'st pass, every night and all."
+          "text": "From somewhere, a song she cannot place."
+        },
+        {
+          "text": "From Brig o' Dread when thou may'st pass, every night and all."
         },
         {
           "text": "They sang it at her wake. She does not know how she knows that.",
@@ -2480,7 +2972,14 @@
           ]
         },
         {
-          "text": "The bridge takes its toll, and tonight it takes two. The woman in leather walks on alone."
+          "text": "The bridge takes its toll, and tonight it takes two."
+        },
+        {
+          "text": "The woman in leather walks on alone.",
+          "still": "nw-6.4-alone",
+          "cast": [
+            "hunter"
+          ]
         },
         {
           "text": "Her sister is waiting, in black, a silver ankh at her throat.",
@@ -2502,7 +3001,13 @@
           ]
         },
         {
-          "text": "You did this properly once, Death says. This isn't that. Go back.",
+          "text": "You did this properly once, Death says.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "This isn't that. Go back.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
           ]
@@ -4011,7 +4516,7 @@
           "text": "I told him: Islington."
         },
         {
-          "text": "Pretty thing. Keep an old man warm.",
+          "text": "Pretty thing. Stay with me, and keep an old man warm.",
           "still": "nw-9.5-hair",
           "cast": [
             "earl",
@@ -4244,7 +4749,7 @@
           ]
         },
         {
-          "text": "Hello! I'm glad you aren't dead, too."
+          "text": "Door listens, and smiles. I'm glad you aren't dead, too."
         },
         {
           "text": "Miss Whiskers says if you've something to tell her, says Door, you can tell her yourself."
@@ -8724,5 +9229,5 @@
     "B": "2026-10-25, owner, in chat",
     "C": "2026-10-25, owner, in chat"
   },
-  "shortFrom": "C"
+  "shortFrom": "A"
 }
