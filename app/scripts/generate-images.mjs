@@ -202,7 +202,7 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const guide = refs.map((r, i) => `(${i + 1}) ${faces.includes(r) ? "a real photograph of Aurie (her face)" : r === plate ? "the location plate: match its architecture, light and colours exactly, take no people from it" : label.get(r)}`).join("; ");
     const locks = people.map((w) => nw.characters[w].lock + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
     // No face check when her face is not in the picture: from behind, POV through her eyes, or her face hidden.
-    const faceVisible = !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|face (is )?hidden|face not seen/i.test(sh.keyframe);
+    const faceVisible = !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen/i.test(sh.keyframe);
     jobs.push({
       id: `nw-kf-${id}`, group: `nw-${batchOf(sh.scene)}`, dir: join(K(id), "candidates"), approved: join(K(id), "keyframe.png"),
       who: (aurie || dream) && faceVisible ? "aurie" : null,
