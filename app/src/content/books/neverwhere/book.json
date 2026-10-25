@@ -11,7 +11,8 @@
     "B",
     "C",
     "D",
-    "E"
+    "E",
+    "F"
   ],
   "_plan": [
     "PHASE 1 SKELETON (2026-10-24): the branch spine from story-map-neverwhere.md, locked before any script, picture or voice. Each beat is a picture slot (still nw-<scene>-<word>, clip nw-<scene>-<word>-v) with a one-line caption and the people in frame (cast), not the final narration.",
@@ -7092,7 +7093,9 @@
         }
       ],
       "retryFrom": "13.1",
-      "source": "story map end-E"
+      "source": "story map end-E",
+      "music": "death",
+      "ambience": "void"
     },
     "14.3": {
       "id": "14.3",
@@ -7226,16 +7229,25 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "Ochre paintings of mammoths, then lorries and cats. Hunter lifts a boy painter's switchblade; the next market is Belfast, tonight.",
+          "text": "Morning, in a maze of limestone caves.",
           "still": "nw-15.1-caves",
           "cast": [
-            "aurie",
             "door",
-            "hunter"
+            "hunter",
+            "aurie"
           ]
         },
         {
+          "text": "Ochre paintings on the walls. Mammoths, then lorries, then cats.",
+          "still": "nw-15.1-wall",
+          "cast": []
+        },
+        {
           "text": "Door ties the key on a string around her neck.",
+          "still": "nw-15.1-string",
+          "cast": [
+            "door"
+          ],
           "unless": [
             "KEY_TAKEN"
           ]
@@ -7244,32 +7256,61 @@
           "text": "Aurie ties the key on a string around her neck.",
           "if": [
             "KEY_TAKEN"
+          ],
+          "still": "nw-15.1-string-a",
+          "cast": [
+            "aurie"
           ]
         },
         {
-          "text": "A very pale woman in thin white linen, eyes the colour of foxgloves, asks when the next market is, and looks at Aurie as she says she'll see her there.",
+          "text": "That won't be safe, says Aurie. We'll get a chain at the market."
+        },
+        {
+          "text": "Hunter catches a small boy by the ear. She stole my paintbrush!",
+          "still": "nw-15.1-boy",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Hunter lets him scamper off."
+        },
+        {
+          "text": "A very pale woman steps into the lamplight. Her eyes are the colour of foxgloves.",
+          "still": "nw-15.1-lamia",
+          "cast": [
+            "lamia"
+          ]
+        },
+        {
+          "text": "Any idea when the next market is? she asks."
+        },
+        {
+          "text": "Tonight, says Hunter. Belfast."
+        },
+        {
+          "text": "I'll see you there, she says, looking at Aurie.",
           "if": [
             "LAMIA_NOTICED"
-          ],
-          "still": "nw-15.1-lamia",
-          "cast": [
-            "aurie",
-            "lamia"
           ]
         },
         {
-          "text": "A very pale woman in thin white linen, eyes the colour of foxgloves, asks when the next market is, and looks at Door as she says she'll see them there.",
+          "text": "I'll see you there, she says, looking at Door.",
           "unless": [
             "LAMIA_NOTICED"
-          ],
-          "still": "nw-15.1-lamia",
-          "cast": [
-            "door",
-            "lamia"
           ]
         },
         {
-          "text": "On the wall, still wet, a fresh and unflattering painting of the three of them."
+          "text": "On the wall, still wet: a fresh, unflattering painting of the three of them.",
+          "still": "nw-15.1-painting",
+          "cast": []
+        },
+        {
+          "text": "And still no sign of the marquis.",
+          "still": "nw-15.1-nosign",
+          "cast": [
+            "door"
+          ]
         }
       ],
       "choices": [
@@ -7282,7 +7323,11 @@
             }
           },
           "next": "15.2",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Door almost smiles."
+            }
+          ]
         },
         {
           "id": "15.1.B",
@@ -7295,71 +7340,111 @@
           "next": "15.2",
           "aftermath": [
             {
-              "text": "Door: he won't let us down.",
-              "still": "nw-15.1-caves",
-              "cast": [
-                "aurie",
-                "door",
-                "hunter"
-              ]
+              "text": "He won't let us down, says Door."
             }
           ]
         }
       ],
-      "source": "story map 7.1 · novel ch. 13, pp. 192 to 196"
+      "source": "story map 7.1 · novel ch. 13, pp. 192 to 196",
+      "music": "below",
+      "ambience": "tunnels"
     },
     "15.2": {
       "id": "15.2",
-      "title": "Cutaway · Being dead",
+      "title": "Cutaway · The angel's call",
       "pov": "3P",
       "fx": "mist",
       "beats": [
         {
-          "text": "Vandemar wheels the marquis's body through the drains in a squeaking supermarket trolley and tips it into the sewer.",
+          "text": "Far below, the angel dreams of a great city drowning, and four million screaming.",
+          "still": "nw-15.2-dream",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "It wakes, and touches the rock pool. The water shows a cellar, and a ringing telephone.",
+          "still": "nw-15.2-pool",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Croup answers, and bows to the telephone.",
+          "still": "nw-15.2-call",
+          "cast": [
+            "croup"
+          ],
+          "ambience": "cellar"
+        },
+        {
+          "text": "They have the key now, says the angel. Keep the girl safe."
+        },
+        {
+          "text": "And the marquis? Do as you like with him."
+        },
+        {
+          "text": "Their employer is the angel.",
+          "still": "nw-15.2-angel",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Vandemar wheels the marquis's body through the drains in a squeaking trolley.",
           "still": "nw-15.2-trolley",
           "cast": [
             "vandemar",
             "marquis"
-          ]
-        },
-        {
-          "text": "At the Sewer Folk's stall on the warship, Old Bailey buys the body for a bottle of Chanel No. 5 and drags it on a pram base over Tower Bridge, up onto a stub of the Roman wall. In the silver box, a duck's egg.",
-          "still": "nw-15.2-egg",
-          "cast": [
-            "oldbailey",
-            "marquis"
-          ]
-        },
-        {
-          "text": "He brings a toasting fork down on the egg. One second of stillness, then wind from everywhere: leaves, newspaper and feathers whirl up around the wall.",
-          "clip": "nw-15.2-egg-v",
-          "cast": [
-            "oldbailey",
-            "marquis"
-          ]
-        },
-        {
-          "text": "The marquis coughs up sewer water: I think my throat's been cut. Being dead is very dark and very cold. He died to learn what killers say over a dying man. He owes Old Bailey a favour.",
-          "still": "nw-15.2-alive",
-          "cast": [
-            "oldbailey",
-            "marquis"
-          ]
-        },
-        {
-          "text": "Old Bailey mutters about the lass with the little flag.",
-          "if": [
-            "OLD_BAILEY_FRIEND"
           ],
-          "still": "nw-15.2-alive",
+          "ambience": "tunnels"
+        },
+        {
+          "text": "He tips it into the sewer. The marquis's throat has been cut.",
+          "still": "nw-15.2-tip",
           "cast": [
-            "oldbailey",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "The body drifts east, face down. A brown rat rides it, and looks at the face.",
+          "still": "nw-15.2-float",
+          "cast": [
             "marquis"
           ]
+        },
+        {
+          "text": "The rat swims away to tell the others."
+        },
+        {
+          "text": "On his roof, a rat squeals at Old Bailey. Slower, slower, he says.",
+          "still": "nw-15.2-ratbailey",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "He takes his toasting fork, a coal shovel, and the silver box.",
+          "still": "nw-15.2-pack",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "Downstream, the Sewer Folk wait with nets, in silence.",
+          "still": "nw-15.2-sewerfolk",
+          "cast": []
+        },
+        {
+          "text": "They fish the marquis out, and strip his coat, his boots and his watch.",
+          "still": "nw-15.2-strip",
+          "cast": []
         }
       ],
       "next": "15.3",
-      "source": "story map c13 · novel pp. 190 to 208"
+      "source": "story map c13 · novel pp. 190 to 208",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "15.3": {
       "id": "15.3",
@@ -7368,25 +7453,59 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A grey warship's deck crowded with stalls. Hammersmith, a bearded mountain, swings Door up seven feet onto his booth, then hammers glowing metal into a perfect black rose and hisses it in a bucket.",
-          "still": "nw-15.3-deck",
+          "text": "That night the market fills an old grey warship on the Thames: HMS Belfast.",
+          "still": "nw-15.3-belfast",
           "cast": [
             "aurie",
             "door",
-            "hunter",
+            "hunter"
+          ]
+        },
+        {
+          "text": "A bearded mountain of a man looks up from his anvil and roars. Lady Door!",
+          "still": "nw-15.3-deck",
+          "cast": [
+            "hammersmith",
+            "door"
+          ]
+        },
+        {
+          "text": "Hammersmith swings her up seven feet onto his booth, as if she weighed nothing."
+        },
+        {
+          "text": "He hammers glowing metal into a perfect little black rose.",
+          "still": "nw-15.3-rose",
+          "cast": [
             "hammersmith"
           ]
         },
         {
-          "text": "Door: can I have the key? I want a chain for it.",
+          "text": "And he blushes, every time he looks at Hunter.",
+          "still": "nw-15.3-blush",
+          "cast": [
+            "hammersmith",
+            "hunter"
+          ]
+        },
+        {
+          "text": "Can I have the key? Door asks Aurie.",
+          "still": "nw-15.3-ask",
+          "cast": [
+            "door",
+            "aurie"
+          ],
+          "if": [
+            "KEY_TAKEN"
+          ]
+        },
+        {
           "if": [
             "KEY_TAKEN"
           ],
-          "still": "nw-15.3-ask",
-          "cast": [
-            "aurie",
-            "door"
-          ]
+          "text": "I want a chain for it."
+        },
+        {
+          "text": "Door sends Aurie and Hunter off to find food."
         }
       ],
       "choices": [
@@ -7406,8 +7525,17 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "15.4",
-          "aftermath": []
+          "next": "15.5",
+          "aftermath": [
+            {
+              "text": "Aurie hands it over. Door kisses her cheek.",
+              "still": "nw-15.3-kiss",
+              "cast": [
+                "door",
+                "aurie"
+              ]
+            }
+          ]
         },
         {
           "id": "15.3.B",
@@ -7426,8 +7554,16 @@
             }
           },
           "remembered": "There will be no copy.",
-          "next": "15.4",
-          "aftermath": []
+          "next": "15.5",
+          "aftermath": [
+            {
+              "text": "I'll keep it, thanks. Door's face closes like a door.",
+              "still": "nw-15.3-closed",
+              "cast": [
+                "door"
+              ]
+            }
+          ]
         },
         {
           "id": "15.3.C",
@@ -7438,11 +7574,11 @@
             ]
           },
           "effects": {},
-          "next": "15.4",
+          "next": "15.5",
           "aftermath": [
             {
               "text": "Behind them, Door asks Hammersmith for a chain, and his discretion.",
-              "still": "nw-15.3-hammersmith",
+              "still": "nw-15.3-chain",
               "cast": [
                 "door",
                 "hammersmith"
@@ -7451,7 +7587,9 @@
           ]
         }
       ],
-      "source": "story map 7.2 · novel ch. 14, pp. 200 to 209"
+      "source": "story map 7.2 · novel ch. 14, pp. 200 to 209",
+      "music": "market",
+      "ambience": "crowd"
     },
     "15.4": {
       "id": "15.4",
@@ -7460,21 +7598,66 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "The pale woman: I do not eat... curry. And laughs. Lamia, a Velvet, a guide. Hunter: she's not yours.",
+          "text": "In the curry queue, Hunter tells of the last man to break Market Truce.",
+          "still": "nw-15.4-queue",
+          "cast": [
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Three hundred years ago."
+        },
+        {
+          "text": "He's still alive, more or less. He wishes he weren't."
+        },
+        {
+          "text": "The pale woman from the caves. Here for curry?",
           "still": "nw-15.4-curry",
           "cast": [
-            "aurie",
+            "lamia",
+            "aurie"
+          ]
+        },
+        {
+          "text": "I do not eat... curry."
+        },
+        {
+          "text": "She laughs. Lamia, a Velvet."
+        },
+        {
+          "text": "A guide to all the Underside."
+        },
+        {
+          "text": "Hunter, arms folded: she's not yours.",
+          "still": "nw-15.4-notyours",
+          "cast": [
             "hunter",
             "lamia"
           ]
         },
         {
-          "text": "Door hugs Aurie. Lamia knows the way: Down Street. Door: we can't afford a guide. Lamia: she'll take payment from her.",
+          "text": "Back at the booth, Door hugs Aurie hard, and pats her bottom.",
           "still": "nw-15.4-hug",
           "cast": [
-            "aurie",
             "door",
-            "lamia"
+            "aurie"
+          ]
+        },
+        {
+          "text": "The angel is at the end of Down Street, says Lamia. It isn't safe.",
+          "still": "nw-15.4-warn",
+          "cast": [
+            "lamia",
+            "door"
+          ]
+        },
+        {
+          "text": "We can't afford a guide, says Door. I'll take payment from her, says Lamia.",
+          "still": "nw-15.4-pay",
+          "cast": [
+            "lamia",
+            "aurie"
           ]
         }
       ],
@@ -7505,7 +7688,17 @@
             }
           },
           "next": "16.1",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Lamia smiles, and leads the way.",
+              "still": "nw-15.4-lead",
+              "cast": [
+                "lamia",
+                "door",
+                "hunter"
+              ]
+            }
+          ]
         },
         {
           "id": "15.4.B",
@@ -7529,7 +7722,9 @@
           ]
         }
       ],
-      "source": "story map 7.3 · novel ch. 14, pp. 204 to 211"
+      "source": "story map 7.3 · novel ch. 14, pp. 204 to 211",
+      "music": "market",
+      "ambience": "crowd"
     },
     "16.1": {
       "id": "16.1",
@@ -7539,30 +7734,67 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "By the time the marquis reaches the market, barefoot, a rag knotted at his throat, they are gone.",
+          "text": "Minutes later, the marquis reaches the market, barefoot, a rag at his throat.",
           "still": "nw-16.1-late",
           "cast": [
             "marquis"
-          ]
+          ],
+          "ambience": "crowd"
         },
         {
-          "text": "A brass plate: DOWN STREET. PLEASE KNOCK. A sleepy footman in a crooked powdered wig lights a candelabra and leads them down four flights of stairs, each shabbier than the last, to a lift marked OUT OF ORDER.",
-          "still": "nw-16.1-footman",
+          "text": "They have gone."
+        },
+        {
+          "text": "A brass plate on a black door: DOWN STREET. PLEASE KNOCK.",
+          "still": "nw-16.1-door",
           "cast": [
-            "aurie",
-            "door",
-            "hunter",
             "lamia",
-            "footman"
+            "aurie"
+          ],
+          "ambience": "rain"
+        },
+        {
+          "text": "The street is in the house, says Lamia."
+        },
+        {
+          "text": "A sleepy footman in a crooked wig leads them down four flights of stairs.",
+          "still": "nw-16.1-footman",
+          "cast": []
+        },
+        {
+          "text": "Each flight shabbier than the last. At the bottom, a lift: OUT OF ORDER.",
+          "still": "nw-16.1-lift",
+          "cast": []
+        },
+        {
+          "text": "The lift opens over nothing: an inside-out Tower of Babel.",
+          "still": "nw-16.1-well",
+          "cast": [
+            "aurie"
           ]
         },
         {
-          "text": "The lift hangs swaying over an inside-out Tower of Babel, a spiral road dropping round a bottomless well. Twenty feet of plank. The others cross; the lift slams shut and rises behind her, and Aurie sinks to her hands and knees.",
+          "text": "A spiral road winds down round a bottomless well. Tiny fires burn far below.",
+          "still": "nw-16.1-spiral",
+          "cast": []
+        },
+        {
+          "text": "Twenty feet of plank lead to the road."
+        },
+        {
+          "text": "The others cross. Behind Aurie, the lift slams shut and rises.",
           "clip": "nw-16.1-plank-v",
           "cast": [
             "lamia",
             "hunter",
             "door"
+          ]
+        },
+        {
+          "text": "She sinks to her hands and knees on the plank.",
+          "still": "nw-16.1-knees",
+          "cast": [
+            "aurie"
           ]
         }
       ],
@@ -7574,12 +7806,18 @@
           "next": "16.3",
           "aftermath": [
             {
-              "text": "She strokes the white knuckles, talks her on inch by inch, lifts her onto rock. Aurie thanks her twice and laughs till she cries. Safe.",
-              "still": "nw-16.1-safe",
+              "text": "Hunter strokes her white knuckles, and talks her on, inch by inch.",
+              "still": "nw-16.1-knuckles",
               "cast": [
-                "aurie",
-                "hunter"
+                "hunter",
+                "aurie"
               ]
+            },
+            {
+              "text": "She lifts her onto rock."
+            },
+            {
+              "text": "Aurie thanks her twice, and laughs until she cries. Safe."
             }
           ]
         },
@@ -7607,16 +7845,21 @@
           ],
           "aftermath": [
             {
-              "text": "Eyes shut, cheek to the wood, she inches out alone over a few thousand feet of nothing.",
-              "still": "nw-16.1-plank-crawl",
+              "text": "Eyes shut, cheek to the wood, she inches out alone.",
+              "still": "nw-16.1-alone",
               "cast": [
                 "aurie"
               ]
+            },
+            {
+              "text": "A few thousand feet of nothing below her."
             }
           ]
         }
       ],
-      "source": "story map 7.4 · novel ch. 15, pp. 212 to 216"
+      "source": "story map 7.4 · novel ch. 15, pp. 212 to 216",
+      "music": "bridge",
+      "ambience": "void"
     },
     "16.2": {
       "id": "16.2",
@@ -7627,36 +7870,54 @@
       "retryFrom": "15.4",
       "beats": [
         {
-          "text": "Eyes shut, alone, she puts a hand where the plank is not. Hunter's shout follows her down a long way.",
+          "text": "Eyes shut, alone, she puts a hand where the plank is not.",
           "clip": "nw-16.2-fall-v",
           "cast": []
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "Hunter's shout follows her down a long way."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Courage is earned earlier than it is needed. The story goes back to the curry stall.",
-          "style": "hook"
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Courage is earned earlier than it is needed."
+        },
+        {
+          "text": "The story goes back to the curry stall."
         }
       ],
-      "source": "story map dead-7.4"
+      "source": "story map dead-7.4",
+      "music": "death",
+      "ambience": "void"
     },
     "16.3": {
       "id": "16.3",
@@ -7665,33 +7926,41 @@
       "fx": "frost",
       "beats": [
         {
-          "text": "She crawls the last yards blind; Hunter's hands find her under the arms and set her on rock.",
-          "if": [
-            "CRAWLED_ALONE"
-          ],
+          "text": "She crawls the last yards blind. Hunter's hands find her, and set her on rock.",
           "still": "nw-16.3-rock",
           "cast": [
-            "aurie",
-            "hunter"
+            "hunter",
+            "aurie"
+          ],
+          "if": [
+            "CRAWLED_ALONE"
           ]
         },
         {
-          "text": "Lamia lets the others go ahead and runs a cold finger down Aurie's cheek. You're so warm. Aurie's breath steams; hers doesn't. Would she give a little of that heat, as payment?",
+          "text": "Lamia lets the others go ahead. She runs a cold finger down Aurie's cheek.",
           "still": "nw-16.3-lamia",
           "cast": [
-            "aurie",
+            "lamia",
+            "aurie"
+          ]
+        },
+        {
+          "text": "You're so warm."
+        },
+        {
+          "text": "Aurie's breath steams. Lamia's doesn't.",
+          "still": "nw-16.3-breath",
+          "cast": [
             "lamia"
           ]
+        },
+        {
+          "text": "Would she give a little of that heat? As payment."
         },
         {
           "text": "You hired me, she says. You did promise.",
           "if": [
             "LAMIA_GUIDE"
-          ],
-          "still": "nw-16.3-lamia",
-          "cast": [
-            "aurie",
-            "lamia"
           ]
         }
       ],
@@ -7734,12 +8003,14 @@
           ],
           "aftermath": [
             {
-              "text": "The cold kiss: frost creeps over her skin, her eyes freeze open.",
-              "clip": "nw-16.4-frost-v",
+              "text": "The cold kiss. Frost creeps over her skin.",
+              "still": "nw-16.3-frost",
               "cast": [
-                "aurie",
-                "lamia"
+                "aurie"
               ]
+            },
+            {
+              "text": "Her eyes freeze open."
             }
           ]
         },
@@ -7757,18 +8028,32 @@
           "next": "17.1",
           "aftermath": [
             {
-              "text": "She tries anyway; Aurie pulls back; the marquis arrives, barefoot, a cloth round his throat. Why did people think him dead? Because they killed me.",
+              "text": "Lamia tries anyway. Aurie pulls back."
+            },
+            {
+              "text": "A hand seizes Lamia by the neck: the marquis, barefoot, a cloth round his throat.",
+              "still": "nw-16.3-seize",
+              "cast": [
+                "marquis",
+                "lamia"
+              ]
+            },
+            {
+              "text": "Lamia hisses, and is gone."
+            },
+            {
+              "text": "Why did people think you were dead? Because they killed me.",
               "still": "nw-16.3-marquis",
               "cast": [
-                "aurie",
-                "lamia",
                 "marquis"
               ]
             }
           ]
         }
       ],
-      "source": "story map 7.5 · novel ch. 15, pp. 216 to 219"
+      "source": "story map 7.5 · novel ch. 15, pp. 216 to 219",
+      "music": "bridge",
+      "ambience": "void"
     },
     "16.4": {
       "id": "16.4",
@@ -7779,7 +8064,7 @@
       "retryFrom": "15.4",
       "beats": [
         {
-          "text": "The cold kiss: frost over her skin, eyes frozen open. No hand closes on Lamia's neck. The marquis, doubted once too often, is a minute late, and stays late.",
+          "text": "The cold kiss. Frost over her skin, her eyes frozen open.",
           "clip": "nw-16.4-frost-v",
           "cast": [
             "aurie",
@@ -7787,31 +8072,49 @@
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "No hand closes on Lamia's neck."
+        },
+        {
+          "text": "The marquis, doubted once too often, is a minute late."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "The story goes back to the curry stall.",
-          "style": "hook"
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "The story goes back to the curry stall."
         }
       ],
-      "source": "story map dead-7.5"
+      "source": "story map dead-7.5",
+      "music": "death",
+      "ambience": "void"
     },
     "17.1": {
       "id": "17.1",
@@ -7821,34 +8124,97 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "A hand closes on Lamia's neck: the marquis, barefoot, in a blanket, a filthy cloth round his throat. Give her back her life. Lamia breathes the warmth back, spits ice in the marquis's face, and runs. Why did people think him dead? Because they killed me.",
-          "if": [
-            "KISSED"
-          ],
+          "text": "A hand closes on Lamia's neck. The marquis, barefoot, in a blanket.",
           "still": "nw-17.1-rescue",
           "cast": [
-            "aurie",
-            "lamia",
-            "marquis"
+            "marquis",
+            "lamia"
+          ],
+          "if": [
+            "KISSED"
           ]
         },
         {
-          "text": "Across the well, two figures in shadow: a trap. A sprint down the spiral. Croup and Vandemar step out and bind Door.",
-          "still": "nw-17.1-bound",
+          "text": "Give her back her life.",
+          "if": [
+            "KISSED"
+          ]
+        },
+        {
+          "text": "Lamia breathes the warmth back, spits ice at him, and runs.",
+          "if": [
+            "KISSED"
+          ],
+          "still": "nw-17.1-warmth",
+          "cast": [
+            "lamia"
+          ]
+        },
+        {
+          "text": "Why did people think you were dead? Because they killed me.",
+          "if": [
+            "KISSED"
+          ]
+        },
+        {
+          "text": "Across the well, below: Door and Hunter. And two shadows, waiting.",
+          "still": "nw-17.1-across",
           "cast": [
             "door",
-            "croup",
-            "vandemar",
             "hunter"
           ]
         },
         {
-          "text": "Aurie shouts for Hunter. Hunter's kick, balletic, folds her in half. I'm afraid so. No hard feelings.",
+          "text": "A trap. Aurie runs down the spiral.",
+          "still": "nw-17.1-runs",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Croup and Vandemar step out from behind a pillar, and bind Door.",
+          "still": "nw-17.1-bound",
+          "cast": [
+            "croup",
+            "vandemar",
+            "door"
+          ]
+        },
+        {
+          "text": "Hunter! Aurie shouts."
+        },
+        {
+          "text": "Hunter's kick, balletic, folds her in half.",
+          "clip": "nw-17.1-kick-v",
           "cast": [
             "hunter",
             "aurie"
-          ],
-          "still": "nw-17.1-kick"
+          ]
+        },
+        {
+          "text": "I'm afraid so, says Hunter. No hard feelings.",
+          "still": "nw-17.1-sorry",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "She worked for our principal before she ever worked for you, Croup beams.",
+          "still": "nw-17.1-explain",
+          "cast": [
+            "croup",
+            "door"
+          ]
+        },
+        {
+          "text": "We told you there was a traitor. Vandemar howls like a wolf.",
+          "still": "nw-17.1-howl",
+          "cast": [
+            "vandemar"
+          ]
+        },
+        {
+          "text": "I thought you meant the marquis, says Door."
         }
       ],
       "conversation": {
@@ -7880,23 +8246,26 @@
           "next": "17.3",
           "aftermath": [
             {
-              "text": "Her old front-door key. Something hard sits in her back pocket; no time to look. Vandemar crushes the front-door key like foil, then shows her where to kick: knee, shoulder, ribs.",
-              "still": "nw-17.1-kicked",
+              "text": "Her old front-door key. Something hard in her back pocket; no time to look."
+            },
+            {
+              "text": "Vandemar crushes the front-door key like foil.",
+              "still": "nw-17.1-crush",
               "cast": [
-                "aurie",
                 "vandemar"
               ]
             },
             {
-              "text": "Croup turns out her pockets and finds the silver key: the real one.",
+              "text": "Then he shows her where to kick. Knee, shoulder, ribs."
+            },
+            {
+              "text": "Croup turns out her pockets, and finds the silver key: the real one.",
               "if": [
                 "NO_COPY"
               ],
-              "still": "nw-17.1-kicked",
+              "still": "nw-17.1-realkey",
               "cast": [
-                "aurie",
-                "croup",
-                "vandemar"
+                "croup"
               ]
             }
           ]
@@ -7908,23 +8277,19 @@
           "next": "17.3",
           "aftermath": [
             {
-              "text": "Door answers for her. Aurie is kicked anyway, less.",
-              "still": "nw-17.1-kicked",
-              "cast": [
-                "aurie",
-                "vandemar"
-              ]
+              "text": "Door answers for her: I have the key."
             },
             {
-              "text": "Croup turns out her pockets and finds the silver key: the real one.",
+              "text": "Aurie is kicked anyway, a little less."
+            },
+            {
+              "text": "Croup turns out her pockets, and finds the silver key: the real one.",
               "if": [
                 "NO_COPY"
               ],
-              "still": "nw-17.1-kicked",
+              "still": "nw-17.1-realkey",
               "cast": [
-                "aurie",
-                "croup",
-                "vandemar"
+                "croup"
               ]
             }
           ]
@@ -7962,19 +8327,18 @@
           "next": "17.3",
           "aftermath": [
             {
-              "text": "Too late to matter, but Door looks at her, and remembers it.",
-              "still": "nw-17.1-bound",
+              "text": "Too late to matter. But Door looks at her, and remembers it.",
+              "still": "nw-17.1-remember",
               "cast": [
-                "door",
-                "croup",
-                "vandemar",
-                "hunter"
+                "door"
               ]
             }
           ]
         }
       ],
-      "source": "story map 7.6 · novel ch. 15, pp. 219 to 223"
+      "source": "story map 7.6 · novel ch. 15, pp. 219 to 223",
+      "music": "gentlemen",
+      "ambience": "void"
     },
     "17.2": {
       "id": "17.2",
@@ -7985,7 +8349,7 @@
       "retryFrom": "16.1",
       "beats": [
         {
-          "text": "Croup: how very helpful. Vandemar: then we don't need her. He is quick, and it does not hurt for long. Door's scream is the last thing in the well.",
+          "text": "How very helpful, says Croup. Then we don't need her, says Vandemar.",
           "clip": "nw-17.2-well-v",
           "cast": [
             "aurie",
@@ -7995,31 +8359,49 @@
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "He is quick, and it does not hurt for long."
+        },
+        {
+          "text": "Door's scream is the last thing in the well."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "The story goes back to Down Street.",
-          "style": "hook"
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "The story goes back to Down Street."
         }
       ],
-      "source": "story map dead-7.6"
+      "source": "story map dead-7.6",
+      "music": "death",
+      "ambience": "void"
     },
     "17.3": {
       "id": "17.3",
@@ -8028,13 +8410,53 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Croup tosses Hunter her payment in a fishing-rod bag: a five-foot spear, a curved bronze blade, little faces carved on a verdigris haft. She loves it on sight. Croup takes the Beast token from Door and they lead her away. I have bigger game to kill. The marquis, alive, with a crossbow: tell her, Hunter.",
+          "text": "Croup takes the obsidian Beast token from Door's pocket.",
+          "still": "nw-17.3-token",
+          "cast": [
+            "croup",
+            "door"
+          ]
+        },
+        {
+          "text": "Where's my payment? says Hunter."
+        },
+        {
+          "text": "Croup tosses her a fishing-rod case."
+        },
+        {
+          "text": "Inside: a bronze spear, little faces carved on its haft. She loves it on sight.",
           "still": "nw-17.3-spear",
           "cast": [
-            "aurie",
-            "hunter",
-            "marquis"
+            "hunter"
           ]
+        },
+        {
+          "text": "They lead Door away, down the spiral.",
+          "still": "nw-17.3-led",
+          "cast": [
+            "croup",
+            "vandemar",
+            "door"
+          ]
+        },
+        {
+          "text": "I have bigger game to kill, says Hunter.",
+          "still": "nw-17.3-game",
+          "cast": [
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "A crossbow at her back: the marquis, barefoot, implacable.",
+          "still": "nw-17.3-crossbow",
+          "cast": [
+            "marquis",
+            "hunter"
+          ]
+        },
+        {
+          "text": "Tell her, Hunter."
         }
       ],
       "choices": [
@@ -8045,7 +8467,27 @@
           "next": "18.1",
           "aftermath": [
             {
-              "text": "Hunter, at crossbow point: Islington."
+              "text": "Hunter, at crossbow point: Islington.",
+              "still": "nw-17.3-islington",
+              "cast": [
+                "hunter"
+              ]
+            },
+            {
+              "text": "Aurie picks up the spear, and leans on it to stand.",
+              "still": "nw-17.3-stand",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "They go down, with Hunter walking in front.",
+              "still": "nw-17.3-down",
+              "cast": [
+                "hunter",
+                "marquis",
+                "aurie"
+              ]
             }
           ]
         },
@@ -8060,15 +8502,29 @@
           "next": "18.1",
           "aftermath": [
             {
-              "text": "Hunter, at crossbow point: Islington."
+              "text": "Hunter, at crossbow point: Islington.",
+              "still": "nw-17.3-islington",
+              "cast": [
+                "hunter"
+              ]
             },
             {
-              "text": "The marquis: death is so final. He brings her.",
-              "still": "nw-17.3-spear",
+              "text": "Death is so final, says the marquis. He brings her."
+            },
+            {
+              "text": "Aurie picks up the spear, and leans on it to stand.",
+              "still": "nw-17.3-stand",
               "cast": [
-                "aurie",
+                "aurie"
+              ]
+            },
+            {
+              "text": "They go down, with Hunter walking in front.",
+              "still": "nw-17.3-down",
+              "cast": [
                 "hunter",
-                "marquis"
+                "marquis",
+                "aurie"
               ]
             }
           ]
@@ -8084,12 +8540,34 @@
           "next": "18.1",
           "aftermath": [
             {
-              "text": "Hunter, at crossbow point: Islington."
+              "text": "Hunter, at crossbow point: Islington.",
+              "still": "nw-17.3-islington",
+              "cast": [
+                "hunter"
+              ]
+            },
+            {
+              "text": "Aurie picks up the spear, and leans on it to stand.",
+              "still": "nw-17.3-stand",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "They go down, with Hunter walking in front.",
+              "still": "nw-17.3-down",
+              "cast": [
+                "hunter",
+                "marquis",
+                "aurie"
+              ]
             }
           ]
         }
       ],
-      "source": "story map 7.6b · novel ch. 15, pp. 219 to 223"
+      "source": "story map 7.6b · novel ch. 15, pp. 219 to 223",
+      "music": "gentlemen",
+      "ambience": "void"
     },
     "18.1": {
       "id": "18.1",
@@ -9981,6 +10459,85 @@
         }
       ],
       "source": "story map fin-credits"
+    },
+    "15.5": {
+      "id": "15.5",
+      "title": "Cutaway · Old Bailey's bargain",
+      "pov": "3P",
+      "fx": "mist",
+      "music": "marquis",
+      "ambience": "crowd",
+      "next": "15.4",
+      "source": "story map · novel ch. 14",
+      "beats": [
+        {
+          "text": "At the Sewer Folk's stall, far down the deck, Old Bailey haggles over a corpse.",
+          "still": "nw-15.5-bargain",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "One bottle of Chanel No. 5, and it's his."
+        },
+        {
+          "text": "He drags it on a pram base over Tower Bridge, up onto the Roman wall.",
+          "still": "nw-15.2-egg",
+          "cast": [
+            "oldbailey",
+            "marquis"
+          ],
+          "ambience": "rain"
+        },
+        {
+          "text": "In the silver box: a duck's egg.",
+          "still": "nw-15.5-egg",
+          "cast": []
+        },
+        {
+          "text": "He brings the toasting fork down. One second of stillness.",
+          "clip": "nw-15.2-egg-v",
+          "cast": [
+            "oldbailey",
+            "marquis"
+          ]
+        },
+        {
+          "text": "Then wind from everywhere. Leaves, newspaper and feathers whirl round the wall.",
+          "still": "nw-15.5-wind",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "The marquis coughs up sewer water. I think my throat's been cut.",
+          "still": "nw-15.2-alive",
+          "cast": [
+            "marquis",
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "Being dead, he says, is very dark and very cold."
+        },
+        {
+          "text": "He let them kill him, to learn what this was really about."
+        },
+        {
+          "text": "Now he owes Old Bailey a favour.",
+          "still": "nw-15.5-favour",
+          "cast": [
+            "oldbailey",
+            "marquis"
+          ]
+        },
+        {
+          "text": "Old Bailey mutters about the lass with the little flag.",
+          "if": [
+            "OLD_BAILEY_FRIEND"
+          ]
+        }
+      ]
     }
   },
   "signedOff": {

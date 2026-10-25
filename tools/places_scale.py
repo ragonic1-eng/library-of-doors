@@ -176,12 +176,21 @@ PL = {
  "bangkok-dream": place("The undercity beneath Bangkok, in Hunter's dream",
    "A dream: the undercity beneath Bangkok, half maze and half jungle, the wilderness gone underground, humid and dark, lit by glowing green-grey fungus on the walls.",
    "Passages about 5 m high; roots and vines as thick as a man."),
+ "painted-caves": place("The painted caves",
+   "A maze of deep limestone caves hacked from the rock, almost prehistoric, lit by lamps: the walls covered in ochre and charcoal paintings, mammoths and hunters, and newer ones of lorries, cats and buses, some still wet.",
+   "Passages about 3 m high and 2 m wide; a standing adult can touch the painted ceiling in places."),
+ "belfast": place("HMS Belfast, the Floating Market",
+   "Night on the Thames: the old grey warship HMS Belfast moored opposite the Tower of London, strung with lanterns, its decks and gun turrets crowded with market stalls, braziers and a jostling crowd of London Below; Tower Bridge lit up behind.",
+   "The deck about 20 m wide amidships; the big gun turrets about 4 m high; stalls about head height."),
+ "down-street-house": place("The house on Down Street",
+   "A grand old Mayfair house gone to seed: a black front door with a brass plate reading DOWN STREET. PLEASE KNOCK; inside, a shabby grand staircase going down four flights, each shabbier than the last, lit by a candelabra, to an old iron-gated lift.",
+   "The front door about 2.5 m high; the stairs about 1.5 m wide; the lift cage about 2.2 m high."),
  "penthouse": place("The penthouse",
    "Aurie's new penthouse flat on a Saturday morning: floor-to-ceiling windows over London, packing cases half emptied.",
    "The ceiling about 3 m; packing cases knee-high."),
 }
 import glob, re, shutil
-NEW_PLACES = set()  # owner approved batch E places (B, A, B, B) 2026-10-25
+NEW_PLACES = {"painted-caves", "belfast", "down-street-house"}  # batch F, awaiting the owner (2026-10-25)
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:

@@ -896,6 +896,27 @@
       "approved": true,
       "approvedFrom": "assets/plates/nw-bangkok-dream/candidates/nw-place-bangkok-dream-v2.png"
     },
+    "painted-caves": {
+      "name": "The painted caves",
+      "look": "A maze of deep limestone caves hacked from the rock, almost prehistoric, lit by lamps: the walls covered in ochre and charcoal paintings, mammoths and hunters, and newer ones of lorries, cats and buses, some still wet.",
+      "scale": "Passages about 3 m high and 2 m wide; a standing adult can touch the painted ceiling in places.",
+      "plate": null,
+      "approved": false
+    },
+    "belfast": {
+      "name": "HMS Belfast, the Floating Market",
+      "look": "Night on the Thames: the old grey warship HMS Belfast moored opposite the Tower of London, strung with lanterns, its decks and gun turrets crowded with market stalls, braziers and a jostling crowd of London Below; Tower Bridge lit up behind.",
+      "scale": "The deck about 20 m wide amidships; the big gun turrets about 4 m high; stalls about head height.",
+      "plate": null,
+      "approved": false
+    },
+    "down-street-house": {
+      "name": "The house on Down Street",
+      "look": "A grand old Mayfair house gone to seed: a black front door with a brass plate reading DOWN STREET. PLEASE KNOCK; inside, a shabby grand staircase going down four flights, each shabbier than the last, lit by a candelabra, to an old iron-gated lift.",
+      "scale": "The front door about 2.5 m high; the stairs about 1.5 m wide; the lift cage about 2.2 m high.",
+      "plate": null,
+      "approved": false
+    },
     "penthouse": {
       "name": "The penthouse",
       "look": "Aurie's new penthouse flat on a Saturday morning: floor-to-ceiling windows over London, packing cases half emptied.",
