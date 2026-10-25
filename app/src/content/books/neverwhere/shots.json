@@ -1342,13 +1342,13 @@
         "iliaster"
       ],
       "place": "cashpoint-street",
-      "keyframe": "Night by the glowing cash machine in the wall: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) holds out her bank card to Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp), who stares at her, startled: he can see her.",
+      "keyframe": "Over-the-shoulder shot at night by the glowing cash machine in the wall: in the near foreground, Aurie seen from behind, the back of her head and shoulder in her sweater (black cable-knit sweater, the black sports bag strap on her shoulder, her long dark hair), her hand holding out a bank card; facing her and the camera, Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) stares at her, startled: he can see her.",
       "source": "novel ch. 3 lines 1806-1840",
       "audited": false,
       "newPlace": "travel: out into the night streets",
       "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Iliaster 1.55 m, about half a head shorter than Aurie. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium two-shot at eye level, side-on: Aurie left holding out the card, Iliaster right facing her, the cash machine glowing between them in the background."
+      "staging": "Over-the-shoulder at eye level: Aurie foreground left, back to camera, out of focus; Iliaster centre-right, facing her and the lens, lamp at his side."
     },
     "nw-4.4-steps": {
       "kind": "still",
@@ -1358,7 +1358,7 @@
         "iliaster"
       ],
       "place": "cashpoint-street",
-      "keyframe": "Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) hurries down the garbage-strewn steps to the battered basement door, lamp raised, beckoning; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) follows him down.",
+      "keyframe": "Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) hurries down the garbage-strewn steps to the battered basement door, lamp raised, beckoning; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) follows him down, seen from behind.",
       "source": "novel ch. 3 lines 1835-1845",
       "audited": false,
       "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
@@ -2100,7 +2100,7 @@
         "vandemar"
       ],
       "place": "hospital-cellar",
-      "keyframe": "In a rotting room of the hospital cellar, oily water underfoot: Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings) has driven his knife through his own left hand into the plaster wall and stands pinned there, blank; Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) watches, pleased.",
+      "keyframe": "In a rotting room of the hospital cellar, oily water underfoot: Mr Vandemar (huge, about 2.05 m, bristle-cut hair, blank face, the same wrong suit, raven-skull rings) stands with his left arm straight out to the wall, his left hand flat against the plaster with a long knife driven clean through the back of it, the handle standing out of his hand and the blade buried in the wall, a thin run of blood down the plaster; his face blank; Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) watches, pleased.",
       "source": "novel ch. 4 lines 1884-1960",
       "audited": false,
       "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
@@ -2108,7 +2108,7 @@
       "motion": "Mr Vandemar, pinned to the wall by his own knife through his hand, looks at it with mild interest, then pulls the knife out of the plaster and his hand; Mr Croup nods, pleased. Locked-off or slow camera; no cut.",
       "seconds": 5,
       "why": "That's how it's done: Vandemar's indifference to pain.",
-      "staging": "Medium two-shot at eye level: Vandemar left, side-on, pinned to the wall by his own knife; Croup right, facing him, a step back."
+      "staging": "Medium two-shot at eye level, side-on: Vandemar left in profile, his pinned left hand nearest camera on the wall; Croup right, facing him, a step back, pleased."
     },
     "nw-5.1-hand-v": {
       "kind": "clip",
@@ -2222,7 +2222,7 @@
         "aurie"
       ],
       "place": "cashpoint-street",
-      "keyframe": "Night at the glowing cash machine in the wall: over the shoulder of Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), the machine's screen reads CARD REJECTED and her card slides back out.",
+      "keyframe": "Night at the glowing cash machine in the wall: over the shoulder of Aurie, seen from behind, in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), the machine's screen reads CARD REJECTED and her card slides back out.",
       "source": "novel ch. 3 lines 1806-1815",
       "audited": false,
       "newPlace": "travel: out into the night streets",
@@ -2315,7 +2315,7 @@
         "croup"
       ],
       "place": "portico-hall",
-      "keyframe": "Close on another framed picture in the white hall: inside it a glass conservatory, Door's mother and sister, faintly translucent like memories, watering plants; in the conservatory doorway Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) has just stepped in, smiling.",
+      "keyframe": "Close on another framed picture in the white hall: inside it a glass conservatory, only two people, Door's mother and her little sister, faintly translucent like memories, watering plants (no one else in the conservatory); in the conservatory doorway Mr Croup (thin, pallid, lank orange hair, graveyard grin, greasy black suit with wrong seams) has just stepped in, smiling.",
       "source": "novel ch. 3 lines 2240-2260",
       "audited": false,
       "location": "The white entrance chamber of the House Without Doors: walls hung edge to edge with framed pictures, each picture a different room of the house, soft even light, a white floor.",
@@ -2389,7 +2389,7 @@
         "iliaster"
       ],
       "place": "cashpoint-street",
-      "keyframe": "First frame of a talking loop. Medium shot at night by the glowing cash machine: Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) faces the camera at a slight angle, wary, glancing aside, mouth closed.",
+      "keyframe": "First frame of a talking loop. Medium shot, waist up, filling the frame, at night by the glowing cash machine: Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) faces the camera at a slight angle, wary, glancing aside, mouth closed.",
       "motion": "Iliaster speaks in a low, furtive way to someone just beside the camera, quick glances up and down the street, a nervous rub of his beard. At the end back in the starting pose, mouth closed. Locked-off camera, no zoom, no cut.",
       "seconds": 5,
       "source": "novel ch. 3 lines 1815-1840",
@@ -2488,29 +2488,29 @@
         "aurie"
       ],
       "place": "aurie-flat",
-      "keyframe": "Medium shot in the narrow hallway, grey Monday morning light from the stairwell: Aurie in her suit (black trouser suit, white shirt, black coat on, everything neat and whole) stands just inside her open front door, keys in hand, facing the camera, pausing for one last look at the quiet flat; the hall table behind her with the telephone and answering machine. Camera inside the flat at her eye level, looking toward the door.",
+      "keyframe": "Medium shot from behind in the narrow hallway, grey Monday morning: Aurie in her suit (black trouser suit, white shirt, black coat on, everything neat and whole), seen from behind, her long dark hair down her back, stands in her open front door looking out to the stairwell light, keys in her right hand; the hall table with the telephone and answering machine in the foreground left. Camera inside the flat at her eye level; her face is not seen.",
       "source": "novel ch. 4 lines 1530-1540",
       "why": "A linking beat: the day and place are clear before the Tube.",
       "audited": true,
       "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium shot at eye level from inside the flat: Aurie centre, facing camera square on, framed by the open front door behind her; hall table left."
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, framed by the open front door; hall table foreground left.",
+      "lookKey": "suit"
     },
     "nw-4.1-gary": {
       "kind": "still",
       "scene": "4.1",
       "cast": [
-        "aurie",
         "gary"
       ],
       "place": "office",
-      "keyframe": "Medium two-shot in the office: Gary (British Chinese, neat gelled black hair, rimless glasses, grey suit, loosened blue tie) sits at his desk on the right with a telephone receiver in one hand, looking up and straight through the woman beside him with a polite, blank smile; Aurie in her suit (black trouser suit, white shirt, black coat with its left sleeve torn, a graze on her right hand) stands on the left of frame at the edge of his desk, her right hand slammed flat on the phone's cradle, her face turned to the camera, desperate; colleagues at the desks behind carry on working. Camera at desk height, three-quarter angle, both faces visible.",
+      "keyframe": "POV from where Aurie stands at the edge of the desk, looking down at Gary (British Chinese, neat gelled black hair, rimless glasses, grey suit, loosened blue tie) seated at his office desk with a beige telephone receiver in one hand, looking up straight into the camera with a polite, blank, helpful smile, as at a stranger; a woman's hand (Aurie's, a graze across the knuckles, the torn black coat sleeve at the wrist) pressed flat on the phone's cradle in the near foreground; colleagues working at the desks behind him.",
       "source": "novel ch. 4 lines 1611-1626",
       "why": "Her own friend not knowing her is the proof it is real.",
       "audited": true,
       "location": "Aurie's open-plan office off the Strand on a Friday evening, in an old London building: tall wooden sash windows onto wet brick streets at dusk, a suspended ceiling with strip lights, rows of worn wooden desks with bulky beige CRT monitors, beige keyboards and in-trays, grey filing cabinets, tired carpet tiles.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Gary 1.75 m, about half a head taller than Aurie. Desks waist-high; the ceiling about 2.8 m; the windows about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium two-shot at desk height: Gary seated right at his desk, three-quarter to camera with the blank smile; Aurie standing left at the desk edge, hand on the phone, face toward camera."
+      "staging": "POV at standing eye height, slight high angle down: Gary alone, centre, seated, facing straight into the lens; Aurie's hand only, foreground bottom left on the phone."
     }
   }
 }

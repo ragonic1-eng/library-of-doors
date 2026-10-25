@@ -176,7 +176,9 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const aurie = people.includes("aurie"), dream = people.includes("aurie-dream");
     const smiling = aurie && /Aurie[^.;]*\b(smil|grin|laugh)/i.test(sh.keyframe);
     // Her face photos and sheet, but never her head-angle sheet: with it her likeness fell to 0.01-0.07 (batch B, 2026-10-25).
-    const look = aurie ? (nw.characters.aurie.looks ?? []).find((l) => cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
+    // A shot may name its look (`lookKey`) when it falls before the change inside its own scene (4.1 morning: the
+    // coat is whole until the Tube tears it later in the same scene).
+    const look = aurie ? (nw.characters.aurie.looks ?? []).find((l) => sh.lookKey ? l.key === sh.lookKey : cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
     const faces = aurie ? [...AURIE_NOW, ...(smiling ? AURIE_SMILE.slice(0, 2) : [])] : dream ? AURIE_FACES : [];
     const plate = join(ROOT, nw.places[sh.place].plate ?? `assets/plates/nw-${sh.place}/plate.png`);
     // Each person's approved sheet, plus their head-angle sheet when it exists (shots of up to three people), so a face
