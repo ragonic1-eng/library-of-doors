@@ -948,6 +948,16 @@ SURREAL DETAIL: she holds her head like a duchess receiving visitors.
 [Style Bible]
 ```
 
+### N35 Ruislip, a bodyguard at the auditions (tier C)
+
+**Reference sheet:**
+```
+[Reference sheet frame]
+Ruislip, a bodyguard of London Below whose Knack is knocking men down with his mind, a Samoan Londoner of about thirty-five, huge and fat, about 1.85 m and very heavy. An original, unknown person who resembles no real actor, wrestler, celebrity or public figure. Face: round and placid, a shaved head with a single small topknot, small sleepy eyes, a flat nose. Clothing: bare-chested, a wide grubby white cloth wrapped round his middle like a sumo belt, bare feet, a fake-tooth necklace. Posture: feet planted wide, arms folded on his belly. Expression: calm, faintly bored.
+SURREAL DETAIL: the sawdust at his feet drifts away from him in a slow ring, as if pushed.
+[Style Bible]
+```
+
 ---
 
 ## 3b. Expression and pose sheets (movement library)

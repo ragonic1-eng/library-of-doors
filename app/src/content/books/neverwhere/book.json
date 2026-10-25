@@ -8,7 +8,8 @@
   "status": "planning",
   "dense": [
     "A",
-    "B"
+    "B",
+    "C"
   ],
   "_plan": [
     "PHASE 1 SKELETON (2026-10-24): the branch spine from story-map-neverwhere.md, locked before any script, picture or voice. Each beat is a picture slot (still nw-<scene>-<word>, clip nw-<scene>-<word>-v) with a one-line caption and the people in frame (cast), not the final narration.",
@@ -2521,16 +2522,32 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Knightsbridge. Her blank watch goes in a bin. In Harrods' Egyptian Room colour and light break over her: dream sellers, a man in armour selling lost property, a dentist with a hand drill. The woman in leather says fare you well and slips into the crowd.",
-          "still": "nw-7.1-market",
+          "text": "Knightsbridge, after closing, and every light in Harrods is burning. Harrods? Only for tonight, says the woman in leather.",
+          "still": "nw-7.1-harrods",
           "cast": [
             "aurie",
-            "crowd"
+            "hunter"
           ]
         },
         {
-          "text": "OLD BAILEY'S BIRDS AND INFORMATION. The feathered old roof-man knows her from the rooftops, and knows where Door is. What'll you give me?",
-          "still": "nw-7.1-stall",
+          "text": "What is it you do? Aurie asks her. Personal physical services, says the woman. Aurie decides not to ask more."
+        },
+        {
+          "text": "Her watch stopped somewhere on Night's Bridge. She drops it in a bin, and does not look back."
+        },
+        {
+          "text": "The Egyptian Room: dream sellers, a knight selling lost property, a dentist with a hand drill. Fare you well, says the woman, and goes.",
+          "still": "nw-7.1-market",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Alone among a thousand strangers. She has no money, no map, and no idea where Door is."
+        },
+        {
+          "text": "A hand-painted sign: OLD BAILEY'S BIRDS AND INFORMATION. You need a bird, miss? It is the old man from the roof.",
+          "still": "nw-7.1-bailey",
           "cast": [
             "aurie",
             "oldbailey"
@@ -2550,7 +2567,7 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "He waves the handkerchief like a flag and points to the Food Halls: they're auditioning.",
+              "text": "He waves the handkerchief over his head like a flag. Food Halls, miss. They're auditioning bodyguards.",
               "still": "nw-7.1-flag",
               "cast": [
                 "aurie",
@@ -2575,7 +2592,12 @@
               "BEAD_KEPT": false
             }
           },
-          "next": "7.2"
+          "next": "7.2",
+          "aftermath": [
+            {
+              "text": "He rolls the quartz bead in his palm, sniffs it, and gives it back. Some things you keep, miss. Food Halls."
+            }
+          ]
         },
         {
           "id": "7.1.C",
@@ -2598,7 +2620,23 @@
           ]
         }
       ],
-      "source": "story map 3.1 · novel pp. 81 to 87"
+      "source": "story map 3.1 · novel pp. 81 to 87",
+      "conversation": {
+        "character": "oldbailey",
+        "loop": "oldbailey-7.1",
+        "maxTurns": 3,
+        "canon": [
+          "Old Bailey sells birds and information at the Floating Market; nothing is given for nothing.",
+          "He knows where the lady Door is: at the bodyguard auditions in the Food Halls.",
+          "He met Aurie on his roof with the marquis, and liked her, a little."
+        ],
+        "opening": "Rooks, ravens, starlings, and information, miss. You wants it, I knows it. What you got to trade?",
+        "exits": {
+          "7.1.A": "Aurie gives him her handkerchief, a present from her Aunt Maude.",
+          "7.1.B": "Aurie offers Anaesthesia's quartz bead.",
+          "7.1.C": "Aurie offers nothing and goes to find them herself."
+        }
+      }
     },
     "7.2": {
       "id": "7.2",
@@ -2607,12 +2645,23 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "On the way to the Food Halls five pale sisters sweep past in heavy velvet; the last, the palest, in thin white linen, smiles at her.",
-          "still": "nw-7.2-lamia",
+          "text": "Five pale sisters sweep past in heavy velvet: dark green, chocolate, royal blue, blood. They make no sound but a sigh of cloth.",
+          "still": "nw-7.2-velvets",
           "cast": [
             "aurie",
             "lamia"
           ]
+        },
+        {
+          "text": "The last, the palest, in thin white linen, turns her head and smiles at Aurie, as if she has been waiting for her.",
+          "still": "nw-7.2-smile",
+          "cast": [
+            "aurie",
+            "lamia"
+          ]
+        },
+        {
+          "text": "Something in the smile is cold. Something in Aurie wants it anyway."
         }
       ],
       "choices": [
@@ -2624,13 +2673,23 @@
               "LAMIA_NOTICED": true
             }
           },
-          "next": "7.3"
+          "next": "7.3",
+          "aftermath": [
+            {
+              "text": "She smiles back. The pale woman's eyes stay on her until the crowd closes between them."
+            }
+          ]
         },
         {
           "id": "7.2.B",
           "text": "Look away.",
           "effects": {},
-          "next": "7.3"
+          "next": "7.3",
+          "aftermath": [
+            {
+              "text": "She looks away. When she looks again, the sisters are gone."
+            }
+          ]
         }
       ],
       "source": "story map 3.1 · novel ch. 5 (lines 3245 to 3254)"
@@ -2642,25 +2701,46 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "The Fish and Meat Hall, sawdust. Bodyguards fight by knack; a thrown Ruislip lands on Aurie.",
-          "unless": [
-            "MARKET_LATE"
-          ],
+          "text": "The Fish and Meat Hall, sawdust on marble. The marquis judges the bodyguard auditions; Door watches beside him.",
           "still": "nw-7.3-hall",
           "cast": [
-            "aurie",
-            "crowd"
+            "door",
+            "marquis"
           ]
         },
         {
-          "text": "Late, she pushes into the ring of spectators as a bout ends, and a thrown fighter lands on her.",
+          "text": "Ruislip, huge and placid, stares at the Fop With No Name. The Fop flies backwards as if hit by a wall.",
+          "clip": "nw-7.3-ruislip-v",
+          "cast": [
+            "ruislip"
+          ],
+          "unless": [
+            "MARKET_LATE"
+          ]
+        },
+        {
+          "text": "Then Varney: teeth like a ruined graveyard, a belt of knives. He fights dirty, and he wins. The marquis nods.",
+          "still": "nw-7.3-varney",
+          "cast": [
+            "varney",
+            "marquis"
+          ],
+          "unless": [
+            "MARKET_LATE"
+          ]
+        },
+        {
+          "text": "Late, she pushes into the ring of spectators just as a bout ends: Varney, grinning, has won it.",
           "if": [
             "MARKET_LATE"
-          ],
-          "still": "nw-7.3-hall",
+          ]
+        },
+        {
+          "text": "A thrown Ruislip comes catapulting over the crowd and lands squarely on top of her.",
+          "still": "nw-7.3-landed",
           "cast": [
             "aurie",
-            "crowd"
+            "ruislip"
           ]
         },
         {
@@ -2668,8 +2748,7 @@
           "still": "nw-7.3-door",
           "cast": [
             "aurie",
-            "door",
-            "marquis"
+            "door"
           ]
         }
       ],
@@ -2693,7 +2772,12 @@
           "id": "7.3.A",
           "text": "I didn't really have much choice.",
           "effects": {},
-          "next": "8.1"
+          "next": "8.1",
+          "aftermath": [
+            {
+              "text": "She tells Door about Anaesthesia, and the bridge, and the beads. Door's anger goes out of her all at once."
+            }
+          ]
         },
         {
           "id": "7.3.B",
@@ -2703,7 +2787,12 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "8.1"
+          "next": "8.1",
+          "aftermath": [
+            {
+              "text": "She tells Door about Anaesthesia, and the bridge, and the beads. Door's anger goes out of her all at once."
+            }
+          ]
         },
         {
           "id": "7.3.C",
@@ -2713,7 +2802,12 @@
               "DOOR_BOND": -1
             }
           },
-          "next": "8.1"
+          "next": "8.1",
+          "aftermath": [
+            {
+              "text": "She tells Door about Anaesthesia, and the bridge, and the beads. Door's anger goes out of her all at once."
+            }
+          ]
         }
       ],
       "source": "story map 3.2 · novel pp. 87 to 94"
@@ -2726,18 +2820,30 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A tall woman in mottled leather walks into the ring and puts Varney down with his own blade. I'm called Hunter. The Hunter? I'm back.",
+          "text": "A woman in mottled leather steps into the ring: I heard you put out a call for bodyguards. Not for enthusiastic amateurs.",
           "still": "nw-8.1-hunter",
+          "cast": [
+            "hunter",
+            "marquis",
+            "door"
+          ]
+        },
+        {
+          "text": "That's her, Aurie whispers to Door. From the bridge. Varney sneers: Varney is the best in the Underside."
+        },
+        {
+          "text": "Seconds later he is flat on his back, his own knife at his throat. I'm called Hunter, she says.",
+          "still": "nw-8.1-down",
           "cast": [
             "hunter",
             "varney"
           ]
         },
         {
-          "text": "Door hires her on the spot: can you stop people from killing me? Hunter can."
+          "text": "The Hunter? The whisper goes round the crowd. Door's eyes go wide. I'm back, says Hunter."
         },
         {
-          "text": "Varney staggers up, snatches the crowbar and hurls it at Hunter's head; she simply reaches out a hand and catches it.",
+          "text": "Varney snatches up the crowbar with his mind and hurls it at her head. She simply reaches out and catches it.",
           "clip": "nw-8.1-crowbar-v",
           "cast": [
             "hunter",
@@ -2746,6 +2852,12 @@
             "marquis",
             "aurie"
           ]
+        },
+        {
+          "text": "Market Truce, says Hunter. Try that again and I'll have your eyes. He apologises, and runs, shouting: you're dead!"
+        },
+        {
+          "text": "Door, very quietly: can you stop people from killing me? I can, says Hunter. She takes the job."
         },
         {
           "text": "A Black Friar tolls a brass bell. The market packs itself away; they come out into a wet, empty street.",
@@ -2758,7 +2870,10 @@
           ]
         },
         {
-          "text": "The marquis explains the two Londons: Aurie has fallen through the cracks. Good night. She follows down the ladder. Go away. No. They leave her.",
+          "text": "For a moment she thinks she could hail a taxi and simply go home. But no taxi would see her."
+        },
+        {
+          "text": "She follows them down a ladder into the sewers. At the bottom the marquis turns, and raises a hand.",
           "still": "nw-8.1-ladder",
           "cast": [
             "aurie",
@@ -2775,11 +2890,7 @@
           "next": "8.3",
           "aftermath": [
             {
-              "text": "The water rushes on toward East London. Alone in the dark, for the first time since her father died, Aurie cries.",
-              "still": "nw-8.1-sits",
-              "cast": [
-                "aurie"
-              ]
+              "text": "They simply walk away into the dark. The water rushes on toward East London. Alone, for the first time since her father died, Aurie cries."
             }
           ]
         },
@@ -2797,7 +2908,22 @@
           "next": "8.2"
         }
       ],
-      "source": "story map 3.3 · novel pp. 94 to 96"
+      "source": "story map 3.3 · novel pp. 94 to 96",
+      "conversation": {
+        "character": "marquis",
+        "loop": "marquis-8.1",
+        "maxTurns": 3,
+        "canon": [
+          "There are two Londons, Above and Below; Aurie has fallen through the cracks and London Above no longer sees her.",
+          "The marquis owes Door, not Aurie; he will not take a stray into danger.",
+          "Door will not look at Aurie; she feels guilty and says nothing."
+        ],
+        "opening": "London Above, and London Below. You have fallen through the cracks between them, my dear. It happens. Good night.",
+        "exits": {
+          "8.1.A": "Aurie sits down where she is, alone.",
+          "8.1.B": "Aurie follows them at a distance anyway."
+        }
+      }
     },
     "8.2": {
       "id": "8.2",
@@ -2806,8 +2932,8 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "She keeps their lamp in sight through two tunnels, then loses it at a fork and sits down in the dark.",
-          "still": "nw-8.2-follow",
+          "text": "She keeps their lamp in sight through two tunnels, then loses it at a fork, and sits down in the dark.",
+          "still": "nw-8.2-lamp",
           "cast": [
             "aurie"
           ]
@@ -2823,22 +2949,40 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Varney flees down a spiral stair, two hundred and fifty-nine steps. At the bottom the lift doors slide open with magnificent slowness: Vandemar on the bottom step, paring his nails with Varney's machete. Croup falls on him from above.",
+          "text": "Varney flees down a spiral stair, two hundred and fifty-nine steps, to an empty station where no one could follow.",
+          "clip": "nw-8.3-stairs-v",
           "cast": [
             "varney",
             "vandemar",
             "croup"
-          ],
-          "clip": "nw-8.3-stairs-v"
+          ]
         },
         {
-          "text": "In a tunnel Door stops: we can't leave her. The marquis: of course we can; we did. Door, too tired for patience: you are working for me, aren't you?",
-          "still": "nw-8.3-tunnel",
+          "text": "The lift doors open with magnificent slowness. Mr Vandemar sits on the bottom step, paring his nails with a machete.",
+          "still": "nw-8.3-lift",
+          "cast": [
+            "varney",
+            "vandemar",
+            "croup"
+          ]
+        },
+        {
+          "text": "You told the lady you were the best, says Croup, from above. And you weren't. Liar. He falls on him."
+        },
+        {
+          "text": "In a tunnel Door stops dead. We can't leave her back there. Of course we can, says the marquis. We did.",
+          "still": "nw-8.3-turn",
           "cast": [
             "door",
             "marquis",
             "hunter"
           ]
+        },
+        {
+          "text": "She saved my life. She could have left me on the pavement. She didn't."
+        },
+        {
+          "text": "Then, too tired for patience: you are working for me, aren't you? The marquis bows, and they turn back."
         }
       ],
       "next": "8.4",
@@ -2851,8 +2995,11 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A ledge above a storm drain. Her lamp finds Aurie. She says sorry, and means it.",
-          "still": "nw-8.4-lamp",
+          "text": "A ledge above a storm drain, the water roaring toward East London. A lamp comes round the corner."
+        },
+        {
+          "text": "Door stands over her. You wouldn't be in this mess if it weren't for me. And you won't be safer with us.",
+          "still": "nw-8.4-ledge",
           "cast": [
             "aurie",
             "door"
@@ -2949,11 +3096,21 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "A rock hall, iron pillars running off into the dark, a waterfall into a rock pool, a black door of flint and silver. Candles wake as a small barefoot woman in white passes; she kneels at the pool, drinks, closes her eyes. No wings, but unmistakably an angel: Islington.",
+          "text": "Far below, a rock hall: iron pillars, a waterfall into a pool, a great black door of flint and silver.",
+          "clip": "nw-8.5-candles-v",
           "cast": [
             "islington"
-          ],
-          "clip": "nw-8.5-candles-v"
+          ]
+        },
+        {
+          "text": "The candles light by themselves as a figure in white walks past them, barefoot."
+        },
+        {
+          "text": "It kneels at the pool and drinks. No wings; but there is no mistaking what it is. The angel Islington.",
+          "still": "nw-8.5-angel",
+          "cast": [
+            "islington"
+          ]
         }
       ],
       "next": "9.1",
@@ -2966,6 +3123,16 @@
       "pov": "3P",
       "fx": "dust",
       "beats": [
+        {
+          "text": "Morning, somewhere under the City. They walk toward Bank station. Islington, says the marquis. A good place to start looking.",
+          "still": "nw-9.1-walk",
+          "cast": [
+            "aurie",
+            "door",
+            "marquis",
+            "hunter"
+          ]
+        },
         {
           "text": "He taps Angel on the Tube map: Islington. Aurie has heard enough about angels.",
           "still": "nw-9.1-map",
@@ -2987,18 +3154,18 @@
           "next": "9.2",
           "aftermath": [
             {
-              "text": "Hunter: there are shepherds in Shepherd's Bush; pray you never meet them."
+              "text": "Hunter, quietly: there are shepherds in Shepherd's Bush. Pray you never meet them."
             },
             {
-              "text": "In the Bank tunnel the marquis buys the blind busker Lear's train schedule with a pennywhistle reel that sets passers-by tossing coins onto Lear's coat.",
+              "text": "In the passage at Bank a very tall busker plays to a coat holding three coins of his own.",
               "still": "nw-9.1-lear",
               "cast": [
                 "aurie",
-                "hunter",
-                "door",
-                "marquis",
                 "lear"
               ]
+            },
+            {
+              "text": "The marquis trades him a tune for a train schedule: a pennywhistle reel, and coins rain onto the coat. Don't overuse it, he says."
             }
           ]
         },
@@ -3013,20 +3180,38 @@
           "next": "9.2",
           "aftermath": [
             {
-              "text": "In the Bank tunnel the marquis buys the blind busker Lear's train schedule with a pennywhistle reel that sets passers-by tossing coins onto Lear's coat.",
+              "text": "The marquis only smiles: you will, my dear. You will."
+            },
+            {
+              "text": "In the passage at Bank a very tall busker plays to a coat holding three coins of his own.",
               "still": "nw-9.1-lear",
               "cast": [
                 "aurie",
-                "hunter",
-                "door",
-                "marquis",
                 "lear"
               ]
+            },
+            {
+              "text": "The marquis trades him a tune for a train schedule: a pennywhistle reel, and coins rain onto the coat. Don't overuse it, he says."
             }
           ]
         }
       ],
-      "source": "story map 4.1 · novel ch. 6, pp. 101 to 105"
+      "source": "story map 4.1 · novel ch. 6, pp. 101 to 105",
+      "conversation": {
+        "character": "marquis",
+        "loop": "marquis-9.1",
+        "maxTurns": 3,
+        "canon": [
+          "The marquis is looking for the Angel Islington, and is amused that Aurie thinks he means the district.",
+          "There are angels in London Below; there are shepherds in Shepherd's Bush, and you pray you never meet them.",
+          "He will not explain anything he does not have to."
+        ],
+        "opening": "Islington. Angel station, you see? You live in a city full of names, and you have never once asked what they were named for.",
+        "exits": {
+          "9.1.A": "Aurie says there are no such things as angels.",
+          "9.1.B": "Aurie dares him to show her one."
+        }
+      }
     },
     "9.2": {
       "id": "9.2",
@@ -3035,7 +3220,15 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A Central Line platform. Hunter: mind the gap. Black smoke wells over the edge.",
+          "text": "A Central Line platform. The recorded voice says: mind the gap. Nobody listens to it any more. Hunter does.",
+          "still": "nw-9.2-platform",
+          "cast": [
+            "aurie",
+            "hunter"
+          ]
+        },
+        {
+          "text": "Stand back, by the wall, says Hunter. Black smoke wells up over the edge of the platform, reaching.",
           "clip": "nw-9.2-gap-v",
           "cast": [
             "hunter"
@@ -3097,12 +3290,22 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "The hospital courtyard of junk and frogs. The employer's orders: scare her, not kill her. Crows overhead: a murder.",
-          "still": "nw-9.3-courtyard",
+          "text": "In the hospital cellar Croup is furious. Varney is dead, the girl has hired the Hunter, and nothing is going properly.",
+          "still": "nw-9.3-rage",
           "cast": [
             "croup",
             "vandemar"
           ]
+        },
+        {
+          "text": "The telephone rings. Croup listens, and shrinks. Scare the girl. Don't kill her. Leave the Upworlder alone.",
+          "still": "nw-9.3-phone",
+          "cast": [
+            "croup"
+          ]
+        },
+        {
+          "text": "He puts the receiver down very gently. Scare her, he says to Vandemar. We can do scaring."
         }
       ],
       "next": "9.4",
@@ -3115,7 +3318,15 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "On the platform one carriage stands dark and locked. The marquis knocks; the door slides open six inches on firelight and smoke, and an old bespectacled face peers out.",
+          "text": "Earl's Court. The marquis, leaning close to Door: there's something I should perhaps have mentioned. The earl may not be pleased to see me.",
+          "still": "nw-9.4-warn",
+          "cast": [
+            "door",
+            "marquis"
+          ]
+        },
+        {
+          "text": "One carriage stands dark and locked. The marquis knocks; the door slides open six inches on firelight and smoke.",
           "clip": "nw-9.4-carriage-v",
           "cast": [
             "marquis",
@@ -3125,19 +3336,33 @@
           ]
         },
         {
-          "text": "Through the glass the carriage is dark and empty; inside the door, firelight. Straw, chickens, a wolfhound, old men-at-arms in knitted chain mail. The huge one-eyed earl shuffles in, in a fur dressing gown and carpet slippers.",
+          "text": "Inside: straw, chickens, a log fire, a wolfhound, old men-at-arms in knitted mail. A jester leads in a huge one-eyed earl.",
           "still": "nw-9.4-court",
           "cast": [
             "aurie",
             "earl",
             "tooley",
-            "door",
-            "hunter",
-            "marquis"
+            "door"
           ]
         },
         {
-          "text": "The earl surges up, his head brushing the roof, his one eye fixed on the marquis. Two ancient guards level crossbows.",
+          "text": "I am the Lady Door. The Lord Portico was my father. The earl brightens: come-come-come. Let me look at you.",
+          "still": "nw-9.4-door",
+          "cast": [
+            "door",
+            "earl"
+          ]
+        },
+        {
+          "text": "And I, says the marquis, am de Carabas. Tooley blinks: de Carabas the thief? The bodysnatcher? The traitor?",
+          "still": "nw-9.4-tooley",
+          "cast": [
+            "marquis",
+            "tooley"
+          ]
+        },
+        {
+          "text": "The earl surges up, his head brushing the roof. Two ancient guards level crossbows at the marquis.",
           "still": "nw-9.4-seized",
           "cast": [
             "earl",
@@ -3169,7 +3394,22 @@
           "next": "9.5",
           "aftermath": [
             {
-              "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
+              "text": "Door raises her chin: violence against my companion is aggression against my house. The earl subsides, muttering.",
+              "still": "nw-9.4-house",
+              "cast": [
+                "door",
+                "earl",
+                "marquis"
+              ]
+            },
+            {
+              "text": "The marquis bows, and steps off at the next stop. The next market, he calls back, and is gone."
+            },
+            {
+              "text": "At a stop a man-at-arms raps a vending machine: orders from the earl. Choc'lits. It fills his helmet."
+            },
+            {
+              "text": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course."
             }
           ]
         },
@@ -3187,7 +3427,16 @@
           "next": "9.5",
           "aftermath": [
             {
-              "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
+              "text": "The earl peers at Aurie, baffled. Then Door speaks for him too, and the crossbows come down."
+            },
+            {
+              "text": "The marquis bows, and steps off at the next stop. The next market, he calls back, and is gone."
+            },
+            {
+              "text": "At a stop a man-at-arms raps a vending machine: orders from the earl. Choc'lits. It fills his helmet."
+            },
+            {
+              "text": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course."
             }
           ]
         },
@@ -3203,7 +3452,16 @@
           "next": "9.5",
           "aftermath": [
             {
-              "text": "At a stop an old man-at-arms raps a vending machine: orders from the earl. It spits chocolate bars into his helmet."
+              "text": "Door's look could cut glass. Then she speaks for him anyway, and the crossbows come down."
+            },
+            {
+              "text": "The marquis bows, and steps off at the next stop. The next market, he calls back, and is gone."
+            },
+            {
+              "text": "At a stop a man-at-arms raps a vending machine: orders from the earl. Choc'lits. It fills his helmet."
+            },
+            {
+              "text": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course."
             }
           ]
         }
@@ -3217,14 +3475,24 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Behind the throne, a stone library of everything London ever lost: umbrellas, dentures, a wooden leg, four garden gnomes. Tube lights flicker past the windows. The quick way to Islington works only once, the earl mumbles, and only for an opener.",
+          "text": "Behind the throne, a stone library of everything London ever lost: umbrellas, dentures, a wooden leg, four garden gnomes.",
           "still": "nw-9.5-library",
           "cast": [
             "aurie",
-            "door",
             "earl",
-            "hunter",
-            "tooley"
+            "door"
+          ]
+        },
+        {
+          "text": "Portico asked me about change, the earl mumbles. Things getting better. I told him: Islington."
+        },
+        {
+          "text": "Pretty thing. Stay with me. Keep an old man warm. He strokes Door's hair. Hunter steps forward; Door's hand says: not yet.",
+          "still": "nw-9.5-hair",
+          "cast": [
+            "earl",
+            "door",
+            "hunter"
           ]
         }
       ],
@@ -3236,11 +3504,16 @@
           "next": "9.6",
           "aftermath": [
             {
-              "text": "Door gets the scroll: use the Angelus. The train drops them at BRITISH MUSEUM. There isn't a British Museum station, says Aurie. Then be very careful getting off, booms the delighted earl.",
-              "still": "nw-9.5-scroll",
+              "text": "Your Grace, says Door again, patiently. How do I get to the Angel Islington?"
+            },
+            {
+              "text": "He gives Door a scroll. The Angelus: the quick way to Islington. It works only once, and only for an opener."
+            },
+            {
+              "text": "The train stops at BRITISH MUSEUM. There isn't a British Museum station, says Aurie. Then be very careful getting off, booms the earl.",
+              "still": "nw-9.5-station",
               "cast": [
                 "aurie",
-                "door",
                 "earl"
               ]
             }
@@ -3260,11 +3533,16 @@
           "next": "9.6",
           "aftermath": [
             {
-              "text": "Door gets the scroll: use the Angelus. The train drops them at BRITISH MUSEUM. Then be very careful getting off, booms the delighted earl.",
-              "still": "nw-9.5-scroll",
+              "text": "Your Grace, says Aurie. The Angel Islington? The earl blinks, and remembers."
+            },
+            {
+              "text": "He gives Door a scroll. The Angelus: the quick way to Islington. It works only once, and only for an opener."
+            },
+            {
+              "text": "The train stops at BRITISH MUSEUM. There isn't a British Museum station, says Aurie. Then be very careful getting off, booms the earl.",
+              "still": "nw-9.5-station",
               "cast": [
                 "aurie",
-                "door",
                 "earl"
               ]
             }
@@ -3280,7 +3558,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Lear mobbed by blank-eyed people forcing money on him; the marquis plays the counter-charm and calls in a theft.",
+          "text": "At Bank, Lear is bleeding: a blank-eyed mob forces money on him and kicks his coat to rags.",
           "still": "nw-9.6-lear",
           "cast": [
             "lear",
@@ -3288,12 +3566,21 @@
           ]
         },
         {
-          "text": "Old Bailey's roof facing St Paul's. He names the obsidian figure: the Great Beast of London, a butcher's animal that escaped into the Fleet Ditch and grew. The marquis drops off the roof: keep the box till this is over; the rats will tell you what to do with it.",
+          "text": "The marquis plays the counter-charm. The mob wanders off. Now you owe me, he tells Lear: one T'ang horse, from the museum."
+        },
+        {
+          "text": "Old Bailey's roof, facing St Paul's. The marquis shows him a small figure of black glass: a boar.",
           "still": "nw-9.6-roof",
           "cast": [
             "oldbailey",
             "marquis"
           ]
+        },
+        {
+          "text": "The Great Beast of London, says Old Bailey: a butcher's animal that got into the Fleet Ditch, ate the sewers, and grew."
+        },
+        {
+          "text": "The marquis drops off the roof. Keep the box till this is over, he calls. The rats will tell you what to do."
         }
       ],
       "next": "10.1",
@@ -7233,5 +7520,9 @@
       ],
       "source": "story map fin-credits"
     }
+  },
+  "signedOff": {
+    "A": "2026-10-25, owner, in chat",
+    "B": "2026-10-25, owner, in chat"
   }
 }

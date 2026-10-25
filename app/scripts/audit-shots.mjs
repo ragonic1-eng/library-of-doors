@@ -86,7 +86,7 @@ for (const [id, sh] of Object.entries(shots)) {
   }
   // Aurie: her outfit at this point in the story, and the likeness rules.
   if (got.has("aurie")) {
-    const look = (cast.characters.aurie.looks ?? []).find((l) => within(sid, l.from, l.to));
+    const look = (cast.characters.aurie.looks ?? []).find((l) => (sh.lookKey ? l.key === sh.lookKey : within(sid, l.from, l.to)));
     if (look && !kf.toLowerCase().includes(look.key.split(" ")[0])) fail(id, `Aurie's look here is "${look.key}" (${look.look}); the keyframe must say so`);
     if (moving && has(kf, ["extreme close", "close-up of (her|aurie)", "macro"])) fail(id, "Aurie in a close-up: keep her at medium shot in video (LIKENESS rule 2)");
     if (moving && has(mo, ["turns? (her head )?to(ward)? (the )?camera", "screams?", "laughs? (out loud|loudly)", "whips? (her )?head", "spins? round"]) && !/from behind|back to (the )?camera|silhouette/i.test(all)) fail(id, "Aurie's face moves too much for video (LIKENESS rules 3 and 4): calm her, or show her from behind");
