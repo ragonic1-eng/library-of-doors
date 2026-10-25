@@ -868,29 +868,33 @@
       "name": "Serpentine's house",
       "look": "The house of Serpentine of the Seven Sisters, inside a disused Tube station: a whitewashed stable room with straw on the floor and a black S like a snake ringed by seven stars painted on the wall; beyond it a narrow old platform where a long breakfast table is laid, trains roaring past an arm's length away.",
       "scale": "The platform only about 3.7 m wide (twelve feet), a train passing within a metre of the table; the stable ceiling about 3 m.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-serpentine-house/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-serpentine-house/candidates/nw-place-serpentine-house-v2.png"
     },
     "river-way": {
       "name": "The river way",
       "look": "An underground river in a vast old brick culvert: a slippery stone bank along black flowing water, opening into a still black lake with mist lying low on it, lit only by their lamps.",
       "scale": "The culvert about 8 m high; the bank about 1.5 m wide; the lake too wide to see across in the mist.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-river-way/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-river-way/candidates/nw-place-river-way-v2.png"
     },
     "kew-butterfly": {
       "name": "The butterfly house at Kew, in Door's memory",
       "look": "A memory, warm and bright: a Victorian glasshouse at Kew full of tropical plants and hundreds of bright butterflies, a Floating Market's stalls among the plants, sunlight through the glass.",
       "scale": "The glass roof about 8 m high; seen from a five-year-old's height, about 1 m.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-kew-butterfly/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-kew-butterfly/candidates/nw-place-kew-butterfly-v2.png"
     },
     "bangkok-dream": {
       "name": "The undercity beneath Bangkok, in Hunter's dream",
       "look": "A dream: the undercity beneath Bangkok, half maze and half jungle, the wilderness gone underground, humid and dark, lit by glowing green-grey fungus on the walls.",
       "scale": "Passages about 5 m high; roots and vines as thick as a man.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-bangkok-dream/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-bangkok-dream/candidates/nw-place-bangkok-dream-v2.png"
     },
     "penthouse": {
       "name": "The penthouse",
