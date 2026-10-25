@@ -7743,6 +7743,88 @@
       "music": "market",
       "ambience": "crowd"
     },
+    "15.5": {
+      "id": "15.5",
+      "title": "Cutaway · Old Bailey's bargain",
+      "pov": "3P",
+      "fx": "mist",
+      "music": "marquis",
+      "ambience": "crowd",
+      "next": "15.4",
+      "source": "story map · novel ch. 14",
+      "beats": [
+        {
+          "text": "At the Sewer Folk's stall, far down the deck, Old Bailey haggles over a corpse.",
+          "still": "nw-15.5-bargain",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "One bottle of Chanel No. 5, and it's his."
+        },
+        {
+          "text": "He drags it on a pram base over Tower Bridge, up onto the Roman wall.",
+          "still": "nw-15.2-egg",
+          "cast": [
+            "oldbailey",
+            "marquis"
+          ],
+          "ambience": "rain"
+        },
+        {
+          "text": "In the silver box: a duck's egg.",
+          "still": "nw-15.5-egg",
+          "cast": []
+        },
+        {
+          "text": "He brings the toasting fork down. One second of stillness.",
+          "clip": "nw-15.2-egg-v",
+          "cast": [
+            "oldbailey",
+            "marquis"
+          ]
+        },
+        {
+          "text": "Then wind from everywhere. Leaves, newspaper and feathers whirl round the wall.",
+          "still": "nw-15.5-wind",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "The marquis coughs up sewer water. I think my throat's been cut.",
+          "still": "nw-15.2-alive",
+          "cast": [
+            "marquis",
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "Being dead, he says, is very dark and very cold."
+        },
+        {
+          "text": "He let them kill him, to learn what this was really about."
+        },
+        {
+          "text": "Now he owes Old Bailey a favour.",
+          "still": "nw-15.5-favour",
+          "cast": [
+            "oldbailey",
+            "marquis"
+          ]
+        },
+        {
+          "text": "Old Bailey hands back what he kept for him: a crossbow, and a little black boar."
+        },
+        {
+          "text": "Old Bailey mutters about the lass with the little flag.",
+          "if": [
+            "OLD_BAILEY_FRIEND"
+          ]
+        }
+      ]
+    },
     "16.1": {
       "id": "16.1",
       "title": "Down Street",
@@ -8135,10 +8217,13 @@
     },
     "17.1": {
       "id": "17.1",
-      "title": "Hunter's choice",
+      "title": "The trap",
       "episodeTitle": "Chapter 17 · Hunter's choice",
-      "pov": "3P",
+      "pov": "POV",
       "fx": "dust",
+      "music": "gentlemen",
+      "ambience": "void",
+      "source": "story map 7.6 · novel ch. 15, pp. 219 to 223",
       "beats": [
         {
           "text": "A hand closes on Lamia's neck. The marquis, barefoot, in a blanket.",
@@ -8189,8 +8274,61 @@
           ]
         },
         {
+          "text": "Two killers below, and Door with only Hunter beside her."
+        }
+      ],
+      "choices": [
+        {
+          "id": "17.1.A",
+          "text": "Shout for Hunter.",
+          "effects": {},
+          "next": "17.2",
+          "aftermath": [
+            {
+              "text": "Hunter! Aurie shouts."
+            }
+          ]
+        },
+        {
+          "id": "17.1.B",
+          "text": "Door! Watch Hunter!",
+          "requires": {
+            "vars": {
+              "HUNTER_SUSPECT": 2
+            }
+          },
+          "effects": {
+            "traits": {
+              "loyalty": 1
+            },
+            "vars": {
+              "DOOR_BOND": 1
+            },
+            "flags": {
+              "WARNED": true
+            }
+          },
+          "next": "17.2",
+          "aftermath": [
+            {
+              "text": "Door, watch Hunter! The shout rings round the well."
+            }
+          ]
+        }
+      ]
+    },
+    "17.2": {
+      "id": "17.2",
+      "title": "Hunter's choice",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "gentlemen",
+      "ambience": "void",
+      "source": "story map 7.6 · novel ch. 15, pp. 219 to 223",
+      "beats": [
+        {
           "text": "Croup and Vandemar step out from behind a pillar, and bind Door.",
-          "still": "nw-17.1-bound",
+          "still": "nw-17.2-bound",
           "cast": [
             "croup",
             "vandemar",
@@ -8198,11 +8336,18 @@
           ]
         },
         {
-          "text": "Hunter! Aurie shouts."
+          "text": "Door spins to face Hunter, and sees it in her eyes.",
+          "still": "nw-17.2-remember",
+          "cast": [
+            "door"
+          ],
+          "if": [
+            "WARNED"
+          ]
         },
         {
           "text": "Hunter's kick, balletic, folds her in half.",
-          "clip": "nw-17.1-kick-v",
+          "clip": "nw-17.2-kick-v",
           "cast": [
             "hunter",
             "aurie"
@@ -8210,14 +8355,14 @@
         },
         {
           "text": "I'm afraid so, says Hunter. No hard feelings.",
-          "still": "nw-17.1-sorry",
+          "still": "nw-17.2-sorry",
           "cast": [
             "hunter"
           ]
         },
         {
           "text": "She worked for our principal before she ever worked for you, Croup beams.",
-          "still": "nw-17.1-explain",
+          "still": "nw-17.2-explain",
           "cast": [
             "croup",
             "door"
@@ -8225,13 +8370,22 @@
         },
         {
           "text": "We told you there was a traitor. Vandemar howls like a wolf.",
-          "still": "nw-17.1-howl",
+          "still": "nw-17.2-howl",
           "cast": [
             "vandemar"
           ]
         },
         {
-          "text": "I thought you meant the marquis, says Door."
+          "text": "I thought you meant the marquis, says Door.",
+          "unless": [
+            "WARNED"
+          ]
+        },
+        {
+          "text": "You were right, Door tells Aurie, very quietly. I didn't listen.",
+          "if": [
+            "WARNED"
+          ]
         }
       ],
       "conversation": {
@@ -8240,20 +8394,19 @@
         "canon": [
           "Croup asks who has the key.",
           "Hunter has betrayed them for the spear and her chance at the Beast.",
-          "If HUNTER_SUSPECT is 2 or more, Aurie may have warned Door a moment before."
+          "If WARNED, Aurie shouted a warning about Hunter a moment before; Door heard it, too late to run."
         ],
         "opening": "CROUP: Now then. Which of you has the key? VANDEMAR: The key.",
         "exits": {
-          "17.1.A": "Aurie claims the key herself, offering her old front-door key.",
-          "17.1.B": "Aurie says nothing.",
-          "17.1.C": "Aurie says Door has it.",
-          "17.1.D": "Aurie warns Door that Hunter is with them."
+          "17.2.A": "Aurie claims the key herself, offering her old front-door key.",
+          "17.2.B": "Aurie says nothing.",
+          "17.2.C": "Aurie says Door has it."
         },
-        "loop": "croup-vandemar-17.1"
+        "loop": "croup-vandemar-17.2"
       },
       "choices": [
         {
-          "id": "17.1.A",
+          "id": "17.2.A",
           "text": "I do. Search me.",
           "effects": {
             "traits": {
@@ -8267,7 +8420,7 @@
             },
             {
               "text": "Vandemar crushes the front-door key like foil.",
-              "still": "nw-17.1-crush",
+              "still": "nw-17.2-crush",
               "cast": [
                 "vandemar"
               ]
@@ -8280,7 +8433,7 @@
               "if": [
                 "NO_COPY"
               ],
-              "still": "nw-17.1-realkey",
+              "still": "nw-17.2-realkey",
               "cast": [
                 "croup"
               ]
@@ -8288,7 +8441,7 @@
           ]
         },
         {
-          "id": "17.1.B",
+          "id": "17.2.B",
           "text": "Say nothing.",
           "effects": {},
           "next": "17.3",
@@ -8304,7 +8457,7 @@
               "if": [
                 "NO_COPY"
               ],
-              "still": "nw-17.1-realkey",
+              "still": "nw-17.2-realkey",
               "cast": [
                 "croup"
               ]
@@ -8312,7 +8465,7 @@
           ]
         },
         {
-          "id": "17.1.C",
+          "id": "17.2.C",
           "text": "She has it.",
           "effects": {
             "traits": {
@@ -8322,103 +8475,10 @@
               "DOOR_BOND": -2
             }
           },
-          "next": "17.2",
+          "next": "17.4",
           "aftermath": []
-        },
-        {
-          "id": "17.1.D",
-          "text": "Hunter. I knew it, Door. I'm sorry.",
-          "requires": {
-            "vars": {
-              "HUNTER_SUSPECT": 2
-            }
-          },
-          "effects": {
-            "traits": {
-              "loyalty": 1
-            },
-            "vars": {
-              "DOOR_BOND": 1
-            }
-          },
-          "next": "17.3",
-          "aftermath": [
-            {
-              "text": "Too late to matter. But Door looks at her, and remembers it.",
-              "still": "nw-17.1-remember",
-              "cast": [
-                "door"
-              ]
-            }
-          ]
         }
-      ],
-      "source": "story map 7.6 · novel ch. 15, pp. 219 to 223",
-      "music": "gentlemen",
-      "ambience": "void"
-    },
-    "17.2": {
-      "id": "17.2",
-      "title": "Dead end · We don't need you",
-      "type": "end",
-      "pov": "3P",
-      "fx": "dust",
-      "retryFrom": "16.1",
-      "beats": [
-        {
-          "text": "How very helpful, says Croup. Then we don't need her, says Vandemar.",
-          "clip": "nw-17.2-well-v",
-          "cast": [
-            "aurie",
-            "vandemar",
-            "door",
-            "croup"
-          ]
-        },
-        {
-          "text": "He is quick, and it does not hurt for long."
-        },
-        {
-          "text": "Door's scream is the last thing in the well."
-        },
-        {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
-          ]
-        },
-        {
-          "text": "You don't die in a dream, little sister, Death says. You wake.",
-          "unless": [
-            "sandman:last=end-A|end-B|end-C|end-R"
-          ]
-        },
-        {
-          "text": "Go back, and choose better.",
-          "unless": [
-            "sandman:last=end-A|end-B|end-C|end-R"
-          ]
-        },
-        {
-          "text": "You did this properly once, Death says.",
-          "if": [
-            "sandman:last=end-A|end-B|end-C|end-R"
-          ]
-        },
-        {
-          "text": "This isn't that. Go back.",
-          "if": [
-            "sandman:last=end-A|end-B|end-C|end-R"
-          ]
-        },
-        {
-          "text": "The story goes back to Down Street."
-        }
-      ],
-      "source": "story map dead-7.6",
-      "music": "death",
-      "ambience": "void"
+      ]
     },
     "17.3": {
       "id": "17.3",
@@ -8584,6 +8644,69 @@
       ],
       "source": "story map 7.6b · novel ch. 15, pp. 219 to 223",
       "music": "gentlemen",
+      "ambience": "void"
+    },
+    "17.4": {
+      "id": "17.4",
+      "title": "Dead end · We don't need you",
+      "type": "end",
+      "pov": "3P",
+      "fx": "dust",
+      "retryFrom": "16.1",
+      "beats": [
+        {
+          "text": "How very helpful, says Croup. Then we don't need her, says Vandemar.",
+          "clip": "nw-17.4-well-v",
+          "cast": [
+            "aurie",
+            "vandemar",
+            "door",
+            "croup"
+          ]
+        },
+        {
+          "text": "He is quick, and it does not hurt for long."
+        },
+        {
+          "text": "Door's scream is the last thing in the well."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "The story goes back to Down Street."
+        }
+      ],
+      "source": "story map dead-7.6",
+      "music": "death",
       "ambience": "void"
     },
     "18.1": {
@@ -10470,88 +10593,6 @@
         }
       ],
       "source": "story map fin-credits"
-    },
-    "15.5": {
-      "id": "15.5",
-      "title": "Cutaway · Old Bailey's bargain",
-      "pov": "3P",
-      "fx": "mist",
-      "music": "marquis",
-      "ambience": "crowd",
-      "next": "15.4",
-      "source": "story map · novel ch. 14",
-      "beats": [
-        {
-          "text": "At the Sewer Folk's stall, far down the deck, Old Bailey haggles over a corpse.",
-          "still": "nw-15.5-bargain",
-          "cast": [
-            "oldbailey"
-          ]
-        },
-        {
-          "text": "One bottle of Chanel No. 5, and it's his."
-        },
-        {
-          "text": "He drags it on a pram base over Tower Bridge, up onto the Roman wall.",
-          "still": "nw-15.2-egg",
-          "cast": [
-            "oldbailey",
-            "marquis"
-          ],
-          "ambience": "rain"
-        },
-        {
-          "text": "In the silver box: a duck's egg.",
-          "still": "nw-15.5-egg",
-          "cast": []
-        },
-        {
-          "text": "He brings the toasting fork down. One second of stillness.",
-          "clip": "nw-15.2-egg-v",
-          "cast": [
-            "oldbailey",
-            "marquis"
-          ]
-        },
-        {
-          "text": "Then wind from everywhere. Leaves, newspaper and feathers whirl round the wall.",
-          "still": "nw-15.5-wind",
-          "cast": [
-            "oldbailey"
-          ]
-        },
-        {
-          "text": "The marquis coughs up sewer water. I think my throat's been cut.",
-          "still": "nw-15.2-alive",
-          "cast": [
-            "marquis",
-            "oldbailey"
-          ]
-        },
-        {
-          "text": "Being dead, he says, is very dark and very cold."
-        },
-        {
-          "text": "He let them kill him, to learn what this was really about."
-        },
-        {
-          "text": "Now he owes Old Bailey a favour.",
-          "still": "nw-15.5-favour",
-          "cast": [
-            "oldbailey",
-            "marquis"
-          ]
-        },
-        {
-          "text": "Old Bailey hands back what he kept for him: a crossbow, and a little black boar."
-        },
-        {
-          "text": "Old Bailey mutters about the lass with the little flag.",
-          "if": [
-            "OLD_BAILEY_FRIEND"
-          ]
-        }
-      ]
     }
   },
   "signedOff": {

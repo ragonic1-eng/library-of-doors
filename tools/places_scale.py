@@ -190,7 +190,7 @@ PL = {
    "The ceiling about 3 m; packing cases knee-high."),
 }
 import glob, re, shutil
-NEW_PLACES = {"painted-caves", "belfast", "down-street-house"}  # batch F, awaiting the owner (2026-10-25)
+NEW_PLACES = set()  # owner approved batch F places (A, B, A) 2026-10-25
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:
@@ -215,7 +215,7 @@ WHERE = {"nw-2.1-beast-dream-v": "labyrinth", "nw-0.2-threshold-v": "library", "
  "nw-10.6-light-v": "museum-hall", "nw-11.3-figurine-v": "cellar", "nw-13.1-quarterstaff-v": "blackfriars-marsh",
  "nw-14.1-platform-v": "blackfriars-platform", "nw-14.1-train-v": "blackfriars-platform", "nw-14.2-polaroid-v": "friars-crypt",
  "nw-15.2-egg-v": "london-wall", "nw-16.1-plank-v": "down-street", "nw-16.2-fall-v": "down-street", "nw-16.4-frost-v": "down-street",
- "nw-17.2-well-v": "down-street", "nw-19.1-beast-v": "labyrinth", "nw-19.1-strike-v": "labyrinth", "nw-19.2-charge-v": "labyrinth",
+ "nw-17.4-well-v": "down-street", "nw-19.1-beast-v": "labyrinth", "nw-19.1-strike-v": "labyrinth", "nw-19.2-charge-v": "labyrinth",
  "nw-20.3-scream-v": "great-hall", "nw-20.5-door-v": "great-hall", "nw-20.7-light-v": "great-hall", "nw-21.3-key-v": "westminster",
  "nw-22.1-pigeons-v": "trafalgar", "nw-23.1-through-v": "brewer-wall", "nw-23.2-through-v": "brewer-wall",
  "nw-23.3-market-v": "market-b", "nw-23.4-penthouse-v": "penthouse"}
@@ -257,7 +257,7 @@ fix("nw-13.1-quarterstaff-v", cast_=["hunter", "sable", "aurie", "door"],
 fix("nw-9.2-gap-v", kf="Medium-wide on a platform with no train in: Hunter (tall Asian woman, long braid, thin dappled suede top, leather leggings, quarterstaff in hand) has turned sharply toward the platform edge; over the edge a diaphanous ribbon of black smoke wells up and is coiling round a woman's ankle in black jeans and black sneakers at the front of the frame.",
     mo="The smoke, fast yet seeming to drift in slow motion, tightens round the ankle and drags the black-jeaned leg toward the edge; Hunter strikes the smoke again and again with her staff; a thin faraway scream; it lets go and slides back over the edge, leaving a pale bleached patch on the jeans where it touched.",
     src="novel ch. 6 lines 3860-3890")
-fix("nw-17.2-well-v", cast_=["aurie", "vandemar", "door", "croup"],
+fix("nw-17.4-well-v", cast_=["aurie", "vandemar", "door", "croup"],
     kf="Medium-wide in lamplight: Mr Vandemar (huge, bristle-cut hair, blank face, raven-skull rings) steps toward Aurie, in her ruined sweater and jeans, seen from behind; behind him Mr Croup (thin, lank orange hair, graveyard grin) grips Door (brown leather flying jacket, short copper-lit hair), her wrists tied, as she strains forward.",
     src="dead end (dead-7.6); Door trussed, novel lines 8106-8114")
 fix("nw-20.5-door-v", kf="Wide: the huge black flint door, framed in light, wrenched fully open by Door (short copper-lit hair, brown leather flying jacket, sweating, straining), a chain running from her wrist to a black iron pillar; beside the door the Angel Islington (petite, golden waves, sheer gauze, barefoot) watches with her arms folded, eager.")

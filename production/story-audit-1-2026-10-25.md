@@ -45,5 +45,5 @@
 5. **BEAST_LIVES** is set at 19.1.C and never read after 19.5. Give it one line in 21.x or 23.x, or drop it.
 6. **22.3:** "A Friday night out" and "A Friday in the pub" read as two Fridays in a row.
 7. **23.5** after 21.1.C (key given back): the silver key in her hand is still right, because she keeps the relic on every branch. Say so in a line.
-8. **The Hunter warning at 17.1** comes after the kick. The plan wants a warning *before* the betrayal. That needs a choice before the kick (a scene split): decide during the G rewrite whether it's worth it.
+8. ~~The Hunter warning at 17.1 comes after the kick.~~ **Done (owner: "warning come before the betrayer"):** 17.1 is now The trap, where Aurie warns Door or shouts for Hunter; 17.2 is Hunter's choice; the dead end moved to 17.4.
 9. G and H pack four or five events into a beat. Rewrite them in the one-thought style, and run this audit again before sign-off.

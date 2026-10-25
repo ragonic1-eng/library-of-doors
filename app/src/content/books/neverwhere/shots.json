@@ -468,26 +468,6 @@
       "scale": "Scale: People and creatures: Aurie 1.65 m; Lamia 1.68 m, about the same height as Aurie. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Medium two-shot in profile at eye level: Lamia right, reaching up to Aurie; Aurie left, against the rock wall, facing her."
     },
-    "nw-17.2-well-v": {
-      "kind": "clip",
-      "scene": "17.2",
-      "cast": [
-        "aurie",
-        "vandemar",
-        "door",
-        "croup"
-      ],
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "keyframe": "Medium-wide in lamplight: Mr Vandemar (huge, bristle-cut hair, blank face, raven-skull rings) steps toward Aurie, in her ruined sweater and jeans, seen from behind; behind him Mr Croup (thin, lank orange hair, graveyard grin) grips Door (brown leather flying jacket, short copper-lit hair), her wrists tied, as she strains forward.",
-      "motion": "Vandemar moves quickly; Aurie's figure drops out of frame; Door's mouth opens in a scream that echoes down the well; fade to black.",
-      "seconds": 5,
-      "source": "dead end (dead-7.6); Door trussed, novel lines 8106-8114",
-      "why": "Dead end on video: telling them where the key is.",
-      "audited": true,
-      "place": "down-street",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie; Door 1.52 m, about half a head shorter than Aurie; Mr Croup 1.68 m, about the same height as Aurie. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium-wide at eye level: Aurie foreground left, seen from behind; Vandemar centre, stepping toward her; Croup right background, gripping Door."
-    },
     "nw-19.1-beast-v": {
       "kind": "clip",
       "scene": "19.1",
@@ -6884,54 +6864,6 @@
       "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
       "scale": "Scale: People and creatures: Door 1.52 m; Hunter 1.78 m, about one head taller than Door. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
-    "nw-17.1-bound": {
-      "audited": true,
-      "scene": "17.1",
-      "cast": [
-        "croup",
-        "vandemar",
-        "door"
-      ],
-      "place": "down-street",
-      "source": "novel 15-07 line 8093",
-      "keyframe": "On the spiral road of Down Street: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) yanks the arms of Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) behind her and binds her wrists; Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) beams.",
-      "staging": "Medium shot at eye level: Door centre, facing camera, arms pulled back; Vandemar behind her; Croup right, beaming.",
-      "kind": "still",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup; Door 1.52 m, about half a head shorter than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-17.1-kick-v": {
-      "audited": true,
-      "kind": "clip",
-      "scene": "17.1",
-      "cast": [
-        "hunter",
-        "aurie"
-      ],
-      "place": "down-street",
-      "seconds": 5,
-      "source": "novel 15-07 line 8093",
-      "keyframe": "On the spiral road of Down Street: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) turns smoothly toward Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair tangled), who is running toward her, one hand reaching out.",
-      "motion": "Hunter pivots and drives one balletic kick into Aurie's middle; Aurie folds in half and drops to her knees on the stone; Hunter lowers her foot, calm, almost sorry. Aurie stays seen from behind. Locked-off camera; no cut.",
-      "staging": "Medium shot at eye level, side-on: Hunter right, turning; Aurie left, seen from behind, running in.",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Hunter 1.78 m, about half a head taller than Aurie; Aurie 1.65 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-17.1-explain": {
-      "audited": true,
-      "scene": "17.1",
-      "cast": [
-        "croup",
-        "door"
-      ],
-      "place": "down-street",
-      "source": "novel 15-08 line 8122",
-      "keyframe": "On the spiral road: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) leans in to Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), whose wrists are bound, and explains something with enormous pleasure.",
-      "staging": "Medium two-shot at eye level: Croup left, leaning in, side-on; Door right, three-quarter to camera, stricken.",
-      "kind": "still",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Door 1.52 m, about half a head shorter than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
     "nw-17.3-token": {
       "audited": true,
       "scene": "17.3",
@@ -7288,76 +7220,6 @@
       "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
-    "nw-17.1-sorry": {
-      "kind": "still",
-      "scene": "17.1",
-      "cast": [
-        "hunter"
-      ],
-      "place": "down-street",
-      "audited": true,
-      "source": "novel 15-07 line 8093",
-      "keyframe": "On the spiral road: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) looks down at someone on the ground, calm, almost sorry.",
-      "staging": "Medium close-up, slight high angle: Hunter alone, looking down off left.",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Hunter 1.78 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-17.1-howl": {
-      "kind": "still",
-      "scene": "17.1",
-      "cast": [
-        "vandemar"
-      ],
-      "place": "down-street",
-      "audited": true,
-      "source": "novel 15-08 line 8122",
-      "keyframe": "On the spiral road: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, wrong black suit, raven-skull rings) throws back his head and howls like a wolf.",
-      "staging": "Medium shot, low angle: Vandemar alone, head back.",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-17.1-crush": {
-      "kind": "still",
-      "scene": "17.1",
-      "cast": [
-        "vandemar"
-      ],
-      "place": "down-street",
-      "audited": true,
-      "source": "novel 15-09 line 8140",
-      "keyframe": "Close on an enormous hand with raven-skull rings, Mr Vandemar's, crushing a small brass front-door key flat between finger and thumb; his face not seen.",
-      "staging": "Close-up at chest height: the hand and key centre.",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-17.1-realkey": {
-      "kind": "still",
-      "scene": "17.1",
-      "cast": [
-        "croup"
-      ],
-      "place": "down-street",
-      "audited": true,
-      "source": "novel 15-09 line 8140",
-      "keyframe": "On the spiral road: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) holds up a small silver key on a string to the lamplight, delighted.",
-      "staging": "Medium close-up at eye level: Croup alone, three-quarter to camera, the key raised.",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Mr Croup 1.68 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-17.1-remember": {
-      "kind": "still",
-      "scene": "17.1",
-      "cast": [
-        "door"
-      ],
-      "place": "down-street",
-      "audited": true,
-      "source": "novel 15-09 line 8140",
-      "keyframe": "On the spiral road, wrists bound: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) looks back at someone, eyes wet, steady.",
-      "staging": "Medium close-up at eye level: Door alone, three-quarter to camera, looking off left.",
-      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
-      "scale": "Scale: People and creatures: Door 1.52 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
     "nw-17.3-game": {
       "kind": "still",
       "scene": "17.3",
@@ -7457,6 +7319,144 @@
       "staging": "Medium two-shot at eye level: Old Bailey left, standing, wagging a finger; the marquis right, sitting, facing him.",
       "location": "The top of a remnant of the old Roman London Wall near Tower Hill at night, moonlight, the Thames beyond.",
       "scale": "Scale: People and creatures: Old Bailey 1.55 m; the marquis de Carabas 1.88 m, about one and a half heads taller than Old Bailey. The wall stands about 4 m high and is about 2.4 m wide on top, room for a body laid out with space beside it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.4-well-v": {
+      "kind": "clip",
+      "scene": "17.4",
+      "cast": [
+        "aurie",
+        "vandemar",
+        "door",
+        "croup"
+      ],
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "keyframe": "Medium-wide in lamplight: Mr Vandemar (huge, bristle-cut hair, blank face, raven-skull rings) steps toward Aurie, in her ruined sweater and jeans, seen from behind; behind him Mr Croup (thin, lank orange hair, graveyard grin) grips Door (brown leather flying jacket, short copper-lit hair), her wrists tied, as she strains forward.",
+      "motion": "Vandemar moves quickly; Aurie's figure drops out of frame; Door's mouth opens in a scream that echoes down the well; fade to black.",
+      "seconds": 5,
+      "source": "dead end (dead-7.6); Door trussed, novel lines 8106-8114",
+      "why": "Dead end on video: telling them where the key is.",
+      "audited": true,
+      "place": "down-street",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie; Door 1.52 m, about half a head shorter than Aurie; Mr Croup 1.68 m, about the same height as Aurie. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "staging": "Medium-wide at eye level: Aurie foreground left, seen from behind; Vandemar centre, stepping toward her; Croup right background, gripping Door."
+    },
+    "nw-17.2-bound": {
+      "audited": true,
+      "scene": "17.2",
+      "cast": [
+        "croup",
+        "vandemar",
+        "door"
+      ],
+      "place": "down-street",
+      "source": "novel 15-07 line 8093",
+      "keyframe": "On the spiral road of Down Street: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) yanks the arms of Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) behind her and binds her wrists; Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) beams.",
+      "staging": "Medium shot at eye level: Door centre, facing camera, arms pulled back; Vandemar behind her; Croup right, beaming.",
+      "kind": "still",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup; Door 1.52 m, about half a head shorter than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-kick-v": {
+      "audited": true,
+      "kind": "clip",
+      "scene": "17.2",
+      "cast": [
+        "hunter",
+        "aurie"
+      ],
+      "place": "down-street",
+      "seconds": 5,
+      "source": "novel 15-07 line 8093",
+      "keyframe": "On the spiral road of Down Street: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) turns smoothly toward Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair tangled), who is running toward her, one hand reaching out.",
+      "motion": "Hunter pivots and drives one balletic kick into Aurie's middle; Aurie folds in half and drops to her knees on the stone; Hunter lowers her foot, calm, almost sorry. Aurie stays seen from behind. Locked-off camera; no cut.",
+      "staging": "Medium shot at eye level, side-on: Hunter right, turning; Aurie left, seen from behind, running in.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m, about half a head taller than Aurie; Aurie 1.65 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-sorry": {
+      "kind": "still",
+      "scene": "17.2",
+      "cast": [
+        "hunter"
+      ],
+      "place": "down-street",
+      "audited": true,
+      "source": "novel 15-07 line 8093",
+      "keyframe": "On the spiral road: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) looks down at someone on the ground, calm, almost sorry.",
+      "staging": "Medium close-up, slight high angle: Hunter alone, looking down off left.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-explain": {
+      "audited": true,
+      "scene": "17.2",
+      "cast": [
+        "croup",
+        "door"
+      ],
+      "place": "down-street",
+      "source": "novel 15-08 line 8122",
+      "keyframe": "On the spiral road: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) leans in to Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), whose wrists are bound, and explains something with enormous pleasure.",
+      "staging": "Medium two-shot at eye level: Croup left, leaning in, side-on; Door right, three-quarter to camera, stricken.",
+      "kind": "still",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Door 1.52 m, about half a head shorter than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-howl": {
+      "kind": "still",
+      "scene": "17.2",
+      "cast": [
+        "vandemar"
+      ],
+      "place": "down-street",
+      "audited": true,
+      "source": "novel 15-08 line 8122",
+      "keyframe": "On the spiral road: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, wrong black suit, raven-skull rings) throws back his head and howls like a wolf.",
+      "staging": "Medium shot, low angle: Vandemar alone, head back.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-crush": {
+      "kind": "still",
+      "scene": "17.2",
+      "cast": [
+        "vandemar"
+      ],
+      "place": "down-street",
+      "audited": true,
+      "source": "novel 15-09 line 8140",
+      "keyframe": "Close on an enormous hand with raven-skull rings, Mr Vandemar's, crushing a small brass front-door key flat between finger and thumb; his face not seen.",
+      "staging": "Close-up at chest height: the hand and key centre.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-realkey": {
+      "kind": "still",
+      "scene": "17.2",
+      "cast": [
+        "croup"
+      ],
+      "place": "down-street",
+      "audited": true,
+      "source": "novel 15-09 line 8140",
+      "keyframe": "On the spiral road: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) holds up a small silver key on a string to the lamplight, delighted.",
+      "staging": "Medium close-up at eye level: Croup alone, three-quarter to camera, the key raised.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-17.2-remember": {
+      "kind": "still",
+      "scene": "17.2",
+      "cast": [
+        "door"
+      ],
+      "place": "down-street",
+      "audited": true,
+      "source": "novel 15-07 line 8093",
+      "keyframe": "On the spiral road, her arms just seized from behind: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) turns her head to look at someone off left, realising, stricken.",
+      "staging": "Medium close-up at eye level: Door alone, three-quarter to camera, looking off left.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

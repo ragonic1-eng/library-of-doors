@@ -122,7 +122,7 @@ Prologue and 23 chapters, 94 scenes: 22 live talks, 12 cutaways, 9 dead ends (7 
 walking free), 4 endings and credits. Three **master switches** decide the ending: **the key** (keep it after the
 Ordeal at 14.3 and refuse to lend it at 15.3, and there is no copy for Door to trick the angel with: the road to
 20.7), **the knife** (refuse Hunter's knife at 19.3 and the canonical ending is impossible), and **Hunter's secret**
-(two clues among 10.2, 10.4, 12.1 and 12.2, and Aurie can warn Door at 17.1).
+(two clues among 10.2, 10.4, 12.1 and 12.2, and Aurie can warn Door at 17.1, before the betrayal).
 
 | Chapter | Scenes | The fork that matters | Read later at |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Ordeal at 14.3 and refuse to lend it at 15.3, and there is no copy for Door to t
 | 14 · The Ordeal | 14.1 to 14.3 | 14.1 hold on (14.2 dead end, back to 13.1); 14.3 toss the key or keep it | 15.3, 21.3 |
 | 15 · HMS Belfast | 15.1 to 15.4 | 15.3 lend the key or not (no copy); 15.4 hire Lamia | 20.4, 20.7; 16.3 |
 | 16 · Down Street | 16.1 to 16.4 | 16.1 the plank (16.2 dead end without courage); 16.3 Lamia's kiss (16.4 dead end after doubting the marquis) | |
-| 17 · Hunter's choice | 17.1 to 17.3 | 17.1 decoy, silence, give Door up (17.2 dead end) or warn her | |
+| 17 · Hunter's choice | 17.1 to 17.4 | 17.1 warn Door about Hunter before the betrayal (with two clues) or shout for Hunter; 17.2 decoy, silence or give Door up (17.4 dead end) | 17.2 (WARNED) |
 | 18 · The labyrinth | 18.1 to 18.4 | 18.1 go on or wait (18.2) | |
 | 19 · The Beast | 19.1 to 19.5 | 19.1 strike, throw (19.2 dead end) or drag Hunter clear; 19.3 take the knife; 19.4 forgive her | 21.2, 22.4; 23.3 |
 | 20 · The angel's hall | 20.1 to 20.7 | late or in time (20.2); 20.3 defy the angel; 20.4 goad the killers; the copy (20.5) or the true door (20.6); 20.7 the angel walks free, back to 15.3 | 21.2 |
