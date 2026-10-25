@@ -5447,6 +5447,66 @@
       "staging": "Wide shot from behind at eye level: Hunter small, centre, walking away.",
       "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
       "scale": "Scale: People and creatures: Hunter 1.78 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.3-gone-v": {
+      "audited": true,
+      "kind": "clip",
+      "scene": "6.3",
+      "cast": [
+        "aurie",
+        "anaesthesia"
+      ],
+      "place": "nights-bridge",
+      "seconds": 5,
+      "source": "novel 4-21 line 2880",
+      "keyframe": "Almost total darkness on the stone bridge: a single candle flame in a glass lamp, and two clasped hands beside it, Aurie's in the black sleeve of her sweater and Anaesthesia's smaller hand with a quartz-bead bracelet; their faces not seen.",
+      "motion": "The small hand slowly loosens and slides out of the larger one into the dark, and is gone; the larger hand closes on nothing; the candle flame gutters; a few clear quartz beads drop and bounce on the stones. Locked-off camera; no cut.",
+      "staging": "Close-up at chest height: the flame and the hands centre; black all round.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Anaesthesia 1.5 m, about half a head shorter than Aurie. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.3-bead": {
+      "audited": true,
+      "kind": "still",
+      "scene": "6.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "nights-bridge",
+      "source": "novel 4-21 line 2880",
+      "keyframe": "Close on an open palm in the black sleeve of a sweater, Aurie's, holding one clear quartz bead, candlelight in it; dark stones of the bridge below; her face not seen.",
+      "staging": "Close-up, high angle: the palm and bead centre.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.3-across": {
+      "audited": true,
+      "kind": "still",
+      "scene": "6.3",
+      "cast": [
+        "hunter",
+        "aurie"
+      ],
+      "place": "nights-bridge",
+      "source": "novel 5-01 line 2929",
+      "keyframe": "The far end of the stone bridge, where worn steps lead up toward a faint light: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) walks beside Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder), neither speaking.",
+      "staging": "Wide shot from behind at eye level: Hunter left and Aurie right, backs to camera, walking toward the steps and the light.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m, about half a head taller than Aurie; Aurie 1.65 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-security": {
+      "audited": true,
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "jessica"
+      ],
+      "place": "museum-hall",
+      "source": "novel 9-06 line 5205",
+      "keyframe": "At the exhibition party: Jessica (British Korean, long dark chestnut corkscrew curls piled up, an off-the-shoulder green silk dress) keeps a bright fixed smile while she lifts two fingers to a security guard in a dark suit across the room.",
+      "staging": "Medium shot at eye level: Jessica centre, three-quarter to camera, hand raised; the guard small in the background right, turning toward her.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

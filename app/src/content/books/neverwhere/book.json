@@ -531,7 +531,7 @@
           ]
         },
         {
-          "text": "Mr Ross: huge, hairless, and very fond of hurting things.",
+          "text": "Their canary is Mr Ross. Huge, hairless, and very fond of hurting things.",
           "still": "nw-1.1-ross",
           "cast": [
             "ross"
@@ -750,7 +750,7 @@
               ]
             },
             {
-              "text": "Aurie walks on, and leaves her on the pavement in tears.",
+              "text": "Aurie walks on, and leaves Jessica on the pavement, in tears.",
               "clip": "nw-1.2-tears-v",
               "cast": [
                 "jessica",
@@ -870,6 +870,9 @@
           ]
         },
         {
+          "text": "The dream from the library. Aurie does not remember the library."
+        },
+        {
           "text": "A spear in her hand. A hand furred and clawed.",
           "still": "nw-2.1-claw",
           "cast": []
@@ -928,7 +931,8 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "2.2"
+          "next": "2.2",
+          "aftermath": []
         },
         {
           "id": "2.1.B",
@@ -938,7 +942,8 @@
               "DOOR_BOND": -1
             }
           },
-          "next": "2.2"
+          "next": "2.2",
+          "aftermath": []
         },
         {
           "id": "2.1.C",
@@ -948,7 +953,8 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "2.2"
+          "next": "2.2",
+          "aftermath": []
         }
       ],
       "source": "story map 1.3 · novel ch. 2, pp. 23 to 25",
@@ -1083,6 +1089,12 @@
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "Where were you? Here all along, says Door."
+            },
+            {
+              "text": "They just didn't see me."
             }
           ]
         },
@@ -1158,6 +1170,12 @@
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "Where were you? Here all along, says Door."
+            },
+            {
+              "text": "They just didn't see me."
             }
           ]
         },
@@ -1247,6 +1265,12 @@
             },
             {
               "text": "I'm Door."
+            },
+            {
+              "text": "Where were you? Here all along, says Door."
+            },
+            {
+              "text": "They just didn't see me."
             }
           ]
         }
@@ -1270,7 +1294,7 @@
           ]
         },
         {
-          "text": "Find the marquis de Carabas, it says.",
+          "text": "To the marquis de Carabas, it says. From Door.",
           "still": "nw-2.3-note",
           "cast": []
         },
@@ -1295,6 +1319,9 @@
             "door",
             "rat"
           ]
+        },
+        {
+          "text": "Orme Passage, after dark, the reply says. Turn three times."
         }
       ],
       "choices": [
@@ -1310,7 +1337,8 @@
             }
           },
           "remembered": "The rats will remember that.",
-          "next": "3.1"
+          "next": "3.1",
+          "aftermath": []
         },
         {
           "id": "2.3.B",
@@ -1320,7 +1348,8 @@
               "DOOR_BOND": -1
             }
           },
-          "next": "3.1"
+          "next": "3.1",
+          "aftermath": []
         }
       ],
       "source": "story map 1.5 · novel ch. 2, pp. 30 to 33",
@@ -1366,14 +1395,14 @@
           "text": "There is none."
         },
         {
-          "text": "What is real is the note in the girl's hand.",
+          "text": "What is real is the rat's reply, in the girl's hand.",
           "still": "nw-3.1-note",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "Find the marquis de Carabas. Orme Passage, after dark."
+          "text": "Orme Passage, after dark. The marquis will meet her there."
         },
         {
           "text": "Turn three times."
@@ -1441,7 +1470,8 @@
               "MARQUIS_TRUST": 1
             }
           },
-          "next": "3.2"
+          "next": "3.2",
+          "aftermath": []
         },
         {
           "id": "3.1.B",
@@ -1451,7 +1481,8 @@
               "loyalty": 1
             }
           },
-          "next": "3.2"
+          "next": "3.2",
+          "aftermath": []
         },
         {
           "id": "3.1.C",
@@ -1461,7 +1492,8 @@
               "MARQUIS_TRUST": -1
             }
           },
-          "next": "3.2"
+          "next": "3.2",
+          "aftermath": []
         }
       ],
       "source": "story map 1.6 · novel ch. 2, pp. 33 to 41",
@@ -1483,11 +1515,20 @@
           ]
         },
         {
+          "text": "Door is waiting at your flat? he asks."
+        },
+        {
+          "text": "Then we go the long way."
+        },
+        {
           "text": "No questions, no buts: he will hide Door until the Floating Market, two days from now.",
           "still": "nw-3.2-rules",
           "cast": [
             "marquis"
           ]
+        },
+        {
+          "text": "The Floating Market: a market of London Below that never meets twice in one place."
         },
         {
           "text": "Rusted rungs, down into total darkness.",
@@ -1546,6 +1587,9 @@
                 "aurie",
                 "marquis"
               ]
+            },
+            {
+              "text": "Door is waiting upstairs."
             }
           ]
         },
@@ -1582,6 +1626,9 @@
                 "aurie",
                 "marquis"
               ]
+            },
+            {
+              "text": "Door is waiting upstairs."
             }
           ]
         }
@@ -1610,6 +1657,9 @@
             "door",
             "marquis"
           ]
+        },
+        {
+          "text": "Forget me, if you can, says Door. My world sticks to people."
         }
       ],
       "source": "story map 1.7 · novel ch. 2, pp. 41 to 42",
@@ -1969,7 +2019,8 @@
               "loyalty": 1
             }
           },
-          "next": "4.4"
+          "next": "4.4",
+          "aftermath": []
         },
         {
           "id": "4.2.B",
@@ -1993,13 +2044,15 @@
               },
               "next": "4.3"
             }
-          ]
+          ],
+          "aftermath": []
         },
         {
           "id": "4.2.C",
           "text": "I'm calling the police.",
           "effects": {},
-          "next": "4.4"
+          "next": "4.4",
+          "aftermath": []
         }
       ],
       "source": "story map 2.2 · novel ch. 3, pp. 48 to 51",
@@ -2101,11 +2154,14 @@
           ]
         },
         {
-          "text": "You knew, she tells the empty flat. You knew this would happen.",
+          "text": "Door was the last person who saw her.",
           "still": "nw-4.4-door",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "She is the only one who might undo this."
         },
         {
           "text": "At the cash machine, her card is rejected.",
@@ -2115,7 +2171,7 @@
           ]
         },
         {
-          "text": "She gives it to a short old homeless man.",
+          "text": "She offers the card to a short old homeless man.",
           "still": "nw-4.4-iliaster",
           "cast": [
             "aurie",
@@ -2123,7 +2179,7 @@
           ]
         },
         {
-          "text": "Fifteen hundred in there, if you can get to it."
+          "text": "There's fifteen hundred on it, she says, if you can use it."
         },
         {
           "text": "He hands it back. He can see her."
@@ -2150,7 +2206,15 @@
           "next": "5.1",
           "aftermath": [
             {
-              "text": "Iliaster hisses her back and leads her down the basement steps.",
+              "text": "For the coin, he mutters. Not here in the street.",
+              "still": "nw-4.4-steps",
+              "cast": [
+                "aurie",
+                "iliaster"
+              ]
+            },
+            {
+              "text": "Iliaster leads her down the basement steps.",
               "still": "nw-4.4-steps",
               "cast": [
                 "aurie",
@@ -2323,6 +2387,9 @@
             "anaesthesia",
             "iliaster"
           ]
+        },
+        {
+          "text": "An Upworlder, in the rat-speakers' hall. Nobody comes here uninvited."
         },
         {
           "text": "A thin girl tips out her bag onto the floor.",
@@ -2559,6 +2626,9 @@
           ]
         },
         {
+          "text": "Her whole family. All of them, killed."
+        },
+        {
           "text": "Her father's study. The marquis pockets a small obsidian beast from the desk.",
           "still": "nw-5.4-study",
           "cast": [
@@ -2595,7 +2665,7 @@
           ]
         },
         {
-          "text": "Lord Portico, bleeding, on its little screen.",
+          "text": "Her father, Lord Portico, bleeding, on its little screen.",
           "still": "nw-5.4-portico",
           "cast": [
             "portico"
@@ -2618,6 +2688,9 @@
             "vandemar",
             "varney"
           ]
+        },
+        {
+          "text": "He is to become Door's bodyguard, and their spy."
         }
       ],
       "next": "6.1",
@@ -2664,10 +2737,16 @@
           "cast": []
         },
         {
-          "text": "Where is this nasty neighbourhood? Knightsbridge."
+          "text": "The way to the market crosses a bad place, the girl whispers."
         },
         {
-          "text": "Aurie laughs, and the girl turns away.",
+          "text": "Knightsbridge."
+        },
+        {
+          "text": "Aurie laughs. Knightsbridge is all posh shops."
+        },
+        {
+          "text": "The girl turns away.",
           "still": "nw-6.1-turnaway",
           "cast": [
             "anaesthesia"
@@ -2705,13 +2784,15 @@
             }
           },
           "remembered": "Anaesthesia will remember that.",
-          "next": "6.2"
+          "next": "6.2",
+          "aftermath": []
         },
         {
           "id": "6.1.B",
           "text": "Talk about your job and your fiancée.",
           "effects": {},
-          "next": "6.2"
+          "next": "6.2",
+          "aftermath": []
         },
         {
           "id": "6.1.C",
@@ -2725,7 +2806,8 @@
             }
           },
           "remembered": "Anaesthesia will remember that.",
-          "next": "6.2"
+          "next": "6.2",
+          "aftermath": []
         }
       ],
       "source": "story map 2.5 · novel ch. 4, pp. 60 to 71",
@@ -2767,7 +2849,7 @@
           ]
         },
         {
-          "text": "She joins them without a word."
+          "text": "She falls in beside Aurie and the girl, without a word."
         },
         {
           "text": "Anaesthesia puts the candle-lamp in Aurie's hand, and holds the other.",
@@ -2778,6 +2860,9 @@
           "text": "A stone bridge over a void. No sky, no water.",
           "clip": "nw-6.2-dark-v",
           "cast": []
+        },
+        {
+          "text": "Not Knightsbridge. Night's Bridge."
         },
         {
           "text": "The dark is turned up until it touches the skin.",
@@ -2829,7 +2914,12 @@
               "loyalty": 1
             }
           },
-          "next": "6.3"
+          "next": "6.3",
+          "aftermath": [
+            {
+              "text": "She grips the small hand until her own hurts."
+            }
+          ]
         },
         {
           "id": "6.2.B",
@@ -2843,7 +2933,12 @@
             }
           },
           "remembered": "You will hear about that.",
-          "next": "6.3"
+          "next": "6.3",
+          "aftermath": [
+            {
+              "text": "She lets go, just for a second, to shield her eyes."
+            }
+          ]
         },
         {
           "id": "6.2.C",
@@ -2854,7 +2949,12 @@
               "courage": 1
             }
           },
-          "next": "6.3"
+          "next": "6.3",
+          "aftermath": [
+            {
+              "text": "She calls the girl's name. The dark swallows it."
+            }
+          ]
         }
       ],
       "source": "story map 2.6 · novel ch. 4, pp. 75 to 80",
@@ -2867,6 +2967,14 @@
       "pov": "POV",
       "fx": "mist",
       "beats": [
+        {
+          "text": "The small hand slips out of hers, into the dark.",
+          "clip": "nw-6.3-gone-v",
+          "cast": [
+            "aurie",
+            "anaesthesia"
+          ]
+        },
         {
           "text": "Nobody is holding her hand.",
           "still": "nw-6.3-empty",
@@ -2881,6 +2989,9 @@
             "aurie",
             "hunter"
           ]
+        },
+        {
+          "text": "Anaesthesia is gone."
         }
       ],
       "choices": [
@@ -2893,7 +3004,24 @@
             }
           },
           "remembered": "This will matter.",
-          "next": "7.1"
+          "next": "7.1",
+          "aftermath": [
+            {
+              "text": "She picks up one bead, and keeps it.",
+              "still": "nw-6.3-bead",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "The woman in leather walks her the rest of the way, saying nothing.",
+              "still": "nw-6.3-across",
+              "cast": [
+                "hunter",
+                "aurie"
+              ]
+            }
+          ]
         },
         {
           "id": "6.3.B",
@@ -2911,6 +3039,14 @@
               "cast": [
                 "aurie",
                 "hunter"
+              ]
+            },
+            {
+              "text": "The woman in leather walks her the rest of the way, saying nothing.",
+              "still": "nw-6.3-across",
+              "cast": [
+                "hunter",
+                "aurie"
               ]
             }
           ]
@@ -2932,6 +3068,19 @@
                 ]
               },
               "next": "6.4"
+            }
+          ],
+          "aftermath": [
+            {
+              "text": "She walks on, and does not look back."
+            },
+            {
+              "text": "The woman in leather walks her the rest of the way, saying nothing.",
+              "still": "nw-6.3-across",
+              "cast": [
+                "hunter",
+                "aurie"
+              ]
             }
           ]
         }
@@ -3041,6 +3190,9 @@
           "cast": [
             "hunter"
           ]
+        },
+        {
+          "text": "The Floating Market. Tonight, it is here."
         },
         {
           "text": "What is it you do? Aurie asks."
@@ -3331,6 +3483,16 @@
           ]
         },
         {
+          "unless": [
+            "MARKET_LATE"
+          ],
+          "text": "Aurie pushes through the crowd to the ringside.",
+          "still": "nw-7.3-late",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
           "text": "Late, she pushes into the ring just as a bout ends.",
           "if": [
             "MARKET_LATE"
@@ -3578,6 +3740,9 @@
         {
           "text": "At the bottom, the marquis turns, and raises a hand.",
           "ambience": "tunnels"
+        },
+        {
+          "text": "London Below, he calls it. The city under the city, for people who fall through."
         }
       ],
       "choices": [
@@ -3613,7 +3778,8 @@
               "MARQUIS_TRUST": -1
             }
           },
-          "next": "8.2"
+          "next": "8.2",
+          "aftermath": []
         }
       ],
       "source": "story map 3.3 · novel pp. 94 to 96",
@@ -3688,7 +3854,7 @@
           "text": "Mr Vandemar sits on the bottom step, paring his nails with a machete."
         },
         {
-          "text": "You told the lady you were the best, says Croup, from above."
+          "text": "You told the Lady Door you were the best, says Croup, from above."
         },
         {
           "text": "And you weren't. Liar."
@@ -3815,6 +3981,9 @@
               "text": "They are looking for an angel named Islington."
             },
             {
+              "text": "Her father's last words: go to Islington. Trust Islington."
+            },
+            {
               "text": "Aurie laughs until it echoes."
             }
           ]
@@ -3836,6 +4005,9 @@
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "Her father's last words: go to Islington. Trust Islington."
             },
             {
               "text": "Aurie laughs until it echoes."
@@ -3867,6 +4039,12 @@
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "They are looking for an angel named Islington, Door says."
+            },
+            {
+              "text": "Her father's last words: go to Islington. Trust Islington."
             }
           ]
         }
@@ -4359,6 +4537,9 @@
               ]
             },
             {
+              "text": "But the earl will not ride with him, whatever Door says."
+            },
+            {
               "text": "The marquis bows, and steps off at the next stop.",
               "still": "nw-9.4-off",
               "cast": [
@@ -4411,6 +4592,9 @@
               "text": "Then Door speaks for him too, and the crossbows come down."
             },
             {
+              "text": "But the earl will not ride with him, whatever Door says."
+            },
+            {
               "text": "The marquis bows, and steps off at the next stop.",
               "still": "nw-9.4-off",
               "cast": [
@@ -4451,6 +4635,9 @@
           "aftermath": [
             {
               "text": "Door's look could cut glass. Then she speaks for him anyway, and the crossbows come down."
+            },
+            {
+              "text": "But the earl will not ride with him, whatever Door says."
             },
             {
               "text": "The marquis bows, and steps off at the next stop.",
@@ -4561,6 +4748,9 @@
               "text": "It works only once, and only for an opener."
             },
             {
+              "text": "The Angelus is in the British Museum, the earl says."
+            },
+            {
               "text": "The train stops at BRITISH MUSEUM.",
               "still": "nw-9.5-station",
               "cast": [
@@ -4613,6 +4803,9 @@
             },
             {
               "text": "It works only once, and only for an opener."
+            },
+            {
+              "text": "The Angelus is in the British Museum, the earl says."
             },
             {
               "text": "The train stops at BRITISH MUSEUM.",
@@ -4702,6 +4895,9 @@
           ]
         },
         {
+          "text": "It is the beast in Aurie's dreams."
+        },
+        {
           "text": "The marquis drops off the roof.",
           "still": "nw-9.6-drop",
           "cast": [
@@ -4752,7 +4948,10 @@
           "text": "Door listens, and smiles. I'm glad you aren't dead, too."
         },
         {
-          "text": "Miss Whiskers says if you've something to tell her, says Door, you can tell her yourself."
+          "text": "Aurie wants to ask the rat something."
+        },
+        {
+          "text": "Then ask her yourself, says Door. She understands."
         }
       ],
       "choices": [
@@ -5364,7 +5563,16 @@
               "SECURITY": true
             }
           },
-          "next": "10.6"
+          "next": "10.6",
+          "aftermath": [
+            {
+              "text": "Jessica laughs, too brightly, and signals to a guard.",
+              "still": "nw-10.5-security",
+              "cast": [
+                "jessica"
+              ]
+            }
+          ]
         },
         {
           "id": "10.5.B",
@@ -5374,13 +5582,30 @@
               "SECURITY": true
             }
           },
-          "next": "10.6"
+          "next": "10.6",
+          "aftermath": [
+            {
+              "text": "Jessica goes very pale. Then she signals to a guard.",
+              "still": "nw-10.5-security",
+              "cast": [
+                "jessica"
+              ]
+            }
+          ]
         },
         {
           "id": "10.5.C",
           "text": "Say nothing. Walk away.",
           "effects": {},
-          "next": "10.6"
+          "next": "10.6",
+          "aftermath": [
+            {
+              "text": "Aurie walks away."
+            },
+            {
+              "text": "Jessica watches her go, and does not know why it hurts."
+            }
+          ]
         }
       ],
       "source": "story map 5.3 · novel ch. 9, pp. 134 to 143",
@@ -5644,6 +5869,9 @@
             },
             {
               "text": "And a task. Bring me the key the Black Friars keep."
+            },
+            {
+              "text": "Then light, and the hall is gone."
             }
           ]
         },
@@ -5674,6 +5902,9 @@
             },
             {
               "text": "And a task. Bring me the key the Black Friars keep."
+            },
+            {
+              "text": "Then light, and the hall is gone."
             }
           ]
         },
@@ -5708,6 +5939,9 @@
             },
             {
               "text": "And a task. Bring me the key the Black Friars keep."
+            },
+            {
+              "text": "Then light, and the hall is gone."
             }
           ]
         }
@@ -5864,6 +6098,9 @@
           "text": "Hello, boys."
         },
         {
+          "text": "He wants to know who is really behind all this."
+        },
+        {
           "text": "He holds a hammer over a stolen T'ang horse. Three answers, or it's dust.",
           "still": "nw-11.3-hammer",
           "cast": [
@@ -5901,12 +6138,15 @@
           ]
         },
         {
-          "text": "He promised an hour's start. After six minutes he sends Vandemar.",
+          "text": "Croup promised him an hour's start.",
           "still": "nw-11.3-sends",
           "cast": [
             "croup",
             "vandemar"
           ]
+        },
+        {
+          "text": "After six minutes, he sends Vandemar."
         },
         {
           "text": "Thirty-five minutes later, on tunnel steps past Marble Arch.",
@@ -6009,13 +6249,15 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "12.2"
+          "next": "12.2",
+          "aftermath": []
         },
         {
           "id": "12.1.C",
           "text": "Eat your breakfast and let it pass.",
           "effects": {},
-          "next": "12.2"
+          "next": "12.2",
+          "aftermath": []
         }
       ],
       "source": "story map 6.1 · novel ch. 10, pp. 158 to 167"
@@ -6056,7 +6298,8 @@
           "id": "12.2.A",
           "text": "Say nothing.",
           "effects": {},
-          "next": "13.1"
+          "next": "13.1",
+          "aftermath": []
         },
         {
           "id": "12.2.B",
@@ -6157,7 +6400,8 @@
               "loyalty": 1
             }
           },
-          "next": "13.2"
+          "next": "13.2",
+          "aftermath": []
         },
         {
           "id": "13.1.B",
@@ -6167,7 +6411,8 @@
               "courage": 1
             }
           },
-          "next": "13.2"
+          "next": "13.2",
+          "aftermath": []
         },
         {
           "id": "13.1.C",
@@ -6378,7 +6623,8 @@
           "id": "14.1.B",
           "text": "Climb down for the Eeyore toy.",
           "effects": {},
-          "next": "14.2"
+          "next": "14.2",
+          "aftermath": []
         }
       ],
       "source": "story map 6.5 · novel ch. 12, pp. 179 to 187"
@@ -6465,7 +6711,8 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "15.1"
+          "next": "15.1",
+          "aftermath": []
         },
         {
           "id": "14.3.B",
@@ -6482,7 +6729,8 @@
             }
           },
           "remembered": "This will matter.",
-          "next": "15.1"
+          "next": "15.1",
+          "aftermath": []
         }
       ],
       "source": "story map 6.6 · novel ch. 12, pp. 186 to 188"
@@ -6550,7 +6798,8 @@
               "MARQUIS_TRUST": 1
             }
           },
-          "next": "15.2"
+          "next": "15.2",
+          "aftermath": []
         },
         {
           "id": "15.1.B",
@@ -6674,7 +6923,8 @@
               "DOOR_BOND": 1
             }
           },
-          "next": "15.4"
+          "next": "15.4",
+          "aftermath": []
         },
         {
           "id": "15.3.B",
@@ -6693,7 +6943,8 @@
             }
           },
           "remembered": "There will be no copy.",
-          "next": "15.4"
+          "next": "15.4",
+          "aftermath": []
         },
         {
           "id": "15.3.C",
@@ -6770,7 +7021,8 @@
               "LAMIA_GUIDE": true
             }
           },
-          "next": "16.1"
+          "next": "16.1",
+          "aftermath": []
         },
         {
           "id": "15.4.B",
@@ -7205,7 +7457,8 @@
               "DOOR_BOND": -2
             }
           },
-          "next": "17.2"
+          "next": "17.2",
+          "aftermath": []
         },
         {
           "id": "17.1.D",
@@ -7390,7 +7643,8 @@
               "loyalty": 2
             }
           },
-          "next": "18.3"
+          "next": "18.3",
+          "aftermath": []
         },
         {
           "id": "18.1.B",
@@ -7400,7 +7654,8 @@
               "loyalty": -2
             }
           },
-          "next": "18.2"
+          "next": "18.2",
+          "aftermath": []
         }
       ],
       "source": "story map 8.1 · novel ch. 16, pp. 224 to 229"
@@ -7555,7 +7810,8 @@
             ]
           },
           "effects": {},
-          "next": "19.2"
+          "next": "19.2",
+          "aftermath": []
         },
         {
           "id": "19.1.C",
@@ -7706,7 +7962,8 @@
           "id": "19.3.B",
           "text": "Refuse it. Twice.",
           "effects": {},
-          "next": "19.4"
+          "next": "19.4",
+          "aftermath": []
         }
       ],
       "source": "story map 8.3 · novel ch. 16, pp. 232 to 235"
@@ -7740,13 +7997,15 @@
               "HUNTER_FORGIVEN": true
             }
           },
-          "next": "19.5"
+          "next": "19.5",
+          "aftermath": []
         },
         {
           "id": "19.4.B",
           "text": "Hold her hand in silence.",
           "effects": {},
-          "next": "19.5"
+          "next": "19.5",
+          "aftermath": []
         }
       ],
       "source": "story map 8.3b · novel ch. 16, pp. 232 to 235"
@@ -7884,7 +8143,8 @@
               "DOOR_BOND": -1
             }
           },
-          "next": "21.1"
+          "next": "21.1",
+          "aftermath": []
         }
       ],
       "source": "story map 8.4L"
@@ -8013,7 +8273,8 @@
               "DOOR_BOND": -2
             }
           },
-          "next": "20.4"
+          "next": "20.4",
+          "aftermath": []
         },
         {
           "id": "20.3.C",
@@ -8028,7 +8289,8 @@
               "loyalty": 1
             }
           },
-          "next": "20.4"
+          "next": "20.4",
+          "aftermath": []
         }
       ],
       "source": "story map 8.4a · novel ch. 17, pp. 236 to 246"
@@ -8163,7 +8425,8 @@
               },
               "next": "20.7"
             }
-          ]
+          ],
+          "aftermath": []
         }
       ],
       "source": "story map 8.4b · novel ch. 17, pp. 236 to 246"
@@ -8405,7 +8668,8 @@
           "id": "21.1.A",
           "text": "When could we do this?",
           "effects": {},
-          "next": "21.2"
+          "next": "21.2",
+          "aftermath": []
         },
         {
           "id": "21.1.B",
@@ -8415,7 +8679,8 @@
               "loyalty": 1
             }
           },
-          "next": "21.2"
+          "next": "21.2",
+          "aftermath": []
         },
         {
           "id": "21.1.C",
@@ -8429,7 +8694,8 @@
             }
           },
           "remembered": "Door will remember that.",
-          "next": "21.2"
+          "next": "21.2",
+          "aftermath": []
         }
       ],
       "source": "story map 8.5 · novel ch. 19, pp. 248 to 252"
@@ -8547,7 +8813,8 @@
           "id": "21.2.A",
           "text": "Walk off without a word.",
           "effects": {},
-          "next": "21.3"
+          "next": "21.3",
+          "aftermath": []
         },
         {
           "id": "21.2.B",
@@ -8576,7 +8843,8 @@
           "id": "21.2.C",
           "text": "Thank you.",
           "effects": {},
-          "next": "21.3"
+          "next": "21.3",
+          "aftermath": []
         }
       ],
       "source": "story map 8.6 · novel ch. 19, pp. 252 to 256"
@@ -8661,7 +8929,8 @@
           "effects": {
             "relic": "angel_key"
           },
-          "next": "23.3"
+          "next": "23.3",
+          "aftermath": []
         },
         {
           "id": "21.3.B2",
@@ -8674,7 +8943,8 @@
           "effects": {
             "relic": "angel_key"
           },
-          "next": "23.3"
+          "next": "23.3",
+          "aftermath": []
         },
         {
           "id": "21.3.C",
@@ -8752,7 +9022,8 @@
           "id": "22.1.A",
           "text": "You keep it. I'm sorry. I've just changed.",
           "effects": {},
-          "next": "22.2"
+          "next": "22.2",
+          "aftermath": []
         },
         {
           "id": "22.1.B",
@@ -8763,7 +9034,8 @@
             }
           },
           "remembered": "Something up here holds you now.",
-          "next": "22.2"
+          "next": "22.2",
+          "aftermath": []
         }
       ],
       "source": "story map 8.8 · novel ch. 20, pp. 259 to 266"
@@ -8792,13 +9064,15 @@
               "loyalty": 1
             }
           },
-          "next": "22.3"
+          "next": "22.3",
+          "aftermath": []
         },
         {
           "id": "22.2.B",
           "text": "Walk on.",
           "effects": {},
-          "next": "22.3"
+          "next": "22.3",
+          "aftermath": []
         }
       ],
       "source": "story map 8.8b · novel ch. 20, pp. 259 to 266"
@@ -8838,7 +9112,8 @@
           "id": "22.3.A",
           "text": "Drop the feather in the gutter.",
           "effects": {},
-          "next": "22.4"
+          "next": "22.4",
+          "aftermath": []
         },
         {
           "id": "22.3.B",
@@ -8848,7 +9123,8 @@
               "KEPT_FEATHER": true
             }
           },
-          "next": "22.4"
+          "next": "22.4",
+          "aftermath": []
         }
       ],
       "source": "story map 8.9 · novel ch. 20, pp. 267 to 273"
