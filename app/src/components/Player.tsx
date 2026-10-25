@@ -85,12 +85,12 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const readingMs = (text: string) => Math.max(2200, text.split(/\s+/).length * 380 + 800);
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** A voice that arrived inside a dialogue reply (base64 mp3) as a playable blob. */
+/** A voice that arrived inside a dialogue reply (base64 mp3, or WAV from the backup voice) as a playable blob. */
 const b64Blob = (b64: string) => {
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: "audio/mpeg" });
+  return new Blob([bytes], { type: bin.startsWith("RIFF") ? "audio/wav" : "audio/mpeg" });
 };
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID ?? "dev";
 const SLOW_MS = 7000; // after this, the typing bubble reassures her that the reply is still coming

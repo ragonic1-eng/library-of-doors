@@ -20,33 +20,38 @@ export async function measure(buf: Buffer): Promise<Take | null> {
     const { channelData, samplesDecoded, sampleRate } = decoder.decode(new Uint8Array(buf));
     const pcm = channelData[0];
     if (!pcm || !samplesDecoded) return null;
-    const w = Math.max(1, Math.round(sampleRate * WINDOW));
-    const rms: number[] = [];
-    for (let i = 0; i + w <= samplesDecoded; i += w) {
-      let sum = 0;
-      for (let k = i; k < i + w; k++) sum += pcm[k] * pcm[k];
-      rms.push(Math.sqrt(sum / w));
-    }
-    if (!rms.length) return null;
-    // Audible = within reach of this clip's own speaking level, so a quiet voice is judged against itself.
-    const level = [...rms].sort((a, b) => a - b)[Math.floor(rms.length * 0.9)];
-    const audible = rms.map((r) => r > Math.max(level * 0.12, 0.004));
-    const first = audible.indexOf(true), last = audible.lastIndexOf(true);
-    if (first < 0) return { seconds: rms.length * WINDOW, speaking: 0, hole: rms.length * WINDOW, tail: rms.length * WINDOW };
-    let hole = 0, run = 0;
-    for (let i = first; i <= last; i++) {
-      run = audible[i] ? 0 : run + 1;
-      hole = Math.max(hole, run);
-    }
-    return {
-      seconds: rms.length * WINDOW,
-      speaking: audible.filter(Boolean).length * WINDOW,
-      hole: hole * WINDOW,
-      tail: (rms.length - 1 - last) * WINDOW,
-    };
+    return measurePcm(pcm, samplesDecoded, sampleRate);
   } finally {
     decoder.free();
   }
+}
+
+/** The same reading for raw audio (the backup voice returns 16-bit PCM, wrapped as WAV). */
+export function measurePcm(pcm: Float32Array, samples: number, sampleRate: number): Take | null {
+  const w = Math.max(1, Math.round(sampleRate * WINDOW));
+  const rms: number[] = [];
+  for (let i = 0; i + w <= samples; i += w) {
+    let sum = 0;
+    for (let k = i; k < i + w; k++) sum += pcm[k] * pcm[k];
+    rms.push(Math.sqrt(sum / w));
+  }
+  if (!rms.length) return null;
+  // Audible = within reach of this clip's own speaking level, so a quiet voice is judged against itself.
+  const level = [...rms].sort((a, b) => a - b)[Math.floor(rms.length * 0.9)];
+  const audible = rms.map((r) => r > Math.max(level * 0.12, 0.004));
+  const first = audible.indexOf(true), last = audible.lastIndexOf(true);
+  if (first < 0) return { seconds: rms.length * WINDOW, speaking: 0, hole: rms.length * WINDOW, tail: rms.length * WINDOW };
+  let hole = 0, run = 0;
+  for (let i = first; i <= last; i++) {
+    run = audible[i] ? 0 : run + 1;
+    hole = Math.max(hole, run);
+  }
+  return {
+    seconds: rms.length * WINDOW,
+    speaking: audible.filter(Boolean).length * WINDOW,
+    hole: hole * WINDOW,
+    tail: (rms.length - 1 - last) * WINDOW,
+  };
 }
 
 /** Why this take cannot be used for a script of `words` words, or null when it can. */

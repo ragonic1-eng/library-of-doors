@@ -15,5 +15,6 @@ export async function POST(req: Request) {
   if (mockMode) return NextResponse.json({ error: "tts offline" }, { status: 503 });
   const audio = await synthLine(bookId, character, text, speaker);
   if (!audio) return NextResponse.json({ error: "no faithful take" }, { status: 422 });
-  return new Response(new Uint8Array(audio), { headers: { "Content-Type": "audio/mpeg", "Cache-Control": "no-store" } });
+  const type = audio.subarray(0, 4).toString("latin1") === "RIFF" ? "audio/wav" : "audio/mpeg"; // WAV from the backup voice
+  return new Response(new Uint8Array(audio), { headers: { "Content-Type": type, "Cache-Control": "no-store" } });
 }

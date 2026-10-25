@@ -12,6 +12,9 @@ export const models = {
   tts: process.env.MODEL_TTS ?? "gpt-audio-1.5",
   // Same voices (marin, verse, ...), used when the main voice model's channel is down.
   ttsFallbacks: (process.env.MODEL_TTS_FALLBACK ?? "gpt-audio").split(",").map((m) => m.trim()).filter(Boolean),
+  // A different provider's text-to-speech model, for when every gpt-audio channel is down or rate-limited
+  // (owner, 2026-10-25: AI replies came back silent while gpt-audio-1.5 had no channel and gpt-audio returned 429).
+  ttsBackup: process.env.MODEL_TTS_BACKUP ?? "gemini-3.1-flash-tts-preview",
 };
 
 export const mockMode = !KEY || process.env.MOCK_AI === "1";
@@ -42,6 +45,24 @@ export async function gatewayJson<T>(path: string, body: unknown, timeoutMs = 60
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(`${BASE}${path}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error(`gateway ${path} ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    return (await res.json()) as T;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** A call on the gateway's Gemini-native route (/v1beta), for models it serves only there (Gemini text-to-speech). */
+export async function gatewayNative<T>(path: string, body: unknown, timeoutMs = 60_000): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${BASE.replace(/\/v1$/, "")}/v1beta${path}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),

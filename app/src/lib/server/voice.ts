@@ -1,8 +1,8 @@
 // Server-only: a character voice with script/transcript validation.
 import { faithful } from "@/lib/server/faithful";
-import { flaw, measure } from "@/lib/server/mp3";
+import { flaw, measure, measurePcm } from "@/lib/server/mp3";
 import { getCharacter } from "@/lib/story/load";
-import { gatewayJson, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayJson, gatewayNative, modelOrder, models, reportModel } from "@/lib/server/gateway";
 
 /** How each mood should colour the delivery. */
 const DELIVERY: Record<string, string> = {
@@ -14,6 +14,53 @@ const DELIVERY: Record<string, string> = {
   afraid: "frightened, breath catching, a little too fast",
   grieving: "grief-stricken, the voice close to breaking",
 };
+
+/** The nearest Gemini voice to each gpt-audio voice, so a character keeps their sex and colour on the backup. */
+const GEMINI_VOICE: Record<string, string> = {
+  marin: "Sulafat", cedar: "Orus", ash: "Charon", ballad: "Algenib", coral: "Leda", echo: "Iapetus", fable: "Puck",
+  onyx: "Alnilam", nova: "Zephyr", sage: "Achernar", shimmer: "Vindemiatrix", alloy: "Kore", verse: "Enceladus",
+};
+
+/** 16-bit mono PCM -> a WAV file the phone can play. */
+function wav(pcm: Buffer, rate: number): Buffer {
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0); h.writeUInt32LE(36 + pcm.length, 4); h.write("WAVE", 8); h.write("fmt ", 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write("data", 36); h.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([h, pcm]);
+}
+
+/**
+ * The backup voice: Gemini's text-to-speech model, a real reader (it never answers the line, and it does not read the
+ * direction aloud; checked by transcription, 2026-10-25). It returns no transcript, so only the audio is measured.
+ */
+async function geminiTake(script: string, voice: string, direction: string): Promise<Buffer | null> {
+  type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
+  try {
+    const data = await gatewayNative<G>(`/models/${models.ttsBackup}:generateContent`, {
+      contents: [{ parts: [{ text: `Read this line aloud in character. ${direction}\nLine: ${script}` }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: GEMINI_VOICE[voice] ?? "Sulafat" } } } },
+    }, 25_000);
+    const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
+    if (!part?.data) return null;
+    const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
+    const pcm = Buffer.from(part.data, "base64");
+    const f = new Float32Array(Math.floor(pcm.length / 2));
+    for (let i = 0; i < f.length; i++) f[i] = pcm.readInt16LE(i * 2) / 32768;
+    const take = measurePcm(f, f.length, rate);
+    const problem = take ? flaw(take, script.split(/\s+/).length) : "no audio";
+    if (problem) {
+      console.error(`tts: backup take rejected, ${problem}: "${script.slice(0, 40)}"`);
+      return null;
+    }
+    reportModel(models.ttsBackup, true);
+    return wav(pcm, rate);
+  } catch (e) {
+    reportModel(models.ttsBackup, false);
+    console.error(`tts: backup take failed on ${models.ttsBackup}:`, (e as Error).message.slice(0, 120));
+    return null;
+  }
+}
 
 /**
  * The key has no plain text-to-speech model, so an audio chat model (gpt-audio-1.5) reads the line.
@@ -36,6 +83,7 @@ export async function synthLine(bookId: string, character: string, text: string,
   type Reply = { choices: { finish_reason?: string; message: { audio?: { data?: string; transcript?: string } } }[] };
   // The main voice model first; if its gateway channel is down, the backup (same voices) at once, and the
   // dead one is benched for a few minutes so later lines do not wait on it.
+  let channelsDown = false; // every gpt-audio channel refused (503/429): no point in more takes there
   const ask = async (n: number): Promise<Reply | null> => {
     for (const model of modelOrder(models.tts, models.ttsFallbacks)) {
       try {
@@ -64,6 +112,7 @@ export async function synthLine(bookId: string, character: string, text: string,
         console.error(`tts: take ${n} failed on ${model}:`, (e as Error).message.slice(0, 120));
       }
     }
+    channelsDown = true;
     return null;
   };
   const oneTake = async (n: number): Promise<Buffer | null> => {
@@ -95,7 +144,7 @@ export async function synthLine(bookId: string, character: string, text: string,
   // requests for a second or two (401/503), so the last round waits a moment before trying again.
   const began = Date.now();
   const rounds = [[1], [2, 3], [4, 5]];
-  for (let round = 0; round < rounds.length && (round === 0 || Date.now() - began < 30_000); round++) {
+  for (let round = 0; round < rounds.length && !channelsDown && (round === 0 || Date.now() - began < 30_000); round++) {
     if (round === 2) await new Promise((r) => setTimeout(r, 1500));
     const takes = rounds[round].map((n) => oneTake(n));
     const good = await new Promise<Buffer | null>((resolve) => {
@@ -104,7 +153,8 @@ export async function synthLine(bookId: string, character: string, text: string,
     });
     if (good) return good;
   }
-  return null;
+  // Every gpt-audio take failed or was refused: the other provider's voice, so the line is never silent.
+  return (await geminiTake(script, voice, direction)) ?? (await geminiTake(script, voice, direction));
 }
 
 /** "MAIDEN: Hello. CRONE: Hush." -> parts per labelled speaker, when the character has speakers. */
