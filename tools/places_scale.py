@@ -189,7 +189,10 @@ for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 
         if not os.path.exists(dst):
             from PIL import Image
             Image.open(fs[-1]).convert("RGB").save(dst)  # always a real PNG, whatever the candidate's format
-        PL[pid].update({"plate": dst, "approved": True, "approvedFrom": fs[-1].replace("\\", "/")})
+        # Keep the owner's actual pick (written into the cast record when approved); only a place approved before picks
+        # were recorded falls back to the latest candidate.
+        picked = (cast["places"].get(pid) or {}).get("approvedFrom") if isinstance(cast.get("places"), dict) else None
+        PL[pid].update({"plate": dst, "approved": True, "approvedFrom": picked or fs[-1].replace("\\", "/")})
 PL["white-horse"].update({"reuse": "assets/plates/tavern-1989/plate.png", "plate": "assets/plates/tavern-1989/plate.png", "approved": True})
 PL["dream-throne"].update({"reuse": "assets/plates/throne-room/plate.png", "plate": "assets/plates/throne-room/plate.png", "approved": True})
 PL["library"].update({"reuse": "assets/plates/library-hub/plate.png", "plate": "assets/plates/library-hub/plate.png", "approved": True})
