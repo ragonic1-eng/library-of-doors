@@ -175,7 +175,9 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const people = sh.cast.filter((w) => nw.characters[w]);
     const aurie = people.includes("aurie"), dream = people.includes("aurie-dream");
     const smiling = aurie && /Aurie[^.;]*\b(smil|grin|laugh)/i.test(sh.keyframe);
-    const faces = aurie ? [...AURIE_NOW, ...(smiling ? AURIE_SMILE : [])] : dream ? AURIE_FACES : [];
+    // Her four best face photos (not all seven): with too many references the model stops copying her face
+    // (batch B, 2026-10-25: likeness fell to 0.01-0.07 with twelve references).
+    const faces = aurie ? [...AURIE_NOW, ...(smiling ? AURIE_SMILE.slice(0, 2) : [])] : dream ? AURIE_FACES : [];
     const plate = join(ROOT, nw.places[sh.place].plate ?? `assets/plates/nw-${sh.place}/plate.png`);
     // Each person's approved sheet, plus their head-angle sheet when it exists (shots of up to three people), so a face
     // seen from any side is copied, not invented.
@@ -183,7 +185,8 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     for (const w of people) {
       label.set(sheetOf(w), `the approved sheet for ${nw.characters[w].name}`);
       const heads = join(dirname(sheetOf(w)), "heads.png");
-      if (people.length <= 3 && existsSync(heads)) label.set(heads, `head angles of ${nw.characters[w].name} (the same face from six sides)`);
+      // Head angles only for Aurie when she is in the shot, otherwise for up to three people: keeps references few.
+      if (!(aurie || dream) && people.length <= 3 && existsSync(heads)) label.set(heads, `head angles of ${nw.characters[w].name} (the same face from six sides)`);
     }
     const refs = [...faces, ...label.keys(), plate];
     const look = aurie ? (nw.characters.aurie.looks ?? []).find((l) => cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
