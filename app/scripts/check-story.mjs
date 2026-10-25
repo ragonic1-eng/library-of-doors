@@ -247,6 +247,18 @@ for (const dir of readdirSync(BOOKS)) {
       if (!book.dense?.includes(k) && r.long) warn(`${book.id} batch ${k}: not yet rebuilt to the Sandman's density (${r.long} long beats)`);
     }
   }
+  // Owner's rule (2026-10-25: batches written apart must tell one story): each held-back twist and each named person
+  // or thing has a scene where it is first revealed (book.reveals); it must appear there, and nowhere earlier in
+  // play order, in narration, choices, talk openings or a talk's canon (which the live dialogue can repeat).
+  const order = (s) => s.split(".").map(Number), earlier = (a, z) => { const [a1, a2] = order(a), [z1, z2] = order(z); return a1 < z1 || (a1 === z1 && a2 < z2); };
+  const sceneText = (sc) => [sc.title, ...sc.beats.map((x) => x.text), ...(sc.choices ?? []).flatMap((c) => [c.text, ...(c.aftermath ?? []).map((x) => x.text)]),
+    sc.conversation?.opening, ...(sc.conversation?.canon ?? []), ...Object.values(sc.conversation?.exits ?? {})].filter(Boolean);
+  for (const rv of book.reveals ?? []) {
+    const re = new RegExp(rv.pattern, "i");
+    if (!S[rv.at] || !sceneText(S[rv.at]).some((t) => re.test(t))) err(`${book.id} ${rv.at}: should first reveal /${rv.pattern}/ (${rv.why}) but does not`);
+    for (const [sid, sc] of Object.entries(S)) if (/^\d/.test(sid) && earlier(sid, rv.at))
+      for (const t of sceneText(sc)) if (re.test(t)) err(`${book.id} ${sid}: "${t.slice(0, 70)}…" reveals before ${rv.at} (${rv.why})`);
+  }
   if (notYet) warn(`${book.id}: still being built, ${notYet} pictures, recordings or sounds not made yet`);
 }
 

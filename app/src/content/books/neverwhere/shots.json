@@ -6489,34 +6489,6 @@
       "location": "A maze of deep limestone caves hacked from the rock, almost prehistoric, lit by lamps: the walls covered in ochre and charcoal paintings, mammoths and hunters, and newer ones of lorries, cats and buses, some still wet.",
       "scale": "Scale: Passages about 3 m high and 2 m wide; a standing adult can touch the painted ceiling in places. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
-    "nw-15.2-dream": {
-      "audited": true,
-      "scene": "15.2",
-      "cast": [
-        "islington"
-      ],
-      "place": "great-hall",
-      "source": "novel 13-01 line 6957",
-      "keyframe": "In the candlelit Great Hall: the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) sleeps by the rock pool; in the water, like a vision, a great white city drowns under enormous waves and lightning.",
-      "staging": "Medium-wide, slight high angle: Islington left, asleep, side-on; the pool and its vision right.",
-      "kind": "still",
-      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-15.2-pool": {
-      "audited": true,
-      "scene": "15.2",
-      "cast": [
-        "islington"
-      ],
-      "place": "great-hall",
-      "source": "novel 13-02 line 6987",
-      "keyframe": "In the candlelit Great Hall: the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) kneels and touches the surface of the rock pool with her fingertips; the ripples show a dim cellar with an old Bakelite telephone ringing.",
-      "staging": "Medium shot at eye level, side-on: Islington left, kneeling, fingers on the water; the pool right.",
-      "kind": "still",
-      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
     "nw-15.2-call": {
       "audited": true,
       "scene": "15.2",
@@ -6525,7 +6497,6 @@
       ],
       "place": "hospital-cellar",
       "source": "novel 13-02 line 6987",
-      "newPlace": "The call reaches the gentlemen's cellar.",
       "keyframe": "In the hospital cellar: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) holds the Bakelite receiver to his ear and bows to it, actually bows, delighted.",
       "staging": "Medium shot at eye level: Croup alone, centre, bowing toward the receiver, three-quarter to camera.",
       "kind": "still",
@@ -7060,21 +7031,6 @@
       "staging": "Medium close-up at eye level: Door alone, looking back off right, three-quarter to camera.",
       "location": "A maze of deep limestone caves hacked from the rock, almost prehistoric, lit by lamps: the walls covered in ochre and charcoal paintings, mammoths and hunters, and newer ones of lorries, cats and buses, some still wet.",
       "scale": "Scale: People and creatures: Door 1.52 m. Passages about 3 m high and 2 m wide; a standing adult can touch the painted ceiling in places. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-15.2-angel": {
-      "kind": "still",
-      "scene": "15.2",
-      "cast": [
-        "islington"
-      ],
-      "place": "great-hall",
-      "audited": true,
-      "source": "novel 13-02 line 6987",
-      "keyframe": "In the candlelit Great Hall: the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) lifts its fingers from the rock pool and smiles, serene and terrible.",
-      "staging": "Close-up at eye level: Islington alone, facing camera, candlelight on one side.",
-      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "newPlace": "Back in the angel’s hall."
     },
     "nw-15.2-tip": {
       "kind": "still",

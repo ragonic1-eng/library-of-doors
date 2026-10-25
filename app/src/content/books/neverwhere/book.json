@@ -1455,7 +1455,7 @@
           "He shoves Aurie down onto the cobbles first and asks the questions himself.",
           "Door's family have been killed; Door wants an escort home and a bodyguard."
         ],
-        "opening": "And what, exactly, is the lady Door offering me?",
+        "opening": "And what, exactly, is the Lady Door offering me?",
         "exits": {
           "3.1.A": "A favour. A really big one.",
           "3.1.B": "She'll owe you. So will I.",
@@ -1981,7 +1981,7 @@
           "cast": []
         },
         {
-          "text": "Since Saturday, she thinks, in the bath."
+          "text": "Since Sunday, she thinks, in the bath."
         },
         {
           "text": "Since the girl walked out of here, nobody in London has seen me."
@@ -2185,6 +2185,9 @@
         },
         {
           "text": "He hands it back. He can see her."
+        },
+        {
+          "text": "He says his name is Iliaster."
         },
         {
           "text": "A yellow-grey beard. She gave him a coin once.",
@@ -2628,7 +2631,7 @@
           ]
         },
         {
-          "text": "Her whole family. All of them, killed."
+          "text": "Her whole family killed, but for a little sister who was never found."
         },
         {
           "text": "Her father's study. The marquis pockets a small obsidian beast from the desk.",
@@ -2721,6 +2724,9 @@
           "cast": [
             "anaesthesia"
           ]
+        },
+        {
+          "text": "Her name, she says, is Anaesthesia."
         },
         {
           "text": "Do you like cat? Thigh or breast?"
@@ -3293,9 +3299,6 @@
           "effects": {
             "traits": {
               "loyalty": -2
-            },
-            "flags": {
-              "BEAD_KEPT": false
             }
           },
           "next": "7.2",
@@ -3340,7 +3343,7 @@
         "maxTurns": 3,
         "canon": [
           "Old Bailey sells birds and information at the Floating Market; nothing is given for nothing.",
-          "He knows where the lady Door is: at the bodyguard auditions in the Food Halls.",
+          "He knows where the Lady Door is: at the bodyguard auditions in the Food Halls.",
           "He met Aurie on his roof with the marquis, and liked her, a little."
         ],
         "opening": "Rooks, ravens, starlings, and information, miss. You wants it, I knows it. What you got to trade?",
@@ -3946,7 +3949,7 @@
         "maxTurns": 3,
         "canon": [
           "Door came back for her against the marquis's advice.",
-          "They are looking for an angel named Islington.",
+          "They are looking for Islington; Door does not explain, and Aurie takes it for the district.",
           "Door can promise to try to get Aurie home, not more."
         ],
         "opening": "I'm sorry. I shouldn't have left you. Are you coming?",
@@ -3980,7 +3983,7 @@
               ]
             },
             {
-              "text": "They are looking for an angel named Islington."
+              "text": "They are looking for Islington."
             },
             {
               "text": "Her father's last words: go to Islington. Trust Islington."
@@ -4043,7 +4046,7 @@
               ]
             },
             {
-              "text": "They are looking for an angel named Islington, Door says."
+              "text": "They are looking for Islington, Door says."
             },
             {
               "text": "Her father's last words: go to Islington. Trust Islington."
@@ -4145,7 +4148,7 @@
               ]
             },
             {
-              "text": "In the passage at Bank, a very tall busker plays.",
+              "text": "In the passage at Bank, a very tall busker called Lear plays.",
               "still": "nw-9.1-lear",
               "cast": [
                 "aurie",
@@ -4197,7 +4200,7 @@
               ]
             },
             {
-              "text": "In the passage at Bank, a very tall busker plays.",
+              "text": "In the passage at Bank, a very tall busker called Lear plays.",
               "still": "nw-9.1-lear",
               "cast": [
                 "aurie",
@@ -4453,7 +4456,7 @@
           "cast": []
         },
         {
-          "text": "A jester leads in a huge one-eyed earl.",
+          "text": "A jester called Tooley leads in a huge one-eyed earl.",
           "ambience": "court"
         },
         {
@@ -4939,7 +4942,7 @@
           ]
         },
         {
-          "text": "Door crouches. A brown rat steps into the light.",
+          "text": "Door crouches. A brown rat, Miss Whiskers, steps into the light.",
           "still": "nw-10.1-whiskers",
           "cast": [
             "door",
@@ -5321,6 +5324,12 @@
         },
         {
           "text": "A traitor, says Aurie, on the steps. What did he mean, a cuckoo in your nest?"
+        },
+        {
+          "text": "Door looks at Aurie a long moment before she answers.",
+          "if": [
+            "TOLD_CV"
+          ]
         }
       ],
       "choices": [
@@ -5382,7 +5391,7 @@
               ]
             },
             {
-              "text": "Hunter saved your life. Twice."
+              "text": "Hunter has kept us alive."
             },
             {
               "text": "Across the road, Croup fumes. Scare her, he mutters.",
@@ -5827,8 +5836,8 @@
         "character": "islington",
         "maxTurns": 3,
         "canon": [
-          "Islington is gentle, patient and gives no hint of what she wants beyond the key.",
-          "She asks Aurie what she wants; the answer is remembered.",
+          "Islington is gentle, patient and gives no hint of what it wants beyond the key.",
+          "It asks Aurie what she wants; the answer is remembered.",
           "Door asks who ordered her family killed; Islington does not know, but will help. London Below is the second city Islington has cared for; the first sank."
         ],
         "opening": "And you, Aurie Mayhew? What is it that you want?",
@@ -6018,7 +6027,7 @@
               "text": "Door pulls away first."
             },
             {
-              "text": "Hunter is exactly where they left her, arms folded.",
+              "text": "Back down through the iron door, Hunter is exactly where they left her.",
               "still": "nw-11.2-hunter",
               "cast": [
                 "hunter",
@@ -6054,7 +6063,7 @@
               ]
             },
             {
-              "text": "Hunter is exactly where they left her, arms folded.",
+              "text": "Back down through the iron door, Hunter is exactly where they left her.",
               "still": "nw-11.2-hunter",
               "cast": [
                 "hunter",
@@ -6215,6 +6224,9 @@
           "cast": [
             "beast"
           ]
+        },
+        {
+          "text": "Before dawn, Hunter carries them both somewhere safer."
         },
         {
           "text": "Cold water in the face.",
@@ -6562,7 +6574,7 @@
           "text": "A faked stumble, then her staff across the backs of his knees."
         },
         {
-          "text": "A second friar, with a camera, poses a riddle.",
+          "text": "A second friar, Brother Fuliginous, with a camera, poses a riddle.",
           "still": "nw-13.1-riddle",
           "cast": [
             "fuliginous"
@@ -7263,10 +7275,19 @@
           ]
         },
         {
-          "text": "That won't be safe, says Aurie. We'll get a chain at the market."
+          "text": "That won't be safe, says Aurie. We'll get a chain at the market.",
+          "unless": [
+            "KEY_TAKEN"
+          ]
         },
         {
-          "text": "Hunter catches a small boy by the ear. She stole my paintbrush!",
+          "text": "That won't be safe, says Door. We'll get a chain at the market.",
+          "if": [
+            "KEY_TAKEN"
+          ]
+        },
+        {
+          "text": "Hunter catches a small boy by the ear, a wet paintbrush in his hand.",
           "still": "nw-15.1-boy",
           "cast": [
             "hunter"
@@ -7276,7 +7297,7 @@
           "text": "Hunter lets him scamper off."
         },
         {
-          "text": "A very pale woman steps into the lamplight. Her eyes are the colour of foxgloves.",
+          "text": "The palest of the velvet sisters from the market steps into the lamplight.",
           "still": "nw-15.1-lamia",
           "cast": [
             "lamia"
@@ -7351,44 +7372,22 @@
     },
     "15.2": {
       "id": "15.2",
-      "title": "Cutaway · The angel's call",
+      "title": "Cutaway · A call, and a body",
       "pov": "3P",
       "fx": "mist",
       "beats": [
         {
-          "text": "Far below, the angel dreams of a great city drowning, and four million screaming.",
-          "still": "nw-15.2-dream",
-          "cast": [
-            "islington"
-          ]
-        },
-        {
-          "text": "It wakes, and touches the rock pool. The water shows a cellar, and a ringing telephone.",
-          "still": "nw-15.2-pool",
-          "cast": [
-            "islington"
-          ]
-        },
-        {
-          "text": "Croup answers, and bows to the telephone.",
+          "text": "In the gentlemen's cellar the Bakelite telephone rings. Croup answers, and bows to it.",
           "still": "nw-15.2-call",
           "cast": [
             "croup"
-          ],
-          "ambience": "cellar"
+          ]
         },
         {
-          "text": "They have the key now, says the angel. Keep the girl safe."
+          "text": "They have the key now, says a soft voice. Keep the girl safe."
         },
         {
           "text": "And the marquis? Do as you like with him."
-        },
-        {
-          "text": "Their employer is the angel.",
-          "still": "nw-15.2-angel",
-          "cast": [
-            "islington"
-          ]
         },
         {
           "text": "Vandemar wheels the marquis's body through the drains in a squeaking trolley.",
@@ -7443,8 +7442,8 @@
       ],
       "next": "15.3",
       "source": "story map c13 · novel pp. 190 to 208",
-      "music": "angel",
-      "ambience": "dreaming"
+      "music": "gentlemen",
+      "ambience": "cellar"
     },
     "15.3": {
       "id": "15.3",
@@ -7534,6 +7533,12 @@
                 "door",
                 "aurie"
               ]
+            },
+            {
+              "text": "Behind them, Door asks Hammersmith for a chain, and his discretion."
+            },
+            {
+              "text": "Hammersmith turns the key over in his huge hands, for a long time."
             }
           ]
         },
@@ -7583,6 +7588,9 @@
                 "door",
                 "hammersmith"
               ]
+            },
+            {
+              "text": "Hammersmith turns the key over in his huge hands, for a long time."
             }
           ]
         }
@@ -7642,6 +7650,15 @@
           "cast": [
             "door",
             "aurie"
+          ],
+          "unless": [
+            "NO_COPY"
+          ]
+        },
+        {
+          "text": "Back at the booth, Door barely looks at Aurie.",
+          "if": [
+            "NO_COPY"
           ]
         },
         {
@@ -8042,7 +8059,7 @@
               "text": "Lamia hisses, and is gone."
             },
             {
-              "text": "Why did people think you were dead? Because they killed me.",
+              "text": "You look like death, says Aurie. They killed me, he says.",
               "still": "nw-16.3-marquis",
               "cast": [
                 "marquis"
@@ -8151,7 +8168,7 @@
           ]
         },
         {
-          "text": "Why did people think you were dead? Because they killed me.",
+          "text": "You look like death, says Aurie. They killed me, he says.",
           "if": [
             "KISSED"
           ]
@@ -8259,7 +8276,7 @@
               "text": "Then he shows her where to kick. Knee, shoulder, ribs."
             },
             {
-              "text": "Croup turns out her pockets, and finds the silver key: the real one.",
+              "text": "Croup tugs the string from her collar: the silver key, the real one.",
               "if": [
                 "NO_COPY"
               ],
@@ -8283,7 +8300,7 @@
               "text": "Aurie is kicked anyway, a little less."
             },
             {
-              "text": "Croup turns out her pockets, and finds the silver key: the real one.",
+              "text": "Croup tugs the string from her collar: the silver key, the real one.",
               "if": [
                 "NO_COPY"
               ],
@@ -8310,7 +8327,7 @@
         },
         {
           "id": "17.1.D",
-          "text": "I told you. I told you about her.",
+          "text": "Hunter. I knew it, Door. I'm sorry.",
           "requires": {
             "vars": {
               "HUNTER_SUSPECT": 2
@@ -9128,7 +9145,7 @@
           ]
         },
         {
-          "text": "Croup's fist; then Vandemar bends back her little finger until it snaps. Croup brings in the marquis: you told me he was dead. He was. The mask slips.",
+          "text": "Croup's fist; then Vandemar bends back Aurie's little finger until it snaps. Croup brings in the marquis: you told me he was dead. He was. The mask slips.",
           "still": "nw-20.3-finger",
           "cast": [
             "aurie",
@@ -9137,7 +9154,7 @@
           ]
         },
         {
-          "text": "Lucifer was an idiot, she says. Atlantis drowning, four million voices; Islington waking and calling Croup through the rock pool.",
+          "text": "Lucifer was an idiot, it says. Atlantis drowning, four million voices; Islington waking and calling Croup through the rock pool.",
           "cast": [
             "islington"
           ],
@@ -9163,7 +9180,7 @@
           ]
         },
         {
-          "text": "You asked nothing for yourself, she says. Then your pain is your gift to Door.",
+          "text": "You asked nothing for yourself, it says. Then your pain is your gift to Door.",
           "if": [
             "BARGAIN_DOOR"
           ],
@@ -9179,9 +9196,9 @@
         "character": "islington",
         "maxTurns": 3,
         "canon": [
-          "Islington wants Door to open the flint door; she will hurt Aurie to make her.",
-          "If BARGAIN_SELF: she offers Aurie her life back if Aurie tells Door to open it. If BARGAIN_DOOR: she mocks that Aurie's pain is her gift to Door. If BARGAIN_ATLANTIS: she knows Aurie knows about the city.",
-          "She never raises her voice until she screams that they deserved it."
+          "Islington wants Door to open the flint door; it will hurt Aurie to make her.",
+          "If BARGAIN_SELF: it offers Aurie her life back if Aurie tells Door to open it. If BARGAIN_DOOR: it mocks that Aurie's pain is her gift to Door. If BARGAIN_ATLANTIS: it knows Aurie knows about the city.",
+          "It never raises its voice until it screams that they deserved it."
         ],
         "opening": "Tell her to open it, Aurie Mayhew. And I keep my word: your life back. Every bit of it.",
         "exits": {
@@ -9310,7 +9327,7 @@
           ],
           "aftermath": [
             {
-              "text": "They mean to collect, in full, with interest and meat hooks. Jam tomorrow.",
+              "text": "Jam tomorrow.",
               "still": "nw-20.4-keyhole",
               "cast": [
                 "door",
@@ -9361,7 +9378,7 @@
           ],
           "aftermath": [
             {
-              "text": "Croup and Vandemar look at the angel, then at each other. They mean to be paid, in full, with interest and meat hooks.",
+              "text": "Croup and Vandemar look at the angel, then at each other.",
               "still": "nw-20.4-keyhole",
               "cast": [
                 "door",
@@ -9456,7 +9473,7 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "The real key opens on quiet gold light. Islington steps forward. The killers seize her robe for their pay.",
+          "text": "The real key opens on quiet gold light. Islington steps forward. The killers seize its robe for their pay.",
           "still": "nw-20.6-gold",
           "cast": [
             "islington",
@@ -10128,7 +10145,11 @@
               "KNIFE"
             ]
           },
-          "effects": {},
+          "effects": {
+            "flags": {
+              "CUT_DOOR": true
+            }
+          },
           "next": "23.4",
           "branch": [
             {
@@ -10226,16 +10247,6 @@
               ],
               "if": [
                 "KNIFE"
-              ]
-            },
-            {
-              "text": "If this is all there is, she doesn't want to be sane. A brick wall off Brewer Street, and nothing in her hands.",
-              "unless": [
-                "KNIFE"
-              ],
-              "still": "nw-22.4-wall",
-              "cast": [
-                "aurie"
               ]
             }
           ]
@@ -10388,7 +10399,7 @@
         {
           "text": "Nothing opens. Dawn on the pavement.",
           "if": [
-            "KNIFE"
+            "CUT_DOOR"
           ],
           "still": "nw-23.4-dawn",
           "cast": [
@@ -10532,6 +10543,9 @@
           ]
         },
         {
+          "text": "Old Bailey hands back what he kept for him: a crossbow, and a little black boar."
+        },
+        {
           "text": "Old Bailey mutters about the lass with the little flag.",
           "if": [
             "OLD_BAILEY_FRIEND"
@@ -10546,5 +10560,67 @@
     "C": "2026-10-25, owner, in chat",
     "D": "2026-10-25, owner, in chat"
   },
-  "shortFrom": "A"
+  "shortFrom": "A",
+  "reveals": [
+    {
+      "at": "20.3",
+      "why": "pillar 6: the angel's call to Croup is held back for the 20.3 flashback, so the twist lands for the player when it lands for Aurie (Hunter names Islington at 17.3)",
+      "pattern": "(employer|principal|works? for|paid by)[^.]{0,60}(angel|Islington)|(angel|Islington)[^.]{0,60}(Croup|Vandemar|telephone|rock pool)|says the angel[^.]{0,40}key"
+    },
+    {
+      "at": "4.4",
+      "why": "named when Aurie meets him",
+      "pattern": "\\bIliaster\\b"
+    },
+    {
+      "at": "6.1",
+      "why": "named when Aurie meets her",
+      "pattern": "\\bAnaesthesia\\b"
+    },
+    {
+      "at": "7.2",
+      "why": "the Velvets are first seen at the market",
+      "pattern": "\\bVelvets?\\b"
+    },
+    {
+      "at": "9.1",
+      "why": "named when Aurie meets him",
+      "pattern": "\\bLear\\b"
+    },
+    {
+      "at": "8.5",
+      "why": "the angel is first seen in the 8.5 cutaway; to Aurie, Islington is a district until 9.1",
+      "pattern": "angel (named|called) Islington|Angel Islington"
+    },
+    {
+      "at": "9.4",
+      "why": "named when Aurie meets him",
+      "pattern": "\\bTooley\\b"
+    },
+    {
+      "at": "10.1",
+      "why": "named when Aurie meets her",
+      "pattern": "Miss Whiskers"
+    },
+    {
+      "at": "13.1",
+      "why": "named when Aurie meets him",
+      "pattern": "\\bFuliginous\\b"
+    },
+    {
+      "at": "15.3",
+      "why": "named when Aurie meets him",
+      "pattern": "\\bHammersmith\\b"
+    },
+    {
+      "at": "20.5",
+      "why": "Hammersmith's copy is a twist at 20.5, set up only by hints at 15.3 and 15.4",
+      "pattern": "\\bcopy\\b"
+    },
+    {
+      "at": "15.4",
+      "why": "Lamia gives her name at the curry stall",
+      "pattern": "\\bLamia\\b"
+    }
+  ]
 }
