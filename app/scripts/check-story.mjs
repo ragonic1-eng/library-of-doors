@@ -234,6 +234,12 @@ for (const dir of readdirSync(BOOKS)) {
         if (!bt.text) continue;
         r.beats++; if (bt.still || bt.clip) r.pics++;
         if (bt.text.split(/\s+/).length > 25) { r.long++; if (book.dense?.includes(k)) err(`${book.id} ${sid}: a beat of ${bt.text.split(/\s+/).length} words in batch ${k} (keep beats to one short sentence, 25 words at most)`); }
+        // One thought per line, as in the Sandman (owner, 2026-10-25: "squeezing a lot of text in one sentence ...
+        // extend more scenes instead"). From book.shortFrom on: 16 words, two sentences, one colon at most.
+        if (book.dense?.includes(k) && book.shortFrom && k >= book.shortFrom) {
+          const words = bt.text.split(/\s+/).length, sentences = (bt.text.match(/[.!?](\s|$)/g) ?? []).length, colons = (bt.text.match(/:/g) ?? []).length;
+          if (words > 16 || sentences > 2 || colons > 1) err(`${book.id} ${sid}: "${bt.text.slice(0, 60)}…" is ${words} words, ${sentences} sentences, ${colons} colons (one thought per line: 16 words, 2 sentences, 1 colon at most; split it into more beats)`);
+        }
       }
     }
     for (const [k, r] of Object.entries(by)) {

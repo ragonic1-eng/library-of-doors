@@ -2523,7 +2523,7 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Knightsbridge, after closing, and every light in Harrods is burning. Harrods? Only for tonight, says the woman in leather.",
+          "text": "Knightsbridge, after closing. Every light in Harrods is burning.",
           "still": "nw-7.1-harrods",
           "cast": [
             "aurie",
@@ -2531,28 +2531,71 @@
           ]
         },
         {
-          "text": "What is it you do? Aurie asks her. Personal physical services, says the woman. Aurie decides not to ask more."
+          "text": "Harrods? Only for tonight, says the woman in leather.",
+          "still": "nw-7.1-hunter",
+          "cast": [
+            "hunter"
+          ]
         },
         {
-          "text": "Her watch stopped somewhere on Night's Bridge. She drops it in a bin, and does not look back."
+          "text": "What is it you do? Aurie asks."
         },
         {
-          "text": "The Egyptian Room: dream sellers, a knight selling lost property, a dentist with a hand drill. Fare you well, says the woman, and goes.",
+          "text": "Personal physical services, says the woman."
+        },
+        {
+          "text": "Aurie decides not to ask more."
+        },
+        {
+          "text": "Her watch stopped somewhere on Night's Bridge.",
+          "still": "nw-7.1-watch",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "She drops it in a bin, and does not look back."
+        },
+        {
+          "text": "The Egyptian Room is full of strangeness.",
           "still": "nw-7.1-market",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "Alone among a thousand strangers. She has no money, no map, and no idea where Door is."
+          "text": "Dream sellers, and a knight selling lost property.",
+          "still": "nw-7.1-knight",
+          "cast": []
         },
         {
-          "text": "A hand-painted sign: OLD BAILEY'S BIRDS AND INFORMATION. You need a bird, miss? It is the old man from the roof.",
+          "text": "A dentist with a hand drill.",
+          "still": "nw-7.1-dentist",
+          "cast": []
+        },
+        {
+          "text": "Fare you well, says the woman, and she is gone.",
+          "still": "nw-7.1-gone",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Aurie is alone among a thousand strangers."
+        },
+        {
+          "text": "No money, no map, and no idea where Door is."
+        },
+        {
+          "text": "A hand-painted sign: OLD BAILEY'S BIRDS AND INFORMATION.",
           "still": "nw-7.1-bailey",
           "cast": [
             "aurie",
             "oldbailey"
           ]
+        },
+        {
+          "text": "You need a bird, miss? It is the old man from the roof."
         }
       ],
       "choices": [
@@ -2568,12 +2611,15 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "He waves the handkerchief over his head like a flag. Food Halls, miss. They're auditioning bodyguards.",
+              "text": "He waves the handkerchief over his head like a flag.",
               "still": "nw-7.1-flag",
               "cast": [
                 "aurie",
                 "oldbailey"
               ]
+            },
+            {
+              "text": "Food Halls, miss. They're auditioning bodyguards."
             }
           ]
         },
@@ -2596,7 +2642,14 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "He rolls the quartz bead in his palm, sniffs it, and gives it back. Some things you keep, miss. Food Halls."
+              "text": "He rolls the quartz bead in his palm, and gives it back.",
+              "still": "nw-7.1-bead",
+              "cast": [
+                "oldbailey"
+              ]
+            },
+            {
+              "text": "Some things you keep, miss. Food Halls."
             }
           ]
         },
@@ -2648,7 +2701,7 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Five pale sisters sweep past in heavy velvet: dark green, chocolate, royal blue, blood. They make no sound but a sigh of cloth.",
+          "text": "Five pale sisters sweep past in heavy velvet.",
           "still": "nw-7.2-velvets",
           "cast": [
             "aurie",
@@ -2656,10 +2709,23 @@
           ]
         },
         {
-          "text": "The last, the palest, in thin white linen, turns her head and smiles at Aurie, as if she has been waiting for her.",
+          "text": "Dark green, chocolate, royal blue, blood."
+        },
+        {
+          "text": "They make no sound but a sigh of cloth."
+        },
+        {
+          "text": "The last and palest, in thin white linen, turns her head.",
           "still": "nw-7.2-smile",
           "cast": [
             "aurie",
+            "lamia"
+          ]
+        },
+        {
+          "text": "She smiles at Aurie, as if she has been waiting for her.",
+          "still": "nw-7.2-lamia",
+          "cast": [
             "lamia"
           ]
         },
@@ -2690,7 +2756,11 @@
           "next": "7.3",
           "aftermath": [
             {
-              "text": "She looks away. When she looks again, the sisters are gone."
+              "text": "She looks away. When she looks again, the sisters are gone.",
+              "still": "nw-7.2-empty",
+              "cast": [
+                "aurie"
+              ]
             }
           ]
         }
@@ -2706,7 +2776,7 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "The Fish and Meat Hall, sawdust on marble. The marquis judges the bodyguard auditions; Door watches beside him.",
+          "text": "The Fish and Meat Hall. Sawdust on marble.",
           "still": "nw-7.3-hall",
           "cast": [
             "door",
@@ -2714,7 +2784,10 @@
           ]
         },
         {
-          "text": "Ruislip, huge and placid, stares at the Fop With No Name. The Fop flies backwards as if hit by a wall.",
+          "text": "The marquis judges the bodyguard auditions. Door watches beside him."
+        },
+        {
+          "text": "Ruislip, huge and placid, stares at the Fop With No Name.",
           "clip": "nw-7.3-ruislip-v",
           "cast": [
             "ruislip"
@@ -2724,7 +2797,13 @@
           ]
         },
         {
-          "text": "Then Varney: teeth like a ruined graveyard, a belt of knives. He fights dirty, and he wins. The marquis nods.",
+          "text": "The Fop flies backwards as if hit by a wall.",
+          "unless": [
+            "MARKET_LATE"
+          ]
+        },
+        {
+          "text": "Then Varney. Teeth like a ruined graveyard, a belt of knives.",
           "still": "nw-7.3-varney",
           "cast": [
             "varney",
@@ -2735,7 +2814,29 @@
           ]
         },
         {
-          "text": "Late, she pushes into the ring of spectators just as a bout ends: Varney, grinning, has won it.",
+          "text": "He fights dirty, and he wins.",
+          "unless": [
+            "MARKET_LATE"
+          ]
+        },
+        {
+          "text": "The marquis nods.",
+          "unless": [
+            "MARKET_LATE"
+          ]
+        },
+        {
+          "text": "Late, she pushes into the ring just as a bout ends.",
+          "if": [
+            "MARKET_LATE"
+          ],
+          "still": "nw-7.3-late",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Varney, grinning, has won it.",
           "if": [
             "MARKET_LATE"
           ]
@@ -2749,12 +2850,15 @@
           ]
         },
         {
-          "text": "She opens her eyes on fire-opal eyes in a pale, furious face. Temple and Arch. What are you doing here?",
+          "text": "She opens her eyes on fire-opal eyes, in a pale, furious face.",
           "still": "nw-7.3-door",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "Temple and Arch. What are you doing here?"
         }
       ],
       "conversation": {
@@ -2780,7 +2884,15 @@
           "next": "8.1",
           "aftermath": [
             {
-              "text": "She tells Door about Anaesthesia, and the bridge, and the beads. Door's anger goes out of her all at once."
+              "text": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+              "still": "nw-7.3-tell",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Door's anger goes out of her all at once."
             }
           ]
         },
@@ -2795,7 +2907,15 @@
           "next": "8.1",
           "aftermath": [
             {
-              "text": "She tells Door about Anaesthesia, and the bridge, and the beads. Door's anger goes out of her all at once."
+              "text": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+              "still": "nw-7.3-tell",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Door's anger goes out of her all at once."
             }
           ]
         },
@@ -2810,7 +2930,15 @@
           "next": "8.1",
           "aftermath": [
             {
-              "text": "She tells Door about Anaesthesia, and the bridge, and the beads. Door's anger goes out of her all at once."
+              "text": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+              "still": "nw-7.3-tell",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Door's anger goes out of her all at once."
             }
           ]
         }
@@ -2827,7 +2955,7 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A woman in mottled leather steps into the ring: I heard you put out a call for bodyguards. Not for enthusiastic amateurs.",
+          "text": "A woman in mottled leather steps into the ring.",
           "still": "nw-8.1-hunter",
           "cast": [
             "hunter",
@@ -2836,10 +2964,28 @@
           ]
         },
         {
-          "text": "That's her, Aurie whispers to Door. From the bridge. Varney sneers: Varney is the best in the Underside."
+          "text": "I heard you put out a call for bodyguards."
         },
         {
-          "text": "Seconds later he is flat on his back, his own knife at his throat. I'm called Hunter, she says.",
+          "text": "Not for enthusiastic amateurs."
+        },
+        {
+          "text": "That's her, Aurie whispers. From the bridge.",
+          "still": "nw-8.1-whisper",
+          "cast": [
+            "aurie",
+            "door"
+          ]
+        },
+        {
+          "text": "Varney sneers. Varney is the best in the Underside.",
+          "still": "nw-8.1-sneer",
+          "cast": [
+            "varney"
+          ]
+        },
+        {
+          "text": "Seconds later he is flat on his back, his own knife at his throat.",
           "still": "nw-8.1-down",
           "cast": [
             "hunter",
@@ -2847,10 +2993,18 @@
           ]
         },
         {
-          "text": "The Hunter? The whisper goes round the crowd. Door's eyes go wide. I'm back, says Hunter."
+          "text": "I'm called Hunter, she says."
         },
         {
-          "text": "Varney snatches up the crowbar with his mind and hurls it at her head. She simply reaches out and catches it.",
+          "text": "The Hunter? The whisper goes round the crowd.",
+          "still": "nw-8.1-crowd",
+          "cast": []
+        },
+        {
+          "text": "Door's eyes go wide. I'm back, says Hunter."
+        },
+        {
+          "text": "Varney snatches up the crowbar with his mind, and hurls it at her head.",
           "clip": "nw-8.1-crowbar-v",
           "cast": [
             "hunter",
@@ -2860,13 +3014,35 @@
           ]
         },
         {
-          "text": "Market Truce, says Hunter. Try that again and I'll have your eyes. He apologises, and runs, shouting: you're dead!"
+          "text": "She simply reaches out and catches it."
         },
         {
-          "text": "Door, very quietly: can you stop people from killing me? I can, says Hunter. She takes the job."
+          "text": "Market Truce, says Hunter. Try that again and I'll have your eyes.",
+          "still": "nw-8.1-truce",
+          "cast": [
+            "hunter",
+            "varney"
+          ]
         },
         {
-          "text": "A Black Friar tolls a brass bell. The market packs itself away; they come out into a wet, empty street.",
+          "text": "He apologises, and runs."
+        },
+        {
+          "text": "You're dead! he shouts, from far away."
+        },
+        {
+          "text": "Door, very quietly: can you stop people from killing me?",
+          "still": "nw-8.1-hire",
+          "cast": [
+            "door",
+            "hunter"
+          ]
+        },
+        {
+          "text": "I can, says Hunter. She takes the job."
+        },
+        {
+          "text": "A Black Friar tolls a brass bell. The market packs itself away.",
           "still": "nw-8.1-bell",
           "cast": [
             "aurie",
@@ -2876,16 +3052,26 @@
           ]
         },
         {
-          "text": "For a moment she thinks she could hail a taxi and simply go home. But no taxi would see her."
+          "text": "They come out into a wet, empty street."
         },
         {
-          "text": "She follows them down a ladder into the sewers. At the bottom the marquis turns, and raises a hand.",
+          "text": "For a moment she thinks she could hail a taxi, and simply go home."
+        },
+        {
+          "text": "But no taxi would see her."
+        },
+        {
+          "text": "She follows them down a ladder into the sewers.",
           "still": "nw-8.1-ladder",
           "cast": [
             "aurie",
             "marquis",
             "door"
           ],
+          "ambience": "tunnels"
+        },
+        {
+          "text": "At the bottom, the marquis turns, and raises a hand.",
           "ambience": "tunnels"
         }
       ],
@@ -2897,7 +3083,17 @@
           "next": "8.3",
           "aftermath": [
             {
-              "text": "They simply walk away into the dark. The water rushes on toward East London. Alone, for the first time since her father died, Aurie cries."
+              "text": "They simply walk away into the dark.",
+              "still": "nw-8.1-alone",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "The water rushes on toward East London."
+            },
+            {
+              "text": "Alone, for the first time since her father died, Aurie cries."
             }
           ]
         },
@@ -2941,11 +3137,14 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "She keeps their lamp in sight through two tunnels, then loses it at a fork, and sits down in the dark.",
+          "text": "She keeps their lamp in sight through two tunnels.",
           "still": "nw-8.2-lamp",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "Then she loses it at a fork, and sits down in the dark."
         }
       ],
       "next": "8.3",
@@ -2960,7 +3159,7 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Varney flees down a spiral stair, two hundred and fifty-nine steps, to an empty station where no one could follow.",
+          "text": "Varney flees down a spiral stair. Two hundred and fifty-nine steps.",
           "clip": "nw-8.3-stairs-v",
           "cast": [
             "varney",
@@ -2969,7 +3168,10 @@
           ]
         },
         {
-          "text": "The lift doors open with magnificent slowness. Mr Vandemar sits on the bottom step, paring his nails with a machete.",
+          "text": "An empty station, where no one could follow."
+        },
+        {
+          "text": "The lift doors open with magnificent slowness.",
           "still": "nw-8.3-lift",
           "cast": [
             "varney",
@@ -2978,10 +3180,24 @@
           ]
         },
         {
-          "text": "You told the lady you were the best, says Croup, from above. And you weren't. Liar. He falls on him."
+          "text": "Mr Vandemar sits on the bottom step, paring his nails with a machete."
         },
         {
-          "text": "In a tunnel Door stops dead. We can't leave her back there. Of course we can, says the marquis. We did.",
+          "text": "You told the lady you were the best, says Croup, from above."
+        },
+        {
+          "text": "And you weren't. Liar."
+        },
+        {
+          "text": "He falls on him.",
+          "still": "nw-8.3-fall",
+          "cast": [
+            "croup",
+            "varney"
+          ]
+        },
+        {
+          "text": "In a tunnel, Door stops dead. We can't leave her back there.",
           "still": "nw-8.3-turn",
           "cast": [
             "door",
@@ -2991,10 +3207,29 @@
           "ambience": "tunnels"
         },
         {
-          "text": "She saved my life. She could have left me on the pavement. She didn't."
+          "text": "Of course we can, says the marquis. We did.",
+          "ambience": "tunnels"
         },
         {
-          "text": "Then, too tired for patience: you are working for me, aren't you? The marquis bows, and they turn back."
+          "text": "She saved my life.",
+          "still": "nw-8.3-door",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "She could have left me on the pavement. She didn't."
+        },
+        {
+          "text": "Then, too tired for patience: you are working for me, aren't you?"
+        },
+        {
+          "text": "The marquis bows, and they turn back.",
+          "still": "nw-8.3-bow",
+          "cast": [
+            "marquis",
+            "door"
+          ]
         }
       ],
       "next": "8.4",
@@ -3009,15 +3244,28 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A ledge above a storm drain, the water roaring toward East London. A lamp comes round the corner."
+          "text": "A ledge above a storm drain. The water roars toward East London.",
+          "still": "nw-8.4-drain",
+          "cast": [
+            "aurie"
+          ]
         },
         {
-          "text": "Door stands over her. You wouldn't be in this mess if it weren't for me. And you won't be safer with us.",
+          "text": "A lamp comes round the corner."
+        },
+        {
+          "text": "Door stands over her.",
           "still": "nw-8.4-ledge",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "You wouldn't be in this mess if it weren't for me."
+        },
+        {
+          "text": "And you won't be safer with us."
         }
       ],
       "conversation": {
@@ -3051,12 +3299,18 @@
           "next": "8.5",
           "aftermath": [
             {
-              "text": "She hugs her and promises to try to get her home. They are looking for an angel named Islington. Aurie laughs until it echoes.",
+              "text": "She hugs her, and promises to try to get her home.",
               "still": "nw-8.4-hug",
               "cast": [
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "They are looking for an angel named Islington."
+            },
+            {
+              "text": "Aurie laughs until it echoes."
             }
           ]
         },
@@ -3071,12 +3325,15 @@
           "next": "8.5",
           "aftermath": [
             {
-              "text": "She promises, carefully. They are looking for an angel. Aurie laughs until it echoes.",
+              "text": "She promises, carefully. They are looking for an angel.",
               "still": "nw-8.4-hug",
               "cast": [
                 "aurie",
                 "door"
               ]
+            },
+            {
+              "text": "Aurie laughs until it echoes."
             }
           ]
         },
@@ -3091,8 +3348,16 @@
           "next": "8.5",
           "aftermath": [
             {
-              "text": "Door sits beside her in silence. After a while she asks again, and this time Aurie gets up.",
+              "text": "Door sits beside her in silence.",
               "still": "nw-8.4-silence",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "After a while she asks again. This time, Aurie gets up.",
+              "still": "nw-8.4-up",
               "cast": [
                 "aurie",
                 "door"
@@ -3112,18 +3377,31 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Far below, a rock hall: iron pillars, a waterfall into a pool, a great black door of flint and silver.",
+          "text": "Far below, a rock hall. Iron pillars, a waterfall, a pool.",
           "clip": "nw-8.5-candles-v",
           "cast": [
             "islington"
           ]
         },
         {
+          "text": "And a great black door of flint and silver."
+        },
+        {
           "text": "The candles light by themselves as a figure in white walks past them, barefoot."
         },
         {
-          "text": "It kneels at the pool and drinks. No wings; but there is no mistaking what it is. The angel Islington.",
+          "text": "It kneels at the pool and drinks.",
           "still": "nw-8.5-angel",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "No wings. But there is no mistaking it."
+        },
+        {
+          "text": "The angel Islington.",
+          "still": "nw-8.5-face",
           "cast": [
             "islington"
           ]
@@ -3142,7 +3420,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Morning, somewhere under the City. They walk toward Bank station. Islington, says the marquis. A good place to start looking.",
+          "text": "Morning, somewhere under the City. They walk toward Bank station.",
           "still": "nw-9.1-walk",
           "cast": [
             "aurie",
@@ -3150,6 +3428,9 @@
             "marquis",
             "hunter"
           ]
+        },
+        {
+          "text": "Islington, says the marquis. A good place to start looking."
         },
         {
           "text": "He taps Angel on the Tube map: Islington. Aurie has heard enough about angels.",
@@ -3172,10 +3453,14 @@
           "next": "9.2",
           "aftermath": [
             {
-              "text": "Hunter, quietly: there are shepherds in Shepherd's Bush. Pray you never meet them."
+              "text": "Hunter, quietly: there are shepherds in Shepherd's Bush. Pray you never meet them.",
+              "still": "nw-9.1-hunter",
+              "cast": [
+                "hunter"
+              ]
             },
             {
-              "text": "In the passage at Bank a very tall busker plays to a coat holding three coins of his own.",
+              "text": "In the passage at Bank, a very tall busker plays.",
               "still": "nw-9.1-lear",
               "cast": [
                 "aurie",
@@ -3184,7 +3469,28 @@
               "ambience": "tube"
             },
             {
-              "text": "The marquis trades him a tune for a train schedule: a pennywhistle reel, and coins rain onto the coat. Don't overuse it, he says."
+              "text": "His coat holds three coins, all his own.",
+              "ambience": "tube",
+              "still": "nw-9.1-coins",
+              "cast": []
+            },
+            {
+              "text": "The marquis trades him a tune for a train schedule.",
+              "still": "nw-9.1-trade",
+              "cast": [
+                "marquis",
+                "lear"
+              ]
+            },
+            {
+              "text": "A pennywhistle reel, and coins rain onto the coat.",
+              "still": "nw-9.1-reel",
+              "cast": [
+                "marquis"
+              ]
+            },
+            {
+              "text": "Don't overuse it, the marquis says."
             }
           ]
         },
@@ -3199,10 +3505,14 @@
           "next": "9.2",
           "aftermath": [
             {
-              "text": "The marquis only smiles: you will, my dear. You will."
+              "text": "The marquis only smiles: you will, my dear. You will.",
+              "still": "nw-9.1-smile",
+              "cast": [
+                "marquis"
+              ]
             },
             {
-              "text": "In the passage at Bank a very tall busker plays to a coat holding three coins of his own.",
+              "text": "In the passage at Bank, a very tall busker plays.",
               "still": "nw-9.1-lear",
               "cast": [
                 "aurie",
@@ -3211,7 +3521,28 @@
               "ambience": "tube"
             },
             {
-              "text": "The marquis trades him a tune for a train schedule: a pennywhistle reel, and coins rain onto the coat. Don't overuse it, he says."
+              "text": "His coat holds three coins, all his own.",
+              "ambience": "tube",
+              "still": "nw-9.1-coins",
+              "cast": []
+            },
+            {
+              "text": "The marquis trades him a tune for a train schedule.",
+              "still": "nw-9.1-trade",
+              "cast": [
+                "marquis",
+                "lear"
+              ]
+            },
+            {
+              "text": "A pennywhistle reel, and coins rain onto the coat.",
+              "still": "nw-9.1-reel",
+              "cast": [
+                "marquis"
+              ]
+            },
+            {
+              "text": "Don't overuse it, the marquis says."
             }
           ]
         }
@@ -3242,7 +3573,7 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A Central Line platform. The recorded voice says: mind the gap. Nobody listens to it any more. Hunter does.",
+          "text": "A Central Line platform. The recorded voice says: mind the gap.",
           "still": "nw-9.2-platform",
           "cast": [
             "aurie",
@@ -3250,11 +3581,21 @@
           ]
         },
         {
-          "text": "Stand back, by the wall, says Hunter. Black smoke wells up over the edge of the platform, reaching.",
+          "text": "Nobody listens to it any more. Hunter does.",
+          "still": "nw-9.2-hunter",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Stand back, by the wall, says Hunter.",
           "clip": "nw-9.2-gap-v",
           "cast": [
             "hunter"
           ]
+        },
+        {
+          "text": "Black smoke wells up over the edge of the platform, reaching."
         }
       ],
       "choices": [
@@ -3293,7 +3634,22 @@
           "next": "9.3",
           "aftermath": [
             {
-              "text": "It wraps her ankle; Hunter beats it off. Her jeans bleach where it touched; purple welts. Door holds her hand while she shakes.",
+              "text": "It wraps her ankle. Hunter beats it off.",
+              "still": "nw-9.2-hand",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Her jeans bleach where it touched. Purple welts rise.",
+              "still": "nw-9.2-bleach",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "Door holds her hand while she shakes.",
               "still": "nw-9.2-hand",
               "cast": [
                 "aurie",
@@ -3314,7 +3670,7 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "In the hospital cellar Croup is furious. Varney is dead, the girl has hired the Hunter, and nothing is going properly.",
+          "text": "In the hospital cellar, Croup is furious.",
           "still": "nw-9.3-rage",
           "cast": [
             "croup",
@@ -3322,14 +3678,38 @@
           ]
         },
         {
-          "text": "The telephone rings. Croup listens, and shrinks. Scare the girl. Don't kill her. Leave the Upworlder alone.",
+          "text": "Varney is dead. The girl has hired the Hunter."
+        },
+        {
+          "text": "Nothing is going properly."
+        },
+        {
+          "text": "The telephone rings. Croup listens, and shrinks.",
           "still": "nw-9.3-phone",
           "cast": [
             "croup"
           ]
         },
         {
-          "text": "He puts the receiver down very gently. Scare her, he says to Vandemar. We can do scaring."
+          "text": "Scare the girl. Don't kill her."
+        },
+        {
+          "text": "And leave the Upworlder alone."
+        },
+        {
+          "text": "He puts the receiver down very gently.",
+          "still": "nw-9.3-receiver",
+          "cast": [
+            "croup"
+          ]
+        },
+        {
+          "text": "Scare her, he says to Vandemar. We can do scaring.",
+          "still": "nw-9.3-scare",
+          "cast": [
+            "croup",
+            "vandemar"
+          ]
         }
       ],
       "next": "9.4",
@@ -3344,7 +3724,7 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "Earl's Court. The marquis, leaning close to Door: there's something I should perhaps have mentioned. The earl may not be pleased to see me.",
+          "text": "Earl's Court. The marquis leans close to Door.",
           "still": "nw-9.4-warn",
           "cast": [
             "door",
@@ -3352,7 +3732,13 @@
           ]
         },
         {
-          "text": "One carriage stands dark and locked. The marquis knocks; the door slides open six inches on firelight and smoke.",
+          "text": "There's something I should perhaps have mentioned."
+        },
+        {
+          "text": "The earl may not be pleased to see me."
+        },
+        {
+          "text": "One carriage stands dark and locked. The marquis knocks.",
           "clip": "nw-9.4-carriage-v",
           "cast": [
             "marquis",
@@ -3362,7 +3748,10 @@
           ]
         },
         {
-          "text": "Inside: straw, chickens, a log fire, a wolfhound, old men-at-arms in knitted mail. A jester leads in a huge one-eyed earl.",
+          "text": "The door slides open six inches, on firelight and smoke."
+        },
+        {
+          "text": "Inside: straw, chickens, a log fire, a wolfhound.",
           "still": "nw-9.4-court",
           "cast": [
             "aurie",
@@ -3373,7 +3762,17 @@
           "ambience": "court"
         },
         {
-          "text": "I am the Lady Door. The Lord Portico was my father. The earl brightens: come-come-come. Let me look at you.",
+          "text": "Old men-at-arms in knitted mail.",
+          "ambience": "court",
+          "still": "nw-9.4-guards",
+          "cast": []
+        },
+        {
+          "text": "A jester leads in a huge one-eyed earl.",
+          "ambience": "court"
+        },
+        {
+          "text": "I am the Lady Door. The Lord Portico was my father.",
           "still": "nw-9.4-door",
           "cast": [
             "door",
@@ -3381,7 +3780,13 @@
           ]
         },
         {
-          "text": "The marquis bows and gives his name. The jester blinks: the thief? The bodysnatcher? The traitor?",
+          "text": "The earl brightens. Come-come-come."
+        },
+        {
+          "text": "Let me look at you."
+        },
+        {
+          "text": "The marquis bows, and gives his name.",
           "still": "nw-9.4-tooley",
           "cast": [
             "marquis",
@@ -3389,12 +3794,21 @@
           ]
         },
         {
-          "text": "The earl surges up, his head brushing the roof. Two ancient guards level crossbows at the marquis.",
+          "text": "The jester blinks. The thief?"
+        },
+        {
+          "text": "The bodysnatcher? The traitor?"
+        },
+        {
+          "text": "The earl surges up, his head brushing the roof.",
           "still": "nw-9.4-seized",
           "cast": [
             "earl",
             "marquis"
           ]
+        },
+        {
+          "text": "Two ancient guards level crossbows at the marquis."
         }
       ],
       "conversation": {
@@ -3421,7 +3835,7 @@
           "next": "9.5",
           "aftermath": [
             {
-              "text": "Door raises her chin: violence against my companion is aggression against my house. The earl subsides, muttering.",
+              "text": "Door raises her chin.",
               "still": "nw-9.4-house",
               "cast": [
                 "door",
@@ -3430,10 +3844,37 @@
               ]
             },
             {
-              "text": "The marquis bows, and steps off at the next stop. The next market, he calls back, and is gone."
+              "text": "Violence against my companion is aggression against my house."
             },
             {
-              "text": "At a stop a man-at-arms raps a vending machine: orders from the earl. Choc'lits. It fills his helmet."
+              "text": "The earl subsides, muttering.",
+              "still": "nw-9.4-subside",
+              "cast": [
+                "earl"
+              ]
+            },
+            {
+              "text": "The marquis bows, and steps off at the next stop.",
+              "still": "nw-9.4-off",
+              "cast": [
+                "marquis"
+              ]
+            },
+            {
+              "text": "The next market, he calls back, and is gone."
+            },
+            {
+              "text": "At a stop, a man-at-arms raps a vending machine.",
+              "still": "nw-9.4-vending",
+              "cast": []
+            },
+            {
+              "text": "Orders from the earl. Choc'lits."
+            },
+            {
+              "text": "Chocolate bars pour into his helmet.",
+              "still": "nw-9.4-choc",
+              "cast": []
             },
             {
               "text": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course."
@@ -3454,13 +3895,38 @@
           "next": "9.5",
           "aftermath": [
             {
-              "text": "The earl peers at Aurie, baffled. Then Door speaks for him too, and the crossbows come down."
+              "text": "The earl peers at Aurie, baffled.",
+              "still": "nw-9.4-peer",
+              "cast": [
+                "earl",
+                "aurie"
+              ]
             },
             {
-              "text": "The marquis bows, and steps off at the next stop. The next market, he calls back, and is gone."
+              "text": "Then Door speaks for him too, and the crossbows come down."
             },
             {
-              "text": "At a stop a man-at-arms raps a vending machine: orders from the earl. Choc'lits. It fills his helmet."
+              "text": "The marquis bows, and steps off at the next stop.",
+              "still": "nw-9.4-off",
+              "cast": [
+                "marquis"
+              ]
+            },
+            {
+              "text": "The next market, he calls back, and is gone."
+            },
+            {
+              "text": "At a stop, a man-at-arms raps a vending machine.",
+              "still": "nw-9.4-vending",
+              "cast": []
+            },
+            {
+              "text": "Orders from the earl. Choc'lits."
+            },
+            {
+              "text": "Chocolate bars pour into his helmet.",
+              "still": "nw-9.4-choc",
+              "cast": []
             },
             {
               "text": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course."
@@ -3482,10 +3948,27 @@
               "text": "Door's look could cut glass. Then she speaks for him anyway, and the crossbows come down."
             },
             {
-              "text": "The marquis bows, and steps off at the next stop. The next market, he calls back, and is gone."
+              "text": "The marquis bows, and steps off at the next stop.",
+              "still": "nw-9.4-off",
+              "cast": [
+                "marquis"
+              ]
             },
             {
-              "text": "At a stop a man-at-arms raps a vending machine: orders from the earl. Choc'lits. It fills his helmet."
+              "text": "The next market, he calls back, and is gone."
+            },
+            {
+              "text": "At a stop, a man-at-arms raps a vending machine.",
+              "still": "nw-9.4-vending",
+              "cast": []
+            },
+            {
+              "text": "Orders from the earl. Choc'lits."
+            },
+            {
+              "text": "Chocolate bars pour into his helmet.",
+              "still": "nw-9.4-choc",
+              "cast": []
             },
             {
               "text": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course."
@@ -3504,7 +3987,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Behind the throne, a stone library of everything London ever lost: umbrellas, dentures, a wooden leg, four garden gnomes.",
+          "text": "Behind the throne, a stone library of everything London ever lost.",
           "still": "nw-9.5-library",
           "cast": [
             "aurie",
@@ -3513,16 +3996,37 @@
           ]
         },
         {
-          "text": "Portico asked me about change, the earl mumbles. Things getting better. I told him: Islington."
+          "text": "Umbrellas, dentures, a wooden leg, four garden gnomes.",
+          "still": "nw-9.5-shelf",
+          "cast": []
         },
         {
-          "text": "Pretty thing. Stay with me. Keep an old man warm. He strokes Door's hair. Hunter steps forward; Door's hand says: not yet.",
+          "text": "Portico asked me about change, the earl mumbles. Things getting better.",
+          "still": "nw-9.5-mumble",
+          "cast": [
+            "earl"
+          ]
+        },
+        {
+          "text": "I told him: Islington."
+        },
+        {
+          "text": "Pretty thing. Keep an old man warm.",
           "still": "nw-9.5-hair",
           "cast": [
             "earl",
             "door",
             "hunter"
           ]
+        },
+        {
+          "text": "He strokes Door's hair."
+        },
+        {
+          "text": "Hunter steps forward."
+        },
+        {
+          "text": "Door's small hand says: not yet."
         }
       ],
       "choices": [
@@ -3533,18 +4037,39 @@
           "next": "9.6",
           "aftermath": [
             {
-              "text": "Your Grace, says Door again, patiently. How do I get to the Angel Islington?"
+              "text": "Your Grace, says Door again, patiently. How do I get to the Angel Islington?",
+              "still": "nw-9.5-ask",
+              "cast": [
+                "door",
+                "earl"
+              ]
             },
             {
-              "text": "He gives Door a scroll. The Angelus: the quick way to Islington. It works only once, and only for an opener."
+              "text": "He gives Door a scroll. The Angelus, the quick way to Islington.",
+              "still": "nw-9.5-scroll",
+              "cast": [
+                "earl",
+                "door"
+              ]
             },
             {
-              "text": "The train stops at BRITISH MUSEUM. There isn't a British Museum station, says Aurie. Then be very careful getting off, booms the earl.",
+              "text": "It works only once, and only for an opener."
+            },
+            {
+              "text": "The train stops at BRITISH MUSEUM.",
               "still": "nw-9.5-station",
               "cast": [
                 "aurie",
                 "earl"
               ],
+              "ambience": "tube"
+            },
+            {
+              "text": "There isn't a British Museum station, says Aurie.",
+              "ambience": "tube"
+            },
+            {
+              "text": "Then be very careful getting off, booms the earl.",
               "ambience": "tube"
             }
           ]
@@ -3563,18 +4088,42 @@
           "next": "9.6",
           "aftermath": [
             {
-              "text": "Your Grace, says Aurie. The Angel Islington? The earl blinks, and remembers."
+              "text": "Your Grace, says Aurie. The Angel Islington?",
+              "still": "nw-9.5-aurie",
+              "cast": [
+                "aurie",
+                "earl"
+              ]
             },
             {
-              "text": "He gives Door a scroll. The Angelus: the quick way to Islington. It works only once, and only for an opener."
+              "text": "The earl blinks, and remembers."
             },
             {
-              "text": "The train stops at BRITISH MUSEUM. There isn't a British Museum station, says Aurie. Then be very careful getting off, booms the earl.",
+              "text": "He gives Door a scroll. The Angelus, the quick way to Islington.",
+              "still": "nw-9.5-scroll",
+              "cast": [
+                "earl",
+                "door"
+              ]
+            },
+            {
+              "text": "It works only once, and only for an opener."
+            },
+            {
+              "text": "The train stops at BRITISH MUSEUM.",
               "still": "nw-9.5-station",
               "cast": [
                 "aurie",
                 "earl"
               ],
+              "ambience": "tube"
+            },
+            {
+              "text": "There isn't a British Museum station, says Aurie.",
+              "ambience": "tube"
+            },
+            {
+              "text": "Then be very careful getting off, booms the earl.",
               "ambience": "tube"
             }
           ]
@@ -3591,7 +4140,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "At Bank, Lear is bleeding: a blank-eyed mob forces money on him and kicks his coat to rags.",
+          "text": "At Bank, Lear is bleeding.",
           "still": "nw-9.6-lear",
           "cast": [
             "lear",
@@ -3599,10 +4148,28 @@
           ]
         },
         {
-          "text": "The marquis plays the counter-charm. The mob wanders off. Now you owe me, he tells Lear: one T'ang horse, from the museum."
+          "text": "A blank-eyed mob forces money on him, and kicks his coat to rags."
         },
         {
-          "text": "Old Bailey's roof, facing St Paul's. The marquis shows him a small figure of black glass: a boar.",
+          "text": "The marquis plays the counter-charm. The mob wanders off.",
+          "still": "nw-9.6-charm",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "Now you owe me, he tells Lear.",
+          "still": "nw-9.6-owe",
+          "cast": [
+            "marquis",
+            "lear"
+          ]
+        },
+        {
+          "text": "One T'ang horse, from the museum."
+        },
+        {
+          "text": "Old Bailey's roof, facing St Paul's.",
           "still": "nw-9.6-roof",
           "cast": [
             "oldbailey",
@@ -3611,10 +4178,40 @@
           "ambience": "rain"
         },
         {
-          "text": "The Great Beast of London, says Old Bailey: a butcher's animal that got into the Fleet Ditch, ate the sewers, and grew."
+          "text": "The marquis shows him a small figure of black glass. A boar.",
+          "ambience": "rain"
         },
         {
-          "text": "The marquis drops off the roof. Keep the box till this is over, he calls. The rats will tell you what to do."
+          "text": "The Great Beast of London, says Old Bailey."
+        },
+        {
+          "text": "A butcher's animal that got into the Fleet Ditch.",
+          "still": "nw-9.6-legend",
+          "cast": []
+        },
+        {
+          "text": "It ate the sewers, and it grew.",
+          "still": "nw-9.6-beast",
+          "cast": [
+            "beast"
+          ]
+        },
+        {
+          "text": "The marquis drops off the roof.",
+          "still": "nw-9.6-drop",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "Keep the box till this is over, he calls.",
+          "still": "nw-9.6-box",
+          "cast": [
+            "oldbailey"
+          ]
+        },
+        {
+          "text": "The rats will tell you what to do."
         }
       ],
       "next": "10.1",
@@ -3639,12 +4236,15 @@
           ]
         },
         {
-          "text": "Door crouches. Hello! A brown rat steps into the light. Door listens: I'm glad you aren't dead, too.",
+          "text": "Door crouches. A brown rat steps into the light.",
           "still": "nw-10.1-whiskers",
           "cast": [
             "door",
             "misswhiskers"
           ]
+        },
+        {
+          "text": "Hello! I'm glad you aren't dead, too."
         },
         {
           "text": "Miss Whiskers says if you've something to tell her, says Door, you can tell her yourself."
@@ -3665,7 +4265,15 @@
           "next": "10.2",
           "aftermath": [
             {
-              "text": "The rats don't blame her, Miss Whiskers says. Anaesthesia was taken by the night, as tribute. Sometimes they come back."
+              "text": "The rats don't blame her, Miss Whiskers says."
+            },
+            {
+              "text": "Anaesthesia was taken by the night, as tribute.",
+              "still": "nw-10.1-beads",
+              "cast": []
+            },
+            {
+              "text": "Sometimes they come back."
             }
           ]
         },
@@ -3692,7 +4300,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "A rusted iron door. Door lays her hand on it: my family are openers. It's our Talent. It crashes open on stairs going up.",
+          "text": "A rusted iron door. Door lays her hand on it.",
           "still": "nw-10.2-door",
           "cast": [
             "aurie",
@@ -3701,7 +4309,15 @@
           ]
         },
         {
-          "text": "At the foot of the stairs Hunter stops. I am your bodyguard in London Below, my lady. I cannot go with you Above.",
+          "text": "My family are openers. It's our Talent."
+        },
+        {
+          "text": "It crashes open, on stairs going up.",
+          "still": "nw-10.2-stairs",
+          "cast": []
+        },
+        {
+          "text": "At the foot of the stairs, Hunter stops.",
           "still": "nw-10.2-hunter",
           "cast": [
             "hunter",
@@ -3709,7 +4325,20 @@
           ]
         },
         {
-          "text": "For the first time, Hunter looks afraid. A curse, she admits at last, like an embarrassing illness."
+          "text": "I am your bodyguard in London Below, my lady."
+        },
+        {
+          "text": "I cannot go with you Above."
+        },
+        {
+          "text": "For the first time, Hunter looks afraid.",
+          "still": "nw-10.2-afraid",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "A curse, she admits at last. Like an embarrassing illness."
         }
       ],
       "choices": [
@@ -3720,7 +4349,11 @@
           "next": "10.3",
           "aftermath": [
             {
-              "text": "Hunter only shakes her head, and sits down on the bottom step."
+              "text": "Hunter only shakes her head, and sits down on the bottom step.",
+              "still": "nw-10.2-sit",
+              "cast": [
+                "hunter"
+              ]
             }
           ]
         },
@@ -3750,7 +4383,10 @@
           "next": "10.3",
           "aftermath": [
             {
-              "text": "Things, says Hunter. Bad things. She will not say another word."
+              "text": "Things, says Hunter. Bad things."
+            },
+            {
+              "text": "She will not say another word."
             }
           ]
         }
@@ -3782,15 +4418,25 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Close your eyes, says Door. Nothing to it. A breeze; the sound of a much bigger room."
+          "text": "Close your eyes, says Door. Nothing to it.",
+          "still": "nw-10.3-eyes",
+          "cast": [
+            "door"
+          ]
         },
         {
-          "text": "A storeroom of museum junk: Egyptian cats, broken urns, plaster saints. When people say nothing to it in films, Aurie says, something awful happens.",
+          "text": "A breeze. The sound of a much bigger room."
+        },
+        {
+          "text": "A storeroom of museum junk. Egyptian cats, broken urns, plaster saints.",
           "still": "nw-10.3-open",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "When people say nothing to it in films, Aurie says, something awful happens."
         },
         {
           "text": "Round a corner, on two plinths like exhibits: Mr Croup and Mr Vandemar, perfectly still.",
@@ -3803,12 +4449,18 @@
           ]
         },
         {
-          "text": "Croup steps down and thanks Mistress Mayhew most warmly for her earlier help, right in front of Door.",
+          "text": "Croup steps down, and thanks Mistress Mayhew most warmly.",
           "still": "nw-10.3-thanks",
           "cast": [
             "croup",
             "door"
           ],
+          "if": [
+            "TOLD_CV"
+          ]
+        },
+        {
+          "text": "For her earlier help. Right in front of Door.",
           "if": [
             "TOLD_CV"
           ]
@@ -3854,14 +4506,29 @@
           "next": "10.4",
           "aftermath": [
             {
-              "text": "Vandemar, pleased: all right. Thanks. Croup leans to Door alone: there's a traitor in your nest. A cuckoo. They run.",
+              "text": "Vandemar, pleased: all right. Thanks.",
+              "still": "nw-10.3-pleased",
+              "cast": [
+                "vandemar"
+              ]
+            },
+            {
+              "text": "Croup leans close to Door: there's a traitor in your nest.",
+              "still": "nw-10.3-cuckoo",
+              "cast": [
+                "croup",
+                "door"
+              ]
+            },
+            {
+              "text": "A cuckoo. They run.",
+              "clip": "nw-10.3-run-v",
               "cast": [
                 "aurie",
                 "door",
                 "croup",
                 "vandemar"
-              ],
-              "clip": "nw-10.3-run-v"
+              ]
             }
           ]
         },
@@ -3883,14 +4550,22 @@
           "next": "10.4",
           "aftermath": [
             {
-              "text": "Croup leans to Door alone: there's a traitor in your nest. A cuckoo. They run; behind them, cuckoo calls and a wolf's howl.",
+              "text": "Croup leans close to Door: there's a traitor in your nest.",
+              "still": "nw-10.3-cuckoo",
+              "cast": [
+                "croup",
+                "door"
+              ]
+            },
+            {
+              "text": "A cuckoo. They run.",
+              "clip": "nw-10.3-run-v",
               "cast": [
                 "aurie",
                 "door",
                 "croup",
                 "vandemar"
-              ],
-              "clip": "nw-10.3-run-v"
+              ]
             }
           ]
         }
@@ -3906,7 +4581,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "Out into Great Russell Street, running. Behind them a cuckoo calls, and something howls like a wolf.",
+          "text": "Out into Great Russell Street, running.",
           "still": "nw-10.4-street",
           "cast": [
             "aurie",
@@ -3914,7 +4589,10 @@
           ]
         },
         {
-          "text": "The side gate will not open for her. Door has gone grey: she has opened too many doors today.",
+          "text": "Behind them a cuckoo calls, and something howls like a wolf."
+        },
+        {
+          "text": "The side gate will not open for her.",
           "still": "nw-10.4-gate",
           "cast": [
             "door",
@@ -3922,12 +4600,18 @@
           ]
         },
         {
-          "text": "So they climb the museum steps among the furs and dinner jackets, and nobody sees them at all.",
+          "text": "Door has gone grey. She has opened too many doors today."
+        },
+        {
+          "text": "So they climb the museum steps among the furs and dinner jackets.",
           "still": "nw-10.4-steps",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "Nobody sees them at all."
         },
         {
           "text": "A traitor, says Aurie, on the steps. What did he mean, a cuckoo in your nest?"
@@ -3945,13 +4629,30 @@
           "next": "10.5",
           "aftermath": [
             {
-              "text": "Door shakes her head. My father trusted him. So do I."
+              "text": "Door shakes her head.",
+              "still": "nw-10.4-think",
+              "cast": [
+                "door"
+              ]
             },
             {
-              "text": "Across the road, Croup fumes. Scare her, he mutters. That we should be brought to this. Vandemar feeds the pigeons, then eats one.",
+              "text": "My father trusted him. So do I."
+            },
+            {
+              "text": "Across the road, Croup fumes. Scare her, he mutters.",
               "still": "nw-10.4-watch",
               "cast": [
                 "croup",
+                "vandemar"
+              ]
+            },
+            {
+              "text": "That we should be brought to this."
+            },
+            {
+              "text": "Vandemar feeds the pigeons. Then he eats one.",
+              "still": "nw-10.4-pigeon",
+              "cast": [
                 "vandemar"
               ]
             }
@@ -3968,13 +4669,30 @@
           "next": "10.5",
           "aftermath": [
             {
-              "text": "Door frowns. Hunter saved your life. Twice."
+              "text": "Door frowns.",
+              "still": "nw-10.4-think",
+              "cast": [
+                "door"
+              ]
             },
             {
-              "text": "Across the road, Croup fumes. Scare her, he mutters. That we should be brought to this. Vandemar feeds the pigeons, then eats one.",
+              "text": "Hunter saved your life. Twice."
+            },
+            {
+              "text": "Across the road, Croup fumes. Scare her, he mutters.",
               "still": "nw-10.4-watch",
               "cast": [
                 "croup",
+                "vandemar"
+              ]
+            },
+            {
+              "text": "That we should be brought to this."
+            },
+            {
+              "text": "Vandemar feeds the pigeons. Then he eats one.",
+              "still": "nw-10.4-pigeon",
+              "cast": [
                 "vandemar"
               ]
             }
@@ -3987,13 +4705,27 @@
           "next": "10.5",
           "aftermath": [
             {
-              "text": "Door nods, unconvinced. Maybe."
+              "text": "Door nods, unconvinced. Maybe.",
+              "still": "nw-10.4-think",
+              "cast": [
+                "door"
+              ]
             },
             {
-              "text": "Across the road, Croup fumes. Scare her, he mutters. That we should be brought to this. Vandemar feeds the pigeons, then eats one.",
+              "text": "Across the road, Croup fumes. Scare her, he mutters.",
               "still": "nw-10.4-watch",
               "cast": [
                 "croup",
+                "vandemar"
+              ]
+            },
+            {
+              "text": "That we should be brought to this."
+            },
+            {
+              "text": "Vandemar feeds the pigeons. Then he eats one.",
+              "still": "nw-10.4-pigeon",
+              "cast": [
                 "vandemar"
               ]
             }
@@ -4027,7 +4759,7 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "Door leads her through the dark Egyptian rooms, reading the scroll. The Angelus has an angel on it. That's all it says.",
+          "text": "Door leads her through the dark Egyptian rooms, reading the scroll.",
           "still": "nw-10.5-search",
           "cast": [
             "door",
@@ -4035,8 +4767,22 @@
           ]
         },
         {
-          "text": "A guard's torch sweeps straight across them, and on. London Above forgets us, Door says, unless we speak. But I saw you. Isn't that odd?",
+          "text": "The Angelus has an angel on it. That's all it says."
+        },
+        {
+          "text": "A guard's torch sweeps straight across them, and on.",
           "still": "nw-10.5-guard",
+          "cast": [
+            "door",
+            "aurie"
+          ]
+        },
+        {
+          "text": "London Above forgets us, Door says, unless we speak."
+        },
+        {
+          "text": "But I saw you. Isn't that odd?",
+          "still": "nw-10.5-odd",
           "cast": [
             "door",
             "aurie"
@@ -4051,11 +4797,38 @@
           ]
         },
         {
-          "text": "And Jessica, in green silk, running the whole night. That's her, Aurie says. Door looks a long time: she's very... clean."
+          "text": "And Jessica, in green silk, running the whole night.",
+          "still": "nw-10.5-jessfar",
+          "cast": [
+            "jessica"
+          ]
         },
         {
-          "text": "Jessica notices them across the room, and cannot think why they seem familiar. Journalists, her assistant guesses.",
+          "text": "That's her, Aurie says. That's Jessica."
+        },
+        {
+          "text": "Door looks for a long time.",
+          "still": "nw-10.5-doorlooks",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "She's very... clean."
+        },
+        {
+          "text": "Jessica notices them across the room.",
           "still": "nw-10.5-jessica",
+          "cast": [
+            "jessica"
+          ]
+        },
+        {
+          "text": "She cannot think why they seem familiar."
+        },
+        {
+          "text": "Journalists, her assistant guesses.",
+          "still": "nw-10.5-clarence",
           "cast": [
             "jessica"
           ]
@@ -4116,16 +4889,31 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "Mr Stockton arrives, enormous and late, and talks about the angel he loved when he was a poor boy.",
+          "text": "Mr Stockton arrives, enormous and late.",
           "still": "nw-10.6-stockton",
           "cast": [
             "stockton"
           ]
         },
         {
-          "text": "He pulls the rope. A cathedral door twice a man's height, carved with an angel in red, white and gold. Door: that's it!",
+          "text": "He talks about the angel he loved when he was a poor boy."
+        },
+        {
+          "text": "He pulls the rope. A cathedral door, twice a man's height.",
           "still": "nw-10.6-angelus",
           "cast": []
+        },
+        {
+          "text": "Carved with an angel in red, white and gold.",
+          "still": "nw-10.6-carving",
+          "cast": []
+        },
+        {
+          "text": "That's it! says Door.",
+          "still": "nw-10.6-itsit",
+          "cast": [
+            "door"
+          ]
         },
         {
           "text": "Guards grip Aurie's arms. Door, on the stage, screams into the microphone like a power drill.",
@@ -4138,12 +4926,18 @@
           ]
         },
         {
-          "text": "Nobody stops them. Door's hand on the carved door; it swings in, and light pours out like fireworks.",
+          "text": "Nobody stops them. Door lays her hand on the carved door.",
           "clip": "nw-10.6-light-v",
           "cast": [
             "aurie",
             "door"
           ],
+          "unless": [
+            "SECURITY"
+          ]
+        },
+        {
+          "text": "It swings in, and light pours out like fireworks.",
           "unless": [
             "SECURITY"
           ]
@@ -4162,12 +4956,20 @@
           "next": "11.1",
           "aftermath": [
             {
-              "text": "Wrong London. Door's hand on the carved door; light pours out like fireworks. They walk into it, and the room agrees it never happened.",
+              "text": "Wrong London, says Aurie, and tears free.",
               "cast": [
                 "aurie",
                 "door"
               ],
               "clip": "nw-10.6-light-v"
+            },
+            {
+              "text": "Door's hand on the carved door, and light pours out like fireworks."
+            },
+            {
+              "text": "They walk into it. The room agrees it never happened.",
+              "still": "nw-10.6-after",
+              "cast": []
             }
           ]
         },
@@ -4190,12 +4992,18 @@
           "next": "11.1",
           "aftermath": [
             {
-              "text": "Door will not go without her. The scream has frozen the room; Aurie pulls free and takes her hand, and they walk into the light.",
+              "text": "Door will not go without her.",
               "cast": [
                 "aurie",
                 "door"
               ],
               "clip": "nw-10.6-light-v"
+            },
+            {
+              "text": "The scream has frozen the room. Aurie pulls free, and takes her hand."
+            },
+            {
+              "text": "They walk into the light."
             }
           ]
         },
@@ -4233,7 +5041,7 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Dark and cold. In a vast rock hall candles flicker alight one by one, and someone walks toward them through them.",
+          "text": "Dark, and cold. A vast rock hall.",
           "still": "nw-11.1-arrive",
           "cast": [
             "aurie",
@@ -4242,10 +5050,23 @@
           ]
         },
         {
-          "text": "I am the Angel Islington. You are welcome here, Lady Door. And you, Aurie Mayhew."
+          "text": "Candles flicker alight, one by one."
         },
         {
-          "text": "It pours wine from Atlantis, glowing like sunlight on a swimming pool. The way you came works once for each traveller.",
+          "text": "Someone walks toward them through the candles."
+        },
+        {
+          "text": "I am the Angel Islington.",
+          "still": "nw-11.1-greet",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "You are welcome here, Lady Door. And you, Aurie Mayhew."
+        },
+        {
+          "text": "The angel pours wine from Atlantis. It glows like sunlight on a swimming pool.",
           "still": "nw-11.1-wine",
           "cast": [
             "islington",
@@ -4254,7 +5075,20 @@
           ]
         },
         {
-          "text": "Your father was a good man, Door, and my friend. Who had them killed? asks Door. The angel does not know."
+          "text": "The way you came works once for each traveller."
+        },
+        {
+          "text": "Your father was a good man, Door, and my friend."
+        },
+        {
+          "text": "Who had them killed? asks Door.",
+          "still": "nw-11.1-doorasks",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "The angel does not know."
         }
       ],
       "conversation": {
@@ -4286,15 +5120,25 @@
           "next": "11.2",
           "aftermath": [
             {
-              "text": "That can happen, says the angel. Aurie looks into eyes as old as stardust, and believes it."
+              "text": "That can happen, says the angel."
             },
             {
-              "text": "A black Beast statuette for Door, to bring her safely back. And a task: bring me the key the Black Friars keep.",
+              "text": "Aurie looks into eyes as old as stardust, and believes it.",
+              "still": "nw-11.1-eyes",
+              "cast": [
+                "islington"
+              ]
+            },
+            {
+              "text": "A black Beast statuette for Door, to bring her safely back.",
               "still": "nw-11.1-hall",
               "cast": [
                 "islington",
                 "door"
               ]
+            },
+            {
+              "text": "And a task. Bring me the key the Black Friars keep."
             }
           ]
         },
@@ -4316,12 +5160,15 @@
               "text": "The angel smiles. Then help her you shall."
             },
             {
-              "text": "A black Beast statuette for Door, to bring her safely back. And a task: bring me the key the Black Friars keep.",
+              "text": "A black Beast statuette for Door, to bring her safely back.",
               "still": "nw-11.1-hall",
               "cast": [
                 "islington",
                 "door"
               ]
+            },
+            {
+              "text": "And a task. Bring me the key the Black Friars keep."
             }
           ]
         },
@@ -4337,19 +5184,25 @@
           "next": "11.2",
           "aftermath": [
             {
-              "text": "London Below is the second city I have cared for, it says. The first sank beneath the waves.",
+              "text": "London Below is the second city I have cared for, it says.",
               "still": "nw-11.1-atlantis",
               "cast": [
                 "islington"
               ]
             },
             {
-              "text": "A black Beast statuette for Door, to bring her safely back. And a task: bring me the key the Black Friars keep.",
+              "text": "The first sank beneath the waves."
+            },
+            {
+              "text": "A black Beast statuette for Door, to bring her safely back.",
               "still": "nw-11.1-hall",
               "cast": [
                 "islington",
                 "door"
               ]
+            },
+            {
+              "text": "And a task. Bring me the key the Black Friars keep."
             }
           ]
         }
@@ -4365,7 +5218,7 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "Dawn. They wake beneath the Angelus, the party long over. Door turns the black statuette over: my father had one of these.",
+          "text": "Dawn. They wake beneath the Angelus, the party long over.",
           "still": "nw-11.2-wake",
           "cast": [
             "aurie",
@@ -4373,15 +5226,24 @@
           ]
         },
         {
-          "text": "The Black Friars? Aurie asks. People, says Door, and pockets it."
+          "text": "Door turns the black statuette over. My father had one of these."
         },
         {
-          "text": "Outside, the museum's stone steps run down to Great Russell Street, and the wine is still in them.",
+          "text": "The Black Friars? Aurie asks."
+        },
+        {
+          "text": "People, says Door, and pockets it."
+        },
+        {
+          "text": "Outside, the museum's stone steps run down to Great Russell Street.",
           "still": "nw-11.2-steps",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "The wine is still in them."
         }
       ],
       "choices": [
@@ -4396,7 +5258,15 @@
           "next": "11.3",
           "aftermath": [
             {
-              "text": "Aurie soft-shoes down the steps; Door giggles, joins in, dances better, and they tumble together at the bottom. Door pulls away first.",
+              "text": "Aurie soft-shoes down the steps. Door giggles, and joins in.",
+              "still": "nw-11.2-dance",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Door dances better. They tumble together at the bottom.",
               "still": "nw-11.2-tumble",
               "cast": [
                 "aurie",
@@ -4404,12 +5274,26 @@
               ]
             },
             {
-              "text": "Hunter is exactly where they left her, arms folded. You have been gone eight hours. Door giggles, and folds up asleep.",
+              "text": "Door pulls away first."
+            },
+            {
+              "text": "Hunter is exactly where they left her, arms folded.",
               "still": "nw-11.2-hunter",
               "cast": [
                 "hunter",
                 "door",
                 "aurie"
+              ]
+            },
+            {
+              "text": "You have been gone eight hours."
+            },
+            {
+              "text": "Door giggles, and folds up asleep.",
+              "still": "nw-11.2-asleep",
+              "cast": [
+                "hunter",
+                "door"
               ]
             }
           ]
@@ -4421,15 +5305,31 @@
           "next": "11.3",
           "aftermath": [
             {
-              "text": "Dignity lasts eleven steps."
+              "text": "Dignity lasts eleven steps.",
+              "still": "nw-11.2-dignity",
+              "cast": [
+                "aurie",
+                "door"
+              ]
             },
             {
-              "text": "Hunter is exactly where they left her, arms folded. You have been gone eight hours. Door giggles, and folds up asleep.",
+              "text": "Hunter is exactly where they left her, arms folded.",
               "still": "nw-11.2-hunter",
               "cast": [
                 "hunter",
                 "door",
                 "aurie"
+              ]
+            },
+            {
+              "text": "You have been gone eight hours."
+            },
+            {
+              "text": "Door giggles, and folds up asleep.",
+              "still": "nw-11.2-asleep",
+              "cast": [
+                "hunter",
+                "door"
               ]
             }
           ]
@@ -4446,11 +5346,17 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "The marquis walks into the gentlemen's cellar, sweeps the razor blades off a chair, sits, and waits. Hello, boys.",
+          "text": "The marquis walks into the gentlemen's cellar.",
           "still": "nw-11.3-enter",
           "cast": [
             "marquis"
           ]
+        },
+        {
+          "text": "He sweeps the razor blades off a chair, sits, and waits."
+        },
+        {
+          "text": "Hello, boys."
         },
         {
           "text": "He holds a hammer over a stolen T'ang horse. Three answers, or it's dust.",
@@ -4462,10 +5368,24 @@
           ]
         },
         {
-          "text": "Why not kill the girl? She's the only one who can open the door. Why does he protect her? Her father saved his life."
+          "text": "Why not kill the girl? She's the only one who can open the door.",
+          "still": "nw-11.3-croupasks",
+          "cast": [
+            "croup"
+          ]
         },
         {
-          "text": "And the Upworlder? Sentimentality, says the marquis, and wonders, as he says it, whether that is the whole truth."
+          "text": "Why does he protect her? Her father saved his life."
+        },
+        {
+          "text": "And the Upworlder? Sentimentality, says the marquis.",
+          "still": "nw-11.3-thinks",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "He wonders, as he says it, whether that is the whole truth."
         },
         {
           "text": "Croup takes the figurine, grins far too wide, and bites its head off.",
@@ -4476,10 +5396,15 @@
           ]
         },
         {
-          "text": "He promised an hour's start. After six minutes he sends Vandemar."
+          "text": "He promised an hour's start. After six minutes he sends Vandemar.",
+          "still": "nw-11.3-sends",
+          "cast": [
+            "croup",
+            "vandemar"
+          ]
         },
         {
-          "text": "Thirty-five minutes later, on tunnel steps past Marble Arch, Vandemar sits picking his nails. Is it an hour yet?",
+          "text": "Thirty-five minutes later, on tunnel steps past Marble Arch.",
           "still": "nw-11.3-marble-arch",
           "cast": [
             "marquis",
@@ -4487,7 +5412,15 @@
           ]
         },
         {
-          "text": "A knife hilt to the temple. They drag the marquis back down into the dark."
+          "text": "Vandemar sits picking his nails. Is it an hour yet?"
+        },
+        {
+          "text": "A knife hilt to the temple. They drag the marquis back down into the dark.",
+          "still": "nw-11.3-drag",
+          "cast": [
+            "vandemar",
+            "marquis"
+          ]
         }
       ],
       "next": "12.1",
@@ -7790,5 +8723,6 @@
     "A": "2026-10-25, owner, in chat",
     "B": "2026-10-25, owner, in chat",
     "C": "2026-10-25, owner, in chat"
-  }
+  },
+  "shortFrom": "C"
 }

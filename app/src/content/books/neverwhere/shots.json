@@ -3324,7 +3324,8 @@
       "staging": "Medium two-shot at eye level: Aurie left, three-quarter to camera, eyes wide; Door right, side-on, rolling up the scroll; the junk receding behind.",
       "kind": "still",
       "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "Door opens a way through the wall into the museum storeroom."
     },
     "nw-10.3-plinths": {
       "audited": true,
@@ -3755,6 +3756,1041 @@
       "kind": "still",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Mr Vandemar 2.05 m, about half a head taller than the marquis de Carabas. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.1-hunter": {
+      "kind": "still",
+      "scene": "7.1",
+      "cast": [
+        "hunter"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-02 line 2972",
+      "keyframe": "Inside Harrods among the first market stalls: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) glances sideways with a faint, amused half-smile.",
+      "staging": "Medium close-up at eye level: Hunter alone, centre, three-quarter to camera; market lights blurred behind.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.1-watch": {
+      "kind": "still",
+      "scene": "7.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-01 line 2929",
+      "keyframe": "Close-up: a woman's hand in the sleeve of her black cable-knit sweater, Aurie's, drops a stopped wristwatch into a litter bin; her face not seen; market lights blurred behind.",
+      "staging": "Close-up at waist height: the hand and watch centre over the bin; nothing else in focus.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.1-knight": {
+      "kind": "still",
+      "scene": "7.1",
+      "cast": [],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-02 line 2972",
+      "keyframe": "A market stall on a Harrods counter: an old knight in dented armour sells lost property, umbrellas and single gloves; beside him a woman sells dreams in glowing jars.",
+      "staging": "Medium shot at eye level: the knight left behind his stall, facing camera; the dream seller right, jars glowing.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.1-dentist": {
+      "kind": "still",
+      "scene": "7.1",
+      "cast": [],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-02 line 2972",
+      "keyframe": "A market stall: a dentist in a stained apron works an old hand-cranked drill in the open mouth of a customer in a chair, a crowd watching.",
+      "staging": "Medium shot at eye level, side-on: the dentist right, cranking; the customer left in the chair, head back.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.1-gone": {
+      "kind": "still",
+      "scene": "7.1",
+      "cast": [
+        "hunter"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-02 line 2972",
+      "keyframe": "Seen from behind, Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) walks away into the jostling market crowd and is swallowed by it.",
+      "staging": "Medium-wide from behind at eye level: Hunter centre, back to camera, walking away into the crowd.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.1-bead": {
+      "kind": "still",
+      "scene": "7.1",
+      "cast": [
+        "oldbailey"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-03 line 3102",
+      "keyframe": "Close on the open palm of Old Bailey (short and round, grey muttonchops, a coat covered entirely in feathers, ropes wound round him, spectacles on a string), a single clear quartz bead in it, his spectacled face bent over it.",
+      "staging": "Close-up at eye level: the palm and bead foreground centre; Old Bailey's face above, three-quarter, looking down.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Old Bailey 1.55 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.2-lamia": {
+      "kind": "still",
+      "scene": "7.2",
+      "cast": [
+        "lamia"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-05 line 3244",
+      "keyframe": "Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen) looks straight at the camera with a cold, lovely smile, the market lights behind her.",
+      "staging": "Medium close-up at eye level: Lamia alone, centre, facing the lens.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Lamia 1.68 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.2-empty": {
+      "kind": "still",
+      "scene": "7.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-05 line 3244",
+      "keyframe": "The market crowd where the sisters were: no sign of them now; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) stands looking for them.",
+      "staging": "Medium-wide from behind at eye level: Aurie centre foreground, back to camera; the crowd beyond, the sisters gone.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.3-late": {
+      "kind": "still",
+      "scene": "7.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-04 line 3163",
+      "keyframe": "Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) pushes into a dense ring of spectators at the edge of a sawdust ring.",
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, squeezing between spectators.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-7.3-tell": {
+      "kind": "still",
+      "scene": "7.3",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-06 line 3264",
+      "keyframe": "At the edge of the ring, sitting on a crate: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) talks quietly; facing her, Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) listens, her anger gone, eyes wet.",
+      "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; Door centre-right facing her and camera.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-whisper": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-07 line 3326",
+      "keyframe": "At the ringside: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) leans to whisper in the ear of Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), both watching the ring.",
+      "staging": "Medium two-shot from behind at eye level: Aurie left and Door right, backs to camera, heads together, the ring beyond.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-sneer": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "varney"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-07 line 3326",
+      "keyframe": "Varney (huge, shaven head, ruined teeth, patched car-seat jacket, tattoos, a belt of knives) sneers with his ruined teeth, chin up, contemptuous.",
+      "staging": "Medium close-up, slight low angle: Varney alone, centre, three-quarter to camera.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Varney 1.95 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-crowd": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-07 line 3326",
+      "keyframe": "The ring of spectators round the sawdust ring: faces turned toward the ring, whispering behind their hands, amazed.",
+      "staging": "Medium-wide at eye level: the crowd across the frame, faces turned right toward the ring.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-truce": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "hunter",
+        "varney"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-08 line 3398",
+      "keyframe": "In the sawdust ring: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) holds the crowbar loosely, standing over Varney (huge, shaven head, ruined teeth, patched car-seat jacket, tattoos, a belt of knives), who cowers.",
+      "staging": "Medium two-shot, slight high angle: Hunter left, standing, three-quarter to camera; Varney right, crouched, looking up at her.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m; Varney 1.95 m, about half a head taller than Hunter. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-hire": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "door",
+        "hunter"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "novel 5-09 line 3450",
+      "keyframe": "At the ringside: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), small, looks up at Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff), who looks down at her, serious.",
+      "staging": "Medium two-shot at eye level, side-on: Door left, in profile, looking up; Hunter right, in profile, looking down.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Door 1.52 m; Hunter 1.78 m, about one head taller than Door. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-alone": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 5-09 line 3450",
+      "keyframe": "A dark sewer tunnel, water rushing past: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) sits alone on the walkway, hunched, the lamp light of the others gone round a bend.",
+      "staging": "Wide shot from behind at eye level: Aurie small, centre, seated, back to camera; the dark tunnel beyond.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.3-fall": {
+      "kind": "still",
+      "scene": "8.3",
+      "cast": [
+        "croup",
+        "varney"
+      ],
+      "place": "spiral-stair",
+      "audited": true,
+      "source": "novel 5-10 line 3517",
+      "keyframe": "At the bottom of the spiral stair: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) drops from the stair above onto Varney (huge, shaven head, ruined teeth, patched car-seat jacket, tattoos, a belt of knives), a blur of black suit and orange hair.",
+      "staging": "Medium shot, low angle: Croup above centre, falling; Varney below, looking up, arms raised.",
+      "location": "The bottom of a disused Tube station's spiral staircase: metal railings, a sign warning of 259 steps, steel lift doors.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Varney 1.95 m, about one head taller than Mr Croup. Each step about 18 cm high; railings waist-high; the lift doors about 2.1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.3-door": {
+      "kind": "still",
+      "scene": "8.3",
+      "cast": [
+        "door"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 5-11 line 3575",
+      "keyframe": "In a dark sewer tunnel by lamp light: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), determined, chin up, eyes bright.",
+      "staging": "Medium close-up at eye level: Door alone, centre, facing camera.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.3-bow": {
+      "kind": "still",
+      "scene": "8.3",
+      "cast": [
+        "marquis",
+        "door"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 5-11 line 3575",
+      "keyframe": "In a dark sewer tunnel: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) gives Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) an elaborate bow.",
+      "staging": "Medium two-shot at eye level: the marquis left, bowing; Door right, side-on, watching him.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Door 1.52 m, about one and a half heads shorter than the marquis de Carabas. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.4-drain": {
+      "kind": "still",
+      "scene": "8.4",
+      "cast": [
+        "aurie"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 5-12 line 3623",
+      "keyframe": "A huge brick storm drain, water roaring through it: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) sits tiny on a narrow ledge above the torrent.",
+      "staging": "Wide shot from behind at eye level: Aurie small, left, on the ledge, back to camera; the roaring water centre.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.4-up": {
+      "kind": "still",
+      "scene": "8.4",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 5-12 line 3623",
+      "keyframe": "On the ledge above the storm drain: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) holds out her hand; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) takes it and gets up.",
+      "staging": "Medium two-shot at eye level: Door right, three-quarter to camera, hand out; Aurie left, seen from behind, rising.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.5-face": {
+      "kind": "still",
+      "scene": "8.5",
+      "cast": [
+        "islington"
+      ],
+      "place": "great-hall",
+      "audited": true,
+      "source": "novel 5-13 line 3660",
+      "keyframe": "the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth), eyes closed, water on her lips, candlelight on her face, serene.",
+      "staging": "Medium close-up at eye level: Islington alone, centre, facing camera.",
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.1-hunter": {
+      "kind": "still",
+      "scene": "9.1",
+      "cast": [
+        "hunter"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 6-01 line 3729",
+      "keyframe": "Walking through a tunnel by lamp light: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) glances sideways, quiet and serious.",
+      "staging": "Medium close-up at eye level: Hunter alone, three-quarter to camera.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.1-smile": {
+      "kind": "still",
+      "scene": "9.1",
+      "cast": [
+        "marquis"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 6-01 line 3729",
+      "keyframe": "the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) smiles a slow, sudden white grin.",
+      "staging": "Medium close-up at eye level: the marquis alone, centre, facing camera.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.1-coins": {
+      "kind": "still",
+      "scene": "9.1",
+      "cast": [],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 6-02 line 3784",
+      "keyframe": "Close on an old army coat spread on the tiled floor of a Tube passage, three coins lying on it.",
+      "staging": "Close-up, high angle: the coat and coins fill the frame.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.1-trade": {
+      "kind": "still",
+      "scene": "9.1",
+      "cast": [
+        "marquis",
+        "lear"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 6-02 line 3784",
+      "keyframe": "In a tiled Tube passage: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) talks to Lear (a very tall British Vietnamese busker, long forked black beard, ragged T-shirt, a battered saxophone), who listens, wary.",
+      "staging": "Medium two-shot at eye level, side-on: the marquis left, Lear right, facing each other.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Lear 1.93 m, about the same height as the marquis de Carabas. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.1-reel": {
+      "kind": "still",
+      "scene": "9.1",
+      "cast": [
+        "marquis"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 6-02 line 3784",
+      "keyframe": "In a tiled Tube passage: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) plays a pennywhistle; passers-by toss coins without slowing down.",
+      "staging": "Medium shot at eye level: the marquis centre, three-quarter to camera, playing; passers-by blurred left and right.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.2-hunter": {
+      "kind": "still",
+      "scene": "9.2",
+      "cast": [
+        "hunter"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 6-03 line 3860",
+      "keyframe": "On the Central Line platform: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) has gone utterly still, eyes on the platform edge, alert.",
+      "staging": "Medium close-up at eye level: Hunter alone, three-quarter to camera, eyes down and left.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.2-bleach": {
+      "kind": "still",
+      "scene": "9.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 6-03 line 3860",
+      "keyframe": "Close-up at platform level: an ankle in Aurie's ruined black jeans and a black sneaker, Aurie's, the denim bleached white where black smoke touched, purple welts on the skin; her face not seen.",
+      "staging": "Close-up at floor level: the ankle and jeans centre; the yellow platform line beyond.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.3-receiver": {
+      "kind": "still",
+      "scene": "9.3",
+      "cast": [
+        "croup"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "novel 6-04 line 3919",
+      "keyframe": "Close on the pale hand of Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) setting a Bakelite telephone receiver down very gently on its cradle.",
+      "staging": "Close-up at table height: the hand and telephone centre; Croup's face out of focus above.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.3-scare": {
+      "kind": "still",
+      "scene": "9.3",
+      "cast": [
+        "croup",
+        "vandemar"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "novel 6-04 line 3919",
+      "keyframe": "In the hospital cellar: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) grins up at Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings), who nods slowly.",
+      "staging": "Medium two-shot at eye level: Croup left, three-quarter to camera, grinning; Vandemar right, facing him.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-guards": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [],
+      "place": "earls-carriage",
+      "audited": true,
+      "source": "novel 7-01 line 4082",
+      "keyframe": "In the carriage court: elderly men-at-arms in knitted chain mail and tin hats, a great grey wolfhound at their feet, straw everywhere.",
+      "staging": "Medium shot at eye level: three men-at-arms across the frame, facing camera; the hound foreground.",
+      "location": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
+      "scale": "Scale: A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-subside": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [
+        "earl"
+      ],
+      "place": "earls-carriage",
+      "audited": true,
+      "source": "novel 7-05 line 4235",
+      "keyframe": "the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) sinks back onto his wooden throne, muttering into his beard.",
+      "staging": "Medium shot at eye level: the earl alone, centre, seated, three-quarter to camera.",
+      "location": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
+      "scale": "Scale: People and creatures: the earl 1.9 m. A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-off": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [
+        "marquis"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 7-05 line 4235",
+      "keyframe": "the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) steps off the train onto a platform, turning back with a bow toward the open carriage door.",
+      "staging": "Medium shot at eye level: the marquis centre on the platform, three-quarter to camera, bowing; the train door left.",
+      "newPlace": "He steps off onto a station platform.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-vending": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 7-06 line 4288",
+      "keyframe": "On a Tube platform: an elderly man-at-arms in knitted mail raps a chocolate vending machine with a mailed glove, his tin helmet held out underneath.",
+      "staging": "Medium shot at eye level, side-on: the man-at-arms left, the vending machine right.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-choc": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 7-06 line 4288",
+      "keyframe": "Close on a dented tin helmet filling with chocolate bars pouring from a vending machine slot.",
+      "staging": "Close-up at waist height: the helmet and the slot centre.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-peer": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [
+        "earl",
+        "aurie"
+      ],
+      "place": "earls-carriage",
+      "audited": true,
+      "source": "novel 7-04 line 4188",
+      "keyframe": "In the carriage court: the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) bends down, peering with his one eye at Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the sports bag on her shoulder, her long dark hair).",
+      "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; the earl centre-right, leaning down toward her.",
+      "location": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
+      "scale": "Scale: People and creatures: the earl 1.9 m, about one head taller than Aurie; Aurie 1.65 m. A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.5-shelf": {
+      "kind": "still",
+      "scene": "9.5",
+      "cast": [],
+      "place": "earls-library",
+      "audited": true,
+      "source": "novel 7-08 line 4398",
+      "keyframe": "Close on one library shelf of lost things: umbrellas, a set of dentures, a wooden leg, a garden gnome, single gloves, keys.",
+      "staging": "Medium close-up at eye level, square to the shelf.",
+      "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
+      "scale": "Scale: Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.5-mumble": {
+      "kind": "still",
+      "scene": "9.5",
+      "cast": [
+        "earl"
+      ],
+      "place": "earls-library",
+      "audited": true,
+      "source": "novel 7-08 line 4398",
+      "keyframe": "the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) gazes into the distance, remembering, mumbling into his beard.",
+      "staging": "Medium close-up at eye level: the earl alone, three-quarter to camera, eyes far away.",
+      "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
+      "scale": "Scale: People and creatures: the earl 1.9 m. Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.5-ask": {
+      "kind": "still",
+      "scene": "9.5",
+      "cast": [
+        "door",
+        "earl"
+      ],
+      "place": "earls-library",
+      "audited": true,
+      "source": "novel 7-09 line 4440",
+      "keyframe": "In the earl's library: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) looks steadily up at the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers), patient, her temper held.",
+      "staging": "Medium two-shot at eye level, side-on: Door left looking up; the earl right looking down.",
+      "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
+      "scale": "Scale: People and creatures: Door 1.52 m; the earl 1.9 m, about one and a half heads taller than Door. Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.5-aurie": {
+      "kind": "still",
+      "scene": "9.5",
+      "cast": [
+        "aurie",
+        "earl"
+      ],
+      "place": "earls-library",
+      "audited": true,
+      "source": "novel 7-09 line 4440",
+      "keyframe": "In the earl's library: over the shoulder of Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the sports bag on her shoulder, her long dark hair), the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) blinks down at her, remembering.",
+      "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; the earl centre-right, facing her.",
+      "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the earl 1.9 m, about one head taller than Aurie. Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.5-scroll": {
+      "kind": "still",
+      "scene": "9.5",
+      "cast": [
+        "earl",
+        "door"
+      ],
+      "place": "earls-library",
+      "audited": true,
+      "source": "novel 7-08 line 4398",
+      "keyframe": "In the earl's library: the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) hands a rolled parchment scroll to Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice).",
+      "staging": "Medium two-shot at eye level: the earl left, holding out the scroll; Door right, taking it.",
+      "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
+      "scale": "Scale: People and creatures: the earl 1.9 m; Door 1.52 m, about one and a half heads shorter than the earl. Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.6-charm": {
+      "kind": "still",
+      "scene": "9.6",
+      "cast": [
+        "marquis"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 7-07 line 4316",
+      "keyframe": "In a tiled Tube passage: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) plays a slow tune on a pennywhistle; blank-eyed people drift away from him.",
+      "staging": "Medium shot at eye level: the marquis centre, three-quarter to camera; people drifting away left and right.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.6-owe": {
+      "kind": "still",
+      "scene": "9.6",
+      "cast": [
+        "marquis",
+        "lear"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 7-07 line 4316",
+      "keyframe": "In a tiled Tube passage: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) crouches beside Lear (a very tall British Vietnamese busker, long forked black beard, ragged T-shirt, a battered saxophone), who sits bleeding against the wall, his coat in rags.",
+      "staging": "Medium two-shot at eye level: the marquis left, crouching, side-on; Lear right, seated against the wall, three-quarter to camera.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Lear 1.93 m, about the same height as the marquis de Carabas. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.6-legend": {
+      "kind": "still",
+      "scene": "9.6",
+      "cast": [],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 8-01 line 4543",
+      "keyframe": "A vision in sepia, like an old engraving: a young boar escaping from a Smithfield butcher's yard down into the black water of the Fleet Ditch, two hundred years ago.",
+      "staging": "Wide shot at eye level: the boar centre, plunging toward the water; the old buildings behind.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "As Old Bailey tells it: a vision of the Beast's beginning."
+    },
+    "nw-9.6-beast": {
+      "kind": "still",
+      "scene": "9.6",
+      "cast": [
+        "beast"
+      ],
+      "place": "labyrinth",
+      "audited": true,
+      "source": "novel 8-01 line 4543",
+      "keyframe": "In the dark of the sewers: the Great Beast of London (a colossal boar-like beast, about 3.2 m at the shoulder, bristling with broken spears and blades, tiny red eyes) stands in foul water, huge against the brick tunnel, only its outline and small red eyes catching the light.",
+      "staging": "Wide shot, low angle: the Beast centre, facing camera, filling the tunnel.",
+      "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
+      "scale": "Scale: People and creatures: the Great Beast of London 3.2 m (at the shoulder, about 6 m long). Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "The vision goes on: the Beast grown huge in the dark."
+    },
+    "nw-9.6-drop": {
+      "kind": "still",
+      "scene": "9.6",
+      "cast": [
+        "marquis"
+      ],
+      "place": "rooftops",
+      "audited": true,
+      "source": "novel 8-02 line 4597",
+      "keyframe": "the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) drops lightly off the edge of a slate roof to the next roof below, coat flaring, at dusk.",
+      "staging": "Medium-wide at eye level from the roof: the marquis right, mid-drop over the edge; the slates foreground.",
+      "location": "Old Bailey's rooftops: slate roofs and chimney stacks of old London at dusk, a tent of tarpaulin and rope, a small fire with a cooking pot, starlings and pigeons.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Chimney stacks about 2 m above the roof; the tent about 2 m high; the pot knee-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "Back on the roof."
+    },
+    "nw-9.6-box": {
+      "kind": "still",
+      "scene": "9.6",
+      "cast": [
+        "oldbailey"
+      ],
+      "place": "rooftops",
+      "audited": true,
+      "source": "novel 8-02 line 4597",
+      "keyframe": "On his rooftop at dusk: Old Bailey (short and round, grey muttonchops, a coat covered entirely in feathers, ropes wound round him, spectacles on a string) holds a small ornate silver box in both hands, looking at it unhappily.",
+      "staging": "Medium shot at eye level: Old Bailey alone, centre, three-quarter to camera, the box in his hands.",
+      "location": "Old Bailey's rooftops: slate roofs and chimney stacks of old London at dusk, a tent of tarpaulin and rope, a small fire with a cooking pot, starlings and pigeons.",
+      "scale": "Scale: People and creatures: Old Bailey 1.55 m. Chimney stacks about 2 m above the roof; the tent about 2 m high; the pot knee-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.1-beads": {
+      "kind": "still",
+      "scene": "10.1",
+      "cast": [],
+      "place": "nights-bridge",
+      "audited": true,
+      "source": "novel 8-03 line 4628",
+      "keyframe": "A dark stone bridge over nothing: a few clear quartz beads lie scattered on the stones, catching a faint light.",
+      "staging": "Close-up, high angle: the beads centre on the stones; darkness beyond.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.2-stairs": {
+      "kind": "still",
+      "scene": "10.2",
+      "cast": [],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 8-04 line 4663",
+      "keyframe": "A rusted iron door in a tiled wall stands open on a flight of old stone steps going up into darkness.",
+      "staging": "Medium shot at eye level, square to the door: the steps rising beyond it into the dark.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.2-afraid": {
+      "kind": "still",
+      "scene": "10.2",
+      "cast": [
+        "hunter"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 8-05 line 4675",
+      "keyframe": "At the foot of the stairs: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) looks up the steps, uneasy, biting her lip.",
+      "staging": "Medium close-up at eye level: Hunter alone, three-quarter to camera, eyes up and left.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.2-sit": {
+      "kind": "still",
+      "scene": "10.2",
+      "cast": [
+        "hunter"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 8-05 line 4675",
+      "keyframe": "Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) sits on the bottom step of the stone stairs, her staff across her knees, settling in to wait.",
+      "staging": "Medium shot at eye level: Hunter alone, centre, seated, facing camera.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.3-eyes": {
+      "kind": "still",
+      "scene": "10.3",
+      "cast": [
+        "door"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 8-06 line 4739",
+      "keyframe": "At the top of the stone stairs in the dark: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) smiles, one hand raised, about to open a way through a brick wall.",
+      "staging": "Medium close-up at eye level: Door alone, centre, facing camera, hand raised.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Door 1.52 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.3-pleased": {
+      "kind": "still",
+      "scene": "10.3",
+      "cast": [
+        "vandemar"
+      ],
+      "place": "museum-storeroom",
+      "audited": true,
+      "source": "novel 8-07 line 4765",
+      "keyframe": "On his plinth in the museum storeroom: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) looks almost pleased, a slow nod.",
+      "staging": "Medium shot, low angle: Vandemar alone, centre, on the plinth, facing camera.",
+      "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.3-cuckoo": {
+      "kind": "still",
+      "scene": "10.3",
+      "cast": [
+        "croup",
+        "door"
+      ],
+      "place": "museum-storeroom",
+      "audited": true,
+      "source": "novel 8-07 line 4765",
+      "keyframe": "In the museum storeroom: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) leans close to whisper in the ear of Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), who has gone very still.",
+      "staging": "Medium two-shot at eye level: Croup left, leaning in, side-on; Door right, three-quarter to camera, frozen.",
+      "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Door 1.52 m, about half a head shorter than Mr Croup. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.4-think": {
+      "kind": "still",
+      "scene": "10.4",
+      "cast": [
+        "door"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "novel 8-07 line 4765",
+      "keyframe": "On the museum steps at night: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), pale and tired, thinking hard.",
+      "staging": "Medium close-up at eye level: Door alone, three-quarter to camera; the lit columns blurred behind.",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.4-pigeon": {
+      "kind": "still",
+      "scene": "10.4",
+      "cast": [
+        "vandemar"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "novel 8-09 line 4901",
+      "keyframe": "Across the road from the museum at night: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) crouches among a flock of pigeons, one held in his big hand, looking at it thoughtfully.",
+      "staging": "Medium shot at eye level: Vandemar alone, centre, crouching, three-quarter to camera.",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-odd": {
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "door",
+        "aurie"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-02 line 5071",
+      "keyframe": "In a dark gallery among Greek statues: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) turns to look at Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the sports bag on her shoulder, her long dark hair), puzzled and curious.",
+      "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; Door centre-right, facing her.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Door 1.52 m, about half a head shorter than Aurie; Aurie 1.65 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-jessfar": {
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "jessica"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-01 line 4971",
+      "keyframe": "Across the crowded party room: Jessica (British Korean, long dark chestnut corkscrew curls piled up, an off-the-shoulder green silk dress) talks with a cluster of important guests, a clipboard under her arm, in command.",
+      "staging": "Wide shot at eye level across the room: Jessica centre, small, three-quarter to camera; guests round her.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-doorlooks": {
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "door"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-04 line 5134",
+      "keyframe": "At the edge of the party: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) gazes across the room, appraising, one eyebrow slightly raised.",
+      "staging": "Medium close-up at eye level: Door alone, three-quarter to camera, looking off right.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-clarence": {
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "jessica"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-05 line 5170",
+      "keyframe": "At the party: a young male assistant in a dark suit whispers to Jessica (British Korean, long dark chestnut corkscrew curls piled up, an off-the-shoulder green silk dress), who frowns at something across the room.",
+      "staging": "Medium two-shot at eye level: the assistant left, leaning in; Jessica right, three-quarter to camera.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.6-carving": {
+      "kind": "still",
+      "scene": "10.6",
+      "cast": [],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-07 line 5252",
+      "keyframe": "Close on the carved and painted angel on the medieval cathedral door: red, white and gold, blank staring medieval eyes, cracked old paint.",
+      "staging": "Close-up at eye level, square to the carving.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.6-itsit": {
+      "kind": "still",
+      "scene": "10.6",
+      "cast": [
+        "door"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-08 line 5314",
+      "keyframe": "In the party crowd: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) points at the stage, eyes blazing, already moving.",
+      "staging": "Medium shot at eye level: Door alone, centre, three-quarter to camera, pointing off right.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.6-after": {
+      "kind": "still",
+      "scene": "10.6",
+      "cast": [],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "novel 9-09 line 5338",
+      "keyframe": "The exhibition party a moment later: guests blinking at an ordinary closed carved door on the stage, glasses in hand, uncertain, as if they have forgotten something.",
+      "staging": "Medium-wide at eye level from the crowd: the stage and door centre; guests' backs and puzzled profiles foreground.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.1-greet": {
+      "kind": "still",
+      "scene": "11.1",
+      "cast": [
+        "islington"
+      ],
+      "place": "great-hall",
+      "audited": true,
+      "source": "novel 9-10 line 5375",
+      "keyframe": "Among the candles: the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) stands with both hands open in welcome, smiling gently.",
+      "staging": "Medium shot at eye level: Islington alone, centre, facing camera.",
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.1-doorasks": {
+      "kind": "still",
+      "scene": "11.1",
+      "cast": [
+        "door"
+      ],
+      "place": "great-hall",
+      "audited": true,
+      "source": "novel 10-02 line 5500",
+      "keyframe": "In the candlelit hall: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), intent, leaning forward, her jaw set.",
+      "staging": "Medium close-up at eye level: Door alone, three-quarter to camera.",
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: Door 1.52 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.1-eyes": {
+      "kind": "still",
+      "scene": "11.1",
+      "cast": [
+        "islington"
+      ],
+      "place": "great-hall",
+      "audited": true,
+      "source": "novel 10-03 line 5517",
+      "keyframe": "Extreme close-up of the pearl-grey eyes of the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth), candlelight in them, ancient and kind.",
+      "staging": "Extreme close-up at eye level: the eyes fill the frame.",
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.2-dance": {
+      "kind": "still",
+      "scene": "11.2",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "novel 10-06 line 5581",
+      "keyframe": "On the museum steps at dawn, seen from behind from the top step: Aurie, in her ruined sweater and jeans, and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) dance down the steps side by side, arms out.",
+      "staging": "Wide shot from behind at the top of the steps: Aurie left and Door right, backs to camera, dancing down.",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.2-asleep": {
+      "kind": "still",
+      "scene": "11.2",
+      "cast": [
+        "hunter",
+        "door"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "novel 10-10 line 5760",
+      "keyframe": "On the disused platform: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) catches Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) as she folds up asleep, and lifts her easily.",
+      "staging": "Medium two-shot at eye level: Hunter centre, three-quarter to camera, holding Door; Door asleep against her.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m; Door 1.52 m, about one head shorter than Hunter. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.2-dignity": {
+      "kind": "still",
+      "scene": "11.2",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "novel 10-06 line 5581",
+      "keyframe": "On the museum steps at dawn: Aurie, seen from behind in her ruined sweater and jeans, stumbles on a step; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) beside her doubles up laughing.",
+      "staging": "Medium-wide at eye level from below: Aurie left, seen from behind, stumbling; Door right, three-quarter to camera, laughing.",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.3-croupasks": {
+      "kind": "still",
+      "scene": "11.3",
+      "cast": [
+        "croup"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "novel 10-07 line 5611",
+      "keyframe": "Across a crate in the lantern-lit cellar: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) leans in, eyes fixed hungrily on something off-camera.",
+      "staging": "Medium close-up at eye level: Croup alone, three-quarter to camera.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.3-thinks": {
+      "kind": "still",
+      "scene": "11.3",
+      "cast": [
+        "marquis"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "novel 10-08 line 5705",
+      "keyframe": "In the lantern-lit cellar: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs), the hammer lowered, thoughtful, not quite sure of himself.",
+      "staging": "Medium close-up at eye level: the marquis alone, three-quarter to camera, eyes down.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.3-sends": {
+      "kind": "still",
+      "scene": "11.3",
+      "cast": [
+        "croup",
+        "vandemar"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "novel 10-09 line 5726",
+      "keyframe": "In the cellar: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) checks a pocket watch with china dust on his chin; Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) is already turning to go.",
+      "staging": "Medium two-shot at eye level: Croup left, looking at the watch; Vandemar right, turning away.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.3-drag": {
+      "kind": "still",
+      "scene": "11.3",
+      "cast": [
+        "vandemar",
+        "marquis"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "novel 10-11 line 5813",
+      "keyframe": "On tunnel steps: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) drags the unconscious the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) down into the dark by his coat collar.",
+      "staging": "Medium-wide at eye level: Vandemar left, side-on, pulling; the marquis limp behind him, face up.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m; the marquis de Carabas 1.88 m, about half a head shorter than Mr Vandemar. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

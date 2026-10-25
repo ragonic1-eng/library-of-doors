@@ -169,7 +169,7 @@ PL = {
    "The ceiling about 3 m; packing cases knee-high."),
 }
 import glob, re, shutil
-NEW_PLACES = {"museum-steps"}  # batch D, awaiting the owner (2026-10-25); batch C places approved (B, B)
+NEW_PLACES = set()  # owner approved museum-steps (B) 2026-10-25
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:
