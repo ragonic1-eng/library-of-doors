@@ -11,7 +11,8 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "app", "public", "clips", "sandman", "audio", "music")
+BOOK_ID = os.environ.get("BOOK_ID", "sandman")  # BOOK_ID=neverwhere writes another book's beds
+OUT = os.path.join(ROOT, "app", "public", "clips", BOOK_ID, "audio", "music")
 os.makedirs(OUT, exist_ok=True)
 
 # Track id -> prompt. Keep every prompt in one sonic family (dark orchestral, slow, mysterious) so cross-fades feel like one score.
@@ -43,6 +44,14 @@ TRACKS = {
     "keepers-son": "tender bittersweet film score, a simple childlike piano melody with soft solo cello and gentle warm strings, a lonely boy and a kind secret, slow, no drums",
     "forties": "gentle 1940s English piano ballad, soft romantic piano with muted strings, a quiet secret love in wartime, nostalgic and tender, slow, no drums",
     "lucifer": "dark elegant baroque menace, harpsichord and string quartet, slow minor key, sinister aristocratic grandeur, cinematic, no drums",
+    # Neverwhere (2026-10-25), same dark cinematic family: London Above, London Below and its people.
+    "london": "lonely modern London at night, sparse solo piano over soft rain-like pads and low strings, melancholy and isolated, cinematic, slow, no drums",
+    "below": "dark folk gothic underscore, hurdy-gurdy drone, low cello, distant church bells, a mysterious city under the city, cinematic, slow, no drums",
+    "gentlemen": "sinister Victorian music hall waltz, slightly out of tune piano and pizzicato strings, creepy playful menace, cinematic, slow 3/4 time",
+    "door": "tender wistful theme, celesta and solo violin over soft strings, a lost young woman's quiet hope, cinematic, slow, no drums",
+    "marquis": "sly swaggering dark baroque jazz, cello and harpsichord over a soft brushed snare, charming and dangerous, cinematic, slow",
+    "bridge": "dread drone, very low sustained strings and deep sub bass, faint distant whispering choir, total darkness, no melody, no drums",
+    "rats": "earthy ritual underscore, a slow frame drum heartbeat, low drone, firelight in a vast cavern, mysterious, cinematic, slow",
 }
 
 def parse():

@@ -3,7 +3,7 @@
 // with the exact picture or video under every line, so the story can be audited and jumped into by hand.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Beat, Book, Scene } from "@/lib/story/types";
-import { getShots, listAllBooks, type Shot } from "@/lib/story/load";
+import { getReady, getShots, listAllBooks, type Shot } from "@/lib/story/load";
 
 // SHA-256 of "lod-dev:" + the owner's code. The code itself is never stored in the game.
 const CODE_HASH = "c58a2f5553e69f751f1b3b8253968cac9fe7be06594b90c52962f9b497f7dac4";
@@ -187,7 +187,8 @@ function Roadmap({ book, columns, shots, onOpen }: { book: Book; columns: { titl
     const src = book.scenes[col.ids[0]]?.source?.split("novel ")[1] ?? "";
     const talks = col.ids.filter((id) => book.scenes[id].conversation).length;
     const dead = col.ids.filter((id) => book.scenes[id].retryFrom).length;
-    return { col, clips, stills, written, audited, cast, src, talks, dead };
+    const ready = col.ids.filter((id) => getReady(book.id)?.[id]?.ready).length;
+    return { col, clips, stills, written, audited, cast, src, talks, dead, ready };
   });
   const sum = (k: (r: (typeof rows)[number]) => number) => rows.reduce((a, r) => a + k(r), 0);
   // Book totals count each picture once: a shared clip (Death at every dead end) is made once.
@@ -204,7 +205,7 @@ function Roadmap({ book, columns, shots, onOpen }: { book: Book; columns: { titl
         <span>{sum((r) => r.dead)} dead ends</span>
       </p>
       <table className="dev-table">
-        <thead><tr><th>Chapter</th><th>Novel</th><th>Scenes</th><th>Stills</th><th>Videos</th><th>Prompts</th><th>Talk</th><th>Cast</th></tr></thead>
+        <thead><tr><th>Chapter</th><th>Novel</th><th>Scenes</th><th>Stills</th><th>Videos</th><th>Prompts</th><th>Talk</th><th>Playable</th><th>Cast</th></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.col.title + r.col.ids[0]}>
@@ -215,6 +216,7 @@ function Roadmap({ book, columns, shots, onOpen }: { book: Book; columns: { titl
               <td>{r.clips.length}</td>
               <td>{r.clips.length ? <span className={`dev-chip ${r.audited === r.clips.length ? "if" : r.written ? "" : "unless"}`}>{r.audited === r.clips.length ? "audited" : `${r.written}/${r.clips.length} written, ${r.audited} audited`}</span> : "none"}</td>
               <td>{r.talks || ""}</td>
+              <td><span className={`dev-chip ${r.ready === r.col.ids.length ? "if" : "unless"}`}>{r.ready}/{r.col.ids.length}</span></td>
               <td className="dev-dim-text">{r.cast.join(", ")}</td>
             </tr>
           ))}
@@ -414,7 +416,9 @@ function Board({ book, id, incoming, clipUrl, stillUrl, onOpen, onPlay, planning
           </p>
           <p className="dev-from">Comes from: {incoming.length ? incoming.map((f) => <GoTo key={f} to={f} book={book} onOpen={onOpen} />) : <em>nothing (start or orphan)</em>}</p>
         </div>
-        {onPlay ? <button className="primary dev-play" onClick={() => onPlay(id)}>▶ Play from here</button> : planning ? <a className="primary dev-play" href={`/play/${book.id}?from=${encodeURIComponent(id)}`}>▶ Test-play from here</a> : <a className="primary dev-play" href={`/play/${book.id}`}>Open this book</a>}
+        {onPlay ? <button className="primary dev-play" onClick={() => onPlay(id)}>▶ Play from here</button> : planning ? (getReady(book.id)?.[id]?.ready
+          ? <a className="primary dev-play" href={`/play/${book.id}?from=${encodeURIComponent(id)}`}>▶ Test-play from here</a>
+          : <details className="dev-shot"><summary><span className="dev-chip unless">not ready to play: {getReady(book.id)?.[id]?.missing?.length ?? "?"} missing</span></summary>{(getReady(book.id)?.[id]?.missing ?? []).map((m) => <p key={m} className="dev-dim-text">{m}</p>)}</details>) : <a className="primary dev-play" href={`/play/${book.id}`}>Open this book</a>}
       </div>
       <BeatList beats={sc.beats} start={null} clipUrl={clipUrl} stillUrl={stillUrl} planning={planning} shots={shots} />
       {sc.conversation && (

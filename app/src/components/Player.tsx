@@ -520,6 +520,13 @@ export default function Player({ book }: { book: Book }) {
     setLayers((ls) => [...ls.slice(-1), layer]);
   };
   const layerReady = (key: string) => setTimeout(() => setLayers((ls) => (ls[ls.length - 1]?.key === key ? ls.slice(-1) : ls)), 1000);
+  // A picture that fails to load (not made yet, or a network hiccup) never blanks the screen: the previous picture stays
+  // up. Only when there is nothing earlier to hold does the scene-title placeholder appear.
+  const pictureFailed = (key: string) => setLayers((ls) => {
+    if (ls[ls.length - 1]?.key !== key) return ls;
+    if (ls.length > 1) { topLayer.current = ls[ls.length - 2]; return ls.slice(0, -1); }
+    setMissing(key); return ls;
+  });
 
   // ---------- the timeline: beats played in order, words and voice together ----------
   const runRef = useRef(0); // bumping it cancels whatever timeline is running
@@ -1242,7 +1249,7 @@ export default function Player({ book }: { book: Book }) {
         {layers.map((l) => {
           const isTop = l === top;
           if (l.still) {
-            return <img key={l.key} className={`film still ${isTop ? "" : "prev"}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && setMissing(l.key)} />;
+            return <img key={l.key} className={`film still ${isTop ? "" : "prev"}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && pictureFailed(l.key)} />;
           }
           return (
             <video
@@ -1256,7 +1263,7 @@ export default function Player({ book }: { book: Book }) {
               preload="auto"
               onPlaying={() => isTop && layerReady(l.key)}
               onEnded={() => { markClipDone(l.key); setHeld(l.key); }}
-              onError={() => { markClipDone(l.key); if (isTop) setMissing(l.key); }}
+              onError={() => { markClipDone(l.key); if (isTop) pictureFailed(l.key); }}
             />
           );
         })}

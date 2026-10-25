@@ -13,11 +13,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("HF_HOME", os.path.join(ROOT, "tools", "models", "huggingface"))  # keep the 4.5 GB on D:
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-OUT = os.path.join(ROOT, "app", "public", "clips", "sandman", "audio", "ambience")
+BOOK_ID = os.environ.get("BOOK_ID", "sandman")  # BOOK_ID=neverwhere writes another book's beds
+OUT = os.path.join(ROOT, "app", "public", "clips", BOOK_ID, "audio", "ambience")
 SECONDS, XFADE = 10, 1.5
 
 # id: prompt. Concrete, steady sources; no events that would repeat noticeably in a loop.
 BEDS = {
+    # Neverwhere (2026-10-25)
+    "tube": "A London Underground station platform, a distant train rumbling in a tunnel, a crowd shuffling, a faint warm wind",
+    "tunnels": "Water dripping slowly in old brick tunnels underground, a low hollow wind, echoes, cold and empty",
+    "fires": "A vast underground hall, many small fires crackling, a low murmur of people, meat sizzling on spits",
+    "river": "A river at night against a stone embankment, water lapping, distant city traffic, a light wind",
+    "void": "Near silence in a vast empty darkness, a very faint low hollow wind, no other sound",
+    "office": "A quiet open plan office in the evening, air conditioning hum, a distant printer, muffled traffic outside",
     "dreaming": "Soft wind moving through a vast empty stone hall at night, very quiet, distant and calm",
     "rain": "Steady rain falling on a city street at night, rain on pavement and in gutters, distant traffic",
     "hell": "A huge fire roaring and crackling in a vast cave, a deep low rumble",

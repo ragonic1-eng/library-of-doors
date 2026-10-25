@@ -4,6 +4,7 @@ import sandmanCast from "@/content/characters/sandman.json";
 import neverwhere from "@/content/books/neverwhere/book.json";
 import neverwhereCast from "@/content/characters/neverwhere.json";
 import neverwhereShots from "@/content/books/neverwhere/shots.json";
+import neverwhereReady from "@/content/books/neverwhere/ready.json";
 
 // Adding a book = adding a folder under content/books and one line here.
 const books: Record<string, Book> = {
@@ -44,4 +45,13 @@ const shotLists: Record<string, Record<string, Shot>> = {
 /** The shot list of a book (empty when it has none). */
 export function getShots(bookId: string): Record<string, Shot> {
   return shotLists[bookId] ?? {};
+}
+
+/** Which scenes have every picture, loop, line and bed (scripts/ready-check.mjs). Books without a file count as ready. */
+export type Readiness = Record<string, { ready: boolean; missing?: string[] }>;
+const readyLists: Record<string, Readiness> = {
+  neverwhere: (neverwhereReady as unknown as { scenes: Readiness }).scenes,
+};
+export function getReady(bookId: string): Readiness | null {
+  return readyLists[bookId] ?? null;
 }
