@@ -3631,22 +3631,6 @@
       "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
-    "nw-11.2-steps": {
-      "audited": true,
-      "scene": "11.2",
-      "cast": [
-        "aurie",
-        "door"
-      ],
-      "place": "museum-steps",
-      "source": "novel 10-06 line 5581",
-      "keyframe": "The British Museum's great stone steps at dawn, empty, Great Russell Street quiet below: Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands, the black sports bag on her shoulder) soft-shoe dances down the steps like Fred Astaire, arms out, laughing; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) at the top giggles, hand over her mouth.",
-      "staging": "Wide shot from the foot of the steps, slight low angle: Aurie centre on the steps, dancing toward camera; Door at the top, background right.",
-      "kind": "still",
-      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "newPlace": "Out of the museum into the dawn."
-    },
     "nw-11.2-tumble": {
       "audited": true,
       "scene": "11.2",
@@ -4658,19 +4642,20 @@
       "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "nw-11.2-dance": {
-      "kind": "still",
+      "audited": true,
       "scene": "11.2",
       "cast": [
         "aurie",
         "door"
       ],
       "place": "museum-steps",
-      "audited": true,
       "source": "novel 10-06 line 5581",
-      "keyframe": "On the museum steps at dawn, seen from behind from the top step: Aurie, in her ruined sweater and jeans, and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) dance down the steps side by side, arms out. The camera is at the top of the steps behind them, the museum behind the camera; they dance down the wide stone steps toward Great Russell Street below.",
-      "staging": "Wide shot from behind at the top of the steps: Aurie left and Door right, backs to camera, dancing down.",
+      "keyframe": "The British Museum's great stone steps at dawn, empty, Great Russell Street quiet below: Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands, the black sports bag on her shoulder) soft-shoe dances down the steps like Fred Astaire, arms out, laughing; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) at the top giggles, hand over her mouth.",
+      "staging": "Wide shot from the foot of the steps, slight low angle: Aurie centre on the steps, dancing toward camera; Door at the top, background right.",
+      "kind": "still",
       "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "Out of the museum into the dawn."
     },
     "nw-11.2-asleep": {
       "kind": "still",
@@ -7487,8 +7472,8 @@
       "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
       "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
-    "nw-10.3-run": {
-      "kind": "still",
+    "nw-10.3-run-v": {
+      "kind": "clip",
       "scene": "10.3",
       "cast": [
         "aurie",
@@ -7503,7 +7488,9 @@
       "audited": true,
       "place": "museum-storeroom",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; Mr Croup 1.68 m, about the same height as Aurie; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium-wide at eye level: Croup left at the foot of a plinth, Vandemar posed on it; Door and Aurie right, by the door, about to run."
+      "staging": "Medium-wide at eye level: Croup left at the foot of a plinth, Vandemar posed on it; Door and Aurie right, by the door, about to run.",
+      "seconds": 5,
+      "motion": "Aurie turns her head away at once toward the door; Door bolts for it, hand in hand with Aurie, and it opens at her touch onto white light; the two run through, seen from behind, and are gone. Croup and Vandemar stay where they are, watching. One continuous shot, locked-off camera; no cut, no close-up."
     }
   }
 }

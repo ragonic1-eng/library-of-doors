@@ -5243,7 +5243,7 @@
                 "croup",
                 "vandemar"
               ],
-              "still": "nw-10.3-run"
+              "clip": "nw-10.3-run-v"
             }
           ]
         },
@@ -5280,7 +5280,7 @@
                 "croup",
                 "vandemar"
               ],
-              "still": "nw-10.3-run"
+              "clip": "nw-10.3-run-v"
             }
           ]
         }
@@ -5991,12 +5991,7 @@
           "text": "People, says Door, and pockets it."
         },
         {
-          "text": "Outside, the museum's stone steps run down to Great Russell Street.",
-          "still": "nw-11.2-steps",
-          "cast": [
-            "aurie",
-            "door"
-          ]
+          "text": "Outside, the museum's stone steps run down to Great Russell Street."
         },
         {
           "text": "The wine is still in them."
