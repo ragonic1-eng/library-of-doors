@@ -73,6 +73,7 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
           {trusted && <div><dt>Trusts you most</dt><dd>{nameOf(trusted)}</dd></div>}
           {feared && <div><dt>Fears you most</dt><dd>{nameOf(feared)}</dd></div>}
           {endings.length > 1 && <div><dt>Endings found</dt><dd>{found.length} of {endings.length}</dd></div>}
+          {book.feathers && Object.keys(book.feathers).length > 0 && <div><dt>Matthew&apos;s feathers</dt><dd>{(profile.feathers?.[book.id] ?? []).length} of {Object.keys(book.feathers).length}</dd></div>}
           <div><dt>Of the book you found</dt><dd>{Math.round((seen / total) * 100)}% <small>{seen} of {total} scenes</small></dd></div>
           {profile.relics.includes(book.relic) && <div><dt>Relic for the library</dt><dd>{RELICS[book.relic] ?? book.relic}</dd></div>}
         </dl>
@@ -114,6 +115,16 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
               <p>{reading.dream.nightmare}</p>
             </div>
           )}
+        </div>
+      )}
+
+      {reading?.below && (
+        <div className="reading-dream">
+          <p className="reading-label">Your name in London Below</p>
+          <h3>{reading.below.title}</h3>
+          {reading.below.talent && (<><p className="reading-label">Your Talent</p><p className="reading-realm">{reading.below.talent}</p></>)}
+          {reading.below.trade && (<><p className="reading-label">At the Floating Market, you would trade</p><p className="reading-realm">{reading.below.trade}</p></>)}
+          {reading.below.cameBack && (<><p className="reading-label">Who came back for you</p><p className="reading-realm">{reading.below.cameBack}</p></>)}
         </div>
       )}
 

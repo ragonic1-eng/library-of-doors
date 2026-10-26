@@ -118,6 +118,7 @@ export interface Book {
   status?: "planning"; // a branch skeleton: visible in the Developer menu, its door still locked on the title page
   signedOff?: Record<string, string>; // batch letter -> when and by whom it was signed off (plan rule 12: no narration before)
   dense?: string[]; // batches rebuilt to the Sandman's density: one short sentence per beat, a picture on most beats
+  feathers?: Record<string, [number, number]>; // Matthew the raven hidden in one still per chapter: still id -> his centre (0..1 of the picture's width, height)
 }
 
 export interface CharacterCard {
@@ -163,6 +164,7 @@ export interface Profile {
   checkpoints?: Record<string, Checkpoint>; // "<book>:<scene>" -> her state on arriving there, for dead ends that send her back
   syncCode?: string; // cloud save code, to continue on another phone
   readings?: Record<string, Reading>; // book id -> her Reading at the end of that book (kept when she plays again)
+  feathers?: Record<string, string[]>; // book id -> the stills where she found Matthew and kept his feather (kept when she plays again)
 }
 
 /** The personality report written at the end of a book from the choices she actually made. */
@@ -173,6 +175,7 @@ export interface Reading {
   dims: { name: string; low: string; high: string; score: number; because: string }[]; // score 0..100
   depth?: { strengths: string[]; shadow: string; fears: string; love: string };
   dream?: { title: string; realm: string; gifts: { to: string; dream: string }[]; nightmare: string }; // what she becomes in the book's own terms (Sandman: what kind of Dream she is)
+  below?: { title: string; talent: string; trade: string; cameBack: string }; // Neverwhere: her title, Talent, trade and who came back for her
   moments: string[]; // her own choices, word for word, that defined her
   letter: string; // a few lines from Lucienne
   found?: string[]; // ending scene ids she has reached in any playthrough of this book

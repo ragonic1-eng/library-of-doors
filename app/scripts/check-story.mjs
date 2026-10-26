@@ -263,6 +263,26 @@ for (const dir of readdirSync(BOOKS)) {
     for (const [sid, sc] of Object.entries(S)) if (/^\d/.test(sid) && earlier(sid, rv.at))
       for (const t of sceneText(sc)) if (re.test(t)) err(`${book.id} ${sid}: "${t.slice(0, 70)}…" reveals before ${rv.at} (${rv.why})`);
   }
+  // Matthew's feathers (owner, 2026-10-26): every chapter of a signed-off batch whose stills are all published hides
+  // the raven in one of them; each feather sits on a still that chapter shows, well inside the frame (phones crop the edges).
+  if (book.signedOff && book.status === "planning") {
+    const batchOf = (s) => "AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number(s.split(".")[0]) || 0, 23)];
+    const stillsOf = {};
+    for (const [sid, sc] of Object.entries(S)) for (const bt of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) if (bt.still) (stillsOf[sid.split(".")[0]] ??= new Set()).add(bt.still);
+    const featherCh = new Set();
+    for (const [still, at] of Object.entries(book.feathers ?? {})) {
+      const ch = Object.keys(stillsOf).find((c) => stillsOf[c].has(still));
+      if (!ch) { err(`${book.id} feather ${still}: no scene shows that still`); continue; }
+      featherCh.add(ch);
+      if (!Array.isArray(at) || at.some((v) => !(v >= 0.1 && v <= 0.9))) err(`${book.id} feather ${still}: Matthew at ${JSON.stringify(at)} is too near the edge (keep 0.1 to 0.9; screens crop)`);
+    }
+    for (const [ch, stills] of Object.entries(stillsOf)) {
+      if (!book.signedOff[batchOf(`${ch}.1`)] || featherCh.has(ch)) continue;
+      const ready = [...stills].every((s) => existsSync(join(media, "stills", `${s}.jpg`)));
+      if (ready) err(`${book.id} chapter ${ch}: no hidden raven (add one still to book.feathers)`);
+      else warn(`${book.id} chapter ${ch}: Matthew not hidden yet (its stills are not all made)`);
+    }
+  }
   if (notYet) warn(`${book.id}: still being built, ${notYet} pictures, recordings or sounds not made yet`);
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Beat, Book, Choice, DialogueReply, Fx, Profile, Scene } from "@/lib/story/types";
 import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, remember, route, saveProfile, visitedIn } from "@/lib/state/profile";
@@ -29,7 +29,15 @@ interface Layer {
   src: string; // the remote file, which names the picture
   key: string;
   still: boolean;
+  shot?: string; // the still's id (Matthew's feathers are keyed by it)
   poster?: string; // a clip's first frame, shown at once while the video loads
+}
+
+/** Where a point of a still (0..1 of its width and height) sits on the stage: stills fill it like object-fit: cover,
+ *  object-position center 40%, inside the hand-held frame that overhangs the screen by 2.5% on every side. */
+function featherSpot(fx: number, fy: number, w: number, h: number) {
+  const W = w * 1.05, H = h * 1.05, iw = 1376, ih = 768, k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+  return { left: (W - dw) * 0.5 + fx * dw, top: (H - dh) * 0.4 + fy * dh };
 }
 
 interface Segment {
@@ -265,6 +273,16 @@ export default function Player({ book }: { book: Book }) {
     setRipple(text);
     setTimeout(() => setRipple((r) => (r === text ? null : r)), 4500);
   }, []);
+
+  // Matthew's feathers (owner, 2026-10-26): Lucienne's raven hides in one picture per chapter; a tap keeps his feather.
+  const keepFeather = (shot: string) => {
+    const p = profileRef.current;
+    if (!p) return;
+    const found = [...new Set([...(p.feathers?.[book.id] ?? []), shot])];
+    commit({ ...p, feathers: { ...(p.feathers ?? {}), [book.id]: found } });
+    const all = Object.keys(book.feathers ?? {}).length;
+    showRipple(found.length >= all ? `A black feather drifts down. That's all of them: ${all} of ${all}. Matthew looks very pleased with himself.` : `A black feather drifts down. Matthew was here. ${found.length} of ${all}.`);
+  };
 
   // ---------- pause ----------
   const pausedRef = useRef(false);
@@ -512,7 +530,7 @@ export default function Player({ book }: { book: Book }) {
     if (b.ambience) setBeatAmb(b.ambience);
     const src = b.clip ? clipUrl(b.clip) : b.still ? stillUrl(b.still) : null;
     if (!src || topLayer.current?.src === src) return; // nothing new, or already on screen: keep holding it
-    const layer: Layer = { url: cachedUrl(src), src, key: `${src}#${++layerSeq.current}`, still: !!b.still, poster: b.clip ? cachedUrl(posterUrl(b.clip)) : undefined };
+    const layer: Layer = { url: cachedUrl(src), src, key: `${src}#${++layerSeq.current}`, still: !!b.still, shot: b.still, poster: b.clip ? cachedUrl(posterUrl(b.clip)) : undefined };
     topLayer.current = layer;
     clipDone.current.waiters.splice(0).forEach((w) => w());
     clipDone.current = { key: layer.key, done: layer.still, waiters: [] };
@@ -889,7 +907,7 @@ export default function Player({ book }: { book: Book }) {
   }
   function playAgain() {
     const p = profileRef.current;
-    commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings });
+    commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers });
     jump(book.start);
   }
   /** A dead end: back to an earlier scene with her state as it was when she first arrived there. */
@@ -1219,7 +1237,7 @@ export default function Player({ book }: { book: Book }) {
               <button className="gate-cta" onClick={() => begin()}>Continue · {chapterTitle}</button>
               <div className="gate-links">
                 <button className="ghost" onClick={() => begin(chapterOf(sceneId))}>Restart this chapter</button>
-                <button className="ghost" onClick={() => { const p = profileRef.current; commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings }); setSceneId(book.start); begin(book.start); }}>Start from the beginning</button>
+                <button className="ghost" onClick={() => { const p = profileRef.current; commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers }); setSceneId(book.start); begin(book.start); }}>Start from the beginning</button>
               </div>
             </>
           ) : (
@@ -1249,7 +1267,18 @@ export default function Player({ book }: { book: Book }) {
         {layers.map((l) => {
           const isTop = l === top;
           if (l.still) {
-            return <img key={l.key} className={`film still ${isTop ? "" : "prev"}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && pictureFailed(l.key)} />;
+            const at = isTop && l.shot ? book.feathers?.[l.shot] : undefined;
+            const spot = at && !(profile.feathers?.[book.id] ?? []).includes(l.shot!) ? featherSpot(at[0], at[1], vp.w, vp.h) : null;
+            return (
+              <Fragment key={l.key}>
+                <img className={`film still ${isTop ? "" : "prev"}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && pictureFailed(l.key)} />
+                {spot && (
+                  <div className="feather-layer">
+                    <button className="feather-spot" style={{ left: spot.left, top: spot.top }} aria-label="A raven" onClick={() => keepFeather(l.shot!)} />
+                  </div>
+                )}
+              </Fragment>
+            );
           }
           return (
             <video
@@ -1478,6 +1507,9 @@ export default function Player({ book }: { book: Book }) {
                   <p className="menu-where">
                     {savedBook.done >= savedBook.all ? "The whole book is saved on this phone" : `Saving the book on this phone… ${Math.round((savedBook.done / savedBook.all) * 100)}%`}
                   </p>
+                )}
+                {book.feathers && Object.keys(book.feathers).length > 0 && (
+                  <p className="menu-where">Matthew&apos;s feathers: {(profile.feathers?.[book.id] ?? []).length} of {Object.keys(book.feathers).length}</p>
                 )}
                 <button className="primary" onClick={closeMenu}>Resume</button>
                 {undoRef.current && <button onClick={() => { const undo = undoRef.current; closeMenu(); undo?.(); }}>Undo my last choice</button>}

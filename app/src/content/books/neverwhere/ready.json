@@ -2,255 +2,490 @@
   "_about": "Written by scripts/ready-check.mjs: which scenes have every picture, loop, line and bed. Test-play is offered only for ready scenes.",
   "scenes": {
     "0.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-0.1-newdoor"
+      ]
     },
     "0.2": {
       "ready": true
     },
     "0.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-0.3-palm"
+      ]
     },
     "1.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-1.1-knee"
+      ]
     },
     "1.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-1.2-gary",
+        "picture nw-1.2-keys",
+        "picture nw-1.2-plea",
+        "picture nw-1.2-ultimatum",
+        "picture nw-1.2-touch",
+        "picture nw-1.2-dial"
+      ]
     },
     "1.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-1.3-carry"
+      ]
     },
     "2.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-2.1-claw"
+      ]
     },
     "2.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-2.2-poster",
+        "picture nw-2.2-croup",
+        "picture nw-2.2-tape",
+        "picture nw-2.2-jessphone",
+        "picture nw-2.2-receiver"
+      ]
     },
     "2.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-2.3-note"
+      ]
     },
     "3.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-3.1-note",
+        "picture nw-3.1-turn"
+      ]
     },
     "3.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-3.2-rules",
+        "picture nw-3.2-fingers",
+        "picture nw-3.2-box"
+      ]
     },
     "3.3": {
       "ready": true
     },
     "4.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-4.1-coins",
+        "picture nw-4.1-nobody",
+        "picture nw-4.1-sylvia",
+        "picture nw-4.1-doors"
+      ]
     },
     "4.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-4.2-things",
+        "picture nw-4.2-shrug",
+        "picture nw-4.2-sink"
+      ]
     },
     "4.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-4.3-vandemar",
+        "picture nw-4.3-door"
+      ]
     },
     "4.4": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-4.4-dress",
+        "picture nw-4.4-runs"
+      ]
     },
     "4.5": {
       "ready": true
     },
     "5.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-5.1-thinks"
+      ]
     },
     "5.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "narration \"An Upworlder, in the rat-speakers' hall.\"",
+        "picture nw-5.2-bag",
+        "picture nw-5.2-wink"
+      ]
     },
     "5.3": {
       "ready": true
     },
     "5.4": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-5.4-hands",
+        "picture nw-5.4-portico"
+      ]
     },
     "6.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-6.1-badge",
+        "picture nw-6.1-bridge",
+        "picture nw-6.1-turnaway"
+      ]
     },
     "6.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-6.2-hiss",
+        "narration \"She falls in beside Aurie and the girl, \"",
+        "narration \"Not Knightsbridge. Night's Bridge.\"",
+        "picture nw-6.2-dark",
+        "picture nw-6.2-vision",
+        "picture nw-6.2-beast",
+        "narration \"She grips the small hand until her own h\"",
+        "narration \"She lets go, just for a second, to shiel\"",
+        "narration \"She calls the girl's name. The dark swal\""
+      ]
     },
     "6.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "video nw-6.3-gone-v",
+        "narration \"The small hand slips out of hers, into t\"",
+        "narration \"Anaesthesia is gone.\"",
+        "narration \"She picks up one bead, and keeps it.\"",
+        "narration \"The woman in leather walks her the rest \"",
+        "narration \"She walks on, and does not look back.\""
+      ]
     },
     "6.4": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-6.4-alone"
+      ]
     },
     "7.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-7.1-hunter",
+        "narration \"The Floating Market. Tonight, it is here\"",
+        "picture nw-7.1-watch",
+        "picture nw-7.1-knight",
+        "picture nw-7.1-dentist",
+        "picture nw-7.1-gone",
+        "picture nw-7.1-bead"
+      ]
     },
     "7.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-7.2-lamia",
+        "picture nw-7.2-empty"
+      ]
     },
     "7.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-7.3-late",
+        "narration \"Aurie pushes through the crowd to the ri\"",
+        "picture nw-7.3-tell"
+      ]
     },
     "8.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-8.1-whisper",
+        "picture nw-8.1-sneer",
+        "picture nw-8.1-crowd",
+        "picture nw-8.1-truce",
+        "picture nw-8.1-hire",
+        "narration \"London Below, he calls it. The city unde\"",
+        "picture nw-8.1-alone"
+      ]
     },
     "8.2": {
       "ready": true
     },
     "8.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "narration \"You told the Lady Door you were the best\"",
+        "picture nw-8.3-fall",
+        "picture nw-8.3-door",
+        "picture nw-8.3-bow"
+      ]
     },
     "8.4": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-8.4-drain",
+        "narration \"They are looking for Islington.\"",
+        "narration \"Her father's last words: go to Islington\"",
+        "picture nw-8.4-up",
+        "narration \"They are looking for Islington, Door say\""
+      ]
     },
     "8.5": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-8.5-face"
+      ]
     },
     "9.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-9.1-hunter",
+        "narration \"In the passage at Bank, a very tall busk\"",
+        "picture nw-9.1-coins",
+        "picture nw-9.1-trade",
+        "picture nw-9.1-reel",
+        "picture nw-9.1-smile"
+      ]
     },
     "9.2": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-9.2-hunter",
+        "picture nw-9.2-bleach"
+      ]
     },
     "9.3": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-9.3-receiver",
+        "picture nw-9.3-scare"
+      ]
     },
     "9.4": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "narration \"Inside: straw, chickens, a log fire, a w\"",
+        "picture nw-9.4-guards",
+        "narration \"A jester called Tooley leads in a huge o\"",
+        "picture nw-9.4-subside",
+        "narration \"But the earl will not ride with him, wha\"",
+        "picture nw-9.4-off",
+        "picture nw-9.4-vending",
+        "picture nw-9.4-choc",
+        "picture nw-9.4-peer"
+      ]
     },
     "9.5": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-9.5-shelf",
+        "picture nw-9.5-mumble",
+        "narration \"Pretty thing. Stay with me, and keep an \"",
+        "picture nw-9.5-ask",
+        "picture nw-9.5-scroll",
+        "narration \"The Angelus is in the British Museum, th\"",
+        "picture nw-9.5-aurie"
+      ]
     },
     "9.6": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "picture nw-9.6-charm",
+        "picture nw-9.6-owe",
+        "picture nw-9.6-legend",
+        "picture nw-9.6-beast",
+        "narration \"It is the beast in Aurie's dreams.\"",
+        "picture nw-9.6-drop",
+        "picture nw-9.6-box"
+      ]
     },
     "10.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-10.1-station",
-        "narration \"A sealed station, 1930s posters for malt\"",
-        "narration \"The rats don't blame her, Miss Whiskers \""
+        "picture nw-10.1-whiskers",
+        "narration \"Door crouches. A brown rat, Miss Whisker\"",
+        "picture nw-10.1-beads"
       ]
     },
     "10.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-10.2-door",
+        "picture nw-10.2-stairs",
         "picture nw-10.2-hunter",
-        "narration \"At the foot of the stairs Hunter stops. \""
+        "picture nw-10.2-afraid",
+        "picture nw-10.2-sit",
+        "talking loop hunter-10.2"
       ]
     },
     "10.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-10.3-eyes",
+        "picture nw-10.3-open",
         "picture nw-10.3-plinths",
-        "narration \"In a storeroom of priceless junk, two fi\"",
         "picture nw-10.3-thanks",
-        "narration \"Croup thanks Mistress Mayhew for her hel\"",
+        "picture nw-10.3-pleased",
+        "picture nw-10.3-cuckoo",
         "video nw-10.3-run-v",
-        "narration \"Vandemar, pleased: all right. Thanks. Cr\"",
-        "narration \"Croup leans to Door alone: there's a tra\"",
         "talking loop croup-vandemar-10.3"
       ]
     },
     "10.4": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-10.4-street",
+        "picture nw-10.4-gate",
         "picture nw-10.4-steps",
-        "narration \"Great Russell Street at night. The side \""
+        "narration \"Door looks at Aurie a long moment before\"",
+        "picture nw-10.4-think",
+        "picture nw-10.4-watch",
+        "picture nw-10.4-pigeon",
+        "narration \"Hunter has kept us alive.\"",
+        "talking loop door-10.4"
       ]
     },
     "10.5": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-10.5-search",
+        "picture nw-10.5-guard",
+        "picture nw-10.5-odd",
         "picture nw-10.5-gallery",
-        "narration \"The exhibition launch: a string quartet,\"",
+        "picture nw-10.5-jessfar",
+        "picture nw-10.5-doorlooks",
+        "picture nw-10.5-jessica",
+        "picture nw-10.5-clarence",
+        "picture nw-10.5-security",
         "talking loop jessica-10.5"
       ]
     },
     "10.6": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-10.6-stockton",
         "picture nw-10.6-angelus",
-        "narration \"Stockton pulls the rope. The curtain par\"",
+        "picture nw-10.6-carving",
+        "picture nw-10.6-itsit",
         "picture nw-10.6-guards",
-        "narration \"Guards grip Aurie. Door screams into the\"",
         "video nw-10.6-light-v",
-        "narration \"Nobody stops them. Door's hand on the ca\"",
-        "narration \"Wrong London. Door's hand on the carved \"",
-        "narration \"Door will not go without her. The scream\"",
-        "narration \"The door swings in on light like firewor\""
+        "picture nw-10.6-after"
       ]
     },
     "11.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-11.1-arrive",
+        "picture nw-11.1-greet",
         "picture nw-11.1-wine",
-        "narration \"The rock hall again, candles lighting th\"",
+        "picture nw-11.1-doorasks",
+        "picture nw-11.1-eyes",
         "picture nw-11.1-hall",
-        "narration \"That can happen.\"",
-        "narration \"She gives Door a black Beast statuette t\"",
         "picture nw-11.1-atlantis",
-        "narration \"She tells of the waves, and of a first c\"",
         "talking loop islington-11.1"
       ]
     },
     "11.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-11.2-wake",
         "picture nw-11.2-steps",
-        "narration \"Dawn. They wake on the gallery floor ben\"",
+        "picture nw-11.2-dance",
         "picture nw-11.2-tumble",
-        "narration \"Aurie soft-shoes down the steps; Door gi\"",
-        "narration \"Dignity lasts eleven steps. Hunter, at t\""
+        "picture nw-11.2-hunter",
+        "narration \"Back down through the iron door, Hunter \"",
+        "picture nw-11.2-asleep",
+        "picture nw-11.2-dignity"
       ]
     },
     "11.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-11.3-enter",
         "picture nw-11.3-hammer",
-        "narration \"In a cellar of drips and rustling maggot\"",
-        "narration \"Croup asks why the Upworlder travels wit\"",
+        "picture nw-11.3-croupasks",
+        "picture nw-11.3-thinks",
         "video nw-11.3-figurine-v",
-        "narration \"Croup takes the figurine, grins far too \"",
+        "picture nw-11.3-sends",
         "picture nw-11.3-marble-arch",
-        "narration \"Thirty-five minutes later, on tunnel ste\""
+        "picture nw-11.3-drag"
       ]
     },
     "12.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-12.1-dreams",
-        "narration \"Three dreams: Hunter dancing with the Gr\"",
-        "picture nw-12.1-stable",
-        "narration \"A bucket of cold water in the face. Stra\"",
+        "picture nw-12.1-weasel",
+        "narration \"They sleep where they fall. Hunter sleep\"",
+        "narration \"Beneath Bangkok, she circles the Great W\"",
+        "picture nw-12.1-padlock",
+        "narration \"Door dreams of her father, teaching her \"",
+        "narration \"All things want to open, he tells her.\"",
+        "narration \"In the dream she wonders who hid his jou\"",
+        "picture nw-12.1-beast",
+        "narration \"Aurie dreams the Beast again. Bigger now\"",
+        "narration \"Before dawn, Hunter carries them both so\"",
+        "picture nw-12.1-bucket",
+        "narration \"Cold water in the face.\"",
+        "narration \"A stable, and straw.\"",
+        "narration \"Her head is splitting.\"",
+        "picture nw-12.1-mark",
+        "narration \"On the wall, an S like a snake, ringed b\"",
+        "picture nw-12.1-white",
+        "narration \"Door has gone white. Serpentine, she whi\"",
+        "narration \"Of the Seven Sisters.\"",
+        "picture nw-12.1-hunter",
+        "narration \"Hunter served her once, long ago.\"",
         "picture nw-12.1-breakfast",
-        "narration \"Breakfast on a twelve-foot Tube platform\"",
-        "picture nw-12.1-box",
-        "narration \"On Old Bailey's roof the silver box begi\"",
-        "narration \"Eat your breakfast.\""
+        "narration \"Breakfast on a narrow platform. Trains r\"",
+        "picture nw-12.1-serpentine",
+        "narration \"Serpentine towers over them, in a corset\"",
+        "picture nw-12.1-dead",
+        "narration \"How is your father? He's dead.\"",
+        "narration \"Serpentine shrugs.\"",
+        "narration \"He wanted London Below united. A fool's \"",
+        "picture nw-12.1-wine",
+        "narration \"She nods at Aurie. Your hero can't hold \"",
+        "picture nw-12.1-hero",
+        "narration \"She's not my hero, says Door. I'm afraid\"",
+        "picture nw-12.1-spear",
+        "narration \"Then, to Hunter, over the herrings: you'\"",
+        "narration \"What spear? Aurie asks.\"",
+        "narration \"Hunter goes back to her herrings. Eat yo\"",
+        "picture nw-12.1-hands",
+        "narration \"Under the table, Aurie takes Door's hand\"",
+        "narration \"Door's fingers are ice. She does not let\"",
+        "narration \"Aurie eats. The herring is very good.\"",
+        "narration \"Nobody says anything else about spears.\""
       ]
     },
     "12.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-12.2-fog",
-        "narration \"Along a slippery bank and past a black l\"",
+        "video nw-12.2-box",
+        "narration \"On a roof far above, Old Bailey's silver\"",
+        "narration \"He's in trouble, says Old Bailey. It's t\"",
+        "picture nw-12.2-broken",
+        "narration \"In the hospital cellar, the marquis lies\"",
+        "picture nw-12.2-vandemar",
+        "narration \"I think I broke him, says Vandemar.\"",
+        "narration \"Be more careful with your toys, says Cro\"",
+        "picture nw-12.2-river",
+        "narration \"Which way to the Black Friars? The river\"",
+        "picture nw-12.2-lake",
+        "narration \"Along a slippery bank, past a black lake\"",
+        "narration \"The blind white alligator king under New\"",
+        "narration \"The bear under Berlin. It whispered as i\"",
+        "picture nw-12.2-mist",
+        "narration \"The black tiger under Calcutta. White sh\"",
+        "narration \"Aurie says nothing. The water laps at th\"",
         "narration \"She stops talking for a mile.\"",
         "narration \"Then perhaps it dreams of you.\"",
         "talking loop hunter-12.2"
@@ -259,12 +494,37 @@
     "13.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-13.1-bell",
+        "narration \"A bell, three times, across the water.\"",
+        "picture nw-13.1-fog",
+        "narration \"Then a yellow fog that tastes of soot. A\"",
+        "narration \"They stopped years ago, says Aurie. Not \"",
+        "picture nw-13.1-abbotwaits",
+        "narration \"In the abbey, a blind old abbot hears th\"",
+        "narration \"The last pilgrim lasted a whole year, sc\"",
+        "picture nw-13.1-sable",
+        "narration \"A bridge rises out of the marsh. A tall \"",
+        "narration \"Your names, and your stations.\"",
+        "picture nw-13.1-names",
+        "narration \"The Lady Door, of the House of the Arch.\"",
+        "narration \"Aurie Mayhew, says Aurie. Wet.\"",
         "video nw-13.1-quarterstaff-v",
-        "narration \"A bridge rises out of a fogbound marsh. \"",
+        "narration \"His staff knocks Aurie into the mud. Hun\"",
+        "narration \"A faked stumble, then her staff across t\"",
+        "picture nw-13.1-riddle",
+        "narration \"A second friar, Brother Fuliginous, with\"",
+        "narration \"I turn my head and you may go. Again, an\"",
+        "narration \"I live or die by my crooked teeth. Who a\"",
+        "picture nw-13.1-answer",
+        "narration \"Door smiles. A key.\"",
+        "picture nw-13.1-crossbows",
+        "narration \"The fog lifts on a ring of crossbows.\"",
         "picture nw-13.1-abbot",
-        "narration \"Door answers Brother Fuliginous's riddle\"",
+        "narration \"The blind abbot comes out of the fog. We\"",
+        "narration \"It is the Ordeal that kills you.\"",
+        "narration \"The key passes only to one who proves wo\"",
+        "picture nw-13.1-lasttest",
+        "narration \"The last test falls to the one who neith\"",
         "narration \"No. Then I'll do it for you.\"",
         "talking loop abbot-13.1"
       ]
@@ -272,224 +532,410 @@
     "13.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-13.2-flash",
+        "narration \"Smile! A Polaroid flash in a crypt.\"",
         "picture nw-13.2-wall",
-        "narration \"Smile! A Polaroid flash in a crypt. Her \"",
+        "narration \"Her picture goes up on a long wall of fa\"",
+        "narration \"Everyone who ever failed. Polaroids, the\"",
+        "narration \"So that none of them is forgotten, says \"",
         "picture nw-13.2-tea",
         "narration \"The first part of the Ordeal is a nice c\"",
-        "narration \"The bolts slam behind her like gunshots.\""
+        "narration \"Do you take sugar?\"",
+        "picture nw-13.2-bolt",
+        "narration \"Lead on, Macduff, says Aurie, and steps \"",
+        "narration \"The bolts slam behind her like gunshots.\"",
+        "narration \"It's lay on, the abbot says sadly. He ha\""
       ]
     },
     "13.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-13.3-kew",
-        "narration \"On the bridge Door remembers turning fiv\"",
-        "picture nw-13.3-pallets",
-        "narration \"The marquis nailed to an X of pallets in\""
+        "picture nw-13.3-butterflies",
+        "narration \"On the bridge, Door remembers being five\"",
+        "narration \"Her father points to a dark man in a big\"",
+        "narration \"A fraud, he says, and a cheat.\"",
+        "narration \"Perhaps a monster.\"",
+        "picture nw-13.3-portico",
+        "narration \"But if you are ever in trouble, go to hi\"",
+        "picture nw-13.3-man",
+        "narration \"The man looks across, and winks at her.\"",
+        "picture nw-13.3-cross",
+        "narration \"Far away, that man hangs on an X of nail\"",
+        "narration \"He spits blood in Vandemar's face.\""
       ]
     },
     "14.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "video nw-14.1-platform-v",
-        "narration \"BLACKFRIARS. An empty platform, a lonely\"",
+        "narration \"BLACKFRIARS. An empty platform.\"",
+        "narration \"She cannot remember why she is here.\"",
+        "narration \"Newspaper pages skitter onto the rails.\"",
+        "picture nw-14.1-mother",
+        "narration \"A mother hurries her child past. People \"",
         "picture nw-14.1-gary",
-        "narration \"Gary sits down: I'm not really here. I'm\"",
+        "narration \"Gary sits down beside her. You all right\"",
+        "narration \"Gary? You can see me?\"",
+        "picture nw-14.1-you",
+        "narration \"I'm not really here, he says. I'm you.\"",
+        "picture nw-14.1-putty",
+        "narration \"His face runs like warm putty, into her \"",
+        "picture nw-14.1-rush",
+        "narration \"Then noise and light, like a bottle in t\"",
         "picture nw-14.1-window",
-        "narration \"In the train window she sees herself: fi\"",
+        "narration \"In the train window: a filthy street sle\"",
+        "picture nw-14.1-jessica",
+        "narration \"Jessica holds her hand. You had a breakd\"",
+        "narration \"Weeks ago.\"",
+        "narration \"I broke it off. You went into the street\"",
+        "narration \"But I'm still you, she says, and lets go\"",
         "picture nw-14.1-troll",
         "narration \"Gary tosses her the little Eeyore toy fr\"",
+        "picture nw-14.1-through",
+        "narration \"It falls straight through her hands.\"",
+        "picture nw-14.1-crawl",
+        "narration \"She crawls after it through the crowd. S\"",
+        "picture nw-14.1-gap",
+        "narration \"A foot knocks it into the gap. It lies b\"",
+        "picture nw-14.1-posters",
+        "narration \"The posters across the tracks change. EN\"",
+        "picture nw-14.1-edge",
+        "narration \"Aurie takes a step toward the edge.\"",
         "picture nw-14.1-bead",
         "narration \"Her hand finds the bead, and she hears A\"",
         "picture nw-14.1-dark",
         "narration \"In the dark she hears Anaesthesia's voic\"",
         "narration \"Hunter's voice, from somewhere: mind the\"",
         "narration \"An old woman's voice: you've a good hear\"",
+        "narration \"She closes her hand on the bead, and ste\"",
+        "narration \"She steps back from the edge.\"",
         "video nw-14.1-train-v",
-        "narration \"Headlights glare out of the tunnel. The \"",
+        "narration \"Headlights glare out of the tunnel.\"",
+        "narration \"The doors hiss open on grey, still passe\"",
+        "narration \"She steps in, and every light goes out.\"",
         "talking loop other-aurie-14.1"
       ]
     },
     "14.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "video nw-14.2-polaroid-v",
-        "narration \"A poor creature lifted from the shrine f\"",
-        "narration \"Her sister is waiting, in black, a silve\"",
+        "narration \"A poor creature is lifted from the shrin\"",
+        "narration \"Her Polaroid stays on the wall of those \"",
+        "narration \"Door and Hunter are walked away into the\"",
         "narration \"The story goes back to the bridge of the\""
       ]
     },
     "14.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-14.3-shrine",
-        "narration \"A small shrine, a silver key turning on \"",
-        "picture nw-14.3-bridge",
-        "narration \"On the bridge Fuliginous reminds her to \""
+        "video nw-14.3-key-v",
+        "narration \"Bolts crash back. A small shrine.\"",
+        "narration \"A silver key turns slowly on a thread.\"",
+        "picture nw-14.3-abbot",
+        "narration \"Take the body, says the abbot.\"",
+        "narration \"But Father, she's not dead.\"",
+        "narration \"One of those, then. A poor creature.\"",
+        "picture nw-14.3-stand",
+        "narration \"Aurie gets to her feet. I am not a poor \"",
+        "picture nw-14.3-keyhand",
+        "narration \"Take the key, Fuliginous reminds her. Sh\"",
+        "picture nw-14.3-return",
+        "narration \"Out of the fog, beside the abbot, she wa\"",
+        "narration \"She stands lower now, and steadier.\"",
+        "picture nw-14.3-hunter",
+        "narration \"Hunter sees it at once. She has begun to\"",
+        "picture nw-14.3-hug",
+        "narration \"She tosses the key to Door. Door catches\"",
+        "narration \"Behind them the abbot murmurs: we have l\"",
+        "narration \"She keeps it. It's her ticket home.\"",
+        "narration \"Door says nothing at all.\"",
+        "narration \"The abbot murmurs: we have lost the key.\""
       ]
     },
     "15.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-15.1-caves",
-        "narration \"Ochre paintings of mammoths, then lorrie\"",
+        "narration \"Morning, in a maze of limestone caves.\"",
+        "picture nw-15.1-wall",
+        "narration \"Ochre paintings on the walls. Mammoths, \"",
+        "picture nw-15.1-string",
         "narration \"Door ties the key on a string around her\"",
+        "picture nw-15.1-string-a",
         "narration \"Aurie ties the key on a string around he\"",
+        "narration \"That won't be safe, says Aurie. We'll ge\"",
+        "narration \"That won't be safe, says Door. We'll get\"",
+        "picture nw-15.1-boy",
+        "narration \"Hunter catches a small boy by the ear, a\"",
+        "narration \"Hunter lets him scamper off.\"",
         "picture nw-15.1-lamia",
-        "narration \"A very pale woman in thin white linen, e\"",
-        "narration \"On the wall, still wet, a fresh and unfl\"",
-        "narration \"Door: he won't let us down.\""
+        "narration \"The palest of the velvet sisters from th\"",
+        "narration \"Any idea when the next market is? she as\"",
+        "narration \"Tonight, says Hunter. Belfast.\"",
+        "narration \"I'll see you there, she says, looking at\"",
+        "picture nw-15.1-painting",
+        "narration \"On the wall, still wet: a fresh, unflatt\"",
+        "picture nw-15.1-nosign",
+        "narration \"And still no sign of the marquis.\"",
+        "narration \"Door almost smiles.\"",
+        "narration \"He won't let us down, says Door.\""
       ]
     },
     "15.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-15.2-call",
+        "narration \"In the gentlemen's cellar the Bakelite t\"",
+        "narration \"They have the key now, says a soft voice\"",
+        "narration \"And the marquis? Do as you like with him\"",
         "picture nw-15.2-trolley",
         "narration \"Vandemar wheels the marquis's body throu\"",
-        "picture nw-15.2-egg",
-        "narration \"At the Sewer Folk's stall on the warship\"",
-        "video nw-15.2-egg-v",
-        "narration \"He brings a toasting fork down on the eg\"",
-        "picture nw-15.2-alive",
-        "narration \"The marquis coughs up sewer water: I thi\"",
-        "narration \"Old Bailey mutters about the lass with t\""
+        "picture nw-15.2-tip",
+        "narration \"He tips it into the sewer. The marquis's\"",
+        "picture nw-15.2-float",
+        "narration \"The body drifts east, face down. A brown\"",
+        "narration \"The rat swims away to tell the others.\"",
+        "picture nw-15.2-ratbailey",
+        "narration \"On his roof, a rat squeals at Old Bailey\"",
+        "picture nw-15.2-pack",
+        "narration \"He takes his toasting fork, a coal shove\"",
+        "picture nw-15.2-sewerfolk",
+        "narration \"Downstream, the Sewer Folk wait with net\"",
+        "picture nw-15.2-strip",
+        "narration \"They fish the marquis out, and strip his\""
       ]
     },
     "15.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-15.3-belfast",
+        "narration \"That night the market fills an old grey \"",
         "picture nw-15.3-deck",
-        "narration \"A grey warship's deck crowded with stall\"",
+        "narration \"A bearded mountain of a man looks up fro\"",
+        "narration \"Hammersmith swings her up seven feet ont\"",
+        "picture nw-15.3-rose",
+        "narration \"He hammers glowing metal into a perfect \"",
+        "picture nw-15.3-blush",
+        "narration \"And he blushes, every time he looks at H\"",
         "picture nw-15.3-ask",
-        "narration \"Door: can I have the key? I want a chain\"",
-        "picture nw-15.3-hammersmith",
-        "narration \"Behind them, Door asks Hammersmith for a\""
+        "narration \"Can I have the key? Door asks Aurie.\"",
+        "narration \"I want a chain for it.\"",
+        "narration \"Door sends Aurie and Hunter off to find \"",
+        "picture nw-15.3-kiss",
+        "narration \"Aurie hands it over. Door kisses her che\"",
+        "narration \"Behind them, Door asks Hammersmith for a\"",
+        "narration \"Hammersmith turns the key over in his hu\"",
+        "picture nw-15.3-closed",
+        "narration \"I'll keep it, thanks. Door's face closes\"",
+        "picture nw-15.3-chain"
       ]
     },
     "15.4": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-15.4-queue",
+        "narration \"In the curry queue, Hunter tells of the \"",
+        "narration \"Three hundred years ago.\"",
+        "narration \"He's still alive, more or less. He wishe\"",
         "picture nw-15.4-curry",
-        "narration \"The pale woman: I do not eat... curry. A\"",
+        "narration \"The pale woman from the caves. Here for \"",
+        "narration \"I do not eat... curry.\"",
+        "narration \"She laughs. Lamia, a Velvet.\"",
+        "narration \"A guide to all the Underside.\"",
+        "picture nw-15.4-notyours",
+        "narration \"Hunter, arms folded: she's not yours.\"",
         "picture nw-15.4-hug",
-        "narration \"Door hugs Aurie. Lamia knows the way: Do\"",
+        "narration \"Back at the booth, Door hugs Aurie hard,\"",
+        "narration \"Back at the booth, Door barely looks at \"",
+        "picture nw-15.4-warn",
+        "narration \"The angel is at the end of Down Street, \"",
+        "picture nw-15.4-pay",
+        "narration \"We can't afford a guide, says Door. I'll\"",
+        "picture nw-15.4-lead",
+        "narration \"Lamia smiles, and leads the way.\"",
         "narration \"Lamia follows anyway, for free.\"",
         "talking loop lamia-15.4"
+      ]
+    },
+    "15.5": {
+      "ready": false,
+      "missing": [
+        "picture nw-15.5-bargain",
+        "narration \"At the Sewer Folk's stall, far down the \"",
+        "narration \"One bottle of Chanel No. 5, and it's his\"",
+        "picture nw-15.2-egg",
+        "narration \"He drags it on a pram base over Tower Br\"",
+        "picture nw-15.5-egg",
+        "narration \"In the silver box: a duck's egg.\"",
+        "video nw-15.2-egg-v",
+        "narration \"He brings the toasting fork down. One se\"",
+        "picture nw-15.5-wind",
+        "narration \"Then wind from everywhere. Leaves, newsp\"",
+        "picture nw-15.2-alive",
+        "narration \"The marquis coughs up sewer water. I thi\"",
+        "narration \"Being dead, he says, is very dark and ve\"",
+        "narration \"He let them kill him, to learn what this\"",
+        "picture nw-15.5-favour",
+        "narration \"Now he owes Old Bailey a favour.\"",
+        "narration \"Old Bailey hands back what he kept for h\"",
+        "narration \"Old Bailey mutters about the lass with t\""
       ]
     },
     "16.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-16.1-late",
-        "narration \"By the time the marquis reaches the mark\"",
+        "narration \"Minutes later, the marquis reaches the m\"",
+        "narration \"They have gone.\"",
+        "picture nw-16.1-door",
+        "narration \"A brass plate on a black door: DOWN STRE\"",
+        "narration \"The street is in the house, says Lamia.\"",
         "picture nw-16.1-footman",
-        "narration \"A brass plate: DOWN STREET. PLEASE KNOCK\"",
+        "narration \"A sleepy footman in a crooked wig leads \"",
+        "picture nw-16.1-lift",
+        "narration \"Each flight shabbier than the last. At t\"",
+        "picture nw-16.1-well",
+        "narration \"The lift opens over nothing: an inside-o\"",
+        "picture nw-16.1-spiral",
+        "narration \"A spiral road winds down round a bottoml\"",
+        "narration \"Twenty feet of plank lead to the road.\"",
         "video nw-16.1-plank-v",
-        "narration \"The lift hangs swaying over an inside-ou\"",
-        "picture nw-16.1-safe",
-        "narration \"She strokes the white knuckles, talks he\"",
-        "picture nw-16.1-plank-crawl",
-        "narration \"Eyes shut, cheek to the wood, she inches\""
+        "narration \"The others cross. Behind Aurie, the lift\"",
+        "picture nw-16.1-knees",
+        "narration \"She sinks to her hands and knees on the \"",
+        "picture nw-16.1-knuckles",
+        "narration \"Hunter strokes her white knuckles, and t\"",
+        "narration \"She lifts her onto rock.\"",
+        "narration \"Aurie thanks her twice, and laughs until\"",
+        "picture nw-16.1-alone",
+        "narration \"Eyes shut, cheek to the wood, she inches\"",
+        "narration \"A few thousand feet of nothing below her\""
       ]
     },
     "16.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "video nw-16.2-fall-v",
         "narration \"Eyes shut, alone, she puts a hand where \"",
-        "narration \"Her sister is waiting, in black, a silve\"",
-        "narration \"Courage is earned earlier than it is nee\""
+        "narration \"Hunter's shout follows her down a long w\"",
+        "narration \"Courage is earned earlier than it is nee\"",
+        "narration \"The story goes back to the curry stall.\""
       ]
     },
     "16.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-16.3-rock",
-        "narration \"She crawls the last yards blind; Hunter'\"",
+        "narration \"She crawls the last yards blind. Hunter'\"",
         "picture nw-16.3-lamia",
-        "narration \"Lamia lets the others go ahead and runs \"",
+        "narration \"Lamia lets the others go ahead. She runs\"",
+        "narration \"You're so warm.\"",
+        "picture nw-16.3-breath",
+        "narration \"Aurie's breath steams. Lamia's doesn't.\"",
+        "narration \"Would she give a little of that heat? As\"",
         "narration \"You hired me, she says. You did promise.\"",
-        "video nw-16.4-frost-v",
-        "narration \"The cold kiss: frost creeps over her ski\"",
+        "picture nw-16.3-frost",
+        "narration \"The cold kiss. Frost creeps over her ski\"",
+        "narration \"Her eyes freeze open.\"",
+        "narration \"Lamia tries anyway. Aurie pulls back.\"",
+        "picture nw-16.3-seize",
+        "narration \"A hand seizes Lamia by the neck: the mar\"",
+        "narration \"Lamia hisses, and is gone.\"",
         "picture nw-16.3-marquis",
-        "narration \"She tries anyway; Aurie pulls back; the \"",
+        "narration \"You look like death, says Aurie. They ki\"",
         "talking loop lamia-16.3"
       ]
     },
     "16.4": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "video nw-16.4-frost-v",
-        "narration \"The cold kiss: frost over her skin, eyes\"",
-        "narration \"Her sister is waiting, in black, a silve\"",
+        "narration \"The cold kiss. Frost over her skin, her \"",
+        "narration \"No hand closes on Lamia's neck.\"",
+        "narration \"The marquis, doubted once too often, is \"",
         "narration \"The story goes back to the curry stall.\""
       ]
     },
     "17.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-17.1-rescue",
-        "narration \"A hand closes on Lamia's neck: the marqu\"",
-        "picture nw-17.1-bound",
-        "narration \"Across the well, two figures in shadow: \"",
-        "picture nw-17.1-kick",
-        "narration \"Aurie shouts for Hunter. Hunter's kick, \"",
-        "picture nw-17.1-kicked",
-        "narration \"Her old front-door key. Something hard s\"",
-        "narration \"Croup turns out her pockets and finds th\"",
-        "narration \"Door answers for her. Aurie is kicked an\"",
-        "narration \"Too late to matter, but Door looks at he\"",
-        "talking loop croup-vandemar-17.1"
+        "narration \"A hand closes on Lamia's neck. The marqu\"",
+        "narration \"Give her back her life.\"",
+        "picture nw-17.1-warmth",
+        "narration \"Lamia breathes the warmth back, spits ic\"",
+        "narration \"You look like death, says Aurie. They ki\"",
+        "picture nw-17.1-across",
+        "narration \"Across the well, below: Door and Hunter.\"",
+        "picture nw-17.1-runs",
+        "narration \"A trap. Aurie runs down the spiral.\"",
+        "narration \"Two killers below, and Door with only Hu\"",
+        "narration \"Hunter! Aurie shouts.\"",
+        "narration \"Door, watch Hunter! The shout rings roun\""
       ]
     },
     "17.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "video nw-17.2-well-v",
-        "narration \"Croup: how very helpful. Vandemar: then \"",
-        "narration \"Her sister is waiting, in black, a silve\"",
-        "narration \"The story goes back to Down Street.\""
+        "picture nw-17.2-bound",
+        "narration \"Croup and Vandemar step out from behind \"",
+        "picture nw-17.2-remember",
+        "narration \"Door spins to face Hunter, and sees it i\"",
+        "video nw-17.2-kick-v",
+        "narration \"Hunter's kick, balletic, folds her in ha\"",
+        "picture nw-17.2-sorry",
+        "narration \"I'm afraid so, says Hunter. No hard feel\"",
+        "picture nw-17.2-explain",
+        "narration \"She worked for our principal before she \"",
+        "picture nw-17.2-howl",
+        "narration \"We told you there was a traitor. Vandema\"",
+        "narration \"I thought you meant the marquis, says Do\"",
+        "narration \"You were right, Door tells Aurie, very q\"",
+        "narration \"Her old front-door key. Something hard i\"",
+        "picture nw-17.2-crush",
+        "narration \"Vandemar crushes the front-door key like\"",
+        "narration \"Then he shows her where to kick. Knee, s\"",
+        "picture nw-17.2-realkey",
+        "narration \"Croup tugs the string from her collar: t\"",
+        "narration \"Door answers for her: I have the key.\"",
+        "narration \"Aurie is kicked anyway, a little less.\"",
+        "talking loop croup-vandemar-17.2"
       ]
     },
     "17.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
+        "picture nw-17.3-token",
+        "narration \"Croup takes the obsidian Beast token fro\"",
+        "narration \"Where's my payment? says Hunter.\"",
+        "narration \"Croup tosses her a fishing-rod case.\"",
         "picture nw-17.3-spear",
-        "narration \"Croup tosses Hunter her payment in a fis\"",
+        "narration \"Inside: a bronze spear, little faces car\"",
+        "picture nw-17.3-led",
+        "narration \"They lead Door away, down the spiral.\"",
+        "picture nw-17.3-game",
+        "narration \"I have bigger game to kill, says Hunter.\"",
+        "picture nw-17.3-crossbow",
+        "narration \"A crossbow at her back: the marquis, bar\"",
+        "narration \"Tell her, Hunter.\"",
+        "picture nw-17.3-islington",
         "narration \"Hunter, at crossbow point: Islington.\"",
-        "narration \"The marquis: death is so final. He bring\""
+        "picture nw-17.3-stand",
+        "narration \"Aurie picks up the spear, and leans on i\"",
+        "picture nw-17.3-down",
+        "narration \"They go down, with Hunter walking in fro\"",
+        "narration \"Death is so final, says the marquis. He \""
+      ]
+    },
+    "17.4": {
+      "ready": false,
+      "missing": [
+        "video nw-17.4-well-v",
+        "narration \"How very helpful, says Croup. Then we do\"",
+        "narration \"He is quick, and it does not hurt for lo\"",
+        "narration \"Door's scream is the last thing in the w\"",
+        "narration \"The story goes back to Down Street.\""
       ]
     },
     "18.1": {
@@ -623,15 +1069,15 @@
         "picture nw-20.3-chained",
         "narration \"Door chained spread-eagled, a bruise on \"",
         "picture nw-20.3-finger",
-        "narration \"Croup's fist; then Vandemar bends back h\"",
+        "narration \"Croup's fist; then Vandemar bends back A\"",
         "picture nw-20.3-atlantis",
-        "narration \"Lucifer was an idiot, she says. Atlantis\"",
+        "narration \"Lucifer was an idiot, it says. Atlantis \"",
         "video nw-20.3-scream-v",
         "narration \"They deserved it, she screams, and for o\"",
         "narration \"Key, door and opener, the angel explains\"",
         "picture nw-20.3-blade",
         "narration \"Vandemar recites Portico's real words in\"",
-        "narration \"You asked nothing for yourself, she says\"",
+        "narration \"You asked nothing for yourself, it says.\"",
         "narration \"The marquis, on his knees: actually, I m\"",
         "talking loop islington-20.3"
       ]
@@ -643,7 +1089,7 @@
         "no ambience assigned",
         "picture nw-20.4-keyhole",
         "narration \"Door: stop them, I'll open it. Her palm \"",
-        "narration \"They mean to collect, in full, with inte\"",
+        "narration \"Jam tomorrow.\"",
         "narration \"Croup and Vandemar look at the angel, th\""
       ]
     },

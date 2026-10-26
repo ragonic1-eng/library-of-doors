@@ -324,6 +324,12 @@
           "if": [
             "sandman:last=end-C|end-A|end-B|end-R"
           ]
+        },
+        {
+          "text": "Lucienne’s raven, Matthew, has flown in ahead of her."
+        },
+        {
+          "text": "He hides in the pictures. Find him, and keep his feather."
         }
       ],
       "source": "story map 1.0 · novel hub",
@@ -10664,5 +10670,43 @@
       "why": "Lamia gives her name at the curry stall",
       "pattern": "\\bLamia\\b"
     }
-  ]
+  ],
+  "feathers": {
+    "nw-0.1-newdoor": [
+      0.222,
+      0.13
+    ],
+    "nw-1.2-jessica": [
+      0.161,
+      0.215
+    ],
+    "nw-3.2-box": [
+      0.592,
+      0.15
+    ],
+    "nw-4.4-iliaster": [
+      0.352,
+      0.176
+    ],
+    "nw-6.1-bridge": [
+      0.118,
+      0.137
+    ],
+    "nw-8.3-lift": [
+      0.77,
+      0.254
+    ],
+    "nw-9.6-roof": [
+      0.687,
+      0.156
+    ],
+    "nw-10.4-gate": [
+      0.621,
+      0.234
+    ],
+    "nw-11.1-arrive": [
+      0.69,
+      0.156
+    ]
+  }
 }

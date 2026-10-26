@@ -6,10 +6,17 @@ import type { Profile, Reading } from "@/lib/story/types";
 // Her Reading: the personality report at the end of a book, written once from the choices she actually made.
 // Mercy is the game's own measure and is set here, not by the model; every quoted moment must be one of her choices.
 
-const ARCHETYPES = [
-  "The Merciful Sovereign", "The Iron Queen", "The Guardian", "The Seeker",
-  "The Penitent", "The Wanderer", "The Judge", "The Keeper of Promises",
-];
+const ARCHETYPES_BY_BOOK: Record<string, string[]> = {
+  sandman: [
+    "The Merciful Sovereign", "The Iron Queen", "The Guardian", "The Seeker",
+    "The Penitent", "The Wanderer", "The Judge", "The Keeper of Promises",
+  ],
+  // An office worker who fell through the cracks of London (owner, 2026-10-26: a report for every book).
+  neverwhere: [
+    "The Good Heart", "The One Who Goes Back", "The Reluctant Hero", "The Keeper of Promises",
+    "The Pragmatist", "The Upworlder Who Stayed", "The Survivor", "The Wanderer Below",
+  ],
+};
 const DIMS = [
   { name: "Mercy", low: "Stern", high: "Merciful" },
   { name: "Courage", low: "Cautious", high: "Bold" },
@@ -26,9 +33,18 @@ const LENS: Record<string, string> = {
 - dream.nightmare: two sentences: the nightmare she sends to those who earn one, and who earns it.`,
 };
 
+// London Below in the owner's own words: her real Talent and what she would trade (owner, 2026-10-26).
+const BELOW = `She played Aurie Mayhew in London Below, where everyone of note has a Talent (Door opens, Hunter hunts, the marquis trades in favours) and a title.
+Facts about her from the person who made this book for her, which you must use: in life she is a beautiful swimmer, at home in any water, and she keeps everything neat, tidy and in order (the best admin work anyone has seen). Her treasure is her little baby chibi Eeyore toys.
+- below.title: her title in London Below, beginning "Lady Aurie of" (4 to 9 words in all). It must name water or swimming (the Thames, the deep, the river, the tides) and may add her gift for order; the earl would knight her with it.
+- below.talent: two sentences, second person: her Talent, as London Below would name it, which is her swimming (say so plainly) and her gift for putting things in order, and the moment in her story where it showed (one of her real choices).
+- below.trade: one or two sentences, second person: what she would bring to the Floating Market, which is one of her baby chibi Eeyores, what it would buy her, and how hard she would haggle before parting with it.
+- below.cameBack: one or two sentences, second person: who came back for her, or would, judged ONLY from how the people she met feel about her and the allies listed (name them; if nobody, say so kindly). Never mention scores, numbers or game terms anywhere in the reading.`;
+
 type Raw = {
   archetype: string; tagline: string; dims: unknown; moments: string[]; letter: string;
   dream?: { title?: string; realm?: string; gifts?: { to?: string; dream?: string }[]; nightmare?: string };
+  below?: { title?: string; talent?: string; trade?: string; cameBack?: string };
   depth?: { strengths?: string[]; shadow?: string; fears?: string; love?: string };
 };
 type Body = { bookId: string; profile: Profile; ending: string; key: string };
@@ -41,6 +57,8 @@ export async function POST(req: Request) {
   const choices = journal.filter((j) => j.choice).map((j) => j.choice!);
   const mercy = profile.traits?.mercy ?? 0;
   const lens = LENS[bookId];
+  const below = bookId === "neverwhere";
+  const ARCHETYPES = ARCHETYPES_BY_BOOK[bookId] ?? ARCHETYPES_BY_BOOK.sandman;
 
   let raw: Raw | null = null;
   if (mockMode) {
@@ -54,7 +72,9 @@ export async function POST(req: Request) {
         nightmare: "To the cruel you send a long corridor of doors that all open onto their own faces. Only those who hurt the helpless ever see it.",
       },
       depth: { strengths: ["You keep promises", "You can change your mind"], shadow: "You wait too long to forgive.", fears: "Being needed and failing.", love: "Quietly, by staying." },
+      below: { title: "Lady Aurie of the Deep Water, Keeper of Order", talent: "You swim through anything London Below floods you with, and leave it tidier than you found it. It showed the night you crossed the bridge.", trade: "One baby chibi Eeyore, which would buy you a bodyguard for a month, after an hour of haggling.", cameBack: "The marquis would come back for you, grumbling; so would Door." },
     };
+    if (below) raw.archetype = ARCHETYPES[0];
   } else {
     const story = journal.map((j, i) => `${i + 1}. ${book.scenes[j.scene].title}: ${j.recap ?? ""}${j.choice ? `\n   SHE CHOSE: "${j.choice}"` : ""}`).join("\n");
     const relations = Object.entries(profile.relations ?? {}).map(([who, r]) => `${who}: trust ${r.trust}, fear ${r.fear}`).join("; ");
@@ -64,13 +84,14 @@ Rules:
 - archetype: the one from the list that fits her choices best. tagline: one sentence, second person, why it fits.
 - dims: score each 0 to 100 (50 is balanced). "because": one short second-person sentence naming a specific choice she made. Her Mercy in the game is ${mercy} on a scale of -10 to 10; let the Mercy sentence agree with that.
 - depth.strengths: three short phrases (3 to 6 words each). depth.shadow: one or two sentences, her blind spot, frank but kind. depth.fears: one sentence, what she is most afraid of underneath. depth.love: one sentence, how she shows love.
-${lens ?? ""}
+${lens ?? ""}${below ? BELOW : ""}
 - moments: the three choices that defined her most, copied WORD FOR WORD from the lines marked SHE CHOSE.
 - letter: 60 to 90 words from you to her, addressed "My lady", British English, warm and dry, specific to two or three of her choices, ending with a hint that other doors in the library are waiting. Sign it "Lucienne".
 - Second person throughout ("you"). Plain, vivid, kind, honest. Flattering where earned, gently frank where not. No headings or lists inside strings.
 Answer with this JSON object only, nothing before or after it:
-{"archetype": "one of: ${ARCHETYPES.join(" | ")}", "tagline": "...", "dims": {${DIMS.map((d) => `"${d.name}": {"score": 0-100, "because": "..."}`).join(", ")}}, "depth": {"strengths": ["...", "...", "..."], "shadow": "...", "fears": "...", "love": "..."},${lens ? ` "dream": {"title": "...", "realm": "...", "gifts": [{"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}], "nightmare": "..."},` : ""} "moments": ["...", "...", "..."], "letter": "..."}`;
-    const user = `Her story, in order:\n${story || "(she made no recorded choices)"}\n\nHow the people she met feel about her now: ${relations || "unknown"}.\nAllies who came when she needed them: ${profile.vars?.[bookId]?.allies ?? 0}.\nHer ending: ${book.scenes[ending]?.title ?? ending}.`;
+{"archetype": "one of: ${ARCHETYPES.join(" | ")}", "tagline": "...", "dims": {${DIMS.map((d) => `"${d.name}": {"score": 0-100, "because": "..."}`).join(", ")}}, "depth": {"strengths": ["...", "...", "..."], "shadow": "...", "fears": "...", "love": "..."},${lens ? ` "dream": {"title": "...", "realm": "...", "gifts": [{"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}], "nightmare": "..."},` : ""}${below ? ` "below": {"title": "Lady Aurie of ...", "talent": "...", "trade": "...", "cameBack": "..."},` : ""} "moments": ["...", "...", "..."], "letter": "..."}`;
+    const user = `Her story, in order:\n${story || "(she made no recorded choices)"}\n\nHow the people she met feel about her now: ${relations || "unknown"}.\nAllies who came when she needed them: ${profile.vars?.[bookId]?.allies ?? 0}.${below ? `
+What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] ?? {}).filter(([, v]) => v).map(([k]) => k).join(", ") || "nothing marked"}.` : ""}\nHer ending: ${book.scenes[ending]?.title ?? ending}.`;
     for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
       let text: string;
       try {
@@ -118,6 +139,7 @@ Answer with this JSON object only, nothing before or after it:
     dims: DIMS.map((d) => ({ ...d, score: d.name === "Mercy" ? clamp((mercy + 10) * 5) : clamp(dimOf(d.name)?.score), because: str(dimOf(d.name)?.because) })),
     depth: { strengths: (Array.isArray(raw.depth?.strengths) ? raw.depth.strengths : []).map(str).filter(Boolean).slice(0, 3), shadow: str(raw.depth?.shadow), fears: str(raw.depth?.fears), love: str(raw.depth?.love) },
     ...(lens && str(raw.dream?.title) ? { dream: { title: str(raw.dream?.title), realm: str(raw.dream?.realm), gifts, nightmare: str(raw.dream?.nightmare) } } : {}),
+    ...(below && str(raw.below?.title) ? { below: { title: str(raw.below?.title), talent: str(raw.below?.talent), trade: str(raw.below?.trade), cameBack: str(raw.below?.cameBack) } } : {}),
     moments: moments.slice(0, 3),
     letter: str(raw.letter),
   };

@@ -941,3 +941,11 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .dev-shot { margin-top: 0.4rem; font-size: 0.8rem; }
 .dev-shot summary { cursor: pointer; list-style: none; }
 .dev-shot p { margin: 0.3rem 0; line-height: 1.4; }
+
+/* Matthew's feathers: an invisible spot over the raven, riding the still's slow push-in so it stays on him. */
+.feather-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: push-in 16s ease-out both; }
+.feather-spot {
+  position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 0; border-radius: 50%;
+  background: transparent; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.feather-spot:active { background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%); }
