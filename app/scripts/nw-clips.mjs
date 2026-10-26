@@ -110,7 +110,9 @@ async function run(id, sh) {
     if (/improved/.test(verdict)) clip = join(RAW, "_ff", `${id}.mp4`);
   }
   // Checks, then publish.
-  const aurie = (sh.cast ?? []).some((c) => c.startsWith("aurie")) && !/from behind|back to (the )?camera|seen from behind/i.test(sh.keyframe);
+  // The same rule as the picture builder: no face check when her face is not meant to be seen (from behind, POV, hands
+  // only); 6.3's clasped hands were held back for "no face" (2026-10-26).
+  const aurie = (sh.cast ?? []).some((c) => c.startsWith("aurie")) && !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen/i.test(sh.keyframe);
   if (aurie) {
     const line = py("face_score.py", "aurie", clip), worst = Number(line.match(/worst\s+(-?[\d.]+)/)?.[1]);
     console.log(`   ${id} likeness: ${line.split(/\s{2,}/).slice(0, 3).join("  ")}`);
