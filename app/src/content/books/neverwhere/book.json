@@ -4445,7 +4445,7 @@
           "text": "The door slides open six inches, on firelight and smoke."
         },
         {
-          "text": "Inside: straw, chickens, a log fire, a wolfhound.",
+          "text": "Inside: straw, chickens, a wolfhound, and a log fire.",
           "still": "nw-9.4-court",
           "cast": [
             "aurie",
@@ -5237,13 +5237,13 @@
             },
             {
               "text": "A cuckoo. They run.",
-              "clip": "nw-10.3-run-v",
               "cast": [
                 "aurie",
                 "door",
                 "croup",
                 "vandemar"
-              ]
+              ],
+              "still": "nw-10.3-run"
             }
           ]
         },
@@ -5274,13 +5274,13 @@
             },
             {
               "text": "A cuckoo. They run.",
-              "clip": "nw-10.3-run-v",
               "cast": [
                 "aurie",
                 "door",
                 "croup",
                 "vandemar"
-              ]
+              ],
+              "still": "nw-10.3-run"
             }
           ]
         }
@@ -6421,7 +6421,7 @@
           "text": "Be more careful with your toys, says Croup."
         },
         {
-          "text": "Which way to the Black Friars? The river way, says Door.",
+          "text": "Which way to the Black Friars? Door says: by the river.",
           "still": "nw-12.2-river",
           "cast": [
             "door",

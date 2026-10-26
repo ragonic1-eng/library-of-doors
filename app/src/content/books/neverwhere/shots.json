@@ -270,26 +270,6 @@
       "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m, about one head taller than Aurie; Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; Hunter 1.78 m, about half a head taller than Aurie. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Medium-wide from behind at eye level: Aurie, Door and Hunter foreground left to right, backs to camera; the marquis centre-right beyond them, side-on, knocking on the dark carriage door."
     },
-    "nw-10.3-run-v": {
-      "kind": "clip",
-      "scene": "10.3",
-      "cast": [
-        "aurie",
-        "door",
-        "croup",
-        "vandemar"
-      ],
-      "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
-      "keyframe": "Medium-wide: Mr Croup (thin, lank orange hair, graveyard grin, wrong black suit) sits at the base of a plinth on which Mr Vandemar (huge, blank face, raven-skull rings) stands posed like a statue; Door (brown leather flying jacket, short copper-lit hair) edges away from them toward a door, her hand clasped in Aurie's; Aurie, in her ruined sweater and jeans, is at her side.",
-      "motion": "Door bolts for the door, hand in hand with Aurie, and it opens at her touch; the two run through, seen from behind; Croup gives a man-sized cuckoo call and Vandemar throws back his bullet head and howls like a wolf, ghostly and feral, as the door swings shut.",
-      "seconds": 6,
-      "source": "novel 8-07 line 4765",
-      "why": "The traitor hint lands with a chase and two inhuman sounds.",
-      "audited": true,
-      "place": "museum-storeroom",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; Mr Croup 1.68 m, about the same height as Aurie; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium-wide at eye level: Croup left at the foot of a plinth, Vandemar posed on it; Door and Aurie right, by the door, about to run."
-    },
     "nw-10.6-light-v": {
       "kind": "clip",
       "scene": "10.6",
@@ -7506,6 +7486,24 @@
       "staging": "Medium two-shot at eye level: Croup left, leaning in; Vandemar right, behind his shoulder, looming.",
       "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
       "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.3-run": {
+      "kind": "still",
+      "scene": "10.3",
+      "cast": [
+        "aurie",
+        "door",
+        "croup",
+        "vandemar"
+      ],
+      "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
+      "keyframe": "Medium-wide: Mr Croup (thin, lank orange hair, graveyard grin, wrong black suit) sits at the base of a plinth on which Mr Vandemar (huge, blank face, raven-skull rings) stands posed like a statue; Door (brown leather flying jacket, short copper-lit hair) edges away from them toward a door, her hand clasped in Aurie's; Aurie, in her ruined sweater and jeans, is at her side.",
+      "source": "novel 8-07 line 4765",
+      "why": "The traitor hint lands with a chase and two inhuman sounds.",
+      "audited": true,
+      "place": "museum-storeroom",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; Mr Croup 1.68 m, about the same height as Aurie; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie. Plinths about 1 m high, so a man standing on one has his head far above everyone else's; crates chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "staging": "Medium-wide at eye level: Croup left at the foot of a plinth, Vandemar posed on it; Door and Aurie right, by the door, about to run."
     }
   }
 }
