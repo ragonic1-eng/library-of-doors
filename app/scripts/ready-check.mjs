@@ -37,4 +37,6 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
 }
 writeFileSync(join(APP, "src", "content", "books", bookId, "ready.json"), JSON.stringify({ _about: "Written by scripts/ready-check.mjs: which scenes have every picture, loop, line and bed. Test-play is offered only for ready scenes.", scenes: out }, null, 2) + "\n");
 console.log(`${book.title}: ${ready} of ${Object.keys(out).length} scenes ready to play`);
-for (const [sid, r] of Object.entries(out)) if (!r.ready && /^[0-6]\./.test(sid)) console.log(`  ${sid}: ${r.missing.length} missing (${r.missing.slice(0, 3).join("; ")}${r.missing.length > 3 ? "; …" : ""})`);
+// Every unready scene up to the chapter asked for (node ready-check.mjs <book> [last chapter]); the list once stopped at 6.
+const upTo = Number(process.argv[3] ?? 99);
+for (const [sid, r] of Object.entries(out)) if (!r.ready && Number(sid.split(".")[0]) <= upTo) console.log(`  ${sid}: ${r.missing.length} missing (${r.missing.slice(0, 3).join("; ")}${r.missing.length > 3 ? "; …" : ""})`);

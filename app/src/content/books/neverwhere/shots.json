@@ -7457,6 +7457,55 @@
       "staging": "Medium close-up at eye level: Door alone, three-quarter to camera, looking off left.",
       "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
       "scale": "Scale: People and creatures: Door 1.52 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-lamia-15.4": {
+      "audited": true,
+      "kind": "loop",
+      "key": "lamia-15.4",
+      "scene": "15.4",
+      "cast": [
+        "lamia"
+      ],
+      "place": "belfast",
+      "source": "novel 14-06 line 7537",
+      "keyframe": "First frame of a talking loop. Medium shot on the lantern-lit deck of the warship market: Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen) faces the camera at a slight angle, amused, a cool half-smile, mouth closed; market stalls and lanterns blurred behind.",
+      "motion": "She talks, softly amused, a slow blink, a tilt of the head, one hand lifting an inch; she keeps facing the camera; small movements only; her breath does not steam. Locked-off camera; no cut.",
+      "staging": "Medium shot at eye level: Lamia alone, centre, three-quarter to camera; the market blurred behind.",
+      "location": "Night on the Thames: the old grey warship HMS Belfast moored opposite the Tower of London, strung with lanterns, its decks and gun turrets crowded with market stalls, braziers and a jostling crowd of London Below; Tower Bridge lit up behind.",
+      "scale": "Scale: People and creatures: Lamia 1.68 m. The deck about 20 m wide amidships; the big gun turrets about 4 m high; stalls about head height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-lamia-16.3": {
+      "audited": true,
+      "kind": "loop",
+      "key": "lamia-16.3",
+      "scene": "16.3",
+      "cast": [
+        "lamia"
+      ],
+      "place": "down-street",
+      "source": "novel 15-04 line 7974",
+      "keyframe": "First frame of a talking loop. Medium close-up on the spiral road of Down Street, the dark well behind: Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen) faces the camera, very close, lips parted, eyes heavy and hungry, mouth closed; cold blue light.",
+      "motion": "She murmurs, leaning a fraction closer, eyes on the lens, a slow smile; no breath steams from her; small movements only. Locked-off camera; no cut.",
+      "staging": "Medium close-up at eye level: Lamia alone, centre, facing camera; the well blurred behind.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Lamia 1.68 m. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-croup-vandemar-17.2": {
+      "audited": true,
+      "kind": "loop",
+      "key": "croup-vandemar-17.2",
+      "scene": "17.2",
+      "cast": [
+        "croup",
+        "vandemar"
+      ],
+      "place": "down-street",
+      "source": "novel 15-09 line 8140",
+      "keyframe": "First frame of a talking loop. Medium two-shot on the spiral road of Down Street by lamplight: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) left, leaning toward the camera, delighted; Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) right and behind him, looming; both mouths closed.",
+      "motion": "Croup talks, grinning, little flourishes of one hand; Vandemar stays still, then tilts his head; they keep facing the camera; small movements only. Locked-off camera; no cut.",
+      "staging": "Medium two-shot at eye level: Croup left, leaning in; Vandemar right, behind his shoulder, looming.",
+      "location": "Down Street: a vast inside-out Tower of Babel, a bottomless well about 40 m across, its rock walls carved with an ornate spiral road winding down for thousands of feet, dim lamps along the road, tiny fires far, far below; an old lift cage hangs at the top beside a narrow wooden ledge, and a single long plank bridges the drop from the ledge to the top of the spiral road.",
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m; Mr Vandemar 2.05 m, about one and a half heads taller than Mr Croup. The well is about 40 m across and thousands of feet deep; the plank is about 30 cm wide and 6 m long, a thin line over the drop; the ledge by the lift no wider than a plank; the lift cage about 2.2 m high; the spiral road about 3 m wide; the fires far below are pinpricks. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }
