@@ -44,6 +44,11 @@ for (const [sid, sc] of Object.entries(S)) {
 const problems = [], warnings = [];
 const fail = (id, m) => problems.push(`${id}: ${m}`);
 const warn = (id, m) => warnings.push(`${id}: ${m}`);
+// A look that changes during the story lives in `phases` ({from, lock}), never as "until 3.3" / "15.2 on" inside one lock:
+// the picture model reads both looks and blends them (the marquis barefoot before his death; picture review, 2026-10-26).
+for (const [who, c] of Object.entries(cast.characters ?? {}))
+  for (const [where, text] of [["lock", c.lock], ...(c.phases ?? []).map((p, i) => [`phases[${i}]`, p.lock])])
+    if (/\b(until|from|after|before)\s+\d+\.\d+\b|\b\d+\.\d+\s+(on|onwards)\b/i.test(text ?? "")) fail(`cast ${who}`, `${where} names a scene number; put a look that changes in phases [{from, lock}]`);
 // The other way round too: a picture a beat names must be in the shot list, or nothing ever draws it (2026-10-25:
 // three aftermath stills left over from an old script were never made). Sandman reuses and the shared Death clip
 // are listed as reuse shots like any other.

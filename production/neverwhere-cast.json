@@ -115,14 +115,20 @@
         "heads",
         "turnaround"
       ],
-      "lock": "Door exactly as in her approved sheet: a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open. Alluring. Filthy and ragged at first (until 3.3), washed afterwards; the outfit is the same.",
+      "lock": "Door exactly as in her approved sheet: a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open. Alluring. She is filthy and ragged: grime, dried blood and tangles, the outfit torn.",
       "notes": "Owner: prettier, curvier, more revealing within her patched fashion (option B).",
       "continuity": {
         "filthyUntil": "3.3",
         "filthy": "filthy, blood-stained and tangled",
         "clean": "washed"
       },
-      "height": 1.52
+      "height": 1.52,
+      "phases": [
+        {
+          "from": "3.3",
+          "lock": "Door exactly as in her approved sheet: a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open. Alluring. She is washed and clean now; the outfit is the same, mended where it can be."
+        }
+      ]
     },
     "marquis": {
       "name": "The marquis de Carabas",
@@ -132,12 +138,18 @@
         "heads",
         "turnaround"
       ],
-      "lock": "The marquis exactly as in his approved sheet: a tall lean Black British man, very dark skin, long locs tied back, a sudden white grin; the huge black dandy's coat with torn lace cuffs, ragged layers, square-toed boots, a gold watch chain. After his death (15.2 on): barefoot, a blanket worn as a poncho, a filthy cloth round his throat.",
+      "lock": "The marquis exactly as in his approved sheet: a tall lean Black British man, very dark skin, long locs tied back, a sudden white grin; the huge black dandy's coat with torn lace cuffs, ragged layers, square-toed boots, a gold watch chain.",
       "continuity": {
         "afterDeathFrom": "15.2",
         "afterDeath": "barefoot, a blanket worn as a poncho, a filthy cloth round his throat"
       },
-      "height": 1.88
+      "height": 1.88,
+      "phases": [
+        {
+          "from": "15.2",
+          "lock": "The marquis exactly as in his approved sheet: a tall lean Black British man, very dark skin, long locs tied back, a sudden white grin. Since his death and return he is barefoot, with a grubby blanket worn as a poncho and a filthy cloth knotted round his cut throat; no coat, no boots."
+        }
+      ]
     },
     "hunter": {
       "name": "Hunter",

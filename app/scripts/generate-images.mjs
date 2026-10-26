@@ -200,7 +200,10 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     }
     const refs = [...faces, ...label.keys(), plate];
     const guide = refs.map((r, i) => `(${i + 1}) ${faces.includes(r) ? "a real photograph of Aurie (her face)" : r === plate ? "the location plate: match its architecture, light and colours exactly, take no people from it" : label.get(r)}`).join("; ");
-    const locks = people.map((w) => nw.characters[w].lock + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
+    // A character whose look changes in the story (Door washed from 3.3, the marquis after his death from 15.2) gets only
+    // the look for this shot: one text naming both made the model blend them (picture review, 2026-10-26).
+    const lockAt = (w) => [...(nw.characters[w].phases ?? [])].filter((p) => cmp(sh.scene, p.from) >= 0).sort((x, y) => cmp(y.from, x.from))[0]?.lock ?? nw.characters[w].lock;
+    const locks = people.map((w) => lockAt(w) + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
     // No face check when her face is not in the picture: from behind, POV through her eyes, or her face hidden.
     const faceVisible = !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen/i.test(sh.keyframe);
     jobs.push({
@@ -230,7 +233,7 @@ Location: ${pl.look}
 Scale: ${scale} ${pl.scale} True adult proportions, camera at adult eye level.
 ${STYLE}`;
   jobs.push({ id: "nw-test-door-talk", group: "nw-test", dir: join(ROOT, "assets", "keyframes", "neverwhere", "talk-door-21.3"), approved: join(ROOT, "assets", "keyframes", "neverwhere", "talk-door-21.3", "keyframe.png"),
-    prompt: () => shot("door", `Door is ${ch.door.height} m, petite.`, `First frame of a talking loop. Medium shot, waist up: ${ch.door.lock.replace("Filthy and ragged at first (until 3.3), washed afterwards; the outfit is the same.", "Washed and clean.")} She stands at the top of the frosted hill with the dawn behind her and to one side, facing the camera at a slight three-quarter angle, eyes on someone just beside the lens, calm and a little sad, mouth closed, hands relaxed. Her cheeks are dry.`),
+    prompt: () => shot("door", `Door is ${ch.door.height} m, petite.`, `First frame of a talking loop. Medium shot, waist up: ${ch.door.phases.at(-1).lock} She stands at the top of the frosted hill with the dawn behind her and to one side, facing the camera at a slight three-quarter angle, eyes on someone just beside the lens, calm and a little sad, mouth closed, hands relaxed. Her cheeks are dry.`),
     refs: [join(C("door"), "sheet.png"), join(P("nw-westminster"), "plate.png")] });
   jobs.push({ id: "nw-test-aurie-21.3", group: "nw-test", dir: join(ROOT, "assets", "keyframes", "neverwhere", "still-aurie-21.3"), approved: join(ROOT, "assets", "keyframes", "neverwhere", "still-aurie-21.3", "keyframe.png"),
     prompt: () => shot("aurie", `Aurie is ${ch.aurie.height} m.`, `Medium shot, waist up, of Aurie listening: ${ch.aurie.lock} Her look in this scene: ${ch.aurie.looks.find((l) => l.key === "friar's robe").look}. She stands on the frosted grass at dawn, turned three-quarters toward the camera, eyes on someone just beside the lens, calm, the faint warmth she always has, mouth closed.`),
