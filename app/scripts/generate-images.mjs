@@ -205,7 +205,8 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const lockAt = (w) => [...(nw.characters[w].phases ?? [])].filter((p) => cmp(sh.scene, p.from) >= 0).sort((x, y) => cmp(y.from, x.from))[0]?.lock ?? nw.characters[w].lock;
     const locks = people.map((w) => lockAt(w) + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
     // No face check when her face is not in the picture: from behind, POV through her eyes, or her face hidden.
-    const faceVisible = !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen/i.test(sh.keyframe);
+    // The staging counts too: "face out of view" there once let the gate reject three good back views (0.3 train).
+    const faceVisible = !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen|no faces?\b|face (buried|pressed|turned away|out of view)|back of (her|his) head/i.test(`${sh.keyframe} ${sh.staging ?? ""}`);
     jobs.push({
       id: `nw-kf-${id}`, group: `nw-${batchOf(sh.scene)}`, dir: join(K(id), "candidates"), approved: join(K(id), "keyframe.png"),
       who: (aurie || dream) && faceVisible ? "aurie" : null,
