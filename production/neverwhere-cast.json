@@ -55,9 +55,15 @@
         },
         {
           "from": "4.4",
-          "to": "9.1",
+          "to": "5.2",
           "key": "sweater",
           "look": "her black cable-knit crew-neck sweater, black jeans, black sneakers, the black sports bag on her shoulder, her long dark hair loose to mid-back, clean"
+        },
+        {
+          "from": "5.3",
+          "to": "9.1",
+          "key": "sweater (no bag)",
+          "look": "her black cable-knit crew-neck sweater, black jeans, black sneakers, her long dark hair loose to mid-back, clean; no bag (the Rat-speaker kept it at 5.2)"
         },
         {
           "from": "9.2",
@@ -939,6 +945,13 @@
       "plate": "assets/plates/nw-penthouse/plate.png",
       "approved": true,
       "approvedFrom": "assets/plates/nw-penthouse/candidates/nw-place-penthouse-v1.png"
+    },
+    "train": {
+      "name": "The morning train south",
+      "look": "Inside a British intercity train carriage on a grey morning: worn blue seats in pairs facing across small tables, rain-streaked windows, wet fields and then London's grey edge sliding past.",
+      "scale": "The carriage about 2.7 m wide; the seat backs about 1.2 m high; each table about 1 m long.",
+      "plate": null,
+      "approved": false
     }
   }
 }

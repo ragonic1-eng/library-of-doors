@@ -1,6 +1,7 @@
 """Check that the picture on screen fits every narrated line, across the whole book.
 
     tools/venv/Scripts/python tools/audit_pictures.py [scene-id ...]
+    BOOK_ID=neverwhere tools/venv/Scripts/python tools/audit_pictures.py --upto 11   (another book; chapters 0 to 11)
 
 Walks each scene the way the player shows it (a beat's still or clip stays on screen until another picture is
 named; a clip that ends holds its last frame; choice aftermaths start on the scene's last picture), groups the
@@ -17,13 +18,16 @@ for f in (os.path.join(ROOT, ".env"), os.path.join(ROOT, "app", ".env.local")):
             if "=" in line and not line.startswith("#"):
                 k, v = line.rstrip("\n").split("=", 1); os.environ.setdefault(k.strip(), v.strip())
 ORIGIN = os.environ["INFISTAR_BASE_URL"].split("/v1")[0]; KEY = os.environ["INFISTAR_API_KEY"]
-MEDIA = os.path.join(ROOT, "app", "public", "clips", "sandman")
+BOOK = os.environ.get("BOOK_ID", "sandman")  # any book (2026-10-28: Neverwhere's pictures checked against their lines)
+MEDIA = os.path.join(ROOT, "app", "public", "clips", BOOK)
 import imageio_ffmpeg
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 TMP = tempfile.mkdtemp(prefix="picaudit-")
 
-book = json.load(open(os.path.join(ROOT, "app", "src", "content", "books", "sandman", "book.json"), encoding="utf-8"))
-only = set(sys.argv[1:])
+book = json.load(open(os.path.join(ROOT, "app", "src", "content", "books", BOOK, "book.json"), encoding="utf-8"))
+args = sys.argv[1:]
+UPTO = float(args[args.index("--upto") + 1]) if "--upto" in args else None
+only = {a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] != "--upto")}
 
 
 def frames(pic):
@@ -45,6 +49,8 @@ def runs():
     """(scene, picture, [lines]) in play order; a conditional line is listed with its condition."""
     for sid, sc in book["scenes"].items():
         if only and sid not in only:
+            continue
+        if UPTO is not None and not (sid.split(".")[0].isdigit() and int(sid.split(".")[0]) <= UPTO):
             continue
         pic = None; groups = []
 
@@ -110,9 +116,10 @@ with cf.ThreadPoolExecutor(8) as ex:
         for i, l in enumerate(g["lines"]):
             s = by.get(i + 1, {"score": 0, "issue": "no score"})
             report.append({"scene": g["scene"], "where": g["where"], "picture": f"{g['pic'][0]}:{g['pic'][1]}", "line": l["text"], "cond": l["cond"],
-                           "score": s.get("score", 0), "issue": s.get("issue", "")})
-json.dump(report, open(os.path.join(ROOT, "audit", "picture-audit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                           "score": s.get("score") if isinstance(s.get("score"), (int, float)) else 0, "issue": s.get("issue") or ""})
+OUT = os.path.join(ROOT, "audit", "picture-audit.json" if BOOK == "sandman" else f"picture-audit-{BOOK}.json")
+json.dump(report, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 bad = [r for r in report if r["score"] <= 2]
 for r in bad:
     print(f"[{r['scene']} {r['where']}] {r['score']} {r['picture']} | {r['line'][:90]} | {r['issue']}")
-print(f"{len(bad)} of {len(report)} lines scored 2 or below; saved audit/picture-audit.json")
+print(f"{len(bad)} of {len(report)} lines scored 2 or below; saved {os.path.relpath(OUT, ROOT)}")

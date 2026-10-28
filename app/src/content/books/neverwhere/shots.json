@@ -53,24 +53,6 @@
       "scale": "Scale: People and creatures: Door 1.52 m. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Wide shot at eye level: door alone stands right of centre in front of the open door in the brick wall, facing camera, head down; lamp post and street left."
     },
-    "nw-3.1-rags-v": {
-      "kind": "clip",
-      "scene": "3.1",
-      "cast": [
-        "aurie",
-        "marquis"
-      ],
-      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
-      "keyframe": "Medium-wide from behind Aurie's shoulder: Aurie in her suit (rumpled black trouser suit, white shirt, black coat) at the dead end of the gaslit alley, her arm just releasing a crumpled ball of paper toward a metal dustbin; beside the bin lies what looks like a pile of black rags: it is the marquis de Carabas, curled up and hidden under his huge black coat.",
-      "motion": "The pile of rags unfolds, expands and stands up in one fluid motion, and a hand catches the paper in midair: the marquis de Carabas, a tall lean Black British man, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs over raggedy layers, high black boots; his eyes and his sudden white grin flash in the gaslight. Aurie stays still, startled but calm.",
-      "seconds": 6,
-      "source": "novel ch. 2 lines 1205-1225",
-      "why": "The marquis's entrance is the novel's best reveal and needs motion: rags becoming a man.",
-      "audited": true,
-      "place": "orme-passage",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; the marquis de Carabas 1.88 m, about one head taller than Aurie. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Over-the-shoulder from behind aurie at eye level: aurie right foreground, back to camera, arm out tossing the paper; marquis centre background lying on the ground beside the dustbin, facing camera."
-    },
     "nw-4.3-door-v": {
       "kind": "clip",
       "scene": "4.3",
@@ -88,7 +70,8 @@
       "audited": true,
       "place": "aurie-flat",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Mr Croup 1.68 m, about the same height as Aurie; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Over-the-shoulder from behind aurie at eye level: aurie left foreground, back to camera, receiver to ear; croup centre background in the open doorway facing camera; vandemar behind him right, taller, facing camera."
+      "staging": "Over-the-shoulder from behind aurie at eye level: aurie left foreground, back to camera, receiver to ear; croup centre background in the open doorway facing camera; vandemar behind him right, taller, facing camera.",
+      "newPlace": "back from the grey place to the flat"
     },
     "nw-shared-death-v": {
       "kind": "clip",
@@ -260,7 +243,7 @@
         "hunter"
       ],
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
-      "keyframe": "Medium-wide on the platform, seen from behind the group: in the near foreground, with their backs to the camera, wait Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder), Door (brown leather flying jacket over her patchwork corset bodice) and Hunter (long braid, dappled suede, quarterstaff); ahead of them the marquis de Carabas (huge black dandy's coat, locs tied back), side-on, drums an intricate rhythm on the door of a dark, empty Tube carriage. The other carriages are lit; passengers get on and off, ignoring them.",
+      "keyframe": "Medium-wide on the platform, seen from behind the group: in the near foreground, with their backs to the camera, wait Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans), Door (brown leather flying jacket over her patchwork corset bodice) and Hunter (long braid, dappled suede, quarterstaff); ahead of them the marquis de Carabas (huge black dandy's coat, locs tied back), side-on, drums an intricate rhythm on the door of a dark, empty Tube carriage. The other carriages are lit; passengers get on and off, ignoring them.",
       "motion": "The dark carriage door is pushed open six inches from inside: firelight, smoke and people glow through the gap, though the glass beside it still shows an empty dark car; an elderly bespectacled face peers out. Then the door slides fully open on straw, rushes, chickens and a blazing log fire.",
       "seconds": 8,
       "source": "novel 6-05 line 4048",
@@ -688,7 +671,8 @@
       "audited": false,
       "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Wide shot at eye level: aurie alone, asleep lying on the sofa left of centre in the midground, head to frame left, book on her chest, facing camera; kitchenette and window right."
+      "staging": "Wide shot at eye level: aurie alone, asleep lying on the sofa left of centre in the midground, head to frame left, book on her chest, facing camera; kitchenette and window right.",
+      "newPlace": "her waking life, in quick glimpses"
     },
     "nw-0.1-throne": {
       "kind": "still",
@@ -770,7 +754,8 @@
       "audited": false,
       "location": "Aurie's open-plan office off the Strand on a Friday evening, in an old London building: tall wooden sash windows onto wet brick streets at dusk, a suspended ceiling with strip lights, rows of worn wooden desks with bulky beige CRT monitors, beige keyboards and in-trays, grey filing cabinets, tired carpet tiles.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Jessica Bartram 1.68 m, about the same height as Aurie. Desks waist-high; the ceiling about 2.8 m; the windows about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium shot at eye level: aurie seated right of centre behind her desk facing camera, looking down at the framed photo of jessica in the foreground centre; jessica only in the photograph."
+      "staging": "Medium shot at eye level: aurie seated right of centre behind her desk facing camera, looking down at the framed photo of jessica in the foreground centre; jessica only in the photograph.",
+      "newPlace": "her waking life, in quick glimpses"
     },
     "nw-1.2-coin": {
       "kind": "still",
@@ -1488,7 +1473,7 @@
         "anaesthesia"
       ],
       "place": "ratspeaker-hall",
-      "keyframe": "By the hall's spits: Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) eats the last of Aurie's bananas, the I AM 11 badge on her rags; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) sits beside her, looking at the cooking meat with suspicion.",
+      "keyframe": "By the hall's spits: Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) eats the last of Aurie's bananas, the I AM 11 badge on her rags; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) sits beside her, looking at the cooking meat with suspicion.",
       "source": "novel ch. 4 lines 2076-2125",
       "audited": false,
       "location": "The Rat-speakers' hall under London: greasy fires, rat holes in every wall, people lying prostrate before a single rat.",
@@ -1503,7 +1488,7 @@
         "anaesthesia"
       ],
       "place": "embankment",
-      "keyframe": "Night on the Embankment bench: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) and Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) sit side by side, the girl fingering the quartz beads at her throat as she talks without looking up; behind them the Albert Bridge glitters with tiny white lights doubled in the Thames.",
+      "keyframe": "Night on the Embankment bench: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) and Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) sit side by side, the girl fingering the quartz beads at her throat as she talks without looking up; behind them the Albert Bridge glitters with tiny white lights doubled in the Thames.",
       "source": "novel ch. 4 lines 2309-2385",
       "audited": false,
       "newPlace": "travel: up onto the Embankment",
@@ -1521,7 +1506,7 @@
         "hunter"
       ],
       "place": "nights-bridge",
-      "keyframe": "At the start of Night's Bridge: Varney (huge, shaven head, patched car-seat jacket) shoves Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) to the stones; Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) hisses at him like a cornered rat; behind them a tall woman in dappled leather, Hunter (tall Asian woman, long braid fading to bronze, quarterstaff), watches from the dark.",
+      "keyframe": "At the start of Night's Bridge: Varney (huge, shaven head, patched car-seat jacket) shoves Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) to the stones; Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) hisses at him like a cornered rat; behind them a tall woman in dappled leather, Hunter (tall Asian woman, long braid fading to bronze, quarterstaff), watches from the dark.",
       "source": "novel ch. 4 lines 2772-2800",
       "audited": false,
       "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
@@ -1536,7 +1521,7 @@
         "hunter"
       ],
       "place": "nights-bridge",
-      "keyframe": "Hunter (tall Asian woman, long braid fading to bronze, thin sleeveless dappled suede top, leather leggings) hauls Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) back by the collar at the edge of the dark; quartz beads roll away into the black.",
+      "keyframe": "Hunter (tall Asian woman, long braid fading to bronze, thin sleeveless dappled suede top, leather leggings) hauls Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) back by the collar at the edge of the dark; quartz beads roll away into the black.",
       "source": "novel ch. 4 lines 2895-2915",
       "audited": false,
       "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
@@ -1633,7 +1618,8 @@
       "audited": false,
       "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Wide shot at eye level: aurie-dream stands centre-left facing camera beside the tall window at left that shows her reflection; table in the foreground, the row of doors behind her."
+      "staging": "Wide shot at eye level: aurie-dream stands centre-left facing camera beside the tall window at left that shows her reflection; table in the foreground, the row of doors behind her.",
+      "newPlace": "back in the library after a glimpse of her waking life"
     },
     "nw-0.3-window": {
       "kind": "still",
@@ -1711,21 +1697,6 @@
       "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Medium shot at eye level: Ross centre-right standing over the pile, facing camera, knife in his right hand; Door foreground right, asleep on the floor under the rags, her face toward camera."
     },
-    "nw-1.1-ross-tear": {
-      "kind": "still",
-      "scene": "1.1",
-      "cast": [
-        "door",
-        "ross"
-      ],
-      "place": "tunnels",
-      "keyframe": "In the low stone burrow by lamplight: Mr Ross (huge, hairless, grubby, filthy T-shirt and crusted jeans) looms over Door (filthy, blood-stained and tangled, the enormous brown leather flying jacket, short matted near-black hair), gripping her by the collar of her jacket; a thin cut on her forearm where his knife has nicked it; she stares up at him, defiant.",
-      "source": "novel ch. 1 lines 420-440",
-      "audited": false,
-      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
-      "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium two-shot at eye level: door left, standing, three-quarter facing right and up at ross; ross right, standing in profile facing left, gripping her collar."
-    },
     "nw-1.2-postit": {
       "kind": "still",
       "scene": "1.2",
@@ -1785,7 +1756,8 @@
       "audited": false,
       "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
       "scale": "Scale: People and creatures: Jessica Bartram 1.68 m; Door 1.52 m, about half a head shorter than Jessica Bartram. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Wide shot at eye level: jessica stands centre facing camera, looking ahead; door lies in the foreground at her feet, centre-right, on her side facing camera."
+      "staging": "Wide shot at eye level: jessica stands centre facing camera, looking ahead; door lies in the foreground at her feet, centre-right, on her side facing camera.",
+      "newPlace": "a memory of Friday night"
     },
     "nw-1.2-eyes": {
       "kind": "still",
@@ -2117,20 +2089,6 @@
       "newPlace": "She leaves the flat for the Tube.",
       "staging": "Medium shot from behind at eye level: aurie alone, centre, back to camera in the crowd, facing the open train at right."
     },
-    "nw-4.1-fall": {
-      "kind": "still",
-      "scene": "4.1",
-      "cast": [
-        "aurie"
-      ],
-      "place": "tube-rush",
-      "keyframe": "The train is gone: Aurie in her suit (black trouser suit, white shirt, black coat with one sleeve torn, a graze on her hand) is on her hands and knees on the platform edge, her coat sleeve ripped away at the shoulder, her hand grazed, her briefcase dropped; commuters walk past without looking down.",
-      "source": "novel ch. 3 lines 1572-1578",
-      "audited": false,
-      "location": "A crowded London Underground platform, Monday morning rush hour, curved tiled walls, a train at the platform.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors are about 1.9 m high: a standing adult's head comes close to the top of the door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Wide shot at low eye level: aurie alone centre foreground on hands and knees facing camera, briefcase right; commuters walk toward camera behind her."
-    },
     "nw-4.1-tower": {
       "kind": "still",
       "scene": "4.1",
@@ -2159,21 +2117,6 @@
       "location": "A large crystalline mirrored office tower in the City of London: a cold marble lobby with uniformed security guards, mirrored lift doors, glass, and posters for an exhibition called Angels over England.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The lobby about 6 m high; the lift doors about 2.2 m; the posters about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Medium shot at eye level inside the lift: Aurie left, side-on, facing her reflection right; the mirror repeats her behind."
-    },
-    "nw-4.2-agent": {
-      "kind": "still",
-      "scene": "4.2",
-      "cast": [
-        "aurie"
-      ],
-      "place": "flat-living",
-      "keyframe": "Aurie's living room: a young estate agent in a camel coat shows a middle-aged couple round, pointing at the window; Aurie in her suit (black trouser suit, white shirt, black coat with one sleeve torn, a graze on her hand) stands in the middle of the room between them, and none of them sees her.",
-      "source": "novel ch. 3 lines 1700-1730",
-      "audited": false,
-      "newPlace": "travel: home to her flat",
-      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Wide shot at eye level: aurie right foreground standing facing camera; estate agent left background in profile facing right pointing at the window; couple centre background by the window, backs half turned."
     },
     "nw-4.4-door": {
       "kind": "still",
@@ -2266,22 +2209,6 @@
       "scale": "Scale: People and creatures: Aurie 1.65 m; Iliaster 1.55 m, about half a head shorter than Aurie. Rat holes are fist-sized; a rat is about 25 to 30 cm nose to rump; trestles are waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Wide shot from behind at eye level: aurie centre-left foreground, back to camera, bag on shoulder; iliaster left beside her, three-quarter to camera with his lamp; crouching people in the hall beyond."
     },
-    "nw-5.4-brother-v": {
-      "kind": "clip",
-      "scene": "5.4",
-      "cast": [
-        "arch-family"
-      ],
-      "place": "portico-hall",
-      "keyframe": "Close on one framed picture in the white hall of the House Without Doors: inside it, a Victorian pool room, and Door's brother, a young man of the House of the Arch, faintly translucent like a memory, standing at the pool's edge.",
-      "motion": "The picture moves like a memory: the young man turns, a shadow passes, and then he is floating face down in the still water of the pool; the frame stays still around it. Locked-off or slow camera; no cut.",
-      "seconds": 5,
-      "source": "novel ch. 3 lines 2210-2240",
-      "audited": false,
-      "location": "The white entrance chamber of the House Without Doors: walls hung edge to edge with framed pictures, each picture a different room of the house, soft even light, a white floor.",
-      "scale": "Scale: People and creatures: Door's mother, sister and brother 1.6 m. The chamber about 4 m high; each picture about the size of a door, about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Close-up of one framed picture, camera square to the wall: the brother alone, centre inside the frame, at the pool edge, side-on."
-    },
     "nw-5.4-mother": {
       "kind": "still",
       "scene": "5.4",
@@ -2332,7 +2259,7 @@
         "aurie"
       ],
       "place": "nights-bridge",
-      "keyframe": "At the far end of the bridge, seen from behind: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) stands with the candle-lamp in one hand and her other hand open and empty at her side, staring back into the total black.",
+      "keyframe": "At the far end of the bridge, seen from behind: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) stands with the candle-lamp in one hand and her other hand open and empty at her side, staring back into the total black.",
       "source": "novel ch. 4 lines 2878-2882",
       "audited": false,
       "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
@@ -2398,7 +2325,7 @@
         "longtail"
       ],
       "place": "ratspeaker-hall",
-      "keyframe": "Medium-wide by firelight: Aurie in her sweater (black cable-knit sweater, black jeans, black sports bag on her shoulder) reaches for a glass dagger on a trestle; across it the Lord Rat-speaker (tall, permanently stooped, long greasy hair, patchy beard, calico-fur-trimmed rags) watches, fingertips pressed together; on the trestle Master Longtail, a large old dark brown rat with a long pink tail, a grizzled muzzle and a torn left ear, turns his head away.",
+      "keyframe": "Medium-wide by firelight: Aurie in her sweater (black cable-knit sweater, black jeans) reaches for a glass dagger on a trestle; across it the Lord Rat-speaker (tall, permanently stooped, long greasy hair, patchy beard, calico-fur-trimmed rags) watches, fingertips pressed together; on the trestle Master Longtail, a large old dark brown rat with a long pink tail, a grizzled muzzle and a torn left ear, turns his head away.",
       "source": "dead end (dead-2.4); the hall, novel ch. 4 lines 2076-2125; Longtail of the clan Gray, dark brown, 1134, 2061",
       "location": "The Rat-speakers' hall under London: greasy fires, rat holes in every wall, people lying prostrate before a single rat.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; the Lord Rat-speaker 1.85 m (permanently stooped, so he stands about 1.65 m), about one head taller than Aurie; Master Longtail 0.3 m (nose to rump, the tail as long again). Rat holes are fist-sized; a rat is about 25 to 30 cm nose to rump; trestles are waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
@@ -2496,11 +2423,12 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-02 line 2972",
-      "keyframe": "Inside Harrods after closing, every light in the hall burning, the first market stalls set up on the shop counters: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) stops dead and stares around; beside her Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) watches her, faintly amused.",
+      "keyframe": "Inside Harrods after closing, every light in the hall burning, the first market stalls set up on the shop counters: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) stops dead and stares around; beside her Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) watches her, faintly amused.",
       "staging": "Wide shot at eye level: Aurie centre, three-quarter to camera, staring up and round; Hunter beside her, right, a step back, facing her; stalls and lights fill the background.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Hunter 1.78 m, about half a head taller than Aurie. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Hunter 1.78 m, about half a head taller than Aurie. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "through the doors, inside the store"
     },
     "nw-7.1-market": {
       "audited": true,
@@ -2510,7 +2438,7 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-02 line 2972",
-      "keyframe": "The Floating Market in the Egyptian Room at its height: a knight in armour selling lost property, a dentist working a hand drill on a customer, dream sellers with jars of light; Aurie, seen from behind, in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), stands alone in the middle of the jostling crowd, small among them.",
+      "keyframe": "The Floating Market in the Egyptian Room at its height: a knight in armour selling lost property, a dentist working a hand drill on a customer, dream sellers with jars of light; Aurie, seen from behind, in her sweater (black cable-knit sweater, black jeans, black sneakers), stands alone in the middle of the jostling crowd, small among them.",
       "staging": "Wide shot, slight high angle over the crowd: Aurie centre, small, seen from behind, alone; traders and stalls all round her, faces small or turned away.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
@@ -2525,7 +2453,7 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-03 line 3102",
-      "keyframe": "Over-the-shoulder shot at a market stall with a hand-painted sign OLD BAILEY'S BIRDS AND INFORMATION and smaller signs YOU WANTS IT, WE KNOWS IT; cages of rooks and starlings; in the near foreground Aurie, seen from behind in her sweater (black cable-knit sweater, the sports bag strap on her shoulder, her long dark hair); facing her and the camera behind the counter, Old Bailey (short and round, grey muttonchops, a coat covered entirely in feathers, ropes wound round him, spectacles on a string) leans forward with a sly grin.",
+      "keyframe": "Over-the-shoulder shot at a market stall with a hand-painted sign OLD BAILEY'S BIRDS AND INFORMATION and smaller signs YOU WANTS IT, WE KNOWS IT; cages of rooks and starlings; in the near foreground Aurie, seen from behind in her sweater (black cable-knit sweater, her long dark hair); facing her and the camera behind the counter, Old Bailey (short and round, grey muttonchops, a coat covered entirely in feathers, ropes wound round him, spectacles on a string) leans forward with a sly grin.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; Old Bailey centre-right behind the counter, facing her and the lens.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
@@ -2556,7 +2484,7 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-03 line 3102",
-      "keyframe": "At the bird stall: Old Bailey (short and round, grey muttonchops, a coat covered entirely in feathers, ropes wound round him, spectacles on a string) waves a white handkerchief over his head like a flag, delighted, pointing off toward the Food Halls, while Aurie, seen from behind in her sweater (black cable-knit sweater, the sports bag on her shoulder), watches him from the near foreground.",
+      "keyframe": "At the bird stall: Old Bailey (short and round, grey muttonchops, a coat covered entirely in feathers, ropes wound round him, spectacles on a string) waves a white handkerchief over his head like a flag, delighted, pointing off toward the Food Halls, while Aurie, seen from behind in her sweater (black cable-knit sweater), watches him from the near foreground.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; Old Bailey centre, facing camera, handkerchief raised.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
@@ -2571,7 +2499,7 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-05 line 3244",
-      "keyframe": "Through the market crowd, five pale black-haired sisters sweep past in a line, four in heavy velvet gowns of dark green, chocolate, royal blue and blood-red, silver jewellery, moving silently; the last of them is Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen), the palest; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the black sports bag on her shoulder), stands aside to let them pass.",
+      "keyframe": "Through the market crowd, five pale black-haired sisters sweep past in a line, four in heavy velvet gowns of dark green, chocolate, royal blue and blood-red, silver jewellery, moving silently; the last of them is Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen), the palest; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans), stands aside to let them pass.",
       "staging": "Medium-wide at eye level: the sisters cross the frame right to left in a line, side-on; Lamia last, nearest camera; Aurie foreground left, back half to camera, watching them pass.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
@@ -2586,7 +2514,7 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-05 line 3244",
-      "keyframe": "In the market crowd, Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen) has turned her head as she passes and smiles at the camera, a cold, lovely smile; over the foreground shoulder of Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), seen from behind, her long dark hair.",
+      "keyframe": "In the market crowd, Lamia (very pale porcelain skin, foxglove eyes, plum lips, black hair in a Greek updo bound with white ribbons, thin white sheer Greek linen) has turned her head as she passes and smiles at the camera, a cold, lovely smile; over the foreground shoulder of Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers), seen from behind, her long dark hair.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, back to camera; Lamia centre-right, three-quarter to camera, smiling at her over her own shoulder.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
@@ -2726,7 +2654,7 @@
       ],
       "place": "harrods-market",
       "source": "novel 5-09 line 3450",
-      "keyframe": "The Food Hall emptying: a hooded Black Friar in a black habit rings a brass handbell; traders pack their stalls away; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) and Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) turn to leave together.",
+      "keyframe": "The Food Hall emptying: a hooded Black Friar in a black habit rings a brass handbell; traders pack their stalls away; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers), Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) and Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) turn to leave together.",
       "staging": "Wide shot at eye level: the friar background centre with the bell; the four foreground, left to right Aurie, Door, the marquis, Hunter, walking toward camera.",
       "kind": "still",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
@@ -2743,7 +2671,7 @@
       "place": "tunnels",
       "source": "novel 5-09 line 3450",
       "newPlace": "They leave the market and go down into the sewers.",
-      "keyframe": "At the bottom of an iron ladder in a dark brick sewer tunnel, lamp light: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) turns back to face Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder), with a cold, polite smile, one hand raised to stop her; behind him Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) will not look at her.",
+      "keyframe": "At the bottom of an iron ladder in a dark brick sewer tunnel, lamp light: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) turns back to face Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans), with a cold, polite smile, one hand raised to stop her; behind him Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) will not look at her.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; the marquis centre-right facing her and camera, hand raised; Door background right, turned away.",
       "kind": "still",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
@@ -2773,7 +2701,7 @@
       ],
       "place": "tunnels",
       "source": "novel 5-09 line 3450",
-      "keyframe": "A long dark brick sewer tunnel: far ahead a small lamp light bobs away round a bend; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), seen from behind, follows at a distance, one hand on the wet wall.",
+      "keyframe": "A long dark brick sewer tunnel: far ahead a small lamp light bobs away round a bend; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers), seen from behind, follows at a distance, one hand on the wet wall.",
       "staging": "Wide shot from behind at eye level: Aurie centre foreground, back to camera; the lamp a small point of light far ahead, centre.",
       "kind": "still",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
@@ -2868,7 +2796,7 @@
       ],
       "place": "tunnels",
       "source": "novel 6-01 line 3729",
-      "keyframe": "Seen from behind, walking away from camera in a dark tunnel under the City toward a crack of light ahead: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) strides in front pointing toward the light; behind him Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) and Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) with the lamp.",
+      "keyframe": "Seen from behind, walking away from camera in a dark tunnel under the City toward a crack of light ahead: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) strides in front pointing toward the light; behind him Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) and Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) with the lamp.",
       "staging": "Wide shot from behind at eye level: all four walking away from camera toward the light; the marquis ahead centre, Door and Aurie side by side behind him, Hunter last, nearest camera.",
       "kind": "still",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
@@ -2883,7 +2811,7 @@
       ],
       "place": "tunnels",
       "source": "novel 6-01 line 3729",
-      "keyframe": "By the light of a lamp in the tunnel: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) holds a tattered London Underground map up to Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder), tapping one station with a long finger, a white grin; she frowns at it.",
+      "keyframe": "By the light of a lamp in the tunnel: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) holds a tattered London Underground map up to Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers), tapping one station with a long finger, a white grin; she frowns at it.",
       "staging": "Medium two-shot at eye level: the marquis left, three-quarter to camera, holding up the map; Aurie right, side-on, facing him and the map.",
       "kind": "still",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
@@ -2915,7 +2843,7 @@
       "place": "central-line",
       "source": "novel 6-02 line 3784",
       "newPlace": "Into the passages of Bank station.",
-      "keyframe": "A tiled Tube passage at Bank station: Lear (a very tall British Vietnamese busker, long forked black beard, ragged T-shirt, a battered saxophone) plays his saxophone, an old army coat spread at his feet with three coins on it; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder), stops to watch in the near foreground.",
+      "keyframe": "A tiled Tube passage at Bank station: Lear (a very tall British Vietnamese busker, long forked black beard, ragged T-shirt, a battered saxophone) plays his saxophone, an old army coat spread at his feet with three coins on it; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans), stops to watch in the near foreground.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground right, seen from behind; Lear centre-left, three-quarter to camera, playing; the passage behind.",
       "kind": "still",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
@@ -2931,7 +2859,7 @@
       "place": "central-line",
       "source": "novel 6-03 line 3860",
       "lookKey": "sweater",
-      "keyframe": "A Central Line platform at night, a few late passengers: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) stands near the platform edge reading a poster; beside her Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) has gone suddenly still, staring at the edge.",
+      "keyframe": "A Central Line platform at night, a few late passengers: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers) stands near the platform edge reading a poster; beside her Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) has gone suddenly still, staring at the edge.",
       "staging": "Medium two-shot at eye level, side-on along the platform: Aurie left near the edge, facing the poster wall; Hunter right, facing the platform edge, tense.",
       "kind": "still",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
@@ -2993,7 +2921,7 @@
       "place": "earls-carriage",
       "source": "novel 7-01 line 4082",
       "newPlace": "Through the carriage door, into the earl's court.",
-      "keyframe": "Inside the carriage court: straw, chickens, the fire blazing at the far end; old men-at-arms in knitted chain mail and tin hats, a great grey wolfhound; Tooley (an old painted jester in faded red-and-yellow motley) leads in the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers), who shuffles toward his wooden throne; Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands, the black sports bag on her shoulder) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stand just inside the door, staring.",
+      "keyframe": "Inside the carriage court: straw, chickens, the fire blazing at the far end; old men-at-arms in knitted chain mail and tin hats, a great grey wolfhound; Tooley (an old painted jester in faded red-and-yellow motley) leads in the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers), who shuffles toward his wooden throne; Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stand just inside the door, staring.",
       "staging": "Wide shot at eye level down the length of the carriage: Aurie and Door foreground left, backs half to camera; Tooley and the earl centre, coming toward camera; the fire at the far end.",
       "kind": "still",
       "location": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
@@ -3087,7 +3015,7 @@
       "place": "earls-library",
       "source": "novel 7-08 line 4398",
       "newPlace": "Through the door behind the throne, into the earl's library.",
-      "keyframe": "The earl's library of lost things: towering shelves of umbrellas, dentures, tennis rackets, a wooden leg, four garden gnomes; the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) shuffles in ahead, pleased with it all; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands, the black sports bag on her shoulder) follow, staring up.",
+      "keyframe": "The earl's library of lost things: towering shelves of umbrellas, dentures, tennis rackets, a wooden leg, four garden gnomes; the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) shuffles in ahead, pleased with it all; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands) follow, staring up.",
       "staging": "Wide shot, slight low angle: the shelves rise behind; the earl centre, facing camera; Door and Aurie behind him left and right, looking up.",
       "kind": "still",
       "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
@@ -3119,7 +3047,7 @@
       "place": "central-line",
       "source": "novel 7-10 line 4474",
       "newPlace": "The train stops, and they step off.",
-      "keyframe": "A deserted Tube platform with an old enamel station sign reading BRITISH MUSEUM: Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder), stands on the platform staring up at the sign; in the open carriage door behind her the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) booms with laughter.",
+      "keyframe": "A deserted Tube platform with an old enamel station sign reading BRITISH MUSEUM: Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans), stands on the platform staring up at the sign; in the open carriage door behind her the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) booms with laughter.",
       "staging": "Medium two-shot at eye level: Aurie foreground left, seen from behind, looking up at the sign; the earl right background in the carriage doorway, facing camera, laughing.",
       "kind": "still",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
@@ -3166,7 +3094,7 @@
       "place": "tunnels",
       "audited": true,
       "source": "novel 5-12 line 3420",
-      "keyframe": "On a narrow ledge above a roaring storm drain, by lamp light: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) hugs Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder), her face hidden against Door's shoulder; the lamp set down on the ledge beside them.",
+      "keyframe": "On a narrow ledge above a roaring storm drain, by lamp light: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) hugs Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans), her face hidden against Door's shoulder; the lamp set down on the ledge beside them.",
       "staging": "Medium two-shot at eye level: Door right, facing camera over Aurie's shoulder, arms round her; Aurie left, back to camera, face hidden.",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3196,7 +3124,7 @@
       "place": "central-line",
       "audited": true,
       "source": "novel 6-03 line 3826",
-      "keyframe": "On the Central Line platform against the tiled back wall: Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, the sports bag on her shoulder), her back to the camera, shaking; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) holds her hand tightly, looking up at her face with concern.",
+      "keyframe": "On the Central Line platform against the tiled back wall: Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched), her back to the camera, shaking; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) holds her hand tightly, looking up at her face with concern.",
       "staging": "Medium two-shot at eye level: Aurie left, back to camera, shoulders hunched; Door right, three-quarter to camera, holding her hand and looking up at her.",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3211,7 +3139,7 @@
       ],
       "place": "central-line",
       "source": "novel 8-03 line 4628",
-      "keyframe": "The same platform under the old enamel sign BRITISH MUSEUM, sealed and disused: dust lying like snow, peeling 1930s posters for malted drinks, no passengers; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) looks along it; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) with a torch beside her.",
+      "keyframe": "The same platform under the old enamel sign BRITISH MUSEUM, sealed and disused: dust lying like snow, peeling 1930s posters for malted drinks, no passengers; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) looks along it; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) with a torch beside her.",
       "staging": "Wide shot at eye level along the platform: Aurie foreground left, seen from behind; Door centre and Hunter right, a step ahead, facing down the platform; the sign high on the wall.",
       "kind": "still",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
@@ -3242,7 +3170,7 @@
       ],
       "place": "central-line",
       "source": "novel 8-04 line 4663",
-      "keyframe": "At the end of the disused platform, a rusted iron door in the tiled wall: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) lays her palm flat on it, eyes closed; Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) holds up a torch; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) watches.",
+      "keyframe": "At the end of the disused platform, a rusted iron door in the tiled wall: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) lays her palm flat on it, eyes closed; Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) holds up a torch; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) watches.",
       "staging": "Medium shot at eye level: Door centre-right, side-on, palm on the iron door; Hunter right, torch raised; Aurie foreground left, seen from behind.",
       "kind": "still",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
@@ -3288,7 +3216,7 @@
       ],
       "place": "museum-storeroom",
       "source": "novel 8-06 line 4739",
-      "keyframe": "A dim museum storeroom crowded with junk: Egyptian cat statues, crates, broken urns, plaster saints on plinths; Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands, the black sports bag on her shoulder) has just opened her eyes and stares round; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) beside her rolls up a scroll, pleased.",
+      "keyframe": "A dim museum storeroom crowded with junk: Egyptian cat statues, crates, broken urns, plaster saints on plinths; Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands) has just opened her eyes and stares round; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) beside her rolls up a scroll, pleased.",
       "staging": "Medium two-shot at eye level: Aurie left, three-quarter to camera, eyes wide; Door right, side-on, rolling up the scroll; the junk receding behind.",
       "kind": "still",
       "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
@@ -3306,7 +3234,7 @@
       ],
       "place": "museum-storeroom",
       "source": "novel 8-07 line 4765",
-      "keyframe": "Round a corner in the dim museum storeroom: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) and Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) stand perfectly still on two plinths on either side of the aisle, posed like exhibits; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) have stopped dead between them.",
+      "keyframe": "Round a corner in the dim museum storeroom: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) and Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) stand perfectly still on two plinths on either side of the aisle, posed like exhibits; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) have stopped dead between them.",
       "staging": "Wide shot from behind at eye level down the aisle: Aurie and Door centre foreground, backs to camera; Croup on his plinth left, Vandemar on his plinth right, both facing camera.",
       "kind": "still",
       "location": "A museum storeroom: a dim hall crowded with junk, crates and statues on plinths.",
@@ -3354,7 +3282,7 @@
       "place": "museum-steps",
       "source": "novel 8-08 line 4844",
       "newPlace": "Out of the storeroom into the street.",
-      "keyframe": "Great Russell Street at night beside the high black railings of the British Museum, seen from behind: Door (short choppy near-black hair with copper lights, the enormous brown leather flying jacket) and Aurie, in her ruined sweater and jeans (mud to the knees, the black sports bag on her shoulder), run hand in hand along the pavement away from the camera; the white columned museum lit up beyond the railings.",
+      "keyframe": "Great Russell Street at night beside the high black railings of the British Museum, seen from behind: Door (short choppy near-black hair with copper lights, the enormous brown leather flying jacket) and Aurie, in her ruined sweater and jeans (mud to the knees), run hand in hand along the pavement away from the camera; the white columned museum lit up beyond the railings.",
       "staging": "Wide shot from behind at eye level: Door and Aurie centre, running away from camera along the railings; the museum lit up beyond, right.",
       "kind": "still",
       "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
@@ -3369,7 +3297,7 @@
       ],
       "place": "museum-steps",
       "source": "novel 8-08 line 4844",
-      "keyframe": "At a side gate in the museum's black railings at night: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) grips the bars with both hands and pushes, grey-faced with exhaustion, nothing happening; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) stands at her shoulder.",
+      "keyframe": "At a side gate in the museum's black railings at night: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) grips the bars with both hands and pushes, grey-faced with exhaustion, nothing happening; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) stands at her shoulder.",
       "staging": "Medium two-shot at eye level: Door centre, three-quarter to camera, gripping the gate; Aurie foreground left, seen from behind, at her shoulder.",
       "kind": "still",
       "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
@@ -3431,7 +3359,7 @@
       "place": "museum-hall",
       "source": "novel 8-10 line 4935",
       "newPlace": "Through the dark galleries of the museum.",
-      "keyframe": "A dark museum gallery of Egyptian statues lit only by exit lights: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) strides ahead reading a scroll; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) follows, looking up at the huge stone pharaohs.",
+      "keyframe": "A dark museum gallery of Egyptian statues lit only by exit lights: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) strides ahead reading a scroll; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) follows, looking up at the huge stone pharaohs.",
       "staging": "Medium-wide at eye level: Door centre, three-quarter to camera, reading as she walks; Aurie foreground right, seen from behind; statues tower left and right.",
       "kind": "still",
       "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
@@ -3446,7 +3374,7 @@
       ],
       "place": "museum-hall",
       "source": "novel 9-02 line 5071",
-      "keyframe": "In a dark museum gallery among Greek statues: a security guard in a dark uniform walks straight past, his torch beam sweeping across Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) without stopping; Door watches him go, calm.",
+      "keyframe": "In a dark museum gallery among Greek statues: a security guard in a dark uniform walks straight past, his torch beam sweeping across Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) without stopping; Door watches him go, calm.",
       "staging": "Medium shot at eye level: the guard passing left to right in the background, torch beam crossing them; Door centre, three-quarter to camera; Aurie foreground left, seen from behind.",
       "kind": "still",
       "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
@@ -3461,7 +3389,7 @@
       ],
       "place": "museum-hall",
       "source": "novel 9-03 line 5110",
-      "keyframe": "Under a banner reading ANGELS OVER ENGLAND, the doorway of a crowded party room: a string quartet, waiters with champagne, guests in evening dress, angels in paint and stone on every wall; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stand in the doorway, small against the party.",
+      "keyframe": "Under a banner reading ANGELS OVER ENGLAND, the doorway of a crowded party room: a string quartet, waiters with champagne, guests in evening dress, angels in paint and stone on every wall; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stand in the doorway, small against the party.",
       "staging": "Wide shot from behind at eye level: Aurie and Door foreground centre in the doorway, backs to camera; the party filling the room beyond; the banner across the top.",
       "kind": "still",
       "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
@@ -3548,7 +3476,7 @@
       "place": "great-hall",
       "source": "novel 9-10 line 5375",
       "newPlace": "Through the Angelus, into the angel's hall.",
-      "keyframe": "Islington's Great Hall in near darkness: candles flicker alight one after another down the rows of iron pillars; far off, the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) walks toward the camera through them; in the near foreground Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stand hand in hand, blinking.",
+      "keyframe": "Islington's Great Hall in near darkness: candles flicker alight one after another down the rows of iron pillars; far off, the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) walks toward the camera through them; in the near foreground Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) and Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stand hand in hand, blinking.",
       "staging": "Wide shot from behind at eye level: Aurie and Door foreground centre, backs to camera, hand in hand; Islington small in the distance, centre, walking toward them between the candles.",
       "kind": "still",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
@@ -3657,25 +3585,11 @@
       "place": "central-line",
       "source": "novel 10-10 line 5760",
       "newPlace": "Back down to the station where Hunter waits.",
-      "keyframe": "On the disused platform under the BRITISH MUSEUM sign: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) stands with her arms folded exactly where they left her; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) sways, giggling, about to fold up asleep; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the black sports bag on her shoulder, her long dark hair) holds her up.",
+      "keyframe": "On the disused platform under the BRITISH MUSEUM sign: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) stands with her arms folded exactly where they left her; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) sways, giggling, about to fold up asleep; Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair) holds her up.",
       "staging": "Medium shot at eye level: Hunter right, arms folded, facing camera; Door centre, swaying; Aurie foreground left, seen from behind, holding her.",
       "kind": "still",
       "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
       "scale": "Scale: People and creatures: Hunter 1.78 m, about half a head taller than Aurie; Door 1.52 m, about half a head shorter than Aurie; Aurie 1.65 m. About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-11.3-enter": {
-      "audited": true,
-      "scene": "11.3",
-      "cast": [
-        "marquis"
-      ],
-      "place": "hospital-cellar",
-      "source": "novel 9-11 line 5410",
-      "keyframe": "A rotting room in the hospital cellar, a half-eaten kitten and a heap of razor blades on a chair: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) sweeps the chair clear with his boot, sits, crosses his legs, and waits, perfectly at ease.",
-      "staging": "Medium shot at eye level: the marquis alone, centre, seated, three-quarter to camera; the rotten doorway behind him.",
-      "kind": "still",
-      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
-      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "nw-11.3-hammer": {
       "audited": true,
@@ -3812,7 +3726,7 @@
       "place": "harrods-market",
       "audited": true,
       "source": "novel 5-05 line 3244",
-      "keyframe": "The market crowd where the sisters were: no sign of them now; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) stands looking for them.",
+      "keyframe": "The market crowd where the sisters were: no sign of them now; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) stands looking for them.",
       "staging": "Medium-wide from behind at eye level: Aurie centre foreground, back to camera; the crowd beyond, the sisters gone.",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3826,7 +3740,7 @@
       "place": "harrods-market",
       "audited": true,
       "source": "novel 5-04 line 3163",
-      "keyframe": "Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) pushes into a dense ring of spectators at the edge of a sawdust ring.",
+      "keyframe": "Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) pushes into a dense ring of spectators at the edge of a sawdust ring.",
       "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, squeezing between spectators.",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3841,7 +3755,7 @@
       "place": "harrods-market",
       "audited": true,
       "source": "novel 5-06 line 3264",
-      "keyframe": "At the edge of the ring, sitting on a crate: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) talks quietly; facing her, Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) listens, her anger gone, eyes wet.",
+      "keyframe": "At the edge of the ring, sitting on a crate: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) talks quietly; facing her, Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) listens, her anger gone, eyes wet.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; Door centre-right facing her and camera.",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3856,7 +3770,7 @@
       "place": "harrods-market",
       "audited": true,
       "source": "novel 5-07 line 3326",
-      "keyframe": "At the ringside: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) leans to whisper in the ear of Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), both watching the ring.",
+      "keyframe": "At the ringside: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) leans to whisper in the ear of Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice), both watching the ring.",
       "staging": "Medium two-shot from behind at eye level: Aurie left and Door right, backs to camera, heads together, the ring beyond.",
       "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3926,7 +3840,7 @@
       "place": "tunnels",
       "audited": true,
       "source": "novel 5-09 line 3450",
-      "keyframe": "A dark sewer tunnel, water rushing past: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) sits alone on the walkway, hunched, the lamp light of the others gone round a bend.",
+      "keyframe": "A dark sewer tunnel, water rushing past: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) sits alone on the walkway, hunched, the lamp light of the others gone round a bend.",
       "staging": "Wide shot from behind at eye level: Aurie small, centre, seated, back to camera; the dark tunnel beyond.",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3984,7 +3898,7 @@
       "place": "tunnels",
       "audited": true,
       "source": "novel 5-12 line 3623",
-      "keyframe": "A huge brick storm drain, water roaring through it: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) sits tiny on a narrow ledge above the torrent.",
+      "keyframe": "A huge brick storm drain, water roaring through it: Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) sits tiny on a narrow ledge above the torrent.",
       "staging": "Wide shot from behind at eye level: Aurie small, left, on the ledge, back to camera; the roaring water centre.",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -3999,7 +3913,7 @@
       "place": "tunnels",
       "audited": true,
       "source": "novel 5-12 line 3623",
-      "keyframe": "On the ledge above the storm drain: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) holds out her hand; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder, her long dark hair) takes it and gets up.",
+      "keyframe": "On the ledge above the storm drain: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) holds out her hand; Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, her long dark hair) takes it and gets up.",
       "staging": "Medium two-shot at eye level: Door right, three-quarter to camera, hand out; Aurie left, seen from behind, rising.",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -4154,7 +4068,8 @@
       "keyframe": "In the carriage court: elderly men-at-arms in knitted chain mail and tin hats, a great grey wolfhound at their feet, straw everywhere.",
       "staging": "Medium shot at eye level: three men-at-arms across the frame, facing camera; the hound foreground.",
       "location": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
-      "scale": "Scale: A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "through the locked carriage door, inside"
     },
     "nw-9.4-subside": {
       "kind": "still",
@@ -4219,7 +4134,7 @@
       "place": "earls-carriage",
       "audited": true,
       "source": "novel 7-04 line 4188",
-      "keyframe": "In the carriage court: the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) bends down, peering with his one eye at Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the sports bag on her shoulder, her long dark hair).",
+      "keyframe": "In the carriage court: the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) bends down, peering with his one eye at Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair).",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; the earl centre-right, leaning down toward her.",
       "location": "Inside a London Underground carriage turned into a medieval court: straw and rushes on the floor, an open log fire blazing in a stone fireplace at the far end, chickens pecking, embroidered cushions on the seats, tapestries hung over the windows and doors, smoke under the curved ceiling, the grab-straps and handrails still there, an old wooden throne at the far end.",
       "scale": "Scale: People and creatures: the earl 1.9 m, about one head taller than Aurie; Aurie 1.65 m. A Tube carriage about 2.6 m wide and 2.3 m high inside: a tall man's head nearly brushes the ceiling; the doors about 1.9 m high; seats at knee height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -4275,7 +4190,7 @@
       "place": "earls-library",
       "audited": true,
       "source": "novel 7-09 line 4440",
-      "keyframe": "In the earl's library: over the shoulder of Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the sports bag on her shoulder, her long dark hair), the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) blinks down at her, remembering.",
+      "keyframe": "In the earl's library: over the shoulder of Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair), the earl (immense and elderly, a black patch over his left eye, red-grey beard, fur cap, wine-red fur-lined dressing gown over striped pyjamas, slippers) blinks down at her, remembering.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; the earl centre-right, facing her.",
       "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; the earl 1.9 m, about one head taller than Aurie. Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -4514,7 +4429,7 @@
       "place": "museum-hall",
       "audited": true,
       "source": "novel 9-02 line 5071",
-      "keyframe": "In a dark gallery among Greek statues: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) turns to look at Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, the sports bag on her shoulder, her long dark hair), puzzled and curious.",
+      "keyframe": "In a dark gallery among Greek statues: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) turns to look at Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair), puzzled and curious.",
       "staging": "Over-the-shoulder at eye level: Aurie foreground left, seen from behind; Door centre-right, facing her.",
       "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
       "scale": "Scale: People and creatures: Door 1.52 m, about half a head shorter than Aurie; Aurie 1.65 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -4650,7 +4565,7 @@
       ],
       "place": "museum-steps",
       "source": "novel 10-06 line 5581",
-      "keyframe": "The British Museum's great stone steps at dawn, empty, Great Russell Street quiet below: Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands, the black sports bag on her shoulder) soft-shoe dances down the steps like Fred Astaire, arms out, laughing; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) at the top giggles, hand over her mouth.",
+      "keyframe": "The British Museum's great stone steps at dawn, empty, Great Russell Street quiet below: Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans where the smoke touched, grime on her face and hands) soft-shoe dances down the steps like Fred Astaire, arms out, laughing; Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) at the top giggles, hand over her mouth.",
       "staging": "Wide shot from the foot of the steps, slight low angle: Aurie centre on the steps, dancing toward camera; Door at the top, background right.",
       "kind": "still",
       "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
@@ -4915,7 +4830,8 @@
       "keyframe": "Close on a hand that is not quite a hand, furred and clawed, gripping a spear shaft above black sewer water, in fitful amber light.",
       "staging": "Close-up at eye level: the hand and spear centre; water below.",
       "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
-      "scale": "Scale: Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "inside the Beast dream"
     },
     "nw-2.2-poster": {
       "kind": "still",
@@ -5014,20 +4930,6 @@
       "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, the note in her hand, the window beyond.",
       "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "nw-3.1-turn": {
-      "kind": "still",
-      "scene": "3.1",
-      "cast": [
-        "aurie"
-      ],
-      "place": "orme-passage",
-      "audited": true,
-      "source": "novel 2-11 line 1157",
-      "keyframe": "In the gas-lit alley at dusk: Aurie, seen from behind in her suit (black trouser suit, white shirt, black coat, her long dark hair) turns on the spot, arms out a little, feeling foolish.",
-      "staging": "Medium-wide from behind at eye level: Aurie centre, back to camera, mid-turn; the gas jet beyond.",
-      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "nw-3.2-rules": {
       "kind": "still",
@@ -5137,7 +5039,8 @@
       "keyframe": "Close on a corner of the flat: a black coat on a hook, two mugs on a shelf, a row of paperbacks, all ordinary, all hers.",
       "staging": "Medium close-up at eye level: the hook and shelf fill the frame.",
       "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
-      "scale": "Scale: The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "through the front door into her living room"
     },
     "nw-4.2-shrug": {
       "kind": "still",
@@ -5288,7 +5191,8 @@
       "keyframe": "Close on the small round screen of the brass journal machine: on it Lord Portico (Door's father, a thin British Chinese man of about sixty with her heart-shaped face, almost bald, a threadbare smoking jacket), bleeding from a wound, speaks urgently.",
       "staging": "Close-up at eye level: the screen fills the frame, brass rim round it.",
       "location": "The study in the House Without Doors: a stuffed crocodile on the ceiling, an astrolabe, a bust of Portico, a brown stain; on the desk the journal machine, a cabinet of walnut, brass and prisms with a gramophone horn and a small screen.",
-      "scale": "Scale: People and creatures: Lord Portico 1.72 m. The desk is waist-high; the journal machine's screen is about the size of a hardback book; the crocodile on the ceiling is about 3 m long. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Lord Portico 1.72 m. The desk is waist-high; the journal machine's screen is about the size of a hardback book; the crocodile on the ceiling is about 3 m long. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "a memory of her father's last words"
     },
     "nw-6.1-badge": {
       "kind": "still",
@@ -5386,7 +5290,8 @@
       "keyframe": "A vision in the dark: the Great Beast of London (a colossal boar-like beast, about 3.2 m at the shoulder, bristling with broken spears, tiny red eyes) charges out of the blackness straight toward the camera, slowed as if in a dream.",
       "staging": "Wide shot, low angle: the Beast centre, coming at the lens.",
       "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
-      "scale": "Scale: People and creatures: the Great Beast of London 3.2 m (at the shoulder, about 6 m long). The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: the Great Beast of London 3.2 m (at the shoulder, about 6 m long). The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "out of the vision, back on the bridge"
     },
     "nw-6.4-alone": {
       "kind": "still",
@@ -5443,7 +5348,7 @@
       ],
       "place": "nights-bridge",
       "source": "novel 5-01 line 2929",
-      "keyframe": "The far end of the stone bridge, where worn steps lead up toward a faint light: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) walks beside Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans, the sports bag on her shoulder), neither speaking.",
+      "keyframe": "The far end of the stone bridge, where worn steps lead up toward a faint light: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a staff) walks beside Aurie, seen from behind in her sweater (black cable-knit sweater, black jeans), neither speaking.",
       "staging": "Wide shot from behind at eye level: Hunter left and Aurie right, backs to camera, walking toward the steps and the light.",
       "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
       "scale": "Scale: People and creatures: Hunter 1.78 m, about half a head taller than Aurie; Aurie 1.65 m. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -7491,6 +7396,667 @@
       "staging": "Medium-wide at eye level: Croup left at the foot of a plinth, Vandemar posed on it; Door and Aurie right, by the door, about to run.",
       "seconds": 5,
       "motion": "Aurie turns her head away at once toward the door; Door bolts for it, hand in hand with Aurie, and it opens at her touch onto white light; the two run through, seen from behind, and are gone. Croup and Vandemar stay where they are, watching. One continuous shot, locked-off camera; no cut, no close-up."
+    },
+    "nw-0.1-sleeper": {
+      "kind": "still",
+      "scene": "0.1",
+      "cast": [],
+      "place": "flat-living",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Night in a small London flat: a sleeper's shape under a blanket on a sofa, face turned away into the cushions and unrecognisable; through the window a wisp of grey nightmare smoke shaped like a boar's head and curved tusks drifts in from the dark city, red bus lights blurred in the street below.",
+      "staging": "Wide shot at eye level from the window side: the sofa centre-left with the sleeper, back to camera; the window right with the smoke curling in; no face visible.",
+      "newPlace": "back to the sleeper in London who dreams it",
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.1-report": {
+      "kind": "still",
+      "scene": "0.1",
+      "cast": [
+        "lucienne"
+      ],
+      "place": "library",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "POV of someone seated at the long reading table in Lucienne's library between worlds: across the table Lucienne, exactly as in her Sandman sheet, reads aloud from an open leather ledger by the light of the oil lantern; behind her the dark plank door marked NEVERWHERE stands on the far wall among the old carved doors; dust and sand drift in the lamplight.",
+      "staging": "POV at seated eye level across the table: lucienne centre, facing camera, eyes down on the ledger; the NEVERWHERE door background left; the lantern foreground right; the viewer's own hands not shown.",
+      "newPlace": "back in the library with Lucienne's report",
+      "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
+      "scale": "Scale: People and creatures: Lucienne 1.8 m. Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.2-matthew": {
+      "kind": "still",
+      "scene": "0.2",
+      "cast": [],
+      "place": "library",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Lucienne's library between worlds: a large glossy black raven, Matthew, perches on top of a tall gilt picture frame between the dark bookshelves, head cocked, one black feather drifting down past the canvas toward the long reading table; lantern light, dust and sand in the air.",
+      "staging": "Medium shot, slight low angle: the raven top centre on the frame; the falling feather centre; the NEVERWHERE door small in the background left; no people.",
+      "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
+      "scale": "Scale: Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.3-train": {
+      "kind": "still",
+      "scene": "0.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "train",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Grey morning inside a British intercity train carriage: Aurie in her leaving-party clothes (black long-sleeved high-necked top, black jeans, black wool coat buttoned, her long dark hair loose and still damp) slumps against the rain-streaked window, her forehead on the glass, sick and exhausted; wet fields giving way to London's grey edge slide past; an untouched paper cup of tea on the table; no umbrella.",
+      "staging": "Medium shot from the seat behind, over her shoulder at eye level: aurie left foreground, back three-quarter to camera, face turned to the window and hidden; the window fills the right half of frame.",
+      "newPlace": "the next morning, on the train south",
+      "location": "Inside a British intercity train carriage on a grey morning: worn blue seats in pairs facing across small tables, rain-streaked windows, wet fields and then London's grey edge sliding past.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The carriage about 2.7 m wide; the seat backs about 1.2 m high; each table about 1 m long. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-0.3-empty": {
+      "kind": "still",
+      "scene": "0.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "scottish-street",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "From inside the warm, crowded pub at night: through the steamed window the wet cobbled street is empty under a street lamp, rain falling, nobody on the kerb; in the near foreground, seen from behind, Aurie in her leaving-party clothes (black high-necked top, black wool coat, her long dark hair soaked) has turned her back on the party to look out.",
+      "staging": "Medium shot from behind at eye level inside the pub: aurie left foreground, back to camera; the window centre-right; the empty street beyond; blurred friends with pints at the frame edges.",
+      "location": "A narrow street in a small Scottish town at night, outside a pub with glowing windows; pelting rain, wet cobbles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pub door is about 2 m high; the umbrella opens about 1 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.2-slam": {
+      "kind": "still",
+      "scene": "1.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "aurie-flat",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "The narrow hallway of Aurie's flat at dusk: a set of keys lies on the small hall table beside the telephone and answering machine, left behind; beyond them the front door is swinging shut, a last flick of Aurie's black coat tail and the black trouser leg of her suit vanishing through the gap onto the lit stairwell.",
+      "staging": "Close-up at table height: the keys sharp in the foreground left; the closing front door out of focus in the background centre; no face.",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.1-facedown": {
+      "kind": "still",
+      "scene": "2.1",
+      "cast": [],
+      "place": "labyrinth",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "In the dream sewer at water level, fitful amber light: a body lies face down in black water clouded with blood, only a furred, clawed hand and the broken shaft of a spear showing above the surface, ripples spreading; far down the brick tunnel the vast dark shape of the Beast turns away into the dark.",
+      "staging": "Wide shot, low angle at water level: the clawed hand and broken spear foreground centre; the dreamer's dark back just breaking the surface left; the Beast small and blurred in the background tunnel; no face visible.",
+      "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
+      "scale": "Scale: Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.2-leave": {
+      "kind": "still",
+      "scene": "2.2",
+      "cast": [
+        "aurie",
+        "croup",
+        "vandemar"
+      ],
+      "place": "aurie-flat",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "The landing outside Aurie's flat, morning: Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with every seam subtly wrong) turns on the top stair to give a small mocking bow of thanks, smiling a fraction late; Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings on his right hand) is already going down the stairs ahead of him; in the near foreground, seen from behind, Aurie in her rumpled suit (black trouser suit, white shirt, no coat) holds the door.",
+      "staging": "Over-the-shoulder from behind aurie at eye level: aurie left foreground, back to camera, hand on the door edge; croup centre on the top step, three-quarter to camera, bowing; vandemar right, lower on the stairs, back half to camera.",
+      "newPlace": "back from the bathroom to the front door of the same flat",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Mr Croup 1.68 m, about the same height as Aurie; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.2-cord": {
+      "kind": "still",
+      "scene": "2.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "aurie-flat",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close on Aurie's hand in the white shirt cuff of her suit holding up the telephone receiver: its coiled cord has been cut clean through a hand's length below the receiver, the cut end hanging free in the air; the other cut end dangles from the telephone on the hall table behind; her face not seen.",
+      "staging": "Close-up at chest height: the receiver and the short cut cord centre; the telephone and the other cut end out of focus right; no face.",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-2.3-reply": {
+      "kind": "still",
+      "scene": "2.3",
+      "cast": [
+        "door"
+      ],
+      "place": "flat-living",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close on a small square of brown paper unrolled in Door's grubby, blood-stained fingers, a blue rubber band looped round her wrist; spidery handwriting, fully legible: Orme Passage, after dark. Turn three times. The tip of a brown rat's tail just leaving the edge of frame.",
+      "staging": "Close-up from slightly above: the note centre, filling the frame; fingers at its edges; no face.",
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.1-turn-v": {
+      "kind": "clip",
+      "scene": "3.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "orme-passage",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Dusk in Orme Passage, seen from behind: Aurie in her suit (black trouser suit, white shirt, black coat), her long dark hair loose, stands alone in the middle of the narrow wet alley under the single hissing gas jet, the folded note in one hand, just starting to turn.",
+      "staging": "Medium-wide from behind at eye level: aurie centre, back to camera; the gas jet top right; the dustbin at the dead end background centre.",
+      "motion": "She turns slowly on the spot three full times, anticlockwise, coat swinging out, keeping her face turned away from the lens; on the third turn the gas jet flares and gutters and the alley's shadows deepen. 5 seconds, locked-off camera, no cut.",
+      "seconds": 5,
+      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.1-toss": {
+      "kind": "still",
+      "scene": "3.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "orme-passage",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "At the dead end of the gaslit alley, from behind Aurie's shoulder: Aurie in her suit (black trouser suit, white shirt, black coat) has just thrown a crumpled ball of paper, which hangs in the air above a metal dustbin; beside the bin lies a heap of black rags and an old greatcoat, nothing human visible in it.",
+      "staging": "Over-the-shoulder from behind aurie at eye level: aurie right foreground, back to camera, arm still out; the paper ball centre in the air; the bin and the rag heap centre background.",
+      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.1-rise-v": {
+      "kind": "clip",
+      "scene": "3.1",
+      "cast": [
+        "marquis"
+      ],
+      "place": "orme-passage",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Medium shot in the gaslit dead end of Orme Passage: the marquis de Carabas, hidden as a heap of black rags and an old greatcoat, lies beside a metal dustbin on the wet cobbles; a crumpled ball of paper is arcing in from frame left toward the bin.",
+      "staging": "Medium shot at eye level, camera fixed on the bin: the rag heap centre-right on the ground beside the bin; open alley left where the paper comes in; gas jet top left.",
+      "motion": "The rag heap unfolds, expands and stands up in one fluid motion into the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs, high black boots), and his hand snaps up and catches the paper ball in midair; his eyes and a sudden white grin flash in the gaslight. 5 seconds, locked-off camera, no cut.",
+      "seconds": 5,
+      "location": "Orme Passage: a narrow alley that should not exist, one hissing gas jet, wet cobbles, a metal dustbin at the dead end.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. The alley is about 2 m wide; the dustbin is waist-high (about 1 m); the gas jet bracket is about 2.5 m up the wall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.2-upstairs": {
+      "kind": "still",
+      "scene": "3.2",
+      "cast": [
+        "door"
+      ],
+      "place": "aurie-flat",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "The stairwell of Aurie's building at night, looking up the stairs from below: on the top landing, by Aurie's half-open front door, Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted), a white bandage on her forearm, sits on the top step hugging her knees, waiting, looking down toward the camera.",
+      "staging": "Wide shot, low angle from the foot of the stairs: door small, centre top, seated on the landing facing camera; the banister rising left; the flat's door ajar behind her.",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Door 1.52 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-3.3-empty": {
+      "kind": "still",
+      "scene": "3.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "flat-living",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Aurie's lamplit living room, empty but for her: Aurie, seen from behind in her rumpled suit (black trouser suit, white shirt, no coat, her long dark hair), stands alone in the middle of the room; the front door is shut; a little dust drifts in the lamplight where Door and the marquis stood.",
+      "staging": "Medium-wide from behind at eye level: aurie centre, back to camera; the shut front door background left; the empty space by the window right.",
+      "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-taxi": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "trafalgar",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Monday morning traffic at the edge of Trafalgar Square, Nelson's Column behind: Aurie in her suit (black trouser suit, white shirt, black coat, everything neat and whole, her long dark hair loose) stands at the kerb, seen from behind, her right arm raised to hail; a black cab with its yellow TAXI light lit slides straight past her without slowing, its driver looking ahead; a second black cab follows it.",
+      "staging": "Medium-wide from behind at eye level: aurie left foreground, back to camera, arm raised; the first taxi passing centre-right; the second taxi behind it right.",
+      "newPlace": "out of the flat onto the street on her way to work",
+      "location": "Trafalgar Square on a warm October mid-morning: blue sky, Nelson's Column, the Landseer lions, red buses and black taxis, tourists feeding legions of tubby pigeons.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Nelson's Column about 52 m; each lion about 6 m long on a high plinth; a pigeon about 30 cm. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-drag-v": {
+      "kind": "clip",
+      "scene": "4.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "tube-rush",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Side-on on the crowded Tube platform at rush hour: the train doors have closed on the sleeve of Aurie's black coat; Aurie in her suit (black trouser suit, white shirt, black coat) is pulled half off balance beside the carriage, her trapped arm at a natural length against the doors, briefcase in her other hand, her face turned toward the train and hidden by her hair; commuters stand by, not looking.",
+      "staging": "Wide shot side-on at eye level along the platform: the train right; aurie centre, side-on, face hidden; commuters left background.",
+      "motion": "The train begins to move; she is dragged stumbling along the platform beside it for a few steps; the coat sleeve tears away at the shoulder with a jerk and she falls onto her hands and knees as the train slides out of frame; nobody turns. 5 seconds, locked-off camera, no cut.",
+      "seconds": 5,
+      "location": "A crowded London Underground platform, Monday morning rush hour, curved tiled walls, a train at the platform.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors are about 1.9 m high: a standing adult's head comes close to the top of the door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-look": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "gary",
+        "aurie"
+      ],
+      "place": "office",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "The open-plan office in morning light: Gary (British Chinese, neat gelled black hair, rimless glasses, grey suit, loosened blue tie) sits at his desk with a beige telephone receiver at his ear and turns his head to look round over his shoulder, puzzled, as if he heard something, looking straight past Aurie, who stands right beside his desk, seen from behind: Aurie in her suit (black trouser suit, white shirt, black coat with its left sleeve torn, a graze on her right hand).",
+      "staging": "Over-the-shoulder from behind aurie at eye level: aurie left foreground, back to camera; gary centre-right seated, head turned toward frame right, eyes not on her.",
+      "location": "Aurie's open-plan office off the Strand on a Friday evening, in an old London building: tall wooden sash windows onto wet brick streets at dusk, a suspended ceiling with strip lights, rows of worn wooden desks with bulky beige CRT monitors, beige keyboards and in-trays, grey filing cabinets, tired carpet tiles.",
+      "scale": "Scale: People and creatures: Gary 1.75 m, about half a head taller than Aurie; Aurie 1.65 m. Desks waist-high; the ceiling about 2.8 m; the windows about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.1-slam": {
+      "kind": "still",
+      "scene": "4.1",
+      "cast": [
+        "aurie",
+        "gary"
+      ],
+      "place": "office",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close on Gary's desk: Aurie's slim right hand, grazed across the back, in the torn black coat sleeve of her suit, slammed flat on the cradle of a beige desk telephone, cutting the call; Gary's hand still holding the receiver above it, frozen; loose papers jumping.",
+      "staging": "Close-up at desk height, slight high angle: her hand on the cradle centre; the receiver and Gary's hand right; no faces.",
+      "location": "Aurie's open-plan office off the Strand on a Friday evening, in an old London building: tall wooden sash windows onto wet brick streets at dusk, a suspended ceiling with strip lights, rows of worn wooden desks with bulky beige CRT monitors, beige keyboards and in-trays, grey filing cabinets, tired carpet tiles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Gary 1.75 m, about half a head taller than Aurie. Desks waist-high; the ceiling about 2.8 m; the windows about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.2-key": {
+      "kind": "still",
+      "scene": "4.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "aurie-flat",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close on the lock of Aurie's front door on the dim landing: Aurie's hand, grazed across the back, in the torn black coat sleeve of her suit, turning a key in the lock; the key turns.",
+      "staging": "Close-up at lock height: the key and hand centre; the painted door panel fills the frame; no face.",
+      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.4-handback": {
+      "kind": "still",
+      "scene": "4.4",
+      "cast": [
+        "aurie",
+        "iliaster"
+      ],
+      "place": "cashpoint-street",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Night by the glowing cash machine in the wall: Iliaster (short, old, balding, scraggly yellow-grey beard, dirt-lined face, a railwayman's lamp) pushes the bank card back into the hand of Aurie, seen from behind in her sweater (black cable-knit sweater, the black sports bag strap on her shoulder, her long dark hair), and looks her straight in the eye, startled that he can see her.",
+      "staging": "Over-the-shoulder from behind aurie at eye level: aurie left foreground, back to camera; iliaster centre-right facing her and the lens; their hands meeting on the card centre.",
+      "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Iliaster 1.55 m, about half a head shorter than Aurie. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.2-cut": {
+      "kind": "still",
+      "scene": "5.2",
+      "cast": [
+        "aurie",
+        "ratspeaker"
+      ],
+      "place": "ratspeaker-hall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close by firelight from behind Aurie's shoulder: the glass dagger of the Lord Rat-speaker (tall, permanently stooped, long greasy hair, patchy beard, calico-fur-trimmed rags) drawing away from under her jaw, leaving a thin bright red line of blood on the side of her neck below the ear; Aurie in her black cable-knit sweater, her long dark hair pushed back, her face turned away.",
+      "staging": "Close-up from behind and left of aurie at shoulder height: her neck and jaw line right of centre with the red line, face turned away; the glass blade and the Rat-speaker's hand left; his face out of focus beyond.",
+      "location": "The Rat-speakers' hall under London: greasy fires, rat holes in every wall, people lying prostrate before a single rat.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the Lord Rat-speaker 1.85 m (permanently stooped, so he stands about 1.65 m), about one head taller than Aurie. Rat holes are fist-sized; a rat is about 25 to 30 cm nose to rump; trestles are waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.4-pool": {
+      "kind": "still",
+      "scene": "5.4",
+      "cast": [
+        "arch-family"
+      ],
+      "place": "portico-hall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close on one framed picture in the white hall of the House Without Doors: inside it a Victorian tiled pool room, and Door's brother, a young man of the House of the Arch, faintly translucent like a memory, floating face down in the still green water, arms out, dark hair spread; nobody else in the room.",
+      "staging": "Close-up of one framed picture, camera square to the wall: the pool fills the frame inside the gilt frame; the brother centre, face down; white wall at the edges.",
+      "location": "The white entrance chamber of the House Without Doors: walls hung edge to edge with framed pictures, each picture a different room of the house, soft even light, a white floor.",
+      "scale": "Scale: People and creatures: Door's mother, sister and brother 1.6 m. The chamber about 4 m high; each picture about the size of a door, about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.4-gone": {
+      "kind": "still",
+      "scene": "5.4",
+      "cast": [],
+      "place": "portico-hall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "A row of framed pictures in the white hall, each showing a room of the House of the Arch now empty: a glass conservatory with a watering can dropped on its side and water spilled on the tiles; a still pool with no one in it; a small child's bed with its cover thrown back and nobody in it.",
+      "staging": "Medium shot, camera square to the wall: three frames side by side, left to right conservatory, pool, child's bed; no people.",
+      "location": "The white entrance chamber of the House Without Doors: walls hung edge to edge with framed pictures, each picture a different room of the house, soft even light, a white floor.",
+      "scale": "Scale: The chamber about 4 m high; each picture about the size of a door, about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-5.4-pocket": {
+      "kind": "still",
+      "scene": "5.4",
+      "cast": [
+        "marquis",
+        "door"
+      ],
+      "place": "portico-study",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Close on the corner of Lord Portico's desk: the long dark hand of the marquis de Carabas (very dark skin, the huge black dandy's coat with torn lace cuffs) slips a small black obsidian figurine of a boar off the desk into his coat pocket; beyond, out of focus, Door (washed, short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) stands with her back turned, looking at the journal machine.",
+      "staging": "Close-up at desk height: the hand and the obsidian boar centre-left; the coat pocket right; door small and blurred in the background right, back to camera.",
+      "location": "The study in the House Without Doors: a stuffed crocodile on the ceiling, an astrolabe, a bust of Portico, a brown stain; on the desk the journal machine, a cabinet of walnut, brass and prisms with a gramophone horn and a small screen.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Door 1.52 m, about one and a half heads shorter than the marquis de Carabas. The desk is waist-high; the journal machine's screen is about the size of a hardback book; the crocodile on the ceiling is about 3 m long. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.2-gang": {
+      "kind": "still",
+      "scene": "6.2",
+      "cast": [
+        "varney",
+        "anaesthesia"
+      ],
+      "place": "nights-bridge",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "At the head of Night's Bridge by torchlight: Varney (huge, shaven head, ruined teeth, patched car-seat jacket, tattoos, a belt of knives) leads his ragged gang of four hard men onto the stone span, glancing back with a sneer; a gob of spit glistens on the stones beside the small worn boots of Anaesthesia, who crouches in the foreground, only her boots, fur-trimmed rags and hands in frame.",
+      "staging": "Medium-wide, low angle from the stones: anaesthesia's boots and hands foreground left; the spit foreground centre; varney centre background walking away, looking back; the gang beyond him vanishing into black.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Varney 1.95 m; Anaesthesia 1.5 m, about two heads shorter than Varney. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.2-three": {
+      "kind": "still",
+      "scene": "6.2",
+      "cast": [
+        "hunter",
+        "aurie",
+        "anaesthesia"
+      ],
+      "place": "nights-bridge",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Seen from behind at the head of Night's Bridge, three figures side by side facing the absolute black of the span: Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a quarterstaff), wrist torch lit, on the left; Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, her long dark hair loose) in the middle; Anaesthesia (a small thin British Filipina of nineteen, long ragged black hair, fur-trimmed rags, a quartz-bead necklace, a red badge reading I AM 11) on the right, holding Aurie's hand.",
+      "staging": "Wide shot from behind at eye level: hunter left, aurie centre, anaesthesia right, all backs to camera; the bridge vanishing into black centre.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Hunter 1.78 m, about half a head taller than Aurie; Aurie 1.65 m; Anaesthesia 1.5 m, about half a head shorter than Aurie. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.2-span": {
+      "kind": "still",
+      "scene": "6.2",
+      "cast": [
+        "aurie",
+        "anaesthesia",
+        "hunter"
+      ],
+      "place": "nights-bridge",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Night's Bridge: a narrow medieval stone span reaching out into total black, no sky and no water, nothing above or below it; at its near end three tiny figures, Hunter, Aurie in her black sweater and little Anaesthesia, and one candle flame are just stepping onto the stones.",
+      "staging": "Very wide, high angle from above and behind: the bridge a pale line across the black from bottom centre into nothing; the three figures tiny at the bottom of frame, backs to camera.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Anaesthesia 1.5 m, about half a head shorter than Aurie; Hunter 1.78 m, about half a head taller than Aurie. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.2-shield": {
+      "kind": "still",
+      "scene": "6.2",
+      "cast": [
+        "aurie",
+        "anaesthesia"
+      ],
+      "place": "nights-bridge",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Almost total darkness on the stone bridge, seen from behind Aurie: the candle in its lemonade bottle flares white and blinding in one hand; she has flung her other arm up across her eyes, the black cable-knit sleeve of her sweater; beside her Anaesthesia's small thin hand with a quartz-bead bracelet hangs in the dark, just let go, still reaching.",
+      "staging": "Medium close-up from behind aurie's right shoulder: her raised arm and the back of her head centre-left; the blazing candle centre; the small hand lower right; no face.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Anaesthesia 1.5 m, about half a head shorter than Aurie. The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-6.4-toll": {
+      "kind": "still",
+      "scene": "6.4",
+      "cast": [],
+      "place": "nights-bridge",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Torchlight on the empty stones of Night's Bridge: a candle in a lemonade bottle lies on its side, its flame guttering out, beside a few scattered quartz beads; nobody there; black all round.",
+      "staging": "Close-up, high angle on the stones: the fallen candle bottle centre; the beads scattered left; darkness at every edge.",
+      "location": "Night's Bridge: a narrow medieval stone span into total black, no sky, no water.",
+      "scale": "Scale: The bridge is about 2 m wide with waist-high (about 1 m) stone parapets. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-flee": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "varney",
+        "hunter"
+      ],
+      "place": "harrods-market",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "The market hall: Varney (huge, shaven head, ruined teeth, patched car-seat jacket, tattoos, a belt of knives) scrambles away through the scattering crowd toward the far end of the hall, looking back over his shoulder, mouth open in a shout, small in the distance; in the foreground, seen from behind, Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, a quarterstaff) stands with the crowbar loose in her hand.",
+      "staging": "Wide shot at eye level from behind hunter: hunter right foreground, back to camera; varney small centre background, running, half turned back; spectators parting left and right.",
+      "location": "The Floating Market in Harrods' Egyptian Room at night: thousands of lights, stalls set on the shop counters, curry smoke, open fires, a jostling crowd of London Below.",
+      "scale": "Scale: People and creatures: Varney 1.95 m; Hunter 1.78 m, about half a head shorter than Varney. Shop counters are waist-high (about 1 m); the hall's ceiling is about 6 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-street": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "aurie",
+        "door",
+        "marquis",
+        "hunter"
+      ],
+      "place": "brick-wall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "A wet, empty London pavement at night beside a high blank brick wall, seen from behind: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, her long dark hair loose), Door (the enormous brown leather flying jacket, short copper-lit hair), the marquis de Carabas (the huge black dandy's coat, long locs tied back) and Hunter (long braid, quarterstaff) walk away along the street; one black taxi's yellow light far down the road.",
+      "staging": "Wide shot from behind at eye level: the four in a loose line centre, backs to camera; the empty street receding; the taxi light small, far background right.",
+      "newPlace": "out of the closed store into the street",
+      "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; the marquis de Carabas 1.88 m, about one head taller than Aurie; Hunter 1.78 m, about half a head taller than Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-walkaway": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "door",
+        "marquis",
+        "hunter"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "A dark brick sewer tunnel, water rushing along its channel: Door, the marquis de Carabas and Hunter, seen from behind, walk away along the walkway with their single lamp, already small, not looking back; the lamplight shrinking.",
+      "staging": "Wide shot at eye level from where Aurie sits: the empty walkway foreground; the three small centre background, backs to camera, the lamp with them.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m; the marquis de Carabas 1.88 m, about one and a half heads taller than Door; Hunter 1.78 m, about one head taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.3-flee": {
+      "kind": "still",
+      "scene": "8.3",
+      "cast": [
+        "varney"
+      ],
+      "place": "spiral-stair",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Looking straight down the well of a disused Tube station's spiral staircase from high above: Varney (huge, shaven head, patched car-seat jacket, empty machete sheath on his shoulder) runs down the turns far below, small, one hand on the rail; a sign on the wall reads 259 STEPS; nobody else in sight.",
+      "staging": "Wide shot, high angle straight down the stairwell: the spiral rail circling the frame; varney small centre, running away from camera.",
+      "location": "The bottom of a disused Tube station's spiral staircase: metal railings, a sign warning of 259 steps, steel lift doors.",
+      "scale": "Scale: People and creatures: Varney 1.95 m. Each step about 18 cm high; railings waist-high; the lift doors about 2.1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.4-laugh": {
+      "kind": "still",
+      "scene": "8.4",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Wide across a roaring brick storm drain by lamplight: on the narrow ledge opposite, Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, her long dark hair loose) has thrown her head back laughing helplessly, one hand against the wet wall; Door (short copper-lit hair, the enormous brown leather flying jacket), lamp in hand, stares at her, baffled; the vaulted tunnel arching over them.",
+      "staging": "Wide shot at eye level from across the drain: the torrent foreground; aurie left on the ledge, small, head thrown back, her face tiny at this distance; door right, three-quarter to camera.",
+      "newPlace": "back from the memory to the ledge",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.2-smoke-v": {
+      "kind": "clip",
+      "scene": "9.2",
+      "cast": [],
+      "place": "central-line",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Low along the edge of the empty Central Line platform at night: the first thin wisps of black smoke rise over the platform edge from the dark track bed, diaphanous like ink in water; the yellow line and the tiled wall beyond; no people in frame.",
+      "staging": "Medium shot, low angle at platform level along the edge: the edge and track bed left; the yellow line leading into the frame; the tiled back wall right.",
+      "motion": "The smoke wells up over the edge and reaches across the yellow line in slow, searching fingers toward the camera and the wall, and is still reaching at the end. 5 seconds, locked-off camera, no cut.",
+      "seconds": 5,
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.4-gone": {
+      "kind": "still",
+      "scene": "9.4",
+      "cast": [],
+      "place": "central-line",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Through the window of the moving carriage court: the station platform sliding away, empty where the marquis de Carabas stood a moment ago; only the hem of a huge black coat vanishing round the edge of the tunnel arch.",
+      "staging": "Medium-wide through the carriage window at eye level: the window frame at the edges; the empty platform centre streaking past; the tunnel arch right with the coat hem vanishing.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.1-ask": {
+      "kind": "still",
+      "scene": "10.1",
+      "cast": [
+        "aurie",
+        "door",
+        "misswhiskers"
+      ],
+      "place": "central-line",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "On the dusty disused BRITISH MUSEUM platform: Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair tangled), crouches beside Door (washed, short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and looks down at Miss Whiskers (a small sleek brown rat with very long white whiskers) sitting up in the lamplight.",
+      "staging": "Over-the-shoulder from behind aurie at low eye level: aurie left foreground, back to camera, crouching; door centre-right, three-quarter to camera; the rat foreground right on the platform, facing aurie.",
+      "location": "A Central Line platform at night, a few late passengers, posters for films and underwear, the recorded voice: Mind the Gap.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; Miss Whiskers 0.2 m (nose to rump). About 3 m from the platform edge to the back wall; Tube carriage doors about 1.9 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-pale": {
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "jessica"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "At the exhibition party: Jessica (British Korean, long dark chestnut corkscrew curls piled up, an off-the-shoulder green silk dress) has gone very pale, her smile gone, a champagne glass still in her hand, staring at someone off-frame; low at her side she crooks one finger at a security guard in a dark suit, who turns toward her in the background.",
+      "staging": "Medium shot at eye level: jessica centre, three-quarter to camera, looking off left; the guard small in the background right, turning.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.5-go": {
+      "kind": "still",
+      "scene": "10.5",
+      "cast": [
+        "jessica",
+        "aurie",
+        "door"
+      ],
+      "place": "museum-hall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Over the bare shoulder of Jessica (green silk dress, chestnut curls piled up) at the party: across the crowded room, Aurie, seen from behind in her ruined sweater and jeans, walks away through the guests in evening dress beside Door (the enormous brown leather flying jacket), not looking back.",
+      "staging": "Over-the-shoulder from behind jessica at eye level: jessica right foreground, back three-quarter to camera; aurie and door small centre background, backs to camera, walking away.",
+      "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
+      "scale": "Scale: People and creatures: Jessica Bartram 1.68 m, about the same height as Aurie; Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.1-light-v": {
+      "kind": "clip",
+      "scene": "11.1",
+      "cast": [
+        "islington",
+        "door",
+        "aurie"
+      ],
+      "place": "great-hall",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Islington's Great Hall by candlelight, wide: the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth) stands by the rock pool with one hand raised; before her, seen from behind, Door (the enormous brown leather flying jacket) holding the black statuette, and Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, grime on her hands, her long dark hair tangled).",
+      "staging": "Wide shot at eye level from behind aurie and door: door left and aurie right foreground, backs to camera; islington centre background facing camera, hand raised; pillars and waterfall behind.",
+      "motion": "Every candle flame stretches upward at once and the light swells to pure white, washing out the pillars, the waterfall and the three figures until nothing is left but white. 5 seconds, locked-off camera, no cut.",
+      "seconds": 5,
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: the Angel Islington 1.55 m, about half a head shorter than Aurie; Door 1.52 m, about half a head shorter than Aurie; Aurie 1.65 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.2-outside": {
+      "kind": "still",
+      "scene": "11.2",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "Dawn at the British Museum, from the top of the great stone steps, seen from behind: Door (the enormous brown leather flying jacket, short copper-lit hair) and Aurie in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, grime on her hands, her long dark hair tangled) step out between the columns; the empty steps run down to Great Russell Street, quiet and grey below.",
+      "staging": "Wide shot from behind at eye level between the columns: door left and aurie right at the top step, backs to camera; the steps and the empty street filling the lower frame.",
+      "newPlace": "out through the museum doors at dawn",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.3-walkin": {
+      "kind": "still",
+      "scene": "11.3",
+      "cast": [
+        "marquis"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
+      "keyframe": "The rotting cellar of the closed hospital, oily water on the floor: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs, high black boots), seen from behind, steps through a rotten doorway into the lantern-lit room where Croup and Vandemar keep house: a chair heaped with razor blades, a half-eaten kitten on a crate, nobody home.",
+      "staging": "Medium-wide from behind at eye level: marquis centre, back to camera, in the doorway; the room beyond with the chair of razor blades right; nobody else.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.1-cry": {
+      "kind": "still",
+      "scene": "8.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (one picture was carrying several moments)",
+      "keyframe": "A dark brick sewer tunnel by the light of a distant grating, water rushing along its channel: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, her long dark hair loose and falling forward) sits alone on the wet walkway, knees drawn up, her face buried in her hands, shoulders shaking; the walkway empty both ways.",
+      "staging": "Medium shot, side-on at her seated eye level: aurie left of centre, in profile, face hidden in her hands and hair; the empty tunnel receding right.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.3-sits": {
+      "kind": "still",
+      "scene": "11.3",
+      "cast": [
+        "marquis"
+      ],
+      "place": "hospital-cellar",
+      "audited": true,
+      "source": "added: picture audit 2026-10-28 (one picture was carrying several moments)",
+      "keyframe": "The rotting lantern-lit cellar of the closed hospital, oily water on the floor: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs, high black boots) sits at ease on a wooden chair, legs crossed, hands folded on his knee, facing the rotten doorway, waiting, a thin smile; razor blades lie scattered on the wet floor round the chair where he swept them off.",
+      "staging": "Medium shot at seated eye level from beside the doorway: marquis centre-right, three-quarter to camera, looking toward the door off left; the blades glinting on the floor foreground.",
+      "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }
