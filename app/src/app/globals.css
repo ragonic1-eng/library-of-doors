@@ -1120,3 +1120,111 @@ button:focus-visible, a:focus-visible, input:focus-visible, .inner:focus-visible
   .chosen, .recapcard { transform: translate(-50%, -50%); }
   button, .door { transition-duration: 0.01s; }
 }
+
+/* ===================== Her hand, her phone, her letters (owner, 2026-10-28) ===================== */
+
+/* --- A moment done with her hand: centred low over the picture, the story waiting for her --- */
+.gesture-layer, .choose.held-choice {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  padding: 1.5rem 1rem calc(1.4rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.35) 70%, transparent);
+  animation: fade-in 0.5s ease both;
+}
+.gesture { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+.gesture-prompt {
+  margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  color: var(--ink); text-shadow: 0 1px 8px #000; letter-spacing: 0.02em;
+}
+.gesture-whisper {
+  margin: 0 0 0.3rem; max-width: min(40ch, 80vw); text-align: center; font-style: italic;
+  color: #c9b4b0; text-shadow: 0 0 12px #000, 0 1px 3px #000; font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  animation: whisper 1.6s ease both;
+}
+@keyframes whisper { 0% { opacity: 0; filter: blur(3px); transform: translateY(4px); } 30% { opacity: 1; filter: none; transform: none; } 100% { opacity: 0.85; } }
+
+/* The hold: a gold ring around a small flame; holding fills the ring, and the flame steadies and brightens */
+.hold-pad {
+  position: relative; width: 104px; height: 104px; min-height: 104px; padding: 0; border-radius: 50%;
+  border: 0; background: radial-gradient(circle, rgba(201, 162, 74, 0.12), rgba(0, 0, 0, 0.55) 70%);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.hold-pad:not(:disabled):hover { box-shadow: 0 0 30px -6px var(--gold-glow); }
+.hold-pad svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.hold-track { fill: none; stroke: rgba(201, 162, 74, 0.25); stroke-width: 3; }
+.hold-fill { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(201, 162, 74, 0.8)); }
+.hold-flame {
+  position: absolute; left: 50%; top: 50%; width: 16px; height: 26px; margin: -16px 0 0 -8px;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 70%, #fff6d8 0%, #f3c96a 35%, rgba(201, 120, 40, 0.6) 65%, transparent 72%);
+  animation: flame 1.3s ease-in-out infinite; transform-origin: 50% 90%;
+}
+@keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.85; } 50% { transform: scale(1.08, 1.15) rotate(2deg); opacity: 1; } }
+.gesture.held .hold-pad { box-shadow: 0 0 40px 2px var(--gold-glow); }
+.gesture.held .hold-flame { animation-duration: 0.6s; filter: brightness(1.25); }
+.gesture.held .gesture-prompt { color: var(--accent); }
+.hold-alt { font-size: 0.9rem; font-style: italic; color: var(--dim); padding: 0.3rem 0.8rem; min-height: 40px; }
+
+/* The swipe: two door panels part as her thumb draws across the seam */
+.swipe { width: min(26rem, 82vw); }
+.swipe-door { display: flex; gap: 2px; width: 72px; height: 96px; margin-bottom: 0.2rem; perspective: 300px; }
+.swipe-door i {
+  flex: 1; border: 1px solid rgba(201, 162, 74, 0.5); background: linear-gradient(180deg, #1b1510, #0c0907);
+  transition: transform 0.6s var(--ease-page), box-shadow 0.6s ease;
+}
+.swipe-door i:first-child { transform-origin: left; border-radius: 4px 0 0 2px; }
+.swipe-door i:last-child { transform-origin: right; border-radius: 0 4px 2px 0; }
+.swipe.open .swipe-door { background: radial-gradient(ellipse at center, #fff3cf 0%, rgba(201, 162, 74, 0.5) 40%, transparent 75%); }
+.swipe.open .swipe-door i:first-child { transform: rotateY(-75deg); }
+.swipe.open .swipe-door i:last-child { transform: rotateY(75deg); }
+.swipe-track {
+  position: relative; width: 100%; height: 56px; border-radius: 28px;
+  border: 1px solid rgba(201, 162, 74, 0.45); background: rgba(0, 0, 0, 0.55);
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; overflow: hidden;
+}
+.swipe-track::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(201, 162, 74, 0.22) 50%, transparent 70%);
+  background-size: 200% 100%; animation: sheen 2.4s linear infinite;
+}
+@keyframes sheen { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+.swipe-label {
+  position: absolute; inset: 0; display: grid; place-items: center; padding-left: 2rem;
+  font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--ink); pointer-events: none;
+}
+.swipe-thumb {
+  position: absolute; top: 3px; width: 50px; height: 50px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.6rem; color: #0c0907;
+  background: radial-gradient(circle at 40% 35%, #f6dc95, var(--accent) 65%);
+  box-shadow: 0 0 16px var(--gold-glow); transition: left 0.35s var(--ease-page);
+}
+.swipe-thumb.dragging { transition: none; }
+.swipe.open .swipe-track { opacity: 0; transition: opacity 0.4s ease; }
+
+/* --- A letter while she was away: a page of old paper in lamplight --- */
+.letter {
+  position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 1rem;
+  background: radial-gradient(ellipse at 50% 45%, rgba(40, 30, 18, 0.55), rgba(0, 0, 0, 0.92) 70%);
+  animation: fade-in 0.8s ease both;
+}
+.letter-paper {
+  width: min(34rem, 88vw); max-height: 86dvh; overflow-y: auto; padding: 1.4rem 1.6rem 1.1rem;
+  border-radius: 3px; color: #2a2017; text-align: left;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.35), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(120, 80, 30, 0.18), transparent 55%),
+    linear-gradient(180deg, #efe3c6, #e2d0a8);
+  box-shadow: 0 30px 70px -20px #000, 0 0 60px -10px rgba(201, 162, 74, 0.35);
+  transform-origin: 50% 0; animation: unfold 0.9s var(--ease-page) both;
+}
+@keyframes unfold { from { opacity: 0; transform: perspective(700px) rotateX(-28deg) translateY(-8px); } to { opacity: 1; transform: none; } }
+.letter-kicker { margin: 0 0 0.7rem; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: #8a6a32; }
+.letter-text { margin: 0 0 1rem; white-space: pre-line; font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; font-style: italic; }
+.letter-paper .primary { color: #6b4f1f; border-color: #8a6a32; background: transparent; }
+.letter-paper .primary:hover { background: rgba(138, 106, 50, 0.12); color: #4a3613; }
+@media (max-height: 520px) { .letter-paper { padding: 1rem 1.2rem 0.8rem; } .letter-text { font-size: 1.05rem; margin-bottom: 0.6rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gesture-whisper, .hold-flame, .swipe-track::before, .letter, .letter-paper, .gesture-layer, .choose.held-choice { animation: none !important; }
+  .swipe-door i, .swipe-thumb { transition: none; }
+}

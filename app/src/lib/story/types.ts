@@ -36,6 +36,26 @@ export interface Beat {
   if?: string[]; // play only when all these flags are set ("FLAG", or another book's: "sandman:FLAG", "sandman:@scene")
   unless?: string[]; // skip when any of these is set (same forms; see flagOn in lib/state/profile.ts)
   cast?: string[]; // who is in the picture (planning and identity locks); "aurie" marks the hero on screen
+  haptic?: Haptic; // the phone answers this moment in her hand (Android; iPhones ignore it)
+  gesture?: Gesture; // the story waits for her to do this with her hand (Skip always passes it)
+}
+
+/** Vibration patterns for moments that should land in her hand (owner, 2026-10-28). */
+export type Haptic = "jolt" | "heartbeat" | "shiver" | "tap";
+/** A moment she does with her hand: hold her finger down for `ms`, or swipe across to open. */
+export interface Gesture {
+  kind: "hold" | "swipe";
+  prompt: string; // what to do, in the story's words: "Hold on.", "Open it."
+  ms?: number; // a hold's length (default 4500)
+  whispers?: string[]; // during a hold: what the dark says to make her let go
+}
+/** A choice made with the body: keep holding to the end for one choice, let go early for another. */
+export interface HoldChoice {
+  prompt: string;
+  ms: number;
+  hold: string; // choice id taken by holding to the end
+  release: string; // choice id taken by letting go
+  whispers?: string[];
 }
 
 export interface Choice {
@@ -90,6 +110,7 @@ export interface Scene {
   type?: "scene" | "hub" | "end";
   pov: "3P" | "POV";
   beats: Beat[]; // the scene as narrated moments, played in order before any conversation
+  holdChoice?: HoldChoice; // the decision is a hold, not buttons (the other choices stay as small links)
   summary?: string; // what the AI should know has just happened (defaults to the beats' text)
   recap?: string; // one line for "Story so far" once the scene has been played
   fx?: Fx; // ambient motion for the whole scene
@@ -164,6 +185,8 @@ export interface Profile {
   checkpoints?: Record<string, Checkpoint>; // "<book>:<scene>" -> her state on arriving there, for dead ends that send her back
   syncCode?: string; // cloud save code, to continue on another phone
   readings?: Record<string, Reading>; // book id -> her Reading at the end of that book (kept when she plays again)
+  lastPlayed?: number; // when she last played (ms), so a letter can wait for her after days away
+  lettersRead?: number; // when the last letter-while-away was shown (ms): one per absence
   feathers?: Record<string, string[]>; // book id -> the stills where she found Matthew and kept his feather (kept when she plays again)
 }
 

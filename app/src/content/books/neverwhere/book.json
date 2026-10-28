@@ -554,7 +554,8 @@
           "cast": [
             "croup",
             "vandemar"
-          ]
+          ],
+          "haptic": "jolt"
         },
         {
           "text": "He eats it head first. Mr Croup slaps it from his hand.",
@@ -581,7 +582,8 @@
           "cast": [
             "door",
             "ross"
-          ]
+          ],
+          "haptic": "jolt"
         },
         {
           "text": "She rolls. The blade catches her arm."
@@ -2924,7 +2926,8 @@
           ]
         },
         {
-          "text": "Anaesthesia's hand shakes in hers. The candle flares so bright it hurts."
+          "text": "Anaesthesia's hand shakes in hers. The candle flares so bright it hurts.",
+          "haptic": "heartbeat"
         },
         {
           "text": "From somewhere, a song she cannot place."
@@ -2994,7 +2997,19 @@
       "source": "story map 2.6 · novel ch. 4, pp. 75 to 80",
       "music": "bridge",
       "ambience": "void",
-      "recap": "On Night's Bridge, Varney's gang led the way; a tall woman in leather joined them, and something vast charged out of the dark."
+      "recap": "On Night's Bridge, Varney's gang led the way; a tall woman in leather joined them, and something vast charged out of the dark.",
+      "holdChoice": {
+        "prompt": "Hold her hand.",
+        "ms": 7000,
+        "hold": "6.2.A",
+        "release": "6.2.B",
+        "whispers": [
+          "Let go. She isn't yours to save.",
+          "Your hand is shaking. Just let go.",
+          "She'll drag you into the dark with her.",
+          "Let go, and you can go home."
+        ]
+      }
     },
     "6.3": {
       "id": "6.3",
@@ -3026,7 +3041,8 @@
           ]
         },
         {
-          "text": "Anaesthesia is gone."
+          "text": "Anaesthesia is gone.",
+          "haptic": "heartbeat"
         }
       ],
       "choices": [
@@ -5061,7 +5077,11 @@
           ]
         },
         {
-          "text": "My family are openers. It's our Talent."
+          "text": "My family are openers. It's our Talent.",
+          "gesture": {
+            "kind": "swipe",
+            "prompt": "Open it."
+          }
         },
         {
           "text": "It crashes open, on stairs going up.",
@@ -5712,6 +5732,12 @@
           "if": [
             "SECURITY"
           ]
+        },
+        {
+          "gesture": {
+            "kind": "swipe",
+            "prompt": "Open the Angelus."
+          }
         },
         {
           "text": "Nobody stops them. Door lays her hand on the carved door.",
@@ -6954,7 +6980,8 @@
           "still": "nw-14.1-crawl",
           "cast": [
             "aurie"
-          ]
+          ],
+          "haptic": "jolt"
         },
         {
           "text": "A foot knocks it into the gap. It lies by the third rail.",
@@ -6972,6 +6999,18 @@
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Hold on.",
+            "ms": 5000,
+            "whispers": [
+              "Step off. It would be so easy.",
+              "Nobody would notice. Nobody ever does.",
+              "What is left to hold on to?"
+            ]
+          }
         },
         {
           "text": "Her hand finds the bead, and she hears Anaesthesia: Aurie. Hold on.",
@@ -8030,7 +8069,8 @@
         {
           "text": "Eyes shut, alone, she puts a hand where the plank is not.",
           "clip": "nw-16.2-fall-v",
-          "cast": []
+          "cast": [],
+          "haptic": "jolt"
         },
         {
           "text": "Hunter's shout follows her down a long way."
@@ -8100,7 +8140,8 @@
           "cast": [
             "lamia",
             "aurie"
-          ]
+          ],
+          "haptic": "shiver"
         },
         {
           "text": "You're so warm."
@@ -8228,7 +8269,8 @@
           "cast": [
             "aurie",
             "lamia"
-          ]
+          ],
+          "haptic": "shiver"
         },
         {
           "text": "No hand closes on Lamia's neck."
@@ -8412,7 +8454,8 @@
           "cast": [
             "hunter",
             "aurie"
-          ]
+          ],
+          "haptic": "jolt"
         },
         {
           "text": "I'm afraid so, says Hunter. No hard feelings.",
@@ -8725,7 +8768,8 @@
             "vandemar",
             "door",
             "croup"
-          ]
+          ],
+          "haptic": "jolt"
         },
         {
           "text": "He is quick, and it does not hurt for long."

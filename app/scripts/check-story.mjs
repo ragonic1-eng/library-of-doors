@@ -83,6 +83,19 @@ for (const dir of readdirSync(BOOKS)) {
   // "Story so far", the "Previously" card and her end-of-book Reading are all built from scene recaps; Neverwhere had
   // none, so the journal stayed empty and the Reading saw no choices (bug audit, 2026-10-28).
   for (const [sid, sc] of Object.entries(S)) if ((sc.choices?.length || sc.conversation) && !sc.recap) err(`${book.id} ${sid}: no recap (the journal, "Previously" and the Reading need one)`);
+  // Her hand and her phone (2026-10-28): a hold choice names two of the scene's own choices; gestures and vibration
+  // use the kinds the player knows, or they would silently do nothing.
+  for (const [sid, sc] of Object.entries(S)) {
+    const hc = sc.holdChoice;
+    if (hc && !(sc.choices ?? []).some((c) => c.id === hc.hold)) err(`${book.id} ${sid}: holdChoice.hold "${hc.hold}" is not one of its choices`);
+    if (hc && !(sc.choices ?? []).some((c) => c.id === hc.release)) err(`${book.id} ${sid}: holdChoice.release "${hc.release}" is not one of its choices`);
+    if (hc && !(hc.ms >= 2000 && hc.ms <= 15000)) err(`${book.id} ${sid}: holdChoice.ms should be 2 to 15 seconds`);
+    for (const b of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
+      if (b.gesture && !["hold", "swipe"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
+      if (b.gesture && !b.gesture.prompt) err(`${book.id} ${sid}: a gesture needs a prompt`);
+      if (b.haptic && !["jolt", "heartbeat", "shiver", "tap"].includes(b.haptic)) err(`${book.id} ${sid}: unknown haptic "${b.haptic}"`);
+    }
+  }
   for (const [id, card] of Object.entries(cards)) {
     if (!card || typeof card !== "object") continue;
     // No voice at all falls back to the default woman's voice: every card needs its own, or one per speaker.

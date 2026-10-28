@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import type { Beat, Book, Choice, DialogueReply, Fx, Profile, Scene } from "@/lib/story/types";
+import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
 import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, remember, route, saveProfile, visitedIn } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
 import { getCharacter } from "@/lib/story/load";
@@ -14,6 +14,8 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
+import { HoldPad, SwipePad } from "@/components/Gestures";
+import { buzz, canVibrate } from "@/lib/story/haptics";
 import { cachedUrl, saveBook, scenesAhead, warm } from "@/lib/story/preload";
 
 // film: narrated beats are playing. talk: a live conversation. choose: a pure decision. end: part over.
@@ -72,6 +74,7 @@ const AMB_DUCK = 0.25; // ambience while someone speaks
 const CURTAIN_MS = 700; // dip to black between scenes; the music starts to cross-fade with it
 const RECAP_MS = 7000; // the "Previously" card when she comes back
 const HOLD_SKIP_MS = 900; // holding Skip this long skips the whole narrated stretch
+const LETTER_AFTER_MS = 2 * 86_400_000; // days away before a letter waits for her
 const OPTION_GUARD_MS = 400; // taps on freshly shown Ideas are ignored (no accidental double-tap choices)
 const pref = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 const setPref = (k: string, v: string) => { try { localStorage.setItem(`lod.${k}`, v); } catch { /* private mode */ } };
@@ -286,6 +289,17 @@ export default function Player({ book }: { book: Book }) {
   const [updateReady, setUpdateReady] = useState(false);
   const [updateLater, setUpdateLater] = useState(false); // "Later": the bar goes until the next check finds it again
   const [featherFall, setFeatherFall] = useState<{ key: number; left: number; top: number } | null>(null);
+  // A moment done with her hand (hold or swipe); the timeline waits for it.
+  const [gesture, setGesture] = useState<(Gesture & { key: number }) | null>(null);
+  const gestureDone = useRef<(() => void) | null>(null);
+  // Vibration on key moments (Android), on unless she turns it off.
+  const [vibrateOn, setVibrateOn] = useState(true);
+  const vibrateRef = useRef(true);
+  const feel = (k: Parameters<typeof buzz>[0]) => buzz(k, vibrateRef.current);
+  // A letter waiting after days away, shown before "Previously".
+  const [letter, setLetter] = useState<{ from: string; text: string } | null>(null);
+  const letterAsk = useRef<Promise<{ character: string; from: string; text: string } | null> | null>(null);
+  const letterClosed = useRef<(() => void) | null>(null);
   const [codeInput, setCodeInput] = useState("");
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -625,6 +639,7 @@ export default function Player({ book }: { book: Book }) {
         }
         show(b);
         if (b.sfx) playSfx(b.sfx);
+        if (b.haptic) feel(b.haptic);
         // A tap skips the rest of this beat.
         let skipRes!: () => void;
         const skipped = new Promise<void>((r) => (skipRes = r));
@@ -638,11 +653,24 @@ export default function Player({ book }: { book: Book }) {
           await Promise.race([playLine(b.text, () => { if (token === runRef.current) { setSubtitle({ text: b.text!, hook: b.style === "hook" }); logLine("Narrator", b.text!); } }), skipped]);
           setSubtitle(null);
         }
+        // Her hand: the story waits for the hold or the swipe (Skip passes it, so it can never trap her).
+        if (b.gesture && token === runRef.current) {
+          const done = new Promise<void>((r) => (gestureDone.current = r));
+          // Its own Skip: a tap that cut the line short must not also pass the gesture that follows it.
+          let gestureSkip!: () => void;
+          const gestureSkipped = new Promise<void>((r) => (gestureSkip = r));
+          skipRef.current = () => gestureSkip();
+          setGesture({ ...b.gesture, key: Date.now() });
+          await Promise.race([done, gestureSkipped]);
+          gestureDone.current = null;
+          setGesture(null);
+          if (token !== runRef.current) return false;
+        }
         if (token !== runRef.current) return false;
         // Let the clip breathe a moment before the next picture replaces it, but never leave dead air:
         // a silent beat plays its clip in full; after a spoken line the picture holds at most HOLD_MS more.
         const pictureChanges = !next || !!next.clip || !!next.still;
-        if (!b.text && !b.card) await Promise.race([waitClip(), skipped, sleep(15000)]);
+        if (!b.text && !b.card && !b.gesture) await Promise.race([waitClip(), skipped, sleep(15000)]);
         else if (pictureChanges) await Promise.race([waitClip(), skipped, sleep(HOLD_MS)]);
         if (next) await sleep(BEAT_GAP_MS);
       }
@@ -768,7 +796,7 @@ export default function Player({ book }: { book: Book }) {
       const cp = retryTargets.has(id) || sc.episodeTitle
         ? { ...(p.checkpoints ?? {}), [`${book.id}:${id}`]: { traits: { ...p.traits }, relics: [...p.relics], flags: { ...(p.flags[book.id] ?? {}) }, vars: { ...(p.vars[book.id] ?? {}) }, relations: structuredClone(p.relations ?? {}), echoes: [...(p.echoes ?? [])], journal: [...(p.journal ?? [])], memory: [...(p.memory ?? [])] } }
         : p.checkpoints;
-      commit({ ...markVisited(p, book.id, id), position: { book: book.id, scene: id }, ...(cp ? { checkpoints: cp } : {}) });
+      commit({ ...markVisited(p, book.id, id), position: { book: book.id, scene: id }, lastPlayed: Date.now(), ...(cp ? { checkpoints: cp } : {}) });
     }
     // Lines the player may hear next (every possible aftermath, and the opening of every scene that can follow)
     // load while she watches, so no line ever waits on the network.
@@ -1062,6 +1090,9 @@ export default function Player({ book }: { book: Book }) {
     const on = pref("music", "on") !== "off";
     setMusicOn(on);
     musicOnRef.current = on;
+    const vib = pref("vibrate", "on") !== "off";
+    setVibrateOn(vib);
+    vibrateRef.current = vib;
     const fx = pref("sfx", "on") !== "off";
     setSfxOn(fx);
     sfxOnRef.current = fx;
@@ -1087,6 +1118,21 @@ export default function Player({ book }: { book: Book }) {
     const token = ++runRef.current;
     void (async () => {
       const id = resumeFrom.current ?? sceneId;
+      // After days away, a letter from someone she met waits first, in their voice (owner, 2026-10-28).
+      const l = letterAsk.current ? await Promise.race([letterAsk.current, sleep(9000).then(() => null)]) : null;
+      letterAsk.current = null;
+      if (l && token === runRef.current) {
+        const p = profileRef.current;
+        if (p) commit({ ...p, lettersRead: Date.now() });
+        setLetter({ from: l.from, text: l.text });
+        const closed = new Promise<void>((r) => (letterClosed.current = r));
+        speakAll([{ text: l.text }], l.character);
+        await closed;
+        letterClosed.current = null;
+        stopAllVoices();
+        setLetter(null);
+        if (token !== runRef.current) return;
+      }
       const lines = (profileRef.current?.journal ?? []).slice(-3).map((j) => j.recap);
       if (id !== book.start && lines.length) {
         setRecap(lines);
@@ -1235,6 +1281,8 @@ export default function Player({ book }: { book: Book }) {
     }
     return [...out, ...options.map((c) => ({ text: c.text, intent: c.id }))];
   }, [options, scene]);
+  // A choice made with her hand, when both of its choices are open to her (else the ordinary buttons).
+  const holdChoice = scene.holdChoice && options.some((o) => o.id === scene.holdChoice!.hold) && options.some((o) => o.id === scene.holdChoice!.release) ? scene.holdChoice : undefined;
   const speakerName = scene.conversation ? scene.conversation.name ?? nameOf(scene.conversation.character) : "";
   const fx = beatFx ?? scene.fx;
   const chapters = useMemo(() => order.filter((id) => book.scenes[id].episodeTitle), [order, book]);
@@ -1317,6 +1365,14 @@ export default function Player({ book }: { book: Book }) {
       void fetch("/api/dialogue?warm=1").catch(() => undefined);
       void fetch("/api/tts").catch(() => undefined);
       resumeFrom.current = from ?? null;
+      // A letter-while-away is asked for now, so it is ready by the time the pages have loaded.
+      const pl = profileRef.current;
+      const away = pl?.lastPlayed ? Date.now() - pl.lastPlayed : 0;
+      const forced = new URLSearchParams(window.location.search).get("letter") === "1"; // test: ?letter=1
+      if (pl && (pl.journal ?? []).length && (forced || (away > LETTER_AFTER_MS && (pl.lettersRead ?? 0) < (pl.lastPlayed ?? 0)))) {
+        letterAsk.current = fetch("/api/letter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile: pl, days: Math.max(1, Math.round(away / 86_400_000)) }), signal: AbortSignal.timeout(15_000) })
+          .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      }
       // The opening scenes' pictures load first, behind a loading page, so the story never opens on black.
       // A very slow connection waits at most LOAD_WAIT_MS; the rest keeps loading while she plays.
       setLoading({ done: 0, all: 1 });
@@ -1584,7 +1640,23 @@ export default function Player({ book }: { book: Book }) {
         </section>
       )}
 
-      {phase === "choose" && (
+      {phase === "choose" && holdChoice && (
+        <section className="choose held-choice">
+          <HoldPad
+            key={scene.id}
+            prompt={holdChoice.prompt}
+            ms={holdChoice.ms}
+            whispers={holdChoice.whispers}
+            onPulse={() => feel("heartbeat")}
+            onDone={() => { const c = options.find((o) => o.id === holdChoice.hold); if (c) void choose(c); }}
+            onLetGo={() => { feel("jolt"); const c = options.find((o) => o.id === holdChoice.release); if (c) void choose(c); }}
+          />
+          {options.filter((c) => c.id !== holdChoice.hold && c.id !== holdChoice.release).map((c) => (
+            <button key={c.id} className="ghost hold-alt" onClick={() => void choose(c)}>or: {c.text}</button>
+          ))}
+        </section>
+      )}
+      {phase === "choose" && !holdChoice && (
         <section className="choose">
           <ul className="options">
             {options.map((c) => (
@@ -1594,6 +1666,24 @@ export default function Player({ book }: { book: Book }) {
             ))}
           </ul>
         </section>
+      )}
+
+      {gesture && (
+        <section className="gesture-layer" key={gesture.key}>
+          {gesture.kind === "hold"
+            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} whispers={gesture.whispers} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
+            : <SwipePad prompt={gesture.prompt} onDone={() => { feel("tap"); gestureDone.current?.(); }} />}
+        </section>
+      )}
+
+      {letter && (
+        <div className="letter" role="dialog" aria-label={`A letter from ${letter.from}`}>
+          <div className="letter-paper">
+            <p className="letter-kicker">While you were away</p>
+            <p className="letter-text">{letter.text}</p>
+            <button className="primary" onClick={() => letterClosed.current?.()}>Fold the letter away</button>
+          </div>
+        </div>
       )}
 
       {phase === "end" && scene.retryFrom && book.scenes[scene.retryFrom] && (
@@ -1699,6 +1789,11 @@ export default function Player({ book }: { book: Book }) {
                 <p className="sample">The Dreaming remembers everything.</p>
                 <button onClick={toggleMusic}>Background music: {musicOn ? "On" : "Off"}</button>
                 <button onClick={toggleSfx}>Sound effects and ambience: {sfxOn ? "On" : "Off"}</button>
+                {canVibrate() && (
+                  <button onClick={() => { const on = !vibrateRef.current; vibrateRef.current = on; setVibrateOn(on); setPref("vibrate", on ? "on" : "off"); if (on) feel("tap"); }}>
+                    Vibration: {vibrateOn ? "On" : "Off"}
+                  </button>
+                )}
                 <button onClick={() => setMenu("main")}>Back</button>
                 <button className="ghost dev-entry" onClick={() => setMenu("dev")}>Developer</button>
               </>
