@@ -177,9 +177,11 @@
           "if": [
             "sandman:last=end-C|end-A|end-B|end-R"
           ],
-          "still": "nw-1.2-jessica",
+          "still": "nw-1.3-dinner",
           "cast": [
-            "jessica"
+            "aurie",
+            "jessica",
+            "stockton"
           ]
         },
         {
