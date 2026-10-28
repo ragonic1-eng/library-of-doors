@@ -193,7 +193,7 @@ PL = {
    "The carriage about 2.7 m wide; the seat backs about 1.2 m high; each table about 1 m long."),
 }
 import glob, re, shutil
-NEW_PLACES = {"train"}  # picture audit 2026-10-28: the 0.3 train waits for the owner's pick (batch F places approved 2026-10-25)
+NEW_PLACES = set()  # owner picked train plate A 2026-10-28 (batch F places approved 2026-10-25)
 for pid in [p for p in PL if p not in NEW_PLACES]:  # owner approved all places 2026-10-24: the latest candidate becomes the plate
     fs = sorted(glob.glob(f"assets/plates/nw-{pid}/candidates/*.*"), key=lambda f: int(re.search(r"-v(\d+)", f).group(1)))
     if fs:

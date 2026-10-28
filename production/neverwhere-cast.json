@@ -950,8 +950,9 @@
       "name": "The morning train south",
       "look": "Inside a British intercity train carriage on a grey morning: worn blue seats in pairs facing across small tables, rain-streaked windows, wet fields and then London's grey edge sliding past.",
       "scale": "The carriage about 2.7 m wide; the seat backs about 1.2 m high; each table about 1 m long.",
-      "plate": null,
-      "approved": false
+      "plate": "assets/plates/nw-train/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-train/candidates/nw-place-train-v1.png"
     }
   }
 }

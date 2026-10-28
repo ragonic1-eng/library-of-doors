@@ -262,6 +262,31 @@ for (const dir of readdirSync(BOOKS)) {
         }
       }
     }
+    // One beat, one picture (owner, 2026-10-28; production/directing-method.md): a still may carry at most three lines,
+    // four only when the picture shows every one of them. Clips and talking loops carry movement and speech, so they may run on.
+    const shotFile = join(BOOKS, book.id, "shots.json"), stillShots = existsSync(shotFile) ? JSON.parse(readFileSync(shotFile, "utf8")).shots ?? {} : {};
+    for (const [sid, sc] of Object.entries(S)) {
+      if (!/^\d/.test(sid) || !book.dense?.includes(batchOf(sid))) continue;
+      for (const L of [sc.beats, ...(sc.choices ?? []).map((c) => c.aftermath ?? [])]) {
+        let cur = null, run = [];
+        const flush = () => {
+          if (run.length < 4 || stillShots[cur]?.kind !== "still") return;
+          const msg = `${book.id} ${sid}: ${run.length} lines over one still (${cur}), from "${run[0].text.slice(0, 40)}…"`;
+          if (run.length > 4) err(`${msg} (one beat, one picture: give the later lines their own pictures)`);
+          else warn(`${msg} (check the picture shows all four)`);
+        };
+        let prev = null;
+        for (const bt of L) {
+          if (!bt.text) continue;
+          const p = bt.still || bt.clip;
+          // The other half of an if/unless pair is the same moment told another way: she only ever hears one of them.
+          const twin = bt.unless && prev?.if && String(prev.if) === String(bt.unless);
+          if (p && p !== cur) { flush(); cur = p; run = [bt]; } else if (!twin) run.push(bt);
+          prev = bt;
+        }
+        flush();
+      }
+    }
     for (const [k, r] of Object.entries(by)) {
       if (book.dense?.includes(k) && r.pics / r.beats < 0.5) err(`${book.id} batch ${k}: pictures on ${Math.round(100 * r.pics / r.beats)}% of beats (the standard is most beats; Sandman about 75%)`);
       if (!book.dense?.includes(k) && r.long) warn(`${book.id} batch ${k}: not yet rebuilt to the Sandman's density (${r.long} long beats)`);

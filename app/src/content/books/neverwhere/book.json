@@ -1390,10 +1390,19 @@
               ]
             },
             {
-              "text": "She does not look at Aurie for a long time."
+              "text": "She does not look at Aurie for a long time.",
+              "still": "nw-2.1-window",
+              "cast": [
+                "door"
+              ]
             },
             {
-              "text": "I'm Door."
+              "text": "I'm Door.",
+              "still": "nw-2.2-tea",
+              "cast": [
+                "aurie",
+                "door"
+              ]
             },
             {
               "text": "Where were you? Here all along, says Door."
