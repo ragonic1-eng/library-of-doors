@@ -206,10 +206,13 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const locks = people.map((w) => lockAt(w) + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
     // No face check when her face is not in the picture: from behind, POV through her eyes, or her face hidden.
     // The staging counts too: "face out of view" there once let the gate reject three good back views (0.3 train).
-    const faceVisible = !/from behind|back to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen|no faces?\b|face (buried|pressed|turned away|out of view)|back of (her|his) head/i.test(`${sh.keyframe} ${sh.staging ?? ""}`);
+    const faceVisible = !/from behind|backs? to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen|no faces?\b|face (buried|pressed|turned away|out of view)|back of (her|his) head/i.test(`${sh.keyframe} ${sh.staging ?? ""}`);
     jobs.push({
       id: `nw-kf-${id}`, group: `nw-${batchOf(sh.scene)}`, dir: join(K(id), "candidates"), approved: join(K(id), "keyframe.png"),
-      who: (aurie || dream) && faceVisible ? "aurie" : null,
+      who: aurie || dream ? "aurie" : null,
+      // A shot that says her face is hidden still gets scored: if a face shows anyway in a shot where she is the only
+      // person, it must be hers and pass (0.3 window, 2026-10-28: "seen from behind" yet her profile showed, 0.15).
+      hidden: !faceVisible, solo: people.length === 1 && !/\b(friends|crowd|guests|passengers|commuters|people|spectators|drinkers|customers|strangers|others|passers-by)\b/i.test(`${sh.keyframe} ${sh.staging ?? ""}`),
       prompt: () => `Reference images, in order: ${guide}.
 ${locks}
 Scene${sh.kind === "loop" ? " (the first frame of a talking loop)" : sh.kind === "clip" ? " (the first frame of a video clip)" : ""}: ${sh.keyframe}
@@ -586,7 +589,9 @@ async function run(job) {
       writeFileSync(file, buf);
       const score = who ? scoreFace(who, file) : null;
       const tag = score == null ? "" : `  likeness ${score.toFixed(3)}`;
-      if (minScore != null && who && (score == null || score < minScore)) {
+      const gated = !job.hidden || (score != null && job.solo);
+      if (job.hidden && score != null && !job.solo) console.log(`   note v${v}: a face shows in a hidden-face shot (${score.toFixed(3)} if it is hers): check at full size`);
+      if (minScore != null && who && gated && (score == null || score < minScore)) {
         const rejected = join(job.dir, "rejected");
         mkdirSync(rejected, { recursive: true });
         renameSync(file, join(rejected, file.split(/[\\/]/).pop()));
