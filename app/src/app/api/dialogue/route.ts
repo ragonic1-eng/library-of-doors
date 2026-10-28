@@ -3,6 +3,7 @@ import { getBook, getCharacter } from "@/lib/story/load";
 import { replyKey, savedReply, saveReply } from "@/lib/server/replyCache";
 import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel } from "@/lib/server/gateway";
 import { splitParts, synthLine } from "@/lib/server/voice";
+import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, relationOf } from "@/lib/state/profile";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
@@ -20,6 +21,10 @@ interface Body {
   intent?: string; // set when she tapped a suggested line: that exit is her decision
   profile: Profile;
 }
+
+// A dialogue turn may wait on the model and then on its voice; never longer than a phone player waits (45 s).
+export const maxDuration = 60;
+const BUDGET_MS = 38_000;
 
 const MOODS = ["neutral", "warm", "wary", "hostile", "amused", "afraid", "grieving"];
 
@@ -71,7 +76,9 @@ export async function GET(req: Request) {
       return NextResponse.json({ ok: true, warmed: false, ms: Date.now() - t0 });
     }
   }
-  if (url.searchParams.get("probe") !== "1" || mockMode) return NextResponse.json({ ok: true, model: models.dialogue, fallbacks: models.dialogueFallbacks, benched: modelHealth(), mock: mockMode });
+  // The probe spends a little and names the region, so it answers only to the secret set in PROBE_SECRET.
+  const probe = url.searchParams.get("probe"), secret = process.env.PROBE_SECRET;
+  if (!secret || probe !== secret || mockMode) return NextResponse.json({ ok: true, model: models.dialogue, fallbacks: models.dialogueFallbacks, benched: modelHealth(), mock: mockMode });
   const hosts = ["https://infistar.ai/v1", "https://infistar.cc/v1"];
   const key = process.env.INFISTAR_API_KEY ?? "";
   const results: Record<string, string> = {};
@@ -93,9 +100,19 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const body = (await req.json()) as Body;
+  const raw = await readJson(req);
+  if (!raw) return NextResponse.json({ error: "bad request" }, { status: 400 });
+  const body: Body = {
+    bookId: cleanString(raw.bookId, 40) ?? "",
+    sceneId: cleanString(raw.sceneId, 20) ?? "",
+    mode: raw.mode === "inner" ? "inner" : "talk",
+    history: cleanHistory(raw.history),
+    playerLine: cleanString(raw.playerLine, LIMITS.line),
+    intent: cleanString(raw.intent, 40),
+    profile: cleanProfile(raw.profile),
+  };
   const book = getBook(body.bookId);
-  const scene = book?.scenes[body.sceneId];
+  const scene = book && Object.hasOwn(book.scenes, body.sceneId) ? book.scenes[body.sceneId] : undefined;
   if (!book || !scene) return NextResponse.json({ error: "unknown scene" }, { status: 400 });
 
   const charKey = body.mode === "inner" ? "dream" : scene.conversation?.character;
@@ -108,7 +125,7 @@ export async function POST(req: Request) {
   if (last?.role === "player" && body.playerLine !== undefined && last.text.trim() === body.playerLine.trim()) body.history = body.history.slice(0, -1);
   const turnsSoFar = body.history.filter((t) => t.role === "player").length;
   const maxTurns = scene.conversation?.maxTurns ?? 0;
-  const intent = body.intent && body.intent in exits ? body.intent : undefined;
+  const intent = body.intent && Object.hasOwn(exits, body.intent) ? body.intent : undefined;
   const mustDecide = !intent && maxTurns > 0 && turnsSoFar + 1 >= maxTurns;
 
   const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns });
@@ -119,9 +136,9 @@ export async function POST(req: Request) {
   const key = body.mode === "talk" ? replyKey(book.id, scene, card, body.profile, body.playerLine, intent, turnsSoFar) : null;
   const saved = key ? await savedReply(book.id, key) : null;
   if (saved) {
-    if (saved.decision && !(saved.decision in exits)) saved.decision = null;
+    if (saved.decision && !Object.hasOwn(exits, saved.decision)) saved.decision = null;
     if (intent) saved.decision = intent;
-    saved.consequences = (saved.consequences ?? []).filter((t) => t in consequences);
+    saved.consequences = (saved.consequences ?? []).filter((t) => Object.hasOwn(consequences, t));
     console.log(`dialogue: saved reply ${key}`);
     return NextResponse.json(saved);
   }
@@ -161,14 +178,15 @@ export async function POST(req: Request) {
     let content: string | undefined;
     let lastErr: unknown;
     for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
+      if (Date.now() - T0 > BUDGET_MS - 15_000) break; // no time left for another model inside her wait
       try {
         content = await call(model);
         reportModel(model, true);
         break;
       } catch (e) {
         lastErr = e;
-        reportModel(model, false);
-        console.error(`dialogue: ${model} failed, benched for 3 min:`, (e as Error).message.slice(0, 160));
+        reportModel(model, false, e);
+        console.error(`dialogue: ${model} failed:`, (e as Error).message.slice(0, 160));
       }
     }
     if (content === undefined) throw lastErr;
@@ -180,15 +198,16 @@ export async function POST(req: Request) {
     if (actions.length && !parsed.narration) parsed.narration = actions.join(" ");
     if (voice && earlyLine === parsed.dialogue) {
       const v = voice as Promise<{ speaker?: string; audio: string | null }[]>;
-      parsed.voice = await Promise.race([v, new Promise<null>((r) => setTimeout(() => r(null), 20_000))]) ?? undefined;
+      const wait = Math.max(3_000, Math.min(20_000, BUDGET_MS - (Date.now() - T0)));
+      parsed.voice = await Promise.race([v, new Promise<null>((r) => setTimeout(() => r(null), wait))]) ?? undefined;
     }
     // Never trust the model's ids: keep only exits and consequences that exist and are allowed right now.
-    if (parsed.decision && !(parsed.decision in exits)) parsed.decision = null;
+    if (parsed.decision && !Object.hasOwn(exits, parsed.decision)) parsed.decision = null;
     if (intent) parsed.decision = intent;
     else {
       const lastCharacterLine = [...body.history].reverse().find((t) => t.role === "character")?.text ?? "";
       for (const t of scene.conversation?.triggers ?? []) {
-        if (!(t.exit in exits)) continue;
+        if (!Object.hasOwn(exits, t.exit)) continue;
         if (!new RegExp(t.player, "i").test(body.playerLine ?? "")) continue;
         if (t.afterCharacter && !new RegExp(t.afterCharacter, "i").test(lastCharacterLine)) continue;
         parsed.decision = t.exit;
@@ -196,7 +215,7 @@ export async function POST(req: Request) {
       }
     }
     console.log(`dialogue timing: ${marks.join(" ")} sent@${Date.now() - T0}`);
-    parsed.consequences = [...new Set(parsed.consequences)].filter((t) => t in consequences).slice(0, 2);
+    parsed.consequences = [...new Set(parsed.consequences)].filter((t) => Object.hasOwn(consequences, t)).slice(0, 2);
     parsed.trust_delta = clampInt(parsed.trust_delta, -2, 2);
     parsed.fear_delta = clampInt(parsed.fear_delta, -2, 2);
     if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0 });

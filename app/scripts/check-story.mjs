@@ -80,6 +80,9 @@ for (const dir of readdirSync(BOOKS)) {
   let notYet = 0;
   const want = (m) => (book.status === "planning" ? notYet++ : err(m));
   const S = book.scenes;
+  // "Story so far", the "Previously" card and her end-of-book Reading are all built from scene recaps; Neverwhere had
+  // none, so the journal stayed empty and the Reading saw no choices (bug audit, 2026-10-28).
+  for (const [sid, sc] of Object.entries(S)) if ((sc.choices?.length || sc.conversation) && !sc.recap) err(`${book.id} ${sid}: no recap (the journal, "Previously" and the Reading need one)`);
   for (const [id, card] of Object.entries(cards)) {
     if (!card || typeof card !== "object") continue;
     // No voice at all falls back to the default woman's voice: every card needs its own, or one per speaker.

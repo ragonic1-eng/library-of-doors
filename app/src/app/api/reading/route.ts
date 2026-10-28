@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/lib/story/load";
+import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
 import { gatewayJson, mockMode, modelOrder, models, reportModel } from "@/lib/server/gateway";
 import type { Profile, Reading } from "@/lib/story/types";
 
@@ -49,11 +50,17 @@ type Raw = {
 };
 type Body = { bookId: string; profile: Profile; ending: string; key: string };
 
+// Up to three models in turn, each allowed a minute for a long answer.
+export const maxDuration = 120;
+
 export async function POST(req: Request) {
-  const { bookId, profile, ending, key } = (await req.json()) as Body;
+  const raw0 = await readJson(req);
+  if (!raw0) return NextResponse.json({ error: "bad request" }, { status: 400 });
+  const { bookId, ending, key }: Omit<Body, "profile"> = { bookId: cleanString(raw0.bookId, 40) ?? "", ending: cleanString(raw0.ending, 20) ?? "", key: cleanString(raw0.key, 200) ?? "" };
+  const profile = cleanProfile(raw0.profile);
   const book = getBook(bookId);
-  if (!book || !profile) return NextResponse.json({ error: "unknown book" }, { status: 400 });
-  const journal = (profile.journal ?? []).filter((j) => book.scenes[j.scene]);
+  if (!book) return NextResponse.json({ error: "unknown book" }, { status: 400 });
+  const journal = (profile.journal ?? []).filter((j) => Object.hasOwn(book.scenes, j.scene)).map((j) => ({ ...j, recap: typeof j.recap === "string" ? j.recap.slice(0, 300) : "", choice: typeof j.choice === "string" ? j.choice.slice(0, 300) : undefined }));
   const choices = journal.filter((j) => j.choice).map((j) => j.choice!);
   const mercy = profile.traits?.mercy ?? 0;
   const lens = LENS[bookId];
@@ -105,7 +112,8 @@ What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] 
         text = j.choices?.[0]?.message?.content ?? "";
         reportModel(model, true);
       } catch (e) {
-        reportModel(model, false); // the channel failed: benched for the dialogue too
+        // A dead channel (an HTTP error from the gateway) is benched for the dialogue too; a slow answer is not.
+        if (/gateway \S+ \d{3}/.test((e as Error).message)) reportModel(model, false, e);
         console.error(`reading: ${model} failed:`, (e as Error).message.slice(0, 160));
         continue;
       }
@@ -129,7 +137,7 @@ What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] 
   const clamp = (n: unknown) => Math.max(0, Math.min(100, Math.round(Number(n) || 50)));
   const str = (s: unknown) => (typeof s === "string" ? s.trim() : "");
   const real = new Set(choices);
-  const moments = [...new Set((raw.moments ?? []).filter((m) => real.has(m)))];
+  const moments = [...new Set((Array.isArray(raw.moments) ? raw.moments : []).filter((m) => real.has(m)))];
   for (const c of [choices[0], choices[Math.floor(choices.length / 2)], choices[choices.length - 1]]) if (moments.length < 3 && c && !moments.includes(c)) moments.push(c);
   const gifts = (Array.isArray(raw.dream?.gifts) ? raw.dream.gifts : []).map((g) => ({ to: str(g?.to), dream: str(g?.dream) })).filter((g) => g.to && g.dream).slice(0, 3);
   const reading: Reading = {

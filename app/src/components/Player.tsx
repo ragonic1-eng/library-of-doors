@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Beat, Book, Choice, DialogueReply, Fx, Profile, Scene } from "@/lib/story/types";
 import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, remember, route, saveProfile, visitedIn } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
+import { getCharacter } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 import { watchPlayback } from "@/lib/story/audio";
 import { levelVoice } from "@/lib/story/level";
@@ -75,13 +76,44 @@ const OPTION_GUARD_MS = 400; // taps on freshly shown Ideas are ignored (no acci
 const pref = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 const setPref = (k: string, v: string) => { try { localStorage.setItem(`lod.${k}`, v); } catch { /* private mode */ } };
 
-/** Fade an audio element's volume to a target over ms; resolves when done. */
-function fadeTo(a: HTMLAudioElement, target: number, ms = FADE_MS): Promise<void> {
+// Levels go through the Web Audio mixer where there is one: iPhone Safari ignores an element's `volume`, so music
+// that should be quiet, ducked or switched off played at full level there (bug audit, 2026-10-28).
+const gains = new WeakMap<HTMLMediaElement, GainNode>();
+const fades = new WeakMap<HTMLMediaElement, number>();
+/** A new audio element for a remote file, allowed into the mixer (the media store sends CORS headers). */
+function remoteAudio(url?: string): HTMLAudioElement {
+  const a = new Audio();
+  a.crossOrigin = "anonymous";
+  if (url) a.src = url;
+  return a;
+}
+/** Route an element through its own gain in the mixer (once). Without the CORS flag the mixer would hear silence. */
+function attach(ctx: AudioContext | null, a: HTMLMediaElement) {
+  if (!ctx || gains.has(a) || a.crossOrigin !== "anonymous") return;
+  try {
+    const g = ctx.createGain();
+    g.gain.value = a.volume;
+    ctx.createMediaElementSource(a).connect(g).connect(ctx.destination);
+    a.volume = 1;
+    gains.set(a, g);
+  } catch { /* already routed, or no Web Audio: its own volume is used */ }
+}
+const levelOf = (a: HTMLMediaElement) => gains.get(a)?.gain.value ?? a.volume;
+function setLevel(a: HTMLMediaElement, v: number) {
+  const g = gains.get(a);
+  if (g) g.gain.value = v; else a.volume = Math.min(1, Math.max(0, v));
+}
+/** Fade an element's level to a target over ms; resolves when done. A newer fade on the same element takes over at
+ *  once, so an old fade-up can never leave the music loud under the next line. */
+function fadeTo(a: HTMLMediaElement, target: number, ms = FADE_MS): Promise<void> {
+  const id = (fades.get(a) ?? 0) + 1;
+  fades.set(a, id);
   return new Promise((resolve) => {
-    const start = a.volume, t0 = performance.now();
+    const start = levelOf(a), t0 = performance.now();
     const step = () => {
+      if (fades.get(a) !== id) return resolve();
       const k = Math.min(1, (performance.now() - t0) / ms);
-      a.volume = start + (target - start) * k;
+      setLevel(a, start + (target - start) * k);
       if (k < 1) requestAnimationFrame(step); else resolve();
     };
     step();
@@ -89,6 +121,10 @@ function fadeTo(a: HTMLAudioElement, target: number, ms = FADE_MS): Promise<void
 }
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Like sleep, but time spent paused does not count (cards and "Your choice" never run out under the menu). */
+const pausableSleep = async (ms: number, paused: () => boolean) => {
+  for (let left = ms; left > 0;) { await sleep(100); if (!paused()) left -= 100; }
+};
 /** How long a line takes to read when its audio is missing. */
 const readingMs = (text: string) => Math.max(2200, text.split(/\s+/).length * 380 + 800);
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -248,6 +284,8 @@ export default function Player({ book }: { book: Book }) {
   const optionsOpenedAt = useRef(0);
   const [slow, setSlow] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
+  const [updateLater, setUpdateLater] = useState(false); // "Later": the bar goes until the next check finds it again
+  const [featherFall, setFeatherFall] = useState<{ key: number; left: number; top: number } | null>(null);
   const [codeInput, setCodeInput] = useState("");
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -275,9 +313,11 @@ export default function Player({ book }: { book: Book }) {
   }, []);
 
   // Matthew's feathers (owner, 2026-10-26): Lucienne's raven hides in one picture per chapter; a tap keeps his feather.
-  const keepFeather = (shot: string) => {
+  const keepFeather = (shot: string, at?: { left: number; top: number }) => {
     const p = profileRef.current;
     if (!p) return;
+    // A black feather drifts down from where he sat, so finding him feels like finding something.
+    if (at) { setFeatherFall({ key: Date.now(), ...at }); setTimeout(() => setFeatherFall(null), 2600); }
     const found = [...new Set([...(p.feathers?.[book.id] ?? []), shot])];
     commit({ ...p, feathers: { ...(p.feathers ?? {}), [book.id]: found } });
     const all = Object.keys(book.feathers ?? {}).length;
@@ -309,8 +349,9 @@ export default function Player({ book }: { book: Book }) {
   /** A one-shot sound for the moment a beat starts (a door, glass, wings). Never blocks the story. */
   const playSfx = (id: string) => {
     if (!sfxOnRef.current) return;
-    const a = new Audio(media(`${book.id}/audio/sfx/${id}.mp3`));
-    a.volume = SFX_VOLUME * volRef.current.sfx;
+    const a = remoteAudio(media(`${book.id}/audio/sfx/${id}.mp3`));
+    attach(mixer.current, a);
+    setLevel(a, SFX_VOLUME * volRef.current.sfx);
     const done = () => sfxPlaying.current.delete(a);
     a.onended = done;
     a.onerror = done;
@@ -338,7 +379,7 @@ export default function Player({ book }: { book: Book }) {
     for (const t of texts) {
       const url = lineUrl(t);
       if (lineCache.current.has(url)) continue;
-      const a = new Audio();
+      const a = remoteAudio();
       a.preload = "auto";
       a.src = url;
       lineCache.current.set(url, a);
@@ -359,7 +400,7 @@ export default function Player({ book }: { book: Book }) {
    *  or missing) and resolves when the line has been fully heard, or read at reading speed if there is no audio. */
   const playLine = (text: string, onStart: () => void) => new Promise<void>((resolve) => {
     const url = lineUrl(text);
-    const a = lineCache.current.get(url) ?? new Audio(url);
+    const a = lineCache.current.get(url) ?? remoteAudio(url);
     lineCache.current.delete(url);
     let finished = false, shown = false, silentMode = false;
     let readTimer: ReturnType<typeof setInterval> | undefined;
@@ -399,7 +440,8 @@ export default function Player({ book }: { book: Book }) {
     };
     a.onerror = silent;
     a.currentTime = 0;
-    a.volume = volRef.current.voice;
+    attach(mixer.current, a);
+    setLevel(a, volRef.current.voice);
     playing.current.add(a);
     unwatch = watchPlayback(a, () => pausedRef.current, silent);
     a.play().catch(silent);
@@ -462,7 +504,9 @@ export default function Player({ book }: { book: Book }) {
         a = new Audio(objectUrl);
         const el = a;
         el.volume = volRef.current.voice;
-        await levelVoice(mixer.current, el, b, volRef.current.voice);
+        // The mixer applies her voice level; the element then plays at full, or 50% would come out as 25%.
+        if (await levelVoice(mixer.current, el, b, volRef.current.voice)) el.volume = 1;
+        await waitUnpaused(); // decoding can finish while the menu is open
         if (stopped) return;
         el.onplaying = begin;
         el.onended = stop;
@@ -510,6 +554,10 @@ export default function Player({ book }: { book: Book }) {
     })();
     return { started, ended };
   }, [fetchVoice, playVoice]);
+
+  /** A talking character's name on screen: the scene's own, else (beyond the Sandman, whose short names read well)
+   *  the character card's ("The old woman", not "Oldwoman"; bug audit, 2026-10-28). */
+  const nameOf = (character: string) => (book.id !== "sandman" ? getCharacter(book.id, character)?.name : undefined) ?? cap(character.split("-")[0]);
 
   // ---------- pictures ----------
   // Whether the clip on screen has finished, so a narrated line never cuts a clip off mid-move.
@@ -583,8 +631,8 @@ export default function Player({ book }: { book: Book }) {
         skipRef.current = () => { skipRes(); stopAllVoices(); };
         if (b.card) {
           setCard({ text: b.card, credit: b.credit });
-          await Promise.race([sleep(b.credit ? CREDIT_MS : CARD_MS), skipped]);
-          setCard(null);
+          await Promise.race([pausableSleep(b.credit ? CREDIT_MS : CARD_MS, () => pausedRef.current), skipped]);
+          if (token === runRef.current) setCard(null); // an old card's timer must not clear the next scene's card
         }
         if (b.text && token === runRef.current) {
           await Promise.race([playLine(b.text, () => { if (token === runRef.current) { setSubtitle({ text: b.text!, hook: b.style === "hook" }); logLine("Narrator", b.text!); } }), skipped]);
@@ -620,8 +668,9 @@ export default function Player({ book }: { book: Book }) {
   const logJournal = (sid: string, choice?: string) => {
     const p = profileRef.current;
     const sc = book.scenes[sid];
-    if (!p || !sc?.recap) return;
-    const journal = [...(p.journal ?? []).filter((j) => j.scene !== sid), { scene: sid, recap: sc.recap, ...(choice ? { choice } : {}) }];
+    // A scene without a recap still records her choice (the Reading is written from these); its title stands in.
+    if (!p || !sc || (!sc.recap && !choice)) return;
+    const journal = [...(p.journal ?? []).filter((j) => j.scene !== sid), { scene: sid, recap: sc.recap ?? sc.title, ...(choice ? { choice } : {}) }];
     commit({ ...p, journal });
   };
 
@@ -660,7 +709,7 @@ export default function Player({ book }: { book: Book }) {
     if (token !== runRef.current) return v;
     setBusy(false);
     setHistory([...before, ...extra, ...segs.map((s) => ({ role: "character" as const, text: s.text, who: s.name }))]);
-    const fallback = book.scenes[sceneId]?.conversation?.name ?? cap(character.split("-")[0]);
+    const fallback = book.scenes[sceneId]?.conversation?.name ?? nameOf(character);
     for (const sg of segs) logLine(sg.name ?? fallback, sg.text);
     return v;
   };
@@ -715,8 +764,9 @@ export default function Player({ book }: { book: Book }) {
     if (p) {
       // A scene a dead end can send her back to keeps a copy of her state on arrival, so going back undoes
       // everything since (flags, traits, relics, what the world remembers) and not only the last choice.
-      const cp = retryTargets.has(id)
-        ? { ...(p.checkpoints ?? {}), [`${book.id}:${id}`]: { traits: { ...p.traits }, relics: [...p.relics], flags: { ...(p.flags[book.id] ?? {}) }, vars: { ...(p.vars[book.id] ?? {}) }, relations: structuredClone(p.relations ?? {}), echoes: [...(p.echoes ?? [])], journal: [...(p.journal ?? [])] } }
+      // Chapter openings keep one too, so "Restart this chapter" really starts it again (bug audit, 2026-10-28).
+      const cp = retryTargets.has(id) || sc.episodeTitle
+        ? { ...(p.checkpoints ?? {}), [`${book.id}:${id}`]: { traits: { ...p.traits }, relics: [...p.relics], flags: { ...(p.flags[book.id] ?? {}) }, vars: { ...(p.vars[book.id] ?? {}) }, relations: structuredClone(p.relations ?? {}), echoes: [...(p.echoes ?? [])], journal: [...(p.journal ?? [])], memory: [...(p.memory ?? [])] } }
         : p.checkpoints;
       commit({ ...markVisited(p, book.id, id), position: { book: book.id, scene: id }, ...(cp ? { checkpoints: cp } : {}) });
     }
@@ -737,6 +787,7 @@ export default function Player({ book }: { book: Book }) {
 
   function goTo(next: string) {
     const token = ++runRef.current;
+    setPhase("film"); // the old talk or choices go at once, so nothing can be sent into the next scene
     fadeOutSfx();
     undoRef.current = null; // the last choice can no longer be taken back once the next scene begins
     stopAllVoices();
@@ -791,6 +842,8 @@ export default function Player({ book }: { book: Book }) {
     setPhase("film");
     // Say plainly what she chose, so a decision never passes unnoticed, and let a mistaken tap be undone.
     const backTo: Phase = sc0.conversation ? "talk" : "choose";
+    // What Undo puts back besides her state: the picture, its effect and sound, and the talk before her last line.
+    const before = { layers, top: topLayer.current, fx: beatFx, amb: beatAmb, history };
     setChosen(choice.text);
     let skipRes!: () => void;
     const skipped = new Promise<void>((r) => (skipRes = r));
@@ -806,9 +859,18 @@ export default function Player({ book }: { book: Book }) {
       setCard(null);
       setSkippable(false);
       skipRef.current = null;
+      setLayers(before.layers);
+      topLayer.current = before.top;
+      clipDone.current = { key: before.top?.key ?? null, done: true, waiters: [] };
+      setBeatFx(before.fx);
+      setBeatAmb(before.amb);
+      // In a talk, her deciding line is taken back too, so the character does not count it and force a decision.
+      const lastMine = before.history.map((t) => t.role).lastIndexOf("player");
+      if (backTo === "talk") setHistory(lastMine >= 0 ? before.history.slice(0, lastMine) : before.history);
+      setBusy(false);
       setPhase(backTo);
     };
-    await Promise.race([sleep(CHOICE_MS + 1400), skipped]);
+    await Promise.race([pausableSleep(CHOICE_MS + 1400, () => pausedRef.current), skipped]);
     setChosen(null);
     if (token !== runRef.current) return;
     if (await runTimeline(choice.aftermath ?? [], token)) goTo(route(profileRef.current, book.id, choice) ?? choice.next);
@@ -855,7 +917,8 @@ export default function Player({ book }: { book: Book }) {
     // Her words decided the scene: let the character finish speaking, then the story moves on.
     const c = reply.decision ? sc.choices?.find((x) => x.id === reply.decision) : undefined;
     if (c) {
-      await v.ended;
+      setBusy(true); // her next line cannot be lost while the scene is about to move on
+      await Promise.race([v.ended, sleep(readingMs(reply.dialogue) + 10_000)]);
       await waitUnpaused();
       await sleep(700);
       if (token === runRef.current) void choose(c);
@@ -912,10 +975,19 @@ export default function Player({ book }: { book: Book }) {
   }
   /** A dead end: back to an earlier scene with her state as it was when she first arrived there. */
   function retryFrom(to: string) {
-    const p = profileRef.current;
-    const cp = p?.checkpoints?.[`${book.id}:${to}`];
-    if (p && cp) commit({ ...p, traits: { ...cp.traits }, relics: [...cp.relics], flags: { ...p.flags, [book.id]: { ...cp.flags } }, vars: { ...p.vars, [book.id]: { ...cp.vars } }, relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal] });
+    restoreCheckpoint(to);
     jump(to);
+  }
+  /** Her state as it was when she first arrived at this scene (a dead end's retry point or a chapter opening). */
+  function restoreCheckpoint(at: string) {
+    const p = profileRef.current;
+    const cp = p?.checkpoints?.[`${book.id}:${at}`];
+    if (p && cp) commit({ ...p, traits: { ...cp.traits }, relics: [...cp.relics], flags: { ...p.flags, [book.id]: { ...cp.flags } }, vars: { ...p.vars, [book.id]: { ...cp.vars } }, relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal], ...(cp.memory ? { memory: [...cp.memory] } : {}) });
+  }
+  /** Restart a chapter (or go back to an earlier one): what she did since it opened is undone. */
+  function restartAt(id: string) {
+    restoreCheckpoint(id);
+    jump(id);
   }
   async function makeCode() {
     const p = profileRef.current;
@@ -944,7 +1016,8 @@ export default function Player({ book }: { book: Book }) {
       const to = loaded.position?.book === book.id && book.scenes[loaded.position.scene] ? loaded.position.scene : book.start;
       return to;
     } catch (e) {
-      setSyncNote((e as Error).message || "No save found for that code.");
+      const msg = (e as Error).message;
+      setSyncNote(!navigator.onLine ? "No internet connection. Connect, then try again." : /^[A-Z][^<{]*[.!]?$/.test(msg) && msg.length < 80 ? msg : "No save found for that code. Check it and try again.");
       return null;
     }
   }
@@ -1021,7 +1094,7 @@ export default function Player({ book }: { book: Book }) {
         const skipped = new Promise<void>((r) => (skipRes = r));
         skipRef.current = skipRes;
         setSkippable(true);
-        await Promise.race([sleep(RECAP_MS), skipped]);
+        await Promise.race([pausableSleep(RECAP_MS, () => pausedRef.current), skipped]);
         setRecap(null);
         if (token !== runRef.current) return;
       }
@@ -1044,9 +1117,10 @@ export default function Player({ book }: { book: Book }) {
     m.track = next;
     m.a = null;
     if (!next) return;
-    const a = new Audio(assetUrl("music", next));
+    const a = remoteAudio(assetUrl("music", next));
     a.loop = true;
     a.volume = 0;
+    attach(mixer.current, a);
     a.play().then(() => void fadeTo(a, bedTarget())).catch(() => { /* missing track or blocked: silence */ });
     m.a = a;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1064,9 +1138,10 @@ export default function Player({ book }: { book: Book }) {
     m.id = next;
     m.a = null;
     if (!next) return;
-    const a = new Audio(media(`${book.id}/audio/ambience/${next}.mp3`));
+    const a = remoteAudio(media(`${book.id}/audio/ambience/${next}.mp3`));
     a.loop = true;
     a.volume = 0;
+    attach(mixer.current, a);
     a.play().then(() => void fadeTo(a, ambTarget(), 2000)).catch(() => { /* missing bed or blocked: silence */ });
     m.a = a;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1093,8 +1168,46 @@ export default function Player({ book }: { book: Book }) {
     };
   }, [started]);
 
-  // Stop the bed when leaving the page.
-  useEffect(() => () => { musicRef.current.a?.pause(); ambRef.current.a?.pause(); }, []);
+  // Stop the bed when leaving the page, and let the phone have its audio mixer back.
+  useEffect(() => () => { musicRef.current.a?.pause(); ambRef.current.a?.pause(); void mixer.current?.close().catch(() => undefined); }, []);
+
+  // The story waits when it cannot be watched: the app sent to the background, or the phone turned upright
+  // (bug audit, 2026-10-28: narration played on behind other apps and behind the "turn your phone" card).
+  useEffect(() => {
+    if (!started) return;
+    const away = () => { if (document.visibilityState === "hidden" && !pausedRef.current && phase !== "end") openMenu(); };
+    document.addEventListener("visibilitychange", away);
+    return () => document.removeEventListener("visibilitychange", away);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [started, phase]);
+  useEffect(() => {
+    if (started && vp.phonePortrait && !pausedRef.current && phase !== "end") openMenu();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vp.phonePortrait, started]);
+
+  // A held Skip ends with its stretch: the button goes, and so does the hold (it would skip the next stretch).
+  useEffect(() => {
+    if (skippable) return;
+    if (holdTimer.current) clearTimeout(holdTimer.current);
+    pressing.current = false;
+    setHolding(false);
+  }, [skippable]);
+
+  // On a computer, the talk box is ready for her next line as soon as the character has answered.
+  useEffect(() => {
+    if (phase === "talk" && !busy && !vp.touch) inputRef.current?.focus();
+  }, [phase, busy, vp.touch]);
+
+  // The pause menu: Escape goes back (or closes it), and the keyboard lands on its first button.
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menu || menu === "dev") return;
+    menuRef.current?.querySelector<HTMLElement>("button, input")?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { if (menu === "main") closeMenu(); else setMenu("main"); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menu]);
 
   const talker = phase === "talk" ? scene.conversation?.character : undefined;
   // A talk can have its own loops (Neverwhere: one per scene, so the set behind the speaker matches the scene).
@@ -1122,7 +1235,7 @@ export default function Player({ book }: { book: Book }) {
     }
     return [...out, ...options.map((c) => ({ text: c.text, intent: c.id }))];
   }, [options, scene]);
-  const speakerName = scene.conversation?.name ?? (scene.conversation ? cap(scene.conversation.character.split("-")[0]) : "");
+  const speakerName = scene.conversation ? scene.conversation.name ?? nameOf(scene.conversation.character) : "";
   const fx = beatFx ?? scene.fx;
   const chapters = useMemo(() => order.filter((id) => book.scenes[id].episodeTitle), [order, book]);
 
@@ -1132,6 +1245,8 @@ export default function Player({ book }: { book: Book }) {
     holdFired.current = false;
     setHolding(true);
     holdTimer.current = setTimeout(() => {
+      // Only while still held on a live Skip: if the stretch ended under her finger, the next one must not be skipped.
+      if (!pressing.current || !skipRef.current) return;
       holdFired.current = true;
       setHolding(false);
       skipAllRef.current = true;
@@ -1156,7 +1271,10 @@ export default function Player({ book }: { book: Book }) {
     musicOnRef.current = on;
     setMusicOn(on);
     setPref("music", on ? "on" : "off");
-    if (musicRef.current.a) void fadeTo(musicRef.current.a, bedTarget(), 600);
+    // Off means paused, not only quiet, so the bed truly stops whatever the phone does with levels.
+    const a = musicRef.current.a;
+    if (a && on) { void a.play().catch(() => undefined); void fadeTo(a, bedTarget(), 600); }
+    if (a && !on) void fadeTo(a, 0, 600).then(() => { if (!musicOnRef.current) a.pause(); });
   };
   const toggleSfx = () => {
     const on = !sfxOnRef.current;
@@ -1164,7 +1282,9 @@ export default function Player({ book }: { book: Book }) {
     setSfxOn(on);
     setPref("sfx", on ? "on" : "off");
     if (!on) fadeOutSfx();
-    if (ambRef.current.a) void fadeTo(ambRef.current.a, ambTarget(), 600);
+    const amb = ambRef.current.a;
+    if (amb && on) { void amb.play().catch(() => undefined); void fadeTo(amb, ambTarget(), 600); }
+    if (amb && !on) void fadeTo(amb, 0, 600).then(() => { if (!sfxOnRef.current) amb.pause(); });
   };
   const changeText = (v: number) => { setTextScale(v); setPref("textScale", String(v)); };
   /** One volume slider moved: remembered, and applied at once to whatever is playing. */
@@ -1173,12 +1293,12 @@ export default function Player({ book }: { book: Book }) {
     volRef.current = next;
     setVol(next);
     setPref({ voice: "volVoice", music: "volMusic", sfx: "volSfx" }[k], String(v));
-    if (k === "music" && musicRef.current.a) musicRef.current.a.volume = bedTarget();
+    if (k === "music" && musicRef.current.a) { fades.delete(musicRef.current.a); setLevel(musicRef.current.a, bedTarget()); }
     if (k === "sfx") {
-      if (ambRef.current.a) ambRef.current.a.volume = ambTarget();
-      for (const a of sfxPlaying.current) a.volume = SFX_VOLUME * v;
+      if (ambRef.current.a) { fades.delete(ambRef.current.a); setLevel(ambRef.current.a, ambTarget()); }
+      for (const a of sfxPlaying.current) setLevel(a, SFX_VOLUME * v);
     }
-    if (k === "voice") for (const a of playing.current) a.volume = v;
+    if (k === "voice") for (const a of playing.current) setLevel(a, v);
   };
 
   if (!profile) return <main className="stage" />;
@@ -1236,7 +1356,7 @@ export default function Player({ book }: { book: Book }) {
             <>
               <button className="gate-cta" onClick={() => begin()}>Continue · {chapterTitle}</button>
               <div className="gate-links">
-                <button className="ghost" onClick={() => begin(chapterOf(sceneId))}>Restart this chapter</button>
+                <button className="ghost" onClick={() => { restoreCheckpoint(chapterOf(sceneId)); begin(chapterOf(sceneId)); }}>Restart this chapter</button>
                 <button className="ghost" onClick={() => { const p = profileRef.current; commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers }); setSceneId(book.start); begin(book.start); }}>Start from the beginning</button>
               </div>
             </>
@@ -1274,7 +1394,7 @@ export default function Player({ book }: { book: Book }) {
                 <img className={`film still ${isTop ? "" : "prev"}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && pictureFailed(l.key)} />
                 {spot && (
                   <div className="feather-layer">
-                    <button className="feather-spot" style={{ left: spot.left, top: spot.top }} aria-label="A raven" onClick={() => keepFeather(l.shot!)} />
+                    <button className="feather-spot" style={{ left: spot.left, top: spot.top }} aria-label="A raven" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); keepFeather(l.shot!, { left: r.left + r.width / 2, top: r.top + r.height / 2 }); }} />
                   </div>
                 )}
               </Fragment>
@@ -1290,7 +1410,17 @@ export default function Player({ book }: { book: Book }) {
               playsInline
               muted
               preload="auto"
-              onPlaying={() => isTop && layerReady(l.key)}
+              ref={isTop ? (el) => {
+                // iOS Low Power Mode blocks muted autoplay: the clip then counts as a still, so the story never hangs on it.
+                if (!el || el.dataset.tried) return;
+                el.dataset.tried = "1";
+                void el.play().catch(() => setTimeout(() => markClipDone(l.key), 1500));
+              } : undefined}
+              onPlaying={(e) => {
+                // A clip that starts loading under the pause menu must not play behind it.
+                if (pausedRef.current) { e.currentTarget.pause(); pausedMedia.current.push(e.currentTarget); return; }
+                if (isTop) layerReady(l.key);
+              }}
               onEnded={() => { markClipDone(l.key); setHeld(l.key); }}
               onError={() => { markClipDone(l.key); if (isTop) pictureFailed(l.key); }}
             />
@@ -1316,6 +1446,7 @@ export default function Player({ book }: { book: Book }) {
             onPointerLeave={skipCancel}
             onPointerCancel={skipCancel}
             onContextMenu={(e) => e.preventDefault()}
+            onClick={(e) => { if (e.detail === 0) skipRef.current?.(); }} /* Enter or Space: pointer events never fire */
           >
             <span>Skip</span>
           </button>
@@ -1372,17 +1503,24 @@ export default function Player({ book }: { book: Book }) {
       {/* Her thought and a ripple share one column at the top, so they stack instead of overlapping. */}
       <div className="topnotes">
         {inner && (phase === "talk" || phase === "choose") && (
-          <div className="inner" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)}>
+          <div className="inner" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>
             <span className="inner-who">{profile.name}, thinking</span>{inner}
           </div>
         )}
         {ripple && <div key={ripple} className="ripple">{ripple}</div>}
       </div>
 
-      {updateReady && (
+      {featherFall && (
+        <div key={featherFall.key} className="feather-fall" style={{ left: featherFall.left, top: featherFall.top }} aria-hidden="true">
+          <svg viewBox="0 0 24 48" width="22" height="44"><path d="M12 2c5 6 7 14 5 24-1 6-3 11-5 18-2-7-4-12-5-18C5 16 7 8 12 2z" fill="#0b0a12" stroke="rgba(201,162,74,0.7)" strokeWidth="0.8" /><path d="M12 6v38" stroke="rgba(201,162,74,0.6)" strokeWidth="0.7" /></svg>
+        </div>
+      )}
+
+      {updateReady && !updateLater && (
         <div className="updatebar" role="status">
-          <span>A new version of the game is ready. Your progress is saved.</span>
-          <button onClick={() => location.reload()}>Update now</button>
+          <span>A newer version is ready. Your progress is saved.</span>
+          <button onClick={() => location.reload()}>Update</button>
+          <button className="ghost" onClick={() => setUpdateLater(true)}>Later</button>
         </div>
       )}
 
@@ -1404,7 +1542,7 @@ export default function Player({ book }: { book: Book }) {
             ))}
             {busy && (
               <p className="typing" aria-live="polite">
-                <span className="who">{speakerName}</span> {speakerName.startsWith("The ") ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
+                <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 {slow && <span className="slow">still coming, one moment…</span>}
               </p>
             )}
@@ -1498,7 +1636,7 @@ export default function Player({ book }: { book: Book }) {
       )}
       {menu && menu !== "dev" && (
         <div className="menu" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) closeMenu(); }}>
-          <div className="menu-panel">
+          <div className="menu-panel" ref={menuRef}>
             {menu === "main" && (
               <>
                 <h2>Paused</h2>
@@ -1516,7 +1654,7 @@ export default function Player({ book }: { book: Book }) {
                 <button onClick={() => setMenu("journal")}>Story so far</button>
                 <button onClick={() => setMenu("lines")}>Recent lines</button>
                 <button onClick={() => setMenu("chapters")}>Chapters</button>
-                <button onClick={() => jump(chapterOf(sceneId))}>Restart this chapter</button>
+                <button onClick={() => restartAt(chapterOf(sceneId))}>Restart this chapter</button>
                 <button onClick={() => setMenu("settings")}>Text size and music</button>
                 <button onClick={() => setMenu("sync")}>Play on another phone</button>
                 <button className="ghost" onClick={() => setMenu("confirm-restart")}>Start over from the beginning</button>
@@ -1573,7 +1711,7 @@ export default function Player({ book }: { book: Book }) {
                     const open = id === book.start || visitedIn(profile, book.id).includes(id);
                     return (
                       <li key={id}>
-                        <button disabled={!open} onClick={() => jump(id)}>{book.scenes[id].episodeTitle}{open ? "" : " · locked"}</button>
+                        <button disabled={!open} onClick={() => restartAt(id)}>{book.scenes[id].episodeTitle}{open ? "" : " · locked"}</button>
                       </li>
                     );
                   })}

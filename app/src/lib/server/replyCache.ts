@@ -22,7 +22,7 @@ export function replyKey(bookId: string, scene: Scene, card: unknown, profile: P
   const sceneText = JSON.stringify({ conv, choices: scene.choices, beats: scene.beats });
   const flags = Object.entries(profile.flags[bookId] ?? {}).filter(([k, v]) => v && sceneText.includes(k)).map(([k]) => k).sort();
   // "voice3": replies saved before unlabelled lines took the first speaker's voice, or before the men moved to onyx and ash (2026-10-25), are never replayed.
-  return createHash("sha1").update(JSON.stringify(["voice3", bookId, scene.id, line, intent ?? "", flags, sceneText, card])).digest("hex").slice(0, 24);
+  return createHash("sha1").update(JSON.stringify(["voice3", bookId, scene.id, line, intent ?? "", flags, sceneText, card, profile.name])).digest("hex").slice(0, 24);
 }
 
 const path = (bookId: string, key: string) => `replies/${bookId}/${key}.json`;
@@ -45,7 +45,8 @@ async function hear(audio: string): Promise<string | null> {
         modalities: ["text"],
         messages: [{ role: "user", content: [
           { type: "text", text: "Transcribe exactly every word spoken in this audio, from the first sound to the last. Output only the words." },
-          { type: "input_audio", input_audio: { data: audio, format: "mp3" } },
+          // The backup voice's takes are WAV; labelling them mp3 made every such reply fail this check (bug audit, 2026-10-28).
+          { type: "input_audio", input_audio: { data: audio, format: audio.startsWith("UklGR") ? "wav" : "mp3" } },
         ] }],
       }, 30_000);
       const text = data.choices?.[0]?.message?.content?.trim();
@@ -74,7 +75,7 @@ export async function saveReply(bookId: string, key: string, reply: DialogueRepl
     }
   }
   try {
-    await put(path(bookId, key), JSON.stringify(reply), { access: "public", token: TOKEN, addRandomSuffix: false, allowOverwrite: true, contentType: "application/json" });
+    await put(path(bookId, key), JSON.stringify(reply), { access: "public", token: TOKEN, addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 86_400 });
   } catch (e) {
     console.error("reply cache: save failed:", (e as Error).message.slice(0, 120));
   }

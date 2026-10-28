@@ -68,7 +68,9 @@ for (let n = 0; n < plays; n++) {
     if (sc.type === "end") {
       bump(endings, id);
       if (sc.retryFrom && retries++ < 12) { bump(deaths, id); p = snaps.get(sc.retryFrom) ?? p; id = sc.retryFrom; continue; }
-      if (sc.next && S[sc.next]?.type === "end") { id = sc.next; continue; }
+      // An episode's end card has "Continue the story", which the game follows (through its branches) to the next
+      // part; the simulator stopped here, so the Sandman's episodes 2 to 7 showed as never reached (2026-10-28).
+      if (sc.next && S[sc.next]) { id = route(p, bookId, sc) ?? sc.next; continue; }
       break;
     }
     const options = (sc.choices ?? []).filter((c) => meets(p, bookId, c.requires));

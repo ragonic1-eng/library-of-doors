@@ -18,6 +18,8 @@ export const models = {
 };
 
 export const mockMode = !KEY || process.env.MOCK_AI === "1";
+// On Vercel a missing key would quietly turn every character into the offline stand-in; say so in the logs.
+if (!KEY && process.env.VERCEL) console.error("gateway: INFISTAR_API_KEY is not set; characters and voices are offline");
 
 // ---------- circuit breaker ----------
 // When a model's upstream channel fails, it is benched for a while so players never wait on a dead channel;
@@ -31,9 +33,13 @@ export function modelOrder(primary: string, fallbacks: string[]): string[] {
   const benched = all.filter((m) => (benchedUntil.get(m) ?? 0) > now);
   return [...healthy, ...benched]; // benched models stay last, as a final resort
 }
-export function reportModel(model: string, ok: boolean) {
-  if (ok) benchedUntil.delete(model);
-  else benchedUntil.set(model, Date.now() + BENCH_MS);
+/** A failure benches the model only when its channel is the problem (rate limit, server error, timeout, network);
+ *  a 4xx about one request (a bad body) says nothing about the channel (bug audit, 2026-10-28). */
+export function reportModel(model: string, ok: boolean, err?: unknown) {
+  if (ok) { benchedUntil.delete(model); return; }
+  const status = Number(String((err as Error | undefined)?.message ?? "").match(/gateway \S+ (\d{3})/)?.[1]);
+  if (status >= 400 && status < 500 && status !== 408 && status !== 429 && status !== 404 && status !== 403) return;
+  benchedUntil.set(model, Date.now() + BENCH_MS);
 }
 export function modelHealth() {
   const now = Date.now();

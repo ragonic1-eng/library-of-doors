@@ -18,7 +18,7 @@ const casts: Record<string, Record<string, CharacterCard>> = {
 };
 
 export function getBook(id: string): Book | undefined {
-  return books[id];
+  return Object.hasOwn(books, id) ? books[id] : undefined;
 }
 
 /** Books the player can enter. */
@@ -32,7 +32,8 @@ export function listAllBooks(): Book[] {
 }
 
 export function getCharacter(bookId: string, key: string): CharacterCard | undefined {
-  return casts[bookId]?.[key];
+  const cast = Object.hasOwn(casts, bookId) ? casts[bookId] : undefined;
+  return cast && Object.hasOwn(cast, key) ? cast[key] : undefined;
 }
 
 /** A planned video or still: the audited prompt it will be made from. */

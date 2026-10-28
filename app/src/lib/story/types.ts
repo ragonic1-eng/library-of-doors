@@ -190,6 +190,7 @@ export interface Checkpoint {
   relations: Profile["relations"];
   echoes: Profile["echoes"];
   journal: NonNullable<Profile["journal"]>;
+  memory?: string[]; // what the characters remember of her (older checkpoints lack it)
 }
 
 export interface DialogueReply {

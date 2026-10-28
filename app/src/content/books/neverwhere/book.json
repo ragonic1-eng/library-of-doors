@@ -266,7 +266,8 @@
       ],
       "next": "0.2",
       "music": "library",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "The Dreaming mended around its queen. A new door rattled, and a London dream of sewers, a boar and a spear went unfinished."
     },
     "0.2": {
       "id": "0.2",
@@ -384,7 +385,8 @@
         }
       ],
       "music": "library",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "Among the carved doors stood a plain London street door. To walk the dream from inside, the Queen of Dreams became Aurie Mayhew."
     },
     "0.3": {
       "id": "0.3",
@@ -507,7 +509,8 @@
         }
       },
       "music": "tavern",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "Outside her leaving party, sick on the kerb, Aurie held a white umbrella printed with the Underground. An old woman read her palm."
     },
     "1.1": {
       "id": "1.1",
@@ -612,7 +615,8 @@
       "next": "1.2",
       "source": "story map c1",
       "music": "gentlemen",
-      "ambience": "tunnels"
+      "ambience": "tunnels",
+      "recap": "Meanwhile, a girl hiding under London was found by the gentlemen's canary. Stabbed in the arm, she opened his chest and ran."
     },
     "1.2": {
       "id": "1.2",
@@ -824,7 +828,8 @@
         }
       },
       "music": "london",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "Aurie forgot dinner with Jessica's boss. On the way, a bleeding girl fell out of a wall where no door had been."
     },
     "1.3": {
       "id": "1.3",
@@ -861,7 +866,8 @@
       "next": "2.1",
       "source": "story map 1.2b · novel ch. 1, pp. 10 to 22",
       "music": "london",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "Dinner with Mr Stockton went unheard; the ambulance never came, and at midnight Aurie carried the girl home."
     },
     "2.1": {
       "id": "2.1",
@@ -967,7 +973,8 @@
       ],
       "source": "story map 1.3 · novel ch. 2, pp. 23 to 25",
       "music": "door",
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "recap": "Aurie dreamt she was a clawed beast with a spear, charging an ox-sized boar, and woke gasping. The girl stared at London Above."
     },
     "2.2": {
       "id": "2.2",
@@ -1285,7 +1292,8 @@
       ],
       "source": "story map 1.4 · novel ch. 2, pp. 25 to 30",
       "music": "gentlemen",
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "recap": "Two gentlemen in black suits knocked, holding a poster of the girl, and asked whether Aurie had seen her."
     },
     "2.3": {
       "id": "2.3",
@@ -1377,7 +1385,8 @@
         }
       },
       "music": "door",
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "recap": "Door sent a note to the marquis by pigeon. A rat brought back a reply: Orme Passage, after dark, turn three times."
     },
     "3.1": {
       "id": "3.1",
@@ -1506,7 +1515,8 @@
       ],
       "source": "story map 1.6 · novel ch. 2, pp. 33 to 41",
       "music": "marquis",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "In Orme Passage, an alley that shouldn't exist, Aurie turned three times and the marquis de Carabas rose out of a pile of rags."
     },
     "3.2": {
       "id": "3.2",
@@ -1643,7 +1653,8 @@
       ],
       "source": "story map 1.6b · novel ch. 2, pp. 33 to 41",
       "music": "marquis",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "The marquis would hide Door until the Floating Market. He led Aurie down a manhole by flare and up a ladder outside a tower."
     },
     "3.3": {
       "id": "3.3",
@@ -1730,7 +1741,8 @@
         }
       ],
       "music": "door",
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "recap": "Washed and bright-haired, Door said goodbye, kneeling to the marquis's bow. She told Aurie to forget her; her world stuck to people."
     },
     "4.1": {
       "id": "4.1",
@@ -1945,7 +1957,8 @@
         }
       },
       "music": "london",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "London stopped seeing Aurie — taxis, Tube, colleagues — and Jessica greeted her as a stranger; only Hob Gadling thought he knew her."
     },
     "4.2": {
       "id": "4.2",
@@ -2065,7 +2078,8 @@
       ],
       "source": "story map 2.2 · novel ch. 3, pp. 48 to 51",
       "music": "london",
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "recap": "An estate agent let her flat to a couple while Aurie hid in the bath; then Croup phoned his threats."
     },
     "4.3": {
       "id": "4.3",
@@ -2278,7 +2292,8 @@
         }
       },
       "music": "london",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "Her card was rejected; a homeless man named Iliaster could see her and remembered the coin she once gave him."
     },
     "4.5": {
       "id": "4.5",
@@ -2319,7 +2334,8 @@
       "next": "5.1",
       "source": "story map 2.3b · novel ch. 3, pp. 51 to 53",
       "music": "london",
-      "ambience": "rain"
+      "ambience": "rain",
+      "recap": "Aurie slept on a bench with her bag for a pillow; near dawn she was led to a basement door."
     },
     "5.1": {
       "id": "5.1",
@@ -2372,7 +2388,8 @@
       "next": "5.2",
       "source": "story map c2 · novel pp. 54 to 57",
       "music": "gentlemen",
-      "ambience": "tunnels"
+      "ambience": "tunnels",
+      "recap": "Meanwhile, under a closed hospital, Croup took a call: their employer wants the girl alive, and Vandemar's wound closed itself."
     },
     "5.2": {
       "id": "5.2",
@@ -2536,7 +2553,8 @@
       ],
       "source": "story map 2.4 · novel ch. 3 to 4, pp. 52 to 60",
       "music": "rats",
-      "ambience": "fires"
+      "ambience": "fires",
+      "recap": "In the rat-speakers' hall, a dagger at her throat, Aurie's bag was emptied before a huge old rat came out of the wall."
     },
     "5.3": {
       "id": "5.3",
@@ -2707,7 +2725,8 @@
       "next": "6.1",
       "source": "story map c3 · novel pp. 60 to 75",
       "music": "door",
-      "ambience": "cellar"
+      "ambience": "cellar",
+      "recap": "Meanwhile, Door learned in the House Without Doors that her family was murdered; her father's recording said to trust Islington."
     },
     "6.1": {
       "id": "6.1",
@@ -2826,7 +2845,8 @@
       ],
       "source": "story map 2.5 · novel ch. 4, pp. 60 to 71",
       "music": "below",
-      "ambience": "river"
+      "ambience": "river",
+      "recap": "Anaesthesia led Aurie out onto the Embankment and warned her the way to the market crossed a bad place: Knightsbridge."
     },
     "6.2": {
       "id": "6.2",
@@ -2973,7 +2993,8 @@
       ],
       "source": "story map 2.6 · novel ch. 4, pp. 75 to 80",
       "music": "bridge",
-      "ambience": "void"
+      "ambience": "void",
+      "recap": "On Night's Bridge, Varney's gang led the way; a tall woman in leather joined them, and something vast charged out of the dark."
     },
     "6.3": {
       "id": "6.3",
@@ -3117,7 +3138,8 @@
         }
       },
       "music": "bridge",
-      "ambience": "void"
+      "ambience": "void",
+      "recap": "Anaesthesia's hand slipped from hers into the dark; beads pattered on the stones, and she was gone."
     },
     "6.4": {
       "id": "6.4",
@@ -3360,7 +3382,8 @@
         }
       },
       "music": "market",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "The Floating Market filled Harrods after dark; the woman in leather left Aurie alone, and Old Bailey offered birds and information."
     },
     "7.2": {
       "id": "7.2",
@@ -3435,7 +3458,8 @@
       ],
       "source": "story map 3.1 · novel ch. 5 (lines 3245 to 3254)",
       "music": "market",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "Five pale sisters in heavy velvet swept past; the last, palest one smiled at Aurie as though she had been waiting."
     },
     "7.3": {
       "id": "7.3",
@@ -3623,7 +3647,8 @@
       ],
       "source": "story map 3.2 · novel pp. 87 to 94",
       "music": "market",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "At the bodyguard auditions, Varney won his bout; a thrown Ruislip landed on Aurie, who woke to the marquis's furious face."
     },
     "8.1": {
       "id": "8.1",
@@ -3810,7 +3835,8 @@
         }
       },
       "music": "market",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "Hunter arrived, put Varney flat with his own knife, and caught the crowbar he flung at her; she took Door's job."
     },
     "8.2": {
       "id": "8.2",
@@ -3832,7 +3858,8 @@
       "next": "8.3",
       "source": "story map 3.3b · novel pp. 94 to 96",
       "music": "london",
-      "ambience": "tunnels"
+      "ambience": "tunnels",
+      "recap": "Aurie followed their lamp through two tunnels, lost it at a fork, and sat down in the dark."
     },
     "8.3": {
       "id": "8.3",
@@ -3917,7 +3944,8 @@
       "next": "8.4",
       "source": "story map c5 · novel pp. 96 to 98",
       "music": "gentlemen",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "Meanwhile, Varney fled down 259 stairs into Croup and Vandemar's hands; Door made the marquis turn back for Aurie."
     },
     "8.4": {
       "id": "8.4",
@@ -4062,7 +4090,8 @@
       ],
       "source": "story map 3.4 · novel pp. 98 to 100",
       "music": "door",
-      "ambience": "river"
+      "ambience": "river",
+      "recap": "Door found Aurie on a ledge above a storm drain and told her she would not be safer with them."
     },
     "8.5": {
       "id": "8.5",
@@ -4104,7 +4133,8 @@
       "next": "9.1",
       "source": "story map c6 · novel p. 100",
       "music": "angel",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "Meanwhile, below, a barefoot figure knelt and drank at a pool before a great black door of flint and silver."
     },
     "9.1": {
       "id": "9.1",
@@ -4258,7 +4288,8 @@
         }
       },
       "music": "marquis",
-      "ambience": "tunnels"
+      "ambience": "tunnels",
+      "recap": "Walking toward Bank, the marquis tapped Islington on the Tube map; Aurie had heard enough about angels."
     },
     "9.2": {
       "id": "9.2",
@@ -4355,7 +4386,8 @@
       ],
       "source": "story map 4.2 · novel ch. 6, pp. 105 to 107",
       "music": "below",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "On a Central Line platform, black smoke rose over the edge as Hunter told them to stand back."
     },
     "9.3": {
       "id": "9.3",
@@ -4409,7 +4441,8 @@
       "next": "9.4",
       "source": "story map c7 · novel pp. 107 to 109",
       "music": "gentlemen",
-      "ambience": "cellar"
+      "ambience": "cellar",
+      "recap": "Meanwhile, Croup raged in the hospital cellar; a phone call ordered him to scare Door, not kill her, and leave the Upworlder alone."
     },
     "9.4": {
       "id": "9.4",
@@ -4681,7 +4714,8 @@
       ],
       "source": "story map 4.3 · novel ch. 6 to 7, pp. 110 to 118",
       "music": "earl",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "The earl welcomed Door aboard his train, then had crossbows levelled at the marquis once he gave his name."
     },
     "9.5": {
       "id": "9.5",
@@ -4840,7 +4874,8 @@
       ],
       "source": "story map 4.4 · novel ch. 7, pp. 119 to 122",
       "music": "earl",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "In the earl's library of everything London lost, he told Door that Portico had asked about Islington, and stroked her hair."
     },
     "9.6": {
       "id": "9.6",
@@ -4929,7 +4964,8 @@
       "next": "10.1",
       "source": "story map c9 · novel ch. 8, pp. 123 to 126",
       "music": "marquis",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "Meanwhile, at Bank, the marquis charmed away a mob bleeding Lear and demanded a T'ang horse; he told Old Bailey of the Great Beast."
     },
     "10.1": {
       "id": "10.1",
@@ -5006,7 +5042,8 @@
       ],
       "source": "story map 5.1 · novel ch. 8, pp. 126 to 129",
       "music": "below",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "On the sealed platform, Door found Miss Whiskers alive and, smiling, offered to let Aurie question the rat herself."
     },
     "10.2": {
       "id": "10.2",
@@ -5124,7 +5161,8 @@
           "10.2.B": "Aurie tells her to wait; they will come back for her.",
           "10.2.C": "Aurie asks what happens to her up there."
         }
-      }
+      },
+      "recap": "Hunter stopped at the foot of the stairs, refusing to go Above; she called it a curse and would wait below."
     },
     "10.3": {
       "id": "10.3",
@@ -5287,7 +5325,8 @@
       ],
       "source": "story map 5.2 · novel ch. 8, pp. 129 to 133",
       "music": "gentlemen",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "In a storeroom of museum junk, Croup and Vandemar waited still as exhibits, and told Door there was a traitor in her nest."
     },
     "10.4": {
       "id": "10.4",
@@ -5471,7 +5510,8 @@
           "10.4.B": "Aurie says Hunter.",
           "10.4.C": "Aurie says they are only winding her up."
         }
-      }
+      },
+      "recap": "They fled the museum past a cuckoo call and a wolf's howl; Door, grey from opening doors, could not answer who the traitor was."
     },
     "10.5": {
       "id": "10.5",
@@ -5627,7 +5667,8 @@
       ],
       "source": "story map 5.3 · novel ch. 9, pp. 134 to 143",
       "music": "gala",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "At the Angels Over England party, Jessica ran the night in green silk and found Aurie and Door oddly familiar."
     },
     "10.6": {
       "id": "10.6",
@@ -5778,7 +5819,8 @@
       ],
       "source": "story map 5.4 · novel ch. 9, pp. 143 to 146",
       "music": "angel",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "Guards seized Aurie while Door, screaming into the microphone, laid her hand on the Angelus door and opened it."
     },
     "11.1": {
       "id": "11.1",
@@ -5965,7 +6007,8 @@
       ],
       "source": "story map 5.5 · novel ch. 9 to 10, pp. 146 to 151",
       "music": "angel",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "The Angel Islington welcomed them, poured wine from Atlantis, and told Door it did not know who had her family killed."
     },
     "11.2": {
       "id": "11.2",
@@ -6088,7 +6131,8 @@
       ],
       "source": "story map 5.6 · novel ch. 10, pp. 151 to 157",
       "music": "door",
-      "ambience": "park"
+      "ambience": "park",
+      "recap": "At dawn they woke beneath the Angelus; Door found a black statuette like her father's and pocketed it, and the wine still held."
     },
     "11.3": {
       "id": "11.3",
@@ -6183,7 +6227,8 @@
       "next": "12.1",
       "source": "story map c10 · novel pp. 147 to 158",
       "music": "gentlemen",
-      "ambience": "cellar"
+      "ambience": "cellar",
+      "recap": "Meanwhile, the marquis traded three answers for a stolen T'ang horse, then Croup broke his word and had him dragged back into the dark."
     },
     "12.1": {
       "id": "12.1",
@@ -6378,7 +6423,8 @@
       ],
       "source": "story map 6.1 · novel ch. 10, pp. 158 to 167",
       "music": "below",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "Hunter carried them to a stable; Serpentine, of the Seven Sisters, mocked Door's dead father and told Hunter she would need the spear."
     },
     "12.2": {
       "id": "12.2",
@@ -6504,7 +6550,8 @@
       ],
       "source": "story map 6.2 · novel ch. 11, pp. 168 to 170",
       "music": "below",
-      "ambience": "river"
+      "ambience": "river",
+      "recap": "Old Bailey's silver box beat red for the broken marquis; the three went on by the river through fog toward the Black Friars."
     },
     "13.1": {
       "id": "13.1",
@@ -6692,7 +6739,8 @@
       ],
       "source": "story map 6.3 · novel ch. 11, pp. 170 to 174",
       "music": "below",
-      "ambience": "river"
+      "ambience": "river",
+      "recap": "On the Black Friars' bridge, Door solved the riddle, but the blind abbot said the Ordeal fell to Aurie."
     },
     "13.2": {
       "id": "13.2",
@@ -6746,7 +6794,8 @@
       "next": "13.3",
       "source": "story map 6.4 · novel ch. 11, pp. 174 to 178",
       "music": "library",
-      "ambience": "cellar"
+      "ambience": "cellar",
+      "recap": "Her Polaroid joined a long wall of the failed, so none would be forgotten. Then tea, and the bolts slamming behind her."
     },
     "13.3": {
       "id": "13.3",
@@ -6801,7 +6850,8 @@
       "next": "14.1",
       "source": "story map c12 · novel pp. 174 to 177",
       "music": "door",
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "recap": "Meanwhile, Door remembered her father showing her, at five, a dark man who had to protect her. Far away, he spat blood at Vandemar."
     },
     "14.1": {
       "id": "14.1",
@@ -7033,7 +7083,8 @@
       ],
       "source": "story map 6.5 · novel ch. 12, pp. 179 to 187",
       "music": "bridge",
-      "ambience": "tube"
+      "ambience": "tube",
+      "recap": "At Blackfriars, Gary became her and Jessica insisted she'd had a breakdown. The toy fell through her hands; Anaesthesia's voice said hold on."
     },
     "14.2": {
       "id": "14.2",
@@ -7232,7 +7283,8 @@
       ],
       "source": "story map 6.6 · novel ch. 12, pp. 186 to 188",
       "music": "door",
-      "ambience": "cellar"
+      "ambience": "cellar",
+      "recap": "Taken for dead, she denied it, took the silver key and walked out of the fog steadier. Hunter saw she'd begun to grow up."
     },
     "15.1": {
       "id": "15.1",
@@ -7369,7 +7421,8 @@
       ],
       "source": "story map 7.1 · novel ch. 13, pp. 192 to 196",
       "music": "below",
-      "ambience": "tunnels"
+      "ambience": "tunnels",
+      "recap": "In the painted caves they tied the key on strings round their necks. A velvet sister said the next market was tonight, in Belfast."
     },
     "15.2": {
       "id": "15.2",
@@ -7444,7 +7497,8 @@
       "next": "15.3",
       "source": "story map c13 · novel pp. 190 to 208",
       "music": "gentlemen",
-      "ambience": "cellar"
+      "ambience": "cellar",
+      "recap": "Meanwhile, a soft voice told Croup to keep the girl safe; the marquis could be killed. Vandemar tipped his body into the sewer."
     },
     "15.3": {
       "id": "15.3",
@@ -7598,7 +7652,8 @@
       ],
       "source": "story map 7.2 · novel ch. 14, pp. 200 to 209",
       "music": "market",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "At the market on HMS Belfast, Hammersmith hammered a black rose and swung Door onto his booth; she sent Aurie and Hunter for food."
     },
     "15.4": {
       "id": "15.4",
@@ -7742,7 +7797,8 @@
       ],
       "source": "story map 7.3 · novel ch. 14, pp. 204 to 211",
       "music": "market",
-      "ambience": "crowd"
+      "ambience": "crowd",
+      "recap": "Over curry, Hunter told of the last man to break Market Truce. Lamia offered to guide them to Down Street, taking payment from Aurie."
     },
     "15.5": {
       "id": "15.5",
@@ -7824,7 +7880,8 @@
             "OLD_BAILEY_FRIEND"
           ]
         }
-      ]
+      ],
+      "recap": "Meanwhile, Old Bailey bought the marquis's corpse with Chanel No. 5, then raised him on the Roman wall. The marquis owed him a favour."
     },
     "16.1": {
       "id": "16.1",
@@ -7959,7 +8016,8 @@
       ],
       "source": "story map 7.4 · novel ch. 15, pp. 212 to 216",
       "music": "bridge",
-      "ambience": "void"
+      "ambience": "void",
+      "recap": "They crossed twenty feet of plank over a bottomless well, and the lift slammed shut behind Aurie and rose, leaving her on her knees."
     },
     "16.2": {
       "id": "16.2",
@@ -8153,7 +8211,8 @@
       ],
       "source": "story map 7.5 · novel ch. 15, pp. 216 to 219",
       "music": "bridge",
-      "ambience": "void"
+      "ambience": "void",
+      "recap": "Lamia let the others go ahead and ran a cold finger down Aurie's cheek, asking for a little of her warmth as payment promised."
     },
     "16.4": {
       "id": "16.4",
@@ -8316,7 +8375,8 @@
             }
           ]
         }
-      ]
+      ],
+      "recap": "On Down Street, Aurie saw two killers waiting below for Door and Hunter, and ran down the spiral toward them."
     },
     "17.2": {
       "id": "17.2",
@@ -8479,7 +8539,8 @@
           "next": "17.4",
           "aftermath": []
         }
-      ]
+      ],
+      "recap": "Croup and Vandemar bound Door; Hunter, revealed as their traitor, kicked her down and said she was sorry."
     },
     "17.3": {
       "id": "17.3",
@@ -8645,7 +8706,8 @@
       ],
       "source": "story map 7.6b · novel ch. 15, pp. 219 to 223",
       "music": "gentlemen",
-      "ambience": "void"
+      "ambience": "void",
+      "recap": "Croup took the Beast token from Door; Hunter got her bronze spear, and the marquis followed with a crossbow at her back."
     },
     "17.4": {
       "id": "17.4",
@@ -8760,7 +8822,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.1 · novel ch. 16, pp. 224 to 229"
+      "source": "story map 8.1 · novel ch. 16, pp. 224 to 229",
+      "recap": "The marquis produced a stolen obsidian beast token before the giants' gate, and Hunter sneered they'd never find their way without it."
     },
     "18.2": {
       "id": "18.2",
@@ -8777,7 +8840,8 @@
         }
       ],
       "next": "18.3",
-      "source": "story map 8.1b · novel ch. 16, pp. 224 to 229"
+      "source": "story map 8.1b · novel ch. 16, pp. 224 to 229",
+      "recap": "Alone at the gate, Aurie heard a distant shout echo through the tunnels and ran after it."
     },
     "18.3": {
       "id": "18.3",
@@ -8835,7 +8899,8 @@
           ]
         }
       ],
-      "source": "story map 8.1c · novel ch. 16, pp. 224 to 229"
+      "source": "story map 8.1c · novel ch. 16, pp. 224 to 229",
+      "recap": "Aurie led through the Fleet Marsh with flare and spear, the marquis's crossbow on Hunter, who insisted she had saved their lives."
     },
     "18.4": {
       "id": "18.4",
@@ -8854,7 +8919,8 @@
         }
       ],
       "next": "19.1",
-      "source": "story map c14 · novel pp. 226 to 230"
+      "source": "story map c14 · novel pp. 226 to 230",
+      "recap": "Meanwhile, Croup and Vandemar gagged Door and marched her through the labyrinth to a mirrored oak door; the angel's face said enter."
     },
     "19.1": {
       "id": "19.1",
@@ -8943,7 +9009,8 @@
           ]
         }
       ],
-      "source": "story map 8.2 · novel ch. 16, pp. 229 to 233"
+      "source": "story map 8.2 · novel ch. 16, pp. 229 to 233",
+      "recap": "Hunter struck a fraction late; the Beast gashed her and fled. Dying, she coached Aurie to call it back with the spear."
     },
     "19.2": {
       "id": "19.2",
@@ -9068,7 +9135,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.3 · novel ch. 16, pp. 232 to 235"
+      "source": "story map 8.3 · novel ch. 16, pp. 232 to 235",
+      "recap": "Aurie shoved the dead Beast off her; blind Hunter laughed, named her the Warrior, and gave her the knife."
     },
     "19.4": {
       "id": "19.4",
@@ -9110,7 +9178,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.3b · novel ch. 16, pp. 232 to 235"
+      "source": "story map 8.3b · novel ch. 16, pp. 232 to 235",
+      "recap": "Hunter's fingers, suddenly small, lay cold in Aurie's."
     },
     "19.5": {
       "id": "19.5",
@@ -9182,7 +9251,8 @@
           ]
         }
       ],
-      "source": "story map 8.3c · novel ch. 16, pp. 232 to 235"
+      "source": "story map 8.3c · novel ch. 16, pp. 232 to 235",
+      "recap": "Hunter told Aurie to touch the Beast's blood to her eyes and tongue; the marquis urged her to do it."
     },
     "20.1": {
       "id": "20.1",
@@ -9219,7 +9289,8 @@
           "next": "20.2"
         }
       ],
-      "source": "story map 8.4 · novel ch. 17, pp. 236 to 246"
+      "source": "story map 8.4 · novel ch. 17, pp. 236 to 246",
+      "recap": "Alone, Aurie passed the quicksilver mirror and a path of candles to the hall of iron pillars and the flint door."
     },
     "20.2": {
       "id": "20.2",
@@ -9249,7 +9320,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.4L"
+      "source": "story map 8.4L",
+      "recap": "Door sat alone in a dark, silent hall, one wrist chained, a candle burning; it was done, without them."
     },
     "20.3": {
       "id": "20.3",
@@ -9395,7 +9467,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.4a · novel ch. 17, pp. 236 to 246"
+      "source": "story map 8.4a · novel ch. 17, pp. 236 to 246",
+      "recap": "Croup struck Aurie and Vandemar broke her finger; Islington showed the marquis alive and admitted having Portico killed for laughing."
     },
     "20.4": {
       "id": "20.4",
@@ -9531,7 +9604,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.4b · novel ch. 17, pp. 236 to 246"
+      "source": "story map 8.4b · novel ch. 17, pp. 236 to 246",
+      "recap": "Door pressed her palm to the flint and opened it, and the angel told the killers to slaughter them all once it was gone."
     },
     "20.5": {
       "id": "20.5",
@@ -9588,7 +9662,8 @@
         }
       ],
       "next": "21.1",
-      "source": "story map 8.4c · novel ch. 17, pp. 236 to 246"
+      "source": "story map 8.4c · novel ch. 17, pp. 236 to 246",
+      "recap": "The door opened on churning colour; Croup boasted he had killed her family, and Vandemar let go, dropping him in. The marquis slept last."
     },
     "20.6": {
       "id": "20.6",
@@ -9636,7 +9711,8 @@
           ]
         }
       ],
-      "source": "story map 8.4d · novel ch. 17, pp. 236 to 246"
+      "source": "story map 8.4d · novel ch. 17, pp. 236 to 246",
+      "recap": "The real key opened onto quiet gold light, and the killers seized Islington's robe for the pay they were owed."
     },
     "20.7": {
       "id": "20.7",
@@ -9800,7 +9876,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.5 · novel ch. 19, pp. 248 to 252"
+      "source": "story map 8.5 · novel ch. 19, pp. 248 to 252",
+      "recap": "Aurie woke among the friars, finger splinted; the abbot named her Warrior and told her the key was hers and would take her home."
     },
     "21.2": {
       "id": "21.2",
@@ -9949,7 +10026,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.6 · novel ch. 19, pp. 252 to 256"
+      "source": "story map 8.6 · novel ch. 19, pp. 252 to 256",
+      "recap": "At a ghost station Old Bailey gave her a black feather; the earl knighted her Lady Aurie of Maybury with Hunter's knife."
     },
     "21.3": {
       "id": "21.3",
@@ -10081,7 +10159,8 @@
           ]
         }
       ],
-      "source": "story map 8.7 · novel ch. 19, pp. 256 to 258"
+      "source": "story map 8.7 · novel ch. 19, pp. 256 to 258",
+      "recap": "On the island of Westminster, three thousand years ago, Door asked Aurie to stay, and promised to keep her promise and send her home."
     },
     "22.1": {
       "id": "22.1",
@@ -10140,7 +10219,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.8 · novel ch. 20, pp. 259 to 266"
+      "source": "story map 8.8 · novel ch. 20, pp. 259 to 266",
+      "recap": "Back in London Above, Aurie ran through the pigeons in Trafalgar Square, took the penthouse, and hung Hunter's knife above the mantelpiece."
     },
     "22.2": {
       "id": "22.2",
@@ -10177,7 +10257,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.8b · novel ch. 20, pp. 259 to 266"
+      "source": "story map 8.8b · novel ch. 20, pp. 259 to 266",
+      "recap": "A rat cleaned its whiskers on the bins behind Newton Mansions; across the road, the couple in her old flat watched her."
     },
     "22.3": {
       "id": "22.3",
@@ -10229,7 +10310,8 @@
           "aftermath": []
         }
       ],
-      "source": "story map 8.9 · novel ch. 20, pp. 267 to 273"
+      "source": "story map 8.9 · novel ch. 20, pp. 267 to 273",
+      "recap": "A Friday out showed Aurie her whole future; Gary heard everything in a greasy spoon, and she found the black feather on Windmill Street."
     },
     "22.4": {
       "id": "22.4",
@@ -10387,7 +10469,8 @@
           ]
         }
       ],
-      "source": "story map 8.9b · novel ch. 20, pp. 267 to 273"
+      "source": "story map 8.9b · novel ch. 20, pp. 267 to 273",
+      "recap": "Gary flagged down a taxi and told her this was reality; at the wall, the exits would be hers alone."
     },
     "23.1": {
       "id": "23.1",

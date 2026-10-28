@@ -531,8 +531,9 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .reading > * { max-width: 60rem; margin-left: auto; margin-right: auto; }
 .reading-kicker { margin: 0 auto 0.4rem; font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }
 .reading h2 { margin: 0 auto; font-weight: 400; font-style: italic; font-size: clamp(1.7rem, 4.6vw, 2.8rem); }
-.reading h2.reading-wait { font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--dim); animation: breathe 2.4s ease-in-out infinite; }
-@keyframes breathe { 50% { opacity: 0.45; } }
+.reading h2.reading-wait { font-size: clamp(1.1rem, 3vw, 1.5rem); color: var(--dim); animation: breathe-deep 2.4s ease-in-out infinite; }
+/* Its own name: a second "breathe" overrode the start button's gentler pulse (UI audit, 2026-10-28). */
+@keyframes breathe-deep { 50% { opacity: 0.45; } }
 .reading-tagline { margin: 0.5rem auto 1.4rem; max-width: 44rem; color: #d9c8a0; font-style: italic; line-height: 1.45; }
 .reading-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; text-align: left; align-items: start; }
 .reading-facts { margin: 0; display: grid; gap: 0.7rem; }
@@ -669,9 +670,10 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .recapcard p { margin: 0.4rem 0; font-size: clamp(0.95rem, 1.7vw, 1.15rem); line-height: 1.45; }
 
 /* Connection problems, said plainly */
+/* Below the top-right buttons, never over them: offline is exactly when she needs the menu (UI audit, 2026-10-28). */
 .netbar {
   position: absolute;
-  top: calc(2.5% + env(safe-area-inset-top));
+  top: calc(2.5% + env(safe-area-inset-top) + 58px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 16;
@@ -797,9 +799,10 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .typing .dots i { width: 7px; height: 7px; }
 .typing .slow { margin-left: 0.4em; color: var(--dim); font-size: 0.85em; }
 .inner-who { display: block; font-style: normal; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.15rem; }
+/* Top left, small, and dismissible: it used to sit over the talk box with no way to close it. */
 .updatebar {
-  position: absolute; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 25;
-  display: flex; align-items: center; gap: 0.8rem; max-width: min(36rem, 90vw);
+  position: absolute; left: max(2.5%, env(safe-area-inset-left)); top: calc(2.5% + env(safe-area-inset-top)); z-index: 25;
+  display: flex; align-items: center; gap: 0.6rem; max-width: min(30rem, calc(100vw - 300px));
   padding: 0.5rem 0.6rem 0.5rem 1rem; border-radius: 8px;
   background: rgba(13, 11, 9, 0.95); border: 1px solid var(--accent); font-size: 0.9rem;
 }
@@ -949,3 +952,171 @@ button.ghost { border-color: transparent; color: var(--dim); }
   background: transparent; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .feather-spot:active { background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%); }
+
+/* ===================== UI round 3: lamplight and turning pages (owner, 2026-10-28) =====================
+   One idea throughout: things in the Library answer her touch the way a gilt-edged book answers lamplight. Buttons warm
+   up when touched, lift a hair and press in; what appears (options, lines, cards, menus) rises into place like a page
+   being turned; nothing loops for its own sake. All of it switches off under prefers-reduced-motion. */
+:root {
+  --display: var(--font-display, "Cormorant Garamond"), Georgia, serif;
+  --gold-glow: rgba(201, 162, 74, 0.35);
+  --gold-wash: rgba(201, 162, 74, 0.1);
+  --ease-page: cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+/* Display type: titles, cards, chapter tags, the moment of choosing, menu headings */
+.title-plate h1, .gate-title, .door-title, .timecard, .credit-name, .eptag, .chosen-text,
+.menu-panel h2, .endcard h2, .reading h2, .reading-dream h3, .placeholder-title, .hook {
+  font-family: var(--display);
+}
+.gate-title, .title-plate h1 { font-weight: 500; letter-spacing: 0.1em; }
+/* Cormorant sits smaller than Georgia: the same places, a touch larger, still scaling with the screen */
+.chosen-text { font-size: clamp(1.2rem, 2.3vw, 1.6rem); }
+.hook { font-size: clamp(1.35rem, 2.9vw, 2.25rem); }
+@media (max-height: 520px) { .hook { font-size: 1.25rem; } }
+
+/* --- Buttons: warm on hover, a hair of lift, a press you can feel, a clear ring for the keyboard --- */
+button, .door, .gate-cta, .endcard a, .reading a {
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.25s ease, transform 0.18s var(--ease-page), opacity 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):hover { background-color: var(--gold-wash); box-shadow: 0 0 18px -6px var(--gold-glow); }
+button:not(:disabled):active { transform: scale(0.97); transition-duration: 0.06s; }
+button:focus-visible, a:focus-visible, input:focus-visible, .inner:focus-visible, .door:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* Touch screens have no hover: the warmth shows while the finger is down instead, and never sticks afterwards. */
+@media (hover: none) {
+  button:not(:disabled):hover { background-color: transparent; box-shadow: none; }
+  button:not(:disabled):active { background-color: var(--gold-wash); border-color: var(--accent); color: var(--accent); }
+}
+.hud-btn { transition: opacity 0.2s ease, transform 0.18s var(--ease-page), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; }
+.hud-btn:not(:disabled):hover { transform: translateY(-1px); border-color: var(--accent); }
+.hud-btn:not(:disabled):active { transform: scale(0.92); }
+.primary:not(:disabled):hover, .gate-cta:hover { background-color: rgba(201, 162, 74, 0.16); box-shadow: 0 0 24px -4px var(--gold-glow); }
+/* Hidden things keep their plain look (the raven's spot must never glow before it is found) */
+.feather-spot, .feather-spot:hover { box-shadow: none !important; transform: none !important; background-color: transparent !important; }
+
+/* --- Choices and Ideas: rise in one after another, a gilt rule grows beside the one under her finger --- */
+.options li { animation: page-in 0.42s var(--ease-page) backwards; }
+.options li:nth-child(2) { animation-delay: 0.06s; }
+.options li:nth-child(3) { animation-delay: 0.12s; }
+.options li:nth-child(4) { animation-delay: 0.18s; }
+.options li:nth-child(5) { animation-delay: 0.24s; }
+.options li:nth-child(n + 6) { animation-delay: 0.3s; }
+.options button {
+  position: relative;
+  padding-left: 1.4rem;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.42));
+  backdrop-filter: blur(2px);
+}
+.options button::before {
+  content: "";
+  position: absolute; left: 0.55rem; top: 22%; bottom: 22%;
+  width: 2px; border-radius: 1px;
+  background: var(--accent);
+  transform: scaleY(0.25); opacity: 0.45;
+  transition: transform 0.25s var(--ease-page), opacity 0.25s ease;
+}
+.options button:not(:disabled):hover::before, .options button:not(:disabled):active::before, .options button:focus-visible::before { transform: scaleY(1); opacity: 1; }
+.options button:not(:disabled):hover { transform: translateX(3px); }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* --- The talk: each new line rises in; her own lines sit a little apart --- */
+.transcript p { animation: line-in 0.35s var(--ease-page) backwards; }
+.transcript .player { padding-left: 0.9rem; border-left: 1px solid rgba(201, 162, 74, 0.35); }
+@keyframes line-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.say input { transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease; }
+.say input:focus { background: rgba(255, 255, 255, 0.09); box-shadow: 0 0 0 3px rgba(201, 162, 74, 0.18); }
+.say button[type="submit"]:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+/* --- Narration and cards --- */
+.subtitle { animation: sub-in 0.4s var(--ease-page) both; }
+@keyframes sub-in { from { opacity: 0; transform: translate(-50%, 5px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.chosen, .recapcard { animation: card-in 0.5s var(--ease-page) both; box-shadow: 0 18px 50px -20px #000, 0 0 30px -12px var(--gold-glow); }
+@keyframes card-in { from { opacity: 0; transform: translate(-50%, -46%) scale(0.97); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.chosen-label::after {
+  content: ""; display: block; height: 1px; margin: 0.45rem auto 0; background: var(--accent);
+  width: 2.6rem; transform-origin: center; animation: rule-draw 0.7s var(--ease-page) 0.15s both;
+}
+@keyframes rule-draw { from { transform: scaleX(0); } }
+
+/* --- Pause menu: the backdrop blurs the scene, the panel opens like a book, its rows follow --- */
+.menu { backdrop-filter: blur(3px); }
+.menu-panel {
+  animation: menu-in 0.32s var(--ease-page) both;
+  background: linear-gradient(180deg, #110e0b, #0a0807);
+  box-shadow: 0 30px 80px -30px #000, 0 0 40px -18px var(--gold-glow);
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.menu-panel > * { animation: page-in 0.36s var(--ease-page) backwards; }
+.menu-panel > :nth-child(2) { animation-delay: 0.03s; }
+.menu-panel > :nth-child(3) { animation-delay: 0.06s; }
+.menu-panel > :nth-child(4) { animation-delay: 0.09s; }
+.menu-panel > :nth-child(5) { animation-delay: 0.12s; }
+.menu-panel > :nth-child(6) { animation-delay: 0.15s; }
+.menu-panel > :nth-child(n + 7) { animation-delay: 0.18s; }
+.menu-panel h2 { font-size: 1.7rem; letter-spacing: 0.06em; }
+
+/* --- Start screens: the title arrives, then the dedication, then the door to press --- */
+.gate-title, .title-plate h1 { animation: title-in 1.4s var(--ease-page) both; text-shadow: 0 0 28px rgba(201, 162, 74, 0.18); }
+.gate-sub, .title-plate .sub { animation: page-in 1s var(--ease-page) 0.35s both; }
+.gate-cta { animation: page-in 0.9s var(--ease-page) 1.1s backwards, breathe 2.6s ease-in-out 2s infinite; }
+.gate-links, .gate-code, .gate-hint { animation: page-in 0.9s var(--ease-page) 1.4s both; }
+@keyframes title-in { from { opacity: 0; letter-spacing: 0.22em; filter: blur(3px); } to { opacity: 1; filter: none; } }
+.gate::before {
+  /* A lamp somewhere behind the title */
+  content: ""; position: absolute; left: 50%; top: 38%; width: 60vmin; height: 60vmin; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(201, 162, 74, 0.1), transparent 65%);
+  animation: lamp 6s ease-in-out infinite; pointer-events: none;
+}
+@keyframes lamp { 0%, 100% { opacity: 0.75; } 45% { opacity: 1; } 55% { opacity: 0.85; } }
+.loading-bar i { background: linear-gradient(90deg, rgba(201, 162, 74, 0.5), var(--accent)); }
+
+/* --- Title page doors: they come up in turn; an open door lets light out under it when she reaches for it --- */
+.door { position: relative; overflow: hidden; animation: page-in 0.7s var(--ease-page) backwards; }
+.doors > :nth-child(2) { animation-delay: 0.08s; }
+.doors > :nth-child(3) { animation-delay: 0.16s; }
+.doors > :nth-child(4) { animation-delay: 0.24s; }
+.doors > :nth-child(n + 5) { animation-delay: 0.32s; }
+.door::after {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 2px;
+  background: var(--accent); box-shadow: 0 0 16px 3px var(--gold-glow);
+  opacity: 0; transform: scaleX(0.4); transition: opacity 0.35s ease, transform 0.45s var(--ease-page);
+}
+.door.open { border-color: rgba(201, 162, 74, 0.35); }
+.door.open:hover::after, .door.open:focus-visible::after, .door.open:active::after { opacity: 1; transform: none; }
+.door.open:active { transform: translateY(-2px) scale(0.98); }
+
+/* --- End cards --- */
+.endactions button, .endactions a { animation: page-in 0.6s var(--ease-page) backwards; }
+.endactions > :nth-child(2) { animation-delay: 0.1s; }
+.endactions > :nth-child(3) { animation-delay: 0.2s; }
+
+/* --- Bars --- */
+.updatebar { animation: page-in 0.4s var(--ease-page) both; box-shadow: 0 10px 30px -12px #000; }
+.updatebar button { min-height: 36px; padding: 0.3rem 0.8rem; }
+.updatebar .ghost { color: var(--dim); }
+.netbar { animation: fade-in 0.3s ease both; /* centred by a transform, so only its opacity animates */ max-width: min(40rem, calc(100vw - 2rem)); }
+
+/* --- Matthew's feather: drifts down from where he sat, swaying, and fades --- */
+.feather-fall { position: absolute; z-index: 17; pointer-events: none; margin: -22px 0 0 -11px; animation: feather-fall 2.6s ease-in both; filter: drop-shadow(0 0 6px var(--gold-glow)); }
+@keyframes feather-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-20deg); }
+  10% { opacity: 1; }
+  30% { transform: translate(18px, 40px) rotate(25deg); }
+  55% { transform: translate(-14px, 90px) rotate(-15deg); }
+  80% { opacity: 1; transform: translate(10px, 140px) rotate(18deg); }
+  100% { opacity: 0; transform: translate(-4px, 180px) rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .options li, .transcript p, .subtitle, .chosen, .recapcard, .chosen-label::after, .menu-panel, .menu-panel > *,
+  .gate-title, .title-plate h1, .gate-sub, .title-plate .sub, .gate-cta, .gate-links, .gate-code, .gate-hint, .gate::before,
+  .door, .endactions button, .endactions a, .updatebar, .netbar, .feather-fall { animation: none !important; }
+  .subtitle { transform: translateX(-50%); }
+  .chosen, .recapcard { transform: translate(-50%, -50%); }
+  button, .door { transition-duration: 0.01s; }
+}

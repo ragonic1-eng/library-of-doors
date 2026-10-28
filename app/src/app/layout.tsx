@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+
+// Display type for titles, cards and headings: a tall bookish serif (body and subtitles stay in Georgia, which reads
+// best over moving pictures). Bundled at build time, so nothing is fetched while she plays.
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], display: "swap", variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "The Library of Doors",
@@ -19,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={display.variable}>
       <body>{children}</body>
     </html>
   );

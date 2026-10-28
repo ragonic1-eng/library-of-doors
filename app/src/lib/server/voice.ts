@@ -15,6 +15,9 @@ const DELIVERY: Record<string, string> = {
   grieving: "grief-stricken, the voice close to breaking",
 };
 
+const TTS_BUDGET_MS = 30_000; // the most one line may take, all takes and the backup together
+const BACKUP_RESERVE_MS = 10_000; // kept back so the other provider's voice can still be tried
+
 /** The Gemini voice for each gpt-audio voice. Every man gets one of the two deepest (Charon, Enceladus), so a male
  *  character never comes out in a woman's register on the backup (owner, 2026-10-25). */
 const GEMINI_VOICE: Record<string, string> = {
@@ -35,13 +38,13 @@ function wav(pcm: Buffer, rate: number): Buffer {
  * The backup voice: Gemini's text-to-speech model, a real reader (it never answers the line, and it does not read the
  * direction aloud; checked by transcription, 2026-10-25). It returns no transcript, so only the audio is measured.
  */
-async function geminiTake(script: string, voice: string, direction: string): Promise<Buffer | null> {
+async function geminiTake(script: string, voice: string, direction: string, timeoutMs = 25_000): Promise<Buffer | null> {
   type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
   try {
     const data = await gatewayNative<G>(`/models/${models.ttsBackup}:generateContent`, {
       contents: [{ parts: [{ text: `Read this line aloud in character. ${direction}\nLine: ${script}` }] }],
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: GEMINI_VOICE[voice] ?? "Sulafat" } } } },
-    }, 25_000);
+    }, timeoutMs);
     const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
     if (!part?.data) return null;
     const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
@@ -57,7 +60,7 @@ async function geminiTake(script: string, voice: string, direction: string): Pro
     reportModel(models.ttsBackup, true);
     return wav(pcm, rate);
   } catch (e) {
-    reportModel(models.ttsBackup, false);
+    reportModel(models.ttsBackup, false, e);
     console.error(`tts: backup take failed on ${models.ttsBackup}:`, (e as Error).message.slice(0, 120));
     return null;
   }
@@ -85,8 +88,12 @@ export async function synthLine(bookId: string, character: string, text: string,
   // The main voice model first; if its gateway channel is down, the backup (same voices) at once, and the
   // dead one is benched for a few minutes so later lines do not wait on it.
   let channelsDown = false; // every gpt-audio channel refused (503/429): no point in more takes there
+  // One deadline for the whole line, so a phone never waits past it and nothing keeps spending after it
+  // (bug audit, 2026-10-28: the rounds and the backup could add up to about 100 s).
+  const began = Date.now(), left = () => TTS_BUDGET_MS - (Date.now() - began);
   const ask = async (n: number): Promise<Reply | null> => {
     for (const model of modelOrder(models.tts, models.ttsFallbacks)) {
+      if (left() < BACKUP_RESERVE_MS) break;
       try {
         const data = await gatewayJson<Reply>(
         "/chat/completions",
@@ -104,12 +111,12 @@ export async function synthLine(bookId: string, character: string, text: string,
 <<<${script}>>>` },
           ],
         },
-        25_000,
+        Math.min(25_000, left() - BACKUP_RESERVE_MS),
         );
         reportModel(model, true);
         return data;
       } catch (e) {
-        reportModel(model, false);
+        reportModel(model, false, e);
         console.error(`tts: take ${n} failed on ${model}:`, (e as Error).message.slice(0, 120));
       }
     }
@@ -129,7 +136,7 @@ export async function synthLine(bookId: string, character: string, text: string,
       // The transcript can claim every word while the audio went quiet partway through, or ran on for a minute.
       const buf = Buffer.from(audio.data, "base64");
       const take = await measure(buf).catch(() => null);
-      const problem = take && flaw(take, script.split(/\s+/).length);
+      const problem = take ? flaw(take, script.split(/\s+/).length) : "could not be decoded";
       if (problem) {
         console.error(`tts: take ${n} rejected, ${problem}: "${script.slice(0, 40)}"`);
         return null;
@@ -143,9 +150,8 @@ export async function synthLine(bookId: string, character: string, text: string,
   // One take first (each costs about 0.17 yuan, and most are good); if it fails, two at once so the
   // player is not kept waiting through a string of retries. The gateway sometimes refuses a burst of
   // requests for a second or two (401/503), so the last round waits a moment before trying again.
-  const began = Date.now();
   const rounds = [[1], [2, 3], [4, 5]];
-  for (let round = 0; round < rounds.length && !channelsDown && (round === 0 || Date.now() - began < 30_000); round++) {
+  for (let round = 0; round < rounds.length && !channelsDown && left() > BACKUP_RESERVE_MS + 4_000; round++) {
     if (round === 2) await new Promise((r) => setTimeout(r, 1500));
     const takes = rounds[round].map((n) => oneTake(n));
     const good = await new Promise<Buffer | null>((resolve) => {
@@ -155,7 +161,7 @@ export async function synthLine(bookId: string, character: string, text: string,
     if (good) return good;
   }
   // Every gpt-audio take failed or was refused: the other provider's voice, so the line is never silent.
-  return (await geminiTake(script, voice, direction)) ?? (await geminiTake(script, voice, direction));
+  return left() > 4_000 ? geminiTake(script, voice, direction, Math.min(20_000, left())) : null;
 }
 
 /** "MAIDEN: Hello. CRONE: Hush." -> parts per labelled speaker, when the character has speakers. */

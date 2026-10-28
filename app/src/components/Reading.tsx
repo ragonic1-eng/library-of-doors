@@ -3,6 +3,7 @@
 // Her Reading: the last page of a book. What the game measured (her ending, mercy, allies, who trusts and fears
 // her, how much of the book she found) plus a personality report Lucienne writes once from her choices.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { visitedIn } from "@/lib/state/profile";
 import type { Book, Profile, Reading as ReadingT } from "@/lib/story/types";
 import { getCharacter } from "@/lib/story/load";
 import { lineId } from "@/lib/story/lines";
@@ -26,7 +27,8 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
   const key = `v2:${ending}:${lineId(journal.map((j) => j.choice ?? "").join("|"))}`;
   const saved = profile.readings?.[book.id];
   const [reading, setReading] = useState<ReadingT | null>(saved?.key === key ? saved : null);
-  const visited = new Set((profile.visited ?? []).filter((id) => book.scenes[id]));
+  // Every book's own list (profile.visited is the Sandman's only), so another book's report counts its scenes.
+  const visited = new Set(visitedIn(profile, book.id).filter((id) => book.scenes[id]));
   // Endings found add up over every playthrough: the saved reading carries them across "play again".
   const found = [...new Set([...(saved?.found ?? []), ...endings.filter((s) => visited.has(s.id)).map((s) => s.id)])];
   const [failed, setFailed] = useState(false);
