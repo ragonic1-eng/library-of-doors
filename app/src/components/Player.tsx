@@ -1396,7 +1396,9 @@ export default function Player({ book }: { book: Book }) {
             <div className="loading">
               <p className="loading-line">Lucienne is gathering the pages…</p>
               <div className="loading-bar"><i style={{ width: `${Math.round((loading.done / Math.max(loading.all, 1)) * 100)}%` }} /></div>
-              <button className="ghost" onClick={() => { setLoading(null); setStarted(true); }}>Begin now</button>
+              {/* No "Begin now" (owner, 2026-10-29: starting before the bar is full defeats the preloader). The story
+                  opens by itself when the pages are in, or after LOAD_WAIT_MS on a very slow connection. */}
+              <p className="loading-pct">{Math.round((loading.done / Math.max(loading.all, 1)) * 100)}%</p>
             </div>
           </div>
         </main>
