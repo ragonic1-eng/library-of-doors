@@ -8124,6 +8124,21 @@
       "location": "Blackfriars Underground station: a dim platform, BLACKFRIARS on the tiled wall, posters on the far wall across the tracks.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors about 1.9 m high; the posters across the tracks about 3 m wide. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "lookKey": "suit"
+    },
+    "nw-14.1-hand": {
+      "kind": "still",
+      "scene": "14.1",
+      "cast": [
+        "aurie",
+        "jessica"
+      ],
+      "place": "blackfriars-platform",
+      "audited": true,
+      "source": "added: owner 2026-10-29, the Ordeal needed a lead-in for Jessica (novel ch. 12, the vision's Jessica)",
+      "keyframe": "Close in the rush-hour crush on the Blackfriars platform: a woman's well-kept hand with a neat manicure and an engagement ring, Jessica's (British Korean, a camel city coat sleeve), closes gently round Aurie's grimy, grazed hand in the muddy sleeve of her ruined sweater; commuters' coats blurred around them; no faces.",
+      "staging": "Close-up at waist height: the two hands centre; blurred commuters' coats fill the frame.",
+      "location": "Blackfriars Underground station: a dim platform, BLACKFRIARS on the tiled wall, posters on the far wall across the tracks.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Jessica Bartram 1.68 m, about the same height as Aurie. Tube carriage doors about 1.9 m high; the posters across the tracks about 3 m wide. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

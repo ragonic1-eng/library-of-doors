@@ -7358,6 +7358,9 @@
           "text": "Do you take sugar?"
         },
         {
+          "text": "The second part is in here, the abbot says, and taps his temple."
+        },
+        {
           "text": "Lead on, Macduff, says Aurie, and steps through the door.",
           "still": "nw-13.2-bolt",
           "cast": [
@@ -7441,11 +7444,14 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "BLACKFRIARS. An empty platform.",
+          "text": "Through the door, there is no crypt.",
           "clip": "nw-14.1-platform-v",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "BLACKFRIARS. An empty platform."
         },
         {
           "text": "She cannot remember why she is here."
@@ -7461,12 +7467,15 @@
           ]
         },
         {
-          "text": "Gary sits down beside her. You all right?",
+          "text": "Footsteps. A voice from the office, from another life.",
           "still": "nw-14.1-gary",
           "cast": [
             "gary",
             "aurie"
           ]
+        },
+        {
+          "text": "Gary sits down beside her. You all right?"
         },
         {
           "text": "Gary? You can see me?"
@@ -7486,6 +7495,9 @@
           ]
         },
         {
+          "text": "The Ordeal is using her old life against her."
+        },
+        {
           "text": "Then noise and light, like a bottle in the face. Rush hour.",
           "still": "nw-14.1-rush",
           "cast": [
@@ -7497,6 +7509,14 @@
           "still": "nw-14.1-window",
           "cast": [
             "aurie"
+          ]
+        },
+        {
+          "text": "In the crush, a hand she knows takes hers.",
+          "still": "nw-14.1-hand",
+          "cast": [
+            "aurie",
+            "jessica"
           ]
         },
         {
@@ -7516,11 +7536,17 @@
           "text": "But I'm still you, she says, and lets go."
         },
         {
-          "text": "Gary tosses her the little Eeyore toy from her old desk.",
+          "text": "Then Gary again, holding something small and grey.",
           "still": "nw-14.1-troll",
           "cast": [
             "gary"
           ]
+        },
+        {
+          "text": "Gary tosses her the little Eeyore toy from her old desk."
+        },
+        {
+          "text": "The one thing in this place that is still hers."
         },
         {
           "text": "It falls straight through her hands.",
