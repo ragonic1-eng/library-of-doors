@@ -12,7 +12,9 @@
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
   ],
   "_plan": [
     "PHASE 1 SKELETON (2026-10-24): the branch spine from story-map-neverwhere.md, locked before any script, picture or voice. Each beat is a picture slot (still nw-<scene>-<word>, clip nw-<scene>-<word>-v) with a one-line caption and the people in frame (cast), not the final narration.",
@@ -9404,7 +9406,7 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "A Cyclopean gate of rough stone, its doors rusted to fragments, one hinge taller than a man. Beyond, a labyrinth of lanes from every century that fell through the cracks. When angels go bad, they go worse than anyone; Lucifer was an angel. Far off, a bellow.",
+          "text": "The spiral road ends at a gate built for giants.",
           "still": "nw-18.1-gate",
           "cast": [
             "aurie",
@@ -9413,12 +9415,53 @@
           ]
         },
         {
-          "text": "Without the angel's token you'd never find your way, Hunter sneers. The marquis lifts a little obsidian beast from under his blanket: taken from Portico's desk.",
-          "still": "nw-18.1-token",
+          "text": "Its doors rusted away long ago. One hinge is taller than a man.",
+          "still": "nw-18.1-hinge",
           "cast": [
-            "marquis",
-            "hunter",
             "aurie"
+          ]
+        },
+        {
+          "text": "Beyond it, a labyrinth: lanes from every century that fell through the cracks.",
+          "still": "nw-18.1-lanes",
+          "cast": []
+        },
+        {
+          "text": "The Beast lives in there, says Hunter. Islington lies beyond it."
+        },
+        {
+          "text": "When angels go bad, says Hunter, they go worse than anyone.",
+          "still": "nw-18.1-angels",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Lucifer used to be an angel."
+        },
+        {
+          "text": "The angel's hall is its prison too, she says. It cannot leave."
+        },
+        {
+          "text": "Far off, something bellows. The sound goes through her bones.",
+          "still": "nw-18.1-bellow",
+          "cast": [
+            "aurie"
+          ],
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "She knows that sound. She has dreamed it for weeks.",
+          "still": "nw-12.1-beast",
+          "cast": [
+            "beast"
+          ]
+        },
+        {
+          "text": "You may wait here if you like, says the marquis.",
+          "still": "nw-18.1-wait",
+          "cast": [
+            "marquis"
           ]
         }
       ],
@@ -9432,7 +9475,15 @@
             }
           },
           "next": "18.3",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "They've got Door, she says, and steps through the gate first.",
+              "still": "nw-18.1-through",
+              "cast": [
+                "aurie"
+              ]
+            }
+          ]
         },
         {
           "id": "18.1.B",
@@ -9443,11 +9494,22 @@
             }
           },
           "next": "18.2",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Suit yourself, says the marquis, and goes in after Hunter.",
+              "still": "nw-18.1-suit",
+              "cast": [
+                "marquis",
+                "hunter"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 8.1 · novel ch. 16, pp. 224 to 229",
-      "recap": "The marquis produced a stolen obsidian beast token before the giants' gate, and Hunter sneered they'd never find their way without it."
+      "recap": "At the giants' gate Hunter warned that a fallen angel is worse than anyone, and something bellowed in the labyrinth: the sound from Aurie's dreams.",
+      "music": "below",
+      "ambience": "tunnels"
     },
     "18.2": {
       "id": "18.2",
@@ -9456,16 +9518,41 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Alone, she hears a distant shout echo through the tunnels. She runs after it.",
+          "text": "Alone at the gate, with the flare spitting.",
           "still": "nw-18.2-alone",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "The bellowing stops. The silence is worse."
+        },
+        {
+          "text": "Then, far away, a girl's voice: Hey, Beast! Here!",
+          "still": "nw-18.4-shout",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Door."
+        },
+        {
+          "text": "Aurie runs after it, into the labyrinth.",
+          "still": "nw-18.2-run",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "She catches up with the others at the edge of a marsh."
         }
       ],
       "next": "18.3",
       "source": "story map 8.1b · novel ch. 16, pp. 224 to 229",
-      "recap": "Alone at the gate, Aurie heard a distant shout echo through the tunnels and ran after it."
+      "recap": "Alone at the gate, Aurie heard a distant shout echo through the tunnels and ran after it.",
+      "music": "below",
+      "ambience": "tunnels"
     },
     "18.3": {
       "id": "18.3",
@@ -9474,12 +9561,46 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "The Fleet Marsh: knee-deep stink, huge mosquitoes, leathery corpses. Aurie leads with the flare and Hunter's spear; the marquis keeps his crossbow on Hunter, who says: and I saved your life. Many times.",
+          "text": "Without the angel's token, Hunter sneers, you'll never find your way.",
+          "still": "nw-18.3-sneer",
+          "cast": [
+            "hunter",
+            "marquis"
+          ]
+        },
+        {
+          "text": "The marquis lifts a little obsidian beast from under his blanket.",
+          "still": "nw-18.3-token",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "He pocketed it in the House Without Doors."
+        },
+        {
+          "text": "The Fleet Marsh: knee-deep stink, and mosquitoes as big as thumbs.",
           "still": "nw-18.3-marsh",
           "cast": [
             "aurie",
             "hunter",
             "marquis"
+          ]
+        },
+        {
+          "text": "Old corpses lie in the mud, leathery as boots.",
+          "still": "nw-18.3-corpse",
+          "cast": []
+        },
+        {
+          "text": "Aurie leads, with the flare and the spear."
+        },
+        {
+          "text": "I saved your life, says Hunter quietly. Many times.",
+          "still": "nw-18.3-hunter",
+          "cast": [
+            "hunter",
+            "aurie"
           ]
         }
       ],
@@ -9491,12 +9612,42 @@
           "next": "18.4",
           "aftermath": [
             {
-              "text": "The marquis treads on a rib cage; the token plops into the bog. Aurie kneels, lets her eyes drift, sees it glint, and a belch of marsh gas swallows it. Then, out of the dark, a bellow: too late.",
-              "still": "nw-18.3-token",
+              "text": "Aurie looks away, at the black water.",
+              "still": "nw-18.3-away",
               "cast": [
-                "aurie",
+                "aurie"
+              ]
+            },
+            {
+              "text": "The marquis treads on a rib cage. The token flies into the bog.",
+              "still": "nw-18.3-drop",
+              "cast": [
+                "marquis"
+              ]
+            },
+            {
+              "text": "Aurie kneels in the stink, and lets her eyes drift.",
+              "still": "nw-18.3-kneel",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "There. A glint of black in the mud.",
+              "still": "nw-18.3-glint",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "A belch of marsh gas swallows it. Gone."
+            },
+            {
+              "text": "Too late, says the marquis. We go on without it.",
+              "still": "nw-18.3-toolate",
+              "cast": [
                 "marquis",
-                "hunter"
+                "aurie"
               ]
             }
           ]
@@ -9512,19 +9663,51 @@
           "next": "18.4",
           "aftermath": [
             {
-              "text": "The marquis treads on a rib cage; the token plops into the bog. Aurie kneels, lets her eyes drift, sees it glint, and a belch of marsh gas swallows it. Then, out of the dark, a bellow: too late.",
-              "still": "nw-18.3-token",
+              "text": "Hunter has nothing to say to that.",
+              "still": "nw-18.3-silent",
               "cast": [
-                "aurie",
-                "marquis",
                 "hunter"
+              ]
+            },
+            {
+              "text": "The marquis treads on a rib cage. The token flies into the bog.",
+              "still": "nw-18.3-drop",
+              "cast": [
+                "marquis"
+              ]
+            },
+            {
+              "text": "Aurie kneels in the stink, and lets her eyes drift.",
+              "still": "nw-18.3-kneel",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "There. A glint of black in the mud.",
+              "still": "nw-18.3-glint",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "A belch of marsh gas swallows it. Gone."
+            },
+            {
+              "text": "Too late, says the marquis. We go on without it.",
+              "still": "nw-18.3-toolate",
+              "cast": [
+                "marquis",
+                "aurie"
               ]
             }
           ]
         }
       ],
       "source": "story map 8.1c · novel ch. 16, pp. 224 to 229",
-      "recap": "Aurie led through the Fleet Marsh with flare and spear, the marquis's crossbow on Hunter, who insisted she had saved their lives."
+      "recap": "In the Fleet Marsh the marquis dropped his stolen token, and the bog swallowed it just as Aurie reached it.",
+      "music": "bridge",
+      "ambience": "tunnels"
     },
     "18.4": {
       "id": "18.4",
@@ -9533,8 +9716,84 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Croup and Vandemar march Door through the labyrinth. You're afraid, aren't you? Croup only chuckles, and Door knows the angel is not her friend. She shouts for the Beast; Vandemar gags her. An oak door with an oval mirror in a granite cliff; the angel's face in it: enter.",
+          "text": "Far ahead, Croup leads Door through the labyrinth by the stolen token.",
+          "still": "nw-18.4-led",
+          "cast": [
+            "croup",
+            "door",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "You're afraid, aren't you? says Door.",
+          "still": "nw-18.4-afraid",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Croup only chuckles.",
+          "still": "nw-18.4-chuckle",
+          "cast": [
+            "croup"
+          ]
+        },
+        {
+          "text": "And Door knows. The angel is no friend of hers."
+        },
+        {
+          "text": "She fills her lungs and shouts: Hey, Beast! Here!",
+          "still": "nw-18.4-shout",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Vandemar gags her with a dead snuff dealer's handkerchief.",
+          "still": "nw-18.4-gag",
+          "cast": [
+            "vandemar",
+            "door"
+          ]
+        },
+        {
+          "text": "A granite cliff. Oak doors, with an oval mirror set in them.",
           "still": "nw-18.4-mirror-door",
+          "cast": [
+            "door",
+            "croup",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "Croup touches the glass, and clears his throat.",
+          "still": "nw-18.4-touch",
+          "cast": [
+            "croup"
+          ]
+        },
+        {
+          "text": "A sweet face swims up in the mirror.",
+          "still": "nw-18.4-face",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Croup holds up the silver key. The face smiles.",
+          "if": [
+            "NO_COPY"
+          ]
+        },
+        {
+          "text": "It sees the key on the chain at Door's neck, and smiles.",
+          "unless": [
+            "NO_COPY"
+          ]
+        },
+        {
+          "text": "Enter, says a soft voice. The oak doors swing open.",
+          "still": "nw-18.4-open",
           "cast": [
             "door",
             "croup",
@@ -9544,7 +9803,9 @@
       ],
       "next": "19.1",
       "source": "story map c14 · novel pp. 226 to 230",
-      "recap": "Meanwhile, Croup and Vandemar gagged Door and marched her through the labyrinth to a mirrored oak door; the angel's face said enter."
+      "recap": "Croup led Door through the labyrinth to oak doors with a mirror in them; a sweet face in the glass let them in.",
+      "music": "gentlemen",
+      "ambience": "tunnels"
     },
     "19.1": {
       "id": "19.1",
@@ -9554,18 +9815,113 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "By flare light it comes so slowly she thinks it sick, until she sees the ground it covers: a boar the size of an elephant, broken spears bristling from its hide. Yes, Hunter breathes. At last. She is a fraction late; the spear tumbles from her numbed hands, a tusk opens her side, and the Beast is gone into the dark.",
+          "text": "Hunter stops dead in the water. Listen.",
+          "still": "nw-19.1-listen",
+          "cast": [
+            "hunter"
+          ],
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "Out of the dark comes a boar the size of an elephant.",
+          "still": "nw-19.1-beast",
+          "cast": [
+            "beast"
+          ]
+        },
+        {
+          "text": "Broken spears and old blades bristle from its hide.",
+          "still": "nw-19.1-hide",
+          "cast": [
+            "beast"
+          ]
+        },
+        {
+          "text": "It stops, thirty feet away, and looks at them."
+        },
+        {
+          "text": "Hunter takes the spear from Aurie. Yes, she breathes, at last.",
+          "still": "nw-19.1-yes",
+          "cast": [
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "It comes so slowly she thinks it sick. Then she sees the ground it covers."
+        },
+        {
+          "text": "Hunter is a fraction late.",
           "clip": "nw-19.1-beast-v",
           "cast": [
             "hunter",
             "beast",
             "aurie",
             "marquis"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "The spear tumbles from her numbed hands. A tusk opens her side."
+        },
+        {
+          "text": "Then the Beast is gone into the dark."
+        },
+        {
+          "text": "Hunter lies in the mud, broken, her blood in the water.",
+          "still": "nw-19.1-broken",
+          "cast": [
+            "hunter",
+            "aurie"
           ]
         },
         {
-          "text": "Broken, Hunter asks if she has ever used a spear: hold it at the blunt end. She hauls herself up, hums until the labyrinth rings, and calls it out. The framing of the dream, but the hand on the spear is Aurie's own.",
+          "text": "Have you ever used a spear? Hold it at the blunt end."
+        },
+        {
+          "text": "I knew that part, says Aurie. I know, says Hunter."
+        },
+        {
+          "text": "I did a bad thing, Hunter says. Now I make amends.",
+          "still": "nw-19.1-amends",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "She puts the spear back in Aurie's hands.",
+          "still": "nw-19.1-back",
+          "cast": [
+            "hunter",
+            "aurie"
+          ]
+        },
+        {
+          "text": "She hauls herself up, and hums until the labyrinth rings.",
+          "still": "nw-19.1-hum",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "Out of the dark, the Beast answers. It is coming back.",
+          "still": "nw-19.1-answer",
+          "cast": [
+            "beast"
+          ]
+        },
+        {
+          "text": "The framing of her dream. But the hand on the spear is her own.",
           "still": "nw-19.1-spear-pov",
+          "cast": [
+            "aurie",
+            "beast"
+          ],
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "Strike, Hunter shouts. Under and up!",
+          "still": "nw-19.1-cry",
           "cast": [
             "hunter"
           ]
@@ -9583,11 +9939,23 @@
           "next": "19.3",
           "aftermath": [
             {
-              "text": "She drives the spear under and up; the Beast rears over her, and falls.",
+              "text": "She drives the spear under and up, and holds on.",
               "clip": "nw-19.1-strike-v",
               "cast": [
                 "aurie",
                 "hunter",
+                "beast"
+              ],
+              "haptic": "jolt"
+            },
+            {
+              "text": "The Beast rears over her, bellowing."
+            },
+            {
+              "text": "Then it falls, and lies still.",
+              "still": "nw-19.1-fallen",
+              "cast": [
+                "aurie",
                 "beast"
               ]
             }
@@ -9622,19 +9990,40 @@
           "next": "19.3",
           "aftermath": [
             {
-              "text": "The Beast thunders off, wounded.",
-              "still": "nw-19.1-wounded",
+              "text": "She drops the spear and drags Hunter clear.",
+              "still": "nw-19.1-drag",
               "cast": [
                 "aurie",
-                "hunter",
-                "beast"
+                "hunter"
               ]
+            },
+            {
+              "text": "The Beast thunders past, wounded, and away into the dark.",
+              "still": "nw-19.1-wounded",
+              "cast": [
+                "beast"
+              ],
+              "haptic": "jolt"
             }
           ]
         }
       ],
       "source": "story map 8.2 · novel ch. 16, pp. 229 to 233",
-      "recap": "Hunter struck a fraction late; the Beast gashed her and fled. Dying, she coached Aurie to call it back with the spear."
+      "recap": "Hunter struck a fraction late and the Beast tore her side; dying, she put the spear back in Aurie's hands and called it back.",
+      "music": "bridge",
+      "ambience": "tunnels",
+      "holdChoice": {
+        "prompt": "Hold the spear. Wait for it.",
+        "ms": 6000,
+        "hold": "19.1.A",
+        "release": "19.1.C",
+        "whispers": [
+          "It's the size of a lorry. Run.",
+          "Throw it, the way you dreamed.",
+          "Drop it. Drag her clear.",
+          "Too close. Too close."
+        ]
+      }
     },
     "19.2": {
       "id": "19.2",
@@ -9645,38 +10034,62 @@
       "retryFrom": "18.3",
       "beats": [
         {
-          "text": "The throw glances off. The charge, the drops of water hanging in the air, face down in bloody water: the dream from the night she brought Door home, every detail kept.",
+          "text": "The throw glances off its hide.",
           "clip": "nw-19.2-charge-v",
           "cast": [
             "beast"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "The charge. Drops of water hang in the air."
+        },
+        {
+          "text": "Face down in bloody water. The dream, every detail kept.",
+          "still": "nw-19.2-water",
+          "cast": []
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Hunter told her: hold it at the blunt end. The story goes back to the Fleet Marsh.",
-          "style": "hook"
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Hunter told her: hold it at the blunt end."
+        },
+        {
+          "text": "The story goes back to the Fleet Marsh."
         }
       ],
-      "source": "story map dead-8.2"
+      "source": "story map dead-8.2",
+      "music": "death",
+      "ambience": "tunnels"
     },
     "19.3": {
       "id": "19.3",
@@ -9685,22 +10098,30 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "Aurie shoulders the dead Beast half off her, like push-starting a tank.",
-          "if": [
-            "WARRIOR"
-          ],
+          "text": "She shoulders the dead Beast half off Hunter. Like push-starting a tank.",
           "still": "nw-19.3-carcass",
           "cast": [
             "aurie",
             "beast",
             "hunter"
-          ]
-        },
-        {
-          "text": "Blind now, she laughs: the greatest hunter in London Below. The Warrior.",
+          ],
           "if": [
             "WARRIOR"
+          ]
+        },
+        {
+          "text": "Hunter lies where Aurie dragged her, against the wall.",
+          "still": "nw-19.3-wall",
+          "cast": [
+            "hunter",
+            "aurie"
           ],
+          "unless": [
+            "WARRIOR"
+          ]
+        },
+        {
+          "text": "Hunter's eyes are open, and she cannot see.",
           "still": "nw-19.3-hunter",
           "cast": [
             "aurie",
@@ -9709,19 +10130,39 @@
           ]
         },
         {
-          "text": "Blind now, she laughs: it got away from me. Again.",
-          "still": "nw-19.3-hunter",
+          "text": "Is it dead? Then you're the greatest hunter in London Below.",
+          "still": "nw-19.3-laugh",
           "cast": [
-            "aurie",
-            "hunter",
-            "marquis"
+            "hunter"
           ],
           "if": [
-            "BEAST_LIVES"
+            "WARRIOR"
           ]
         },
         {
-          "text": "Take the knife. She's yours.",
+          "text": "It got away from me, she laughs. Again.",
+          "still": "nw-19.3-laugh",
+          "cast": [
+            "hunter"
+          ],
+          "unless": [
+            "WARRIOR"
+          ]
+        },
+        {
+          "text": "You killed the Beast of London. Warrior.",
+          "if": [
+            "WARRIOR"
+          ]
+        },
+        {
+          "text": "My last hunt, she says. Not bad.",
+          "unless": [
+            "WARRIOR"
+          ]
+        },
+        {
+          "text": "Take the knife, she says. She's yours.",
           "still": "nw-19.3-knife",
           "cast": [
             "aurie",
@@ -9742,11 +10183,13 @@
           "next": "19.4",
           "aftermath": [
             {
-              "text": "Clean her blood off it. A hunter looks after her weapons.",
-              "still": "nw-19.3-knife",
+              "text": "Clean her blood off it, Hunter says."
+            },
+            {
+              "text": "A hunter looks after her weapons.",
+              "still": "nw-19.3-clean",
               "cast": [
-                "aurie",
-                "hunter"
+                "aurie"
               ]
             }
           ]
@@ -9756,11 +10199,29 @@
           "text": "Refuse it. Twice.",
           "effects": {},
           "next": "19.4",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "No. Keep it.",
+              "still": "nw-19.3-refuse",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "Hunter asks again. Again, Aurie says no."
+            },
+            {
+              "text": "The knife slides back into the water.",
+              "still": "nw-19.3-sink",
+              "cast": []
+            }
+          ]
         }
       ],
       "source": "story map 8.3 · novel ch. 16, pp. 232 to 235",
-      "recap": "Aurie shoved the dead Beast off her; blind Hunter laughed, named her the Warrior, and gave her the knife."
+      "recap": "Blind and dying, Hunter laughed at how the hunt had ended and offered Aurie her knife.",
+      "music": "below",
+      "ambience": "tunnels"
     },
     "19.4": {
       "id": "19.4",
@@ -9770,12 +10231,21 @@
       "beats": [
         {
           "text": "Hunter's fingers, suddenly small, lie cold in hers.",
-          "still": "nw-19.3-hunter",
+          "still": "nw-19.4-hands",
           "cast": [
             "aurie",
-            "hunter",
-            "marquis"
+            "hunter"
           ]
+        },
+        {
+          "text": "I sold you, Hunter whispers. For a spear, and one more hunt.",
+          "still": "nw-19.4-whisper",
+          "cast": [
+            "hunter"
+          ]
+        },
+        {
+          "text": "She doesn't ask for anything. She never has."
         }
       ],
       "choices": [
@@ -9792,18 +10262,37 @@
             }
           },
           "next": "19.5",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Hunter smiles. Something in her face lets go.",
+              "still": "nw-19.4-smile",
+              "cast": [
+                "hunter"
+              ]
+            }
+          ]
         },
         {
           "id": "19.4.B",
           "text": "Hold her hand in silence.",
           "effects": {},
           "next": "19.5",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Aurie holds on. Hunter holds on back, a little.",
+              "still": "nw-19.4-hold",
+              "cast": [
+                "aurie",
+                "hunter"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 8.3b · novel ch. 16, pp. 232 to 235",
-      "recap": "Hunter's fingers, suddenly small, lay cold in Aurie's."
+      "recap": "Hunter's cold fingers lay in Aurie's; she had sold them for a spear and one more hunt.",
+      "music": "below",
+      "ambience": "tunnels"
     },
     "19.5": {
       "id": "19.5",
@@ -9812,11 +10301,21 @@
       "fx": "embers",
       "beats": [
         {
-          "text": "Touch the Beast's blood to your eyes and tongue, Hunter says. The marquis: do it.",
+          "text": "Its blood is on the spear point. Touch it to your eyes and tongue.",
+          "still": "nw-19.5-spear",
+          "cast": [
+            "aurie",
+            "hunter"
+          ],
+          "if": [
+            "BEAST_LIVES"
+          ]
+        },
+        {
+          "text": "Touch its blood to your eyes and tongue, Hunter says.",
           "still": "nw-19.5-blood",
           "cast": [
             "aurie",
-            "marquis",
             "hunter",
             "beast"
           ],
@@ -9825,15 +10324,25 @@
           ]
         },
         {
-          "text": "Its blood is on the spear point. Touch it to your eyes and tongue, Hunter says. The marquis: do it.",
-          "if": [
-            "BEAST_LIVES"
-          ],
-          "still": "nw-19.5-spear",
+          "text": "It's the last thing she says."
+        },
+        {
+          "text": "The marquis closes Hunter's eyes.",
+          "still": "nw-19.5-eyes",
           "cast": [
-            "aurie",
             "marquis",
             "hunter"
+          ]
+        },
+        {
+          "text": "We'll come back for the body later, he says."
+        },
+        {
+          "text": "Now do it. The blood.",
+          "still": "nw-19.5-doit",
+          "cast": [
+            "marquis",
+            "aurie"
           ]
         }
       ],
@@ -9845,11 +10354,31 @@
           "next": "20.1",
           "aftermath": [
             {
-              "text": "It tastes like an ocean. The marquis closes Hunter's eyes; we'll come back for the body later, he says, and he will follow. Aurie runs straight through the labyrinth alone, the old dirge in her head: fire and fleet and candlelight.",
+              "text": "It tastes like an ocean.",
+              "still": "nw-19.5-taste",
               "cast": [
                 "aurie"
-              ],
-              "still": "nw-19.5-run"
+              ]
+            },
+            {
+              "text": "Suddenly she knows every turning of the labyrinth.",
+              "still": "nw-19.5-know",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "Fire and fleet and candlelight, an old dirge sings in her head."
+            },
+            {
+              "text": "She runs straight through the dark, alone.",
+              "still": "nw-19.5-run",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "The marquis will follow, at his own pace."
             }
           ]
         },
@@ -9865,18 +10394,30 @@
           "next": "20.1",
           "aftermath": [
             {
-              "text": "They find the way the slow way.",
+              "text": "No. Not that.",
+              "still": "nw-19.5-no",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "They find the way the slow way, together.",
               "still": "nw-19.5-slow",
               "cast": [
                 "aurie",
                 "marquis"
               ]
+            },
+            {
+              "text": "Every wrong turning costs minutes they don't have."
             }
           ]
         }
       ],
       "source": "story map 8.3c · novel ch. 16, pp. 232 to 235",
-      "recap": "Hunter told Aurie to touch the Beast's blood to her eyes and tongue; the marquis urged her to do it."
+      "recap": "Hunter told Aurie to touch the Beast's blood to her eyes and tongue, and died; the marquis closed her eyes.",
+      "music": "bridge",
+      "ambience": "tunnels"
     },
     "20.1": {
       "id": "20.1",
@@ -9886,11 +10427,40 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Alone, through high oak doors with a boiling quicksilver mirror, a path of burning candles leads Aurie to the octagon of iron pillars and the black flint door.",
+          "text": "Oak doors in a granite cliff. Quicksilver boils in the mirror.",
+          "still": "nw-20.1-mirror",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The doors will not open for her. It takes far too long to find the catch.",
+          "if": [
+            "LATE"
+          ]
+        },
+        {
+          "text": "She lays her hand on the oak. The doors open at her touch.",
+          "unless": [
+            "LATE"
+          ]
+        },
+        {
+          "text": "A path of burning candles leads her in.",
           "still": "nw-20.1-approach",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "Iron pillars run up into the dark. Water falls into a pool.",
+          "still": "nw-20.1-pool",
+          "cast": []
+        },
+        {
+          "text": "At the end of the hall: the black flint door.",
+          "still": "nw-20.1-flint",
+          "cast": []
         }
       ],
       "next": "20.3",
@@ -9914,7 +10484,9 @@
         }
       ],
       "source": "story map 8.4 · novel ch. 17, pp. 236 to 246",
-      "recap": "Alone, Aurie passed the quicksilver mirror and a path of candles to the hall of iron pillars and the flint door."
+      "recap": "Alone, Aurie passed the quicksilver mirror and a path of candles to the hall of iron pillars and the flint door.",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "20.2": {
       "id": "20.2",
@@ -9923,12 +10495,23 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "A dark, silent hall. Door alone, one wrist chained, a candle. It is done, without them.",
+          "text": "A dark, silent hall. One candle still burns.",
+          "still": "nw-20.2-hall",
+          "cast": []
+        },
+        {
+          "text": "Door sits beside it, one wrist still chained to a pillar.",
           "still": "nw-20.2-alone",
           "cast": [
             "aurie",
             "door"
           ]
+        },
+        {
+          "text": "It's done, Door says. Without you."
+        },
+        {
+          "text": "The flint door is shut. Everyone else is gone."
         }
       ],
       "choices": [
@@ -9941,11 +10524,22 @@
             }
           },
           "next": "21.1",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Aurie holds her in the dark until she stops shaking.",
+              "still": "nw-20.2-hold",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 8.4L",
-      "recap": "Door sat alone in a dark, silent hall, one wrist chained, a candle burning; it was done, without them."
+      "recap": "They reached the angel's hall too late: Door sat alone by one candle, one wrist chained; it was done without them.",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "20.3": {
       "id": "20.3",
@@ -9954,145 +10548,122 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Door chained spread-eagled, a bruise on her cheek. Come in, Aurie Mayhew. You do look a mess.",
+          "text": "Door hangs in chains between two pillars, a bruise on her cheek.",
           "still": "nw-20.3-chained",
           "cast": [
-            "aurie",
-            "door",
-            "islington",
+            "door"
+          ]
+        },
+        {
+          "text": "Come in, Aurie Mayhew, says the angel. You do look a mess.",
+          "still": "nw-20.3-welcome",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Croup and Vandemar step out of the shadows, one on each side.",
+          "still": "nw-20.3-flank",
+          "cast": [
             "croup",
+            "aurie",
             "vandemar"
           ]
         },
         {
-          "text": "Croup's fist; then Vandemar bends back Aurie's little finger until it snaps. Croup brings in the marquis: you told me he was dead. He was. The mask slips.",
+          "text": "And where is Hunter? the angel asks.",
+          "still": "nw-20.3-welcome",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "She's dead, says Aurie. Door gasps.",
+          "still": "nw-20.3-gasp",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "The poor dear, says the angel.",
+          "still": "nw-20.3-welcome",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Door will open it, it says, to spare a friend pain."
+        },
+        {
+          "text": "Vandemar takes Aurie's little finger, and bends it back until it snaps.",
           "still": "nw-20.3-finger",
           "cast": [
-            "aurie",
             "vandemar",
+            "aurie"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "Croup drags in the marquis, a knife at his throat.",
+          "still": "nw-20.3-marquis",
+          "cast": [
+            "croup",
             "marquis"
           ]
         },
         {
-          "text": "Lucifer was an idiot, it says. Atlantis drowning, four million voices; Islington waking and calling Croup through the rock pool.",
-          "cast": [
-            "islington"
-          ],
-          "still": "nw-20.3-atlantis"
+          "text": "I already killed you once today, Croup tells him."
         },
         {
-          "text": "They deserved it, she screams, and for one moment the sweet face is something else entirely. Then, mildly: just one of those things.",
+          "text": "You told me he was dead, says the angel. He was, says Croup."
+        },
+        {
+          "text": "Lucifer was an idiot, the angel says. And the mask slips.",
+          "still": "nw-20.3-lucifer",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "It remembers a great city drowning. Four million voices, screaming.",
+          "still": "nw-20.3-atlantis",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Atlantis. Its city, and its punishment."
+        },
+        {
+          "text": "It was the angel on Croup's telephone, all along.",
+          "still": "nw-20.3-call",
+          "cast": [
+            "islington",
+            "croup"
+          ]
+        },
+        {
+          "text": "Keep the girl safe, it had said. Do as you like with the marquis."
+        },
+        {
+          "text": "They deserved it, it screams.",
           "clip": "nw-20.3-scream-v",
           "cast": [
             "islington"
           ]
         },
         {
-          "text": "Key, door and opener, the angel explains, must be the three. Portico laughed at it, so it had him killed. Then, mildly: not all of you, of course."
+          "text": "For one moment the sweet face is something else entirely."
         },
         {
-          "text": "Vandemar recites Portico's real words in his voice: Door, child, fear Islington. A blade under Aurie's ear.",
-          "still": "nw-20.3-blade",
-          "cast": [
-            "aurie",
-            "vandemar",
-            "door"
-          ]
-        },
-        {
-          "text": "You asked nothing for yourself, it says. Then your pain is your gift to Door.",
-          "if": [
-            "BARGAIN_DOOR"
-          ],
-          "still": "nw-20.3-blade",
-          "cast": [
-            "aurie",
-            "vandemar",
-            "door"
-          ]
-        }
-      ],
-      "conversation": {
-        "character": "islington",
-        "maxTurns": 3,
-        "canon": [
-          "Islington wants Door to open the flint door; it will hurt Aurie to make her.",
-          "If BARGAIN_SELF: it offers Aurie her life back if Aurie tells Door to open it. If BARGAIN_DOOR: it mocks that Aurie's pain is her gift to Door. If BARGAIN_ATLANTIS: it knows Aurie knows about the city.",
-          "It never raises its voice until it screams that they deserved it."
-        ],
-        "opening": "Tell her to open it, Aurie Mayhew. And I keep my word: your life back. Every bit of it.",
-        "exits": {
-          "20.3.A": "Aurie tells Door not to open it; they don't matter.",
-          "20.3.B": "Aurie begs Door to open it.",
-          "20.3.C": "Aurie accuses it of sinking a city and calling it unfortunate."
-        },
-        "loop": "islington-20.3"
-      },
-      "choices": [
-        {
-          "id": "20.3.A",
-          "text": "Don't do it, Door. We don't matter.",
-          "effects": {
-            "traits": {
-              "loyalty": 3
-            }
-          },
-          "effectsIf": [
-            {
-              "flag": "BARGAIN_DOOR",
-              "effects": {
-                "traits": {
-                  "loyalty": 1
-                }
-              },
-              "ripple": "You asked nothing for yourself, and still ask nothing."
-            }
-          ],
-          "next": "20.4",
-          "aftermath": [
-            {
-              "text": "The marquis, on his knees: actually, I matter very much."
-            }
-          ]
-        },
-        {
-          "id": "20.3.B",
-          "text": "Door, please. Do it.",
-          "requires": {
-            "flags": [
-              "BARGAIN_SELF"
-            ]
-          },
-          "effects": {
-            "traits": {
-              "loyalty": -4
-            },
-            "vars": {
-              "DOOR_BOND": -2
-            }
-          },
-          "next": "20.4",
-          "aftermath": []
-        },
-        {
-          "id": "20.3.C",
-          "text": "You sank a city and called it unfortunate.",
-          "requires": {
-            "flags": [
-              "BARGAIN_ATLANTIS"
-            ]
-          },
-          "effects": {
-            "traits": {
-              "loyalty": 1
-            }
-          },
-          "next": "20.4",
-          "aftermath": []
+          "text": "Then, mildly: just one of those things."
         }
       ],
       "source": "story map 8.4a · novel ch. 17, pp. 236 to 246",
-      "recap": "Croup struck Aurie and Vandemar broke her finger; Islington showed the marquis alive and admitted having Portico killed for laughing."
+      "recap": "Islington welcomed Aurie with Door in chains; Vandemar broke her finger, and the angel's mask slipped: Atlantis, and its voice on Croup's telephone.",
+      "music": "angel",
+      "ambience": "dreaming",
+      "next": "20.8"
     },
     "20.4": {
       "id": "20.4",
@@ -10101,14 +10672,62 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "Door: stop them, I'll open it. Her palm on the flint until a keyhole appears, throwing laser-white light. The angel whispers to the killers: when I am gone, kill them all, howsoever you wish.",
-          "still": "nw-20.4-keyhole",
+          "text": "Stop them, says Door. I'll open your door.",
+          "still": "nw-20.4-stop",
           "cast": [
-            "aurie",
             "door",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Vandemar unchains one of her hands.",
+          "still": "nw-20.4-unchain",
+          "cast": [
+            "vandemar",
+            "door"
+          ]
+        },
+        {
+          "text": "She lays her palm on the flint. A keyhole grows under it.",
+          "still": "nw-20.4-palm",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "gesture": {
+            "kind": "swipe",
+            "prompt": "Turn the key."
+          },
+          "haptic": "tap"
+        },
+        {
+          "text": "She turns the key. Laser-white light pours out of the lock.",
+          "clip": "nw-20.4-keyhole-v",
+          "cast": [
+            "door",
+            "islington"
+          ],
+          "haptic": "shiver"
+        },
+        {
+          "text": "The angel whispers to the killers: when I am gone, kill them all.",
+          "still": "nw-20.4-whisper",
+          "cast": [
             "islington",
             "croup",
             "vandemar"
+          ]
+        },
+        {
+          "text": "Howsoever you wish."
+        },
+        {
+          "text": "Has it paid you yet? the marquis asks Croup, very politely.",
+          "still": "nw-20.4-paid",
+          "cast": [
+            "marquis",
+            "croup"
           ]
         }
       ],
@@ -10148,13 +10767,18 @@
           ],
           "aftermath": [
             {
-              "text": "Jam tomorrow.",
-              "still": "nw-20.4-keyhole",
+              "text": "Croup turns to the angel: our payment, in full, as agreed.",
+              "still": "nw-20.4-jam",
               "cast": [
-                "door",
-                "islington",
                 "croup",
-                "vandemar"
+                "islington"
+              ]
+            },
+            {
+              "text": "Jam tomorrow, says the angel.",
+              "still": "nw-20.4-tomorrow",
+              "cast": [
+                "islington"
               ]
             }
           ]
@@ -10200,12 +10824,17 @@
           "aftermath": [
             {
               "text": "Croup and Vandemar look at the angel, then at each other.",
-              "still": "nw-20.4-keyhole",
+              "still": "nw-20.4-look",
               "cast": [
-                "door",
-                "islington",
                 "croup",
                 "vandemar"
+              ]
+            },
+            {
+              "text": "Jam tomorrow, says the angel.",
+              "still": "nw-20.4-tomorrow",
+              "cast": [
+                "islington"
               ]
             }
           ]
@@ -10225,11 +10854,21 @@
               "next": "20.7"
             }
           ],
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Aurie says nothing. The light grows.",
+              "still": "nw-20.4-silent",
+              "cast": [
+                "aurie"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 8.4b · novel ch. 17, pp. 236 to 246",
-      "recap": "Door pressed her palm to the flint and opened it, and the angel told the killers to slaughter them all once it was gone."
+      "recap": "Door pressed her palm to the flint and opened it, and the angel told the killers to slaughter them all once it was gone.",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "20.5": {
       "id": "20.5",
@@ -10238,56 +10877,132 @@
       "fx": "sparks",
       "beats": [
         {
-          "text": "The door opens on churning orange and purple; candles, then the table, fly into it. Gravity, not wind. That's not Heaven. What have you done?",
+          "text": "The door swings open on churning orange and purple.",
           "clip": "nw-20.5-door-v",
           "cast": [
             "islington",
             "door"
+          ],
+          "haptic": "shiver"
+        },
+        {
+          "text": "Candles fly into it. Then the table."
+        },
+        {
+          "text": "Not wind. Gravity."
+        },
+        {
+          "text": "That's not Heaven, the angel cries. What have you done?",
+          "still": "nw-20.5-heaven",
+          "cast": [
+            "islington"
           ]
         },
         {
-          "text": "It was Hammersmith's copy; she opened a door as far and hard away as she could. Islington offers news of her living sister, and falls into the light.",
-          "still": "nw-20.5-fall",
+          "text": "It was Hammersmith's copy, says Door. Not the key.",
+          "still": "nw-20.5-copy",
           "cast": [
-            "islington",
-            "croup",
-            "vandemar"
-          ]
-        },
-        {
-          "text": "Croup climbs Vandemar's back, boasting that he killed her family; the old suit tears. Bye-bye, says Vandemar, and lets go. The door slams.",
-          "still": "nw-20.5-croup",
-          "cast": [
-            "croup",
-            "vandemar",
             "door"
           ]
         },
         {
-          "text": "Somewhere a long way down, two gentlemen in black suits go to collect, in full, with interest and meat hooks.",
-          "if": [
-            "GOADED"
-          ],
+          "text": "I opened a door as far and hard away as I could."
+        },
+        {
+          "text": "The angel clings to a pillar, pulled almost flat.",
+          "still": "nw-20.5-cling",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Your sister is alive, it begs. I'll tell you where!"
+        },
+        {
+          "text": "Its fingers slip. It falls into the light.",
           "still": "nw-20.5-fall",
           "cast": [
-            "islington",
+            "islington"
+          ]
+        },
+        {
+          "text": "Croup climbs Vandemar's back, clawing for the pillar.",
+          "still": "nw-20.5-croup",
+          "cast": [
             "croup",
             "vandemar"
           ]
         },
         {
-          "text": "Darkness. Door frees them; Aurie holds her; the marquis, afraid of sleep now, sleeps last.",
+          "text": "I killed your family, Croup crows at Door. Every one!",
+          "still": "nw-20.5-crow",
+          "cast": [
+            "croup"
+          ]
+        },
+        {
+          "text": "The old suit tears. Croup falls, still talking.",
+          "still": "nw-20.5-tear",
+          "cast": [
+            "croup"
+          ]
+        },
+        {
+          "text": "Bye-bye, says Vandemar, and lets go.",
+          "clip": "nw-20.5-byebye-v",
+          "cast": [
+            "vandemar"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "Somewhere a long way down, two gentlemen go to collect.",
+          "if": [
+            "GOADED"
+          ]
+        },
+        {
+          "text": "In full. With interest, and meat hooks.",
+          "if": [
+            "GOADED"
+          ]
+        },
+        {
+          "text": "The door slams. Darkness.",
+          "still": "nw-20.5-slam",
+          "cast": [],
+          "haptic": "jolt"
+        },
+        {
+          "text": "Door touches their manacles, and they spring open.",
           "still": "nw-20.5-dark",
           "cast": [
             "aurie",
             "door",
             "marquis"
           ]
+        },
+        {
+          "text": "Aurie holds her until she stops shaking.",
+          "still": "nw-20.2-hold",
+          "cast": [
+            "aurie",
+            "door"
+          ]
+        },
+        {
+          "text": "The marquis, afraid of sleep now, sleeps last.",
+          "still": "nw-20.5-sleep",
+          "cast": [
+            "marquis"
+          ]
         }
       ],
       "next": "21.1",
       "source": "story map 8.4c · novel ch. 17, pp. 236 to 246",
-      "recap": "The door opened on churning colour; Croup boasted he had killed her family, and Vandemar let go, dropping him in. The marquis slept last."
+      "recap": "The door opened on churning light: Door had used Hammersmith's copy. The angel fell, Croup boasted and fell, and Vandemar let go.",
+      "music": "angel",
+      "ambience": "void"
     },
     "20.6": {
       "id": "20.6",
@@ -10296,14 +11011,31 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "The real key opens on quiet gold light. Islington steps forward. The killers seize its robe for their pay.",
+          "text": "The real key opens on quiet gold light.",
           "still": "nw-20.6-gold",
           "cast": [
             "islington",
-            "croup",
-            "vandemar",
             "door"
           ]
+        },
+        {
+          "text": "Home, the angel breathes, and steps toward it.",
+          "still": "nw-20.6-home",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Croup and Vandemar seize its robe: our pay, in full.",
+          "still": "nw-20.6-seize",
+          "cast": [
+            "islington",
+            "croup",
+            "vandemar"
+          ]
+        },
+        {
+          "text": "The angel struggles. The light waits."
         }
       ],
       "choices": [
@@ -10318,25 +11050,42 @@
           "next": "21.1",
           "aftermath": [
             {
-              "text": "She slams the true door on the struggle. Islington stays imprisoned.",
+              "gesture": {
+                "kind": "swipe",
+                "prompt": "Shut it."
+              }
+            },
+            {
+              "text": "Door slams the true door on the struggle.",
               "still": "nw-20.6-shut",
               "cast": [
-                "aurie",
-                "door"
+                "door",
+                "aurie"
+              ],
+              "haptic": "jolt"
+            },
+            {
+              "text": "The angel stays in its prison."
+            },
+            {
+              "text": "Unpaid, Croup and Vandemar spit at its feet, and walk out.",
+              "still": "nw-20.6-unpaid",
+              "cast": [
+                "croup",
+                "vandemar",
+                "islington"
               ]
             },
             {
-              "text": "Unpaid, Croup and Vandemar spit at the angel's feet and walk out. Islington sits alone among her candles, a prisoner again, until the friars come with lanterns.",
-              "still": "nw-20.6-alone",
-              "cast": [
-                "islington"
-              ]
+              "text": "The angel sits alone among its candles, a prisoner again."
             }
           ]
         }
       ],
       "source": "story map 8.4d · novel ch. 17, pp. 236 to 246",
-      "recap": "The real key opened onto quiet gold light, and the killers seized Islington's robe for the pay they were owed."
+      "recap": "The real key opened onto quiet gold light, and the killers seized Islington's robe for the pay they were owed.",
+      "music": "angel",
+      "ambience": "dreaming"
     },
     "20.7": {
       "id": "20.7",
@@ -10346,39 +11095,72 @@
       "fx": "glitter",
       "beats": [
         {
-          "text": "Behind her, Vandemar draws his knife: kill them all, howsoever you wish. The angel walks into true light, promising to reward the worthy and cast down the hateful. The abbot: we have lost the key; God help us all.",
+          "text": "The angel walks into true light.",
           "clip": "nw-20.7-light-v",
           "cast": [
             "islington"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better.",
+          "text": "I will reward the worthy, it promises. And cast down the hateful."
+        },
+        {
+          "text": "Behind Aurie, Vandemar draws his knife.",
+          "still": "nw-20.7-knife",
+          "cast": [
+            "vandemar",
+            "aurie"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "Howsoever you wish."
+        },
+        {
+          "text": "Far away, the abbot whispers: we have lost the key. God help us all."
+        },
+        {
+          "text": "Her sister is waiting, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "You don't die in a dream, little sister, Death says. You wake.",
           "unless": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back.",
+          "text": "Go back, and choose better.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "You did this properly once, Death says.",
           "if": [
             "sandman:last=end-A|end-B|end-C|end-R"
-          ],
-          "clip": "nw-shared-death-v",
-          "cast": [
-            "death"
           ]
         },
         {
-          "text": "In Lucienne's library a locked door shivers. The story goes back to the market on HMS Belfast, where the key could still have been lent.",
-          "style": "hook"
+          "text": "This isn't that. Go back.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "In Lucienne's library, a locked door shivers."
+        },
+        {
+          "text": "The story goes back to HMS Belfast, where the key could still be lent."
         }
       ],
       "retryFrom": "15.3",
-      "source": "story map end-D"
+      "source": "story map end-D",
+      "music": "death",
+      "ambience": "dreaming"
     },
     "21.1": {
       "id": "21.1",
@@ -10388,120 +11170,158 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "In the labyrinth, a towering woman in white boots and a torn lace train lifts Hunter's body and the spear, and carries them away.",
+          "text": "In the labyrinth, a towering old woman in a torn wedding dress comes with her women.",
           "still": "nw-21.1-serpentine",
+          "cast": [
+            "serpentine"
+          ],
+          "ambience": "tunnels"
+        },
+        {
+          "text": "They lift Hunter's body from the mud.",
+          "if": [
+            "BEAST_LIVES"
+          ]
+        },
+        {
+          "text": "They lift Hunter's body from under the dead Beast.",
+          "still": "nw-21.1-lift",
+          "cast": [
+            "serpentine",
+            "hunter",
+            "beast"
+          ],
+          "unless": [
+            "BEAST_LIVES"
+          ]
+        },
+        {
+          "text": "Serpentine carries her away, and the spear with her.",
+          "still": "nw-21.1-carry",
           "cast": [
             "serpentine",
             "hunter"
           ]
         },
         {
-          "text": "Aurie wakes in a grey robe, finger splinted, ear stitched. Door in a robe far too big, reading Mansfield Park; the marquis wheeled in like a swashbuckler. Hunter? There was no body.",
-          "still": "nw-21.1-robe",
+          "text": "Aurie wakes in a narrow bed, in a grey robe.",
+          "still": "nw-21.1-wake",
           "cast": [
-            "aurie",
-            "door",
-            "marquis",
-            "abbot"
+            "aurie"
+          ],
+          "ambience": "cellar"
+        },
+        {
+          "text": "Her whole body aches from the labyrinth.",
+          "if": [
+            "LATE"
+          ]
+        },
+        {
+          "text": "Her finger is splinted. Her ear is stitched.",
+          "still": "nw-21.1-splint",
+          "cast": [
+            "aurie"
           ],
           "unless": [
             "LATE"
           ]
         },
         {
-          "text": "Aurie wakes in a grey robe. Door in a robe far too big, reading Mansfield Park; the marquis wheeled in like a swashbuckler. Hunter? There was no body.",
-          "still": "nw-21.1-robe",
+          "text": "Door sits by the bed in a robe far too big, reading Mansfield Park.",
+          "still": "nw-21.1-door",
           "cast": [
-            "aurie",
-            "door",
-            "marquis",
-            "abbot"
-          ],
-          "if": [
-            "LATE"
+            "door"
           ]
         },
         {
-          "text": "You are the Warrior, the abbot says.",
+          "text": "The marquis is wheeled in, like a swashbuckler.",
+          "still": "nw-21.1-marquis",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "Hunter? Aurie asks.",
+          "still": "nw-21.1-ask",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "There was no body, says the abbot.",
+          "still": "nw-21.1-abbot",
+          "cast": [
+            "abbot"
+          ]
+        },
+        {
+          "text": "Only her blood, and the tracks of the Beast.",
+          "if": [
+            "BEAST_LIVES"
+          ]
+        },
+        {
+          "text": "Only the Beast, dead in the water.",
+          "unless": [
+            "BEAST_LIVES"
+          ]
+        },
+        {
+          "text": "But you are the Warrior, he adds. Word travels.",
           "if": [
             "WARRIOR"
           ]
         },
         {
-          "text": "She slipped the real key into Aurie's pocket at the market. The abbot: you are all very stupid people. The key is the key to all reality; Aurie is its master until she returns it; it will take her home.",
-          "still": "nw-21.1-key",
+          "text": "In the dark hall, Door told her all of it.",
+          "still": "nw-20.2-hold",
           "cast": [
             "aurie",
-            "abbot"
+            "door"
           ],
-          "unless": [
-            "NO_COPY"
-          ]
-        },
-        {
-          "text": "The friars took the real key back from the hall. The abbot: you are all very stupid people. You held it; you are its master until you return it; it will take you home.",
           "if": [
-            "NO_COPY"
-          ],
-          "still": "nw-21.1-key",
+            "LATE"
+          ]
+        },
+        {
+          "text": "The angel had her family killed. Croup and Vandemar were its hands.",
+          "if": [
+            "LATE"
+          ]
+        },
+        {
+          "text": "Door tricked it with Hammersmith's copy, and opened the door onto nowhere.",
+          "if": [
+            "LATE"
+          ]
+        },
+        {
+          "text": "Where's the angel? Aurie asks the marquis.",
+          "still": "nw-21.1-news",
           "cast": [
             "aurie",
-            "abbot"
+            "marquis"
           ]
-        }
-      ],
-      "conversation": {
-        "character": "abbot",
-        "maxTurns": 3,
-        "canon": [
-          "The key will take Aurie home; whoever turns it, she remains its master until she returns it.",
-          "Door and the marquis are at the table and may speak."
-        ],
-        "opening": "You are all very stupid people. And you are the master of the key, until you give it back. Well?",
-        "exits": {
-          "21.1.A": "Aurie asks when they could do this.",
-          "21.1.B": "Aurie asks what happens to London Below first.",
-          "21.1.C": "Aurie gives the key back and says she is staying."
-        },
-        "loop": "abbot-21.1"
-      },
-      "choices": [
-        {
-          "id": "21.1.A",
-          "text": "When could we do this?",
-          "effects": {},
-          "next": "21.2",
-          "aftermath": []
         },
         {
-          "id": "21.1.B",
-          "text": "Not yet. What happens to London Below?",
-          "effects": {
-            "traits": {
-              "loyalty": 1
-            }
-          },
-          "next": "21.2",
-          "aftermath": []
+          "text": "Locked in its hall for good, he says. Alone.",
+          "if": [
+            "CV_LOOSE"
+          ]
         },
         {
-          "id": "21.1.C",
-          "text": "Take it back. I'm staying.",
-          "effects": {
-            "traits": {
-              "loyalty": 3
-            },
-            "flags": {
-              "KEY_RETURNED": true
-            }
-          },
-          "remembered": "Door will remember that.",
-          "next": "21.2",
-          "aftermath": []
+          "text": "Halfway across space and time, he says. Still falling.",
+          "unless": [
+            "CV_LOOSE"
+          ]
         }
       ],
       "source": "story map 8.5 · novel ch. 19, pp. 248 to 252",
-      "recap": "Aurie woke among the friars, finger splinted; the abbot named her Warrior and told her the key was hers and would take her home."
+      "recap": "Serpentine carried Hunter's body away; Aurie woke among the Black Friars in a grey robe, with Door and the marquis beside her.",
+      "music": "library",
+      "ambience": "cellar",
+      "next": "21.4"
     },
     "21.2": {
       "id": "21.2",
@@ -10510,148 +11330,79 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "She has said she is staying; Door sends her to be honoured all the same.",
+          "text": "She has said she is staying. Door sends her to be honoured all the same.",
+          "still": "nw-21.4-look",
+          "cast": [
+            "door"
+          ],
           "if": [
             "KEY_RETURNED"
           ]
         },
         {
-          "text": "A ghost station reached from the friars' bell tower. Old Bailey waves Aurie's own handkerchief on a stick, me little flag, and gives her a black feather bound with red thread.",
-          "if": [
-            "OLD_BAILEY_FRIEND"
-          ],
-          "still": "nw-21.2-flag",
+          "text": "Brother Fuliginous leads her down from the bell tower, to a ghost station.",
+          "still": "nw-21.2-stair",
           "cast": [
-            "aurie",
+            "fuliginous",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Nightingale Lane. Door said to wait here."
+        },
+        {
+          "text": "She said it with something in her eye."
+        },
+        {
+          "text": "The marquis never said goodbye.",
+          "still": "nw-21.2-alone",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Old Bailey comes stumping down the stairs, puffing.",
+          "still": "nw-21.2-bailey",
+          "cast": [
             "oldbailey"
           ]
         },
         {
-          "text": "The feather, Old Bailey says, came off a talking bird who works for a lady who dreams.",
+          "text": "He waves her own handkerchief on a stick. Me little flag!",
+          "still": "nw-21.2-flag",
+          "cast": [
+            "oldbailey"
+          ],
+          "if": [
+            "OLD_BAILEY_FRIEND"
+          ]
+        },
+        {
+          "text": "He gives her a black feather, bound with red thread.",
+          "still": "nw-21.2-feather",
+          "cast": [
+            "oldbailey",
+            "aurie"
+          ]
+        },
+        {
+          "text": "It came off a talking bird, he says.",
           "if": [
             "sandman:MATTHEW_RAVEN"
           ]
         },
         {
-          "text": "A ghost station reached from the friars' bell tower. Old Bailey gives her a black feather bound with red thread.",
-          "unless": [
-            "OLD_BAILEY_FRIEND"
-          ],
-          "still": "nw-21.2-feather",
-          "cast": [
-            "aurie",
-            "oldbailey"
-          ]
-        },
-        {
-          "text": "The earl's train, a ragged fanfare: thought you'd be taller. Knighted with Hunter's knife: Lady Aurie of Maybury, the freedom of the Underside.",
+          "text": "One who works for a lady who dreams.",
           "if": [
-            "KNIFE",
-            "WARRIOR"
-          ],
-          "still": "nw-21.2-knighted",
-          "cast": [
-            "aurie",
-            "earl",
-            "tooley"
+            "sandman:MATTHEW_RAVEN"
           ]
-        },
-        {
-          "text": "The earl's train. Tooley: the one who was with the Hunter. Knighted all the same, with Hunter's knife.",
-          "if": [
-            "KNIFE"
-          ],
-          "unless": [
-            "WARRIOR"
-          ],
-          "still": "nw-21.2-knighted",
-          "cast": [
-            "aurie",
-            "earl",
-            "tooley"
-          ]
-        },
-        {
-          "text": "The earl's train. Knighted with Tooley's bauble, which is what there is.",
-          "unless": [
-            "KNIFE"
-          ],
-          "still": "nw-21.2-knighted",
-          "cast": [
-            "aurie",
-            "earl",
-            "tooley"
-          ]
-        },
-        {
-          "text": "Somewhere below, two gentlemen in black suits walk away unpaid.",
-          "if": [
-            "CV_LOOSE"
-          ],
-          "still": "nw-21.2-unpaid",
-          "cast": [
-            "croup",
-            "vandemar"
-          ]
-        },
-        {
-          "text": "At a gloaming terminus the Lord Rat-speaker returns the bag: no hard feelings about Anaesthesia; the rats are your friends.",
-          "still": "nw-21.2-ratspeaker",
-          "cast": [
-            "aurie",
-            "ratspeaker"
-          ]
-        },
-        {
-          "text": "In an underpass the Velvets watch from the shadows, and Lamia blows her a kiss.",
-          "still": "nw-21.2-velvets",
-          "cast": [
-            "aurie",
-            "lamia"
-          ]
-        }
-      ],
-      "choices": [
-        {
-          "id": "21.2.A",
-          "text": "Walk off without a word.",
-          "effects": {},
-          "next": "21.3",
-          "aftermath": []
-        },
-        {
-          "id": "21.2.B",
-          "text": "Did she ever come back?",
-          "effects": {
-            "traits": {
-              "loyalty": 1
-            },
-            "vars": {
-              "ANA_ASKED": 1
-            }
-          },
-          "next": "21.3",
-          "aftermath": [
-            {
-              "text": "Sometimes they do.",
-              "still": "nw-21.2-ratspeaker",
-              "cast": [
-                "aurie",
-                "ratspeaker"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "21.2.C",
-          "text": "Thank you.",
-          "effects": {},
-          "next": "21.3",
-          "aftermath": []
         }
       ],
       "source": "story map 8.6 · novel ch. 19, pp. 252 to 256",
-      "recap": "At a ghost station Old Bailey gave her a black feather; the earl knighted her Lady Aurie of Maybury with Hunter's knife."
+      "recap": "At the ghost station of Nightingale Lane, Old Bailey gave Aurie a black feather bound with red thread.",
+      "music": "below",
+      "ambience": "tube",
+      "next": "21.5"
     },
     "21.3": {
       "id": "21.3",
@@ -10660,22 +11411,70 @@
       "fx": "frost",
       "beats": [
         {
-          "text": "A frosted hill at dawn above a wide clean river, two smaller rivers running into it: London three thousand years ago. Door in new brocade under the old jacket. There's sorting out to do and only her to do it; her sister may be alive. Please don't go.",
+          "text": "In an underpass on the way, a dozen pale women watch from the shadows.",
+          "still": "nw-21.3-velvets",
+          "cast": [
+            "lamia"
+          ],
+          "ambience": "tunnels"
+        },
+        {
+          "text": "Lamia blows her a kiss. Then they are gone.",
+          "still": "nw-21.3-kiss",
+          "cast": [
+            "lamia"
+          ]
+        },
+        {
+          "text": "Dawn, on a frosted hill above a wide, clean river.",
           "still": "nw-21.3-hill",
           "cast": [
             "aurie",
+            "door"
+          ],
+          "ambience": "park"
+        },
+        {
+          "text": "Two smaller rivers run into it. There is no city at all."
+        },
+        {
+          "text": "London, three thousand years ago."
+        },
+        {
+          "text": "Door wears new brocade under the old leather jacket.",
+          "still": "nw-21.3-door",
+          "cast": [
             "door"
           ]
         },
         {
-          "text": "I promised to get you home, she says. I keep my promises.",
+          "text": "There's sorting out to do, she says. And only me to do it."
+        },
+        {
+          "text": "My sister may still be alive. Somewhere.",
+          "still": "nw-21.3-sister",
+          "cast": [
+            "door"
+          ]
+        },
+        {
+          "text": "Please don't go, says Door.",
+          "still": "nw-21.3-please",
+          "cast": [
+            "door",
+            "aurie"
+          ]
+        },
+        {
+          "text": "I promised to get you home. I keep my promises.",
           "if": [
             "DOOR_PROMISE"
-          ],
-          "still": "nw-21.3-hill",
-          "cast": [
-            "aurie",
-            "door"
+          ]
+        },
+        {
+          "text": "You said you'd stay. Did you mean it?",
+          "if": [
+            "KEY_RETURNED"
           ]
         }
       ],
@@ -10705,12 +11504,27 @@
           "next": "22.1",
           "aftermath": [
             {
-              "text": "She turns the key in the air: just walk, don't look back. Aurie looks back; Door's cheeks are wet.",
+              "text": "Aurie gives her the key.",
+              "still": "nw-21.3-give",
+              "cast": [
+                "aurie",
+                "door"
+              ]
+            },
+            {
+              "text": "Door turns the key in the air: just walk, and don't look back.",
+              "clip": "nw-21.3-key-v",
               "cast": [
                 "aurie",
                 "door"
               ],
-              "clip": "nw-21.3-key-v"
+              "haptic": "heartbeat"
+            },
+            {
+              "text": "Aurie looks back. Door's cheeks are wet."
+            },
+            {
+              "text": "Then the world goes dark."
             }
           ],
           "requires": {
@@ -10734,7 +11548,16 @@
             "relic": "angel_key"
           },
           "next": "23.3",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Door throws her arms round her, and holds on.",
+              "still": "nw-21.3-stay",
+              "cast": [
+                "door",
+                "aurie"
+              ]
+            }
+          ]
         },
         {
           "id": "21.3.B2",
@@ -10748,7 +11571,16 @@
             "relic": "angel_key"
           },
           "next": "23.3",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Door throws her arms round her, and holds on.",
+              "still": "nw-21.3-stay",
+              "cast": [
+                "door",
+                "aurie"
+              ]
+            }
+          ]
         },
         {
           "id": "21.3.C",
@@ -10773,78 +11605,106 @@
           "next": "22.1",
           "aftermath": [
             {
-              "text": "Then go.",
-              "still": "nw-21.3-hill",
+              "text": "Then go, says Door, and turns away.",
+              "still": "nw-21.3-thengo",
               "cast": [
-                "aurie",
                 "door"
               ]
+            },
+            {
+              "gesture": {
+                "kind": "swipe",
+                "prompt": "Turn the key."
+              }
+            },
+            {
+              "text": "Aurie turns the key in the air herself.",
+              "still": "nw-21.3-turn",
+              "cast": [
+                "aurie"
+              ],
+              "haptic": "heartbeat"
+            },
+            {
+              "text": "The world goes dark. She does not look back."
             }
           ]
         }
       ],
       "source": "story map 8.7 · novel ch. 19, pp. 256 to 258",
-      "recap": "On the island of Westminster, three thousand years ago, Door asked Aurie to stay, and promised to keep her promise and send her home."
+      "recap": "On the island of Westminster, three thousand years ago, Door asked Aurie to stay, and promised to send her home if she would not.",
+      "music": "door",
+      "ambience": "park"
     },
     "22.1": {
       "id": "22.1",
       "title": "London Above",
       "episodeTitle": "Chapter 22 · London Above",
       "pov": "3P",
-      "fx": "rain",
+      "fx": "dust",
       "beats": [
         {
-          "text": "Trafalgar Square, an October morning: a sticky child says this woman is bothering her. Aurie grins and runs through the pigeons, and they burst up around her.",
+          "text": "Trafalgar Square, on a warm October morning.",
+          "still": "nw-22.1-square",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Mummy, a sticky child wails, this woman is bothering me.",
+          "still": "nw-22.1-child",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The mother glares straight at Aurie. She can see her."
+        },
+        {
+          "text": "Everyone can see her.",
+          "still": "nw-22.1-seen",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Aurie grins, and runs straight through the pigeons.",
+          "clip": "nw-22.1-pigeons-v",
           "cast": [
             "aurie"
           ],
-          "clip": "nw-22.1-pigeons-v"
+          "haptic": "tap"
         },
         {
-          "text": "The cash machine works; a taxi stops; A. MAYHEW, JUNIOR PARTNER on a door; the penthouse of unpacked cases. Nights at the dark window.",
-          "still": "nw-22.1-penthouse",
+          "text": "They burst up round her into the sun."
+        },
+        {
+          "text": "The cash machine gives her money.",
+          "still": "nw-22.1-cash",
           "cast": [
             "aurie"
           ]
         },
         {
-          "text": "Hunter's knife on the mantelpiece.",
-          "if": [
-            "KNIFE"
-          ]
-        },
-        {
-          "text": "Jessica, with the ring: perhaps one day Aurie would give it back to her.",
-          "still": "nw-22.1-jessica",
+          "text": "A taxi stops the moment she waves.",
+          "still": "nw-22.1-taxi",
           "cast": [
-            "aurie",
-            "jessica"
+            "aurie"
           ]
-        }
-      ],
-      "choices": [
-        {
-          "id": "22.1.A",
-          "text": "You keep it. I'm sorry. I've just changed.",
-          "effects": {},
-          "next": "22.2",
-          "aftermath": []
         },
         {
-          "id": "22.1.B",
-          "text": "Take the ring.",
-          "effects": {
-            "flags": {
-              "ABOVE_ANCHOR": true
-            }
-          },
-          "remembered": "Something up here holds you now.",
-          "next": "22.2",
-          "aftermath": []
+          "text": "She asks the driver what he thinks of everything. He tells her.",
+          "still": "nw-22.1-driver",
+          "cast": [
+            "aurie"
+          ]
         }
       ],
       "source": "story map 8.8 · novel ch. 20, pp. 259 to 266",
-      "recap": "Back in London Above, Aurie ran through the pigeons in Trafalgar Square, took the penthouse, and hung Hunter's knife above the mantelpiece."
+      "recap": "Back in London Above, people could see Aurie again: a child complained, the cash machine paid, and a taxi stopped.",
+      "music": "london",
+      "ambience": "park",
+      "next": "22.5"
     },
     "22.2": {
       "id": "22.2",
@@ -10853,12 +11713,31 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "A brown rat on the bins behind Newton Mansions, cleaning its whiskers as if it owns the world. Across the road the couple who took her old flat watch her.",
+          "text": "On the Tube, a pale girl in black. For one moment, Lamia.",
+          "still": "nw-22.2-goth",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The girl looks back, puzzled. Just a girl."
+        },
+        {
+          "text": "Behind Newton Mansions, a brown rat sits on the bins.",
           "still": "nw-22.2-rat",
           "cast": [
             "aurie",
             "rat"
-          ]
+          ],
+          "ambience": "rain"
+        },
+        {
+          "text": "It cleans its whiskers as if it owns the world."
+        },
+        {
+          "text": "Across the road, the Buchanans watch from her old window.",
+          "still": "nw-22.2-watch",
+          "cast": []
         }
       ],
       "choices": [
@@ -10871,47 +11750,111 @@
             }
           },
           "next": "22.3",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "Good evening, she says. I'm a friend of the Lord Rat-speaker.",
+              "still": "nw-22.2-talk",
+              "cast": [
+                "aurie",
+                "rat"
+              ]
+            },
+            {
+              "text": "The rat considers her. Then it nods, and goes."
+            }
+          ]
         },
         {
           "id": "22.2.B",
           "text": "Walk on.",
           "effects": {},
           "next": "22.3",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "She walks on. The rat watches her go.",
+              "still": "nw-22.2-walk",
+              "cast": [
+                "aurie"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 8.8b · novel ch. 20, pp. 259 to 266",
-      "recap": "A rat cleaned its whiskers on the bins behind Newton Mansions; across the road, the couple in her old flat watched her."
+      "recap": "Aurie mistook a pale girl on the Tube for Lamia; behind Newton Mansions a rat cleaned its whiskers while the Buchanans watched.",
+      "music": "london",
+      "ambience": "tube"
     },
     "22.3": {
       "id": "22.3",
-      "title": "Are you coming?",
+      "title": "Not a bad life",
       "pov": "3P",
       "fx": "rain",
       "beats": [
         {
-          "text": "A Friday night out with the new girl from Computer Services; Aurie sees the rest of her life laid out: wedding, children, Croydon. Not a bad life.",
-          "still": "nw-22.3-feather",
+          "text": "Friday night in the pub, with the crowd from work.",
+          "still": "nw-22.3-pub",
           "cast": [
             "aurie",
             "compgirl"
           ]
         },
         {
-          "text": "A Friday in the pub, then Gary finds her outside; in a greasy spoon she tells him everything. The people who fall through the cracks freeze in doorways on the Strand, he says.",
-          "still": "nw-22.4-cafe",
+          "text": "The new girl from Computer Services laughs at all her jokes.",
+          "still": "nw-22.3-laugh",
+          "cast": [
+            "compgirl"
+          ]
+        },
+        {
+          "text": "Aurie sees the rest of her life, laid out like a road.",
+          "still": "nw-22.3-future",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A wedding, two children, a house in Croydon."
+        },
+        {
+          "text": "It isn't a bad life. She walks out of the pub."
+        },
+        {
+          "text": "Gary finds her outside, in the rain.",
+          "still": "nw-22.3-rain",
+          "cast": [
+            "gary",
+            "aurie"
+          ],
+          "ambience": "rain"
+        },
+        {
+          "text": "On the bench where she once slept, she tells him everything.",
+          "still": "nw-22.3-bench",
           "cast": [
             "aurie",
             "gary"
           ]
         },
         {
-          "text": "On Windmill Street, the black feather in her pocket.",
+          "text": "London Below, the rats, the angel, the Beast."
+        },
+        {
+          "text": "Gary listens to all of it, and believes none of it.",
+          "still": "nw-22.3-gary",
+          "cast": [
+            "gary"
+          ]
+        },
+        {
+          "text": "On Windmill Street, she finds the black feather in her pocket.",
           "still": "nw-22.3-feather",
           "cast": [
             "aurie"
           ]
+        },
+        {
+          "text": "Rubbish, she tells herself."
         }
       ],
       "choices": [
@@ -10920,7 +11863,13 @@
           "text": "Drop the feather in the gutter.",
           "effects": {},
           "next": "22.4",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "It lies in the gutter, in the rain.",
+              "still": "nw-22.3-gutter",
+              "cast": []
+            }
+          ]
         },
         {
           "id": "22.3.B",
@@ -10931,11 +11880,21 @@
             }
           },
           "next": "22.4",
-          "aftermath": []
+          "aftermath": [
+            {
+              "text": "She puts it back in her pocket.",
+              "still": "nw-22.3-feather",
+              "cast": [
+                "aurie"
+              ]
+            }
+          ]
         }
       ],
       "source": "story map 8.9 · novel ch. 20, pp. 267 to 273",
-      "recap": "A Friday out showed Aurie her whole future; Gary heard everything in a greasy spoon, and she found the black feather on Windmill Street."
+      "recap": "A Friday night out showed Aurie her whole safe future; she told Gary everything, and found Old Bailey's feather in her pocket.",
+      "music": "tavern",
+      "ambience": "crowd"
     },
     "22.4": {
       "id": "22.4",
@@ -10944,10 +11903,17 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Gary flags down a taxi for her: this is reality; get used to it.",
+          "text": "Gary flags down a taxi for her.",
           "still": "nw-22.4-taxi",
           "cast": [
-            "aurie",
+            "gary",
+            "aurie"
+          ]
+        },
+        {
+          "text": "This is reality, he says. Get used to it.",
+          "still": "nw-22.4-reality",
+          "cast": [
             "gary"
           ]
         }
@@ -11039,45 +12005,65 @@
           ],
           "aftermath": [
             {
-              "text": "She gets out at the next corner, and walks back."
+              "text": "She gets out at the next corner, and walks back.",
+              "still": "nw-22.4-back",
+              "cast": [
+                "aurie"
+              ]
             },
             {
-              "text": "When she walks back, the feather is gone from the gutter.",
+              "text": "The feather is gone from the gutter.",
+              "still": "nw-22.4-empty",
+              "cast": [],
               "unless": [
                 "KEPT_FEATHER"
               ]
             },
             {
-              "text": "Ten pounds to an old woman asleep in a doorway, a once-white umbrella tied to her wrist; the faded Tube lines still show.",
+              "text": "An old woman sleeps in a doorway, an umbrella tied to her wrist.",
+              "still": "nw-22.4-doorway",
+              "cast": [
+                "oldwoman",
+                "aurie"
+              ]
+            },
+            {
+              "text": "Faded Tube lines still show on it. Her own umbrella, once.",
               "if": [
                 "UMBRELLA_GIVEN"
-              ],
-              "still": "nw-22.4-doorway",
+              ]
+            },
+            {
+              "text": "Aurie tucks a ten-pound note into her hand.",
+              "still": "nw-22.4-note",
               "cast": [
                 "aurie",
                 "oldwoman"
               ]
             },
             {
-              "text": "Ten pounds to an old woman asleep in a doorway, a dirty umbrella tied to her wrist.",
-              "unless": [
-                "UMBRELLA_GIVEN"
-              ],
-              "still": "nw-22.4-doorway",
-              "cast": [
-                "aurie",
-                "oldwoman"
-              ]
-            },
-            {
-              "text": "If this is all there is, she doesn't want to be sane. She draws Hunter's knife at a brick wall off Brewer Street.",
-              "still": "nw-22.4-wall",
+              "text": "Off Brewer Street, she sets Hunter's knife to the bricks.",
+              "clip": "nw-22.4-cut-v",
               "cast": [
                 "aurie"
               ],
-              "if": [
-                "KNIFE"
-              ]
+              "haptic": "tap"
+            },
+            {
+              "text": "If this is all there is, she whispers, I don't want to be sane."
+            },
+            {
+              "gesture": {
+                "kind": "swipe",
+                "prompt": "Cut the door."
+              }
+            },
+            {
+              "text": "One line across. Two lines down."
+            },
+            {
+              "text": "She hammers on the bricks, calling for Door.",
+              "haptic": "heartbeat"
             }
           ]
         },
@@ -11088,13 +12074,19 @@
           "next": "23.4",
           "aftermath": [
             {
-              "text": "She stays in the taxi, and lets it take her home."
+              "text": "She stays in the taxi, and lets it take her home.",
+              "still": "nw-22.4-home",
+              "cast": [
+                "aurie"
+              ]
             }
           ]
         }
       ],
       "source": "story map 8.9b · novel ch. 20, pp. 267 to 273",
-      "recap": "Gary flagged down a taxi and told her this was reality; at the wall, the exits would be hers alone."
+      "recap": "Gary put Aurie in a taxi and told her this was reality; going back to the wall would be her choice alone.",
+      "music": "london",
+      "ambience": "rain"
     },
     "23.1": {
       "id": "23.1",
@@ -11105,35 +12097,45 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "The outline becomes a hole in the wall. The marquis, arms folded, yawns. Well? Are you coming?",
+          "text": "The scratches deepen into a doorway, onto darkness.",
+          "still": "nw-23.1-hole",
+          "cast": [],
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "The marquis stands in it, arms folded. He yawns.",
           "still": "nw-23.1-marquis",
           "cast": [
-            "aurie",
-            "marquis"
+            "marquis",
+            "aurie"
           ]
         },
         {
-          "text": "She touches the feather in her pocket, and goes.",
+          "text": "Well, he says. Are you coming?"
+        },
+        {
+          "text": "She touches the feather in her pocket.",
           "if": [
             "KEPT_FEATHER"
-          ],
-          "still": "nw-23.1-marquis",
-          "cast": [
-            "aurie",
-            "marquis"
           ]
         },
         {
-          "text": "They walk through, leaving not even the doorway.",
+          "text": "They walk through together.",
           "clip": "nw-23.1-through-v",
           "cast": [
             "aurie",
             "marquis"
           ]
+        },
+        {
+          "text": "Behind them, the wall is only a wall. Not even a doorway."
         }
       ],
       "next": "23.5",
-      "source": "story map end-A"
+      "source": "story map end-A",
+      "ending": true,
+      "music": "marquis",
+      "ambience": "rain"
     },
     "23.2": {
       "id": "23.2",
@@ -11143,38 +12145,47 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "The bricks swing open from the other side: Door, chin up, asks the same question. The marquis lurks behind her.",
+          "text": "The bricks swing open from the other side.",
+          "still": "nw-23.2-open",
+          "cast": [],
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "Door stands in the gap, chin up. The marquis lurks behind her.",
           "still": "nw-23.2-door",
           "cast": [
-            "aurie",
             "door",
-            "marquis"
+            "marquis",
+            "aurie"
           ]
         },
         {
-          "text": "She touches the feather in her pocket, and goes.",
+          "text": "Well, says Door. Are you coming?"
+        },
+        {
+          "text": "She touches the feather in her pocket.",
           "if": [
             "KEPT_FEATHER"
-          ],
-          "still": "nw-23.2-door",
-          "cast": [
-            "aurie",
-            "door",
-            "marquis"
           ]
         },
         {
-          "text": "They walk through, leaving not even the doorway.",
+          "text": "Aurie takes her hand.",
           "clip": "nw-23.2-through-v",
           "cast": [
             "aurie",
             "door",
             "marquis"
           ]
+        },
+        {
+          "text": "Behind them, the wall is only a wall. Not even a doorway."
         }
       ],
       "next": "23.5",
-      "source": "story map end-Avar"
+      "source": "story map end-Avar",
+      "ending": true,
+      "music": "door",
+      "ambience": "rain"
     },
     "23.3": {
       "id": "23.3",
@@ -11184,13 +12195,16 @@
       "fx": "flicker",
       "beats": [
         {
-          "text": "She never goes up. The next Floating Market: Aurie helping Door broker peace between baronies.",
+          "text": "She never goes up. At the next Floating Market, she stands at Door's side.",
           "clip": "nw-23.3-market-v",
           "cast": [
             "aurie",
             "door",
             "oldbailey"
           ]
+        },
+        {
+          "text": "Two baronies shake hands across a trestle."
         },
         {
           "text": "Old Bailey waves his little flag at her across the market.",
@@ -11200,25 +12214,35 @@
         },
         {
           "text": "At the edge of the crowd, a rat-speaker girl who might be Anaesthesia.",
-          "if": [
-            "ANA_HEARD"
-          ],
           "still": "nw-23.3-girl",
           "cast": [
             "anaesthesia"
+          ],
+          "if": [
+            "ANA_HEARD"
           ]
         },
         {
           "text": "Hunter's name, carved on the giants' gate.",
+          "still": "nw-23.3-gate",
+          "cast": [],
           "if": [
             "HUNTER_FORGIVEN"
-          ],
-          "still": "nw-23.3-gate",
-          "cast": []
+          ]
+        },
+        {
+          "text": "Lady Aurie of Maybury, they call her down here. She is home.",
+          "still": "nw-23.3-lady",
+          "cast": [
+            "aurie"
+          ]
         }
       ],
       "next": "23.5",
-      "source": "story map end-B"
+      "source": "story map end-B",
+      "ending": true,
+      "music": "market",
+      "ambience": "crowd"
     },
     "23.4": {
       "id": "23.4",
@@ -11228,39 +12252,50 @@
       "fx": "rain",
       "beats": [
         {
-          "text": "Nothing opens. Dawn on the pavement.",
-          "if": [
-            "CUT_DOOR"
-          ],
+          "text": "Nothing opens. Dawn comes up grey on the pavement.",
           "still": "nw-23.4-dawn",
           "cast": [
             "aurie"
-          ]
+          ],
+          "if": [
+            "CUT_DOOR"
+          ],
+          "ambience": "rain"
         },
         {
-          "text": "The penthouse; the cases unpacked at last, the girl from Computer Services helping.",
+          "text": "Saturday. The cases are unpacked at last, and she has help.",
           "clip": "nw-23.4-penthouse-v",
           "cast": [
             "aurie",
             "compgirl"
-          ]
+          ],
+          "ambience": "office"
         },
         {
-          "text": "The knife in a drawer.",
+          "text": "The girl from Computer Services hangs a picture."
+        },
+        {
+          "text": "The knife lives in a drawer now.",
+          "still": "nw-23.4-drawer",
+          "cast": [],
           "if": [
             "KNIFE"
           ]
         },
         {
-          "text": "Lucienne: it is not a bad life. It is just not hers.",
+          "text": "It is not a bad life, says Lucienne. It is just not hers.",
           "still": "nw-23.4-library",
           "cast": [
             "lucienne"
-          ]
+          ],
+          "ambience": "dreaming"
         }
       ],
       "next": "23.5",
-      "source": "story map end-C"
+      "source": "story map end-C",
+      "ending": true,
+      "music": "london",
+      "ambience": "office"
     },
     "23.5": {
       "id": "23.5",
@@ -11278,17 +12313,26 @@
           ]
         },
         {
-          "text": "Lucienne shelves the book beside the Sandman. There is room on the shelf for two more.",
+          "text": "You forgave the one who sold you, Lucienne says.",
+          "if": [
+            "HUNTER_FORGIVEN"
+          ]
+        },
+        {
+          "text": "That was very like you, my lady.",
+          "if": [
+            "HUNTER_FORGIVEN"
+          ]
+        },
+        {
+          "text": "Lucienne shelves the book beside the Sandman.",
           "still": "nw-23.5-shelf",
           "cast": [
             "lucienne"
           ]
         },
         {
-          "text": "You forgave the one who sold you, Lucienne says. That was very like you, my lady.",
-          "if": [
-            "HUNTER_FORGIVEN"
-          ]
+          "text": "There is room on the shelf for two more."
         },
         {
           "text": "Daniel is waiting by the shelf. He wants to hear all of it.",
@@ -11300,7 +12344,629 @@
           "card": "Neverwhere · for Aurie · Charmaine Lim"
         }
       ],
-      "source": "story map fin-credits"
+      "source": "story map fin-credits",
+      "report": true,
+      "music": "library",
+      "ambience": "dreaming"
+    },
+    "20.8": {
+      "id": "20.8",
+      "title": "Key, door and opener",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "angel",
+      "ambience": "dreaming",
+      "source": "story map 8.4a · novel ch. 17, pp. 240 to 244",
+      "beats": [
+        {
+          "text": "Openers make doors, the angel says. This one is my prison.",
+          "still": "nw-20.8-flint",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "The key was hidden below, with the Black Friars."
+        },
+        {
+          "text": "It needs three things. Key, door, and opener."
+        },
+        {
+          "text": "Lord Portico laughed at it. So it had them all killed.",
+          "still": "nw-20.8-portico",
+          "cast": [
+            "portico"
+          ]
+        },
+        {
+          "text": "Then, mildly, to Door: not all of you, of course.",
+          "still": "nw-20.8-door",
+          "cast": [
+            "islington",
+            "door"
+          ]
+        },
+        {
+          "text": "Vandemar speaks in Portico's voice: Door, child, fear Islington.",
+          "still": "nw-20.8-voice",
+          "cast": [
+            "vandemar",
+            "door"
+          ]
+        },
+        {
+          "text": "Her father's real last words. The journal was a fake.",
+          "still": "nw-5.4-portico",
+          "cast": [
+            "portico"
+          ]
+        },
+        {
+          "text": "The message that led her here was a lie."
+        },
+        {
+          "text": "Where does the door go? Home, says the angel.",
+          "still": "nw-20.8-home",
+          "cast": [
+            "islington"
+          ]
+        },
+        {
+          "text": "Not hymns and halos. It has plans of its own."
+        },
+        {
+          "text": "Hurt her more, it says."
+        },
+        {
+          "text": "Vandemar slides a blade under Aurie's ear, and cuts.",
+          "still": "nw-20.8-blade",
+          "cast": [
+            "aurie",
+            "vandemar",
+            "door"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "You asked nothing for yourself, it says. Your pain is your gift to Door.",
+          "if": [
+            "BARGAIN_DOOR"
+          ]
+        },
+        {
+          "text": "Tell her to open it, it says. Then this can stop.",
+          "unless": [
+            "BARGAIN_DOOR"
+          ]
+        }
+      ],
+      "conversation": {
+        "character": "islington",
+        "maxTurns": 3,
+        "canon": [
+          "Islington wants Door to open the black flint door; it will have Aurie hurt until she does.",
+          "It has admitted drowning Atlantis and having Portico and his family killed; Croup and Vandemar work for it.",
+          "If BARGAIN_SELF: it offers Aurie her life back if she tells Door to open it. If BARGAIN_DOOR: it mocks that Aurie's pain is her gift to Door. If BARGAIN_ATLANTIS: it knows Aurie asked about the city.",
+          "It never raises its voice again after screaming that they deserved it."
+        ],
+        "opening": "Tell her to open it, Aurie Mayhew. And I keep my word: your life back. Every bit of it.",
+        "exits": {
+          "20.8.A": "Aurie tells Door not to open it; they don't matter.",
+          "20.8.B": "Aurie begs Door to open it.",
+          "20.8.C": "Aurie accuses it of sinking a city and calling it unfortunate."
+        },
+        "loop": "islington-20.8"
+      },
+      "choices": [
+        {
+          "id": "20.8.A",
+          "text": "Don't do it, Door. We don't matter.",
+          "effects": {
+            "traits": {
+              "loyalty": 3
+            }
+          },
+          "effectsIf": [
+            {
+              "flag": "BARGAIN_DOOR",
+              "effects": {
+                "traits": {
+                  "loyalty": 1
+                }
+              },
+              "ripple": "You asked nothing for yourself, and still ask nothing."
+            }
+          ],
+          "next": "20.4",
+          "aftermath": [
+            {
+              "text": "The marquis, on his knees: actually, I matter very much.",
+              "still": "nw-20.8-matter",
+              "cast": [
+                "marquis",
+                "croup"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "20.8.B",
+          "text": "Door, please. Do it.",
+          "requires": {
+            "flags": [
+              "BARGAIN_SELF"
+            ]
+          },
+          "effects": {
+            "traits": {
+              "loyalty": -4
+            },
+            "vars": {
+              "DOOR_BOND": -2
+            }
+          },
+          "next": "20.4",
+          "aftermath": [
+            {
+              "text": "Door looks at Aurie as if she has been struck.",
+              "still": "nw-20.8-struck",
+              "cast": [
+                "door"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "20.8.C",
+          "text": "You sank a city and called it unfortunate.",
+          "requires": {
+            "flags": [
+              "BARGAIN_ATLANTIS"
+            ]
+          },
+          "effects": {
+            "traits": {
+              "loyalty": 1
+            }
+          },
+          "next": "20.4",
+          "aftermath": [
+            {
+              "text": "The angel's smile does not move. Vandemar's blade does.",
+              "still": "nw-20.8-smile",
+              "cast": [
+                "islington"
+              ]
+            }
+          ]
+        }
+      ],
+      "recap": "Islington needed key, door and opener; it had Portico killed for laughing, and the journal was a lie. Vandemar cut Aurie under the ear."
+    },
+    "21.4": {
+      "id": "21.4",
+      "title": "The key to all reality",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "library",
+      "ambience": "cellar",
+      "source": "story map 8.5 · novel ch. 19, pp. 249 to 252",
+      "beats": [
+        {
+          "text": "My debt to your father is paid, the marquis tells Door.",
+          "still": "nw-21.4-debt",
+          "cast": [
+            "marquis",
+            "door"
+          ]
+        },
+        {
+          "text": "And now you owe me a favour."
+        },
+        {
+          "text": "Can I go home now? Aurie asks.",
+          "still": "nw-21.1-ask",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "We can't send you home, says the marquis. This is your home.",
+          "still": "nw-21.4-home",
+          "cast": [
+            "marquis"
+          ]
+        },
+        {
+          "text": "The friars took the real key back from the angel's hall.",
+          "if": [
+            "NO_COPY"
+          ]
+        },
+        {
+          "text": "Door slipped the real key into your pocket at the market, he says.",
+          "still": "nw-21.4-pocket",
+          "cast": [
+            "door",
+            "aurie"
+          ],
+          "unless": [
+            "NO_COPY"
+          ]
+        },
+        {
+          "text": "You carried it past Croup and Vandemar, and never knew.",
+          "unless": [
+            "NO_COPY"
+          ]
+        },
+        {
+          "text": "The abbot holds up the key. You are all very stupid people.",
+          "still": "nw-21.4-key",
+          "cast": [
+            "abbot",
+            "aurie"
+          ]
+        },
+        {
+          "text": "It is the key to all reality."
+        },
+        {
+          "text": "You are its master, until you give it back."
+        }
+      ],
+      "conversation": {
+        "character": "abbot",
+        "maxTurns": 3,
+        "canon": [
+          "The key will take Aurie home to London Above; whoever turns it, she remains its master until she gives it back.",
+          "Door and the marquis are at the bedside and may speak. The marquis says this is her home now; Door says little.",
+          "If NO_COPY, the friars took the real key back from the angel's hall; otherwise Door slipped it into Aurie's pocket at the market."
+        ],
+        "opening": "You are all very stupid people. You are the master of the key, until you give it back. It can take you home. Well?",
+        "exits": {
+          "21.4.A": "Aurie asks when they could do this.",
+          "21.4.B": "Aurie asks what happens to London Below first.",
+          "21.4.C": "Aurie gives the key back and says she is staying."
+        },
+        "loop": "abbot-21.4"
+      },
+      "choices": [
+        {
+          "id": "21.4.A",
+          "text": "When could we do this?",
+          "effects": {},
+          "next": "21.2",
+          "aftermath": [
+            {
+              "text": "Tonight, says the abbot. Brother Fuliginous will take you.",
+              "still": "nw-14.3-abbot",
+              "cast": [
+                "abbot",
+                "fuliginous"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "21.4.B",
+          "text": "Not yet. What happens to London Below?",
+          "effects": {
+            "traits": {
+              "loyalty": 1
+            }
+          },
+          "next": "21.2",
+          "aftermath": [
+            {
+              "text": "Door looks up from her book, and says nothing yet.",
+              "still": "nw-21.4-look",
+              "cast": [
+                "door"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "21.4.C",
+          "text": "Take it back. I'm staying.",
+          "effects": {
+            "traits": {
+              "loyalty": 3
+            },
+            "flags": {
+              "KEY_RETURNED": true
+            }
+          },
+          "remembered": "Door will remember that.",
+          "next": "21.2",
+          "aftermath": [
+            {
+              "text": "Door shuts her book, and looks at Aurie for a long time.",
+              "still": "nw-21.4-look",
+              "cast": [
+                "door"
+              ]
+            }
+          ]
+        }
+      ],
+      "recap": "The abbot gave Aurie the key to all reality: she was its master until she gave it back, and it could take her home."
+    },
+    "21.5": {
+      "id": "21.5",
+      "title": "Lady Aurie of Maybury",
+      "pov": "3P",
+      "fx": "embers",
+      "music": "earl",
+      "ambience": "tube",
+      "source": "story map 8.6 · novel ch. 19, pp. 253 to 256",
+      "beats": [
+        {
+          "text": "The earl's train stops for her, to a ragged fanfare.",
+          "still": "nw-21.5-court",
+          "cast": [
+            "earl",
+            "tooley",
+            "aurie"
+          ]
+        },
+        {
+          "text": "The earl peers down at her. Thought you'd be taller.",
+          "still": "nw-21.5-earl",
+          "cast": [
+            "earl"
+          ]
+        },
+        {
+          "text": "The Warrior, Tooley whispers. Killed the Beast.",
+          "still": "nw-21.5-tooley",
+          "cast": [
+            "tooley"
+          ],
+          "if": [
+            "WARRIOR"
+          ]
+        },
+        {
+          "text": "The one who was with the Hunter, Tooley whispers.",
+          "still": "nw-21.5-tooley",
+          "cast": [
+            "tooley"
+          ],
+          "unless": [
+            "WARRIOR"
+          ]
+        },
+        {
+          "text": "Kneel, says the earl. She hands him Hunter's knife.",
+          "still": "nw-21.5-knife",
+          "cast": [
+            "earl",
+            "aurie"
+          ],
+          "if": [
+            "KNIFE"
+          ]
+        },
+        {
+          "text": "Kneel, says the earl. Tooley lends him a jester's bauble.",
+          "still": "nw-21.5-bauble",
+          "cast": [
+            "earl",
+            "tooley",
+            "aurie"
+          ],
+          "unless": [
+            "KNIFE"
+          ]
+        },
+        {
+          "text": "Arise, Lady Aurie of Maybury."
+        },
+        {
+          "text": "The freedom of the Underside is yours."
+        },
+        {
+          "text": "At a gloaming terminus, the Lord Rat-speaker waits with her bag.",
+          "still": "nw-21.5-bag",
+          "cast": [
+            "ratspeaker",
+            "aurie"
+          ],
+          "ambience": "fires"
+        },
+        {
+          "text": "Her wallet is still in it. Every penny.",
+          "still": "nw-21.5-wallet",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "No hard feelings about Anaesthesia, he says. The rats are your friends.",
+          "still": "nw-21.5-rats",
+          "cast": [
+            "ratspeaker"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "21.5.A",
+          "text": "Walk off without a word.",
+          "effects": {},
+          "next": "21.3",
+          "aftermath": [
+            {
+              "text": "She takes the bag, and walks off without a word.",
+              "still": "nw-21.5-walk",
+              "cast": [
+                "aurie"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "21.5.B",
+          "text": "Did she ever come back?",
+          "effects": {
+            "traits": {
+              "loyalty": 1
+            },
+            "vars": {
+              "ANA_ASKED": 1
+            }
+          },
+          "next": "21.3",
+          "aftermath": [
+            {
+              "text": "Sometimes they do, he says.",
+              "still": "nw-21.5-rats",
+              "cast": [
+                "ratspeaker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "21.5.C",
+          "text": "Thank you.",
+          "effects": {},
+          "next": "21.3",
+          "aftermath": [
+            {
+              "text": "He bows, very low, fingertips together.",
+              "still": "nw-21.5-bow",
+              "cast": [
+                "ratspeaker"
+              ]
+            }
+          ]
+        }
+      ],
+      "recap": "On the earl's train Aurie was knighted Lady Aurie of Maybury, and the Lord Rat-speaker gave back her bag."
+    },
+    "22.5": {
+      "id": "22.5",
+      "title": "Junior partner",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "london",
+      "ambience": "office",
+      "source": "story map 8.8 · novel ch. 20, pp. 260 to 266",
+      "beats": [
+        {
+          "text": "Monday. At the office, Mr Figgis says good morning as if she never left.",
+          "still": "nw-22.5-office",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Good holiday in Majorca? asks Gary.",
+          "still": "nw-22.5-gary",
+          "cast": [
+            "gary",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Her name on a new door: A. MAYHEW, JUNIOR PARTNER.",
+          "still": "nw-22.5-door",
+          "cast": []
+        },
+        {
+          "text": "Her little Eeyore is waiting in her new desk drawer.",
+          "still": "nw-22.5-drawer",
+          "cast": []
+        },
+        {
+          "text": "At her old flat, a young couple open the door. The Buchanans.",
+          "still": "nw-22.5-flat",
+          "cast": [
+            "aurie"
+          ],
+          "ambience": "night-room"
+        },
+        {
+          "text": "At the letting agents', she does not raise her voice once."
+        },
+        {
+          "text": "She leaves with a penthouse, and compensation."
+        },
+        {
+          "text": "The penthouse. Floor-to-ceiling windows, and packing cases she never unpacks.",
+          "still": "nw-22.5-penthouse",
+          "cast": [
+            "aurie"
+          ],
+          "ambience": "night-room"
+        },
+        {
+          "text": "She stands at the window for hours, looking down at London."
+        },
+        {
+          "text": "Hunter's knife lies on the mantelpiece.",
+          "still": "nw-22.5-knife",
+          "cast": [],
+          "if": [
+            "KNIFE"
+          ]
+        },
+        {
+          "text": "Jessica comes, with the ring in her hand.",
+          "still": "nw-22.5-jessica",
+          "cast": [
+            "jessica",
+            "aurie"
+          ]
+        },
+        {
+          "text": "She barely remembers the quarrel."
+        },
+        {
+          "text": "Perhaps you'd like to give it back to me one day, she says."
+        }
+      ],
+      "choices": [
+        {
+          "id": "22.5.A",
+          "text": "You keep it. I'm sorry. I've just changed.",
+          "effects": {},
+          "next": "22.2",
+          "aftermath": [
+            {
+              "text": "Jessica closes her hand on the ring, and goes.",
+              "still": "nw-22.5-goes",
+              "cast": [
+                "jessica"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "22.5.B",
+          "text": "Take the ring.",
+          "effects": {
+            "flags": {
+              "ABOVE_ANCHOR": true
+            }
+          },
+          "remembered": "Something up here holds you now.",
+          "next": "22.2",
+          "aftermath": [
+            {
+              "text": "The ring sits on her finger, cold.",
+              "still": "nw-22.5-ring",
+              "cast": [
+                "aurie"
+              ]
+            }
+          ]
+        }
+      ],
+      "recap": "Aurie got her job back and more, took a penthouse she never unpacked, and Jessica came with the ring."
     }
   },
   "signedOff": {
