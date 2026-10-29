@@ -411,7 +411,12 @@
           "next": "0.3",
           "aftermath": [
             {
-              "text": "A city under a city, Lucienne says. And a girl who opens doors."
+              "text": "A city under a city, Lucienne says. And a girl who opens doors.",
+              "still": "nw-0.2-door",
+              "cast": [
+                "aurie-dream",
+                "lucienne"
+              ]
             },
             {
               "text": "The door opens, and the rain comes in, and the warm noise of a pub.",
@@ -857,11 +862,10 @@
             },
             {
               "text": "At the flat, the keys are locked inside.",
-              "still": "nw-1.2-flat",
               "cast": [
-                "aurie",
-                "door"
-              ]
+                "aurie"
+              ],
+              "still": "nw-1.2-keys"
             },
             {
               "text": "The girl touches the door, and it swings open.",
@@ -1566,10 +1570,18 @@
           ]
         },
         {
-          "text": "Orme Passage, after dark. The marquis will meet her there."
+          "text": "Orme Passage, after dark. The marquis will meet her there.",
+          "still": "nw-2.3-reply",
+          "cast": [
+            "door"
+          ]
         },
         {
-          "text": "Turn three times."
+          "text": "Turn three times.",
+          "still": "nw-2.3-reply",
+          "cast": [
+            "door"
+          ]
         },
         {
           "text": "Orme Passage: an alley that should not exist, under one gas jet.",
@@ -1696,7 +1708,7 @@
           ]
         },
         {
-          "text": "The Floating Market: a market of London Below that never meets twice in one place."
+          "text": "The Floating Market, he says: London Below's market, never twice in one place."
         },
         {
           "text": "Rusted rungs, down into total darkness.",
@@ -2158,7 +2170,9 @@
           "still": "nw-4.2-key"
         },
         {
-          "text": "Inside, an estate agent is showing a couple round her flat."
+          "text": "Inside, an estate agent is showing a couple round her flat.",
+          "still": "nw-4.2-shrug",
+          "cast": []
         },
         {
           "text": "Her books, her mugs, her coat on the hook.",
@@ -2375,10 +2389,10 @@
         },
         {
           "text": "Door was the last person who saw her.",
-          "still": "nw-4.4-door",
           "cast": [
-            "aurie"
-          ]
+            "door"
+          ],
+          "still": "nw-3.3-washed"
         },
         {
           "text": "She is the only one who might undo this."
@@ -2506,10 +2520,10 @@
       "beats": [
         {
           "text": "Aurie sleeps on a bench, her bag under her head.",
-          "still": "nw-4.5-bench",
           "cast": [
             "aurie"
-          ]
+          ],
+          "still": "nw-4.5-sleep"
         },
         {
           "text": "Near dawn a rat sits watching her, then leads her to a basement door.",
@@ -3034,7 +3048,11 @@
           "text": "Knightsbridge."
         },
         {
-          "text": "Aurie laughs. Knightsbridge is all posh shops."
+          "text": "Aurie laughs. Knightsbridge is all posh shops.",
+          "still": "nw-6.1-turnaway",
+          "cast": [
+            "anaesthesia"
+          ]
         },
         {
           "text": "The girl turns away.",
@@ -4155,7 +4173,11 @@
               "still": "nw-8.1-walkaway"
             },
             {
-              "text": "The water rushes on toward East London."
+              "text": "The water rushes on toward East London.",
+              "still": "nw-8.1-cry",
+              "cast": [
+                "aurie"
+              ]
             },
             {
               "text": "Alone, for the first time since her father died, Aurie cries.",
@@ -4242,7 +4264,7 @@
           "still": "nw-8.3-flee"
         },
         {
-          "text": "An empty station, where no one could follow."
+          "text": "Down to an empty station, where no one could follow."
         },
         {
           "text": "The lift doors open with magnificent slowness.",
@@ -4254,7 +4276,13 @@
           "clip": "nw-8.3-stairs-v"
         },
         {
-          "text": "Mr Vandemar sits on the bottom step, paring his nails with a machete."
+          "text": "Mr Vandemar sits on the bottom step, paring his nails with a machete.",
+          "still": "nw-8.3-lift",
+          "cast": [
+            "varney",
+            "vandemar",
+            "croup"
+          ]
         },
         {
           "text": "You told the Lady Door you were the best, says Croup, from above.",
@@ -4298,7 +4326,12 @@
           ]
         },
         {
-          "text": "She could have left me on the pavement. She didn't."
+          "text": "She could have left me on the pavement. She didn't.",
+          "still": "nw-1.2-lift",
+          "cast": [
+            "aurie",
+            "door"
+          ]
         },
         {
           "text": "Then, too tired for patience: you are working for me, aren't you?"
@@ -4332,7 +4365,12 @@
           ]
         },
         {
-          "text": "A lamp comes round the corner."
+          "text": "A lamp comes round the corner.",
+          "still": "nw-8.4-lamp",
+          "cast": [
+            "aurie",
+            "door"
+          ]
         },
         {
           "text": "Door stands over her.",
@@ -5191,7 +5229,12 @@
           ]
         },
         {
-          "text": "He strokes Door's hair."
+          "text": "He strokes Door's hair.",
+          "still": "nw-9.5-stroke",
+          "cast": [
+            "earl",
+            "door"
+          ]
         },
         {
           "text": "Hunter steps forward."
@@ -5564,7 +5607,11 @@
           "next": "10.3",
           "aftermath": [
             {
-              "text": "Hunter almost smiles. I'll be here."
+              "text": "Hunter almost smiles. I'll be here.",
+              "still": "nw-10.2-sit",
+              "cast": [
+                "hunter"
+              ]
             }
           ]
         },
@@ -5582,7 +5629,12 @@
               "text": "Things, says Hunter. Bad things."
             },
             {
-              "text": "She will not say another word."
+              "text": "She will not say another word.",
+              "still": "nw-10.2-hunter",
+              "cast": [
+                "hunter",
+                "door"
+              ]
             }
           ]
         }
@@ -5822,6 +5874,11 @@
           "text": "Door looks at Aurie a long moment before she answers.",
           "if": [
             "TOLD_CV"
+          ],
+          "still": "nw-10.4-ots",
+          "cast": [
+            "aurie",
+            "door"
           ]
         }
       ],
@@ -6142,8 +6199,10 @@
         },
         {
           "text": "He pulls the rope.",
-          "cast": [],
-          "still": "nw-10.6-angelus"
+          "cast": [
+            "stockton"
+          ],
+          "still": "nw-10.6-stockton"
         },
         {
           "text": "A cathedral door, twice a man's height.",
@@ -6570,19 +6629,19 @@
             },
             {
               "text": "Door dances better.",
-              "still": "nw-11.2-tumble",
               "cast": [
                 "aurie",
                 "door"
-              ]
+              ],
+              "still": "nw-11.2-dignity"
             },
             {
               "text": "They tumble together at the bottom.",
-              "still": "nw-11.2-tumble",
               "cast": [
                 "aurie",
                 "door"
-              ]
+              ],
+              "still": "nw-11.2-heap"
             },
             {
               "text": "Door pulls away first."

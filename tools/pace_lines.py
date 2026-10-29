@@ -75,10 +75,32 @@ def tighten(a):
     return np.concatenate([a[i * f:(i + 1) * f] for i in keep])
 
 
+def brightness(a):
+    """Share (%) of the voiced energy above 4 kHz (the voice model's usual takes sit at 8-20%)."""
+    n = 1024
+    fr = a[: len(a) // n * n].reshape(-1, n)
+    if len(fr) < 4:
+        return None
+    rms = np.sqrt((fr ** 2).mean(1) + 1e-12)
+    s = np.abs(np.fft.rfft(fr[rms > np.percentile(rms, 60)] * np.hanning(n), axis=1)) ** 2
+    return float(s[:, np.fft.rfftfreq(n, 1 / SR) > 4000].sum() / s.sum() * 100)
+
+
+def tone(a):
+    """EQ for a take the voice model made dull or breathy and would not record cleanly (owner, 2026-10-29: muffled,
+    hissy narration). A dull take gets its treble lifted towards the usual ~9%; a breathy one has its hiss taken down."""
+    hi = brightness(a)
+    if hi is None or 6 <= hi <= 35:
+        return []
+    if hi < 6:
+        return [f"highshelf=f=3000:g={min(10.0, max(3.0, 10 * np.log10(9 / max(hi, 0.5)))):.1f}"]
+    return ["highshelf=f=6000:g=-5"]
+
+
 def encode(a, tempo, path):
     buf = io.BytesIO()
     sf.write(buf, a, SR, format="WAV")
-    af = f"atempo={tempo:.3f}" if tempo > 1.001 else "anull"
+    af = ",".join(tone(a) + ([f"atempo={tempo:.3f}"] if tempo > 1.001 else [])) or "anull"
     subprocess.run([FF, "-loglevel", "error", "-y", "-f", "wav", "-i", "-", "-af", af, "-codec:a", "libmp3lame", "-b:a", "96k", path],
                    input=buf.getvalue(), check=True)
 

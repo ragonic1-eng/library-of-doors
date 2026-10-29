@@ -792,23 +792,6 @@
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie; Jessica Bartram 1.68 m, about the same height as Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Wide shot at eye level: door lies foreground on the pavement, head left; aurie crouches centre behind her facing camera, looking at her fingers; jessica stands right, three-quarter facing left, looking down."
     },
-    "nw-1.2-flat": {
-      "kind": "still",
-      "scene": "1.2",
-      "cast": [
-        "aurie",
-        "door"
-      ],
-      "place": "aurie-flat",
-      "keyframe": "Night on the landing outside Aurie's flat: Aurie in her suit (black trouser suit, white shirt, black coat), the front of her white shirt soaked with blood, carries Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) in her arms; Door's limp hand touches the locked front door and it swings open on its own into the dark hallway.",
-      "source": "novel ch. 1 lines 700-720",
-      "why": "",
-      "audited": false,
-      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "newPlace": "travel: she carries the girl home to her flat",
-      "staging": "Medium shot at eye level in the hallway: aurie centre-left facing camera, holding door upright at her side; door right, slumped, eyes closed, her hand reaching to the door frame at right."
-    },
     "nw-1.3-midnight": {
       "kind": "still",
       "scene": "1.3",
@@ -1324,20 +1307,6 @@
       "scale": "Scale: People and creatures: Aurie 1.65 m; Iliaster 1.55 m, about half a head shorter than Aurie. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Medium shot, slight high angle from the pavement: Iliaster below centre on the steps, turned back up toward camera and beckoning; Aurie foreground right, back to camera, starting down."
     },
-    "nw-4.5-bench": {
-      "kind": "still",
-      "scene": "4.5",
-      "cast": [
-        "aurie"
-      ],
-      "place": "cashpoint-street",
-      "keyframe": "Night under the street lamp: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) asleep on the bench, curled round her sports bag, rain on the pavement.",
-      "source": "added (variant: she sends him away)",
-      "audited": false,
-      "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Wide shot at eye level: Aurie alone, centre, lying on the bench under the lamp, head on the bag toward camera."
-    },
     "nw-4.5-rat": {
       "kind": "still",
       "scene": "4.5",
@@ -1786,7 +1755,8 @@
       "audited": false,
       "location": "A London pavement at night beside a high blank brick wall, street lamps, wet paving stones.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The brick wall is about 4 m high; the door that opens in it is ordinary size, about 2 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium shot at eye level: aurie centre kneeling on one knee facing camera, holding door across her arms; door's head rests on aurie's shoulder at frame right, eyes closed."
+      "staging": "Medium shot at eye level: aurie centre kneeling on one knee facing camera, holding door across her arms; door's head rests on aurie's shoulder at frame right, eyes closed.",
+      "newPlace": "a memory of the night she carried Door home"
     },
     "nw-1.2-tears-v": {
       "kind": "clip",
@@ -2117,21 +2087,6 @@
       "location": "A large crystalline mirrored office tower in the City of London: a cold marble lobby with uniformed security guards, mirrored lift doors, glass, and posters for an exhibition called Angels over England.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The lobby about 6 m high; the lift doors about 2.2 m; the posters about 2 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "staging": "Medium shot at eye level inside the lift: Aurie left, side-on, facing her reflection right; the mirror repeats her behind."
-    },
-    "nw-4.4-door": {
-      "kind": "still",
-      "scene": "4.4",
-      "cast": [
-        "aurie"
-      ],
-      "place": "aurie-flat",
-      "keyframe": "Seen from behind in the hallway: Aurie in her sweater (black cable-knit sweater, black jeans, black sneakers, the black sports bag on her shoulder) stands at the open front door, looking back over her shoulder at the dark, empty flat.",
-      "source": "novel ch. 3 lines 1795-1805",
-      "audited": false,
-      "newPlace": "she walks to the front door to leave",
-      "location": "Aurie's small rented flat at night: the narrow hallway and front door, stairwell light beyond.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. The hallway is about 1 m wide; the front door about 2 m high; a wall telephone at shoulder height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
-      "staging": "Medium shot from behind at eye level: aurie alone, centre, back to camera at the open front door, looking back over her left shoulder toward camera."
     },
     "nw-4.4-atm": {
       "kind": "still",
@@ -3559,21 +3514,6 @@
       "location": "The museum's exhibition hall during the Angels over England party: guests in evening dress, drinks, and on a stage the Angelus, an enormous carved cathedral door.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The stage is about 1 m high; the Angelus is about 5 m tall, nearly three times a person's height. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
-    "nw-11.2-tumble": {
-      "audited": true,
-      "scene": "11.2",
-      "cast": [
-        "aurie",
-        "door"
-      ],
-      "place": "museum-steps",
-      "source": "novel 10-06 line 5581",
-      "keyframe": "At the foot of the museum steps at dawn: Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) and Aurie, seen from behind in her ruined sweater and jeans, have tumbled into each other's arms laughing, and Door is just pulling away, suddenly shy.",
-      "staging": "Medium two-shot at eye level: Aurie left, seen from behind; Door right, three-quarter to camera, stepping back out of the embrace.",
-      "kind": "still",
-      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
     "nw-11.2-hunter": {
       "audited": true,
       "scene": "11.2",
@@ -3887,7 +3827,8 @@
       "keyframe": "In a dark sewer tunnel: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, the huge black dandy's coat with torn lace cuffs) gives Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) an elaborate bow.",
       "staging": "Medium two-shot at eye level: the marquis left, bowing; Door right, side-on, watching him.",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
-      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Door 1.52 m, about one and a half heads shorter than the marquis de Carabas. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m; Door 1.52 m, about one and a half heads shorter than the marquis de Carabas. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "back from the memory to the station"
     },
     "nw-8.4-drain": {
       "kind": "still",
@@ -5052,7 +4993,8 @@
       "keyframe": "In the living room: a young estate agent in a camel coat shrugs at a middle-aged couple, who nod, uninterested.",
       "staging": "Medium two-shot at eye level: the agent left, shrugging; the couple right.",
       "location": "Aurie's small rented flat, the living room and kitchenette: a sofa, a television with shelves of videotapes, a window over a London street with red buses, a little kitchenette with a sink and a kettle.",
-      "scale": "Scale: The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: The ceiling about 2.5 m; the sink waist-high; the window about 1.5 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "through the front door into her living room"
     },
     "nw-4.2-sink": {
       "kind": "still",
@@ -8091,6 +8033,80 @@
       "motion": "He punches her once across the face; then the knife comes down and she twists, the blade slicing through her jacket sleeve and opening her arm, blood running down to her fingers; she cries out and gets one hand free, and presses it flat against his chest. Handheld and violent, but the camera stays at shoulder height on their faces, his knife arm and her cut arm the whole time; it never tilts down to her legs; no cut. Bodies keep true human proportions. Door's costume never changes: the brown leather flying jacket over a patchwork brocade corset bodice, a short layered patchwork skirt and torn black tights, worn boots; never jeans or trousers.",
       "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
       "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-4.5-sleep": {
+      "kind": "still",
+      "scene": "4.5",
+      "cast": [
+        "aurie"
+      ],
+      "place": "cashpoint-street",
+      "audited": true,
+      "source": "added: picture audit round 2, 2026-10-29 (the line's moment had no picture)",
+      "keyframe": "Night on the street of derelict houses, rain on the pavement: Aurie in her sweater look (her black cable-knit crew-neck sweater, black jeans, black sneakers, her long dark hair loose to mid-back, clean) lies curled asleep along the knee-high bench under the street lamp, her head resting on the black sports bag pushed under it as a pillow, one arm hugging the bag; her face is turned away from the lens into the bag and hidden by her hair; the cash machine glows in the wall behind, the garbage-strewn basement steps beyond. Scale: Aurie 1.65 m at true adult proportions; the bench knee-high; the street lamp about 5 m.",
+      "staging": "Medium shot at bench height from the head end of the bench: the back of Aurie's head, her spread dark hair and the bag under it nearest the camera, her body running away along the bench to the right; the lamp above, the cash machine blurred left behind. No face visible.",
+      "location": "A London street at night by a row of boarded-up derelict houses: a bank cash machine glowing in a wall, a bench under a street lamp, and garbage-strewn steps going down to abandoned basement flats with a battered basement door.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The cash machine at chest height; the basement steps about 2.5 m down; the bench knee-high; the street lamp about 5 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-8.4-lamp": {
+      "kind": "still",
+      "scene": "8.4",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "added: picture audit round 2, 2026-10-29 (the line's moment had no picture)",
+      "keyframe": "Aurie's point of view from where she sits on the narrow ledge above the roaring storm drain: at the bottom edge of frame her own knees and sneakers in her sweater look (black cable-knit sweater sleeve on her arm round her knees, black jeans, black sneakers); the brick tunnel runs on and bends away, the water roaring past on the right; round the far bend comes the warm swinging glow of a lamp, held up by Door (a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open; filthy and ragged: grime, dried blood and tangles, the outfit torn), small in the distance, just stepping round the corner. Scale: Door 1.52 m at true adult proportions; the tunnel about 2.5 m high and 2 m wide.",
+      "staging": "POV wide shot at seated eye level: Aurie's knees and sneakers in the near foreground, bottom edge; the torrent right; Door small, far, centre-left, lamp raised, half round the corner, the only warm light in the frame.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-9.5-stroke": {
+      "kind": "still",
+      "scene": "9.5",
+      "cast": [
+        "earl",
+        "door"
+      ],
+      "place": "earls-library",
+      "audited": true,
+      "source": "added: picture audit round 2, 2026-10-29 (the line's moment had no picture)",
+      "keyframe": "Close-up in the earl's library of lost things: the huge old hand of the earl (immense and elderly, the black patch over his LEFT eye, a red-grey beard, fur cap, wine-red fur-lined dressing gown, striped pyjamas, slippers), the wine-red fur-lined sleeve and striped pyjama cuff at the wrist, strokes the tangled hair of Door (a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open; filthy and ragged: grime, dried blood and tangles, the outfit torn); Door holds very still, eyes lowered, jaw tight, enduring it; the earl's red-grey beard and leering grin cropped at the top edge; shelves of lost umbrellas, dentures and garden gnomes blurred behind by candlelight. Scale: the earl 1.9 m, Door 1.52 m, both at true adult proportions; his hand nearly covers the crown of her head.",
+      "staging": "Close-up at Door's eye level: Door's face and hair centre-right, three-quarter to camera; the earl's hand entering from top left onto her hair, his beard and eye patch cropped at the top-left edge.",
+      "location": "A huge stone room behind the earl's throne, impossibly larger than the train, with a high wooden ceiling; every wall shelved floor to ceiling with things London has lost: books, umbrellas, tennis rackets, dentures, a wooden leg, keys, gloves, four garden gnomes; a few candles; through a small window, Tube tunnel lights flicker past.",
+      "scale": "Scale: People and creatures: the earl 1.9 m; Door 1.52 m, about one and a half heads shorter than the earl. Ceiling about 7 m high; shelves about 5 m tall with a wooden library ladder; a standing adult reaches the third shelf. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-10.4-ots": {
+      "kind": "still",
+      "scene": "10.4",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "added: picture audit round 2, 2026-10-29 (the line's moment had no picture)",
+      "keyframe": "Night at the foot of the British Museum steps by the black railings: over the shoulder of Aurie in her ruined look (the same black sweater and jeans now ruined: mud to the knees, bleached pale patches on the jeans, grime on her face and hands, her long dark hair tangled), seen from behind, toward Door (a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open; filthy and ragged: grime, dried blood and tangles, the outfit torn), pale and tired, who looks back at Aurie a long, searching moment before she answers; the floodlit Ionic columns rise blurred behind Door, a street lamp to one side. Scale: Aurie 1.65 m, Door 1.52 m, about half a head shorter, both at true adult proportions; the railings about 2.5 m.",
+      "staging": "Over-the-shoulder two-shot at eye level from behind Aurie's left shoulder: Aurie's tangled hair and shoulder soft in the left foreground, back to camera; Door right of centre, three-quarter to camera, looking up straight at her.",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-11.2-heap": {
+      "kind": "still",
+      "scene": "11.2",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "museum-steps",
+      "audited": true,
+      "source": "added: picture audit round 2, 2026-10-29 (the line's moment had no picture)",
+      "keyframe": "Dawn at the foot of the British Museum steps: Aurie in her ruined look (the same black sweater and jeans now ruined: mud to the knees, bleached pale patches on the jeans, grime on her face and hands, her long dark hair tangled) and Door (a pretty British Chinese woman of about twenty-two, petite and curvy, a pale heart-shaped face, fire-opal eyes, short choppy near-black hair with copper lights; a laced patchwork corset bodice of brocade and velvet with a low neckline, sheer black lace sleeves, a short layered rag skirt, laddered stockings, black boots, and the enormous brown leather flying jacket worn open; filthy and ragged: grime, dried blood and tangles, the outfit torn) have tumbled down the last steps together and lie in a laughing tangle on the wet flagstones; Aurie on her side in the foreground with her back to the camera, her long dark hair spread on the stone; Door sprawled half across her, one hand on Aurie's shoulder, faces close, laughing and suddenly breathless. Scale: Aurie 1.65 m, Door 1.52 m, at true adult proportions; each step about 15 cm.",
+      "staging": "Medium two-shot from a slightly high angle on the steps behind Aurie: Aurie foreground left, lying on her side, back of her head and shoulders to camera; Door centre-right, three-quarter to camera; the bottom steps and black railings behind them in the grey dawn light.",
+      "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }
