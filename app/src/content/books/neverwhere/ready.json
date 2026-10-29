@@ -146,90 +146,32 @@
       "ready": true
     },
     "12.1": {
-      "ready": false,
-      "missing": [
-        "picture nw-12.1-weasel",
-        "picture nw-12.1-padlock",
-        "picture nw-12.1-beast",
-        "picture nw-12.1-bucket",
-        "picture nw-12.1-mark",
-        "picture nw-12.1-white",
-        "picture nw-12.1-hunter",
-        "picture nw-12.1-breakfast",
-        "picture nw-12.1-serpentine",
-        "picture nw-12.1-dead",
-        "picture nw-12.1-wine",
-        "picture nw-12.1-hero",
-        "picture nw-12.1-spear",
-        "picture nw-12.1-hands"
-      ]
+      "ready": true
     },
     "12.2": {
       "ready": false,
       "missing": [
         "video nw-12.2-box",
-        "picture nw-12.2-broken",
-        "picture nw-12.2-vandemar",
-        "picture nw-12.2-river",
-        "picture nw-12.2-lake",
-        "picture nw-12.2-mist",
         "talking loop hunter-12.2"
       ]
     },
     "13.1": {
       "ready": false,
       "missing": [
-        "picture nw-13.1-bell",
-        "picture nw-13.1-fog",
-        "picture nw-13.1-abbotwaits",
-        "picture nw-13.1-sable",
-        "picture nw-13.1-names",
         "video nw-13.1-quarterstaff-v",
-        "picture nw-13.1-riddle",
-        "picture nw-13.1-answer",
-        "picture nw-13.1-crossbows",
-        "picture nw-13.1-abbot",
-        "picture nw-13.1-lasttest",
         "talking loop abbot-13.1"
       ]
     },
     "13.2": {
-      "ready": false,
-      "missing": [
-        "picture nw-13.2-flash",
-        "picture nw-13.2-wall",
-        "picture nw-13.2-tea",
-        "picture nw-13.2-bolt"
-      ]
+      "ready": true
     },
     "13.3": {
-      "ready": false,
-      "missing": [
-        "picture nw-13.3-butterflies",
-        "picture nw-13.3-portico",
-        "picture nw-13.3-man",
-        "picture nw-13.3-cross"
-      ]
+      "ready": true
     },
     "14.1": {
       "ready": false,
       "missing": [
         "video nw-14.1-platform-v",
-        "picture nw-14.1-mother",
-        "picture nw-14.1-gary",
-        "picture nw-14.1-you",
-        "picture nw-14.1-putty",
-        "picture nw-14.1-rush",
-        "picture nw-14.1-window",
-        "picture nw-14.1-jessica",
-        "picture nw-14.1-troll",
-        "picture nw-14.1-through",
-        "picture nw-14.1-crawl",
-        "picture nw-14.1-gap",
-        "picture nw-14.1-posters",
-        "picture nw-14.1-edge",
-        "picture nw-14.1-bead",
-        "picture nw-14.1-dark",
         "video nw-14.1-train-v",
         "talking loop other-aurie-14.1"
       ]
@@ -243,39 +185,25 @@
     "14.3": {
       "ready": false,
       "missing": [
-        "video nw-14.3-key-v",
-        "picture nw-14.3-abbot",
-        "picture nw-14.3-stand",
-        "picture nw-14.3-keyhand",
-        "picture nw-14.3-return",
-        "picture nw-14.3-hunter",
-        "picture nw-14.3-hug"
+        "video nw-14.3-key-v"
       ]
     },
     "15.1": {
       "ready": false,
       "missing": [
-        "picture nw-15.1-caves",
         "narration \"Morning, in a maze of limestone caves.\"",
-        "picture nw-15.1-wall",
         "narration \"Ochre paintings on the walls. Mammoths, \"",
-        "picture nw-15.1-string",
         "narration \"Door ties the key on a string around her\"",
-        "picture nw-15.1-string-a",
         "narration \"Aurie ties the key on a string around he\"",
         "narration \"That won't be safe, says Aurie. We'll ge\"",
         "narration \"That won't be safe, says Door. We'll get\"",
-        "picture nw-15.1-boy",
         "narration \"Hunter catches a small boy by the ear, a\"",
         "narration \"Hunter lets him scamper off.\"",
-        "picture nw-15.1-lamia",
         "narration \"The palest of the velvet sisters from th\"",
         "narration \"Any idea when the next market is? she as\"",
         "narration \"Tonight, says Hunter. Belfast.\"",
         "narration \"I'll see you there, she says, looking at\"",
-        "picture nw-15.1-painting",
         "narration \"On the wall, still wet: a fresh, unflatt\"",
-        "picture nw-15.1-nosign",
         "narration \"And still no sign of the marquis.\"",
         "narration \"Door almost smiles.\"",
         "narration \"He won't let us down, says Door.\""
@@ -284,74 +212,51 @@
     "15.2": {
       "ready": false,
       "missing": [
-        "picture nw-15.2-call",
         "narration \"In the gentlemen's cellar the Bakelite t\"",
         "narration \"They have the key now, says a soft voice\"",
         "narration \"And the marquis? Do as you like with him\"",
-        "picture nw-15.2-trolley",
         "narration \"Vandemar wheels the marquis's body throu\"",
-        "picture nw-15.2-tip",
         "narration \"He tips it into the sewer. The marquis's\"",
-        "picture nw-15.2-float",
         "narration \"The body drifts east, face down. A brown\"",
         "narration \"The rat swims away to tell the others.\"",
-        "picture nw-15.2-ratbailey",
         "narration \"On his roof, a rat squeals at Old Bailey\"",
-        "picture nw-15.2-pack",
         "narration \"He takes his toasting fork, a coal shove\"",
-        "picture nw-15.2-sewerfolk",
         "narration \"Downstream, the Sewer Folk wait with net\"",
-        "picture nw-15.2-strip",
         "narration \"They fish the marquis out, and strip his\""
       ]
     },
     "15.3": {
       "ready": false,
       "missing": [
-        "picture nw-15.3-belfast",
         "narration \"That night the market fills an old grey \"",
-        "picture nw-15.3-deck",
         "narration \"A bearded mountain of a man looks up fro\"",
         "narration \"Hammersmith swings her up seven feet ont\"",
-        "picture nw-15.3-rose",
         "narration \"He hammers glowing metal into a perfect \"",
-        "picture nw-15.3-blush",
         "narration \"And he blushes, every time he looks at H\"",
-        "picture nw-15.3-ask",
         "narration \"Can I have the key? Door asks Aurie.\"",
         "narration \"I want a chain for it.\"",
         "narration \"Door sends Aurie and Hunter off to find \"",
-        "picture nw-15.3-kiss",
         "narration \"Aurie hands it over. Door kisses her che\"",
         "narration \"Behind them, Door asks Hammersmith for a\"",
         "narration \"Hammersmith turns the key over in his hu\"",
-        "picture nw-15.3-closed",
-        "narration \"I'll keep it, thanks. Door's face closes\"",
-        "picture nw-15.3-chain"
+        "narration \"I'll keep it, thanks. Door's face closes\""
       ]
     },
     "15.4": {
       "ready": false,
       "missing": [
-        "picture nw-15.4-queue",
         "narration \"In the curry queue, Hunter tells of the \"",
         "narration \"Three hundred years ago.\"",
         "narration \"He's still alive, more or less. He wishe\"",
-        "picture nw-15.4-curry",
         "narration \"The pale woman from the caves. Here for \"",
         "narration \"I do not eat... curry.\"",
         "narration \"She laughs. Lamia, a Velvet.\"",
         "narration \"A guide to all the Underside.\"",
-        "picture nw-15.4-notyours",
         "narration \"Hunter, arms folded: she's not yours.\"",
-        "picture nw-15.4-hug",
         "narration \"Back at the booth, Door hugs Aurie hard,\"",
         "narration \"Back at the booth, Door barely looks at \"",
-        "picture nw-15.4-warn",
         "narration \"The angel is at the end of Down Street, \"",
-        "picture nw-15.4-pay",
         "narration \"We can't afford a guide, says Door. I'll\"",
-        "picture nw-15.4-lead",
         "narration \"Lamia smiles, and leads the way.\"",
         "narration \"Lamia follows anyway, for free.\"",
         "talking loop lamia-15.4"
@@ -360,22 +265,16 @@
     "15.5": {
       "ready": false,
       "missing": [
-        "picture nw-15.5-bargain",
         "narration \"At the Sewer Folk's stall, far down the \"",
         "narration \"One bottle of Chanel No. 5, and it's his\"",
-        "picture nw-15.2-egg",
         "narration \"He drags it on a pram base over Tower Br\"",
-        "picture nw-15.5-egg",
         "narration \"In the silver box: a duck's egg.\"",
         "video nw-15.2-egg-v",
         "narration \"He brings the toasting fork down. One se\"",
-        "picture nw-15.5-wind",
         "narration \"Then wind from everywhere. Leaves, newsp\"",
-        "picture nw-15.2-alive",
         "narration \"The marquis coughs up sewer water. I thi\"",
         "narration \"Being dead, he says, is very dark and ve\"",
         "narration \"He let them kill him, to learn what this\"",
-        "picture nw-15.5-favour",
         "narration \"Now he owes Old Bailey a favour.\"",
         "narration \"Old Bailey hands back what he kept for h\"",
         "narration \"Old Bailey mutters about the lass with t\""
@@ -384,30 +283,21 @@
     "16.1": {
       "ready": false,
       "missing": [
-        "picture nw-16.1-late",
         "narration \"Minutes later, the marquis reaches the m\"",
         "narration \"They have gone.\"",
-        "picture nw-16.1-door",
         "narration \"A brass plate on a black door: DOWN STRE\"",
         "narration \"The street is in the house, says Lamia.\"",
-        "picture nw-16.1-footman",
         "narration \"A sleepy footman in a crooked wig leads \"",
-        "picture nw-16.1-lift",
         "narration \"Each flight shabbier than the last. At t\"",
-        "picture nw-16.1-well",
         "narration \"The lift opens over nothing: an inside-o\"",
-        "picture nw-16.1-spiral",
         "narration \"A spiral road winds down round a bottoml\"",
         "narration \"Twenty feet of plank lead to the road.\"",
         "video nw-16.1-plank-v",
         "narration \"The others cross. Behind Aurie, the lift\"",
-        "picture nw-16.1-knees",
         "narration \"She sinks to her hands and knees on the \"",
-        "picture nw-16.1-knuckles",
         "narration \"Hunter strokes her white knuckles, and t\"",
         "narration \"She lifts her onto rock.\"",
         "narration \"Aurie thanks her twice, and laughs until\"",
-        "picture nw-16.1-alone",
         "narration \"Eyes shut, cheek to the wood, she inches\"",
         "narration \"A few thousand feet of nothing below her\""
       ]
@@ -425,23 +315,17 @@
     "16.3": {
       "ready": false,
       "missing": [
-        "picture nw-16.3-rock",
         "narration \"She crawls the last yards blind. Hunter'\"",
-        "picture nw-16.3-lamia",
         "narration \"Lamia lets the others go ahead. She runs\"",
         "narration \"You're so warm.\"",
-        "picture nw-16.3-breath",
         "narration \"Aurie's breath steams. Lamia's doesn't.\"",
         "narration \"Would she give a little of that heat? As\"",
         "narration \"You hired me, she says. You did promise.\"",
-        "picture nw-16.3-frost",
         "narration \"The cold kiss. Frost creeps over her ski\"",
         "narration \"Her eyes freeze open.\"",
         "narration \"Lamia tries anyway. Aurie pulls back.\"",
-        "picture nw-16.3-seize",
         "narration \"A hand seizes Lamia by the neck: the mar\"",
         "narration \"Lamia hisses, and is gone.\"",
-        "picture nw-16.3-marquis",
         "narration \"You look like death, says Aurie. They ki\"",
         "talking loop lamia-16.3"
       ]
@@ -459,15 +343,11 @@
     "17.1": {
       "ready": false,
       "missing": [
-        "picture nw-17.1-rescue",
         "narration \"A hand closes on Lamia's neck. The marqu\"",
         "narration \"Give her back her life.\"",
-        "picture nw-17.1-warmth",
         "narration \"Lamia breathes the warmth back, spits ic\"",
         "narration \"You look like death, says Aurie. They ki\"",
-        "picture nw-17.1-across",
         "narration \"Across the well, below: Door and Hunter.\"",
-        "picture nw-17.1-runs",
         "narration \"A trap. Aurie runs down the spiral.\"",
         "narration \"Two killers below, and Door with only Hu\"",
         "narration \"Hunter! Aurie shouts.\"",
@@ -477,25 +357,18 @@
     "17.2": {
       "ready": false,
       "missing": [
-        "picture nw-17.2-bound",
         "narration \"Croup and Vandemar step out from behind \"",
-        "picture nw-17.2-remember",
         "narration \"Door spins to face Hunter, and sees it i\"",
         "video nw-17.2-kick-v",
         "narration \"Hunter's kick, balletic, folds her in ha\"",
-        "picture nw-17.2-sorry",
         "narration \"I'm afraid so, says Hunter. No hard feel\"",
-        "picture nw-17.2-explain",
         "narration \"She worked for our principal before she \"",
-        "picture nw-17.2-howl",
         "narration \"We told you there was a traitor. Vandema\"",
         "narration \"I thought you meant the marquis, says Do\"",
         "narration \"You were right, Door tells Aurie, very q\"",
         "narration \"Her old front-door key. Something hard i\"",
-        "picture nw-17.2-crush",
         "narration \"Vandemar crushes the front-door key like\"",
         "narration \"Then he shows her where to kick. Knee, s\"",
-        "picture nw-17.2-realkey",
         "narration \"Croup tugs the string from her collar: t\"",
         "narration \"Door answers for her: I have the key.\"",
         "narration \"Aurie is kicked anyway, a little less.\"",
@@ -505,24 +378,16 @@
     "17.3": {
       "ready": false,
       "missing": [
-        "picture nw-17.3-token",
         "narration \"Croup takes the obsidian Beast token fro\"",
         "narration \"Where's my payment? says Hunter.\"",
         "narration \"Croup tosses her a fishing-rod case.\"",
-        "picture nw-17.3-spear",
         "narration \"Inside: a bronze spear, little faces car\"",
-        "picture nw-17.3-led",
         "narration \"They lead Door away, down the spiral.\"",
-        "picture nw-17.3-game",
         "narration \"I have bigger game to kill, says Hunter.\"",
-        "picture nw-17.3-crossbow",
         "narration \"A crossbow at her back: the marquis, bar\"",
         "narration \"Tell her, Hunter.\"",
-        "picture nw-17.3-islington",
         "narration \"Hunter, at crossbow point: Islington.\"",
-        "picture nw-17.3-stand",
         "narration \"Aurie picks up the spear, and leans on i\"",
-        "picture nw-17.3-down",
         "narration \"They go down, with Hunter walking in fro\"",
         "narration \"Death is so final, says the marquis. He \""
       ]
