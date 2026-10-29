@@ -152,10 +152,7 @@
       "ready": true
     },
     "13.1": {
-      "ready": false,
-      "missing": [
-        "video nw-13.1-quarterstaff-v"
-      ]
+      "ready": true
     },
     "13.2": {
       "ready": true
@@ -197,10 +194,7 @@
       "ready": true
     },
     "16.4": {
-      "ready": false,
-      "missing": [
-        "video nw-16.4-frost-v"
-      ]
+      "ready": true
     },
     "17.1": {
       "ready": true
