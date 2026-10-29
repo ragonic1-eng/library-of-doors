@@ -45,7 +45,7 @@ def plan(sid):
     rows = by[sid]; sc = book["scenes"][sid]
     summary = " ".join(b.get("text", "") for b in sc["beats"] if b.get("text") and not b.get("if"))[:900]
     lines = "\n".join(f"{i + 1}. \"{r['line']}\" ({r['where']}{', ' + r['cond'] if r['cond'] else ''}) | now: {r['picture']} | {r['issue']}" for i, r in enumerate(rows))
-    body = {"model": "claude-haiku-5-5", "temperature": 0.1, "max_tokens": 3000,
+    body = {"model": "claude-haiku-5-5", "max_tokens": 3000,
             "messages": [{"role": "user", "content": PROMPT.format(sid=sid, title=sc["title"], summary=summary, lines=lines, catalog=catalog)}]}
     for _ in range(3):
         try:

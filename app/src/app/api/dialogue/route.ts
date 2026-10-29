@@ -1,7 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { replyKey, savedReply, saveReply } from "@/lib/server/replyCache";
-import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { splitParts, synthLine } from "@/lib/server/voice";
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, relationOf } from "@/lib/state/profile";
@@ -170,7 +170,7 @@ export async function POST(req: Request) {
     const call = (model: string) => gatewayStream("/chat/completions", {
       model,
       messages,
-      temperature: 0.9,
+      ...temperatureFor(model, 0.9),
       max_tokens: 1200,
       response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: replySchema } },
     }, 15_000, watch);

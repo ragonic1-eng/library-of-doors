@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/lib/story/load";
 import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
-import { gatewayJson, mockMode, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import type { Profile, Reading } from "@/lib/story/types";
 
 // Her Reading: the personality report at the end of a book, written once from the choices she actually made.
@@ -105,7 +105,7 @@ What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] 
         const j = await gatewayJson<{ choices: { message: { content: string } }[] }>("/chat/completions", {
           model,
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
-          temperature: 0.8,
+          ...temperatureFor(model, 0.8),
           max_tokens: 2400,
           response_format: { type: "json_object" },
         }, 60_000);

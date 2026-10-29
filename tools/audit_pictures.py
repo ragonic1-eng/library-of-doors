@@ -93,7 +93,7 @@ def judge(g):
     lines = "\n".join(f"{i + 1}. {l['text']}" + (f"  ({l['cond']})" if l["cond"] else "") for i, l in enumerate(g["lines"]))
     parts = [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(b).decode()}} for b in imgs]
     parts.append({"type": "text", "text": PROMPT.format(title=book["scenes"][g["scene"]]["title"], lines=lines)})
-    body = {"model": "claude-haiku-5-5", "temperature": 0.1, "max_tokens": 1500, "messages": [{"role": "user", "content": parts}]}
+    body = {"model": "claude-haiku-5-5", "max_tokens": 1500, "messages": [{"role": "user", "content": parts}]}
     for attempt in range(3):
         try:
             req = urllib.request.Request(f"{ORIGIN}/v1/chat/completions", data=json.dumps(body).encode(),

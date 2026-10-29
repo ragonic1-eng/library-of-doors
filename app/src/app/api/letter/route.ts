@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
-import { gatewayJson, mockMode, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
 
 // A letter waiting for her after days away (owner, 2026-10-28; after Lifeline, whose characters reached out between
@@ -38,7 +38,7 @@ Answer with JSON only: {"text": "..."}`;
   for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
     try {
       const j = await gatewayJson<{ choices: { message: { content: string } }[] }>("/chat/completions", {
-        model, temperature: 0.85, max_tokens: 300, response_format: { type: "json_object" },
+        model, ...temperatureFor(model, 0.85), max_tokens: 300, response_format: { type: "json_object" },
         messages: [{ role: "system", content: system }, { role: "user", content: `What she has done lately:\n${story}` }],
       }, 15_000);
       reportModel(model, true);

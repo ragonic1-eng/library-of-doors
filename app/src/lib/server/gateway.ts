@@ -18,6 +18,11 @@ export const models = {
 };
 
 export const mockMode = !KEY || process.env.MOCK_AI === "1";
+
+/** Sampling temperature for a request, left out where the gateway refuses it: since 2026-10-29 it answers
+ *  "`temperature` is deprecated for this model" (HTTP 400) for Claude models, which silently pushed every
+ *  conversation onto the fallback model. */
+export const temperatureFor = (model: string, t: number) => (model.startsWith("claude-") ? {} : { temperature: t });
 // On Vercel a missing key would quietly turn every character into the offline stand-in; say so in the logs.
 if (!KEY && process.env.VERCEL) console.error("gateway: INFISTAR_API_KEY is not set; characters and voices are offline");
 

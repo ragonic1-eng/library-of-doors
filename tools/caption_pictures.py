@@ -49,7 +49,7 @@ def caption(pic):
     if not imgs: return pic, None
     parts = [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(b).decode()}} for b in imgs]
     parts.append({"type": "text", "text": "Describe exactly what is visible in one plain sentence of at most 35 words: who (appearance), where, doing what, light and mood. If two frames are given they are the middle and end of a short clip: describe what happens. No interpretation, no names."})
-    body = {"model": "claude-haiku-5-5", "temperature": 0.1, "max_tokens": 200, "messages": [{"role": "user", "content": parts}]}
+    body = {"model": "claude-haiku-5-5", "max_tokens": 200, "messages": [{"role": "user", "content": parts}]}
     for _ in range(3):
         try:
             req = urllib.request.Request(f"{ORIGIN}/v1/chat/completions", data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
