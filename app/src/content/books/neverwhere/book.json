@@ -650,6 +650,24 @@
           "text": "She rolls. The blade catches her arm."
         },
         {
+          "text": "He hauls her up by the jacket and slams her into the stone.",
+          "clip": "nw-1.1-slam-v",
+          "cast": [
+            "door",
+            "ross"
+          ],
+          "haptic": "jolt"
+        },
+        {
+          "text": "His fist, then the knife again. Her sleeve tears open, and her arm runs red.",
+          "clip": "nw-1.1-slash-v",
+          "cast": [
+            "door",
+            "ross"
+          ],
+          "haptic": "jolt"
+        },
+        {
           "text": "She lays her hand on his chest, and opens him.",
           "clip": "nw-1.1-ross-v",
           "cast": [

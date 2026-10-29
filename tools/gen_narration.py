@@ -276,11 +276,31 @@ def dead_air(data):
         hole = max(hole, run)
     return (hole / 10, (len(rms) - 1 - idx[-1]) / 10)
 
+def brightness(data):
+    """Share (%) of the voiced energy above 4 kHz, or None without numpy/ffmpeg. The voice model's usual takes sit at
+    8-20%; a dull take (under 5%) sounds muffled, a breathy one (over 40%) sounds like hiss (owner, 2026-10-29)."""
+    try:
+        import numpy as np, imageio_ffmpeg, subprocess
+    except ImportError:
+        return None
+    raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", "pipe:0", "-f", "s16le", "-ac", "1", "-ar", "24000", "-"],
+                         input=data, capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    fr = x[: len(x) // 1024 * 1024].reshape(-1, 1024)
+    if len(fr) < 4:
+        return None
+    rms = np.sqrt((fr ** 2).mean(1) + 1e-12)
+    s = np.abs(np.fft.rfft(fr[rms > np.percentile(rms, 60)] * np.hanning(1024), axis=1)) ** 2
+    return float(s[:, np.fft.rfftfreq(1024, 1 / 24000) > 4000].sum() / s.sum() * 100)
+
 def problem(text, data):
     """Why this take should be recorded again, or None."""
     gaps = dead_air(data)
     if gaps and gaps[1] > 1.5: return f"went quiet {gaps[1]:.1f}s before the end"
     if gaps and gaps[0] > 3.5: return f"a {gaps[0]:.1f}s silence mid-line"
+    hi = brightness(data)
+    if hi is not None and hi < 5: return f"muffled ({hi:.1f}% of the voice above 4 kHz)"
+    if hi is not None and hi > 40: return f"breathy, sounds like hiss ({hi:.1f}% above 4 kHz)"
     heard = listen(data)
     if heard is None: return None  # the listener failed; do not blame the take
     missing, extra = compare(text, heard)

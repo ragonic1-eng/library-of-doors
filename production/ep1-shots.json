@@ -2017,6 +2017,30 @@
       "motion": "Eurydice takes one slow step forward in the shadow, reaching for Orphea; Orphea, in the sunlight, begins to turn her head back toward the cave. The camera holds still."
     },
     {
+      "id": "6.2o-h",
+      "model": "video",
+      "seconds": 5,
+      "keyframe": {
+        "refs": [
+          "characters/orpheus/sheet.png"
+        ],
+        "prompt": "Dusk on the bank of the same wide slow river in ancient Thrace, reeds and willows: Orphea, the beautiful young woman from the character sheet with very long black waves, a gold laurel circlet and a short sheer white chiton pinned at one shoulder, sits alone on a flat rock at the water's edge, playing her golden lyre with her eyes closed, grief on her face. Behind her, on the dark hill above the river, a line of burning torches comes over the crest, carried by wild women of the hills, Maenads, crowned with ivy, in fawn skins and torn linen, hair loose, wild-eyed, wine cups raised. Wide shot from across the river at eye level: Orphea small in the foreground right, the torches on the hill behind her left. Dread."
+      },
+      "motion": "The torches pour down the hill toward the river, the women running, hair flying, shrieking; Orphea's fingers stop on the strings; she lifts her head and turns to look over her shoulder as they reach the bank. Slow push-in. Bodies keep true human proportions."
+    },
+    {
+      "id": "6.2o-i",
+      "model": "video",
+      "seconds": 5,
+      "keyframe": {
+        "refs": [
+          "characters/orpheus/sheet.png"
+        ],
+        "prompt": "Torchlit frenzy on the riverbank at dusk: the wild women of the hills, Maenads, crowned with ivy, in fawn skins and torn linen, hair loose, wild-eyed, have seized Orphea, the beautiful young woman from the character sheet with very long black waves, a gold laurel circlet and a short sheer white chiton pinned at one shoulder; a crowd of hands tears at her white chiton and her long black hair, blood on the torn linen, one woman lifting a thyrsus to strike; Orphea's face in terror, one arm reaching out of the crowd toward the river, her golden lyre slipping from her fingers toward the water. Medium-wide at eye level from the water's edge: the struggling crowd centre, torches whirling, the dark river foreground."
+      },
+      "motion": "The women drag Orphea down into their midst, tearing at her; she vanishes beneath them; the golden lyre falls from her reaching hand and splashes into the river, its strings flaring with light as the current takes it; torchlight whirls. Handheld, frantic. Bodies keep true human proportions."
+    },
+    {
       "id": "6.2o-d",
       "model": "video",
       "seconds": 5,

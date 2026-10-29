@@ -38,7 +38,10 @@
       "ready": true
     },
     "4.1": {
-      "ready": true
+      "ready": false,
+      "missing": [
+        "video nw-4.1-drag-v"
+      ]
     },
     "4.2": {
       "ready": true
@@ -222,71 +225,34 @@
         "picture nw-14.1-rush",
         "picture nw-14.1-window",
         "picture nw-14.1-jessica",
-        "narration \"Weeks ago.\"",
-        "narration \"I broke it off. You went into the street\"",
-        "narration \"But I'm still you, she says, and lets go\"",
         "picture nw-14.1-troll",
-        "narration \"Gary tosses her the little Eeyore toy fr\"",
         "picture nw-14.1-through",
-        "narration \"It falls straight through her hands.\"",
         "picture nw-14.1-crawl",
-        "narration \"She crawls after it through the crowd. S\"",
         "picture nw-14.1-gap",
-        "narration \"A foot knocks it into the gap. It lies b\"",
         "picture nw-14.1-posters",
-        "narration \"The posters across the tracks change. EN\"",
         "picture nw-14.1-edge",
-        "narration \"Aurie takes a step toward the edge.\"",
         "picture nw-14.1-bead",
-        "narration \"Her hand finds the bead, and she hears A\"",
         "picture nw-14.1-dark",
-        "narration \"In the dark she hears Anaesthesia's voic\"",
-        "narration \"Hunter's voice, from somewhere: mind the\"",
-        "narration \"An old woman's voice: you've a good hear\"",
-        "narration \"She closes her hand on the bead, and ste\"",
-        "narration \"She steps back from the edge.\"",
         "video nw-14.1-train-v",
-        "narration \"Headlights glare out of the tunnel.\"",
-        "narration \"The doors hiss open on grey, still passe\"",
-        "narration \"She steps in, and every light goes out.\"",
         "talking loop other-aurie-14.1"
       ]
     },
     "14.2": {
       "ready": false,
       "missing": [
-        "video nw-14.2-polaroid-v",
-        "narration \"A poor creature is lifted from the shrin\"",
-        "narration \"Her Polaroid stays on the wall of those \"",
-        "narration \"Door and Hunter are walked away into the\"",
-        "narration \"The story goes back to the bridge of the\""
+        "video nw-14.2-polaroid-v"
       ]
     },
     "14.3": {
       "ready": false,
       "missing": [
         "video nw-14.3-key-v",
-        "narration \"Bolts crash back. A small shrine.\"",
-        "narration \"A silver key turns slowly on a thread.\"",
         "picture nw-14.3-abbot",
-        "narration \"Take the body, says the abbot.\"",
-        "narration \"But Father, she's not dead.\"",
-        "narration \"One of those, then. A poor creature.\"",
         "picture nw-14.3-stand",
-        "narration \"Aurie gets to her feet. I am not a poor \"",
         "picture nw-14.3-keyhand",
-        "narration \"Take the key, Fuliginous reminds her. Sh\"",
         "picture nw-14.3-return",
-        "narration \"Out of the fog, beside the abbot, she wa\"",
-        "narration \"She stands lower now, and steadier.\"",
         "picture nw-14.3-hunter",
-        "narration \"Hunter sees it at once. She has begun to\"",
-        "picture nw-14.3-hug",
-        "narration \"She tosses the key to Door. Door catches\"",
-        "narration \"Behind them the abbot murmurs: we have l\"",
-        "narration \"She keeps it. It's her ticket home.\"",
-        "narration \"Door says nothing at all.\"",
-        "narration \"The abbot murmurs: we have lost the key.\""
+        "picture nw-14.3-hug"
       ]
     },
     "15.1": {

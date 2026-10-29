@@ -79,7 +79,9 @@ async function run(id, sh) {
       if (spent + secs * YUAN_PER_SEC > budget) return console.log(`■ ${id} not sent: ¥${spent.toFixed(2)} spent of ¥${budget}`);
       const fd = new FormData();
       fd.append("model", MODEL); fd.append("seconds", String(secs)); fd.append("size", "1280x720");
-      fd.append("prompt", `${sh.motion} Keep every face, costume and the set exactly as in the first frame; people stay at their true sizes.`);
+      // Owner, 2026-10-29 ("she looks like a rubber woman", 4.1): the video model stretches limbs that are pulled or
+      // caught, so every clip states the anatomy outright; review still checks it.
+      fd.append("prompt", `${sh.motion} Keep every face, costume and the set exactly as in the first frame; people stay at their true sizes. Bodies keep true human proportions in every frame: arms, legs and necks never stretch, lengthen, bend the wrong way or change length; when something pulls, the cloth stretches and tears, never the limb.`);
       fd.append("input_reference", new Blob([readFileSync(KF(id))], { type: "image/png" }), "keyframe.png");
       let r; try { r = await fetch(`${BASE}/videos`, { method: "POST", headers: H(), body: fd, signal: AbortSignal.timeout(120000) }); } catch (e) { return console.log(`✗ ${id} not submitted: ${e.message}`); }
       const t = await r.text();

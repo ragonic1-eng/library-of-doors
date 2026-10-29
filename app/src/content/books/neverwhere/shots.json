@@ -7635,9 +7635,9 @@
       "place": "tube-rush",
       "audited": true,
       "source": "added: picture audit 2026-10-28 (a line had no picture of its own moment)",
-      "keyframe": "Side-on on the crowded Tube platform at rush hour: the train doors have closed on the sleeve of Aurie's black coat; Aurie in her suit (black trouser suit, white shirt, black coat) is pulled half off balance beside the carriage, her trapped arm at a natural length against the doors, briefcase in her other hand, her face turned toward the train and hidden by her hair; commuters stand by, not looking.",
-      "staging": "Wide shot side-on at eye level along the platform: the train right; aurie centre, side-on, face hidden; commuters left background.",
-      "motion": "The train begins to move; she is dragged stumbling along the platform beside it for a few steps; the coat sleeve tears away at the shoulder with a jerk and she falls onto her hands and knees as the train slides out of frame; nobody turns. 5 seconds, locked-off camera, no cut.",
+      "keyframe": "Side-on on the crowded Tube platform at rush hour: the train doors have just closed on the cuff of Aurie's black coat sleeve; Aurie in her suit (black trouser suit, white shirt, black coat) stands pressed right against the carriage, her caught arm bent at the elbow with her forearm against the door and her hand flat on the glass, shoulder almost touching the doors, leaning back to pull free, briefcase in her other hand, her face turned toward the train and hidden by her hair; commuters stand by, not looking.",
+      "staging": "Medium-wide side-on at eye level along the platform: the train right; aurie centre-right, pressed close to the doors, face hidden; commuters left background.",
+      "motion": "The train starts to move slowly; the caught coat cuff jerks her along the platform beside the doors for two short stumbling steps, her arm staying bent and close to her body; the coat sleeve rips loose at the shoulder seam and is carried away in the door, short and limp; she falls onto her hands and knees as the train slides out of frame; nobody turns. 5 seconds, locked-off camera, no cut.",
       "seconds": 5,
       "location": "A crowded London Underground platform, Monday morning rush hour, curved tiled walls, a train at the platform.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors are about 1.9 m high: a standing adult's head comes close to the top of the door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
@@ -8057,6 +8057,40 @@
       "staging": "Medium shot at seated eye level from beside the doorway: marquis centre-right, three-quarter to camera, looking toward the door off left; the blades glinting on the floor foreground.",
       "location": "The basement of a closed Victorian hospital: a warren of tiny rotting rooms, a thin layer of oily rainwater on the floor reflecting the dark, abandoned hospital supplies, a squat iron furnace, damp plaster walls.",
       "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Ceilings about 2.4 m, low and rotting; doorways about 2 m; the furnace chest-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.1-slam-v": {
+      "kind": "clip",
+      "scene": "1.1",
+      "cast": [
+        "door",
+        "ross"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "added: owner 2026-10-29 asked for Ross's attack in detail; elaborates novel ch. 1 lines 425-450",
+      "seconds": 5,
+      "keyframe": "A tense film still in the low stone burrow by the light of one far lamp: Mr Ross (huge, hairless, grubby, a filthy T-shirt and crusted jeans) grips the front of the leather jacket of Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) in one huge fist and hauls her up off the floor toward him, a knife in his other hand held low; her hands grab his wrist, her face fierce; a thin cut on her jacket sleeve. Gritty thriller lighting.",
+      "staging": "Medium shot at eye level, side-on: ross left, facing right, holding door up; door right, facing him, back toward the stone wall behind her.",
+      "motion": "Ross swings her round and slams her back hard into the stone wall; dust and grit burst from the bricks; her head snaps back and she gasps; he slams her again; she kicks at him. Handheld, shaking with the impacts; no cut. Bodies keep true human proportions.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-1.1-slash-v": {
+      "kind": "clip",
+      "scene": "1.1",
+      "cast": [
+        "door",
+        "ross"
+      ],
+      "place": "tunnels",
+      "audited": true,
+      "source": "added: owner 2026-10-29 asked for Ross's attack in detail; elaborates novel ch. 1 lines 425-450",
+      "seconds": 5,
+      "keyframe": "A tense film still in the stone burrow by one far lamp: Mr Ross (huge, hairless, grubby, a filthy T-shirt and crusted jeans) has Door (filthy, blood-stained and tangled: layers of filthy velvet and lace under the enormous brown leather flying jacket, short choppy near-black hair matted) backed against the brick wall, his forearm across her shoulders, his knife raised high in his other hand; her jacket sleeve hangs slashed open; she turns her face away from the blade, one hand free at her side. Gritty thriller lighting.",
+      "staging": "Medium close-up at eye level, over Ross's right shoulder: door centre against the wall, facing camera three-quarter; ross's shoulder and raised knife foreground left.",
+      "motion": "He punches her once across the face; then the knife comes down and she twists, the blade slicing through her jacket sleeve and opening her arm, blood running down to her fingers; she cries out and gets one hand free, and presses it flat against his chest. Handheld, violent; no cut. Bodies keep true human proportions.",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "scale": "Scale: People and creatures: Door 1.52 m; Mr Ross 1.95 m, about two heads taller than Door. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }
