@@ -11282,7 +11282,8 @@
     "B": "2026-10-25, owner, in chat",
     "C": "2026-10-25, owner, in chat",
     "D": "2026-10-25, owner, in chat",
-    "E": "2026-10-25, owner, in chat"
+    "E": "2026-10-25, owner, in chat",
+    "F": "2026-10-29, owner, in chat"
   },
   "shortFrom": "A",
   "reveals": [
@@ -11407,6 +11408,18 @@
     "nw-14.1-posters": [
       0.805,
       0.544
+    ],
+    "nw-15.1-wall": [
+      0.302,
+      0.447
+    ],
+    "nw-16.1-lift": [
+      0.521,
+      0.472
+    ],
+    "nw-17.1-across": [
+      0.871,
+      0.586
     ]
   }
 }

@@ -149,17 +149,12 @@
       "ready": true
     },
     "12.2": {
-      "ready": false,
-      "missing": [
-        "video nw-12.2-box",
-        "talking loop hunter-12.2"
-      ]
+      "ready": true
     },
     "13.1": {
       "ready": false,
       "missing": [
-        "video nw-13.1-quarterstaff-v",
-        "talking loop abbot-13.1"
+        "video nw-13.1-quarterstaff-v"
       ]
     },
     "13.2": {
@@ -169,238 +164,55 @@
       "ready": true
     },
     "14.1": {
-      "ready": false,
-      "missing": [
-        "video nw-14.1-platform-v",
-        "video nw-14.1-train-v",
-        "talking loop other-aurie-14.1"
-      ]
+      "ready": true
     },
     "14.2": {
-      "ready": false,
-      "missing": [
-        "video nw-14.2-polaroid-v"
-      ]
+      "ready": true
     },
     "14.3": {
-      "ready": false,
-      "missing": [
-        "video nw-14.3-key-v"
-      ]
+      "ready": true
     },
     "15.1": {
-      "ready": false,
-      "missing": [
-        "narration \"Morning, in a maze of limestone caves.\"",
-        "narration \"Ochre paintings on the walls. Mammoths, \"",
-        "narration \"Door ties the key on a string around her\"",
-        "narration \"Aurie ties the key on a string around he\"",
-        "narration \"That won't be safe, says Aurie. We'll ge\"",
-        "narration \"That won't be safe, says Door. We'll get\"",
-        "narration \"Hunter catches a small boy by the ear, a\"",
-        "narration \"Hunter lets him scamper off.\"",
-        "narration \"The palest of the velvet sisters from th\"",
-        "narration \"Any idea when the next market is? she as\"",
-        "narration \"Tonight, says Hunter. Belfast.\"",
-        "narration \"I'll see you there, she says, looking at\"",
-        "narration \"On the wall, still wet: a fresh, unflatt\"",
-        "narration \"And still no sign of the marquis.\"",
-        "narration \"Door almost smiles.\"",
-        "narration \"He won't let us down, says Door.\""
-      ]
+      "ready": true
     },
     "15.2": {
-      "ready": false,
-      "missing": [
-        "narration \"In the gentlemen's cellar the Bakelite t\"",
-        "narration \"They have the key now, says a soft voice\"",
-        "narration \"And the marquis? Do as you like with him\"",
-        "narration \"Vandemar wheels the marquis's body throu\"",
-        "narration \"He tips it into the sewer. The marquis's\"",
-        "narration \"The body drifts east, face down. A brown\"",
-        "narration \"The rat swims away to tell the others.\"",
-        "narration \"On his roof, a rat squeals at Old Bailey\"",
-        "narration \"He takes his toasting fork, a coal shove\"",
-        "narration \"Downstream, the Sewer Folk wait with net\"",
-        "narration \"They fish the marquis out, and strip his\""
-      ]
+      "ready": true
     },
     "15.3": {
-      "ready": false,
-      "missing": [
-        "narration \"That night the market fills an old grey \"",
-        "narration \"A bearded mountain of a man looks up fro\"",
-        "narration \"Hammersmith swings her up seven feet ont\"",
-        "narration \"He hammers glowing metal into a perfect \"",
-        "narration \"And he blushes, every time he looks at H\"",
-        "narration \"Can I have the key? Door asks Aurie.\"",
-        "narration \"I want a chain for it.\"",
-        "narration \"Door sends Aurie and Hunter off to find \"",
-        "narration \"Aurie hands it over. Door kisses her che\"",
-        "narration \"Behind them, Door asks Hammersmith for a\"",
-        "narration \"Hammersmith turns the key over in his hu\"",
-        "narration \"I'll keep it, thanks. Door's face closes\""
-      ]
+      "ready": true
     },
     "15.4": {
-      "ready": false,
-      "missing": [
-        "narration \"In the curry queue, Hunter tells of the \"",
-        "narration \"Three hundred years ago.\"",
-        "narration \"He's still alive, more or less. He wishe\"",
-        "narration \"The pale woman from the caves. Here for \"",
-        "narration \"I do not eat... curry.\"",
-        "narration \"She laughs. Lamia, a Velvet.\"",
-        "narration \"A guide to all the Underside.\"",
-        "narration \"Hunter, arms folded: she's not yours.\"",
-        "narration \"Back at the booth, Door hugs Aurie hard,\"",
-        "narration \"Back at the booth, Door barely looks at \"",
-        "narration \"The angel is at the end of Down Street, \"",
-        "narration \"We can't afford a guide, says Door. I'll\"",
-        "narration \"Lamia smiles, and leads the way.\"",
-        "narration \"Lamia follows anyway, for free.\"",
-        "talking loop lamia-15.4"
-      ]
+      "ready": true
     },
     "15.5": {
-      "ready": false,
-      "missing": [
-        "narration \"At the Sewer Folk's stall, far down the \"",
-        "narration \"One bottle of Chanel No. 5, and it's his\"",
-        "narration \"He drags it on a pram base over Tower Br\"",
-        "narration \"In the silver box: a duck's egg.\"",
-        "video nw-15.2-egg-v",
-        "narration \"He brings the toasting fork down. One se\"",
-        "narration \"Then wind from everywhere. Leaves, newsp\"",
-        "narration \"The marquis coughs up sewer water. I thi\"",
-        "narration \"Being dead, he says, is very dark and ve\"",
-        "narration \"He let them kill him, to learn what this\"",
-        "narration \"Now he owes Old Bailey a favour.\"",
-        "narration \"Old Bailey hands back what he kept for h\"",
-        "narration \"Old Bailey mutters about the lass with t\""
-      ]
+      "ready": true
     },
     "16.1": {
-      "ready": false,
-      "missing": [
-        "narration \"Minutes later, the marquis reaches the m\"",
-        "narration \"They have gone.\"",
-        "narration \"A brass plate on a black door: DOWN STRE\"",
-        "narration \"The street is in the house, says Lamia.\"",
-        "narration \"A sleepy footman in a crooked wig leads \"",
-        "narration \"Each flight shabbier than the last. At t\"",
-        "narration \"The lift opens over nothing: an inside-o\"",
-        "narration \"A spiral road winds down round a bottoml\"",
-        "narration \"Twenty feet of plank lead to the road.\"",
-        "video nw-16.1-plank-v",
-        "narration \"The others cross. Behind Aurie, the lift\"",
-        "narration \"She sinks to her hands and knees on the \"",
-        "narration \"Hunter strokes her white knuckles, and t\"",
-        "narration \"She lifts her onto rock.\"",
-        "narration \"Aurie thanks her twice, and laughs until\"",
-        "narration \"Eyes shut, cheek to the wood, she inches\"",
-        "narration \"A few thousand feet of nothing below her\""
-      ]
+      "ready": true
     },
     "16.2": {
-      "ready": false,
-      "missing": [
-        "video nw-16.2-fall-v",
-        "narration \"Eyes shut, alone, she puts a hand where \"",
-        "narration \"Hunter's shout follows her down a long w\"",
-        "narration \"Courage is earned earlier than it is nee\"",
-        "narration \"The story goes back to the curry stall.\""
-      ]
+      "ready": true
     },
     "16.3": {
-      "ready": false,
-      "missing": [
-        "narration \"She crawls the last yards blind. Hunter'\"",
-        "narration \"Lamia lets the others go ahead. She runs\"",
-        "narration \"You're so warm.\"",
-        "narration \"Aurie's breath steams. Lamia's doesn't.\"",
-        "narration \"Would she give a little of that heat? As\"",
-        "narration \"You hired me, she says. You did promise.\"",
-        "narration \"The cold kiss. Frost creeps over her ski\"",
-        "narration \"Her eyes freeze open.\"",
-        "narration \"Lamia tries anyway. Aurie pulls back.\"",
-        "narration \"A hand seizes Lamia by the neck: the mar\"",
-        "narration \"Lamia hisses, and is gone.\"",
-        "narration \"You look like death, says Aurie. They ki\"",
-        "talking loop lamia-16.3"
-      ]
+      "ready": true
     },
     "16.4": {
       "ready": false,
       "missing": [
-        "video nw-16.4-frost-v",
-        "narration \"The cold kiss. Frost over her skin, her \"",
-        "narration \"No hand closes on Lamia's neck.\"",
-        "narration \"The marquis, doubted once too often, is \"",
-        "narration \"The story goes back to the curry stall.\""
+        "video nw-16.4-frost-v"
       ]
     },
     "17.1": {
-      "ready": false,
-      "missing": [
-        "narration \"A hand closes on Lamia's neck. The marqu\"",
-        "narration \"Give her back her life.\"",
-        "narration \"Lamia breathes the warmth back, spits ic\"",
-        "narration \"You look like death, says Aurie. They ki\"",
-        "narration \"Across the well, below: Door and Hunter.\"",
-        "narration \"A trap. Aurie runs down the spiral.\"",
-        "narration \"Two killers below, and Door with only Hu\"",
-        "narration \"Hunter! Aurie shouts.\"",
-        "narration \"Door, watch Hunter! The shout rings roun\""
-      ]
+      "ready": true
     },
     "17.2": {
-      "ready": false,
-      "missing": [
-        "narration \"Croup and Vandemar step out from behind \"",
-        "narration \"Door spins to face Hunter, and sees it i\"",
-        "video nw-17.2-kick-v",
-        "narration \"Hunter's kick, balletic, folds her in ha\"",
-        "narration \"I'm afraid so, says Hunter. No hard feel\"",
-        "narration \"She worked for our principal before she \"",
-        "narration \"We told you there was a traitor. Vandema\"",
-        "narration \"I thought you meant the marquis, says Do\"",
-        "narration \"You were right, Door tells Aurie, very q\"",
-        "narration \"Her old front-door key. Something hard i\"",
-        "narration \"Vandemar crushes the front-door key like\"",
-        "narration \"Then he shows her where to kick. Knee, s\"",
-        "narration \"Croup tugs the string from her collar: t\"",
-        "narration \"Door answers for her: I have the key.\"",
-        "narration \"Aurie is kicked anyway, a little less.\"",
-        "talking loop croup-vandemar-17.2"
-      ]
+      "ready": true
     },
     "17.3": {
-      "ready": false,
-      "missing": [
-        "narration \"Croup takes the obsidian Beast token fro\"",
-        "narration \"Where's my payment? says Hunter.\"",
-        "narration \"Croup tosses her a fishing-rod case.\"",
-        "narration \"Inside: a bronze spear, little faces car\"",
-        "narration \"They lead Door away, down the spiral.\"",
-        "narration \"I have bigger game to kill, says Hunter.\"",
-        "narration \"A crossbow at her back: the marquis, bar\"",
-        "narration \"Tell her, Hunter.\"",
-        "narration \"Hunter, at crossbow point: Islington.\"",
-        "narration \"Aurie picks up the spear, and leans on i\"",
-        "narration \"They go down, with Hunter walking in fro\"",
-        "narration \"Death is so final, says the marquis. He \""
-      ]
+      "ready": true
     },
     "17.4": {
-      "ready": false,
-      "missing": [
-        "video nw-17.4-well-v",
-        "narration \"How very helpful, says Croup. Then we do\"",
-        "narration \"He is quick, and it does not hurt for lo\"",
-        "narration \"Door's scream is the last thing in the w\"",
-        "narration \"The story goes back to Down Street.\""
-      ]
+      "ready": true
     },
     "18.1": {
       "ready": false,

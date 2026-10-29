@@ -8107,6 +8107,23 @@
       "staging": "Medium two-shot from a slightly high angle on the steps behind Aurie: Aurie foreground left, lying on her side, back of her head and shoulders to camera; Door centre-right, three-quarter to camera; the bottom steps and black railings behind them in the grey dawn light.",
       "location": "The front of the British Museum on Great Russell Street: high black-painted railings with a side gate, a forecourt, the wide stone steps rising to a huge white Victorian facade of tall Ionic columns, discreetly floodlit; London street lamps along the pavement.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. The columns about 14 m high; each step about 15 cm, the flight about 6 m wide; the railings about 2.5 m high; a standing adult reaches a quarter of the way up a column's base. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-other-aurie-14.1": {
+      "audited": true,
+      "kind": "loop",
+      "key": "other-aurie-14.1",
+      "scene": "14.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "blackfriars-platform",
+      "source": "added: owner 2026-10-29 approved the 12-17 talking loops; the Ordeal's other self (novel ch. 9, the other Richard at Blackfriars)",
+      "keyframe": "First frame of a talking loop. Medium close-up on the Blackfriars platform bench: Aurie in her suit (black trouser suit, white shirt, black coat, everything neat and whole, her long dark hair clean and brushed), the calm, sane, well-rested version of herself, sits facing the camera with a gentle, worried smile, hands folded in her lap, mouth closed.",
+      "motion": "She talks softly and kindly, a small coaxing tilt of the head, a slight nod; she keeps facing the camera; small movements only. Locked-off camera; no cut.",
+      "staging": "Medium close-up at seated eye level: aurie alone, centre, facing camera; the tiled BLACKFRIARS wall soft behind her.",
+      "location": "Blackfriars Underground station: a dim platform, BLACKFRIARS on the tiled wall, posters on the far wall across the tracks.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Tube carriage doors about 1.9 m high; the posters across the tracks about 3 m wide. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "lookKey": "suit"
     }
   }
 }

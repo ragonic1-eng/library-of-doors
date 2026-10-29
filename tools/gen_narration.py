@@ -334,14 +334,20 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         try:
             if engine == "gateway":
+                dull = []  # takes whose only fault is tone: pace_lines lifts the treble of a dull one
                 for take in range(1, 5):
                     data = gateway_tts(text, voice)
                     why = problem(text, data)
                     if not why:
                         break
+                    if why.startswith("muffled"):
+                        dull.append((brightness(data) or 0, data))
                     print(f"  take {take} of {line_id(text)} rejected: {why}", flush=True)
                 else:
-                    raise RuntimeError(f"no clean take in 4 tries (last: {why}); kept nothing")
+                    if not dull:
+                        raise RuntimeError(f"no clean take in 4 tries (last: {why}); kept nothing")
+                    data = max(dull, key=lambda d: d[0])[1]
+                    print(f"  kept the brightest muffled take of {line_id(text)}; pace_lines lifts its treble", flush=True)
             else:
                 data = chatterbox_tts(text, voice, exag, cfg) if engine == "chatterbox" else kokoro_tts(text, voice)
             open(path, "wb").write(data)
