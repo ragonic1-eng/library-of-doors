@@ -1343,3 +1343,101 @@ img.film.still { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .gate-where, .loading-slow, .chosen .undo-now, .soft-wait { animation: none !important; } }
 /* A chapter not yet reached stays quiet under the mouse (the base hover rule has no :not(:disabled)). */
 .chapters button:disabled:hover { border-color: rgba(255, 255, 255, 0.3); color: var(--ink); background: transparent; box-shadow: none; }
+
+/* ===================== Playback drawer (left edge): Play/Pause, fast forward, Skip ===================== */
+.deck {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  transform: translate(calc(-100% + 30px), -50%); /* closed: only the tab shows */
+  transition: transform 0.38s var(--ease-page, ease);
+}
+.deck.open { transform: translate(0, -50%); }
+.deck-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.55rem 0.7rem max(0.6rem, env(safe-area-inset-left));
+  background: linear-gradient(90deg, rgba(8, 7, 6, 0.82), rgba(14, 12, 10, 0.68));
+  border: 1px solid rgba(201, 162, 74, 0.32);
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  box-shadow: 6px 0 22px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.deck:not(.open) .deck-tray { visibility: hidden; transition: visibility 0s linear 0.38s; }
+.deck-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.18s var(--ease-page, ease), border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.deck-btn:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.deck-btn:not(:disabled):active { transform: scale(0.9); }
+.deck-btn:disabled { opacity: 0.32; }
+.deck-btn.on { border-color: var(--accent); color: var(--accent); }
+.deck-btn svg { position: relative; z-index: 1; }
+.deck-btn.speed b {
+  position: absolute;
+  bottom: 3px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  z-index: 1;
+}
+.deck-btn.speed svg { transform: translateY(-4px); }
+.deck-btn.skip::before { content: ""; position: absolute; inset: 0; background: rgba(201, 162, 74, 0.45); transform-origin: bottom; transform: scaleY(0); }
+.deck-btn.skip.holding::before { animation: deck-fill 0.9s linear forwards; }
+@keyframes deck-fill { to { transform: scaleY(1); } }
+.deck-tab {
+  width: 30px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  margin-left: -1px;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid rgba(201, 162, 74, 0.32);
+  border-left: none;
+  background: rgba(8, 7, 6, 0.7);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  opacity: 0.8;
+}
+.deck-tab:hover { opacity: 1; }
+.deck-tab svg { transition: transform 0.38s var(--ease-page, ease); }
+.deck.open .deck-tab svg { transform: rotate(180deg); }
+.deck-paused {
+  position: absolute;
+  left: calc(100% + 0.6rem);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  animation: deck-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes deck-breathe { 50% { opacity: 0.45; } }
+@media (max-height: 520px) {
+  .deck-btn { width: 44px; height: 44px; min-height: 44px; }
+  .deck-tray { gap: 0.4rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck, .deck-tab svg { transition: none; }
+  .deck-paused { animation: none; }
+}

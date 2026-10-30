@@ -324,6 +324,12 @@ export default function Player({ book }: { book: Book }) {
   const pressing = useRef(false);
   const holdFired = useRef(false);
   const [holding, setHolding] = useState(false);
+  // Playback drawer: her own pause (no menu over the picture), a faster pace, and Skip.
+  const [drawer, setDrawer] = useState(true);
+  const [onHold, setOnHold] = useState(false);
+  const onHoldRef = useRef(false);
+  const [speed, setSpeed] = useState(1);
+  const speedRef = useRef(1);
   // Undo for a choice made by mistake, while its card is showing.
   const undoRef = useRef<(() => void) | null>(null);
   // First conversation: a hint in the input and a glowing Ideas button (never a box over the talk).
@@ -515,7 +521,7 @@ export default function Player({ book }: { book: Book }) {
       show();
       let remaining = readingMs(text);
       readTimer = setInterval(() => {
-        if (!pausedRef.current) remaining -= 250;
+        if (!pausedRef.current) remaining -= 250 * speedRef.current;
         if (remaining <= 0) finish();
       }, 250);
     };
@@ -526,6 +532,7 @@ export default function Player({ book }: { book: Book }) {
       a.currentTime = 0;
       attach(mixer.current, a);
       setLevel(a, volRef.current.voice);
+      a.playbackRate = speedRef.current;
       playing.current.add(a);
       unwatch = watchPlayback(a, () => pausedRef.current, silent);
       a.play().catch(silent);
@@ -592,6 +599,7 @@ export default function Player({ book }: { book: Book }) {
         if (await levelVoice(mixer.current, el, b, volRef.current.voice)) el.volume = 1;
         await waitUnpaused(); // decoding can finish while the menu is open
         if (stopped) return;
+        el.playbackRate = speedRef.current;
         el.onplaying = begin;
         el.onended = stop;
         el.onerror = stop;
@@ -747,7 +755,7 @@ export default function Player({ book }: { book: Book }) {
         if (token !== runRef.current) return false;
         if (b.card) {
           setCard({ text: b.card, credit: b.credit });
-          await Promise.race([pausableSleep(b.credit ? CREDIT_MS : CARD_MS, () => pausedRef.current), skipped]);
+          await Promise.race([pausableSleep((b.credit ? CREDIT_MS : CARD_MS) / speedRef.current, () => pausedRef.current), skipped]);
           if (token === runRef.current) setCard(null); // an old card's timer must not clear the next scene's card
         }
         if (b.text && token === runRef.current) {
@@ -1089,7 +1097,7 @@ export default function Player({ book }: { book: Book }) {
   }
 
   // ---------- pause menu ----------
-  function openMenu(view: MenuView = "main") {
+  function pauseAll() {
     if (!pausedRef.current) {
       pausedRef.current = true;
       const media: HTMLMediaElement[] = [...playing.current, ...sfxPlaying.current];
@@ -1100,11 +1108,8 @@ export default function Player({ book }: { book: Book }) {
       pausedMedia.current = media;
       if ("speechSynthesis" in window) window.speechSynthesis.pause();
     }
-    setMenu(view);
   }
-  function closeMenu() {
-    setMenu(null);
-    setSyncNote(null);
+  function resumeAll() {
     if (!pausedRef.current) return;
     pausedRef.current = false;
     pausedMedia.current.forEach((m) => void m.play().catch(() => undefined));
@@ -1112,7 +1117,37 @@ export default function Player({ book }: { book: Book }) {
     if ("speechSynthesis" in window) window.speechSynthesis.resume();
     resumeWaiters.current.splice(0).forEach((r) => r());
   }
+  function openMenu(view: MenuView = "main") {
+    pauseAll();
+    setMenu(view);
+  }
+  function closeMenu() {
+    setMenu(null);
+    setSyncNote(null);
+    if (!onHoldRef.current) resumeAll(); // paused from the drawer: closing the menu leaves it paused
+  }
+  /** The drawer's Play/Pause: stops voices, music, sounds and clips where they are, with nothing over the picture. */
+  function togglePause() {
+    const hold = !onHoldRef.current;
+    onHoldRef.current = hold;
+    setOnHold(hold);
+    if (hold) pauseAll(); else resumeAll();
+  }
+  /** The drawer's fast forward: 1x, 1.5x, 2x for narration, voices, clips and cards (pitch kept). */
+  function cycleSpeed() {
+    const next = speedRef.current >= 2 ? 1 : speedRef.current + 0.5;
+    speedRef.current = next;
+    setSpeed(next);
+    setPref("speed", String(next));
+    playing.current.forEach((a) => { a.playbackRate = next; });
+    document.querySelectorAll("video.film").forEach((v) => { (v as HTMLVideoElement).playbackRate = next; });
+  }
+  function toggleDrawer() {
+    setDrawer((o) => { setPref("drawer", o ? "closed" : "open"); return !o; });
+  }
   function jump(to: string) {
+    onHoldRef.current = false; // a new place starts playing, even if the drawer had paused the old one
+    setOnHold(false);
     closeMenu();
     goTo(to);
   }
@@ -1210,6 +1245,10 @@ export default function Player({ book }: { book: Book }) {
     const on = pref("music", "on") !== "off";
     setMusicOn(on);
     musicOnRef.current = on;
+    const sp = Number(pref("speed", "1"));
+    speedRef.current = sp === 1.5 || sp === 2 ? sp : 1;
+    setSpeed(speedRef.current);
+    setDrawer(pref("drawer", "open") !== "closed");
     const vib = pref("vibrate", "on") !== "off";
     setVibrateOn(vib);
     vibrateRef.current = vib;
@@ -1671,6 +1710,7 @@ export default function Player({ book }: { book: Book }) {
                 // iOS Low Power Mode blocks muted autoplay: the clip then counts as a still, so the story never hangs on it.
                 if (!el || el.dataset.tried) return;
                 el.dataset.tried = "1";
+                el.playbackRate = speedRef.current;
                 void el.play().catch(() => setTimeout(() => markClipDone(l.key), 1500));
               } : undefined}
               onLoadedData={() => markPicReady(l.key)}
@@ -1698,23 +1738,44 @@ export default function Player({ book }: { book: Book }) {
       </div>
       <div className={`curtain ${curtain ? "on" : ""}`} aria-hidden="true" />
 
+      {/* Left edge: the playback drawer. Its tab hides or shows Play/Pause, fast forward and Skip. */}
+      {phase !== "end" && !menu && (
+        <div className={`deck ${drawer ? "open" : ""}`}>
+          <div className="deck-tray" id="deck-tray" aria-hidden={!drawer}>
+            <button className={`deck-btn ${onHold ? "on" : ""}`} tabIndex={drawer ? 0 : -1} aria-label={onHold ? "Play" : "Pause"} title={onHold ? "Play" : "Pause"} onClick={togglePause}>
+              {onHold
+                ? <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+                : <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1" fill="currentColor" /><rect x="13.5" y="5.5" width="4" height="13" rx="1" fill="currentColor" /></svg>}
+            </button>
+            <button className={`deck-btn speed ${speed > 1 ? "on" : ""}`} tabIndex={drawer ? 0 : -1} aria-label={`Fast forward, now ${speed} times`} title="Fast forward: 1x, 1.5x, 2x" onClick={cycleSpeed}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 6v12l8-6zM12.5 6v12l8-6z" fill="currentColor" /></svg>
+              <b>{speed}x</b>
+            </button>
+            <button
+              className={`deck-btn skip ${holding ? "holding" : ""}`}
+              tabIndex={drawer ? 0 : -1}
+              disabled={!skippable || onHold}
+              aria-label="Skip. Hold to skip this whole part."
+              title="Tap: next line. Hold: skip this part."
+              onPointerDown={skipDown}
+              onPointerUp={skipUp}
+              onPointerLeave={skipCancel}
+              onPointerCancel={skipCancel}
+              onContextMenu={(e) => e.preventDefault()}
+              onClick={(e) => { if (e.detail === 0) skipRef.current?.(); }} /* Enter or Space: pointer events never fire */
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6v12l9-6z" fill="currentColor" /><rect x="15.5" y="6" width="3" height="12" rx="1" fill="currentColor" /></svg>
+            </button>
+          </div>
+          <button className="deck-tab" aria-expanded={drawer} aria-controls="deck-tray" aria-label={drawer ? "Hide the playback controls" : "Show the playback controls"} title={drawer ? "Hide controls" : "Show controls"} onClick={toggleDrawer}>
+            <svg viewBox="0 0 12 24" width="10" height="20" aria-hidden="true"><path d="M3 5l6 7-6 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+          {onHold && <span className="deck-paused" aria-live="polite">Paused</span>}
+        </div>
+      )}
+
       {/* Top-right controls: fullscreen and the pause menu */}
       <div className="hud">
-        {skippable && !menu && (
-          <button
-            className={`hud-btn skip ${holding ? "holding" : ""}`}
-            aria-label="Skip. Hold to skip this whole part."
-            title="Tap: next line. Hold: skip this part."
-            onPointerDown={skipDown}
-            onPointerUp={skipUp}
-            onPointerLeave={skipCancel}
-            onPointerCancel={skipCancel}
-            onContextMenu={(e) => e.preventDefault()}
-            onClick={(e) => { if (e.detail === 0) skipRef.current?.(); }} /* Enter or Space: pointer events never fire */
-          >
-            <span>Skip</span>
-          </button>
-        )}
         {fs.can && (
           <button className="hud-btn" aria-label={fs.on ? "Exit full screen" : "Full screen"} title={fs.on ? "Exit full screen" : "Full screen"} onClick={() => void (fs.on ? leaveFullscreen() : enterImmersive())}>
             {fs.on ? "⤡" : "⤢"}
