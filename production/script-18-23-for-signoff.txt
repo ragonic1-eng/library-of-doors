@@ -1,0 +1,484 @@
+
+## 18.1 The giants' gate
+The spiral road ends at a gate built for giants.
+Its doors rusted away long ago. One hinge is taller than a man.
+Beyond it, a labyrinth: lanes from every century that fell through the cracks.
+The Beast lives in there, says Hunter. Islington lies beyond it.
+When angels go bad, says Hunter, they go worse than anyone.
+Lucifer used to be an angel.
+The angel's hall is its prison too, she says. It cannot leave.
+Far off, something bellows. The sound goes through her bones.
+She knows that sound. She has dreamed it for weeks.
+You may wait here if you like, says the marquis.
+ > 18.1.A: I'm not turning back. They've got Door. -> 18.3
+    They've got Door, she says, and steps through the gate first.
+ > 18.1.B: I'll wait here. -> 18.2
+    Suit yourself, says the marquis, and goes in after Hunter.
+
+## 18.2 Alone at the gate
+Alone at the gate, with the flare spitting.
+The bellowing stops. The silence is worse.
+Then, far away, a girl's voice: Hey, Beast! Here!
+Door.
+Aurie runs after it, into the labyrinth.
+She catches up with the others at the edge of a marsh.
+
+## 18.3 The Fleet Marsh
+Without the angel's token, Hunter sneers, you'll never find your way.
+The marquis lifts a little obsidian beast from under his blanket.
+He pocketed it in the House Without Doors.
+The Fleet Marsh: knee-deep stink, and mosquitoes as big as thumbs.
+Old corpses lie in the mud, leathery as boots.
+Aurie leads, with the flare and the spear.
+I saved your life, says Hunter quietly. Many times.
+ > 18.3.A: Look away. -> 18.4
+    Aurie looks away, at the black water.
+    The marquis treads on a rib cage. The token flies into the bog.
+    Aurie kneels in the stink, and lets her eyes drift.
+    There. A glint of black in the mud.
+    A belch of marsh gas swallows it. Gone.
+    Too late, says the marquis. We go on without it.
+ > 18.3.B: I know. That's why it hurts. -> 18.4
+    Hunter has nothing to say to that.
+    The marquis treads on a rib cage. The token flies into the bog.
+    Aurie kneels in the stink, and lets her eyes drift.
+    There. A glint of black in the mud.
+    A belch of marsh gas swallows it. Gone.
+    Too late, says the marquis. We go on without it.
+
+## 18.4 Cutaway · The door with the mirror
+Far ahead, Croup leads Door through the labyrinth by the stolen token.
+You're afraid, aren't you? says Door.
+Croup only chuckles.
+And Door knows. The angel is no friend of hers.
+She fills her lungs and shouts: Hey, Beast! Here!
+Vandemar gags her with a dead snuff dealer's handkerchief.
+A granite cliff. Oak doors, with an oval mirror set in them.
+Croup touches the glass, and clears his throat.
+A sweet face swims up in the mirror.
+(if NO_COPY) Croup holds up the silver key. The face smiles.
+(unless NO_COPY) It sees the key on the chain at Door's neck, and smiles.
+Enter, says a soft voice. The oak doors swing open.
+
+## 19.1 The Beast
+Hunter stops dead in the water. Listen.
+Out of the dark comes a boar the size of an elephant.
+Broken spears and old blades bristle from its hide.
+It stops, thirty feet away, and looks at them.
+Hunter takes the spear from Aurie. Yes, she breathes, at last.
+It comes so slowly she thinks it sick. Then she sees the ground it covers.
+Hunter is a fraction late.
+The spear tumbles from her numbed hands. A tusk opens her side.
+Then the Beast is gone into the dark.
+Hunter lies in the mud, broken, her blood in the water.
+Have you ever used a spear? Hold it at the blunt end.
+I knew that part, says Aurie. I know, says Hunter.
+I did a bad thing, Hunter says. Now I make amends.
+She puts the spear back in Aurie's hands.
+She hauls herself up, and hums until the labyrinth rings.
+Out of the dark, the Beast answers. It is coming back.
+The framing of her dream. But the hand on the spear is her own.
+Strike, Hunter shouts. Under and up!
+[HOLD] Hold the spear. Wait for it.
+ > 19.1.A: Strike. Under and up. -> 19.3
+    She drives the spear under and up, and holds on.
+    The Beast rears over her, bellowing.
+    Then it falls, and lies still.
+ > 19.1.B: Throw the spear, as in the dream. -> 19.2
+ > 19.1.C: Drop the spear and drag Hunter clear. -> 19.3
+    She drops the spear and drags Hunter clear.
+    The Beast thunders past, wounded, and away into the dark.
+
+## 19.2 Dead end · The dream comes true
+The throw glances off its hide.
+The charge. Drops of water hang in the air.
+Face down in bloody water. The dream, every detail kept.
+Her sister is waiting, in black, a silver ankh at her throat.
+(unless sandman:last=end-A|end-B|end-C|end-R) You don't die in a dream, little sister, Death says. You wake.
+(unless sandman:last=end-A|end-B|end-C|end-R) Go back, and choose better.
+(if sandman:last=end-A|end-B|end-C|end-R) You did this properly once, Death says.
+(if sandman:last=end-A|end-B|end-C|end-R) This isn't that. Go back.
+Hunter told her: hold it at the blunt end.
+The story goes back to the Fleet Marsh.
+
+## 19.3 Hunter's last words
+(if WARRIOR) She shoulders the dead Beast half off Hunter. Like push-starting a tank.
+(unless WARRIOR) Hunter lies where Aurie dragged her, against the wall.
+Hunter's eyes are open, and she cannot see.
+(if WARRIOR) Is it dead? Then you're the greatest hunter in London Below.
+(unless WARRIOR) It got away from me, she laughs. Again.
+(if WARRIOR) You killed the Beast of London. Warrior.
+(unless WARRIOR) My last hunt, she says. Not bad.
+Take the knife, she says. She's yours.
+ > 19.3.A: Take the knife. -> 19.4
+    Clean her blood off it, Hunter says.
+    A hunter looks after her weapons.
+ > 19.3.B: Refuse it. Twice. -> 19.4
+    No. Keep it.
+    Hunter asks again. Again, Aurie says no.
+    The knife slides back into the water.
+
+## 19.4 Forgiveness
+Hunter's fingers, suddenly small, lie cold in hers.
+I sold you, Hunter whispers. For a spear, and one more hunt.
+She doesn't ask for anything. She never has.
+ > 19.4.A: I forgive you. -> 19.5
+    Hunter smiles. Something in her face lets go.
+ > 19.4.B: Hold her hand in silence. -> 19.5
+    Aurie holds on. Hunter holds on back, a little.
+
+## 19.5 The Beast's blood
+(if BEAST_LIVES) Its blood is on the spear point. Touch it to your eyes and tongue.
+(unless BEAST_LIVES) Touch its blood to your eyes and tongue, Hunter says.
+It's the last thing she says.
+The marquis closes Hunter's eyes.
+We'll come back for the body later, he says.
+Now do it. The blood.
+ > 19.5.A: Do it. -> 20.1
+    It tastes like an ocean.
+    Suddenly she knows every turning of the labyrinth.
+    Fire and fleet and candlelight, an old dirge sings in her head.
+    She runs straight through the dark, alone.
+    The marquis will follow, at his own pace.
+ > 19.5.B: Refuse. -> 20.1
+    No. Not that.
+    They find the way the slow way, together.
+    Every wrong turning costs minutes they don't have.
+
+## 20.1 Into the hall
+Oak doors in a granite cliff. Quicksilver boils in the mirror.
+(if LATE) The doors will not open for her. It takes far too long to find the catch.
+(unless LATE) She lays her hand on the oak. The doors open at her touch.
+A path of burning candles leads her in.
+Iron pillars run up into the dark. Water falls into a pool.
+At the end of the hall: the black flint door.
+
+## 20.2 The empty hall
+A dark, silent hall. One candle still burns.
+Door sits beside it, one wrist still chained to a pillar.
+It's done, Door says. Without you.
+The flint door is shut. Everyone else is gone.
+ > 20.2.A: Hold her. -> 21.1
+    Aurie holds her in the dark until she stops shaking.
+
+## 20.3 The angel's hall
+Door hangs in chains between two pillars, a bruise on her cheek.
+Come in, Aurie Mayhew, says the angel. You do look a mess.
+Croup and Vandemar step out of the shadows, one on each side.
+And where is Hunter? the angel asks.
+She's dead, says Aurie. Door gasps.
+The poor dear, says the angel.
+Door will open it, it says, to spare a friend pain.
+Vandemar takes Aurie's little finger, and bends it back until it snaps.
+Croup drags in the marquis, a knife at his throat.
+I already killed you once today, Croup tells him.
+You told me he was dead, says the angel. He was, says Croup.
+Lucifer was an idiot, the angel says. And the mask slips.
+It remembers a great city drowning. Four million voices, screaming.
+Atlantis. Its city, and its punishment.
+It was the angel on Croup's telephone, all along.
+Keep the girl safe, it had said. Do as you like with the marquis.
+They deserved it, it screams.
+For one moment the sweet face is something else entirely.
+Then, mildly: just one of those things.
+
+## 20.4 Jam tomorrow
+Stop them, says Door. I'll open your door.
+Vandemar unchains one of her hands.
+She lays her palm on the flint. A keyhole grows under it.
+She turns the key. Laser-white light pours out of the lock.
+The angel whispers to the killers: when I am gone, kill them all.
+Howsoever you wish.
+Has it paid you yet? the marquis asks Croup, very politely.
+ > 20.4.A: To the killers: you don't think you'll ever see her again, do you? -> 20.5
+    Croup turns to the angel: our payment, in full, as agreed.
+    Jam tomorrow, says the angel.
+ > 20.4.C: I've sat across a table from Lucifer. I've met better angels than you. Worse ones too. -> 20.5
+    Croup and Vandemar look at the angel, then at each other.
+    Jam tomorrow, says the angel.
+ > 20.4.B: Stay silent. -> 20.5
+    Aurie says nothing. The light grows.
+
+## 20.5 The false door
+The door swings open on churning orange and purple.
+Candles fly into it. Then the table.
+Not wind. Gravity.
+That's not Heaven, the angel cries. What have you done?
+It was Hammersmith's copy, says Door. Not the key.
+I opened a door as far and hard away as I could.
+The angel clings to a pillar, pulled almost flat.
+Your sister is alive, it begs. I'll tell you where!
+Its fingers slip. It falls into the light.
+Croup climbs Vandemar's back, clawing for the pillar.
+I killed your family, Croup crows at Door. Every one!
+The old suit tears. Croup falls, still talking.
+Bye-bye, says Vandemar, and lets go.
+(if GOADED) Somewhere a long way down, two gentlemen go to collect.
+(if GOADED) In full. With interest, and meat hooks.
+The door slams. Darkness.
+Door touches their manacles, and they spring open.
+Aurie holds her until she stops shaking.
+The marquis, afraid of sleep now, sleeps last.
+
+## 20.6 The true door
+The real key opens on quiet gold light.
+Home, the angel breathes, and steps toward it.
+Croup and Vandemar seize its robe: our pay, in full.
+The angel struggles. The light waits.
+ > 20.6.A: Door, shut it! -> 21.1
+    Door slams the true door on the struggle.
+    The angel stays in its prison.
+    Unpaid, Croup and Vandemar spit at its feet, and walk out.
+    The angel sits alone among its candles, a prisoner again.
+
+## 20.7 Ending D · Jam tomorrow
+The angel walks into true light.
+I will reward the worthy, it promises. And cast down the hateful.
+Behind Aurie, Vandemar draws his knife.
+Howsoever you wish.
+Far away, the abbot whispers: we have lost the key. God help us all.
+Her sister is waiting, in black, a silver ankh at her throat.
+(unless sandman:last=end-A|end-B|end-C|end-R) You don't die in a dream, little sister, Death says. You wake.
+(unless sandman:last=end-A|end-B|end-C|end-R) Go back, and choose better.
+(if sandman:last=end-A|end-B|end-C|end-R) You did this properly once, Death says.
+(if sandman:last=end-A|end-B|end-C|end-R) This isn't that. Go back.
+In Lucienne's library, a locked door shivers.
+The story goes back to HMS Belfast, where the key could still be lent.
+
+## 21.1 The friars' table
+In the labyrinth, a towering old woman in a torn wedding dress comes with her women.
+(if BEAST_LIVES) They lift Hunter's body from the mud.
+(unless BEAST_LIVES) They lift Hunter's body from under the dead Beast.
+Serpentine carries her away, and the spear with her.
+Aurie wakes in a narrow bed, in a grey robe.
+(if LATE) Her whole body aches from the labyrinth.
+(unless LATE) Her finger is splinted. Her ear is stitched.
+Door sits by the bed in a robe far too big, reading Mansfield Park.
+The marquis is wheeled in, like a swashbuckler.
+Hunter? Aurie asks.
+There was no body, says the abbot.
+(if BEAST_LIVES) Only her blood, and the tracks of the Beast.
+(unless BEAST_LIVES) Only the Beast, dead in the water.
+(if WARRIOR) But you are the Warrior, he adds. Word travels.
+(if LATE) In the dark hall, Door told her all of it.
+(if LATE) The angel had her family killed. Croup and Vandemar were its hands.
+(if LATE) Door tricked it with Hammersmith's copy, and opened the door onto nowhere.
+Where's the angel? Aurie asks the marquis.
+(if CV_LOOSE) Locked in its hall for good, he says. Alone.
+(unless CV_LOOSE) Halfway across space and time, he says. Still falling.
+
+## 21.2 Nightingale Lane
+(if KEY_RETURNED) She has said she is staying. Door sends her to be honoured all the same.
+Brother Fuliginous leads her down from the bell tower, to a ghost station.
+Nightingale Lane. Door said to wait here.
+She said it with something in her eye.
+The marquis never said goodbye.
+Old Bailey comes stumping down the stairs, puffing.
+(if OLD_BAILEY_FRIEND) He waves her own handkerchief on a stick. Me little flag!
+He gives her a black feather, bound with red thread.
+(if sandman:MATTHEW_RAVEN) It came off a talking bird, he says.
+(if sandman:MATTHEW_RAVEN) One who works for a lady who dreams.
+
+## 21.3 The island of Westminster
+In an underpass on the way, a dozen pale women watch from the shadows.
+Lamia blows her a kiss. Then they are gone.
+Dawn, on a frosted hill above a wide, clean river.
+Two smaller rivers run into it. There is no city at all.
+London, three thousand years ago.
+Door wears new brocade under the old leather jacket.
+There's sorting out to do, she says. And only me to do it.
+My sister may still be alive. Somewhere.
+Please don't go, says Door.
+(if DOOR_PROMISE) I promised to get you home. I keep my promises.
+(if KEY_RETURNED) You said you'd stay. Did you mean it?
+[TALK door] Please don't go. I mean, I know you have to. But please don't.
+ > 21.3.A: I have to go home. -> 22.1
+    Aurie gives her the key.
+    Door turns the key in the air: just walk, and don't look back.
+    Aurie looks back. Door's cheeks are wet.
+    Then the world goes dark.
+ > 21.3.B: I'll stay. -> 23.3
+    Door throws her arms round her, and holds on.
+ > 21.3.B2: I said I'm staying. I meant it. -> 23.3
+    Door throws her arms round her, and holds on.
+ > 21.3.C: Take the key and turn it yourself. -> 22.1
+    Then go, says Door, and turns away.
+    Aurie turns the key in the air herself.
+    The world goes dark. She does not look back.
+
+## 22.1 London Above
+Trafalgar Square, on a warm October morning.
+Mummy, a sticky child wails, this woman is bothering me.
+The mother glares straight at Aurie. She can see her.
+Everyone can see her.
+Aurie grins, and runs straight through the pigeons.
+They burst up round her into the sun.
+The cash machine gives her money.
+A taxi stops the moment she waves.
+She asks the driver what he thinks of everything. He tells her.
+
+## 22.2 A rat on the bins
+On the Tube, a pale girl in black. For one moment, Lamia.
+The girl looks back, puzzled. Just a girl.
+Behind Newton Mansions, a brown rat sits on the bins.
+It cleans its whiskers as if it owns the world.
+Across the road, the Buchanans watch from her old window.
+ > 22.2.A: Talk to the rat. -> 22.3
+    Good evening, she says. I'm a friend of the Lord Rat-speaker.
+    The rat considers her. Then it nods, and goes.
+ > 22.2.B: Walk on. -> 22.3
+    She walks on. The rat watches her go.
+
+## 22.3 Not a bad life
+Friday night in the pub, with the crowd from work.
+The new girl from Computer Services laughs at all her jokes.
+Aurie sees the rest of her life, laid out like a road.
+A wedding, two children, a house in Croydon.
+It isn't a bad life. She walks out of the pub.
+Gary finds her outside, in the rain.
+On the bench where she once slept, she tells him everything.
+London Below, the rats, the angel, the Beast.
+Gary listens to all of it, and believes none of it.
+On Windmill Street, she finds the black feather in her pocket.
+Rubbish, she tells herself.
+ > 22.3.A: Drop the feather in the gutter. -> 22.4
+    It lies in the gutter, in the rain.
+ > 22.3.B: Keep it. -> 22.4
+    She puts it back in her pocket.
+
+## 22.4 The wall
+Gary flags down a taxi for her.
+This is reality, he says. Get used to it.
+[TALK gary] So. London Below. Rat-speakers. An angel. You do know how that sounds, right? Get in the taxi, Aurie.
+ > 22.4.A: Cut a door in the brick with Hunter's knife. One across, two down. -> 23.4
+    She gets out at the next corner, and walks back.
+    (unless KEPT_FEATHER) The feather is gone from the gutter.
+    An old woman sleeps in a doorway, an umbrella tied to her wrist.
+    (if UMBRELLA_GIVEN) Faded Tube lines still show on it. Her own umbrella, once.
+    Aurie tucks a ten-pound note into her hand.
+    Off Brewer Street, she sets Hunter's knife to the bricks.
+    If this is all there is, she whispers, I don't want to be sane.
+    One line across. Two lines down.
+    She hammers on the bricks, calling for Door.
+ > 22.4.B: Take the next taxi home. -> 23.4
+    She stays in the taxi, and lets it take her home.
+
+## 23.1 Ending A · Are you coming?
+The scratches deepen into a doorway, onto darkness.
+The marquis stands in it, arms folded. He yawns.
+Well, he says. Are you coming?
+(if KEPT_FEATHER) She touches the feather in her pocket.
+They walk through together.
+Behind them, the wall is only a wall. Not even a doorway.
+
+## 23.2 Ending A · The opener
+The bricks swing open from the other side.
+Door stands in the gap, chin up. The marquis lurks behind her.
+Well, says Door. Are you coming?
+(if KEPT_FEATHER) She touches the feather in her pocket.
+Aurie takes her hand.
+Behind them, the wall is only a wall. Not even a doorway.
+
+## 23.3 Ending B · Lady of the Underside
+She never goes up. At the next Floating Market, she stands at Door's side.
+Two baronies shake hands across a trestle.
+(if OLD_BAILEY_FRIEND) Old Bailey waves his little flag at her across the market.
+(if ANA_HEARD) At the edge of the crowd, a rat-speaker girl who might be Anaesthesia.
+(if HUNTER_FORGIVEN) Hunter's name, carved on the giants' gate.
+Lady Aurie of Maybury, they call her down here. She is home.
+
+## 23.4 Ending C · Get used to it
+(if CUT_DOOR) Nothing opens. Dawn comes up grey on the pavement.
+Saturday. The cases are unpacked at last, and she has help.
+The girl from Computer Services hangs a picture.
+(if KNIFE) The knife lives in a drawer now.
+It is not a bad life, says Lucienne. It is just not hers.
+
+## 23.5 Neverwhere · credits
+Aurie wakes in the reading chair. In her hand, a silver key on a thread.
+(if HUNTER_FORGIVEN) You forgave the one who sold you, Lucienne says.
+(if HUNTER_FORGIVEN) That was very like you, my lady.
+Lucienne shelves the book beside the Sandman.
+There is room on the shelf for two more.
+(if sandman:last=end-A|end-B|end-C|end-R) Daniel is waiting by the shelf. He wants to hear all of it.
+[CARD] Neverwhere · for Aurie · Charmaine Lim
+
+## 20.8 Key, door and opener
+Openers make doors, the angel says. This one is my prison.
+The key was hidden below, with the Black Friars.
+It needs three things. Key, door, and opener.
+Lord Portico laughed at it. So it had them all killed.
+Then, mildly, to Door: not all of you, of course.
+Vandemar speaks in Portico's voice: Door, child, fear Islington.
+Her father's real last words. The journal was a fake.
+The message that led her here was a lie.
+Where does the door go? Home, says the angel.
+Not hymns and halos. It has plans of its own.
+Hurt her more, it says.
+Vandemar slides a blade under Aurie's ear, and cuts.
+(if BARGAIN_DOOR) You asked nothing for yourself, it says. Your pain is your gift to Door.
+(unless BARGAIN_DOOR) Tell her to open it, it says. Then this can stop.
+[TALK islington] Tell her to open it, Aurie Mayhew. And I keep my word: your life back. Every bit of it.
+ > 20.8.A: Don't do it, Door. We don't matter. -> 20.4
+    The marquis, on his knees: actually, I matter very much.
+ > 20.8.B: Door, please. Do it. -> 20.4
+    Door looks at Aurie as if she has been struck.
+ > 20.8.C: You sank a city and called it unfortunate. -> 20.4
+    The angel's smile does not move. Vandemar's blade does.
+
+## 21.4 The key to all reality
+My debt to your father is paid, the marquis tells Door.
+And now you owe me a favour.
+Can I go home now? Aurie asks.
+We can't send you home, says the marquis. This is your home.
+(if NO_COPY) The friars took the real key back from the angel's hall.
+(unless NO_COPY) Door slipped the real key into your pocket at the market, he says.
+(unless NO_COPY) You carried it past Croup and Vandemar, and never knew.
+The abbot holds up the key. You are all very stupid people.
+It is the key to all reality.
+You are its master, until you give it back.
+[TALK abbot] You are all very stupid people. You are the master of the key, until you give it back. It can take you home. Well?
+ > 21.4.A: When could we do this? -> 21.2
+    Tonight, says the abbot. Brother Fuliginous will take you.
+ > 21.4.B: Not yet. What happens to London Below? -> 21.2
+    Door looks up from her book, and says nothing yet.
+ > 21.4.C: Take it back. I'm staying. -> 21.2
+    Door shuts her book, and looks at Aurie for a long time.
+
+## 21.5 Lady Aurie of Maybury
+The earl's train stops for her, to a ragged fanfare.
+The earl peers down at her. Thought you'd be taller.
+(if WARRIOR) The Warrior, Tooley whispers. Killed the Beast.
+(unless WARRIOR) The one who was with the Hunter, Tooley whispers.
+(if KNIFE) Kneel, says the earl. She hands him Hunter's knife.
+(unless KNIFE) Kneel, says the earl. Tooley lends him a jester's bauble.
+Arise, Lady Aurie of Maybury.
+The freedom of the Underside is yours.
+At a gloaming terminus, the Lord Rat-speaker waits with her bag.
+Her wallet is still in it. Every penny.
+No hard feelings about Anaesthesia, he says. The rats are your friends.
+ > 21.5.A: Walk off without a word. -> 21.3
+    She takes the bag, and walks off without a word.
+ > 21.5.B: Did she ever come back? -> 21.3
+    Sometimes they do, he says.
+ > 21.5.C: Thank you. -> 21.3
+    He bows, very low, fingertips together.
+
+## 22.5 Junior partner
+Monday. At the office, Mr Figgis says good morning as if she never left.
+Good holiday in Majorca? asks Gary.
+Her name on a new door: A. MAYHEW, JUNIOR PARTNER.
+Her little Eeyore is waiting in her new desk drawer.
+At her old flat, a young couple open the door. The Buchanans.
+At the letting agents', she does not raise her voice once.
+She leaves with a penthouse, and compensation.
+The penthouse. Floor-to-ceiling windows, and packing cases she never unpacks.
+She stands at the window for hours, looking down at London.
+(if KNIFE) Hunter's knife lies on the mantelpiece.
+Jessica comes, with the ring in her hand.
+She barely remembers the quarrel.
+Perhaps you'd like to give it back to me one day, she says.
+ > 22.5.A: You keep it. I'm sorry. I've just changed. -> 22.2
+    Jessica closes her hand on the ring, and goes.
+ > 22.5.B: Take the ring. -> 22.2
+    The ring sits on her finger, cold.

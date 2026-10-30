@@ -209,368 +209,164 @@
       "ready": true
     },
     "18.1": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-18.1-gate",
-        "narration \"A Cyclopean gate of rough stone, its doo\"",
-        "picture nw-18.1-token",
-        "narration \"Without the angel's token you'd never fi\""
-      ]
+      "ready": true
     },
     "18.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-18.2-alone",
-        "narration \"Alone, she hears a distant shout echo th\""
+        "picture nw-18.2-alone"
       ]
     },
     "18.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-18.3-marsh",
-        "narration \"The Fleet Marsh: knee-deep stink, huge m\"",
-        "picture nw-18.3-token",
-        "narration \"The marquis treads on a rib cage; the to\""
+        "picture nw-18.3-away"
       ]
     },
     "18.4": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-18.4-mirror-door",
-        "narration \"Croup and Vandemar march Door through th\""
-      ]
+      "ready": true
     },
     "19.1": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "video nw-19.1-beast-v",
-        "narration \"By flare light it comes so slowly she th\"",
-        "picture nw-19.1-spear-pov",
-        "narration \"Broken, Hunter asks if she has ever used\"",
-        "video nw-19.1-strike-v",
-        "narration \"She drives the spear under and up; the B\"",
-        "picture nw-19.1-wounded",
-        "narration \"The Beast thunders off, wounded.\""
-      ]
+      "ready": true
     },
     "19.2": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "video nw-19.2-charge-v",
-        "narration \"The throw glances off. The charge, the d\"",
-        "narration \"Her sister is waiting, in black, a silve\"",
-        "narration \"Hunter told her: hold it at the blunt en\""
-      ]
+      "ready": true
     },
     "19.3": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-19.3-carcass",
-        "narration \"Aurie shoulders the dead Beast half off \"",
-        "picture nw-19.3-hunter",
-        "narration \"Blind now, she laughs: the greatest hunt\"",
-        "narration \"Blind now, she laughs: it got away from \"",
-        "picture nw-19.3-knife",
-        "narration \"Take the knife. She's yours.\"",
-        "narration \"Clean her blood off it. A hunter looks a\""
-      ]
+      "ready": true
     },
     "19.4": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-19.3-hunter",
-        "narration \"Hunter's fingers, suddenly small, lie co\""
-      ]
+      "ready": true
     },
     "19.5": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-19.5-blood",
-        "narration \"Touch the Beast's blood to your eyes and\"",
-        "picture nw-19.5-spear",
-        "narration \"Its blood is on the spear point. Touch i\"",
-        "picture nw-19.5-run",
-        "narration \"It tastes like an ocean. The marquis clo\"",
-        "picture nw-19.5-slow",
-        "narration \"They find the way the slow way.\""
+        "picture nw-19.5-no"
       ]
     },
     "20.1": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-20.1-approach",
-        "narration \"Alone, through high oak doors with a boi\""
-      ]
+      "ready": true
     },
     "20.2": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-20.2-alone",
-        "narration \"A dark, silent hall. Door alone, one wri\""
-      ]
+      "ready": true
     },
     "20.3": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-20.3-chained",
-        "narration \"Door chained spread-eagled, a bruise on \"",
-        "picture nw-20.3-finger",
-        "narration \"Croup's fist; then Vandemar bends back A\"",
-        "picture nw-20.3-atlantis",
-        "narration \"Lucifer was an idiot, it says. Atlantis \"",
-        "video nw-20.3-scream-v",
-        "narration \"They deserved it, she screams, and for o\"",
-        "narration \"Key, door and opener, the angel explains\"",
-        "picture nw-20.3-blade",
-        "narration \"Vandemar recites Portico's real words in\"",
-        "narration \"You asked nothing for yourself, it says.\"",
-        "narration \"The marquis, on his knees: actually, I m\"",
-        "talking loop islington-20.3"
-      ]
+      "ready": true
     },
     "20.4": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-20.4-keyhole",
-        "narration \"Door: stop them, I'll open it. Her palm \"",
-        "narration \"Jam tomorrow.\"",
-        "narration \"Croup and Vandemar look at the angel, th\""
-      ]
+      "ready": true
     },
     "20.5": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "video nw-20.5-door-v",
-        "narration \"The door opens on churning orange and pu\"",
-        "picture nw-20.5-fall",
-        "narration \"It was Hammersmith's copy; she opened a \"",
-        "picture nw-20.5-croup",
-        "narration \"Croup climbs Vandemar's back, boasting t\"",
-        "narration \"Somewhere a long way down, two gentlemen\"",
-        "picture nw-20.5-dark",
-        "narration \"Darkness. Door frees them; Aurie holds h\""
+        "video nw-20.5-tear"
       ]
     },
     "20.6": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-20.6-gold",
-        "narration \"The real key opens on quiet gold light. \"",
-        "picture nw-20.6-shut",
-        "narration \"She slams the true door on the struggle.\"",
-        "picture nw-20.6-alone",
-        "narration \"Unpaid, Croup and Vandemar spit at the a\""
+        "video nw-20.6-shut"
       ]
     },
     "20.7": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "video nw-20.7-light-v",
-        "narration \"Behind her, Vandemar draws his knife: ki\"",
-        "narration \"Her sister is waiting, in black, a silve\"",
-        "narration \"In Lucienne's library a locked door shiv\""
-      ]
+      "ready": true
     },
     "21.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-21.1-serpentine",
-        "narration \"In the labyrinth, a towering woman in wh\"",
-        "picture nw-21.1-robe",
-        "narration \"Aurie wakes in a grey robe, finger splin\"",
-        "narration \"Aurie wakes in a grey robe. Door in a ro\"",
-        "narration \"You are the Warrior, the abbot says.\"",
-        "picture nw-21.1-key",
-        "narration \"She slipped the real key into Aurie's po\"",
-        "narration \"The friars took the real key back from t\"",
-        "talking loop abbot-21.1"
+        "talking loop marquis-21.1"
       ]
     },
     "21.2": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "narration \"She has said she is staying; Door sends \"",
-        "picture nw-21.2-flag",
-        "narration \"A ghost station reached from the friars'\"",
-        "narration \"The feather, Old Bailey says, came off a\"",
-        "picture nw-21.2-feather",
-        "picture nw-21.2-knighted",
-        "narration \"The earl's train, a ragged fanfare: thou\"",
-        "narration \"The earl's train. Tooley: the one who wa\"",
-        "narration \"The earl's train. Knighted with Tooley's\"",
-        "picture nw-21.2-unpaid",
-        "narration \"Somewhere below, two gentlemen in black \"",
-        "picture nw-21.2-ratspeaker",
-        "narration \"At a gloaming terminus the Lord Rat-spea\"",
-        "picture nw-21.2-velvets",
-        "narration \"In an underpass the Velvets watch from t\"",
-        "narration \"Sometimes they do.\""
-      ]
+      "ready": true
     },
     "21.3": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-21.3-hill",
-        "narration \"A frosted hill at dawn above a wide clea\"",
-        "narration \"I promised to get you home, she says. I \"",
-        "video nw-21.3-key-v",
-        "narration \"She turns the key in the air: just walk,\"",
-        "narration \"Then go.\""
-      ]
+      "ready": true
     },
     "22.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "video nw-22.1-pigeons-v",
-        "narration \"Trafalgar Square, an October morning: a \"",
-        "picture nw-22.1-penthouse",
-        "narration \"The cash machine works; a taxi stops; A.\"",
-        "narration \"Hunter's knife on the mantelpiece.\"",
-        "picture nw-22.1-jessica",
-        "narration \"Jessica, with the ring: perhaps one day \""
+        "picture nw-22.1-cash",
+        "picture nw-22.1-driver"
       ]
     },
     "22.2": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-22.2-rat",
-        "narration \"A brown rat on the bins behind Newton Ma\""
-      ]
+      "ready": true
     },
     "22.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-22.3-feather",
-        "narration \"A Friday night out with the new girl fro\"",
-        "picture nw-22.4-cafe",
-        "narration \"A Friday in the pub, then Gary finds her\"",
-        "narration \"On Windmill Street, the black feather in\""
+        "picture nw-22.3-future"
       ]
     },
     "22.4": {
-      "ready": false,
-      "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-22.4-taxi",
-        "narration \"Gary flags down a taxi for her: this is \"",
-        "narration \"She gets out at the next corner, and wal\"",
-        "narration \"When she walks back, the feather is gone\"",
-        "picture nw-22.4-doorway",
-        "narration \"Ten pounds to an old woman asleep in a d\"",
-        "picture nw-22.4-wall",
-        "narration \"If this is all there is, she doesn't wan\"",
-        "narration \"She stays in the taxi, and lets it take \"",
-        "talking loop gary-22.4"
-      ]
+      "ready": true
     },
     "23.1": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-23.1-marquis",
-        "narration \"The outline becomes a hole in the wall. \"",
-        "narration \"She touches the feather in her pocket, a\"",
-        "video nw-23.1-through-v",
-        "narration \"They walk through, leaving not even the \""
+        "video nw-23.2-open",
+        "video nw-23.1-hole"
       ]
     },
     "23.2": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-23.2-door",
-        "narration \"The bricks swing open from the other sid\"",
-        "narration \"She touches the feather in her pocket, a\"",
-        "video nw-23.2-through-v",
-        "narration \"They walk through, leaving not even the \""
+        "video nw-23.2-open"
       ]
     },
     "23.3": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "video nw-23.3-market-v",
-        "narration \"She never goes up. The next Floating Mar\"",
-        "narration \"Old Bailey waves his little flag at her \"",
-        "picture nw-23.3-girl",
-        "narration \"At the edge of the crowd, a rat-speaker \"",
-        "picture nw-23.3-gate",
-        "narration \"Hunter's name, carved on the giants' gat\""
+        "video nw-23.3-market-v"
       ]
     },
     "23.4": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
         "picture nw-23.4-dawn",
-        "narration \"Nothing opens. Dawn on the pavement.\"",
-        "video nw-23.4-penthouse-v",
-        "narration \"The penthouse; the cases unpacked at las\"",
-        "narration \"The knife in a drawer.\"",
-        "picture nw-23.4-library",
-        "narration \"Lucienne: it is not a bad life. It is ju\""
+        "video nw-23.4-penthouse-v"
       ]
     },
     "23.5": {
+      "ready": true
+    },
+    "20.8": {
+      "ready": true
+    },
+    "21.4": {
       "ready": false,
       "missing": [
-        "no music assigned",
-        "no ambience assigned",
-        "picture nw-23.5-library",
-        "narration \"Aurie wakes in the reading chair. In her\"",
-        "picture nw-23.5-shelf",
-        "narration \"Lucienne shelves the book beside the San\"",
-        "narration \"You forgave the one who sold you, Lucien\"",
-        "narration \"Daniel is waiting by the shelf. He wants\""
+        "picture nw-21.4-key"
+      ]
+    },
+    "21.5": {
+      "ready": true
+    },
+    "22.5": {
+      "ready": true
+    },
+    "20.10": {
+      "ready": true
+    },
+    "20.9": {
+      "ready": false,
+      "missing": [
+        "video nw-20.5-slam"
+      ]
+    },
+    "21.6": {
+      "ready": false,
+      "missing": [
+        "video nw-21.1-lift"
+      ]
+    },
+    "22.6": {
+      "ready": false,
+      "missing": [
+        "video nw-22.4-cut-v"
       ]
     }
   }
