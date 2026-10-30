@@ -13,6 +13,8 @@ let total = 0;
 
 /** The in-memory copy of a media file when it has arrived, otherwise the file's own address. */
 export const cachedUrl = (url: string) => cache.get(url)?.blob ?? url;
+/** Whether a file is already in memory (so it can show at once, with no network wait). */
+export const inMemory = (url: string) => cache.has(url);
 
 const store = () => (typeof caches !== "undefined" ? caches.open(STORE).catch(() => null) : Promise.resolve(null));
 
@@ -25,6 +27,12 @@ async function getFile(url: string): Promise<Blob> {
   if (!r.ok) throw new Error(String(r.status));
   if (s) await s.put(url, r.clone()).catch(() => undefined); // storage full or private mode: just play it
   return r.blob();
+}
+
+/** A sound file (a narrator line, music, ambience) as a fresh object URL, from the phone's saved copy when it has
+ *  one. Audio is not kept in memory: the caller revokes the URL when the sound is over. Rejects when it cannot be had. */
+export async function audioUrl(url: string): Promise<string> {
+  return URL.createObjectURL(await getFile(url));
 }
 
 function fetchOne(url: string): Promise<void> {
@@ -43,15 +51,19 @@ function fetchOne(url: string): Promise<void> {
   return p;
 }
 
-/** Downloads these files (nearest first, a few at a time); calls onProgress as each one lands. */
-export async function warm(urls: string[], onProgress?: (done: number, all: number) => void, parallel = 3): Promise<void> {
+/** Progress as each file lands: how many are in, how many there are, and which file it was (so a loading page can
+ *  count pictures and voices apart). */
+export type Progress = (done: number, all: number, url: string) => void;
+
+/** Downloads these files into memory (nearest first, a few at a time); calls onProgress as each one lands. */
+export async function warm(urls: string[], onProgress?: Progress, parallel = 3): Promise<void> {
   const list = [...new Set(urls)];
   let next = 0, done = 0;
-  onProgress?.(0, list.length);
   const worker = async () => {
     while (next < list.length) {
-      await fetchOne(list[next++]);
-      onProgress?.(++done, list.length);
+      const u = list[next++];
+      await fetchOne(u);
+      onProgress?.(++done, list.length, u);
     }
   };
   await Promise.all(Array.from({ length: Math.min(parallel, list.length) }, worker));
@@ -66,13 +78,13 @@ export async function warm(urls: string[], onProgress?: (done: number, all: numb
   }
 }
 
-/** Saves every listed file on the phone, in order, one or two at a time, skipping what is saved already;
- *  then drops saved files the book no longer uses (an older version of a picture). Reports how far it got. */
-export async function saveBook(urls: string[], onProgress?: (done: number, all: number) => void, parallel = 2): Promise<void> {
+/** Saves these files on the phone, in order, a few at a time, skipping what is saved already (or being fetched).
+ *  Without Cache Storage (private mode) each file is still fetched once, which primes the browser's own cache.
+ *  Never throws: a file that fails streams when its moment comes. Returns the addresses that were already saved. */
+export async function saveFiles(urls: string[], onProgress?: Progress, parallel = 2): Promise<Set<string>> {
   const s = await store();
-  if (!s) return;
   const list = [...new Set(urls)];
-  const saved = new Set((await s.keys().catch(() => [])).map((r) => r.url));
+  const saved = new Set(s ? (await s.keys().catch(() => [])).map((r) => r.url) : []);
   const abs = (u: string) => new URL(u, location.href).href;
   let next = 0, done = 0;
   const worker = async () => {
@@ -82,14 +94,24 @@ export async function saveBook(urls: string[], onProgress?: (done: number, all: 
       else if (!saved.has(abs(u)) && !cache.has(u)) {
         try {
           const r = await fetch(u);
-          if (r.ok) await s.put(u, r);
+          if (r.ok && s) await s.put(u, r);
         } catch { /* offline or storage full: it streams when its beat comes */ }
       }
-      onProgress?.(++done, list.length);
+      onProgress?.(++done, list.length, u);
     }
   };
-  onProgress?.(0, list.length);
   await Promise.all(Array.from({ length: Math.min(parallel, list.length) }, worker));
+  return saved;
+}
+
+/** Saves every listed file on the phone (what lies ahead of her first), then drops saved files the book no longer
+ *  uses (an older version of a picture). Reports how far it got. */
+export async function saveBook(urls: string[], onProgress?: (done: number, all: number) => void, parallel = 2): Promise<void> {
+  const s = await store();
+  if (!s) return;
+  const list = [...new Set(urls)];
+  const saved = await saveFiles(list, onProgress, parallel);
+  const abs = (u: string) => new URL(u, location.href).href;
   const wanted = new Set(list.map(abs));
   for (const k of saved) if (!wanted.has(k)) await s.delete(k).catch(() => undefined);
 }

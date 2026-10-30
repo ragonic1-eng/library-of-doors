@@ -16,7 +16,7 @@ import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
 import { HoldPad, SwipePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
-import { cachedUrl, saveBook, scenesAhead, warm } from "@/lib/story/preload";
+import { audioUrl, cachedUrl, inMemory, saveBook, saveFiles, scenesAhead, warm } from "@/lib/story/preload";
 
 // film: narrated beats are playing. talk: a live conversation. choose: a pure decision. end: part over.
 type Phase = "film" | "talk" | "choose" | "end";
@@ -34,7 +34,15 @@ interface Layer {
   still: boolean;
   shot?: string; // the still's id (Matthew's feathers are keyed by it)
   poster?: string; // a clip's first frame, shown at once while the video loads
+  cold: boolean; // nothing of it is in memory yet (no picture, no poster): the story waits a moment for it, with a soft ring
 }
+
+/** What the loading page counts, in her words. */
+type LoadKind = "pictures" | "clips" | "voices" | "music";
+const LOAD_KINDS: LoadKind[] = ["pictures", "clips", "voices", "music"];
+type Tally = Record<LoadKind, number>;
+const zeroTally = (): Tally => ({ pictures: 0, clips: 0, voices: 0, music: 0 });
+const kindOf = (url: string): LoadKind => (/\.mp4(\?|$)/.test(url) ? "clips" : /\/audio\/lines\//.test(url) ? "voices" : /\/audio\/(music|ambience)\//.test(url) ? "music" : "pictures");
 
 /** Where a point of a still (0..1 of its width and height) sits on the stage: stills fill it like object-fit: cover,
  *  object-position center 40%, inside the hand-held frame that overhangs the screen by 2.5% on every side. */
@@ -49,7 +57,9 @@ interface Segment {
   text: string;
 }
 
-type MenuView = "main" | "journal" | "lines" | "chapters" | "settings" | "sync" | "confirm-restart" | "dev";
+type MenuView = "main" | "journal" | "lines" | "chapters" | "settings" | "sync" | "confirm" | "dev";
+/** A question before something that cannot be undone (start over, restart a chapter, go back to one). */
+interface Confirm { title: string; text: string; yes: string; onYes: () => void }
 
 // Clips are served from Vercel Blob in production and from /public locally.
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
@@ -63,7 +73,9 @@ const DUCK_VOLUME = 0.14; // bed level while someone speaks
 const FADE_MS = 2500;
 const CARD_MS = 2600; // a silent time/place card
 const CREDIT_MS = 4600; // a closing credit lingers longer
-const LOAD_WAIT_MS = 25_000; // longest the loading page holds the story back on a very slow connection
+const LOAD_WAIT_MS = 240_000; // the loading page holds the story back this long at most (a whole chapter on a slow connection); then it says so and offers to start
+const LOAD_SLOW_MS = 20_000; // after this the loading page says Lucienne is still gathering, so a long wait never looks stuck
+const PIC_WAIT_MS = 8000; // longest a narrated line waits for a picture that is not on the phone yet (a soft ring shows meanwhile)
 const BEAT_GAP_MS = 250; // breath between narrated lines
 const HOLD_MS = 2000; // longest a clip keeps playing after its line before the next picture cuts in
 const NPC_TEXT_WAIT_MS = 6000; // longest a character's line waits for its voice before it is shown anyway
@@ -89,6 +101,20 @@ function remoteAudio(url?: string): HTMLAudioElement {
   a.crossOrigin = "anonymous";
   if (url) a.src = url;
   return a;
+}
+const blobs = new WeakMap<HTMLMediaElement, string>();
+/** Give a bed (music, ambience) its source: the phone's saved copy when it has one, else the file itself, streamed. */
+async function fromPhone(a: HTMLMediaElement, url: string) {
+  try {
+    const b = await audioUrl(url);
+    blobs.set(a, b);
+    a.src = b;
+  } catch { a.src = url; }
+}
+function releaseAudio(a: HTMLMediaElement) {
+  a.src = "";
+  const b = blobs.get(a);
+  if (b) { URL.revokeObjectURL(b); blobs.delete(a); }
 }
 /** Route an element through its own gain in the mixer (once). Without the CORS flag the mixer would hear silence. */
 function attach(ctx: AudioContext | null, a: HTMLMediaElement) {
@@ -215,9 +241,27 @@ export default function Player({ book }: { book: Book }) {
   const vp = useViewport();
   const fs = useFullscreen();
   const [started, setStarted] = useState(false);
-  const [loading, setLoading] = useState<{ done: number; all: number } | null>(null); // the opening pictures, before the story starts
+  // The loading page before the story starts: the whole chapter ahead of her, counted by kind, and whether it is slow.
+  const [loading, setLoading] = useState<{ done: Tally; all: Tally; slow: boolean; limit: boolean } | null>(null);
+  const gateOpened = useRef(false);
   const [savedBook, setSavedBook] = useState<{ done: number; all: number } | null>(null); // the whole book saved on the phone
   const savingBook = useRef(false);
+  const chaptersFetched = useRef(new Set<string>()); // chapters already asked for ahead of time
+  // A picture not on the phone yet: a soft ring while it arrives, never a black frame.
+  const [waitingPic, setWaitingPic] = useState<string | null>(null);
+  const picReady = useRef<{ keys: Set<string>; waiters: Map<string, (() => void)[]> }>({ keys: new Set(), waiters: new Map() });
+  // Quiet notices about things that did not arrive (a voice, a picture): said once, softly, and the story carries on.
+  const [note, setNote] = useState<string | null>(null);
+  const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const softNote = (text: string) => {
+    setNote(text);
+    if (noteTimer.current) clearTimeout(noteTimer.current);
+    noteTimer.current = setTimeout(() => setNote(null), 5000);
+  };
+  // She may carry on with the phone upright (letterboxed) instead of turning it.
+  const [upright, setUpright] = useState(false);
+  const [confirmBox, setConfirmBox] = useState<Confirm | null>(null);
+  const [gateConfirm, setGateConfirm] = useState(false); // "Start from the beginning" on the start screen asks first
   const [profile, setProfile] = useState<Profile | null>(null);
   const [sceneId, setSceneId] = useState(book.start);
   const [phase, setPhase] = useState<Phase>("film");
@@ -383,20 +427,41 @@ export default function Player({ book }: { book: Book }) {
   const stillUrl = (still: string) => media(`${book.id}/stills/${still}.jpg`);
   const posterUrl = (clip: string) => media(`${book.id}/posters/${clip}.jpg`);
   /** Every picture of these scenes (narrated beats and every choice's aftermath), each clip's poster before the clip. */
+  const beatsOf = (scenes: Scene[]) => scenes.flatMap((sc) => [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]);
   const mediaOf = (scenes: Scene[]) =>
-    scenes.flatMap((sc) => [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])])
-      .flatMap((b) => (b.clip ? [posterUrl(b.clip), clipUrl(b.clip)] : b.still ? [stillUrl(b.still)] : []));
+    beatsOf(scenes).flatMap((b) => (b.clip ? [posterUrl(b.clip), clipUrl(b.clip)] : b.still ? [stillUrl(b.still)] : []));
+  /** Every sound of these scenes: each narrated line, the music and the ambience beds they name. */
+  const soundsOf = (scenes: Scene[]) => [
+    ...beatsOf(scenes).filter((b) => b.text).map((b) => lineUrl(b.text!)),
+    ...scenes.filter((sc) => sc.music && sc.music !== "none").map((sc) => assetUrl("music", sc.music!)),
+    ...[...scenes.map((sc) => sc.ambience), ...beatsOf(scenes).map((b) => b.ambience)].filter((a): a is string => !!a && a !== "none").map((a) => media(`${book.id}/audio/ambience/${a}.mp3`)),
+  ];
 
-  // Preloaded narrator lines, so each starts the instant its subtitle appears.
-  const lineCache = useRef(new Map<string, HTMLAudioElement>());
+  // Preloaded narrator lines (from the phone's saved copy when it has one), so each starts the instant its subtitle
+  // appears. `ready` resolves once the element has a source; `blob` is revoked when the line has been heard.
+  type LineEntry = { a: HTMLAudioElement; ready: Promise<void>; blob?: string };
+  const lineCache = useRef(new Map<string, LineEntry>());
+  const makeLine = (url: string): LineEntry => {
+    const a = remoteAudio();
+    a.preload = "auto";
+    const entry: LineEntry = { a, ready: Promise.resolve() };
+    // The saved copy, or the file itself after 8 s (a slow fetch must not hold the words back; the element streams it).
+    entry.ready = Promise.race([audioUrl(url).then((b) => { entry.blob = b; a.src = b; }), sleep(8000)])
+      .catch(() => undefined)
+      .then(() => { if (!a.src) a.src = url; });
+    lineCache.current.set(url, entry);
+    // Lines kept for branches never taken must not pile up.
+    if (lineCache.current.size > 120) {
+      const [oldest, old] = lineCache.current.entries().next().value!;
+      if (old.blob) URL.revokeObjectURL(old.blob);
+      lineCache.current.delete(oldest);
+    }
+    return entry;
+  };
   const preloadLines = (texts: string[]) => {
     for (const t of texts) {
       const url = lineUrl(t);
-      if (lineCache.current.has(url)) continue;
-      const a = remoteAudio();
-      a.preload = "auto";
-      a.src = url;
-      lineCache.current.set(url, a);
+      if (!lineCache.current.has(url)) makeLine(url);
     }
   };
 
@@ -414,13 +479,14 @@ export default function Player({ book }: { book: Book }) {
    *  or missing) and resolves when the line has been fully heard, or read at reading speed if there is no audio. */
   const playLine = (text: string, onStart: () => void) => new Promise<void>((resolve) => {
     const url = lineUrl(text);
-    const a = lineCache.current.get(url) ?? remoteAudio(url);
+    const entry = lineCache.current.get(url) ?? makeLine(url);
+    const a = entry.a;
     lineCache.current.delete(url);
     let finished = false, shown = false, silentMode = false;
     let readTimer: ReturnType<typeof setInterval> | undefined;
-    let showTimer: ReturnType<typeof setTimeout> | undefined;
     let unwatch = () => {};
     const show = () => { if (!shown && !finished) { shown = true; onStart(); } };
+    const showTimer = setTimeout(show, 2500); // a slow network must not hide the words for long
     const finish = () => {
       if (finished) return;
       finished = true;
@@ -431,6 +497,7 @@ export default function Player({ book }: { book: Book }) {
       stoppers.current.delete(stop);
       playing.current.delete(a);
       a.pause();
+      if (entry.blob) URL.revokeObjectURL(entry.blob);
       unduck();
       resolve();
     };
@@ -452,14 +519,17 @@ export default function Player({ book }: { book: Book }) {
         if (remaining <= 0) finish();
       }, 250);
     };
-    a.onerror = silent;
-    a.currentTime = 0;
-    attach(mixer.current, a);
-    setLevel(a, volRef.current.voice);
-    playing.current.add(a);
-    unwatch = watchPlayback(a, () => pausedRef.current, silent);
-    a.play().catch(silent);
-    showTimer = setTimeout(show, 2500); // a slow network must not hide the words for long
+    // The file itself could not be played (missing, or the connection dropped): say so softly, once, and read along.
+    a.onerror = () => { if (!finished && !silentMode) softNote("The narrator's voice for this line did not arrive. Read along; the story carries on."); silent(); };
+    void entry.ready.then(() => {
+      if (finished) return;
+      a.currentTime = 0;
+      attach(mixer.current, a);
+      setLevel(a, volRef.current.voice);
+      playing.current.add(a);
+      unwatch = watchPlayback(a, () => pausedRef.current, silent);
+      a.play().catch(silent);
+    });
     // Healthy playback finishes only on ended; slow delivery and pauses have no deadline.
   });
 
@@ -587,26 +657,54 @@ export default function Player({ book }: { book: Book }) {
   });
   const layerSeq = useRef(0);
   const topLayer = useRef<Layer | null>(null);
-  const show = (b: Beat) => {
+  /** The picture of a beat goes up. Returns the new layer, or null when the picture was already on screen. */
+  const show = (b: Beat): Layer | null => {
     if (b.fx) setBeatFx(b.fx);
     if (b.ambience) setBeatAmb(b.ambience);
     const src = b.clip ? clipUrl(b.clip) : b.still ? stillUrl(b.still) : null;
-    if (!src || topLayer.current?.src === src) return; // nothing new, or already on screen: keep holding it
-    const layer: Layer = { url: cachedUrl(src), src, key: `${src}#${++layerSeq.current}`, still: !!b.still, shot: b.still, poster: b.clip ? cachedUrl(posterUrl(b.clip)) : undefined };
+    if (!src || topLayer.current?.src === src) return null; // nothing new, or already on screen: keep holding it
+    const poster = b.clip ? posterUrl(b.clip) : undefined;
+    const cold = !inMemory(src) && !(poster && inMemory(poster));
+    const layer: Layer = { url: cachedUrl(src), src, key: `${src}#${++layerSeq.current}`, still: !!b.still, shot: b.still, poster: poster && cachedUrl(poster), cold };
     topLayer.current = layer;
     clipDone.current.waiters.splice(0).forEach((w) => w());
     clipDone.current = { key: layer.key, done: layer.still, waiters: [] };
     setMissing(null);
     setLayers((ls) => [...ls.slice(-1), layer]);
+    // Not on the phone yet: after a moment, a soft ring says it is on its way (a picture that is quick never shows it).
+    if (cold) setTimeout(() => { if (topLayer.current?.key === layer.key && !picReady.current.keys.has(layer.key)) setWaitingPic(layer.key); }, 500);
+    return layer;
   };
-  const layerReady = (key: string) => setTimeout(() => setLayers((ls) => (ls[ls.length - 1]?.key === key ? ls.slice(-1) : ls)), 1000);
+  /** The picture has a frame on screen: the ring goes, and a line waiting for it may begin. */
+  const markPicReady = (key: string) => {
+    const r = picReady.current;
+    if (r.keys.has(key)) return;
+    r.keys.add(key);
+    if (r.keys.size > 40) r.keys.delete(r.keys.values().next().value!);
+    r.waiters.get(key)?.forEach((w) => w());
+    r.waiters.delete(key);
+    setWaitingPic((w) => (w === key ? null : w));
+  };
+  const waitPic = (key: string) => new Promise<void>((res) => {
+    const r = picReady.current;
+    if (r.keys.has(key)) return res();
+    r.waiters.set(key, [...(r.waiters.get(key) ?? []), res]);
+  });
+  const layerReady = (key: string) => {
+    markPicReady(key);
+    setTimeout(() => setLayers((ls) => (ls[ls.length - 1]?.key === key ? ls.slice(-1) : ls)), 1000);
+  };
   // A picture that fails to load (not made yet, or a network hiccup) never blanks the screen: the previous picture stays
   // up. Only when there is nothing earlier to hold does the scene-title placeholder appear.
-  const pictureFailed = (key: string) => setLayers((ls) => {
-    if (ls[ls.length - 1]?.key !== key) return ls;
-    if (ls.length > 1) { topLayer.current = ls[ls.length - 2]; return ls.slice(0, -1); }
-    setMissing(key); return ls;
-  });
+  const pictureFailed = (key: string) => {
+    markPicReady(key); // nothing more to wait for
+    softNote("One picture did not arrive. The story carries on.");
+    setLayers((ls) => {
+      if (ls[ls.length - 1]?.key !== key) return ls;
+      if (ls.length > 1) { topLayer.current = ls[ls.length - 2]; return ls.slice(0, -1); }
+      setMissing(key); return ls;
+    });
+  };
 
   // ---------- the timeline: beats played in order, words and voice together ----------
   const runRef = useRef(0); // bumping it cancels whatever timeline is running
@@ -637,13 +735,16 @@ export default function Player({ book }: { book: Book }) {
           if (b.text) logLine("Narrator", b.text);
           continue;
         }
-        show(b);
+        const layer = show(b);
         if (b.sfx) playSfx(b.sfx);
         if (b.haptic) feel(b.haptic);
         // A tap skips the rest of this beat.
         let skipRes!: () => void;
         const skipped = new Promise<void>((r) => (skipRes = r));
         skipRef.current = () => { skipRes(); stopAllVoices(); };
+        // A picture that is not on the phone yet: the words wait a moment for it (a soft ring shows), never over black.
+        if (layer?.cold) await Promise.race([waitPic(layer.key), sleep(PIC_WAIT_MS), skipped]);
+        if (token !== runRef.current) return false;
         if (b.card) {
           setCard({ text: b.card, credit: b.credit });
           await Promise.race([pausableSleep(b.credit ? CREDIT_MS : CARD_MS, () => pausedRef.current), skipped]);
@@ -690,6 +791,18 @@ export default function Player({ book }: { book: Book }) {
   const chapterOf = useCallback((id: string) => {
     for (let i = order.indexOf(id); i >= 0; i--) if (book.scenes[order[i]].episodeTitle) return order[i];
     return book.start;
+  }, [order, book]);
+  /** The scenes of a chapter from this scene to the chapter's end (story order), plus anything reachable in two steps
+   *  (a branch that leaves the strict order). From a chapter opening, this is the whole chapter. */
+  const chapterScenes = useCallback((from: string): Scene[] => {
+    const i = order.indexOf(from);
+    const out: Scene[] = [];
+    for (let j = Math.max(0, i); j < order.length; j++) {
+      if (j > i && book.scenes[order[j]].episodeTitle) break;
+      out.push(book.scenes[order[j]]);
+    }
+    for (const s of scenesAhead(book, from, 2)) if (!out.includes(s)) out.push(s);
+    return out;
   }, [order, book]);
 
   /** Remember what happened here, for "Story so far". */
@@ -810,6 +923,13 @@ export default function Player({ book }: { book: Book }) {
     // Pictures of the next few scenes load quietly in the background, two at a time, so a slow connection
     // has them ready before she gets there.
     void warm(mediaOf(scenesAhead(book, id, 3)), undefined, 2);
+    // Near the end of a chapter, the next one is saved on the phone (pictures and sounds), so its first page opens at once.
+    const coming = scenesAhead(book, id, 2).map((s) => s.id).find((n) => n !== id && book.scenes[n].episodeTitle && chapterOf(n) !== chapterOf(id));
+    if (coming && !chaptersFetched.current.has(coming)) {
+      chaptersFetched.current.add(coming);
+      const scs = chapterScenes(coming);
+      void saveFiles([...mediaOf(scs), ...soundsOf(scs)], undefined, 2);
+    }
     if (await runTimeline(sc.beats, token)) await afterFilm(sc, token);
   }
 
@@ -1159,16 +1279,20 @@ export default function Player({ book }: { book: Book }) {
     const next = wantedTrack === "none" ? null : wantedTrack ?? null;
     if (next === m.track) return;
     const old = m.a;
-    if (old) void fadeTo(old, 0).then(() => { old.pause(); old.src = ""; });
+    if (old) void fadeTo(old, 0).then(() => { old.pause(); releaseAudio(old); });
     m.track = next;
     m.a = null;
     if (!next) return;
-    const a = remoteAudio(assetUrl("music", next));
+    const a = remoteAudio();
     a.loop = true;
     a.volume = 0;
     attach(mixer.current, a);
-    a.play().then(() => void fadeTo(a, bedTarget())).catch(() => { /* missing track or blocked: silence */ });
     m.a = a;
+    // From the phone's saved copy when it has one (the loading page put it there), else streamed.
+    void fromPhone(a, assetUrl("music", next)).then(() => {
+      if (m.a !== a) return; // the scene moved on before the track arrived
+      a.play().then(() => void fadeTo(a, bedTarget())).catch(() => { /* missing track or blocked: silence */ });
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantedTrack, started]);
 
@@ -1180,16 +1304,19 @@ export default function Player({ book }: { book: Book }) {
     const next = wantedAmb === "none" ? null : wantedAmb;
     if (next === m.id) return;
     const old = m.a;
-    if (old) void fadeTo(old, 0, 1500).then(() => { old.pause(); old.src = ""; });
+    if (old) void fadeTo(old, 0, 1500).then(() => { old.pause(); releaseAudio(old); });
     m.id = next;
     m.a = null;
     if (!next) return;
-    const a = remoteAudio(media(`${book.id}/audio/ambience/${next}.mp3`));
+    const a = remoteAudio();
     a.loop = true;
     a.volume = 0;
     attach(mixer.current, a);
-    a.play().then(() => void fadeTo(a, ambTarget(), 2000)).catch(() => { /* missing bed or blocked: silence */ });
     m.a = a;
+    void fromPhone(a, media(`${book.id}/audio/ambience/${next}.mp3`)).then(() => {
+      if (m.a !== a) return;
+      a.play().then(() => void fadeTo(a, ambTarget(), 2000)).catch(() => { /* missing bed or blocked: silence */ });
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantedAmb, started]);
 
@@ -1227,7 +1354,7 @@ export default function Player({ book }: { book: Book }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, phase]);
   useEffect(() => {
-    if (started && vp.phonePortrait && !pausedRef.current && phase !== "end") openMenu();
+    if (started && vp.phonePortrait && !upright && !pausedRef.current && phase !== "end") openMenu();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vp.phonePortrait, started]);
 
@@ -1286,6 +1413,28 @@ export default function Player({ book }: { book: Book }) {
   const speakerName = scene.conversation ? scene.conversation.name ?? nameOf(scene.conversation.character) : "";
   const fx = beatFx ?? scene.fx;
   const chapters = useMemo(() => order.filter((id) => book.scenes[id].episodeTitle), [order, book]);
+  // Where she is: this chapter's scenes in story order, and which of them is playing ("scene 3 of 7").
+  const chapterId = chapterOf(sceneId);
+  const chapterList = useMemo(() => {
+    const i = order.indexOf(chapterId);
+    const out: string[] = [];
+    for (let j = Math.max(0, i); j < order.length; j++) {
+      if (j > i && book.scenes[order[j]].episodeTitle) break;
+      out.push(order[j]);
+    }
+    return out;
+  }, [chapterId, order, book]);
+  const sceneNo = chapterList.indexOf(sceneId) + 1;
+  const chapterTitleNow = book.scenes[chapterId]?.episodeTitle ?? book.title;
+  /** Ask before something that cannot be undone. */
+  const ask = (c: Confirm) => { setConfirmBox(c); setMenu("confirm"); };
+  /** Every menu page has the same top row: its name, and one close that always resumes the story. */
+  const menuHead = (title: string) => (
+    <div className="menu-head">
+      <h2>{title}</h2>
+      <button className="menu-x" aria-label="Close the menu and carry on" title="Close (Esc)" onClick={closeMenu}>×</button>
+    </div>
+  );
 
   const skipDown = () => {
     if (!skipRef.current) return;
@@ -1373,32 +1522,72 @@ export default function Player({ book }: { book: Book }) {
         letterAsk.current = fetch("/api/letter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile: pl, days: Math.max(1, Math.round(away / 86_400_000)) }), signal: AbortSignal.timeout(15_000) })
           .then((r) => (r.ok ? r.json() : null)).catch(() => null);
       }
-      // The opening scenes' pictures load first, behind a loading page, so the story never opens on black.
-      // A very slow connection waits at most LOAD_WAIT_MS; the rest keeps loading while she plays.
-      setLoading({ done: 0, all: 1 });
-      const ready = warm(mediaOf(scenesAhead(book, from ?? sceneId, 2)), (done, all) => setLoading({ done, all }));
-      void Promise.race([ready, sleep(LOAD_WAIT_MS)]).then(() => { setLoading(null); setStarted(true); });
+      // The whole chapter ahead of her loads first, behind a loading page, so nothing in it waits for the network:
+      // the next scenes' pictures into memory, the rest of the chapter's pictures and every sound (narration, music,
+      // ambience) onto the phone. The page opens the story by itself when all of it is in. On a very slow connection
+      // it says so after LOAD_SLOW_MS, and after LOAD_WAIT_MS it offers to start with what has arrived (never silently).
+      const startAt = from ?? sceneId;
+      const chapter = chapterScenes(startAt);
+      const near = mediaOf(scenesAhead(book, startAt, 3));
+      const rest = [...mediaOf(chapter).filter((u) => !near.includes(u)), ...soundsOf(chapter)];
+      const all = zeroTally(), done = zeroTally();
+      for (const u of new Set([...near, ...rest])) all[kindOf(u)] += 1;
+      gateOpened.current = false;
+      setLoading({ done: { ...done }, all, slow: false, limit: false });
+      const tick: Parameters<typeof warm>[1] = (_d, _a, url) => { done[kindOf(url)] += 1; setLoading((l) => (l ? { ...l, done: { ...done } } : l)); };
+      const ready = Promise.all([warm(near, tick, 3), saveFiles(rest, tick, 2)]).then(() => undefined);
+      const slowTimer = setTimeout(() => setLoading((l) => (l ? { ...l, slow: true } : l)), LOAD_SLOW_MS);
+      const limitTimer = setTimeout(() => setLoading((l) => (l ? { ...l, limit: true } : l)), LOAD_WAIT_MS);
+      void ready.then(() => { clearTimeout(slowTimer); clearTimeout(limitTimer); openGate(); });
       // Then the whole book is saved on the phone in story order (what lies ahead of her first, then the rest),
       // so no scene ever waits for the network when she reaches it, and the next visit starts at once.
       if (!savingBook.current) {
         savingBook.current = true;
-        const ahead = scenesAhead(book, from ?? sceneId, 999);
-        const rest = Object.values(book.scenes).filter((s) => !ahead.includes(s));
-        void ready.then(() => saveBook(mediaOf([...ahead, ...rest]), (done, all) => setSavedBook({ done, all })));
+        const ahead = scenesAhead(book, startAt, 999);
+        const later = Object.values(book.scenes).filter((s) => !ahead.includes(s));
+        const inOrder = [...ahead, ...later];
+        void ready.then(() => saveBook([...mediaOf(inOrder), ...soundsOf(inOrder)], (d, a) => setSavedBook({ done: d, all: a })));
       }
+    };
+    /** The story begins (once): when every page is in, or when she chooses to start on a slow connection. */
+    const openGate = () => {
+      if (gateOpened.current) return;
+      gateOpened.current = true;
+      setLoading(null);
+      setStarted(true);
+    };
+    const startOver = () => {
+      const p = profileRef.current;
+      commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers });
+      setSceneId(book.start);
+      begin(book.start);
     };
     const chapterTitle = book.scenes[chapterOf(sceneId)]?.episodeTitle ?? scene.title;
     if (loading) {
+      const sum = (t: Tally) => LOAD_KINDS.reduce((n, k) => n + t[k], 0);
+      const pct = Math.round((sum(loading.done) / Math.max(sum(loading.all), 1)) * 100);
+      const parts = LOAD_KINDS.filter((k) => loading.all[k] > 0).map((k) => `${k} ${Math.min(loading.done[k], loading.all[k])} of ${loading.all[k]}`);
       return (
         <main className="stage">
           <div className="gate">
             <div className="gate-title">{book.title}</div>
-            <div className="loading">
-              <p className="loading-line">Lucienne is gathering the pages…</p>
-              <div className="loading-bar"><i style={{ width: `${Math.round((loading.done / Math.max(loading.all, 1)) * 100)}%` }} /></div>
-              {/* No "Begin now" (owner, 2026-10-29: starting before the bar is full defeats the preloader). The story
-                  opens by itself when the pages are in, or after LOAD_WAIT_MS on a very slow connection. */}
-              <p className="loading-pct">{Math.round((loading.done / Math.max(loading.all, 1)) * 100)}%</p>
+            <div className="loading" role="status" aria-live="polite">
+              <p className="loading-line">{loading.slow ? "Lucienne is still gathering the pages…" : "Lucienne is gathering the pages…"}</p>
+              <p className="loading-what">{chapterTitle}</p>
+              <div className="loading-bar"><i style={{ width: `${pct}%` }} /></div>
+              <p className="loading-pct">{pct}%</p>
+              <p className="loading-detail">{parts.join(" · ")}</p>
+              {/* No "Begin now" while the pages are coming (owner, 2026-10-29: starting before the bar is full defeats the
+                  preloader). The story opens by itself when the chapter is in. Only after LOAD_WAIT_MS on a very slow
+                  connection does it say so and let her choose. */}
+              {loading.slow && !loading.limit && <p className="loading-slow">Your connection is a little slow today. The whole chapter is being saved on this phone, so once it starts nothing will stop to load.</p>}
+              {loading.limit && (
+                <div className="loading-slow">
+                  <p>Your connection is slow today. Lucienne has {sum(loading.done)} of {sum(loading.all)} pages so far, and keeps gathering.</p>
+                  <button className="gate-cta small" onClick={openGate}>Start with what is here</button>
+                  <p className="loading-note">Or wait: the story opens by itself when every page is in.</p>
+                </div>
+              )}
             </div>
           </div>
         </main>
@@ -1407,20 +1596,30 @@ export default function Player({ book }: { book: Book }) {
     return (
       <main className="stage">
         <div className="gate">
+          <Link href="/" className="gate-back">‹ The Library</Link>
           <div className="gate-title">{book.title}</div>
           <div className="gate-sub">for Aurie</div>
           <div className="dedication">Specially prepared and programmed for Charmaine Lim</div>
-          {resuming ? (
+          {resuming && !gateConfirm && (
             <>
-              <button className="gate-cta" onClick={() => begin()}>Continue · {chapterTitle}</button>
+              <button className="gate-cta" onClick={() => begin()}>Continue</button>
+              <div className="gate-where">{chapterTitle}{scene.title && !chapterTitle.endsWith(scene.title) ? ` · ${scene.title}` : ""}</div>
               <div className="gate-links">
                 <button className="ghost" onClick={() => { restoreCheckpoint(chapterOf(sceneId)); begin(chapterOf(sceneId)); }}>Restart this chapter</button>
-                <button className="ghost" onClick={() => { const p = profileRef.current; commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers }); setSceneId(book.start); begin(book.start); }}>Start from the beginning</button>
+                <button className="ghost" onClick={() => setGateConfirm(true)}>Start from the beginning</button>
               </div>
             </>
-          ) : (
-            <button className="gate-cta" onClick={() => begin()}>{vp.touch ? "Touch the glass to begin" : "Click to begin"}</button>
           )}
+          {resuming && gateConfirm && (
+            <div className="gate-confirm" role="alertdialog" aria-label="Start from the beginning?">
+              <p>Start from the beginning? Your choices and what the characters remember will be forgotten.</p>
+              <div className="gate-links">
+                <button className="primary" onClick={startOver}>Yes, start over</button>
+                <button onClick={() => setGateConfirm(false)}>No, keep my place</button>
+              </div>
+            </div>
+          )}
+          {!resuming && <button className="gate-cta" onClick={() => begin()}>{vp.touch ? "Touch the glass to begin" : "Click to begin"}</button>}
           <details className="gate-code">
             <summary>Playing on another phone? Enter your save code</summary>
             <form onSubmit={async (e) => { e.preventDefault(); const to = await loadCode(codeInput); if (to) { setSceneId(to); begin(to); } }}>
@@ -1439,7 +1638,7 @@ export default function Player({ book }: { book: Book }) {
   const code = profile.syncCode ? `${profile.syncCode.slice(0, 5)}-${profile.syncCode.slice(5)}` : null;
   return (
     <main className={`stage ${vp.touch ? "touch" : ""}`} style={{ ["--ts" as string]: textScale }}>
-      {vp.phonePortrait && <RotatePrompt />}
+      {vp.phonePortrait && !upright && <RotatePrompt onDismiss={() => { setUpright(true); closeMenu(); }} />}
 
       <div className={`sway ${top?.still ? "handheld" : ""}`}>
         {layers.map((l) => {
@@ -1474,6 +1673,7 @@ export default function Player({ book }: { book: Book }) {
                 el.dataset.tried = "1";
                 void el.play().catch(() => setTimeout(() => markClipDone(l.key), 1500));
               } : undefined}
+              onLoadedData={() => markPicReady(l.key)}
               onPlaying={(e) => {
                 // A clip that starts loading under the pause menu must not play behind it.
                 if (pausedRef.current) { e.currentTarget.pause(); pausedMedia.current.push(e.currentTarget); return; }
@@ -1485,6 +1685,12 @@ export default function Player({ book }: { book: Book }) {
           );
         })}
         {top && missing === top.key && <div className="film placeholder"><div className="placeholder-title">{scene.title}</div></div>}
+        {top && waitingPic === top.key && (
+          <div className="soft-wait" role="status" aria-live="polite">
+            <i aria-hidden="true" />
+            <span>The next page is on its way…</span>
+          </div>
+        )}
         {restSrc && <ReactLoop src={restSrc} onMissing={missReact} />}
         {talkSrc && <ReactLoop src={talkSrc} className={`talk ${talking || !restSrc ? "on" : ""}`} paused={!talking && !restSrc} onMissing={missReact} />}
         <Ambience fx={fx} />
@@ -1548,6 +1754,8 @@ export default function Player({ book }: { book: Book }) {
         <div className="chosen" key={chosen}>
           <div className="chosen-label">Your choice</div>
           <div className="chosen-text">{chosen}</div>
+          {/* A mistaken tap is one tap to take back while the card is up (and from the menu until the next scene). */}
+          <button className="undo-now" onClick={() => undoRef.current?.()}>Undo</button>
         </div>
       )}
 
@@ -1576,11 +1784,13 @@ export default function Player({ book }: { book: Book }) {
 
       {updateReady && !updateLater && (
         <div className="updatebar" role="status">
-          <span>A newer version is ready. Your progress is saved.</span>
-          <button onClick={() => location.reload()}>Update</button>
+          <span>A newer version of the book is ready. Your place is saved; updating takes a moment.</span>
+          <button onClick={() => location.reload()}>Update now</button>
           <button className="ghost" onClick={() => setUpdateLater(true)}>Later</button>
         </div>
       )}
+
+      {note && <div className="toast" role="status" key={note}>{note}</div>}
 
       {(netError || offline) && (
         <div className="netbar" role="alert">
@@ -1731,30 +1941,44 @@ export default function Player({ book }: { book: Book }) {
           <div className="menu-panel" ref={menuRef}>
             {menu === "main" && (
               <>
-                <h2>Paused</h2>
-                <p className="menu-where">{book.scenes[chapterOf(sceneId)]?.episodeTitle}</p>
+                {menuHead("Paused")}
+                <div className="where">
+                  <p className="where-chapter">{chapterTitleNow}</p>
+                  {sceneNo > 0 && (
+                    <p className="where-scene">
+                      <span>{scene.title}</span>
+                      <span className="where-count">scene {sceneNo} of {chapterList.length}</span>
+                    </p>
+                  )}
+                  {sceneNo > 0 && chapterList.length > 1 && (
+                    <div className="scene-dots" aria-hidden="true">
+                      {chapterList.map((id, i) => <i key={id} className={i < sceneNo ? "on" : ""} />)}
+                    </div>
+                  )}
+                </div>
+                <button className="primary" onClick={closeMenu}>Carry on</button>
+                {undoRef.current && <button onClick={() => { const undo = undoRef.current; closeMenu(); undo?.(); }}>Undo my last choice</button>}
+                <button onClick={() => setMenu("journal")}>Story so far</button>
+                <button onClick={() => setMenu("lines")}>Recent lines</button>
+                <button onClick={() => setMenu("chapters")}>Chapters</button>
+                <button onClick={() => setMenu("settings")}>Settings · text, sound, vibration</button>
+                <button onClick={() => setMenu("sync")}>Play on another phone</button>
+                <button className="ghost" onClick={() => ask({ title: "Restart this chapter?", text: `${chapterTitleNow} starts again from its first page. What you did in it is undone; earlier chapters are kept.`, yes: "Yes, restart the chapter", onYes: () => restartAt(chapterId) })}>Restart this chapter</button>
+                <button className="ghost" onClick={() => ask({ title: "Start over?", text: "The whole book starts again. Your choices and what the characters remember will be forgotten.", yes: "Yes, start over", onYes: playAgain })}>Start over from the beginning</button>
+                <Link href="/" className="menu-link">‹ Back to the Library</Link>
                 {savedBook && savedBook.all > 0 && (
                   <p className="menu-where">
-                    {savedBook.done >= savedBook.all ? "The whole book is saved on this phone" : `Saving the book on this phone… ${Math.round((savedBook.done / savedBook.all) * 100)}%`}
+                    {savedBook.done >= savedBook.all ? "The whole book is saved on this phone." : `Saving the book on this phone… ${Math.round((savedBook.done / savedBook.all) * 100)}%. It will play without internet once done.`}
                   </p>
                 )}
                 {book.feathers && Object.keys(book.feathers).length > 0 && (
                   <p className="menu-where">Matthew&apos;s feathers: {(profile.feathers?.[book.id] ?? []).length} of {Object.keys(book.feathers).length}</p>
                 )}
-                <button className="primary" onClick={closeMenu}>Resume</button>
-                {undoRef.current && <button onClick={() => { const undo = undoRef.current; closeMenu(); undo?.(); }}>Undo my last choice</button>}
-                <button onClick={() => setMenu("journal")}>Story so far</button>
-                <button onClick={() => setMenu("lines")}>Recent lines</button>
-                <button onClick={() => setMenu("chapters")}>Chapters</button>
-                <button onClick={() => restartAt(chapterOf(sceneId))}>Restart this chapter</button>
-                <button onClick={() => setMenu("settings")}>Text size and music</button>
-                <button onClick={() => setMenu("sync")}>Play on another phone</button>
-                <button className="ghost" onClick={() => setMenu("confirm-restart")}>Start over from the beginning</button>
               </>
             )}
             {menu === "journal" && (
               <>
-                <h2>Story so far</h2>
+                {menuHead("Story so far")}
                 <ol className="journal">
                   {(profile.journal ?? []).length
                     ? profile.journal!.map((j) => (
@@ -1765,23 +1989,23 @@ export default function Player({ book }: { book: Book }) {
                       ))
                     : <li>Nothing yet. The story has only just begun.</li>}
                 </ol>
-                <button onClick={() => setMenu("main")}>Back</button>
+                <button onClick={() => setMenu("main")}>‹ Back</button>
               </>
             )}
             {menu === "lines" && (
               <>
-                <h2>Recent lines</h2>
+                {menuHead("Recent lines")}
                 <ul className="backlog">
                   {backlog.current.length
                     ? backlog.current.slice(-40).map((l, i) => <li key={i}><span className="who">{l.who}</span> {l.text}</li>)
                     : <li>Nothing has been said yet.</li>}
                 </ul>
-                <button onClick={() => setMenu("main")}>Back</button>
+                <button onClick={() => setMenu("main")}>‹ Back</button>
               </>
             )}
             {menu === "settings" && (
               <>
-                <h2>Text size and music</h2>
+                {menuHead("Settings")}
                 <p className="menu-note">Text size</p>
                 <div className="seg">
                   {([[1, "Normal"], [1.15, "Large"], [1.3, "Larger"]] as const).map(([v, label]) => (
@@ -1789,6 +2013,13 @@ export default function Player({ book }: { book: Book }) {
                   ))}
                 </div>
                 <p className="sample">The Dreaming remembers everything.</p>
+                <p className="menu-note">Sound levels</p>
+                {([["voice", "Narration & voices"], ["music", "Background music"], ["sfx", "Sound effects & ambience"]] as const).map(([k, label]) => (
+                  <label key={k} className="audio-row">
+                    <span className="audio-label">{label}<b>{Math.round(vol[k] * 100)}%</b></span>
+                    <input type="range" min={0} max={1} step={0.05} value={vol[k]} onChange={(e) => changeVol(k, Number(e.target.value))} />
+                  </label>
+                ))}
                 <button onClick={toggleMusic}>Background music: {musicOn ? "On" : "Off"}</button>
                 <button onClick={toggleSfx}>Sound effects and ambience: {sfxOn ? "On" : "Off"}</button>
                 {canVibrate() && (
@@ -1796,29 +2027,42 @@ export default function Player({ book }: { book: Book }) {
                     Vibration: {vibrateOn ? "On" : "Off"}
                   </button>
                 )}
-                <button onClick={() => setMenu("main")}>Back</button>
+                {fs.can && <button onClick={() => void (fs.on ? leaveFullscreen() : enterImmersive())}>{fs.on ? "Leave full screen" : "Full screen"}</button>}
+                <button onClick={() => setMenu("main")}>‹ Back</button>
                 <button className="ghost dev-entry" onClick={() => setMenu("dev")}>Developer</button>
               </>
             )}
             {menu === "chapters" && (
               <>
-                <h2>Chapters</h2>
+                {menuHead("Chapters")}
+                <p className="menu-note">Tap a chapter you have reached to start it again from its first page.</p>
                 <ul className="chapters">
-                  {chapters.map((id) => {
+                  {chapters.map((id, i) => {
                     const open = id === book.start || visitedIn(profile, book.id).includes(id);
+                    const here = id === chapterId;
+                    const title = book.scenes[id].episodeTitle!;
                     return (
                       <li key={id}>
-                        <button disabled={!open} onClick={() => restartAt(id)}>{book.scenes[id].episodeTitle}{open ? "" : " · locked"}</button>
+                        <button
+                          className={here ? "current" : ""}
+                          disabled={!open}
+                          aria-current={here ? "true" : undefined}
+                          onClick={() => ask({ title: here ? "Restart this chapter?" : `Go back to ${title}?`, text: here ? "It starts again from its first page. What you did in it is undone." : "The story goes back there as it was when you first arrived. What you did after it is undone.", yes: here ? "Yes, restart it" : "Yes, go back", onYes: () => restartAt(id) })}
+                        >
+                          <span className="chapter-no">{i + 1}</span>
+                          <span className="chapter-title">{title}</span>
+                          <span className="chapter-state">{here ? "you are here" : open ? "" : "not yet reached"}</span>
+                        </button>
                       </li>
                     );
                   })}
                 </ul>
-                <button onClick={() => setMenu("main")}>Back</button>
+                <button onClick={() => setMenu("main")}>‹ Back</button>
               </>
             )}
             {menu === "sync" && (
               <>
-                <h2>Play on another phone</h2>
+                {menuHead("Play on another phone")}
                 {code ? (
                   <>
                     <p>Your save code. Type it on the other phone, on the start screen:</p>
@@ -1836,15 +2080,15 @@ export default function Player({ book }: { book: Book }) {
                   <button type="submit" disabled={!codeInput.trim()}>Load</button>
                 </form>
                 {syncNote && <p className="menu-note">{syncNote}</p>}
-                <button onClick={() => setMenu("main")}>Back</button>
+                <button onClick={() => setMenu("main")}>‹ Back</button>
               </>
             )}
-            {menu === "confirm-restart" && (
+            {menu === "confirm" && confirmBox && (
               <>
-                <h2>Start over?</h2>
-                <p>Your choices and what the characters remember will be forgotten.</p>
-                <button className="primary" onClick={playAgain}>Yes, start over</button>
-                <button onClick={() => setMenu("main")}>No, go back</button>
+                {menuHead(confirmBox.title)}
+                <p>{confirmBox.text}</p>
+                <button className="primary" onClick={() => { const go = confirmBox.onYes; setConfirmBox(null); go(); }}>{confirmBox.yes}</button>
+                <button onClick={() => { setConfirmBox(null); setMenu("main"); }}>No, go back</button>
               </>
             )}
           </div>
