@@ -1403,7 +1403,8 @@
           "clip": "1.5k-a"
         },
         {
-          "text": "He scrapes one long line through his father's chalk. The circle breaks. The glass sighs, and opens."
+          "text": "He scrapes one long line through his father's chalk. The circle breaks. The glass sighs, and opens.",
+          "sfx": "wall-scratch"
         },
         {
           "text": "Sixty-two years ago a little boy unlocked a door for someone he loved. Tonight he has unlocked another.",
@@ -2926,7 +2927,8 @@
           "aftermath": [
             {
               "text": "Destiny turns a page, and the garden becomes a hall.",
-              "still": "convocation"
+              "still": "convocation",
+              "sfx": "page-turn"
             }
           ]
         }
@@ -3193,7 +3195,8 @@
         },
         {
           "text": "Destiny closes his book. He already knows how this ends.",
-          "still": "still-destiny-closed"
+          "still": "still-destiny-closed",
+          "sfx": "page-turn"
         },
         {
           "text": "End of Part Three.",
@@ -3355,7 +3358,7 @@
           ]
         }
       ],
-      "ambience": "hell"
+      "ambience": "hell-empty"
     },
     "4.2": {
       "id": "4.2",
@@ -4471,7 +4474,8 @@
         },
         {
           "card": "A hotel in Georgia",
-          "still": "convention"
+          "still": "convention",
+          "ambience": "crowd"
         },
         {
           "text": "He has come here to speak at a convention, which the guests call a cereal convention. Every guest is a killer.",
@@ -4598,7 +4602,7 @@
           ]
         }
       ],
-      "ambience": "crowd"
+      "ambience": "dreaming"
     },
     "5.2b": {
       "id": "5.2b",
@@ -4619,7 +4623,8 @@
         },
         {
           "text": "She dreams. And the walls between the dreams of everyone in the house come down.",
-          "clip": "5.2bb"
+          "clip": "5.2bb",
+          "ambience": "vortex"
         },
         {
           "text": "Every dreamer falls into one shared dream, and the shared dream begins to swallow the Dreaming.",
@@ -5637,7 +5642,7 @@
         {
           "card": "The waking world",
           "still": "desert-road",
-          "ambience": "rain"
+          "ambience": "desert"
         },
         {
           "text": "They set out the next morning, two of the Endless in a borrowed car, as mortals do.",
@@ -5645,7 +5650,8 @@
         },
         {
           "text": "Somewhere in the middle of nowhere, Delirium makes Aurie stop the car. She has seen a frog by the road, and she needs to tell it a secret.",
-          "still": "still-delirium-frog"
+          "still": "still-delirium-frog",
+          "sfx": "frog"
         }
       ],
       "choices": [
@@ -5830,7 +5836,8 @@
           "still": "still-destruction-painting"
         },
         {
-          "text": "His dog Barnabas trots down to meet the boat. Barnabas can talk. He would like everyone to know he has opinions about the poetry."
+          "text": "His dog Barnabas trots down to meet the boat. Barnabas can talk. He would like everyone to know he has opinions about the poetry.",
+          "sfx": "dog-bark"
         },
         {
           "text": "Delirium runs up the beach and into her brother's arms. He lifts her off her feet and swings her round like a child.",
@@ -6415,7 +6422,8 @@
       "beats": [
         {
           "text": "Aurie knocks on the door of a small apartment. It opens before she has finished.",
-          "still": "still-lyta-door"
+          "still": "still-lyta-door",
+          "sfx": "knock"
         },
         {
           "text": "Lyta has not slept in three days. She is holding a kitchen knife, and she knows exactly who is standing on her step."
@@ -6484,7 +6492,8 @@
           "aftermath": [
             {
               "text": "Lyta slams the door. Behind it, she starts to walk, barefoot, out of the back of the building and into the night.",
-              "still": "still-lyta-walks"
+              "still": "still-lyta-walks",
+              "sfx": "door-slam"
             }
           ]
         }
@@ -7792,7 +7801,7 @@
       "pov": "3P",
       "music": "faerie",
       "fx": "glitter",
-      "ambience": "park",
+      "ambience": "meadow",
       "recap": "Before facing her family, Aurie walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend.",
       "beats": [
         {
@@ -7820,7 +7829,7 @@
       "pov": "POV",
       "music": "greek-lyre",
       "fx": "dust",
-      "ambience": "rain",
+      "ambience": "park",
       "recap": "At dawn on Madoc's roof, Calliope spoke to Aurie of their daughter.",
       "beats": [
         {
@@ -8150,7 +8159,8 @@
         },
         {
           "text": "As they cross the street toward his office, the whole old building simply falls down, in a roar of brick and dust.",
-          "clip": "6.2r-a"
+          "clip": "6.2r-a",
+          "sfx": "collapse"
         },
         {
           "text": "Delirium holds Aurie's sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found."
@@ -8815,7 +8825,8 @@
           "next": "6.5",
           "aftermath": [
             {
-              "text": "The river, the lamp and the shore fold away like a page turning."
+              "text": "The river, the lamp and the shore fold away like a page turning.",
+              "sfx": "page-turn"
             }
           ]
         }

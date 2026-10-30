@@ -56,6 +56,11 @@ TRACKS = {
     "angel": "hushed sacred stillness, high soft wordless female choir and a glass harmonica, candlelight in a vast rock hall, beautiful and cold, very slow, no drums",
     "earl": "pompous faded medieval court music, crumhorn and lute and a slow processional drum, comic and melancholy, an old king in a moving train, cinematic, slow",
     "gala": "elegant string quartet at a glittering evening reception, a graceful classical piece with a faint unease underneath, cinematic, moderate tempo, no drums",
+    # Neverwhere finale (sound audit, 2026-10-30): the Beast, Hunter's death, the fallen angel, London Above.
+    "beast": "relentless dark orchestral action, pounding taiko drums, low brass stabs, dissonant shrieking strings, a monster charging in the dark, epic and terrifying, cinematic, 100 bpm",
+    "hunter": "a dying warrior's lament, solo duduk over soft low strings and a distant slow drum, dignified sorrow and respect, cinematic, very slow",
+    "fallen-angel": "sacred music turned sinister, low dissonant wordless choir over a deep organ pedal, a detuned glass harmonica, a fallen angel's cold rage, slow building dread, cinematic, no drums",
+    "above": "bright warm hopeful London morning, light strings and gentle piano, playful clarinet, sunshine after the dark, relief and joy, cinematic, moderate tempo",
 }
 
 def parse():

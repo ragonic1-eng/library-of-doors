@@ -52,6 +52,19 @@ BEDS = {
     "siege": "A huge raging fire, roaring flames, loud crackling, wooden beams snapping, a deep rumble",
     "desire": "A slow deep heartbeat thumping in a warm hushed room, soft velvet silence, low and intimate",
     "despair": "Soft cold wind blowing outside on a grey winter day, gentle, lonely and steady",
+    # Sound audit (2026-10-30): places that had borrowed a neighbour's bed.
+    "labyrinth": "A vast underground labyrinth of old stone lanes, water dripping far away, a low moaning draught, deep hollow echoes, cold and ancient",
+    "marsh": "An underground marsh at night, knee-deep water sloshing slowly, mosquitoes whining close, bubbles of gas rising and popping in mud, dripping echoes",
+    "angel-hall": "A vast cold rock hall, a waterfall falling steadily into a pool, water echoing off stone, hundreds of candles softly hissing, deep still reverb",
+    "well": "Wind moaning up a vast bottomless stone shaft, deep hollow echoes, faint fires crackling very far below, a cold updraught",
+    "maelstrom": "A roaring vortex of wind rushing through a doorway into nothing, a deep howling pull, loose objects tumbling and clattering past",
+    "ghost-station": "An abandoned underground station, deep silence, a train rumbling faintly through a far tunnel, a slow drip, dust and still air",
+    "drain": "Inside a brick storm drain, a torrent of water rushing and roaring through the tunnel, splashing, wet echoes",
+    "pub": "A busy modern London pub on a Friday night, a crowd chattering and laughing, glasses clinking, a till, music faint in the background",
+    "square": "A big city square on a sunny morning, hundreds of pigeons cooing and flapping, fountains splashing, buses and traffic passing, tourists chattering",
+    "island-dawn": "Dawn on a wild riverbank with no city at all, a wide river flowing, a dawn chorus of birds, a cold light wind in long grass",
+    "hell-empty": "A vast empty cavern after a fire, embers hissing and dying, a faint low wind, a slow drip, cold and silent",
+    "meadow": "A summer meadow in the afternoon, bees humming, skylarks singing high up, a soft breeze in long grass",
 }
 NEGATIVE = "low quality, music, speech, singing, distortion, noise, clicks"
 TARGET_DB = -26.0  # a bed under the music (about -19) and the voices (-22), never competing with them
