@@ -6769,17 +6769,17 @@
           "aftermath": [
             {
               "text": "Thessaly sighs. She kneels at the puddle where the moon lies reflected, cups the water in her hands, and says a word older than Greek.",
-              "still": "still-thessaly",
-              "sfx": "thunder"
+              "sfx": "thunder",
+              "clip": "7.2m-a"
             },
             {
               "text": "She lifts her hands. The moon in the water rises with them, and the moon in the sky comes down to meet it, huge and white, until there is no road and no night, only light.",
-              "still": "witch-crossroads",
-              "haptic": "shiver"
+              "haptic": "shiver",
+              "clip": "7.2m-b"
             },
             {
               "text": "Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.",
-              "clip": "aurie-thessaly"
+              "still": "witch-crossroads"
             },
             {
               "text": "Lyta is already at the loom.",

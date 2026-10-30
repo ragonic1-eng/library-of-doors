@@ -212,16 +212,10 @@
       "ready": true
     },
     "18.2": {
-      "ready": false,
-      "missing": [
-        "picture nw-18.2-alone"
-      ]
+      "ready": true
     },
     "18.3": {
-      "ready": false,
-      "missing": [
-        "picture nw-18.3-away"
-      ]
+      "ready": true
     },
     "18.4": {
       "ready": true
@@ -239,11 +233,7 @@
       "ready": true
     },
     "19.5": {
-      "ready": false,
-      "missing": [
-        "picture nw-19.5-blood",
-        "picture nw-19.5-no"
-      ]
+      "ready": true
     },
     "20.1": {
       "ready": true
@@ -258,25 +248,16 @@
       "ready": true
     },
     "20.5": {
-      "ready": false,
-      "missing": [
-        "video nw-20.5-tear"
-      ]
+      "ready": true
     },
     "20.6": {
-      "ready": false,
-      "missing": [
-        "video nw-20.6-shut"
-      ]
+      "ready": true
     },
     "20.7": {
       "ready": true
     },
     "21.1": {
-      "ready": false,
-      "missing": [
-        "talking loop marquis-21.1"
-      ]
+      "ready": true
     },
     "21.2": {
       "ready": true
@@ -285,37 +266,22 @@
       "ready": true
     },
     "22.1": {
-      "ready": false,
-      "missing": [
-        "video nw-22.1-pigeons-v",
-        "picture nw-22.1-cash",
-        "picture nw-22.1-driver"
-      ]
+      "ready": true
     },
     "22.2": {
       "ready": true
     },
     "22.3": {
-      "ready": false,
-      "missing": [
-        "picture nw-22.3-future"
-      ]
+      "ready": true
     },
     "22.4": {
       "ready": true
     },
     "23.1": {
-      "ready": false,
-      "missing": [
-        "video nw-23.2-open",
-        "video nw-23.1-hole"
-      ]
+      "ready": true
     },
     "23.2": {
-      "ready": false,
-      "missing": [
-        "video nw-23.2-open"
-      ]
+      "ready": true
     },
     "23.3": {
       "ready": false,
@@ -324,11 +290,7 @@
       ]
     },
     "23.4": {
-      "ready": false,
-      "missing": [
-        "picture nw-23.4-dawn",
-        "video nw-23.4-penthouse-v"
-      ]
+      "ready": true
     },
     "23.5": {
       "ready": true
@@ -337,10 +299,7 @@
       "ready": true
     },
     "21.4": {
-      "ready": false,
-      "missing": [
-        "picture nw-21.4-key"
-      ]
+      "ready": true
     },
     "21.5": {
       "ready": true
@@ -352,22 +311,13 @@
       "ready": true
     },
     "20.9": {
-      "ready": false,
-      "missing": [
-        "video nw-20.5-slam"
-      ]
+      "ready": true
     },
     "21.6": {
-      "ready": false,
-      "missing": [
-        "video nw-21.1-lift"
-      ]
+      "ready": true
     },
     "22.6": {
-      "ready": false,
-      "missing": [
-        "video nw-22.4-cut-v"
-      ]
+      "ready": true
     }
   }
 }

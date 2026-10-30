@@ -1569,6 +1569,33 @@
       "motion": "Aurie walks slowly forward out of the mist toward the camera, the mist parting around her gown; the moon seems to sink a little lower behind the trees; she stops and lifts her chin. Slow push-in."
     },
     {
+      "id": "7.2m-a",
+      "model": "video",
+      "seconds": 5,
+      "keyframe": {
+        "refs": [
+          "characters/thessaly/sheet.png",
+          "app/public/clips/sandman/stills/still-lyta-walks.jpg",
+          "assets/plates/witch-crossroads/plate.png"
+        ],
+        "prompt": "The crossroads in the ancient wood from the plate, night, the huge low full moon above the bare trees: Thessaly, the small blonde witch from her sheet in her black dress, kneels at the rain puddle in the middle of the dirt road where the moon lies reflected, both hands cupped in the water, her face lit silver from below by the reflection, lips parted on a word. Lyta Hall exactly as in the still of her walking (slim, NOT pregnant, her son is two years old; grey cardigan over a grey top, blue jeans, barefoot, shoulder-length black hair) stands a few steps behind her in the ground mist, arms wrapped round herself, watching. Low angle at puddle level, medium shot: Thessaly kneeling in the foreground left, the reflected moon bright in the water between her hands, the standing stone and the real moon behind."
+      },
+      "motion": "Thessaly slowly lifts her cupped hands out of the puddle; the reflected moon rises with the water as a glowing silver orb held between her palms, dripping light; above the trees the real moon begins to slide down the sky toward her. Slow push-in, low angle. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.2m-b",
+      "model": "video",
+      "seconds": 5,
+      "keyframe": {
+        "refs": [
+          "characters/aurie/sheet.png",
+          "assets/plates/witch-crossroads/plate.png"
+        ],
+        "prompt": "The crossroads in the ancient wood from the plate, night: the full moon has come down out of the sky and hangs just above the dirt road, enormous, filling half the frame, flooding everything with hard white light; long black shadows of the bare trees stretch toward the camera. Aurie from her sheet, in her long black high-collared gown, seen from behind and small in the lower centre of the frame, one arm raised to shield her eyes, her gown and long dark hair blown back by the light. Wide shot from behind her at shoulder height. No faces visible."
+      },
+      "motion": "The moon sinks lower until it touches the road; its light swells until the trees, the stone and the road burn away to pure white; Aurie staggers a step, arm still raised, and is swallowed by the white. Slow push forward. Bodies keep true human proportions."
+    },
+    {
       "id": "aurie-siege",
       "model": "video",
       "seconds": 5,
