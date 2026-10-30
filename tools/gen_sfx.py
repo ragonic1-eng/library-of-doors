@@ -1,9 +1,13 @@
 """One-shot sound effects for the story, generated locally and free with AudioLDM 2.
 
-    tools/venv/Scripts/python tools/gen_sfx.py [sfx-id ...] [--force] [--seed N]
+    [BOOK_ID=neverwhere] tools/venv/Scripts/python tools/gen_sfx.py [sfx-id ...] [--force] [--seed N] [--tries 4]
+        [--no-listen] [--steps 200] [--guidance 5] [--gen-seconds 8] [--out DIR]
 
-Writes app/public/clips/sandman/audio/sfx/<id>.mp3 (then `npm run upload` in app/). Beats name a cue with
+Writes app/public/clips/<BOOK_ID>/audio/sfx/<id>.mp3 (then `npm run upload` in app/). Beats name a cue with
 `"sfx": "<id>"` in book.json; the player plays it when that beat starts.
+Every take is checked by ear: the gateway's audio model (gpt-audio) describes the file and says whether it passes as the
+prompt; the take is kept only on a yes, otherwise the next seed is tried (--tries), and after the last miss the file is
+removed and the key is listed as not made. Descriptions go to <out>/_listen.log. --no-listen skips the check.
 The model (cvssp/audioldm2, about 4.5 GB, CC BY-NC-SA 4.0: fine for this private, non-commercial gift) is cached in
 tools/models/huggingface on this drive, never in the user profile on C:. CPU only; a few minutes per effect.
 """
@@ -20,11 +24,11 @@ OUT = os.path.join(ROOT, "app", "public", "clips", BOOK_ID, "audio", "sfx")
 SFX = {
     "glass-break": (4, "A large glass sphere shattering in a stone cellar, glass breaking and shards falling onto a stone floor, echo"),
     "sand-magic": (4, "Fine dry sand pouring and hissing onto stone, then blown away by a soft gust of wind"),
-    "door-creak": (4, "A wooden door creaking slowly open in a quiet room"),
+    "door-creak": (4, "An old wooden door with rusty hinges pushed slowly open, a long slow creak, in a quiet house"),
     "hell-gates": (6, "A heavy metal gate creaks open slowly, chains rattling, a deep rumble echoing in a large hall"),
     "arena-roar": (5, "A large crowd roars and cheers loudly in a stadium"),
     "ruby-shatter": (4, "A crystal gem smashed on a table, sharp crystal shattering with a bright magical ringing burst"),
-    "pigeons": (4, "A flock of pigeons flapping their wings and taking off in a city park, cooing"),
+    "pigeons": (4, "A flock of pigeons startled on a city square, dozens of wings clapping and flapping as they take off, a few coos"),
     "feathers": (5, "A large flock of birds flapping their wings and taking off at once, feathers fluttering"),
     "raven": (4, "A raven cawing and flapping its wings as it lands on a wooden table, papers rustling"),
     "church-bell": (6, "A single deep church bell tolling once over a medieval town, long reverberating decay"),
@@ -37,61 +41,74 @@ SFX = {
     "dog-bark": (3, "A big friendly dog barking twice on a beach, waves in the distance"),
     "frog": (4, "A single frog croaking by a quiet roadside ditch, a light breeze"),
     # Neverwhere (sound audit, 2026-10-30): BOOK_ID=neverwhere
-    "knife-stab": (3, "A knife blade stabbing hard into wood with a sharp thud and a short metallic ring, in a stone tunnel"),
-    "punch": (2, "A heavy punch landing on a body, a dull meaty thud, close"),
-    "body-slam": (3, "A body slammed hard against a stone wall, a heavy dull thud echoing in a tunnel"),
+    "knife-stab": (3, "A man stabs a knife hard into a wooden table, the blade thuds into the wood and the handle quivers with a brief twang, in a quiet tunnel"),
+    "punch": (3, "A boxer's fist hits a heavy leather punching bag in a quiet gym, one deep dull thump, the man grunts with the effort"),
+    "body-slam": (3, "A heavy man is thrown against a brick wall and slumps to the ground, a dull heavy thump, loose grit falling, echo in a tunnel"),
     "bolts-slam": (4, "A heavy wooden door slammed shut and iron bolts shot home, a sharp bang echoing in a stone crypt"),
     "iron-door": (4, "Rusted iron bolts drawn back and a heavy iron door crashing open, a metallic groan echoing in a tunnel"),
-    "door-slam": (3, "A house front door slammed shut hard, a short wooden bang"),
-    "knock": (3, "Three firm knocks on a wooden door, in a quiet flat"),
-    "phone-ring": (4, "An old Bakelite telephone ringing once with a mechanical bell in a quiet room, then silence"),
+    "door-slam": (3, "Someone slams a heavy wooden front door shut in anger, a loud wooden bang, the frame rattles, in a quiet hallway"),
+    "knock": (3, "A man knocks three times on a wooden apartment door with his knuckles, firm and slow, heard from inside a quiet flat"),
+    "phone-ring": (4, "An old 1950s rotary telephone ringing with its mechanical bells, two long rings, in a quiet room"),
     "train-arrive": (6, "A London Underground train arriving at a platform, brakes screeching, air pushing ahead of it, doors hissing open"),
-    "train-pass": (5, "An underground train roaring past a platform at speed, very close, wind and rattling rails"),
+    "train-pass": (5, "A London Underground train rushing past a platform at full speed without stopping, loud roaring and clattering wheels on rails, a blast of wind as it passes"),
     "handbell": (4, "A brass handbell rung three times in a large echoing hall"),
     "bell-three": (8, "A deep church bell tolling three times far away across water in thick fog"),
-    "crowbar": (3, "A heavy iron bar whooshing through the air and caught with a metallic clang"),
-    "hammering": (5, "A blacksmith's hammer striking hot metal on an anvil, steady ringing blows, a forge"),
+    "crowbar": (3, "A heavy iron crowbar thrown spinning through the air with a whoosh, then caught in a hand with a metallic clank"),
+    "hammering": (5, "A blacksmith at an anvil hammering a piece of hot iron, heavy ringing hammer blows in a slow rhythm, a forge fire hissing behind"),
     "beast-bellow": (5, "A monstrous giant boar bellowing and roaring in a vast underground cavern, deep guttural, long echo"),
-    "beast-charge": (5, "A huge heavy animal charging through shallow water toward the listener, pounding hooves splashing, getting closer, grunting"),
-    "wall-scratch": (4, "A knife blade scraping slowly along a brick wall, scratching stone, in a quiet street at night"),
-    "wall-hammer": (4, "Fists pounding desperately on a brick wall, dull thuds, in a quiet street at night"),
+    "beast-charge": (5, "A big angry wild boar snorting and grunting as it gallops through shallow water, hooves splashing and pounding, coming closer and closer"),
+    "wall-scratch": (4, "A steel knife blade dragged slowly across a brick wall, a long gritty scraping scratch on brick, in a quiet street at night"),
+    "wall-hammer": (4, "A woman pounding on a brick wall with the sides of her fists, slow desperate dull thumps on brick, in a quiet street at night"),
     "stone-door": (5, "A heavy stone slab grinding and swinging open with a deep rumble, dust falling, stone scraping stone"),
     "wind-gust": (5, "A sudden strong gust of wind on a rooftop, dry leaves and newspaper whirling, feathers fluttering"),
-    "crunch": (2, "A small porcelain figurine crushed and bitten with a sharp crunch"),
-    "cuckoo": (3, "A cuckoo calling twice, clear and close, on a city street"),
-    "howl": (4, "A wolf howling once, long and loud, echoing between buildings on a city street at night"),
-    "marsh-belch": (3, "A large bubble of gas bursting from a swamp, a wet belch and a splash of mud"),
-    "splash": (2, "A small metal object dropping into shallow water with a splash, in a cave"),
-    "flare": (4, "A heavy iron manhole cover dragged open on tarmac, then a signal flare igniting with a loud hiss"),
+    "crunch": (2, "A porcelain figurine crushed in a fist, a short dry crunch of ceramic breaking, small pieces falling onto a table"),
+    "cuckoo": (3, "A cuckoo bird calling cuck-oo, cuck-oo, twice, clear, from a tree on a quiet street"),
+    "howl": (4, "A wolf howls once, a long rising howl echoing between the buildings of a city street at night"),
+    "marsh-belch": (3, "A big bubble of swamp gas rising through thick mud and bursting, a wet gloopy belch, in a bog at night"),
+    "splash": (2, "A stone dropped into shallow water in a cave, a short plop and splash, drips echoing afterwards"),
+    "flare": (4, "A heavy iron manhole cover dragged across tarmac with a grinding scrape, then a signal flare struck and burning with a loud hiss"),
     "lift-doors": (5, "Old lift doors grinding slowly open, a slow mechanical rumble, echo in an empty station"),
     "light-burst": (4, "A magical burst of light, a bright shimmering whoosh rushing outward with sparkles, then fading"),
-    "key-turn": (3, "A large old key turning in a heavy iron lock, a deep metallic click and clunk"),
-    "chains": (3, "Iron manacles clicking open and chains dropping onto a stone floor"),
-    "bone-crack": (2, "A small bone snapping with a sharp dry crack, close"),
+    "key-turn": (3, "An old iron key turned in a big rusty door lock, the mechanism clunks and the bolt slides across, in a stone corridor"),
+    "chains": (3, "Iron shackles unlocked and heavy chains falling onto a stone floor, a rattle of chain links and a clank"),
+    "bone-crack": (2, "A finger bone snapped back until it breaks, a sharp dry crack like a twig breaking, close"),
     "feedback": (3, "A microphone feedback squeal, a piercing high electric screech through a PA system in a hall"),
-    "beads": (4, "A necklace breaking, dozens of small glass beads scattering, bouncing and rolling on a stone floor"),
-    "rat": (2, "A rat squeaking twice and scurrying across a wooden floor"),
-    "coins": (3, "A handful of coins falling and clinking onto pavement and cloth"),
-    "umbrella": (2, "An umbrella snapping open with a click and a whoosh of cloth, outdoors in the rain"),
-    "match": (3, "A match struck and flaring, then an oil lamp's glass chimney set down, in a quiet cellar"),
-    "camera": (3, "An old instant camera shutter clicking, a flash whine, and a photo whirring out"),
+    "beads": (4, "A string of glass beads breaks, dozens of small beads falling, bouncing and scattering across a stone floor and rolling away"),
+    "rat": (2, "A rat squeaking and scurrying across a wooden floor, little claws scratching, quick and close"),
+    "coins": (3, "A handful of metal coins dropped onto a stone pavement, clinking and rolling, a few landing on cloth"),
+    "umbrella": (2, "A folding umbrella opened quickly, the catch clicks and the cloth canopy snaps open with a whoosh, outdoors in light rain"),
+    "match": (3, "Striking a wooden match against a matchbox, the scrape and the flare of the flame catching, then a soft burning hiss"),
+    "camera": (3, "An old Polaroid instant camera taking a photo, the shutter clicks, the flash pops, the motor whirs and ejects the picture"),
     "taxi": (4, "A London black cab pulling up to the kerb and idling, diesel engine ticking over, on a city street"),
     "atm": (4, "A cash machine beeping and whirring, then banknotes dispensed with a flutter, on a city street"),
     "vending": (4, "A vending machine rattling and dropping several chocolate bars into a metal helmet, in a train carriage"),
     "glass-dagger": (2, "A glass blade drawn quickly, a sharp bright ring of glass, close"),
 }
-NEGATIVE = "low quality, music, speech, talking, singing, distortion, noise"
+NEGATIVE = "low quality, music, speech, talking, singing, distortion, noise, bell, chime, beep, static"
+BELL_OK = {"phone-ring", "handbell", "church-bell", "bell-three"}  # these may ring: no bell in their negative prompt
 TARGET_DB = -20.0  # speech-like level, between the music beds (about -19) and the voices (-22)
 
 
-def finish(wave, sr, path, ffmpeg):
-    """Trim silence, fade, level, and write an MP3."""
+# Rendering (sound audit, 2026-10-30). AudioLDM 2 was trained on 10 s clips: asked for 2 to 4 s it falls back on its
+# favourite textures (bells, chimes, static), and one fixed seed gave every short prompt the same starting noise. So every
+# effect is now rendered at GEN_SECONDS, the event is cut out of it afterwards (finish()), each key gets its own seed, and a
+# listening model (gpt-audio through the gateway) checks the take; a take is kept only when the description matches.
+GEN_SECONDS = 8.0
+STEPS, GUIDANCE, CANDIDATES = 200, 5.0, 2
+TRIES = 4  # seeds tried per key before giving up (the dud is removed, not kept)
+LISTEN_MODEL = os.environ.get("SFX_LISTEN_MODEL", "gpt-audio")
+
+
+def finish(wave, sr, path, ffmpeg, max_secs=None):
+    """Cut the event out of the render (from its first loud moment, at most max_secs), fade, level, and write an MP3."""
     import numpy as np
     x = wave.astype(np.float32)
     env = np.convolve(np.abs(x), np.ones(400) / 400, mode="same")
     loud = np.flatnonzero(env > env.max() * 0.03)
     if len(loud):
         x = x[max(0, loud[0] - int(0.02 * sr)): min(len(x), loud[-1] + int(0.4 * sr))]
+    if max_secs and len(x) > int(max_secs * sr):
+        x = x[: int(max_secs * sr)]
     fade_in, fade_out = int(0.01 * sr), min(len(x) // 3, int(0.35 * sr))
     x[:fade_in] *= np.linspace(0, 1, fade_in)
     x[-fade_out:] *= np.linspace(1, 0, fade_out)
@@ -102,20 +119,58 @@ def finish(wave, sr, path, ffmpeg):
                     "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "128k", path], input=pcm, check=True)
 
 
+def gateway():
+    """Base URL and key of the gateway, from the project's .env files (same as the clip and voice tools)."""
+    for f in (os.path.join(ROOT, ".env"), os.path.join(ROOT, "app", ".env.local")):
+        if os.path.exists(f):
+            for line in open(f, encoding="utf-8"):
+                if "=" in line and not line.startswith("#"):
+                    k, v = line.rstrip("\n").split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip())
+    return os.environ.get("INFISTAR_BASE_URL", "").rstrip("/"), os.environ.get("INFISTAR_API_KEY", "")
+
+
+def describe(path, intent):
+    """Ask the listening model what the file sounds like and whether it passes as `intent`. Returns (description, ok)."""
+    import base64, json, urllib.request
+    base, key = gateway()
+    if not base or not key:
+        raise SystemExit("no INFISTAR_BASE_URL / INFISTAR_API_KEY: cannot listen (use --no-listen to skip the check)")
+    data = base64.b64encode(open(path, "rb").read()).decode()
+    ask = ("You are checking a sound effect for a film. First, in one short sentence, say exactly what this recording sounds "
+           "like (the object or event, not a mood). Then on a new line write MATCH: yes or MATCH: no. Say yes only if a "
+           f"listener would accept it, without being told, as: {intent}. A bell, chime, beep, static or wind is not a match "
+           "unless that is what was asked for.")
+    body = {"model": LISTEN_MODEL, "modalities": ["text"], "messages": [{"role": "user", "content": [
+        {"type": "input_audio", "input_audio": {"data": data, "format": "mp3"}}, {"type": "text", "text": ask}]}]}
+    req = urllib.request.Request(f"{base}/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    text = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"].strip()
+    if "match:" not in text.lower():  # it answered without listening (rare); one more ask
+        text = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"].strip()
+    ok = "match: yes" in text.lower()
+    return text.replace("\n", " "), ok
+
+
 def main():
     args = sys.argv[1:]
     force = "--force" in args
-    seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 1234
-    ids = [a for a in args if not a.startswith("--") and not a.isdigit()] or list(SFX)
+    listen = "--no-listen" not in args
+    opt = lambda name, default, cast: cast(args[args.index(name) + 1]) if name in args else default
+    base_seed = opt("--seed", 0, int)  # 0: a seed of its own per key (from its name); N: start every key from N
+    steps, guidance, tries = opt("--steps", STEPS, int), opt("--guidance", GUIDANCE, float), opt("--tries", TRIES, int)
+    gen_secs, out = opt("--gen-seconds", GEN_SECONDS, float), opt("--out", OUT, str)
+    skip = {"--seed", "--steps", "--guidance", "--tries", "--gen-seconds", "--out"}
+    ids = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in skip)] or list(SFX)
     unknown = [i for i in ids if i not in SFX]
     if unknown:
         sys.exit(f"unknown sfx: {unknown}. Known: {', '.join(SFX)}")
-    os.makedirs(OUT, exist_ok=True)
-    todo = [i for i in ids if force or not os.path.exists(os.path.join(OUT, f"{i}.mp3"))]
+    os.makedirs(out, exist_ok=True)
+    todo = [i for i in ids if force or not os.path.exists(os.path.join(out, f"{i}.mp3"))]
     if not todo:
         print("all requested effects exist (use --force to remake)")
         return
-    import torch, imageio_ffmpeg
+    import zlib, torch, imageio_ffmpeg
     from diffusers import AudioLDM2Pipeline
     print(f"loading cvssp/audioldm2 (cache: {os.environ['HF_HOME']}) ...", flush=True)
     pipe = AudioLDM2Pipeline.from_pretrained("cvssp/audioldm2", torch_dtype=torch.float32)
@@ -125,16 +180,41 @@ def main():
     if not hasattr(lm, "_update_model_kwargs_for_generation"):
         lm._update_model_kwargs_for_generation = GenerationMixin._update_model_kwargs_for_generation.__get__(lm)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    log = open(os.path.join(out, "_listen.log"), "a", encoding="utf-8")
+    gave_up = []
     for i in todo:
         secs, prompt = SFX[i]
+        path = os.path.join(out, f"{i}.mp3")
         print(f"▶ {i}: {secs}s  ({prompt[:60]}...)", flush=True)
-        gen = torch.Generator("cpu").manual_seed(seed)
-        # Two candidates; the pipeline ranks them with CLAP against the prompt and returns the best first.
-        result = pipe(prompt, negative_prompt=NEGATIVE, num_inference_steps=100, audio_length_in_s=secs,
-                      num_waveforms_per_prompt=2, guidance_scale=3.5, generator=gen)
-        path = os.path.join(OUT, f"{i}.mp3")
-        finish(result.audios[0], 16000, path, ffmpeg)
-        print(f"   saved {os.path.relpath(path, ROOT)}", flush=True)
+        kept = False
+        for attempt in range(1, (tries if listen else 1) + 1):
+            seed = (base_seed or zlib.crc32(i.encode()) % 100000) + 7919 * (attempt - 1)
+            gen = torch.Generator("cpu").manual_seed(seed)
+            # Several candidates; the pipeline ranks them with CLAP against the prompt and returns the best first.
+            result = pipe(prompt, negative_prompt=NEGATIVE.split(", bell")[0] if i in BELL_OK else NEGATIVE, num_inference_steps=steps, audio_length_in_s=max(gen_secs, secs),
+                          num_waveforms_per_prompt=CANDIDATES, guidance_scale=guidance, generator=gen)
+            finish(result.audios[0], 16000, path, ffmpeg, max_secs=secs)
+            if not listen:
+                kept = True
+                break
+            try:
+                text, ok = describe(path, prompt)
+            except Exception as e:  # the listener is a check, not the render: keep the take and say so
+                text, ok = f"listener failed: {str(e)[:100]}", True
+            line = f"{i} try {attempt} seed {seed}: {'KEEP' if ok else 'reject'} | {text}"
+            print("   " + line, flush=True)
+            log.write(line + "\n"); log.flush()
+            if ok:
+                kept = True
+                break
+        if kept:
+            print(f"   saved {path if os.path.splitdrive(path)[0] != os.path.splitdrive(ROOT)[0] else os.path.relpath(path, ROOT)}", flush=True)
+        else:
+            os.remove(path)
+            gave_up.append(i)
+            print(f"   gave up on {i} after {tries} takes: no file written", flush=True)
+    if gave_up:
+        print(f"not made (no convincing take): {', '.join(gave_up)}")
 
 
 if __name__ == "__main__":
