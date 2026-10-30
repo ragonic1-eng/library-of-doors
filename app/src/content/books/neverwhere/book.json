@@ -10744,10 +10744,9 @@
       "beats": [
         {
           "text": "Stop them, says Door. I'll open your door.",
-          "still": "nw-20.4-stop",
+          "still": "nw-20.3-gasp",
           "cast": [
-            "door",
-            "aurie"
+            "door"
           ]
         },
         {
