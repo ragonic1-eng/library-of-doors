@@ -6235,19 +6235,27 @@
       "episodeTitle": "Part Seven · Chapter 25 · The Kindly Ones",
       "music": "lullaby",
       "fx": "dust",
-      "recap": "Lyta Hall's son Daniel was stolen, and a burnt changeling left in his crib. Lyta believes Aurie took him.",
+      "recap": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame Aurie.",
       "beats": [
         {
           "card": "The waking world · two years later",
           "still": "lyta-nursery"
         },
         {
-          "text": "Lyta Hall's son Daniel is two years old. Tonight his crib is empty, but for a small burnt body under the blanket.",
+          "text": "Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.",
           "still": "still-empty-crib"
         },
         {
-          "text": "It is not Daniel. It is a changeling, left by Loki, who has carried the real child away for a purpose of his own.",
+          "text": "It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.",
           "still": "still-loki-daniel"
+        },
+        {
+          "text": "Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw everything he was planning. A god of lies cannot rest while someone knows him that well.",
+          "still": "still-loki-daniel"
+        },
+        {
+          "text": "He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the rest.",
+          "still": "still-empty-crib"
         },
         {
           "text": "Loki owes Odin a favour, and Odin was given Hell's key by Aurie's own hand.",
@@ -6338,6 +6346,9 @@
           "aftermath": [
             {
               "text": "Aurie sits down again. Lucienne does not argue. She has learned which silences to keep."
+            },
+            {
+              "text": "But that night, without asking, Lucienne takes her lantern and goes looking for the child."
             }
           ]
         }
@@ -6612,12 +6623,16 @@
       "episodeTitle": "Chapter 27 · Thessaly",
       "music": "kindly-ones",
       "fx": "mist",
-      "recap": "Lyta walked into the night, and the witch Thessaly showed her the way to the Kindly Ones. Aurie met them at the crossroads.",
+      "recap": "Lyta walked into the night. Thessaly, the moon witch who was once Aurie's lover, hid her and showed her the road to the Kindly Ones, the Furies who punish the spilling of family blood. Aurie met them at the crossroads.",
       "beats": [
         {
           "text": "Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.",
           "still": "still-lyta-walks",
           "ambience": "night-forest"
+        },
+        {
+          "text": "She has one thought left: someone must pay for her son. There are old powers who punish that crime. She does not know their road. She only walks.",
+          "still": "still-lyta-walks"
         },
         {
           "card": "A crossroads, under a low moon",
@@ -6628,10 +6643,34 @@
           "still": "still-thessaly"
         },
         {
-          "text": "Thessaly. A witch of the old kind. She has pulled the moon down from the sky before, when someone annoyed her."
+          "text": "Thessaly, the last of the witches of Thessaly, in Greece. Poets wrote about her kind before Homer: women who can pull the moon down out of the sky.",
+          "still": "still-thessaly"
         },
         {
-          "text": "She has decided to help Lyta. She does not much care what that costs anyone else."
+          "text": "Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.",
+          "still": "still-thessaly"
+        },
+        {
+          "text": "When she heard a mother crying that the Queen of Dreams had stolen her son, she believed it. It sounded like Aurie. So she hid Lyta from every dream that came looking, and tonight she will show her the way.",
+          "still": "witch-crossroads"
+        },
+        {
+          "text": "At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.",
+          "still": "still-kindly-ones"
+        },
+        {
+          "text": "They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.",
+          "still": "orpheus-shrine",
+          "if": [
+            "ORPHEUS_RELEASED"
+          ]
+        },
+        {
+          "text": "They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet.",
+          "still": "still-kindly-ones",
+          "unless": [
+            "ORPHEUS_RELEASED"
+          ]
         },
         {
           "text": "Aurie steps out of the mist onto the road.",
@@ -6703,6 +6742,10 @@
             {
               "text": "Aurie steps off the road. Lyta walks past her without looking, toward three old women at a loom.",
               "still": "still-kindly-ones"
+            },
+            {
+              "text": "Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.",
+              "still": "still-kindly-ones"
             }
           ]
         },
@@ -6725,12 +6768,21 @@
           "next": "7.3",
           "aftermath": [
             {
-              "text": "Thessaly sighs, and pulls the moon down out of the sky.",
+              "text": "Thessaly sighs. She kneels at the puddle where the moon lies reflected, cups the water in her hands, and says a word older than Greek.",
               "still": "still-thessaly",
               "sfx": "thunder"
             },
             {
-              "text": "By the time Aurie can see again, they are gone, and she has lost a night she did not have.",
+              "text": "She lifts her hands. The moon in the water rises with them, and the moon in the sky comes down to meet it, huge and white, until there is no road and no night, only light.",
+              "still": "witch-crossroads",
+              "haptic": "shiver"
+            },
+            {
+              "text": "Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.",
+              "clip": "aurie-thessaly"
+            },
+            {
+              "text": "Lyta is already at the loom.",
               "still": "still-kindly-ones"
             }
           ]
@@ -6802,6 +6854,10 @@
           "haptic": "shiver"
         },
         {
+          "text": "Lyta gave them her claim. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.",
+          "still": "dreaming-siege"
+        },
+        {
           "text": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They let every dream leave the library before they touch it.",
           "still": "still-kindly-ones",
           "if": [
@@ -6827,6 +6883,42 @@
             "THESSALY_TOLD"
           ],
           "still": "still-kindly-ones"
+        },
+        {
+          "text": "She does not know that her son is alive. In a cold house by the sea, Loki was holding him above a silver fire, to burn the mortal out of him.",
+          "still": "still-loki-fire",
+          "unless": [
+            "DANIEL_IN_DREAMING",
+            "DANIEL_HOME"
+          ]
+        },
+        {
+          "text": "Lucienne found them, because no one had told her not to look. She said the one name Loki fears, and he let the boy go.",
+          "clip": "2.1c",
+          "if": [
+            "IGNORED_LYTA"
+          ],
+          "unless": [
+            "DANIEL_IN_DREAMING",
+            "DANIEL_HOME"
+          ]
+        },
+        {
+          "text": "When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said the one name Loki fears, and he let the boy go.",
+          "clip": "2.1c",
+          "unless": [
+            "IGNORED_LYTA",
+            "DANIEL_IN_DREAMING",
+            "DANIEL_HOME"
+          ]
+        },
+        {
+          "text": "Daniel sleeps in the Dreaming now, among the books, while his mother walks the other way.",
+          "still": "still-daniel-library",
+          "unless": [
+            "DANIEL_IN_DREAMING",
+            "DANIEL_HOME"
+          ]
         },
         {
           "text": "Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library.",

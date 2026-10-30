@@ -1,0 +1,53 @@
+SANDMAN PART SEVEN: THE KINDLY ONES. Story fix for sign-off. Lines marked NEW are added or rewritten.
+
+=== 7.0  The Empty Crib ===
+   [card] The waking world · two years later
+NEW Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.   (still-empty-crib)
+NEW It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.   (still-loki-daniel)
+NEW Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw everything he was planning. A god of lies cannot rest while someone knows him that well.   (still-loki-daniel)
+NEW He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the rest.   (still-empty-crib)
+    Loki owes Odin a favour, and Odin was given Hell's key by Aurie's own hand. [only if LOKI_DEBT]   (still-norse)
+    The Corinthian walks beside him, smiling. Aurie let him go, once. [only if CORINTHIAN_FREE]   (still-loki-corinthian)
+    Lyta does not know any of that. She remembers only the pale woman who looked at her son and said: mine. [only if LYTA_THREATENED]   (still-aurie-false-house)
+    Lyta does not know any of that. She knows only that her son was conceived in the Dreaming, and that its queen has always watched him. [not if LYTA_THREATENED]   (still-loki-daniel)
+    In the Dreaming, Lucienne brings Aurie the news. Aurie rises from her throne.   (aurie-news)
+  > choice: A mortal cannot harm the Dreaming.
+      Aurie sits down again. Lucienne does not argue. She has learned which silences to keep.   ()
+  NEW But that night, without asking, Lucienne takes her lantern and goes looking for the child.   ()
+
+=== 7.2  Thessaly ===
+    Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.   (still-lyta-walks)
+NEW She has one thought left: someone must pay for her son. There are old powers who punish that crime. She does not know their road. She only walks.   (still-lyta-walks)
+   [card] A crossroads, under a low moon
+    Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.   (still-thessaly)
+NEW Thessaly, the last of the witches of Thessaly, in Greece. Poets wrote about her kind before Homer: women who can pull the moon down out of the sky.   (still-thessaly)
+NEW Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.   (still-thessaly)
+NEW When she heard a mother crying that the Queen of Dreams had stolen her son, she believed it. It sounded like Aurie. So she hid Lyta from every dream that came looking, and tonight she will show her the way.   (witch-crossroads)
+NEW At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.   (still-kindly-ones)
+NEW They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her. [only if ORPHEUS_RELEASED]   (orpheus-shrine)
+NEW They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet. [not if ORPHEUS_RELEASED]   (still-kindly-ones)
+    Aurie steps out of the mist onto the road.   (aurie-thessaly)
+  > choice: Go, then.
+      Aurie steps off the road. Lyta walks past her without looking, toward three old women at a loom.   (still-kindly-ones)
+  NEW Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.   (still-kindly-ones)
+  > choice: No. This ends here.
+  NEW Thessaly sighs. She kneels at the puddle where the moon lies reflected, cups the water in her hands, and says a word older than Greek.   (still-thessaly)
+  NEW She lifts her hands. The moon in the water rises with them, and the moon in the sky comes down to meet it, huge and white, until there is no road and no night, only light.   (witch-crossroads)
+  NEW Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.   (aurie-thessaly)
+  NEW Lyta is already at the loom.   (still-kindly-ones)
+
+=== 7.3  The Siege ===
+   [card] The Dreaming
+    The Kindly Ones come to the Dreaming. Three old women, who were once the Maiden, the Mother and the Crone.   (7.3a)
+    They do not hurry. They do not need to. Everything they touch turns to sand and is gone.   (undefined)
+NEW Lyta gave them her claim. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.   (dreaming-siege)
+    The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They let every dream leave the library before they touch it. [only if THANKED_THREE]   (still-kindly-ones)
+    The Crone remembers a queen who was rude to her at a crossroads, long ago. They begin with the library. [only if RUDE_TO_THREE]   (still-kindly-ones)
+    Lyta walks behind them. She has stopped feeling anything at all. [not if THESSALY_TOLD]   (undefined)
+    Lyta walks behind them. Thessaly told her the truth, and she has started, very quietly, to doubt. [only if THESSALY_TOLD]   (still-kindly-ones)
+NEW She does not know that her son is alive. In a cold house by the sea, Loki was holding him above a silver fire, to burn the mortal out of him. [not if DANIEL_IN_DREAMING / DANIEL_HOME]   (still-loki-fire)
+NEW Lucienne found them, because no one had told her not to look. She said the one name Loki fears, and he let the boy go. [only if IGNORED_LYTA] [not if DANIEL_IN_DREAMING / DANIEL_HOME]   (2.1c)
+NEW When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said the one name Loki fears, and he let the boy go. [not if IGNORED_LYTA / DANIEL_IN_DREAMING / DANIEL_HOME]   (2.1c)
+NEW Daniel sleeps in the Dreaming now, among the books, while his mother walks the other way. [not if DANIEL_IN_DREAMING / DANIEL_HOME]   (still-daniel-library)
+    Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library. [only if FOUGHT_THESSALY]   (aurie-thessaly)
+   ... (the siege and her friends arriving, unchanged)
