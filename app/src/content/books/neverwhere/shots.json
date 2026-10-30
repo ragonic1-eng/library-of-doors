@@ -489,7 +489,7 @@
     },
     "nw-20.3-scream-v": {
       "kind": "clip",
-      "scene": "20.3",
+      "scene": "20.10",
       "cast": [
         "islington"
       ],
@@ -8448,9 +8448,11 @@
       "source": "novel 16-06 line 8417",
       "keyframe": "In the marsh: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, barefoot, a grubby blanket round his shoulders, a filthy cloth knotted round his cut throat) stumbles on a half-sunk rib cage; a small black obsidian token flies from his fingers toward the water.",
       "staging": "Medium shot at eye level, side-on: the marquis centre, stumbling forward; the token in the air right.",
-      "kind": "still",
+      "kind": "clip",
       "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
-      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 5,
+      "motion": "The barefoot marquis steps onto a half-buried rib cage; it gives, he stumbles, and the small black obsidian figure flies from his hand in an arc and drops into the black water with a small splash; rings spread and fade. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-18.3-glint": {
       "audited": true,
@@ -8784,9 +8786,11 @@
       "source": "novel 16-11 line 8589",
       "keyframe": "In the flooded brick tunnel: the Great Beast of London (a colossal boar the size of a bull elephant, black-brown bristled hide stuck with broken spears and blades, two great curved tusks, small red eyes) thunders past along the far wall, a raw gash in its flank, water exploding round its legs.",
       "staging": "Wide shot at eye level, side-on: the Beast across the frame, charging left to right.",
-      "kind": "still",
+      "kind": "clip",
       "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
-      "scale": "Scale: People and creatures: the Great Beast of London 3.2 m (at the shoulder, about 6 m long). Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: the Great Beast of London 3.2 m (at the shoulder, about 6 m long). Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 5,
+      "motion": "The wounded Beast thunders past, filling the tunnel wall to wall, blood streaking its flank, broken spears rattling in its hide; marsh water explodes from its hooves; it vanishes into the dark and the sound goes with it. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-19.2-water": {
       "audited": true,
@@ -8812,9 +8816,11 @@
       "source": "novel 16-11 line 8589",
       "keyframe": "In the flooded tunnel by flare light: Aurie, seen from behind in her bloodied, torn sweater and jeans (mud to the knees, blood on her sleeves, her long dark hair tangled) heaves her shoulder against the flank of the dead Great Beast of London (lying on its side, a colossal boar the size of a bull elephant, black-brown bristled hide stuck with broken spears and blades, two great curved tusks, small red eyes); Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings) lies pinned beneath its foreleg.",
       "staging": "Medium-wide at eye level: the Beast's carcass across the frame; Aurie left, back to camera, shoving; Hunter right, pinned beneath.",
-      "kind": "still",
+      "kind": "clip",
       "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; the Great Beast of London 3.2 m (at the shoulder, about 6 m long), about twice Aurie's height; Hunter 1.78 m, about half a head taller than Aurie. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the Great Beast of London 3.2 m (at the shoulder, about 6 m long), about twice Aurie's height; Hunter 1.78 m, about half a head taller than Aurie. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 6,
+      "motion": "Aurie sets her shoulder to the dead Beast's flank and shoves, legs driving in the mud; the huge carcass rocks and slides half a metre, freeing Hunter's legs; Aurie staggers and catches herself on the hide; her face stays turned from camera. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-19.3-wall": {
       "audited": true,
@@ -9262,7 +9268,7 @@
     },
     "nw-20.3-finger": {
       "audited": true,
-      "scene": "20.3",
+      "scene": "20.10",
       "cast": [
         "vandemar",
         "aurie"
@@ -9271,13 +9277,15 @@
       "source": "novel 17-03 line 8733",
       "keyframe": "In the candlelit hall: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) holds the left hand of Aurie, seen from behind in her bloodied, torn sweater and jeans (mud to the knees, blood on her sleeves, her long dark hair tangled) in his huge ringed fist, bending her little finger back, his face blank; she buckles at the knees.",
       "staging": "Medium two-shot at eye level: Vandemar right, facing camera, holding her hand; Aurie left, seen from behind, buckling.",
-      "kind": "still",
+      "kind": "clip",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m, about one and a half heads taller than Aurie; Aurie 1.65 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Mr Vandemar 2.05 m, about one and a half heads taller than Aurie; Aurie 1.65 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 5,
+      "motion": "Vandemar takes her little finger in his fist and, without expression, bends it back until it snaps; her whole body jerks once and folds forward; her head stays down, her face hidden by her hair; he lets go and steps back. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-20.3-marquis": {
       "audited": true,
-      "scene": "20.3",
+      "scene": "20.10",
       "cast": [
         "croup",
         "marquis"
@@ -9292,7 +9300,7 @@
     },
     "nw-20.3-lucifer": {
       "audited": true,
-      "scene": "20.3",
+      "scene": "20.10",
       "cast": [
         "islington"
       ],
@@ -9306,7 +9314,7 @@
     },
     "nw-20.3-atlantis": {
       "audited": true,
-      "scene": "20.3",
+      "scene": "20.10",
       "cast": [
         "islington"
       ],
@@ -9320,7 +9328,7 @@
     },
     "nw-20.3-call": {
       "audited": true,
-      "scene": "20.3",
+      "scene": "20.10",
       "cast": [
         "islington",
         "croup"
@@ -9421,9 +9429,11 @@
       "source": "novel 17-10 line 8896",
       "keyframe": "In the candlelit hall: Mr Vandemar (huge, about 2.05 m, bristle-cut grey-and-black hair, blank face, the same wrong suit, raven-skull rings) holds a thin blade under the ear of Aurie, seen from behind in her bloodied, torn sweater and jeans (mud to the knees, blood on her sleeves, her long dark hair tangled, her left little finger broken), a line of blood on her neck; beyond them Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice, a bruise on her cheek) strains against her chains.",
       "staging": "Medium-wide at eye level: Aurie foreground left, seen from behind; Vandemar behind her, centre, the blade at her ear; Door right background, chained.",
-      "kind": "still",
+      "kind": "clip",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie; Door 1.52 m, about half a head shorter than Aurie. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Mr Vandemar 2.05 m, about one and a half heads taller than Aurie; Door 1.52 m, about half a head shorter than Aurie. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 5,
+      "motion": "Vandemar slides the flat of the blade under her ear and draws it across in one slow stroke; a thin line of blood runs down her neck; she flinches but keeps her head turned away from camera; beyond her, Door strains against her chains and cannot reach. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-20.8-matter": {
       "audited": true,
@@ -9672,13 +9682,15 @@
       "source": "novel 17-16 line 9037",
       "keyframe": "Mr Croup (thin, pallid, lank greasy orange hair, graveyard grin, greasy black suit with wrong seams) tumbles away into the blinding orange and purple light, a torn strip of black suit cloth fluttering from his fist, still talking.",
       "staging": "Wide shot from behind the doorframe at eye level: the light filling the frame; Croup small, centre, falling away.",
-      "kind": "still",
+      "kind": "clip",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: Mr Croup 1.68 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Mr Croup 1.68 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 6,
+      "motion": "Croup clings to the back of Vandemar's coat, legs streaming toward the light; the old cloth rips with a long tear; he falls away backwards into the glare, still talking, and dwindles to nothing. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-20.5-sleep": {
       "audited": true,
-      "scene": "20.5",
+      "scene": "20.9",
       "cast": [
         "marquis"
       ],
@@ -9728,9 +9740,11 @@
       "source": "novel 17-15 line 9026",
       "keyframe": "the Angel Islington (petite, sweet-faced, pearl-grey eyes, long soft golden waves, a single length of thin sheer ancient cloth pinned at one shoulder, barefoot) tumbles away into a blinding maelstrom of orange and purple light beyond the black flint door, small and falling.",
       "staging": "Wide shot from behind the doorframe at eye level: the light filling the frame; Islington small, centre, falling away.",
-      "kind": "still",
+      "kind": "clip",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: the Angel Islington 1.55 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 6,
+      "motion": "The angel's fingers slip from the pillar one by one; she is torn away horizontally into the blinding light, gauze streaming, mouth open, and shrinks to a spark and is gone; candles stream after her. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-20.5-croup": {
       "audited": true,
@@ -9765,19 +9779,21 @@
     },
     "nw-20.5-slam": {
       "audited": true,
-      "scene": "20.5",
+      "scene": "20.9",
       "cast": [],
       "place": "great-hall",
       "source": "novel 17-17 line 9069",
       "keyframe": "The huge black flint door slammed shut in the dark rock hall, one last guttering candle beside it, candle stubs scattered over the floor.",
       "staging": "Wide shot at eye level: the shut door centre, the hall dark round it.",
-      "kind": "still",
+      "kind": "clip",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 5,
+      "motion": "The great black flint door swings shut against the glare, faster and faster, and slams; the light cuts to black; one candle flame remains, guttering, at the edge of frame. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-20.5-dark": {
       "audited": true,
-      "scene": "20.5",
+      "scene": "20.9",
       "cast": [
         "aurie",
         "door",
@@ -9848,9 +9864,11 @@
       "source": "added (NO_COPY save path, story map 8.4)",
       "keyframe": "Door (short choppy near-black hair with copper lights, fire-opal eyes, the enormous brown leather flying jacket over her patchwork corset bodice) throws her weight against the black flint door and slams it shut on the golden light; Aurie, seen from behind in her bloodied, torn sweater and jeans (mud to the knees, blood on her sleeves, her long dark hair tangled, her left little finger broken) shoves beside her.",
       "staging": "Medium two-shot at eye level, side-on: Door left and Aurie right, seen from behind, shoulders to the door.",
-      "kind": "still",
+      "kind": "clip",
       "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
-      "scale": "Scale: People and creatures: Door 1.52 m, about half a head shorter than Aurie; Aurie 1.65 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Door 1.52 m, about half a head shorter than Aurie; Aurie 1.65 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 5,
+      "motion": "Door throws her whole weight against the flint door; it swings shut on the gold light and the struggle beyond; the glow narrows to a line and goes out; Aurie, chained at her pillar and seen from behind, flinches at the boom. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-20.6-unpaid": {
       "audited": true,
@@ -9885,7 +9903,7 @@
     },
     "nw-21.1-serpentine": {
       "audited": true,
-      "scene": "21.1",
+      "scene": "21.6",
       "cast": [
         "serpentine"
       ],
@@ -9900,7 +9918,7 @@
     },
     "nw-21.1-lift": {
       "audited": true,
-      "scene": "21.1",
+      "scene": "21.6",
       "cast": [
         "serpentine",
         "hunter",
@@ -9910,13 +9928,15 @@
       "source": "novel 18-01 line 9107",
       "keyframe": "In the flooded tunnel by lantern light: Serpentine (a towering old woman, grey hair piled high, a white leather corset and boots over a shredded lace wedding dress) hauls the body of Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings, dead, eyes closed) out from under the carcass of the Great Beast of London, a colossal boar the size of a bull elephant lying dead on its side.",
       "staging": "Medium-wide at eye level: the carcass across the background; Serpentine centre, bending, facing camera; Hunter's body in her hands.",
-      "kind": "still",
+      "kind": "clip",
       "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
-      "scale": "Scale: People and creatures: Serpentine 1.9 m; Hunter 1.78 m, about half a head shorter than Serpentine; the Great Beast of London 3.2 m (at the shoulder, about 6 m long), about 1.5 times Serpentine's height. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Serpentine 1.9 m; Hunter 1.78 m, about half a head shorter than Serpentine; the Great Beast of London 3.2 m (at the shoulder, about 6 m long), about 1.5 times Serpentine's height. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 6,
+      "motion": "Serpentine braces, grips the dead Hunter under the arms and drags her out from under the Beast's flank in two heaves; the carcass does not move; she gathers the body up against her chest and straightens; her women raise their lanterns. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-21.1-carry": {
       "audited": true,
-      "scene": "21.1",
+      "scene": "21.6",
       "cast": [
         "serpentine",
         "hunter"
@@ -10963,7 +10983,7 @@
     },
     "nw-22.4-empty": {
       "audited": true,
-      "scene": "22.4",
+      "scene": "22.6",
       "cast": [],
       "place": "brick-wall",
       "source": "novel 20-11 line 10046",
@@ -10975,7 +10995,7 @@
     },
     "nw-22.4-doorway": {
       "audited": true,
-      "scene": "22.4",
+      "scene": "22.6",
       "cast": [
         "oldwoman",
         "aurie"
@@ -10990,7 +11010,7 @@
     },
     "nw-22.4-note": {
       "audited": true,
-      "scene": "22.4",
+      "scene": "22.6",
       "cast": [
         "aurie",
         "oldwoman"
@@ -11006,7 +11026,7 @@
     "nw-22.4-cut-v": {
       "audited": true,
       "kind": "clip",
-      "scene": "22.4",
+      "scene": "22.6",
       "cast": [
         "aurie"
       ],
@@ -11042,9 +11062,11 @@
       "source": "ending (end-A); novel 20-13 line 10099",
       "keyframe": "In a dark brick wall off Brewer Street at night: the door shape scratched into the bricks has become a real doorway, opening onto deep darkness.",
       "staging": "Medium shot at eye level, square to the wall: the dark doorway centre.",
-      "kind": "still",
+      "kind": "clip",
       "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
-      "scale": "Scale: The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 6,
+      "motion": "The three scratched lines glow faintly, deepen into grooves, then into a gap; the bricks inside the shape darken and recede until the doorway opens onto deep darkness; rain blows into it and vanishes. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-23.1-marquis": {
       "audited": true,
@@ -11069,9 +11091,11 @@
       "source": "ending (end-Avar); novel 20-13 line 10099",
       "keyframe": "A section of dark brick wall off Brewer Street at night swings inward like a door, warm candlelight spilling out onto the wet pavement.",
       "staging": "Medium shot at eye level, square to the wall: the opening centre.",
-      "kind": "still",
+      "kind": "clip",
       "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
-      "scale": "Scale: The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "seconds": 6,
+      "motion": "A door-shaped section of the brick wall shudders, then swings inward like a heavy door; warm candlelight spills out across the wet pavement; dust falls from the lintel. Bodies keep true human proportions throughout and limbs never stretch; costumes, hair and faces stay exactly as in the first frame. Locked-off camera; no cut."
     },
     "nw-23.2-door": {
       "audited": true,
@@ -11201,6 +11225,109 @@
       "kind": "still",
       "location": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
       "scale": "Scale: People and creatures: Lucienne 1.8 m. Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-20.5-chain": {
+      "audited": true,
+      "scene": "20.5",
+      "cast": [
+        "aurie"
+      ],
+      "place": "great-hall",
+      "source": "novel 17-13 line 8986",
+      "keyframe": "In the howling pull toward the open flint door's blinding orange and purple light: Aurie, seen from behind in her bloodied sweater and jeans (mud to the knees, her long dark hair tangled), chained by one wrist to a black iron pillar, her body dragged toward the glare, her hair streaming toward the door.",
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera; the chain taut from her wrist to the pillar left; the blazing door beyond.",
+      "kind": "still",
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-20.9-marquis": {
+      "audited": true,
+      "scene": "20.9",
+      "cast": [
+        "aurie",
+        "marquis"
+      ],
+      "place": "great-hall",
+      "source": "novel 17-17 line 9069",
+      "keyframe": "In the near-dark of the angel's hall, one candle guttering: Aurie, seen from behind in her bloodied sweater and jeans (mud to the knees, her long dark hair tangled) kneels over the marquis de Carabas (tall, lean, very dark skin, long locs tied back, barefoot, a grubby blanket round his shoulders, a filthy cloth knotted round his cut throat), who lies propped against an iron pillar, eyes open, talking.",
+      "staging": "Medium two-shot at eye level: Aurie left foreground, seen from behind, kneeling; the marquis right, propped against the pillar, facing her and camera.",
+      "kind": "still",
+      "location": "Islington's Great Hall: rock walls, iron pillars running into the dark, a waterfall into a small rock-pool, hundreds of candles, a huge door of black flint set in silver tarnished almost black between two iron pillars.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the marquis de Carabas 1.88 m, about one head taller than Aurie. Iron pillars about 8 m tall; the black flint door about 4 m tall, more than twice a person's height; candles stand knee- to waist-high; the rock-pool about 2 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "loop-marquis-21.1": {
+      "audited": true,
+      "kind": "loop",
+      "key": "marquis-21.1",
+      "scene": "21.1",
+      "cast": [
+        "marquis"
+      ],
+      "place": "friars-crypt",
+      "source": "novel 19-03 line 9231",
+      "keyframe": "First frame of a talking loop. Medium shot in a low candlelit crypt room under the Black Friars' abbey: the marquis de Carabas (tall, lean, very dark skin, long locs tied back, barefoot, a grubby blanket round his shoulders, a filthy cloth knotted round his cut throat) sits in an old wooden wheelchair facing the camera at a slight angle, chin up, amused, mouth closed.",
+      "motion": "He talks, dry and theatrical, one eyebrow rising, a hand lifting from the blanket now and then; he keeps facing the camera; small movements only. Locked-off camera; no cut.",
+      "staging": "Medium shot at eye level: the marquis alone, centre, in the wheelchair, three-quarter to camera.",
+      "location": "A low, crypt-like room under the Black Friars' abbey, candlelit: a long wall of portraits of those who failed the Ordeal, Polaroids among sepia prints, pencil sketches and painted miniatures.",
+      "scale": "Scale: People and creatures: the marquis de Carabas 1.88 m. The ceiling is low, about 2.2 m; each picture is palm-sized. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-22.6-finger": {
+      "audited": true,
+      "scene": "22.6",
+      "cast": [
+        "aurie"
+      ],
+      "place": "brewer-wall",
+      "source": "novel 20-12 line 10079",
+      "newPlace": "Round the corner, off Brewer Street.",
+      "keyframe": "In a dark narrow street off Brewer Street at night: Aurie, seen from behind in her smart black office suit (her long dark hair loose to mid-back) stands at a dark brick wall with her bare palm flat on the bricks at head height, rain running down the wall.",
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, at the wall.",
+      "kind": "still",
+      "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-22.6-knock": {
+      "audited": true,
+      "scene": "22.6",
+      "cast": [
+        "aurie"
+      ],
+      "place": "brewer-wall",
+      "source": "novel 20-12 line 10079",
+      "keyframe": "In the dark street off Brewer Street at night: Aurie, seen from behind in her smart black office suit (her long dark hair loose to mid-back) hammers on the dark brick wall with the side of her fist, a tall door shape scratched pale in the brick before her, rain falling.",
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, her fist on the wall.",
+      "kind": "still",
+      "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-22.6-wait": {
+      "audited": true,
+      "scene": "22.6",
+      "cast": [
+        "aurie"
+      ],
+      "place": "brewer-wall",
+      "source": "novel 20-12 line 10079",
+      "keyframe": "In the dark street off Brewer Street at night: Aurie in her smart black office suit (her little finger still splinted, her long dark hair loose) sits on the wet pavement with her back against the dark brick wall, head bowed, hands open in her lap, the scratched door shape above her, rain falling.",
+      "staging": "Medium-wide at eye level, side-on: Aurie centre, seated against the wall, her face turned down and away.",
+      "kind": "still",
+      "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-23.4-knuckles": {
+      "audited": true,
+      "scene": "23.4",
+      "cast": [
+        "aurie"
+      ],
+      "place": "brewer-wall",
+      "lookKey": "office suit",
+      "source": "ending (end-C); the wall, novel 20-12 line 10079",
+      "keyframe": "At grey dawn in a narrow street off Brewer Street: Aurie in her smart black office suit (her little finger still splinted, her long dark hair loose) sits on the wet pavement with her back against the dark brick wall, her hands open in her lap, the knuckles raw, no door shape on the bricks.",
+      "staging": "Medium-wide at eye level: Aurie centre, seated against the wall, three-quarter to camera, eyes down.",
+      "kind": "still",
+      "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

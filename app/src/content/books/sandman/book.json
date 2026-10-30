@@ -21,6 +21,13 @@
           "text": "Her librarian, Lucienne, reads her the day's report. A nightmare has tried to slip out into the waking world."
         },
         {
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Close your hand.",
+            "ms": 3000
+          }
+        },
+        {
           "text": "Aurie closes her hand, and the nightmare is unmade.",
           "clip": "0.0b",
           "sfx": "sand-magic"
@@ -30,7 +37,8 @@
           "clip": "0.0d"
         },
         {
-          "text": "A circle of chalk reaches up through her floor, and pulls her down."
+          "text": "A circle of chalk reaches up through her floor, and pulls her down.",
+          "haptic": "jolt"
         }
       ],
       "next": "1.1",
@@ -61,7 +69,8 @@
         },
         {
           "text": "Aurie wakes inside a sphere of glass, ringed by a circle she cannot cross.",
-          "clip": "1.1a-v3"
+          "clip": "1.1a-v3",
+          "haptic": "shiver"
         },
         {
           "text": "His men carry off her three treasures: her helm, her pouch of sand, and her ruby.",
@@ -1197,8 +1206,15 @@
           "text": "A sleeping mind is a door. And Aurie is the queen of dreams."
         },
         {
+          "gesture": {
+            "kind": "swipe",
+            "prompt": "Step through the glass."
+          }
+        },
+        {
           "text": "She steps through his dream, and out of the glass. The circle crumbles to dust.",
-          "clip": "1.5b"
+          "clip": "1.5b",
+          "haptic": "jolt"
         },
         {
           "text": "Alex hears the glass break. Paul wheels him down, and there she is.",
@@ -2154,8 +2170,16 @@
           "next": "2.6",
           "aftermath": [
             {
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Press your hand to the ice.",
+                "ms": 3000
+              }
+            },
+            {
               "text": "Nada presses her hand to the ice. Aurie presses hers to the other side.",
-              "clip": "aurie-nada"
+              "clip": "aurie-nada",
+              "haptic": "heartbeat"
             },
             {
               "text": "A promise, made in Hell. Hell will remember it.",
@@ -2518,7 +2542,8 @@
           "aftermath": [
             {
               "text": "Dee sees her coming. The ruby turns on her, and she is nearly unmade.",
-              "clip": "2.9c"
+              "clip": "2.9c",
+              "haptic": "jolt"
             },
             {
               "text": "She crawls into the stone itself, wounded, to finish it there.",
@@ -3345,8 +3370,15 @@
           "next": "4.2",
           "aftermath": [
             {
+              "gesture": {
+                "kind": "swipe",
+                "prompt": "Cut."
+              }
+            },
+            {
               "text": "Aurie cuts. The wings fall away into a storm of feathers.",
-              "clip": "4.1c"
+              "clip": "4.1c",
+              "haptic": "jolt"
             },
             {
               "text": "Lucifer thanks her, which he has never done before, and walks out into the waking world."
@@ -4624,7 +4656,8 @@
         {
           "text": "She dreams. And the walls between the dreams of everyone in the house come down.",
           "clip": "5.2bb",
-          "ambience": "vortex"
+          "ambience": "vortex",
+          "haptic": "shiver"
         },
         {
           "text": "Every dreamer falls into one shared dream, and the shared dream begins to swallow the Dreaming.",
@@ -6765,7 +6798,8 @@
         },
         {
           "text": "They do not hurry. They do not need to. Everything they touch turns to sand and is gone.",
-          "sfx": "sand-magic"
+          "sfx": "sand-magic",
+          "haptic": "shiver"
         },
         {
           "text": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They let every dream leave the library before they touch it.",
@@ -6818,7 +6852,8 @@
         },
         {
           "text": "And then, one by one, the friends she made come to her door.",
-          "still": "still-siege-steps"
+          "still": "still-siege-steps",
+          "haptic": "heartbeat"
         },
         {
           "text": "Paul McGuire, an old man now, dreams himself to the gates, holding Alex Burgess by the hand. For once in his life, Alex is not afraid.",
@@ -6959,7 +6994,19 @@
           ]
         }
       ],
-      "ambience": "siege"
+      "ambience": "siege",
+      "holdChoice": {
+        "prompt": "Hold the gates.",
+        "ms": 8000,
+        "hold": "7.3.DEFEND",
+        "release": "7.3.SEND",
+        "whispers": [
+          "They do not hurry. They do not need to.",
+          "Let them go. Let them live.",
+          "The lantern is still lit.",
+          "Everything they touch turns to sand."
+        ]
+      }
     },
     "7.4": {
       "id": "7.4",
@@ -7419,7 +7466,8 @@
         },
         {
           "text": "And Death, who speaks last. She was the best of us, she says. She learned to change. Most of us never do.",
-          "still": "still-death-steps"
+          "still": "still-death-steps",
+          "haptic": "heartbeat"
         }
       ],
       "ambience": "wake",
@@ -7464,7 +7512,8 @@
         },
         {
           "text": "She stands before her cracked throne in a realm of ash, and the nightmares she can no longer hold drift out into the waking world.",
-          "clip": "aurie-alone"
+          "clip": "aurie-alone",
+          "haptic": "shiver"
         },
         {
           "text": "Once, only once, her sister visits. You won, Death says. Was it worth it?"
@@ -7543,7 +7592,8 @@
         },
         {
           "text": "And on a Greek island, a head that cannot die is still singing, and on still nights she can hear it from her throne.",
-          "still": "still-orpheus"
+          "still": "still-orpheus",
+          "haptic": "heartbeat"
         },
         {
           "text": "She will be queen of the Dreaming forever. She will never change. That was her choice.",
@@ -7722,7 +7772,8 @@
         },
         {
           "text": "Lucifer opens a book bound in something that is not leather, and writes her name in it, in black ink that smokes.",
-          "still": "still-lucifer-book"
+          "still": "still-lucifer-book",
+          "haptic": "shiver"
         },
         {
           "text": "One favour, he says. Of my choosing. At a time of my choosing."
@@ -8255,8 +8306,22 @@
           "clip": "6.2o-g"
         },
         {
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Don't look back.",
+            "ms": 5000,
+            "whispers": [
+              "Not a footstep. Not a breath.",
+              "What if the king lied?",
+              "One step. Just one look.",
+              "The daylight is on your face."
+            ]
+          }
+        },
+        {
           "text": "At the very last step, with the daylight on her face, she looked back. And Eurydice faded like breath on a mirror.",
-          "clip": "6.2o-c"
+          "clip": "6.2o-c",
+          "haptic": "shiver"
         },
         {
           "text": "She had never stopped loving her. She had only stopped trusting the silence."
@@ -8269,7 +8334,8 @@
         {
           "text": "Wine-mad, crowned with ivy, they tore her apart.",
           "clip": "6.2o-i",
-          "ambience": "stream"
+          "ambience": "stream",
+          "haptic": "jolt"
         },
         {
           "text": "Her lyre floated down the river to the sea, still playing.",
@@ -8481,6 +8547,13 @@
         {
           "text": "And somewhere past the end of every story, two sisters walk together down a long road of light.",
           "clip": "fin-walk"
+        },
+        {
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Take her hand.",
+            "ms": 3500
+          }
         },
         {
           "text": "One of them wears black, and has finally stopped being afraid."
@@ -8832,5 +8905,6 @@
         }
       ]
     }
-  }
+  },
+  "storyfix": "storyfix-2026-10-30"
 }
