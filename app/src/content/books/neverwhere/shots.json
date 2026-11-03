@@ -11313,6 +11313,43 @@
       "kind": "still",
       "location": "A dark brick wall in a narrow street off Brewer Street, Soho, at night; a door shape scratched into the bricks.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The scratched door shape is about 2 m high, just taller than a person. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "nw-18.1-lanes-v": {
+      "kind": "clip",
+      "scene": "18.1",
+      "cast": [
+        "aurie",
+        "hunter",
+        "marquis"
+      ],
+      "place": "labyrinth",
+      "location": "The labyrinth under London: old brick sewer tunnels opening into the Fleet Marsh, a floor of mud and foul standing water, whining mosquitoes, lit only by a fitful yellow-amber flare.",
+      "keyframe": "A crooked lost lane deep in the labyrinth under London: brick sewer walls give way to scraps of streets from other centuries, a Georgian shopfront, a Tudor overhang, a dead gas lamp; ahead the cobbles sink into black water and reeds. Aurie, seen from behind in her ruined sweater and jeans (mud to the knees, bleached pale patches on the jeans, her long dark hair tangled) walks first with a spitting amber flare held high and the bronze spear, Hunter (tall Asian woman, a very long dark braid fading to tawny bronze, thin sleeveless dappled grey-brown suede top, leather leggings) close behind her, the marquis de Carabas (tall, lean, very dark skin, long locs tied back, barefoot, a grubby blanket round his shoulders, a filthy cloth knotted round his cut throat) last.",
+      "motion": "The three walk slowly down the lane away from the camera, the flare light sliding over the old shopfronts; the cobbles under their feet turn to mud and then to black water, which rises to their ankles; mosquitoes drift in the flare light. Slow follow from behind.",
+      "seconds": 6,
+      "source": "novel 16-03 to 16-06, lines 8305-8417 (the labyrinth's lost streets into the Fleet Marsh)",
+      "why": "Gap audit (owner sign-off 2026-11-04): carries the gate to the marsh, which was a jump cut.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Hunter 1.78 m, about half a head taller than Aurie; the marquis de Carabas 1.88 m, about one head taller than Aurie. Brick tunnels about 4 m high and 4 m wide: a standing person reaches less than half way to the roof; the Beast's back nearly scrapes it. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "staging": "Wide shot from behind at eye level: Aurie centre with the flare, Hunter behind her left, the marquis furthest right; the lane receding into water.",
+      "audited": true
+    },
+    "nw-21.3-through-v": {
+      "kind": "clip",
+      "scene": "21.3",
+      "cast": [
+        "aurie",
+        "door"
+      ],
+      "place": "tunnels",
+      "location": "Under London: old stone and brick service tunnels, damp walls, puddles on the floor, a low burrow cut into a side wall, one lamp far off, and a blind end of plain brick.",
+      "keyframe": "The end of a dim tiled underpass under London: Door (short choppy near-black hair with copper lights, fire-opal eyes, a new brocade bodice under the enormous old brown leather flying jacket) stands at the blind brick end, one palm laid flat on the empty air in front of her; Aurie (in a borrowed grey friar's robe of rough wool, her long dark hair washed and loose to mid-back, the black sports bag over her shoulder, little finger splinted) stands close to her, three-quarter to the camera, her face large, sharp and fully lit by the far lamp.",
+      "motion": "Door lifts her hand from the wall and lays her palm flat on the empty air in the middle of the underpass; there a tall rectangle of pale gold dawn light opens, frost-white grass and sky beyond it; the light washes over both their faces; Door holds out her other hand, Aurie takes it, and they step through together into the morning. Slow push-in.",
+      "seconds": 6,
+      "source": "novel 19-12, line 9463 (Door opens the way to the island of Westminster)",
+      "why": "Gap audit (owner sign-off 2026-11-04): carries the underpass to London three thousand years ago, which was a jump cut.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Door 1.52 m, about half a head shorter than Aurie. Tunnels about 2.5 m high and 2 m wide, a tall man's head close to the roof; the burrow about 1 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "staging": "Medium two-shot, waist up, at eye level in the underpass: Door left, palm on the air; Aurie right, three-quarter to camera, her face large and sharp.",
+      "audited": true
     }
   }
 }

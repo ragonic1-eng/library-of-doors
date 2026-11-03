@@ -60,30 +60,45 @@ const files = walk(LOCAL);
 // it to the URL (?v=...), so a changed file always gets a fresh address. Narration lines are already named
 // by their text, so they are left out.
 const versions = {};
+const hashes = {};
 for (const f of files) {
   const rel = relative(LOCAL, f).split("\\").join("/");
-  if (rel.includes("/audio/lines/")) continue;
-  versions[rel] = createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 8);
+  hashes[rel] = createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 8);
+  if (!rel.includes("/audio/lines/")) versions[rel] = hashes[rel];
 }
 writeFileSync(join(ROOT, "app", "src", "content", "media-versions.json"), JSON.stringify(versions, Object.keys(versions).sort(), 0) + "\n");
 
+// What was last sent, by content: a file made again at the same size (a re-levelled sound, a re-encoded clip) still
+// goes up. Files with no record yet fall back to comparing sizes.
+const STATE = join(ROOT, "app", ".upload-state.json");
+const sent = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
+if (process.argv.includes("--record")) { // note the files as they are now as already sent (before re-making some in place)
+  for (const f of files) { const rel = relative(LOCAL, f).split("\\").join("/"); if (have.get("clips/" + rel)?.size === statSync(f).size) sent[rel] ??= hashes[rel]; }
+  writeFileSync(STATE, JSON.stringify(sent));
+  console.log(`recorded ${Object.keys(sent).length} files`);
+  process.exit(0);
+}
 let up = 0, skipped = 0, failed = 0;
 for (const f of files) {
-  const pathname = "clips/" + relative(LOCAL, f).split("\\").join("/");
+  const rel = relative(LOCAL, f).split("\\").join("/");
+  const pathname = "clips/" + rel;
   const size = statSync(f).size;
   const existing = have.get(pathname);
-  if (!force && existing && existing.size === size) { skipped++; continue; }
+  const same = sent[rel] ? sent[rel] === hashes[rel] : existing?.size === size;
+  if (!force && existing && same) { sent[rel] = hashes[rel]; skipped++; continue; }
   try {
     const r = await put(pathname, createReadStream(f), {
       access: "public", token, addRandomSuffix: false, allowOverwrite: true,
       contentType: f.endsWith(".mp4") ? "video/mp4" : f.endsWith(".jpg") ? "image/jpeg" : f.endsWith(".ogg") ? "audio/ogg" : f.endsWith(".wav") ? "audio/wav" : "audio/mpeg", cacheControlMaxAge: 31536000,
     });
     up++;
+    sent[rel] = hashes[rel];
     console.log(`↑ ${pathname} -> ${r.url}`);
   } catch (e) {
     failed++;
     console.log(`✗ ${pathname}: ${e.message}`);
   }
 }
+writeFileSync(STATE, JSON.stringify(sent));
 console.log(`uploaded ${up}, unchanged ${skipped}, failed ${failed}`);
 process.exit(failed ? 1 : 0);

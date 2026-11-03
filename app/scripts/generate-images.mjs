@@ -360,6 +360,8 @@ if (existsSync(SHOTS_FILE)) {
     const refs = withLock(names, s.keyframe.refs);
     jobs.push({
       id: `kf-${s.id}`, group: "keyframes", dir: join(K(s.id), "candidates"), approved: join(K(s.id), "keyframe.png"),
+      // the shot names whose face it must carry; before 2026-11-04 only ids on identityOf's list were gated
+      who: names.find((n) => n === "aurie" || n === "alex") ?? undefined,
       prompt: () => `${refGuide(refs)}\n${lockText(names)}\n${s.keyframe.prompt}\nAll people must match their reference images exactly: same faces, hair, spectacles, costumes and builds. Never give one person another person's face.\n${single}\n${STYLE}`.trim(),
       refs,
     });

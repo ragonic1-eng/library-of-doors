@@ -3,6 +3,7 @@
     tools/venv/Scripts/python tools/gen_narration.py --engine gateway [--voice ash] [--force] [--ids id,id] [scene-id ...]
     (each gateway take is transcribed and measured before it is kept; the venv's numpy adds the dead-air check)
     tools/venv/Scripts/python tools/gen_narration.py --engine kokoro [--voice bm_george] [--force]
+    NARRATION_OUT=assets/audio/lines-eleven tools/venv/Scripts/python tools/gen_narration.py --engine elevenlabs [--voice <voice id>] [scene-id ...]
 
 Output: assets/audio/lines-raw/<line id>.mp3, then run tools/pace_lines.py, which writes app/public/clips/sandman/audio/lines/<line id>.mp3 for every narrated beat and aftermath line
 (then `npm run upload` in app/). The line id is FNV-1a of the text, the same as app/src/lib/story/lines.ts,
@@ -10,6 +11,10 @@ so an edited line gets a new file and the game can never play a recording that d
 Engines:
   gateway  gpt-audio-1.5 through the Infistar gateway, directed as an audiobook narrator (a fraction of a fen per line).
   kokoro   Kokoro-82M, open source, runs on CPU, no account.
+  elevenlabs  ElevenLabs Eleven v4 (most expressive), voice George by default. Key: ELEVENLABS_API_KEY in .env.local
+              (made by `npx @elevenlabs/cli onboard`; never in code). Each line hears the line before and after it
+              (request stitching), so the read flows across a scene. Costs about 1 credit per character: the free plan
+              is 10,000 a month, so at most 2 takes per line, and the run stops when the credits left fall under the next line.
   chatterbox  Resemble Chatterbox (MIT), open source, emotion dial; runs on CPU (slow, ~1 min per line). Needs tools/venv-tts.
               --voice <path.wav|mp3> clones that voice; --exaggeration 0.7 --cfg 0.3 for a dramatic read.
 Only lines without an existing file are rendered unless --force.
@@ -33,7 +38,7 @@ DIRECTION = ("You are the narrator of a prestige dark-fantasy series: think the 
              "Never flat, never sing-song, never a documentary read. Add nothing to the words.")
 
 def load_env():
-    for f in (os.path.join(ROOT, ".env"),):
+    for f in (os.path.join(ROOT, ".env"), os.path.join(ROOT, ".env.local")):
         if os.path.exists(f):
             for line in open(f, encoding="utf-8"):
                 if "=" in line and not line.startswith("#"):
@@ -102,6 +107,27 @@ def _gateway_tts(text, voice, model):
     return base64.b64decode(b64)
 
 _kokoro = None
+ELEVEN_VOICE = "JBFqnCBsd6RMkjVDRZzb"  # George: warm British male, made for narration
+_eleven = []
+
+def eleven_client():
+    if not _eleven:
+        from elevenlabs import ElevenLabs
+        _eleven.append(ElevenLabs())  # reads ELEVENLABS_API_KEY from the environment
+    return _eleven[0]
+
+def eleven_credits_left():
+    sub = eleven_client().user.subscription.get()
+    return sub.character_limit - sub.character_count
+
+def elevenlabs_tts(text, voice, prev=None, nxt=None):
+    from elevenlabs import VoiceSettings
+    audio = eleven_client().text_to_speech.convert(
+        text=text, voice_id=voice or ELEVEN_VOICE, model_id="eleven_v4", output_format="mp3_44100_128",
+        voice_settings=VoiceSettings(stability=0.55, similarity_boost=0.6),  # audiobook read with room for feeling
+        previous_text=prev, next_text=nxt)
+    return b"".join(audio)
+
 def kokoro_tts(text, voice):
     global _kokoro
     import numpy as np, soundfile as sf, imageio_ffmpeg
@@ -293,12 +319,14 @@ def brightness(data):
     s = np.abs(np.fft.rfft(fr[rms > np.percentile(rms, 60)] * np.hanning(1024), axis=1)) ** 2
     return float(s[:, np.fft.rfftfreq(1024, 1 / 24000) > 4000].sum() / s.sum() * 100)
 
-def problem(text, data):
-    """Why this take should be recorded again, or None."""
+def problem(text, data, tone=True):
+    """Why this take should be recorded again, or None. tone=False skips the treble check, which was tuned on the
+    gateway voice's muffled takes: ElevenLabs' George is a deep voice with more presence (1-4 kHz) than that narrator
+    and less air above 4 kHz, so the check failed every clean take (measured 2026-11-03)."""
     gaps = dead_air(data)
     if gaps and gaps[1] > 1.5: return f"went quiet {gaps[1]:.1f}s before the end"
     if gaps and gaps[0] > 3.5: return f"a {gaps[0]:.1f}s silence mid-line"
-    hi = brightness(data)
+    hi = brightness(data) if tone else None
     if hi is not None and hi < 5: return f"muffled ({hi:.1f}% of the voice above 4 kHz)"
     if hi is not None and hi > 40: return f"breathy, sounds like hiss ({hi:.1f}% above 4 kHz)"
     heard = listen(data)
@@ -316,7 +344,7 @@ def problem(text, data):
 def main():
     args = sys.argv[1:]
     engine = args[args.index("--engine") + 1] if "--engine" in args else "gateway"
-    voice = args[args.index("--voice") + 1] if "--voice" in args else ("ash" if engine == "gateway" else "" if engine == "chatterbox" else "bm_george")
+    voice = args[args.index("--voice") + 1] if "--voice" in args else ("ash" if engine == "gateway" else "" if engine in ("chatterbox", "elevenlabs") else "bm_george")
     force = "--force" in args
     exag = float(args[args.index("--exaggeration") + 1]) if "--exaggeration" in args else 0.7
     cfg = float(args[args.index("--cfg") + 1]) if "--cfg" in args else 0.3
@@ -325,9 +353,13 @@ def main():
     only = {a for a in args if not a.startswith("--") and a not in flagged}
     load_env()
     book = json.load(open(BOOK, encoding="utf-8"))
-    todo = [(s, t) for s, t in lines(book) if (not only or s in only) and (ids is None or line_id(t) in ids)]
+    every = lines(book)
+    todo = [(s, t) for s, t in every if (not only or s in only) and (ids is None or line_id(t) in ids)]
     done = skipped = failed = 0
     for sid, text in todo:
+        k = every.index((sid, text))
+        prev = every[k - 1][1] if k and every[k - 1][0] == sid else None
+        nxt = every[k + 1][1] if k + 1 < len(every) and every[k + 1][0] == sid else None
         path = os.path.join(RAW, f"{line_id(text)}.mp3")
         if os.path.exists(path) and not force:
             skipped += 1; continue
@@ -348,6 +380,15 @@ def main():
                         raise RuntimeError(f"no clean take in 4 tries (last: {why}); kept nothing")
                     data = max(dull, key=lambda d: d[0])[1]
                     print(f"  kept the brightest muffled take of {line_id(text)}; pace_lines lifts its treble", flush=True)
+            elif engine == "elevenlabs":
+                if eleven_credits_left() < len(text) + 50:
+                    print(f"stopping: ElevenLabs credits left ({eleven_credits_left()}) will not cover the next line", flush=True)
+                    break
+                for take in range(1, 3):
+                    data = elevenlabs_tts(text, voice, prev, nxt)
+                    why = problem(text, data, tone=False)
+                    if not why: break
+                    print(f"  take {take} of {line_id(text)} rejected: {why}", flush=True)
             else:
                 data = chatterbox_tts(text, voice, exag, cfg) if engine == "chatterbox" else kokoro_tts(text, voice)
             open(path, "wb").write(data)

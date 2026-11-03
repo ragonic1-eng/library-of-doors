@@ -1,6 +1,11 @@
 """Generate the game's music beds locally with Meta's MusicGen (free, CPU is fine, no account).
 
-    tools/venv/Scripts/python tools/gen_music.py [track-id ...] [--seconds 30] [--model small|medium]
+    tools/venv/Scripts/python tools/gen_music.py [track-id ...] [--seconds 30] [--model small|medium] [--extend N]
+
+--extend N: continue each existing bed N more times (MusicGen hears the last 10 s and carries on for 30 s, of which
+the new 20 s are kept), so a 28 s loop becomes about 68 s with N=2 and a scene stops hearing the same bar every
+half minute (sound audit, 2026-11-03: every bed was 28 s). A new track is made first, then extended the same way.
+Every file is levelled to -20 LUFS afterwards (tools/level_audio.py).
 
 Writes loop-friendly MP3s to app/public/clips/sandman/audio/music/<track>.mp3 (then `npm run upload` in app/).
 Each track is generated, trimmed, and given a short crossfade from tail to head so it loops without a click.
@@ -60,6 +65,14 @@ TRACKS = {
     "beast": "relentless dark orchestral action, pounding taiko drums, low brass stabs, dissonant shrieking strings, a monster charging in the dark, epic and terrifying, cinematic, 100 bpm",
     "hunter": "a dying warrior's lament, solo duduk over soft low strings and a distant slow drum, dignified sorrow and respect, cinematic, very slow",
     "fallen-angel": "sacred music turned sinister, low dissonant wordless choir over a deep organ pedal, a detuned glass harmonica, a fallen angel's cold rage, slow building dread, cinematic, no drums",
+    # Leitmotifs added in the sound audit (2026-11-03) for scenes that borrowed a bed that did not fit them.
+    "thessaly": "eerie moonlit witchcraft, a low hushed wordless female voice, glass harmonica and soft tremolo strings, an ancient Greek night spell, cold, quiet and patient, cinematic, very slow, no drums",
+    "the-game": "tense duel of wits in hell, low pulsing string ostinato, a ticking woodblock, dark choir swells and sudden silences, cinematic thriller underscore, 70 bpm, no melody drums",
+    "the-three": "three eerie wordless female voices in close dissonant harmony over a low drone, dark folk witchcraft, ancient and uncanny, cinematic, very slow, no drums",
+    "friars": "solemn Gregorian male chant in a candlelit stone abbey, low organ drone, slow and mysterious, a secret kept for centuries, cinematic, no drums",
+    "velvets": "seductive cold dark ballad, a breathy wordless female voice, slow cello, glass harmonica, beautiful and deadly, cinematic, slow, no drums",
+    "serpentine": "cold severe aristocratic menace, slow low strings and a dry harpsichord, a stern old lady in a ruined grand house, proud and dangerous, cinematic, slow, no drums",
+    "farewell": "bittersweet farewell theme, solo violin and piano over warm strings, a door closing behind a friend, hope and loss together, cinematic, slow, no drums",
     "above": "bright warm hopeful London morning, light strings and gentle piano, playful clarinet, sunshine after the dark, relief and joy, cinematic, moderate tempo",
 }
 
@@ -67,8 +80,28 @@ def parse():
     args = sys.argv[1:]
     secs = int(args[args.index("--seconds") + 1]) if "--seconds" in args else 30
     model = args[args.index("--model") + 1] if "--model" in args else "small"
-    ids = [a for a in args if not a.startswith("--") and a not in (str(secs), model)]
-    return ids or list(TRACKS), secs, model
+    extend = int(args[args.index("--extend") + 1]) if "--extend" in args else 0
+    ids = [a for a in args if not a.startswith("--") and a not in (str(secs), model, str(extend))]
+    return ids or list(TRACKS), secs, model, extend
+
+def read_mp3(path, sr):
+    import imageio_ffmpeg
+    raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+def continue_from(model, processor, prompt, wav, sr, keep_s=20, hear_s=10):
+    """MusicGen hears the last hear_s of wav and carries on; returns wav with keep_s of new music after it."""
+    import torch
+    ctx = wav[-int(sr * hear_s):]
+    inputs = processor(audio=ctx, sampling_rate=sr, text=[prompt], padding=True, return_tensors="pt")
+    with torch.no_grad():
+        out = model.generate(**inputs, do_sample=True, guidance_scale=3.0, max_new_tokens=int(keep_s * 50))
+    new = out[0, 0].cpu().numpy().astype(np.float32)
+    if len(new) > len(ctx) + sr: new = new[len(ctx):]  # the model gives back the prompt with its continuation
+    new = new / max(1e-6, np.abs(new).max()) * max(1e-3, np.abs(ctx).max())  # carry on at the same level
+    n = int(sr * 0.05)  # a 50 ms join so the seam never clicks
+    ramp = np.linspace(0, 1, n)
+    return np.concatenate([wav[:-n], wav[-n:] * (1 - ramp) + new[:n] * ramp, new[n:]])
 
 def loopify(wav, sr, xfade_s=2.0):
     """Crossfade the last xfade_s into the first so the file loops cleanly."""
@@ -90,7 +123,7 @@ def to_mp3(wav, sr, path):
     os.remove(tmp)
 
 def main():
-    ids, secs, size = parse()
+    ids, secs, size, extend = parse()
     import torch
     from transformers import AutoProcessor, MusicgenForConditionalGeneration
     torch.set_num_threads(max(1, os.cpu_count() - 1))
@@ -103,15 +136,26 @@ def main():
     tokens = int(secs * 50)  # MusicGen: 50 tokens per second
     for tid in ids:
         prompt = TRACKS[tid]
-        print(f"▶ {tid}: {secs}s  ({prompt[:60]}…)", flush=True)
-        inputs = processor(text=[prompt], padding=True, return_tensors="pt")
-        with torch.no_grad():
-            audio = model.generate(**inputs, do_sample=True, guidance_scale=3.0, max_new_tokens=tokens)
-        wav = audio[0, 0].cpu().numpy().astype(np.float32)
-        wav = wav / max(1e-6, np.abs(wav).max()) * 0.9
-        wav = loopify(wav, sr)
         out = os.path.join(OUT, f"{tid}.mp3")
+        if extend and os.path.exists(out):
+            wav = read_mp3(out, sr)  # an existing bed: keep what the owner has heard and carry it on
+            if len(wav) / sr > 40:
+                print(f"= {tid}: already {len(wav)/sr:.0f}s, left as it is", flush=True)
+                continue
+            print(f"▶ {tid}: extending {len(wav)/sr:.0f}s by {extend} x 20s", flush=True)
+        else:
+            print(f"▶ {tid}: {secs}s  ({prompt[:60]}…)", flush=True)
+            inputs = processor(text=[prompt], padding=True, return_tensors="pt")
+            with torch.no_grad():
+                audio = model.generate(**inputs, do_sample=True, guidance_scale=3.0, max_new_tokens=tokens)
+            wav = audio[0, 0].cpu().numpy().astype(np.float32)
+            wav = wav / max(1e-6, np.abs(wav).max()) * 0.9
+        for _ in range(extend):
+            wav = continue_from(model, processor, prompt, wav, sr)
+        wav = loopify(wav, sr)
         to_mp3(wav, sr, out)
+        from level_audio import level_file
+        level_file(out, -20.0)
         print(f"   saved {os.path.relpath(out, ROOT)}  ({len(wav)/sr:.1f}s)", flush=True)
 
 if __name__ == "__main__":

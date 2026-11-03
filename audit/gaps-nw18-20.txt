@@ -1,0 +1,298 @@
+
+### 18.1 The giants' gate  [music below, amb labyrinth]
+  [still nw-18.1-gate] The spiral road ends at a gate built for giants.
+  [still nw-18.1-hinge] Its doors rusted away long ago. One hinge is taller than a man.
+  [still nw-18.1-lanes] Beyond it, a labyrinth: lanes from every century that fell through the cracks.
+     (same) The Beast lives in there, says Hunter. Islington lies beyond it.
+  [still nw-18.1-angels] When angels go bad, says Hunter, they go worse than anyone.
+     (same) Lucifer used to be an angel.
+     (same) The angel's hall is its prison too, she says. It cannot leave.
+  [still nw-18.1-bellow] Far off, something bellows. The sound goes through her bones.
+  [still nw-12.1-beast] She knows that sound. She has dreamed it for weeks.
+  [still nw-18.1-wait] You may wait here if you like, says the marquis.
+  > 18.1.A "I'm not turning back. They've got Door." -> 18.3
+      [still nw-18.1-through] They've got Door, she says, and steps through the gate first.
+  > 18.1.B "I'll wait here." -> 18.2
+      [still nw-18.1-suit] Suit yourself, says the marquis, and goes in after Hunter.
+
+### 18.2 Alone at the gate  [music below, amb labyrinth]
+  [still nw-18.2-alone] Alone at the gate, with the flare spitting.
+     (same) The bellowing stops. The silence is worse.
+  [still nw-18.4-shout] Then, far away, a girl's voice: Hey, Beast! Here!
+     (same) Door.
+  [still nw-18.2-run] Aurie runs after it, into the labyrinth.
+     (same) She catches up with the others at the edge of a marsh.
+  -> next 18.3
+
+### 18.3 The Fleet Marsh  [music bridge, amb marsh]
+  [still nw-18.3-sneer] Without the angel's token, Hunter sneers, you'll never find your way.
+  [still nw-18.3-token] The marquis lifts a little obsidian beast from under his blanket.
+     (same) He pocketed it in the House Without Doors.
+  [still nw-18.3-marsh] The Fleet Marsh: knee-deep stink, and mosquitoes as big as thumbs.
+  [still nw-18.3-corpse] Old corpses lie in the mud, leathery as boots.
+     (same) Aurie leads, with the flare and the spear.
+  [still nw-18.3-hunter] I saved your life, says Hunter quietly. Many times.
+  > 18.3.A "Look away." -> 18.4
+      [still nw-18.3-away] Aurie looks away, at the black water.
+      [CLIP nw-18.3-drop] The marquis treads on a rib cage. The token flies into the bog.
+      [still nw-18.3-kneel] Aurie kneels in the stink, and lets her eyes drift.
+      [still nw-18.3-glint] There. A glint of black in the mud.
+         (same) A belch of marsh gas swallows it. Gone.
+      [still nw-18.3-toolate] Too late, says the marquis. We go on without it.
+  > 18.3.B "I know. That's why it hurts." -> 18.4
+      [still nw-18.3-silent] Hunter has nothing to say to that.
+      [CLIP nw-18.3-drop] The marquis treads on a rib cage. The token flies into the bog.
+      [still nw-18.3-kneel] Aurie kneels in the stink, and lets her eyes drift.
+      [still nw-18.3-glint] There. A glint of black in the mud.
+         (same) A belch of marsh gas swallows it. Gone.
+      [still nw-18.3-toolate] Too late, says the marquis. We go on without it.
+
+### 18.4 Cutaway · The door with the mirror  [music gentlemen, amb labyrinth]
+  [still nw-18.4-led] Far ahead, Croup leads Door through the labyrinth by the stolen token.
+  [still nw-18.4-afraid] You're afraid, aren't you? says Door.
+  [still nw-18.4-chuckle] Croup only chuckles.
+     (same) And Door knows. The angel is no friend of hers.
+  [still nw-18.4-shout] She fills her lungs and shouts: Hey, Beast! Here!
+  [still nw-18.4-gag] Vandemar gags her with a dead snuff dealer's handkerchief.
+  [still nw-18.4-mirror-door] A granite cliff. Oak doors, with an oval mirror set in them.
+  [still nw-18.4-touch] Croup touches the glass, and clears his throat.
+  [still nw-18.4-face] A sweet face swims up in the mirror.
+     (same) {if NO_COPY} Croup holds up the silver key. The face smiles.
+     (same) {unless NO_COPY} It sees the key on the chain at Door's neck, and smiles.
+  [still nw-18.4-open] Enter, says a soft voice. The oak doors swing open.
+  -> next 19.1
+
+### 19.1 The Beast  [music beast, amb marsh]
+  [still nw-19.1-listen] Hunter stops dead in the water. Listen.
+  [still nw-19.1-beast] Out of the dark comes a boar the size of an elephant.
+  [still nw-19.1-hide] Broken spears and old blades bristle from its hide.
+     (same) It stops, thirty feet away, and looks at them.
+  [still nw-19.1-yes] Hunter takes the spear from Aurie. Yes, she breathes, at last.
+     (same) It comes so slowly she thinks it sick. Then she sees the ground it covers.
+  [CLIP nw-19.1-beast-v] Hunter is a fraction late.
+     (same) The spear tumbles from her numbed hands. A tusk opens her side.
+     (same) Then the Beast is gone into the dark.
+  [still nw-19.1-broken] Hunter lies in the mud, broken, her blood in the water.
+     (same) Ever used a spear? Hunter asks, and tells her: hold it at the blunt end.
+     (same) I knew that part, says Aurie. I know, says Hunter.
+  [still nw-19.1-amends] I did a bad thing, Hunter says. Now I make amends.
+  [still nw-19.1-back] She puts the spear back in Aurie's hands.
+  [still nw-19.1-hum] She hauls herself up, and hums until the labyrinth rings.
+  [still nw-19.1-answer] Out of the dark, the Beast answers. It is coming back.
+  [still nw-19.1-spear-pov] The framing of her dream. But the hand on the spear is her own.
+  [still nw-19.1-cry] Strike, Hunter shouts. Under and up!
+  > 19.1.A "Strike. Under and up." -> 19.3
+      [CLIP nw-19.1-strike-v] She drives the spear under and up, and holds on.
+         (same) The Beast rears over her, bellowing.
+      [still nw-19.1-fallen] Then it falls, and lies still.
+  > 19.1.B "Throw the spear, as in the dream." -> 19.2
+  > 19.1.C "Drop the spear and drag Hunter clear." -> 19.3
+      [still nw-19.1-drag] She drops the spear and drags Hunter clear.
+      [CLIP nw-19.1-wounded] The Beast thunders past, wounded, and away into the dark.
+
+### 19.2 Dead end · The dream comes true  [music death, amb marsh]
+  [CLIP nw-19.2-charge-v] The throw glances off its hide.
+     (same) The charge. Drops of water hang in the air.
+  [still nw-19.2-water] Face down in bloody water. The dream, every detail kept.
+  [CLIP nw-shared-death-v] Her sister is waiting, in black, a silver ankh at her throat.
+     (same) {unless sandman:last=end-A|end-B|end-C|end-R} You don't die in a dream, little sister, Death says. You wake.
+     (same) {unless sandman:last=end-A|end-B|end-C|end-R} Go back, and choose better.
+     (same) {if sandman:last=end-A|end-B|end-C|end-R} You did this properly once, Death says.
+     (same) {if sandman:last=end-A|end-B|end-C|end-R} This isn't that. Go back.
+     (same) ⚠20s Hunter told her: hold it at the blunt end.
+     (same) ⚠23s The story goes back to the Fleet Marsh.
+
+### 19.3 Hunter's last words  [music hunter, amb marsh]
+  [CLIP nw-19.3-carcass] {if WARRIOR} She shoulders the dead Beast half off Hunter. Like push-starting a tank.
+  [still nw-19.3-wall] {unless WARRIOR} Hunter lies where Aurie dragged her, against the wall.
+  [still nw-19.3-hunter] Hunter's eyes are open, and she cannot see.
+  [still nw-19.3-laugh] {if WARRIOR} Is it dead? Then you're the greatest hunter in London Below.
+  [still nw-19.3-laugh] {unless WARRIOR} It got away from me, she laughs. Again.
+     (same) {if WARRIOR} You killed the Beast of London. Warrior.
+     (same) {unless WARRIOR} My last hunt, she says. Not bad.
+  [still nw-19.3-knife] Take the knife, she says. She's yours.
+     (same) Up there, she says, you'll need something to cut a door with.
+  > 19.3.A "Take the knife." -> 19.4
+         (same) Clean her blood off it, Hunter says.
+      [still nw-19.3-clean] A hunter looks after her weapons.
+  > 19.3.B "Refuse it. Twice." -> 19.4
+      [still nw-19.3-refuse] No. Keep it.
+         (same) Hunter asks again. Again, Aurie says no.
+      [still nw-19.3-sink] The knife slides back into the water.
+
+### 19.4 Forgiveness  [music hunter, amb marsh]
+  [still nw-19.4-hands] Hunter's fingers, suddenly small, lie cold in hers.
+  [still nw-19.4-whisper] I sold you, Hunter whispers. For a spear, and one more hunt.
+     (same) She doesn't ask for anything. She never has.
+  > 19.4.A "I forgive you." -> 19.5
+      [still nw-19.4-smile] Hunter smiles. Something in her face lets go.
+  > 19.4.B "Hold her hand in silence." -> 19.5
+      [still nw-19.4-hold] Aurie holds on. Hunter holds on back, a little.
+
+### 19.5 The Beast's blood  [music bridge, amb marsh]
+  [still nw-19.5-spear] {if BEAST_LIVES} Its blood is on the spear point. Touch it to your eyes and tongue.
+  [still nw-19.5-blood] {unless BEAST_LIVES} Touch its blood to your eyes and tongue, Hunter says.
+     (same) It's the last thing she says.
+  [still nw-19.5-eyes] The marquis closes Hunter's eyes.
+     (same) We'll come back for the body later, he says.
+  [still nw-19.5-doit] Now do it. The blood.
+  > 19.5.A "Do it." -> 20.1
+      [still nw-19.5-taste] It tastes like an ocean.
+      [still nw-19.5-know] Suddenly she knows every turning of the labyrinth.
+         (same) Fire and fleet and candlelight, an old dirge sings in her head.
+      [still nw-19.5-run] She runs straight through the dark, alone.
+         (same) The marquis will follow, at his own pace.
+  > 19.5.B "Refuse." -> 20.1
+      [still nw-19.5-no] No. Not that.
+      [still nw-19.5-slow] They find the way the slow way, together.
+         (same) Every wrong turning costs minutes they don't have.
+
+### 20.1 Into the hall  [music angel, amb angel-hall]
+  [still nw-20.1-mirror] Oak doors in a granite cliff. Quicksilver boils in the mirror.
+     (same) {if LATE} The doors will not open for her. It takes far too long to find the catch.
+     (same) {unless LATE} She lays her hand on the oak. The doors open at her touch.
+     (same) 
+  [still nw-20.1-approach] A path of burning candles leads her in.
+  [still nw-20.1-pool] Iron pillars run up into the dark. Water falls into a pool.
+  [still nw-20.1-flint] At the end of the hall: the black flint door.
+  -> next 20.3
+
+### 20.2 The empty hall  [music door, amb angel-hall]
+  [still nw-20.2-hall] A dark, silent hall. One candle still burns.
+  [still nw-20.2-alone] Door sits beside it, one wrist still chained to a pillar.
+     (same) It's done, Door says. Without you.
+     (same) The flint door is shut. Everyone else is gone.
+  > 20.2.A "Hold her." -> 21.6
+      [still nw-20.2-hold] Aurie holds her in the dark until she stops shaking.
+
+### 20.3 The angel's hall  [music fallen-angel, amb angel-hall]
+  [still nw-20.3-chained] Door hangs in chains between two pillars, a bruise on her cheek.
+  [still nw-20.3-welcome] Come in, Aurie Mayhew, says the angel. You do look a mess.
+  [still nw-20.3-flank] Croup and Vandemar step out of the shadows, one on each side.
+  [still nw-20.3-welcome] And where is Hunter? the angel asks.
+  > 20.3.A "She's dead." -> 20.10
+      [still nw-20.3-gasp] She's dead, says Aurie. Door gasps.
+  > 20.3.B "She's right behind us. Coming." -> 20.10
+      [still nw-20.3-welcome] No, says the angel gently. She is not.
+         (same) Door understands. Her face falls.
+
+### 20.4 Jam tomorrow  [music fallen-angel, amb angel-hall]
+  [still nw-20.3-gasp] Stop them, says Door. I'll open your door.
+  [still nw-20.4-unchain] Vandemar unchains one of her hands.
+  [still nw-20.4-palm] She lays her palm on the flint. A keyhole grows under it.
+     (same) 
+  [CLIP nw-20.4-keyhole-v] She turns the key. Laser-white light pours out of the lock.
+  [still nw-20.4-whisper] The angel whispers to the killers: when I am gone, kill them all.
+     (same) Howsoever you wish.
+  [still nw-20.4-paid] Has it paid you yet? the marquis asks Croup, very politely.
+  > 20.4.A "To the killers: you don't think you'll ever see her again, do you?" -> 20.5
+      [still nw-20.4-jam] Croup turns to the angel: our payment, in full, as agreed.
+      [still nw-20.4-tomorrow] Jam tomorrow, says the angel.
+  > 20.4.C "I've sat across a table from Lucifer. I've met better angels than you. Worse ones too." -> 20.5
+      [still nw-20.4-look] Croup and Vandemar look at the angel, then at each other.
+      [still nw-20.4-tomorrow] Jam tomorrow, says the angel.
+  > 20.4.B "Stay silent." -> 20.5
+      [still nw-20.4-silent] Aurie says nothing. The light grows.
+
+### 20.5 The false door  [music fallen-angel, amb maelstrom]
+  [CLIP nw-20.5-door-v] The door swings open on churning orange and purple.
+     (same) Candles fly into it. Then the table.
+     (same) Not wind. Gravity.
+     (same) The manacle on her wrist is all that holds her to the pillar.
+  [still nw-20.5-heaven] That's not Heaven, the angel cries. What have you done?
+  [still nw-20.5-copy] It was Hammersmith's copy, says Door. Not the key.
+     (same) I opened a door as far and hard away as I could.
+  [still nw-20.5-cling] The angel clings to a pillar, pulled almost flat.
+     (same) Your sister is alive, it begs. I'll tell you where!
+  [CLIP nw-20.5-fall] Its fingers slip. It falls into the light.
+  [still nw-20.5-croup] Croup climbs Vandemar's back, clawing for the pillar.
+  [still nw-20.5-crow] I killed your family, Croup crows at Door. Every one!
+  [CLIP nw-20.5-tear] The old suit tears. Croup falls, still talking.
+  [CLIP nw-20.5-byebye-v] Bye-bye, says Vandemar, and lets go.
+     (same) {if GOADED} Somewhere a long way down, two gentlemen go to collect.
+     (same) {if GOADED} In full. With interest, and meat hooks.
+  > 20.5.A "Hold on." -> 20.9
+      [still nw-20.5-chain] The chain bites her wrist. She holds.
+  > 20.5.B "Let go." -> 20.9
+      [still nw-20.5-chain] The manacle takes her whole weight. Something in her wrist tears.
+         (same) Door's hand finds her collar, and hauls her back.
+
+### 20.6 The true door  [music angel, amb angel-hall]
+  [still nw-20.6-gold] The real key opens on quiet gold light.
+  [still nw-20.6-home] Home, the angel breathes, and steps toward it.
+  [still nw-20.6-seize] Croup and Vandemar seize its robe: our pay, in full.
+     (same) The angel struggles. The light waits.
+  > 20.6.A "Door, shut it!" -> 21.6
+         (same) 
+      [CLIP nw-20.6-shut] Door slams the true door on the struggle.
+         (same) The angel stays in its prison.
+      [still nw-20.6-unpaid] Unpaid, Croup and Vandemar spit at its feet, and walk out.
+         (same) The angel sits alone among its candles, a prisoner again.
+
+### 20.7 Ending D · Jam tomorrow  [music death, amb angel-hall]
+  [CLIP nw-20.7-light-v] The angel walks into true light.
+     (same) I will reward the worthy, it promises. And cast down the hateful.
+  [still nw-20.7-knife] Behind Aurie, Vandemar draws his knife.
+     (same) Howsoever you wish.
+     (same) Far away, the abbot whispers: we have lost the key. God help us all.
+  [CLIP nw-shared-death-v] Her sister is waiting, in black, a silver ankh at her throat.
+     (same) {unless sandman:last=end-A|end-B|end-C|end-R} You don't die in a dream, little sister, Death says. You wake.
+     (same) {unless sandman:last=end-A|end-B|end-C|end-R} Go back, and choose better.
+     (same) {if sandman:last=end-A|end-B|end-C|end-R} You did this properly once, Death says.
+     (same) {if sandman:last=end-A|end-B|end-C|end-R} This isn't that. Go back.
+     (same) ⚠20s In Lucienne's library, a locked door shivers.
+     (same) ⚠25s The story goes back to HMS Belfast, where the key could still be lent.
+
+### 20.8 Key, door and opener  [music fallen-angel, amb angel-hall]
+  [still nw-20.8-flint] Openers make doors, the angel says. This one is my prison.
+     (same) The key was hidden below, with the Black Friars.
+     (same) It needs three things. Key, door, and opener.
+  [still nw-20.8-portico] Lord Portico laughed at it. So it had them all killed.
+  [still nw-20.8-door] Then, mildly, to Door: not all of you, of course.
+  [still nw-20.8-voice] Vandemar speaks in Portico's voice: Door, child, fear Islington.
+  [still nw-5.4-portico] Her father's real last words. The journal was a fake.
+     (same) The message that led her here was a lie.
+  [still nw-20.8-home] Where does the door go? Home, says the angel.
+     (same) Not hymns and halos. It has plans of its own.
+     (same) Hurt her more, it says.
+  [CLIP nw-20.8-blade] Vandemar slides a blade under Aurie's ear, and cuts.
+     (same) {if BARGAIN_DOOR} You asked nothing for yourself, it says. Your pain is your gift to Door.
+     (same) {unless BARGAIN_DOOR} Tell her to open it, it says. Then this can stop.
+  TALK islington
+  > 20.8.A "Don't do it, Door. We don't matter." -> 20.4
+      [still nw-20.8-matter] The marquis, on his knees: actually, I matter very much.
+  > 20.8.B "Door, please. Do it." -> 20.4
+      [still nw-20.8-struck] Door looks at Aurie as if she has been struck.
+  > 20.8.C "You sank a city and called it unfortunate." -> 20.4
+      [still nw-20.8-smile] The angel's smile does not move. Vandemar's blade does.
+
+### 20.10 The mask slips  [music fallen-angel, amb angel-hall]
+  [still nw-20.3-welcome] The poor dear, says the angel.
+     (same) Door will open it, it says, to spare a friend pain.
+  [CLIP nw-20.3-finger] Vandemar takes Aurie's little finger, and bends it back until it snaps.
+     (same) 
+     (same) Then he chains her to the pillar beside Door's.
+  [still nw-20.3-marquis] Croup drags in the marquis, a knife at his throat.
+     (same) I already killed you once today, Croup tells him.
+     (same) You told me he was dead, says the angel. He was, says Croup.
+  [still nw-20.3-lucifer] You're an angel, Aurie says. Angels don't do this.
+     (same) Lucifer was an idiot, the angel says. And the mask slips.
+  [still nw-20.3-atlantis] It remembers a great city drowning. Four million voices, screaming.
+     (same) Atlantis. Its city, and its punishment.
+  [still nw-20.3-call] It was the angel on Croup's telephone, all along.
+     (same) Keep the girl safe, it had said. Do as you like with the marquis.
+  [CLIP nw-20.3-scream-v] They deserved it, it screams.
+     (same) For one moment the sweet face is something else entirely.
+     (same) Then, mildly: just one of those things.
+  -> next 20.8
+
+### 20.9 The dark  [music fallen-angel, amb maelstrom]
+  [CLIP nw-20.5-slam] The door slams. Darkness.
+  [still nw-20.5-dark] Door touches their manacles, and they spring open.
+  > 20.9.A "Find Door in the dark. Hold her." -> 21.6
+      [still nw-20.2-hold] Aurie holds her until she stops shaking.
+      [still nw-20.5-sleep] The marquis, afraid of sleep now, sleeps last.
+  > 20.9.B "Find the marquis. Is he breathing?" -> 21.6
+      [still nw-20.9-marquis] Barely, he says, and complains about it at length.
+         (same) Door finds them both in the dark, and holds on.
+      [still nw-20.5-sleep] The marquis, afraid of sleep now, sleeps last.

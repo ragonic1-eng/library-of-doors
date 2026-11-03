@@ -1,12 +1,14 @@
 """Tighten narrator lines so the story never drags.
 
-    tools/venv/Scripts/python tools/pace_lines.py [--target 2.7] [--max 1.3]
+    tools/venv/Scripts/python tools/pace_lines.py [--target 2.7] [--max 1.3] [--force]
 
 Reads the untouched renders in assets/audio/lines-raw/<id>.mp3 (gen_narration.py writes them there),
 and writes app/public/clips/sandman/audio/lines/<id>.mp3:
   - trims silence before and after the voice,
   - shortens any pause longer than 0.7 s to 0.45 s (a breath, not dead air),
   - speeds the line up (pitch kept) only if it is still slower than --target words per second, never by more than --max.
+  - levels it to -20 LUFS (tools/level_audio.py; the sound audit's narration level, 2026-11-03).
+Only lines whose raw take is newer than the paced file are redone, unless --force.
 Then `npm run upload` in app/.
 """
 import sys, os, io, json, subprocess, glob
@@ -109,6 +111,8 @@ def main():
     args = sys.argv[1:]
     target = float(args[args.index("--target") + 1]) if "--target" in args else 2.7
     cap = float(args[args.index("--max") + 1]) if "--max" in args else 1.3
+    force = "--force" in args
+    from level_audio import level_file
     words_of = texts()
     os.makedirs(OUT, exist_ok=True)
     total_before = total_after = 0.0
@@ -117,12 +121,16 @@ def main():
         text = words_of.get(lid)
         if not text:
             continue  # a line no longer in the book
+        out = os.path.join(OUT, f"{lid}.mp3")
+        if not force and os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(raw):
+            continue  # already paced and levelled
         a = decode(raw)
         t = tighten(a)
         w = len(text.split())
         dur = len(t) / SR
         tempo = min(cap, max(1.0, dur / (w / target + 0.4)))
-        encode(t, tempo, os.path.join(OUT, f"{lid}.mp3"))
+        encode(t, tempo, out)
+        level_file(out, -20.0, "96k")
         before, after = len(a) / SR, dur / tempo
         total_before += before
         total_after += after

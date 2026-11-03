@@ -2,7 +2,7 @@
  *  The voice model records each speaker at its own level: the Crone came out about 19 dB quieter than the Maiden,
  *  so in a three-voice reply the last two were nearly inaudible. */
 
-const TARGET = 0.08; // speech level of a voice, about -22 dBFS (the narrator sits near -24)
+const TARGET = 0.11; // speech level of a voice, about -19 dBFS: the narrator's level since it was set to -20 LUFS (2026-11-03)
 const MAX_GAIN = 8; // +18 dB: enough for the quietest voice measured, the Crone, at about -37 dBFS
 const MIN_GAIN = 0.35;
 

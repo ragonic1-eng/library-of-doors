@@ -1,0 +1,273 @@
+
+### 21.1 The friars' table  [music library, amb cellar]
+  [still nw-21.1-wake] Aurie wakes in a narrow bed, in a grey robe.
+     (same) The Black Friars carried all three of them up from the hall.
+     (same) {if LATE} Her whole body aches from the labyrinth.
+  [still nw-21.1-splint] {unless LATE} Her finger is splinted. Her ear is stitched.
+     (same) {if PULLED} Her wrist is bound where the manacle bit.
+  [still nw-21.1-door] Door sits by the bed in a robe far too big, reading Mansfield Park.
+     (same) {if HUNTER_BLUFF} You lied to an angel for her, Door says, not looking up.
+  [still nw-21.1-marquis] The marquis is wheeled in, like a swashbuckler.
+  [still nw-21.1-ask] Hunter? Aurie asks.
+  [still nw-21.1-abbot] There was no body, says the abbot.
+     (same) {if BEAST_LIVES} Only her blood, and the tracks of the Beast.
+     (same) {unless BEAST_LIVES} Only the Beast, dead in the water.
+     (same) {if WARRIOR} But you are the Warrior, he adds. Word travels.
+  [still nw-20.2-hold] {if LATE} In the dark hall, Door told her all of it.
+     (same) {if LATE} The angel had her family killed. Croup and Vandemar were its hands.
+     (same) {if LATE} Door tricked it with Hammersmith's copy, and opened the door onto nowhere.
+  [still nw-21.1-news] Where's the angel? Aurie asks the marquis.
+     (same) {if CV_LOOSE} Locked in its hall for good, he says. Alone.
+     (same) {unless CV_LOOSE} Halfway across space and time, he says. Still falling.
+     (same) {if LATE} You came down here for us, says Aurie. Dead, and you came anyway.
+     (same) ⚠20s {unless LATE} You went into that hall for us, says Aurie. Dead, and you went anyway.
+  [still nw-21.1-marquis] I came for Portico's favour, says the marquis. Nothing more.
+  TALK marquis
+  > 21.1.A "Then let me owe you one too." -> 21.4
+      [still nw-21.1-news] Done, he says. I collect when I choose, and I always do.
+  > 21.1.B "Liar. You went for her." -> 21.4
+      [still nw-21.1-marquis] The marquis smiles, and does not deny it.
+  > 21.1.C "Just tell me how I get home." -> 21.4
+      [still nw-21.1-ask] Patience, says the marquis. The abbot has something to show you.
+
+### 21.2 Nightingale Lane  [music below, amb ghost-station]
+  [still nw-21.4-look] {if KEY_RETURNED} She has said she is staying. Door sends her to be honoured all the same.
+  [still nw-21.2-stair] That night, Brother Fuliginous leads her down to a ghost station.
+     (same) Nightingale Lane. Door said to wait here.
+     (same) She said it with something in her eye.
+  [still nw-21.2-alone] The marquis never said goodbye.
+  [still nw-21.2-bailey] Old Bailey comes stumping down the stairs, puffing.
+  [still nw-21.2-flag] {if OLD_BAILEY_FRIEND} He waves her own handkerchief on a stick. Me little flag!
+     (same) 
+  [still nw-21.2-feather] He gives her a black feather, bound with red thread.
+     (same) {if sandman:MATTHEW_RAVEN} It came off a talking bird, he says.
+     (same) {if sandman:MATTHEW_RAVEN} One who works for a lady who dreams.
+  -> next 21.5
+
+### 21.3 The island of Westminster  [music door, amb island-dawn]
+  [still nw-21.3-velvets] In an underpass on the way to Door, a dozen pale women watch from the shadows.
+  [still nw-21.3-kiss] Lamia blows her a kiss. Then they are gone.
+  [still nw-21.3-hill] Dawn, on a frosted hill above a wide, clean river.
+     (same) Two smaller rivers run into it. There is no city at all.
+     (same) London, three thousand years ago.
+  [still nw-21.3-door] Door wears new brocade under the old leather jacket.
+     (same) There's sorting out to do, she says. And only me to do it.
+  [still nw-21.3-sister] My sister may still be alive. Somewhere.
+  [still nw-21.3-please] Please don't go, says Door.
+     (same) {if DOOR_PROMISE} I promised to get you home. I keep my promises.
+     (same) {if KEY_RETURNED} You said you'd stay. Did you mean it?
+  TALK door
+  > 21.3.A "I have to go home." -> 22.1
+      [still nw-21.3-give] Aurie gives her the key.
+      [CLIP nw-21.3-key-v] Door turns the key in the air: just walk, and don't look back.
+         (same) Aurie looks back. Door's cheeks are wet.
+         (same) Then the world goes dark.
+  > 21.3.D "I have to go home. But if I ever knock, will you come?" -> 22.1
+      [still nw-21.3-please] Any wall, says Door, any door. Knock, and I'll hear you.
+      [still nw-21.3-give] Aurie gives her the key.
+      [CLIP nw-21.3-key-v] Door turns the key in the air: just walk, and don't look back.
+         (same) Aurie looks back. Door is smiling, and her cheeks are wet.
+         (same) Then the world goes dark.
+  > 21.3.B "I'll stay." -> 23.3
+      [still nw-21.3-stay] Door throws her arms round her, and holds on.
+  > 21.3.B2 "I said I'm staying. I meant it." -> 23.3
+      [still nw-21.3-stay] Door throws her arms round her, and holds on.
+  > 21.3.C "Take the key and turn it yourself." -> 22.1
+      [still nw-21.3-thengo] Then go, says Door, and turns away.
+         (same) 
+      [still nw-21.3-turn] Aurie turns the key in the air herself.
+         (same) The world goes dark. She does not look back.
+
+### 22.1 London Above  [music above, amb square]
+  [still nw-22.1-square] Trafalgar Square, on a warm October morning.
+  [still nw-22.1-child] Mummy, a sticky child wails, this woman is bothering me.
+     (same) The mother glares straight at Aurie. She can see her.
+  [still nw-22.1-seen] Everyone can see her.
+     (same) 
+  [CLIP nw-22.1-pigeons-v] Aurie grins, and runs straight through the pigeons.
+     (same) They burst up round her into the sun.
+  [still nw-22.1-cash] The cash machine gives her money.
+  [still nw-22.1-taxi] A taxi stops the moment she waves.
+  [still nw-22.1-driver] She asks the driver what he thinks of everything. He tells her.
+  -> next 22.5
+
+### 22.2 A rat on the bins  [music london, amb tube]
+  [still nw-22.2-goth] On the Tube, a pale girl in black. For one moment, Lamia.
+     (same) The girl looks back, puzzled. Just a girl.
+  [still nw-22.2-rat] Behind Newton Mansions, a brown rat sits on the bins.
+     (same) It cleans its whiskers as if it owns the world.
+  [still nw-22.2-watch] Across the road, the Buchanans watch from her old window.
+  > 22.2.A "Talk to the rat." -> 22.3
+      [still nw-22.2-talk] Good evening, she says. I'm a friend of the Lord Rat-speaker.
+         (same) The rat considers her. Then it nods, and goes.
+  > 22.2.B "Walk on." -> 22.3
+      [still nw-22.2-walk] She walks on. The rat watches her go.
+
+### 22.3 Not a bad life  [music tavern, amb pub]
+  [still nw-22.3-pub] Friday night in the pub, with the crowd from work.
+  [still nw-22.3-laugh] The new girl from Computer Services laughs at all her jokes.
+  [still nw-22.3-future] Aurie sees the rest of her life, laid out like a road.
+     (same) A wedding, two children, a house in Croydon.
+     (same) It isn't a bad life. She walks out of the pub.
+  [still nw-22.3-rain] Gary finds her outside, in the rain.
+  [still nw-22.3-bench] On the bench where she once slept, she tells him everything.
+     (same) London Below, the rats, the angel, the Beast.
+  [still nw-22.3-gary] Gary listens to all of it, and believes none of it.
+  [still nw-22.3-feather] On Windmill Street, she finds the black feather in her pocket.
+     (same) Rubbish, she tells herself.
+  > 22.3.A "Drop the feather in the gutter." -> 22.4
+      [still nw-22.3-gutter] It lies in the gutter, in the rain.
+  > 22.3.B "Keep it." -> 22.4
+      [still nw-22.3-feather] She puts it back in her pocket.
+
+### 22.4 The wall  [music london, amb rain]
+  [still nw-22.4-taxi] Gary flags down a taxi for her.
+  [still nw-22.4-reality] This is reality, he says. Get used to it.
+  TALK gary
+  > 22.4.A "Cut a door in the brick with Hunter's knife. One across, two down." -> 22.6
+      [still nw-22.4-back] She gets out at the next corner, and walks back.
+  > 22.4.C "Go back to the wall anyway. Knock until someone hears." -> 22.6
+      [still nw-22.4-back] No knife, no door to cut. She gets out, and walks back anyway.
+  > 22.4.B "Take the next taxi home." -> 23.4
+      [still nw-22.4-home] She stays in the taxi, and lets it take her home.
+
+### 23.1 Ending A · Are you coming?  [music marquis, amb rain]
+  [CLIP nw-23.2-open] {if HAMMERED} The bricks part where her fist was, onto darkness.
+  [CLIP nw-23.1-hole] {unless HAMMERED} The scratches deepen into a doorway, onto darkness.
+  [still nw-23.1-marquis] The marquis stands in it, arms folded. He yawns.
+     (same) {if MARQUIS_FAVOUR} You owe me a favour, he says. I have come to collect it.
+     (same) {unless MARQUIS_FAVOUR} I was passing, he says. Don't flatter yourself.
+     (same) Well, he says. Are you coming?
+  [CLIP nw-23.1-through-v] {if KEPT_FEATHER} She touches the feather in her pocket, and steps forward.
+  [CLIP nw-23.1-through-v] {unless KEPT_FEATHER} She does not look back at London.
+     (same) {if WAITED} You stopped knocking, he says as they go. I nearly didn't bother.
+     (same) {if TURNED_SELF} Door sends no word, he says. You turned your own key.
+     (same) They walk through together.
+     (same) ⚠23s Behind them, the wall is only a wall. Not even a doorway.
+     (same) ⚠23s CARD One of five endings · Are you coming? 
+  -> next 23.5
+
+### 23.2 Ending A · The opener  [music door, amb rain]
+  [CLIP nw-23.2-open] The bricks swing open from the other side.
+  [still nw-23.2-door] Door stands in the gap, chin up. The marquis lurks behind her.
+     (same) {if CALLED} I heard you, says Door. Every knock.
+     (same) {unless CALLED} You stopped knocking, says Door. I heard you anyway.
+     (same) Well, says Door. Are you coming?
+  [CLIP nw-23.2-through-v] {if KEPT_FEATHER} She touches the feather in her pocket, and takes Door's hand.
+  [CLIP nw-23.2-through-v] {unless KEPT_FEATHER} Aurie takes her hand.
+     (same) Behind them, the wall is only a wall. Not even a doorway.
+     (same) CARD One of five endings · The opener 
+  -> next 23.5
+
+### 23.3 Ending B · Lady of the Underside  [music market, amb crowd]
+  [CLIP nw-23.3-market-v] She never goes up. At the next Floating Market, she stands at Door's side.
+     (same) Two baronies shake hands across a trestle.
+     (same) {if OLD_BAILEY_FRIEND} Old Bailey waves his little flag at her across the market.
+  [still nw-23.3-girl] {if ANA_HEARD} At the edge of the crowd, a rat-speaker girl who might be Anaesthesia.
+  [still nw-23.3-gate] {if HUNTER_FORGIVEN} Hunter's name, carved on the giants' gate.
+  [still nw-23.3-lady] Lady Aurie of Maybury, they call her down here. She is home.
+     (same) Up above, a desk off the Strand stays empty. Nobody notices.
+     (same) CARD One of five endings · Lady of the Underside 
+  -> next 23.5
+
+### 23.4 Ending C · Get used to it  [music london, amb office]
+  [still nw-23.4-dawn] {if CUT_DOOR} Nothing opens. Dawn comes up grey on the pavement.
+  [still nw-23.4-knuckles] {if HAMMERED} Nobody comes. Dawn finds her on the pavement, knuckles raw.
+  [CLIP nw-23.4-penthouse-v] Saturday. The cases are unpacked at last, and she has help.
+     (same) The girl from Computer Services hangs a picture.
+  [still nw-23.4-drawer] {if KNIFE} The knife lives in a drawer now.
+  [still nw-23.4-library] It is not a bad life, says Lucienne. It is just not hers.
+     (same) She closes the book, and does not shelve it yet.
+     (same) CARD One of five endings · Get used to it 
+  -> next 23.5
+
+### 23.5 Neverwhere · credits  [music library, amb dreaming]
+  [still nw-23.5-library] Aurie wakes in the reading chair. In her hand, a silver key on a thread.
+     (same) {if HUNTER_FORGIVEN} You forgave the one who sold you, Lucienne says. That was very like you.
+     (same) Now, my lady, she says, opening her pen. Let us see who you were down there.
+  [still nw-23.5-shelf] Lucienne shelves the book beside the Sandman.
+     (same) There is room on the shelf for two more.
+     (same) {if sandman:last=end-A|end-B|end-C|end-R} Daniel is waiting by the shelf. He wants to hear all of it.
+     (same) CARD Neverwhere · for Aurie · Charmaine Lim 
+
+### 21.4 The key to all reality  [music library, amb cellar]
+  [still nw-21.4-debt] My debt to your father is paid, the marquis tells Door.
+     (same) And now you owe me a favour.
+  [still nw-21.1-ask] Can I go home now? Aurie asks.
+  [still nw-21.4-home] We can't send you home, says the marquis. This is your home.
+     (same) {if NO_COPY} The friars took the real key back from the angel's hall.
+  [still nw-21.4-pocket] {unless NO_COPY} Door slipped the real key into your pocket at the market, he says.
+     (same) {unless NO_COPY} You carried it past Croup and Vandemar, and never knew.
+  [still nw-21.4-key] The abbot holds up the key. You are all very stupid people.
+     (same) It is the key to all reality.
+     (same) You are its master, until you give it back.
+  TALK abbot
+  > 21.4.A "When could we do this?" -> 21.2
+      [still nw-14.3-abbot] Tonight, says the abbot. Brother Fuliginous will take you.
+  > 21.4.B "Not yet. What happens to London Below?" -> 21.2
+      [still nw-21.4-look] Door looks up from her book, and says nothing yet.
+  > 21.4.C "Take it back. I'm staying." -> 21.2
+      [still nw-21.4-look] Door shuts her book, and looks at Aurie for a long time.
+
+### 21.5 Lady Aurie of Maybury  [music earl, amb court]
+  [still nw-21.5-court] The earl's train stops for her, to a ragged fanfare.
+  [still nw-21.5-earl] The earl peers down at her. Thought you'd be taller.
+  [still nw-21.5-tooley] {if WARRIOR} The Warrior, Tooley whispers. Killed the Beast.
+  [still nw-21.5-tooley] {unless WARRIOR} The one who was with the Hunter, Tooley whispers.
+  [still nw-21.5-knife] {if KNIFE} Kneel, says the earl. She hands him Hunter's knife.
+  [still nw-21.5-bauble] {unless KNIFE} Kneel, says the earl. Tooley lends him a jester's bauble.
+     (same) Arise, Lady Aurie of Maybury.
+     (same) The freedom of the Underside is yours.
+  [still nw-21.5-bag] At a gloaming terminus, the Lord Rat-speaker waits with her bag.
+  [still nw-21.5-wallet] Her wallet is still in it. Every penny.
+  [still nw-21.5-rats] No hard feelings about Anaesthesia, he says. The rats are your friends.
+  > 21.5.A "Walk off without a word." -> 21.3
+      [still nw-21.5-walk] She takes the bag, and walks off without a word.
+  > 21.5.B "Did she ever come back?" -> 21.3
+      [still nw-21.5-rats] Sometimes they do, he says.
+  > 21.5.C "Thank you." -> 21.3
+      [still nw-21.5-bow] He bows, very low, fingertips together.
+
+### 22.5 Junior partner  [music london, amb office]
+  [still nw-22.5-office] Monday. At the office, Mr Figgis says good morning as if she never left.
+  [still nw-22.5-gary] Good holiday in Majorca? asks Gary.
+  [still nw-22.5-door] Her name on a new door: A. MAYHEW, JUNIOR PARTNER.
+  [still nw-22.5-drawer] Her little Eeyore is waiting in her new desk drawer.
+  [still nw-22.5-flat] At her old flat, a young couple open the door. The Buchanans.
+     (same) At the letting agents', she does not raise her voice once.
+     (same) She leaves with a penthouse, and compensation.
+  [still nw-22.5-penthouse] The penthouse. Floor-to-ceiling windows, and packing cases she never unpacks.
+     (same) She stands at the window for hours, looking down at London.
+  [still nw-22.5-knife] {if KNIFE} Hunter's knife lies on the mantelpiece.
+  [still nw-22.5-jessica] Jessica comes, with the ring in her hand.
+     (same) She barely remembers the quarrel.
+     (same) Perhaps you'd like to give it back to me one day, she says.
+  > 22.5.A "You keep it. I'm sorry. I've just changed." -> 22.2
+      [still nw-22.5-goes] Jessica closes her hand on the ring, and goes.
+  > 22.5.B "Take the ring." -> 22.2
+      [still nw-22.5-ring] The ring sits on her finger, cold.
+
+### 21.6 Cutaway · Serpentine's women  [music library, amb labyrinth]
+  [still nw-21.1-serpentine] In the labyrinth, Serpentine comes in her torn wedding dress, with her women.
+     (same) {if BEAST_LIVES} They lift Hunter's body from the mud.
+  [CLIP nw-21.1-lift] {unless BEAST_LIVES} They lift Hunter's body from under the dead Beast.
+  [still nw-21.1-carry] Serpentine carries her away, and the spear with her.
+  -> next 21.1
+
+### 22.6 A door in the brick  [music london, amb rain]
+  [still nw-22.4-empty] {unless KEPT_FEATHER} The feather is gone from the gutter.
+  [still nw-22.4-doorway] An old woman sleeps in a doorway, an umbrella tied to her wrist.
+     (same) {if UMBRELLA_GIVEN} Faded Tube lines still show on it. Her own umbrella, once.
+  [still nw-22.4-note] Aurie tucks a ten-pound note into her hand.
+     (same) If this is all there is, she whispers, I don't want to be sane.
+  [CLIP nw-22.4-cut-v] {if KNIFE} Off Brewer Street, she sets Hunter's knife to the bricks.
+  [still nw-22.6-finger] {unless KNIFE} Off Brewer Street, she lays her bare hand on the bricks.
+     (same) {if KNIFE} 
+     (same) {unless KNIFE} 
+     (same) {if KNIFE} One line across. Two lines down.
+     (same) {unless KNIFE} One line across, two lines down, in nothing but rain.
+     (same) She hammers on the bricks, calling for Door.
+  > 22.6.A "Keep knocking. Call her name." -> 23.4
+      [still nw-22.6-knock] Her knuckles split on the brick. She keeps knocking.
+  > 22.6.B "Let your hand fall. Wait." -> 23.4
+      [still nw-22.6-wait] She sits down against the bricks, and waits.

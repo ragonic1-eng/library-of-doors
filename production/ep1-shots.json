@@ -3329,6 +3329,76 @@
         ],
         "prompt": "A dim Edwardian upstairs landing at night, 1916, floral wallpaper, one oil lamp: Alex as a boy, exactly the Singaporean Chinese boy from his character sheet (broad round face, small black-framed spectacles, striped pyjamas, tartan dressing gown), very small, about six here, sits hugging his knees on the top step, head turned, listening down the stairs, frightened."
       }
+    },
+    {
+      "id": "7.2-hole",
+      "model": "video",
+      "seconds": 5,
+      "identity": [
+        "aurie"
+      ],
+      "keyframe": {
+        "refs": [
+          "characters/aurie/sheet.png",
+          "app/public/clips/sandman/stills/throne-room.jpg"
+        ],
+        "prompt": "Aurie's throne room in the Dreaming, night: Aurie in her long black high-collared gown with a faint shimmer of stars kneels at the edge of a still black dream-pool in the floor, looking down into it; on the water float thousands of tiny warm lights like candle flames, each one a sleeping dreamer, and in one patch near her hand the lights have gone out, a spreading round hole of black. Her face is large, lit from below by the dream-lights, three-quarter view, an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth; calm, troubled. Medium close-up: her head and shoulders fill the right half of the frame, her face large (about a third of the frame height), the dream-pool across the lower left."
+      },
+      "motion": "The dark patch on the water widens slowly as more lights go out; Aurie's eyes narrow; she rises to her feet and turns toward a wall of grey mist behind her, the dream-lights trembling. Slow push-in. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.2-walk",
+      "model": "video",
+      "seconds": 6,
+      "keyframe": {
+        "refs": [
+          "characters/lyta/sheet.png",
+          "app/public/clips/sandman/stills/still-lyta-walks.jpg"
+        ],
+        "prompt": "Night, the very edge of a modern American city: Lyta Hall exactly as in the still of her walking (slim, NOT pregnant, her son is two years old; grey cardigan over a grey top, blue jeans, barefoot, shoulder-length black hair) walks away from the last orange street lamp, seen from behind, where the pavement crumbles into an old dirt road between bare black trees; a huge low full moon ahead of her over the road. Wide shot at eye level, Lyta centre, small against the road."
+      },
+      "motion": "Lyta walks steadily away down the road; the orange lamplight falls behind her and the cold moonlight takes over; ground mist rises round her bare feet; she never looks back. Slow follow from behind. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.2-thessaly",
+      "model": "video",
+      "seconds": 5,
+      "keyframe": {
+        "refs": [
+          "characters/thessaly/sheet.png",
+          "assets/plates/witch-crossroads/plate.png"
+        ],
+        "prompt": "The crossroads in the ancient wood from the plate, night, the huge low full moon above the bare trees: Thessaly, the small blonde witch from her sheet in her black dress and round glasses, stands at the crossing of the two dirt roads beside a rain puddle where the moon lies reflected, waiting, her hands folded, face lit silver. Medium-wide at eye level, Thessaly right of centre, the standing stone behind her."
+      },
+      "motion": "Thessaly slowly turns her head toward the camera, as if she hears someone coming down the road; a small cold smile; the reflected moon trembles in the puddle at her feet. Slow push-in. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.2-loom",
+      "model": "video",
+      "seconds": 5,
+      "keyframe": {
+        "refs": [
+          "characters/kindly/sheet.png",
+          "app/public/clips/sandman/stills/still-kindly-ones.jpg"
+        ],
+        "prompt": "At the end of a dark road under a starless sky: the three Kindly Ones exactly as in their still and sheet, the Maiden, the Mother and the Crone, sit at an ancient wooden loom; a long red thread runs through the Crone's old fingers. Medium shot at eye level, the loom across the frame, the three women behind it."
+      },
+      "motion": "The Crone draws the red thread slowly through her fingers; the shuttle passes; the Mother lifts her eyes and looks straight at the camera; the Maiden keeps spinning. Slow push-in. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.3-rescue",
+      "model": "video",
+      "seconds": 6,
+      "keyframe": {
+        "refs": [
+          "characters/lucienne/sheet.png",
+          "characters/norse/sheet.png",
+          "characters/daniel/sheet.png",
+          "app/public/clips/sandman/stills/still-loki-fire.jpg"
+        ],
+        "prompt": "The cold bare house by the sea from the still, night: Loki exactly as in the still (the lean red-haired Norse god of lies) holds the sleeping two-year-old Daniel above a low silver fire on the floor; in the open doorway behind them stands Lucienne from her sheet, tall, in her dark librarian's suit, round glasses, her lantern raised high, its warm light falling across the room. Wide shot at eye level: Loki and the child left by the fire, Lucienne right in the doorway."
+      },
+      "motion": "Lucienne speaks one word, her lips moving; Loki freezes, then slowly lowers the sleeping child away from the fire into the crook of his arm and steps back from it; the silver flames sink low. Static camera, then a slow push toward Lucienne. The child is held safely and gently at all times. Bodies keep true human proportions."
     }
   ],
   "react": {

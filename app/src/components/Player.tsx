@@ -69,7 +69,7 @@ const media = (path: string) => {
   return `${CLIP_BASE}/${path}${v ? `?v=${v}` : ""}`;
 };
 const MUSIC_VOLUME = 0.38; // bed level (15% softer by the owner's request, 2026-10-23)
-const DUCK_VOLUME = 0.14; // bed level while someone speaks
+const DUCK_VOLUME = 0.12; // bed level while someone speaks: 18 LU under the voice (sound audit, 2026-11-03; tools/audit_sound.py)
 const FADE_MS = 2500;
 const CARD_MS = 2600; // a silent time/place card
 const CREDIT_MS = 4600; // a closing credit lingers longer
@@ -83,6 +83,7 @@ const CHOICE_MS = 2600; // the "Your choice" moment
 const SFX_VOLUME = 0.6; // one-shot sound effects (levelled to about -20 dBFS when made)
 const AMB_VOLUME = 0.55; // looping ambience bed (made at about -26 dBFS, so it sits under the music)
 const AMB_DUCK = 0.25; // ambience while someone speaks
+const LINES_VERSION = "2"; // raise when narration files are re-made under the same names
 const CURTAIN_MS = 700; // dip to black between scenes; the music starts to cross-fade with it
 const RECAP_MS = 7000; // the "Previously" card when she comes back
 const HOLD_SKIP_MS = 900; // holding Skip this long skips the whole narrated stretch
@@ -428,7 +429,8 @@ export default function Player({ book }: { book: Book }) {
     sfxPlaying.current.clear();
   };
   const assetUrl = (kind: "music" | "lines", id: string) => media(`${book.id}/audio/${kind}/${id}.mp3`);
-  const lineUrl = (text: string) => `${CLIP_BASE}/${book.id}/audio/lines/${lineFile(text)}`;
+  // ?v: narration files are named by their text, so a line re-made in place (levelled to -20 LUFS, 2026-11-03) needs a new address.
+  const lineUrl = (text: string) => `${CLIP_BASE}/${book.id}/audio/lines/${lineFile(text)}?v=${LINES_VERSION}`;
   const clipUrl = (clip: string) => media(`${book.id}/${clip}.mp4`);
   const stillUrl = (still: string) => media(`${book.id}/stills/${still}.jpg`);
   const posterUrl = (clip: string) => media(`${book.id}/posters/${clip}.jpg`);

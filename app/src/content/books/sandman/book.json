@@ -6627,8 +6627,8 @@
       "beats": [
         {
           "text": "Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.",
-          "still": "still-lyta-walks",
-          "ambience": "night-forest"
+          "ambience": "night-forest",
+          "clip": "7.2-walk"
         },
         {
           "text": "She has one thought left: someone must pay for her son. There are old powers who punish that crime. She does not know their road. She only walks.",
@@ -6640,7 +6640,7 @@
         },
         {
           "text": "Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.",
-          "still": "still-thessaly"
+          "clip": "7.2-thessaly"
         },
         {
           "text": "Thessaly, the last of the witches of Thessaly, in Greece. Poets wrote about her kind before Homer: women who can pull the moon down out of the sky.",
@@ -6656,7 +6656,7 @@
         },
         {
           "text": "At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.",
-          "still": "still-kindly-ones"
+          "clip": "7.2-loom"
         },
         {
           "text": "They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.",
@@ -6671,6 +6671,10 @@
           "unless": [
             "ORPHEUS_RELEASED"
           ]
+        },
+        {
+          "text": "In the Dreaming, Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.",
+          "clip": "7.2-hole"
         },
         {
           "text": "Aurie steps out of the mist onto the road.",
@@ -6894,7 +6898,7 @@
         },
         {
           "text": "Lucienne found them, because no one had told her not to look. She said the one name Loki fears, and he let the boy go.",
-          "clip": "2.1c",
+          "clip": "7.3-rescue",
           "if": [
             "IGNORED_LYTA"
           ],
@@ -6905,7 +6909,7 @@
         },
         {
           "text": "When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said the one name Loki fears, and he let the boy go.",
-          "clip": "2.1c",
+          "clip": "7.3-rescue",
           "unless": [
             "IGNORED_LYTA",
             "DANIEL_IN_DREAMING",

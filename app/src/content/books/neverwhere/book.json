@@ -9567,6 +9567,23 @@
               "cast": [
                 "aurie"
               ]
+            },
+            {
+              "text": "The lanes twist through every century London ever lost.",
+              "clip": "nw-18.1-lanes-v",
+              "cast": [
+                "aurie",
+                "hunter",
+                "marquis"
+              ]
+            },
+            {
+              "text": "Little by little, the cobbles sink into black water.",
+              "cast": [
+                "aurie",
+                "hunter",
+                "marquis"
+              ]
             }
           ]
         },
@@ -11623,6 +11640,21 @@
           ]
         },
         {
+          "text": "At the end of the underpass, Door is waiting.",
+          "cast": [
+            "aurie",
+            "door"
+          ],
+          "clip": "nw-21.3-through-v"
+        },
+        {
+          "text": "She opens a door in the empty air, and they step through into morning.",
+          "cast": [
+            "aurie",
+            "door"
+          ]
+        },
+        {
           "text": "Dawn, on a frosted hill above a wide, clean river.",
           "still": "nw-21.3-hill",
           "cast": [
@@ -13155,7 +13187,8 @@
           "still": "nw-22.5-office",
           "cast": [
             "aurie"
-          ]
+          ],
+          "card": "Monday"
         },
         {
           "text": "Good holiday in Majorca? asks Gary.",

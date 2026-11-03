@@ -1,0 +1,82 @@
+
+### 7.0 The Empty Crib  [music lullaby, amb night-room]
+  [still lyta-nursery] CARD The waking world · two years later 
+  [still still-empty-crib] Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.
+  [still still-loki-daniel] It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy awa
+  [still still-loki-daniel] Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw everything he was planning. A god of lies cannot res
+  [still still-empty-crib] He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the r
+  [still still-norse] {if LOKI_DEBT} Loki owes Odin a favour, and Odin was given Hell's key by Aurie's own hand.
+  [still still-loki-corinthian] {if CORINTHIAN_FREE} The Corinthian walks beside him, smiling. Aurie let him go, once.
+  [still still-aurie-false-house] {if LYTA_THREATENED} Lyta does not know any of that. She remembers only the pale woman who looked at her son and said: mine.
+  [still still-loki-daniel] {unless LYTA_THREATENED} Lyta does not know any of that. She knows only that her son was conceived in the Dreaming, and that its queen has always watched him.
+  [CLIP aurie-news] In the Dreaming, Lucienne brings Aurie the news. Aurie rises from her throne.
+  > 7.0.SEARCH "Find the child. Whatever it takes." -> 7.1a
+         (same) Aurie sends her people out into the waking world, into every dream in every city.
+  > 7.0.LYTA "I will go to Lyta myself." -> 7.1b
+      [still still-aurie-fog] Aurie steps out of her realm, alone, into the waking world.
+  > 7.0.IGNORE "A mortal cannot harm the Dreaming." -> 7.2
+         (same) Aurie sits down again. Lucienne does not argue. She has learned which silences to keep.
+         (same) But that night, without asking, Lucienne takes her lantern and goes looking for the child.
+
+### 7.2 Thessaly  [music kindly-ones, amb night-forest]
+  [still still-lyta-walks] Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.
+  [still still-lyta-walks] She has one thought left: someone must pay for her son. There are old powers who punish that crime. She does not know their road. She only walks.
+  [still witch-crossroads] CARD A crossroads, under a low moon 
+  [still still-thessaly] Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.
+  [still still-thessaly] Thessaly, the last of the witches of Thessaly, in Greece. Poets wrote about her kind before Homer: women who can pull the moon down out of the sky.
+  [still still-thessaly] Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.
+  [still witch-crossroads] When she heard a mother crying that the Queen of Dreams had stolen her son, she believed it. It sounded like Aurie. So she hid Lyta from every dream t
+  [still still-kindly-ones] At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones
+  [still orpheus-shrine] {if ORPHEUS_RELEASED} They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is 
+  [still still-kindly-ones] {unless ORPHEUS_RELEASED} They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does
+  [CLIP aurie-thessaly] Aurie steps out of the mist onto the road.
+  TALK thessaly
+  > 7.2.ASIDE "Go, then." -> 7.3
+      [still still-kindly-ones] Aurie steps off the road. Lyta walks past her without looking, toward three old women at a loom.
+      [still still-kindly-ones] Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.
+  > 7.2.FIGHT "No. This ends here." -> 7.3
+      [CLIP 7.2m-a] Thessaly sighs. She kneels at the puddle where the moon lies reflected, cups the water in her hands, and says a word older than Greek.
+      [CLIP 7.2m-b] She lifts her hands. The moon in the water rises with them, and the moon in the sky comes down to meet it, huge and white, until there is no road and 
+      [still witch-crossroads] Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.
+      [still still-kindly-ones] Lyta is already at the loom.
+  > 7.2.TRUTH "Tell her the truth about Loki. Then go." -> 7.3
+      [still still-kindly-ones] Thessaly looks at her for a long moment, and nods once. She keeps her word, in her fashion.
+  > 7.2.NOCLAIM "Then let her see for herself." -> end-R
+      [still still-kindly-ones] Lyta comes to the three old women at the loom, and asks for vengeance. They look at her kindly, and say: we cannot.
+
+### 7.3 The Siege  [music kindly-ones, amb siege]
+  [still dreaming-siege] CARD The Dreaming 
+  [CLIP 7.3a] The Kindly Ones come to the Dreaming. Three old women, who were once the Maiden, the Mother and the Crone.
+     (same) They do not hurry. They do not need to. Everything they touch turns to sand and is gone.
+  [still dreaming-siege] Lyta gave them her claim. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to th
+  [still still-kindly-ones] {if THANKED_THREE} The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They
+  [still still-kindly-ones] {if RUDE_TO_THREE} The Crone remembers a queen who was rude to her at a crossroads, long ago. They begin with the library.
+     (same) ⚠27s {unless THESSALY_TOLD} Lyta walks behind them. She has stopped feeling anything at all.
+  [still still-kindly-ones] {if THESSALY_TOLD} Lyta walks behind them. Thessaly told her the truth, and she has started, very quietly, to doubt.
+  [still still-loki-fire] {unless DANIEL_IN_DREAMING,DANIEL_HOME} She does not know that her son is alive. In a cold house by the sea, Loki was holding him above a silver fire, to burn the mortal out of him.
+  [CLIP 2.1c] {if IGNORED_LYTA unless DANIEL_IN_DREAMING,DANIEL_HOME} Lucienne found them, because no one had told her not to look. She said the one name Loki fears, and he let the boy go.
+  [CLIP 2.1c] {unless IGNORED_LYTA,DANIEL_IN_DREAMING,DANIEL_HOME} When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said the one name Loki fears, and he let the boy go.
+  [still still-daniel-library] {unless DANIEL_IN_DREAMING,DANIEL_HOME} Daniel sleeps in the Dreaming now, among the books, while his mother walks the other way.
+  [CLIP aurie-thessaly] {if FOUGHT_THESSALY} Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library.
+  [CLIP aurie-siege] Aurie stands on the palace steps and watches her realm burn.
+  [still still-siege-steps] Lucienne is beside her, lantern in hand. Behind them, every dream that lives here is waiting to be told what to do.
+  [still still-siege-raven] {if MATTHEW_RAVEN} Matthew lands on her shoulder. Boss. Tell us what to do.
+  [still still-siege-steps] And then, one by one, the friends she made come to her door.
+  [still still-siege-alex] {if ALEX_FREED_HER} Paul McGuire, an old man now, dreams himself to the gates, holding Alex Burgess by the hand. For once in his life, Alex is not afraid.
+  [still still-siege-johanna] {if CONSTANTINE_ALLY} Johanna Constantine walks in out of a dream she should not be able to reach, chalk in one hand, cigarette in the other. You gave Rachel a good death, 
+  [still still-siege-green] {if GREEN_FRIEND} Fiddler's Green comes too, as a big, gentle man in a green coat, and where he stands, the grass will not burn.
+  [still still-siege-faerie] {if FAERIE_FRIEND} From Faerie, a line of pale knights on white horses, sent by the court that holds Hell's key, and remembers who gave it.
+  [still still-siege-rose] {if ROSE_SPARED} Rose Walker, who was nearly the end of all dreams, dreams a wall of quiet across the eastern gate.
+  [still still-siege-hob] {if HOB_FRIEND} Hob Gadling, who has been a soldier in four centuries, dreams himself to the gates with a sword, and swears at the Furies in Middle English.
+  [still still-siege-delirium] {if DELIRIUM_LOVED} And Delirium arrives in a storm of coloured fish, and sends the Kindly Ones' road wandering in circles.
+  [still still-siege-delirium] {if DELIRIUM_FORGAVE unless DELIRIUM_LOVED} And Delirium arrives in a storm of coloured fish, because her sister once came into her realm to say sorry.
+  [still still-siege-steps] Aurie looks at who has come for her, and for the first time in her long life, she is not alone.
+  > 7.3.DEFEND "Hold the gates with my friends." -> 7.4
+      [still still-siege-steps] They hold. All night the Kindly Ones walk up the steps, and all night her friends turn them back.
+         (same) By dawn the Dreaming is still standing. The Kindly Ones have not gone. They have only learned to wait.
+  > 7.3.SEND "Take them all and go. Hide. Live." -> 7.4
+      [still still-lucienne-flee] Lucienne leads the dreams out through the back of the library, a long line of lanterns into the dark.
+         (same) She looks back once. Aurie does not let her see her face.
+  > 7.3.STAND "Stand with me. Hold the gates." -> 7.4
+      [still still-lucienne-stand] They stand. Lucienne stands at the front, with her lantern, as the three old women come up the steps.
+      [CLIP 7.3c] The lantern goes out.
