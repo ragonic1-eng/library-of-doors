@@ -1,7 +1,7 @@
 {
  "book": "sandman",
  "pass": 0.4,
- "bookStamp": 1793805050,
+ "bookStamp": 1793827813,
  "pictures": [
   {
    "id": "0.0-eyes",
@@ -142,7 +142,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/sandman/aurie-years.mp4",
-   "stamp": "952181:1792853008",
+   "stamp": "1204801:1793827777",
    "back": false,
    "identity": [
     "aurie"
@@ -151,8 +151,8 @@
     "1.3",
     "1.3/1.3.W"
    ],
-   "score": 0.385,
-   "worst": 0.312,
+   "score": 0.399,
+   "worst": 0.327,
    "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
   },
   {
@@ -397,7 +397,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/sandman/1.5c.mp4",
-   "stamp": "1313340:1793778094",
+   "stamp": "1216361:1793827778",
    "back": false,
    "identity": [
     "alex-1988",
@@ -406,16 +406,16 @@
    "where": [
     "1.5"
    ],
-   "score": 0.187,
-   "worst": 0.153,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "score": 0.446,
+   "worst": 0.382,
+   "verdict": "pass"
   },
   {
    "id": "1.5c",
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/sandman/1.5c.mp4",
-   "stamp": "1313340:1793778094",
+   "stamp": "1216361:1793827778",
    "back": false,
    "identity": [
     "alex-1988",
@@ -424,8 +424,8 @@
    "where": [
     "1.5"
    ],
-   "score": 0.144,
-   "worst": 0.084,
+   "score": 0.27,
+   "worst": 0.166,
    "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
   },
   {
@@ -867,7 +867,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/sandman/1.6-sleep.mp4",
-   "stamp": "1096697:1793778088",
+   "stamp": "1102122:1793827774",
    "back": false,
    "identity": [
     "alex-1988",
@@ -876,16 +876,16 @@
    "where": [
     "1.6/1.6.LIFT"
    ],
-   "score": 0.24,
-   "worst": 0.176,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "score": 0.534,
+   "worst": 0.486,
+   "verdict": "pass"
   },
   {
    "id": "1.6-sleep",
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/sandman/1.6-sleep.mp4",
-   "stamp": "1096697:1793778088",
+   "stamp": "1102122:1793827774",
    "back": false,
    "identity": [
     "alex-1988",
@@ -894,8 +894,8 @@
    "where": [
     "1.6/1.6.LIFT"
    ],
-   "score": 0.113,
-   "worst": 0.031,
+   "score": 0.361,
+   "worst": 0.108,
    "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
   },
   {
