@@ -1974,7 +1974,7 @@ export default function Player({ book }: { book: Book }) {
         <section className="gesture-layer" key={gesture.key}>
           {gesture.kind === "hold"
             ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
-            : <SwipePad prompt={gesture.prompt} onDone={() => { feel("tap"); gestureDone.current?.(); }} />}
+            : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
         </section>
       )}
 

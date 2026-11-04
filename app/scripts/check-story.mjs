@@ -4,7 +4,7 @@
 // choices that are not exits, unknown characters, missing pictures or narration.
 // Media checks run only where the media folder exists (a local machine), not on Vercel.
 
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -328,6 +328,31 @@ for (const dir of readdirSync(BOOKS)) {
 }
 
 for (const w of warnings) console.log(`  note: ${w}`);
+// Faces (owner, 2026-11-04: "Alex doesn't look Alex"): where the media is on this PC, every picture of Aurie or Alex on a
+// line must have passed tools/audit_likeness.py since it last changed, or the owner must have accepted it there.
+for (const id of ["sandman"]) {
+  const media = join(APP, "public", "clips", id);
+  if (!existsSync(media)) continue;
+  const f = join(ROOT_DIR, "audit", `likeness-${id}.json`);
+  if (!existsSync(f)) { err(`${id}: no likeness audit yet: run python -I tools/audit_likeness.py`); continue; }
+  const a = JSON.parse(readFileSync(f, "utf8"));
+  const stale = (a.pictures ?? []).filter((r) => {
+    try { const st = statSync(join(ROOT_DIR, r.file)); return `${st.size}:${Math.floor(st.mtimeMs / 1000)}` !== r.stamp; } catch { return false; }
+  });
+  if (stale.length) err(`${id}: ${stale.length} picture(s) changed since the likeness audit (${stale.slice(0, 4).map((r) => r.id).join(", ")}…): run python -I tools/audit_likeness.py`);
+  if ((a.bookStamp ?? 0) < Math.floor(statSync(join(BOOKS, id, "book.json")).mtimeMs / 1000) - 1) err(`${id}: book.json changed since the likeness audit: run python -I tools/audit_likeness.py (cached, quick)`);
+  for (const r of (a.pictures ?? []).filter((r) => r.verdict === "FAIL")) err(`${id}: ${r.id} shows ${r.who === "alex" ? "Alex" : "Aurie"} at likeness ${r.score?.toFixed(2)} (under 0.40) at ${r.where.join(", ")}: restore or remake it, or the owner accepts it in production/likeness-waivers.json`);
+}
+
+// A swipe or a hold must keep "touch-action: none": an instant-tap rule ("manipulation") placed after it let phones
+// take the wing-cut swipe as a pan and cancel it (2026-11-04). The restoring rule must come after every such rule.
+{
+  const css = readFileSync(join(APP, "src", "app", "globals.css"), "utf8");
+  const lastManip = css.lastIndexOf("touch-action: manipulation");
+  const restore = css.lastIndexOf(".swipe-track, .hold-pad { touch-action: none; }");
+  if (lastManip >= 0 && restore < lastManip) err('globals.css: ".swipe-track, .hold-pad { touch-action: none; }" must come after the last "touch-action: manipulation" rule, or phones cancel every swipe and hold');
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`  ✗ ${e}`);
   console.error(`\nStory check failed: ${errors.length} problem(s). Fix them before building.`);

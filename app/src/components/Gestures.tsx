@@ -4,6 +4,7 @@
 // Florence: the body as the controller is what players remember). A hold: keep a finger down while the dark tries to
 // make her let go. A swipe: draw a door open. Both work with the keyboard too, and Skip always passes them.
 import { useEffect, useRef, useState } from "react";
+import { uiSound } from "@/lib/uiSound";
 
 const RING = 2 * Math.PI * 46;
 
@@ -97,29 +98,34 @@ export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse, onProg
   );
 }
 
-export function SwipePad({ prompt, onDone }: { prompt: string; onDone: () => void }) {
+export function SwipePad({ prompt, onDone, cut }: { prompt: string; onDone: () => void; cut?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(0); // 0..1 of the way across
   const [dragging, setDragging] = useState(false);
   const [open, setOpen] = useState(false);
   const from = useRef(0);
+  const down = useRef(false); // read at once by each move (state would lag behind a fast flick)
 
   const finish = () => {
     if (open) return;
     setOpen(true);
     setX(1);
-    setTimeout(onDone, 650); // the panels part, then the story goes on
+    if (cut) uiSound("slash");
+    setTimeout(onDone, 650); // the panels part (or the blade falls), then the story goes on
   };
+  // Measured from wherever her finger lands, so a swipe that starts mid-track or on the right still counts: a little
+  // over half the track's width to the right is enough (owner, 2026-11-04: the wing cut ignored her swipe).
   const move = (clientX: number) => {
     const r = track.current?.getBoundingClientRect();
     if (!r) return;
-    const k = Math.max(0, Math.min(1, (clientX - r.left - from.current) / (r.width - 56)));
+    const k = Math.max(0, Math.min(1, (clientX - from.current) / ((r.width - 56) * 0.55)));
     setX(k);
-    if (k > 0.86) finish();
+    if (k >= 1) finish();
   };
 
   return (
-    <div className={`gesture swipe ${open ? "open" : ""}`}>
+    <div className={`gesture swipe ${cut ? "cut" : ""} ${open ? "open" : ""}`}>
+      {open && cut && <div className="cut-slash" aria-hidden="true" />}
       <div className="swipe-door" aria-hidden="true"><i /><i /></div>
       <div
         ref={track}
@@ -129,18 +135,20 @@ export function SwipePad({ prompt, onDone }: { prompt: string; onDone: () => voi
         aria-label={`${prompt} Swipe across, or press Enter.`}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } }}
         onPointerDown={(e) => {
-          const r = track.current!.getBoundingClientRect();
-          from.current = Math.max(0, Math.min(28, e.clientX - r.left - x * (r.width - 56)));
+          from.current = e.clientX;
+          down.current = true;
           setDragging(true);
           try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* not a live pointer */ }
         }}
-        onPointerMove={(e) => { if (dragging && !open) move(e.clientX); }}
-        onPointerUp={() => { setDragging(false); if (!open) setX(0); }}
-        onPointerCancel={() => { setDragging(false); if (!open) setX(0); }}
+        onPointerMove={(e) => { if (down.current && !open) move(e.clientX); }}
+        onPointerUp={() => { down.current = false; setDragging(false); if (!open) setX(0); }}
+        onPointerCancel={() => { down.current = false; setDragging(false); if (!open) setX(0); }}
       >
+        {cut && <span className="swipe-trail" style={{ width: `calc(${x} * (100% - 56px) + 28px)` }} aria-hidden="true" />}
         <span className="swipe-label">{prompt}</span>
-        <span className={`swipe-thumb ${dragging ? "dragging" : ""}`} style={{ left: `calc(${x} * (100% - 56px))` }} aria-hidden="true">›</span>
+        <span className={`swipe-thumb ${dragging ? "dragging" : ""}`} style={{ left: `calc(${x} * (100% - 56px))` }} aria-hidden="true">{cut ? "⟋" : "›"}</span>
       </div>
+      <p className="swipe-hint" aria-hidden="true">Swipe right →</p>
     </div>
   );
 }

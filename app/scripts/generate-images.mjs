@@ -370,12 +370,16 @@ if (existsSync(SHOTS_FILE)) {
     jobs.push({
       sphere: withSphere,
       id: `kf-${s.id}`, group: "keyframes", dir: join(K(s.id), "candidates"), approved: join(K(s.id), "keyframe.png"),
-      // the shot names whose face it must carry; before 2026-11-04 only ids on identityOf's list were gated
-      who: names.find((n) => n === "aurie" || n === "alex") ?? undefined,
+      // every face it must carry: Aurie, and Alex under any of his age locks (alex-1970s, alex-1988). Until 2026-11-04
+      // this looked for the name "alex", which no lock has, so no Alex picture was ever scored.
+      who: [...new Set(names.map((n) => (n === "aurie" ? "aurie" : /^alex-(?!child)/.test(n) ? "alex" : null)).filter(Boolean))],
       // a shot that shows Aurie must carry her face lock (still-1988-flash came out with a stranger's face, 2026-11-04)
       prompt: () => {
         if (!names.includes("aurie") && /\bAurie\b(?!'s (palace|realm|prison|throne|sphere))/.test(s.keyframe.prompt))
           throw new Error(`${s.id} shows Aurie but its "identity" does not list "aurie": add it so her face lock applies`);
+        // the same for Alex as a man (still-paul-sings had no lock at all and came out a stranger, 2026-11-04)
+        if (!names.some((n) => /^alex-(?!child)/.test(n)) && /\bAlex\b/.test(s.keyframe.prompt) && !s.keyframe.refs.some((r) => r.includes("alex-child")))
+          throw new Error(`${s.id} shows Alex but its "identity" lists no Alex lock: add "alex-1970s" or "alex-1988" so his face lock applies`);
         return `${refGuide(refs)}\n${lockText(names)}\n${s.keyframe.prompt}\n${withSphere ? sphere.lock + "\n" : ""}All people must match their reference images exactly: same faces, hair, spectacles, costumes and builds. Never give one person another person's face.\n${single}\n${STYLE}`.trim();
       },
       refs,
@@ -612,7 +616,8 @@ async function run(job) {
     return;
   }
   mkdirSync(job.dir, { recursive: true });
-  const who = job.who !== undefined ? job.who : identityOf(job.id);
+  const whos = job.who !== undefined ? [].concat(job.who ?? []) : [identityOf(job.id)].filter(Boolean);
+  const who = whos.length ? whos.join("+") : null;
   let kept = 0;
   const budgetTries = minScore != null && who ? Math.max(perJob, maxTries) : perJob;
   for (let attempt = 0; attempt < budgetTries && kept < perJob; attempt++) {
@@ -621,8 +626,10 @@ async function run(job) {
       const { buf, mime } = via === "openai" ? await viaOpenAI(prompt, job.refs) : await viaGemini(prompt, job.refs);
       const file = join(job.dir, `${job.id}-v${v}${extOf(mime)}`);
       writeFileSync(file, buf);
-      const score = who ? scoreFace(who, file) : null;
-      const tag = score == null ? "" : `  likeness ${score.toFixed(3)}`;
+      // the weakest face decides: a picture of Aurie and Alex passes only when both look like themselves
+      const each = whos.map((w) => [w, scoreFace(w, file)]);
+      const score = !each.length || each.some(([, v]) => v == null) ? null : Math.min(...each.map(([, v]) => v));
+      const tag = !each.length ? "" : `  likeness ${each.map(([w, v]) => `${w} ${v == null ? "n/a" : v.toFixed(3)}`).join(", ")}${score != null && score < 0.4 ? "  ✗ under 0.40" : ""}`;
       const gated = !job.hidden || (score != null && job.solo);
       if (job.hidden && score != null && !job.solo) console.log(`   note v${v}: a face shows in a hidden-face shot (${score.toFixed(3)} if it is hers): check at full size`);
       if (minScore != null && who && gated && (score == null || score < minScore)) {

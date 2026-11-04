@@ -1456,6 +1456,9 @@ img.film.still { background: transparent; }
 .title-hud { z-index: 14; }
 /* Taps act at once: no double-tap-zoom wait on phones */
 button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulation; }
+/* ...but a swipe or a hold belongs to her finger, not the browser: with "manipulation" a phone took the sideways
+   drag as a pan and cancelled the wing cut halfway (owner, 2026-11-04). Must stay after the rule above (check-story). */
+.swipe-track, .hold-pad { touch-action: none; }
 @media (prefers-reduced-motion: reduce) { .title-gate .gate-cta { animation: none; } }
 
 /* --- The book's gate is a picture, not a page of words: its opening frame under the title (2026-11-04) --- */
@@ -1499,3 +1502,17 @@ button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulati
   .door-leaf, .door-light, .doors.opening .door:not(.chosen) { transition-duration: 0.2s; }
   .gate.art .gate-art { animation-duration: 0.3s; }
 }
+
+/* --- A cut: the swipe is a blade, not a door (the wing cut, 4.1). A silver edge, a red-white trail, a slash across the screen --- */
+.swipe.cut .swipe-door { display: none; }
+.swipe.cut .swipe-track { border-color: rgba(220, 225, 235, 0.55); }
+.swipe.cut .swipe-track::before { background: linear-gradient(100deg, transparent 30%, rgba(235, 240, 255, 0.18) 50%, transparent 70%); background-size: 200% 100%; }
+.swipe.cut .swipe-thumb { background: radial-gradient(circle at 40% 35%, #ffffff, #b9c2d0 60%, #6d7686); color: #1a0d0d; box-shadow: 0 0 18px rgba(230, 236, 255, 0.7); }
+.swipe-trail { position: absolute; left: 0; top: 50%; height: 2px; transform: translateY(-50%); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 120, 110, 0.85), #fff); box-shadow: 0 0 10px rgba(255, 160, 150, 0.8); }
+.swipe-hint { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); margin: 0.1rem 0 0; }
+.cut-slash { position: fixed; left: -10vw; right: -10vw; top: 46%; height: 3px; z-index: 30; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #fff 20%, #ffd9d2 60%, transparent); box-shadow: 0 0 24px 4px rgba(255, 220, 210, 0.85);
+  transform-origin: left center; transform: rotate(-9deg) scaleX(0); animation: cut-slash 0.55s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes cut-slash { 0% { transform: rotate(-9deg) scaleX(0); opacity: 1; } 55% { transform: rotate(-9deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-9deg) scaleX(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cut-slash { animation-duration: 0.2s; } }

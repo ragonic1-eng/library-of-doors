@@ -1715,7 +1715,7 @@
       "title": "The Three Who Are One",
       "pov": "3P",
       "episodeTitle": "Part Two · Chapter 6 · The Three",
-      "music": "the-years",
+      "music": "the-three",
       "beats": [
         {
           "card": "The edge of the Dreaming",
@@ -2297,7 +2297,7 @@
       "id": "2.7",
       "title": "The Oldest Game",
       "pov": "POV",
-      "music": "escape",
+      "music": "the-game",
       "episodeTitle": "Chapter 9 · The Oldest Game",
       "beats": [
         {
@@ -2676,7 +2676,7 @@
       "id": "2.11",
       "title": "Dee's Fate",
       "pov": "POV",
-      "music": "the-years",
+      "music": "ruby",
       "beats": [
         {
           "text": "On the diner floor lies a small, broken old man.",
@@ -3404,7 +3404,8 @@
             {
               "gesture": {
                 "kind": "swipe",
-                "prompt": "Cut."
+                "prompt": "Cut his wings.",
+                "look": "cut"
               }
             },
             {
@@ -4209,7 +4210,7 @@
       "id": "5.1",
       "title": "Calliope",
       "pov": "POV",
-      "music": "cellar-wait",
+      "music": "greek-lament",
       "fx": "dust",
       "recap": "Aurie found Calliope locked in Richard Madoc's attic.",
       "beats": [
@@ -6655,7 +6656,7 @@
       "title": "Thessaly",
       "pov": "3P",
       "episodeTitle": "Chapter 27 · Thessaly",
-      "music": "kindly-ones",
+      "music": "thessaly",
       "fx": "mist",
       "recap": "Lyta walked into the night. Thessaly, the moon witch who was once Aurie's lover, hid her and showed her the road to the Kindly Ones, the Furies who punish the spilling of family blood. Aurie met them at the crossroads.",
       "beats": [

@@ -3838,7 +3838,7 @@
         }
       ],
       "source": "story map 3.1 · novel ch. 5 (lines 3245 to 3254)",
-      "music": "market",
+      "music": "velvets",
       "ambience": "crowd",
       "recap": "Five pale sisters in heavy velvet swept past; the last, palest one smiled at Aurie as though she had been waiting."
     },
@@ -7067,7 +7067,7 @@
         }
       ],
       "source": "story map 6.1 · novel ch. 10, pp. 158 to 167",
-      "music": "below",
+      "music": "serpentine",
       "ambience": "tube",
       "recap": "Hunter carried them to a stable; Serpentine, of the Seven Sisters, mocked Door's dead father and told Hunter she would need the spear."
     },
@@ -7452,7 +7452,7 @@
       ],
       "next": "13.3",
       "source": "story map 6.4 · novel ch. 11, pp. 174 to 178",
-      "music": "library",
+      "music": "friars",
       "ambience": "cellar",
       "recap": "Her Polaroid joined a long wall of the failed, so none would be forgotten. Then tea, and the bolts slamming behind her."
     },
@@ -8496,7 +8496,7 @@
         }
       ],
       "source": "story map 7.3 · novel ch. 14, pp. 204 to 211",
-      "music": "market",
+      "music": "velvets",
       "ambience": "crowd",
       "recap": "Over curry, Hunter told of the last man to break Market Truce. Lamia offered to guide them to Down Street, taking payment from Aurie."
     },
@@ -8914,7 +8914,7 @@
         }
       ],
       "source": "story map 7.5 · novel ch. 15, pp. 216 to 219",
-      "music": "bridge",
+      "music": "velvets",
       "ambience": "well",
       "recap": "Lamia let the others go ahead and ran a cold finger down Aurie's cheek, asking for a little of her warmth as payment promised."
     },
@@ -11445,7 +11445,7 @@
       ],
       "source": "story map 8.5 · novel ch. 19, pp. 248 to 252",
       "recap": "Serpentine carried Hunter's body away; Aurie woke among the Black Friars with Door and the marquis beside her, and the marquis swore he had come only for Portico's favour.",
-      "music": "library",
+      "music": "friars",
       "ambience": "cellar",
       "conversation": {
         "character": "marquis",
@@ -12484,7 +12484,7 @@
       "next": "23.5",
       "source": "story map end-Avar",
       "ending": true,
-      "music": "door",
+      "music": "farewell",
       "ambience": "rain"
     },
     "23.3": {
@@ -12549,7 +12549,7 @@
       "next": "23.5",
       "source": "story map end-B",
       "ending": true,
-      "music": "market",
+      "music": "farewell",
       "ambience": "crowd"
     },
     "23.4": {
@@ -12873,7 +12873,7 @@
       "title": "The key to all reality",
       "pov": "3P",
       "fx": "dust",
-      "music": "library",
+      "music": "friars",
       "ambience": "cellar",
       "source": "story map 8.5 · novel ch. 19, pp. 249 to 252",
       "beats": [
@@ -13497,7 +13497,7 @@
       "id": "21.6",
       "title": "Cutaway · Serpentine's women",
       "pov": "3P",
-      "music": "library",
+      "music": "hunter",
       "ambience": "labyrinth",
       "fx": "mist",
       "beats": [

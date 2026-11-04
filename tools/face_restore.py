@@ -56,9 +56,15 @@ def restore(who, clip, apply):
     name = os.path.basename(clip)
     if os.path.splitext(name)[0] in NO_RESTORE:
         print(f"{name}: on the no-restore list (see NO_RESTORE), skipped"); return
-    pos = person_position(who, clip)
+    # --face N names the face by size (1 = largest) when the person's face is too unlike them to be found by
+    # resemblance, which is exactly when it most needs restoring (still-paul-sings, Alex at 0.15, 2026-11-04).
+    forced = next((int(a.split("=", 1)[1]) - 1 for a in sys.argv if a.startswith("--face=")), None)
+    pos = forced if forced is not None else person_position(who, clip)
     if pos is None:
-        print(f"{name}: no {who} face found in the first frame, skipped"); return
+        import cv2
+        cap = cv2.VideoCapture(clip); ok, frame = cap.read(); cap.release()
+        found = sorted(fs.faces(frame), key=lambda f: -f[1]) if ok else []
+        print(f"{name}: no {who} face found by resemblance; faces by size: " + ", ".join(f"#{i + 1} {int(f[1])}px at x={int(f[2][0])}" for i, f in enumerate(found)) + "  (rerun with --face=N)"); return
     book = book_of(clip)
     os.makedirs(OUT_OF(book), exist_ok=True)
     out = os.path.join(OUT_OF(book), name)
@@ -68,7 +74,7 @@ def restore(who, clip, apply):
            "--target-path", os.path.abspath(clip), "--output-path", out,
            "--face-selector-mode", "reference", "--reference-frame-number", "0", "--reference-face-position", str(pos),
            "--face-selector-order", "large-small", "--execution-thread-count", "8", "--output-video-quality", "90"]
-    r = subprocess.run(cmd, cwd=FF_DIR, env=env, capture_output=True, text=True, timeout=1800)
+    r = subprocess.run(cmd, cwd=FF_DIR, env=env, capture_output=True, text=True, timeout=int(os.environ.get("FF_TIMEOUT", "1800")))  # raise it when the PC is busy
     if not os.path.exists(out):
         print(f"{name}: FaceFusion failed: {(r.stdout + r.stderr)[-200:]}"); return
     (b_avg, b_worst), (a_avg, a_worst) = score(who, clip), score(who, out)

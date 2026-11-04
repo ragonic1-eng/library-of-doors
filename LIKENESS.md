@@ -33,6 +33,11 @@ Scores are `tools/face_score.py` cosine similarity against the real photos (0.40
    sitting back on her heels, knees visible, head about a ninth of the sphere's width, mist above her
    (`assets/refs/sphere.png`, rebuilt 2026-10-23 because the old one gave her a big head on a small body);
    her black high-collared gown everywhere; Alex always in his black rectangular glasses.
+7a. **Every face on a line passes the audit before it goes live (2026-11-04).** `python -I tools/audit_likeness.py`
+   scores every Sandman picture for Aurie and adult Alex; `check-story` (and so `npm run deploy`) refuses a face under
+   0.40 unless the owner accepted it in `production/likeness-waivers.json`. Judging a face by eye is not enough: the
+   1988 Alex shots of 2026-11-04 were passed by eye and showed a white, slim stranger. Every Alex shot needs his age
+   lock (`alex-1970s` or `alex-1988`) in `identity`; the image tool now refuses one without it.
 7. **Check every result automatically.** `generate-clips` now scores the likeness of every finished Aurie or Alex clip
    and warns when its worst frame falls below 0.30; such a clip is re-rendered calmer, or the scene keeps the still.
 

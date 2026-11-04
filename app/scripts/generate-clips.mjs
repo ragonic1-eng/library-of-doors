@@ -55,7 +55,8 @@ const rel = (f) => f.replace(ROOT, "").replace(/^[\\/]/, "");
 // ---------- clip list ----------
 /** @type {{id:string, kind:string, model:string, seconds:number, keyframe:string, prompt:string, out:string}[]} */
 // Real people whose likeness every finished clip is checked for (LIKENESS.md).
-const likenessOf = (ids) => (ids.some((i) => i === "aurie" || i === "dream") ? "aurie" : ids.some((i) => i.startsWith("alex") && i !== "alex-child") ? "alex" : null);
+// Every locked face in the clip (both Aurie and Alex when both are in it; until 2026-11-04 only the first was scored).
+const likenessOf = (ids) => [...(ids.some((i) => i === "aurie" || i === "dream") ? ["aurie"] : []), ...(ids.some((i) => i.startsWith("alex") && i !== "alex-child") ? ["alex"] : [])];
 const clips = [];
 for (const s of spec.shots) {
   if (s.still) continue; // a still is shown as an image with a slow push-in, never animated
@@ -201,12 +202,14 @@ async function run(c) {
     await waitAndSave(c, taskId);
     console.log(`✓ ${c.id} saved ${rel(c.out)}`);
     // Likeness check on every frame sampled through the clip: video models drift faces even from a good first frame.
-    if (c.who) {
+    for (const who of c.who ?? []) {
       try {
-        const line = execFileSync("python", ["-I", join(ROOT, "tools", "face_score.py"), c.who, c.out], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n").pop();
-        const worst = Number(line.match(/worst\s+(-?[\d.]+)/)?.[1] ?? line.match(/^\S+\s+(-?[\d.]+)/)?.[1]);
-        console.log(`   likeness (${c.who}): ${line.split(/\s{2,}/).slice(0, 3).join("  ")}${worst < 0.3 ? "  ⚠ face drifts: review, or keep the still" : ""}`);
-      } catch { console.log("   likeness check could not run"); }
+        const line = execFileSync("python", ["-I", join(ROOT, "tools", "face_score.py"), who, c.out], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim().split("\n").pop();
+        const avg = Number(line.match(/^\S+\s+(-?[\d.]+)/)?.[1]);
+        const worst = Number(line.match(/worst\s+(-?[\d.]+)/)?.[1] ?? avg);
+        // under 0.40 is a stranger's face (LIKENESS.md): restore it with tools/face_restore.py, or retake; never publish it as is
+        console.log(`   likeness (${who}): ${line.split(/\s{2,}/).slice(0, 3).join("  ")}${avg < 0.4 ? "  ✗ DO NOT PUBLISH: under 0.40; run face_restore, then tools/audit_likeness.py" : worst < 0.3 ? "  ⚠ face drifts in places: check those frames" : ""}`);
+      } catch { console.log(`   likeness check (${who}) could not run`); }
     }
   } catch (e) {
     console.log(`✗ ${c.id} FAILED: ${e.message}`);
