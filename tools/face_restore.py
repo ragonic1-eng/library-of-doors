@@ -106,7 +106,7 @@ def restore(who, clip, apply):
            "--source-paths", *[os.path.join(ROOT, s) for s in SOURCES[who]],
            "--target-path", os.path.abspath(clip), "--output-path", out,
            "--face-selector-mode", "reference", "--reference-frame-number", "0", "--reference-face-position", str(pos),
-           "--face-selector-order", "left-right", "--execution-thread-count", "8", "--output-video-quality", "90"]
+           "--face-selector-order", "left-right", "--execution-thread-count", "8", "--output-video-quality", "90"] + os.environ.get("FF_EXTRA", "").split()  # e.g. FF_EXTRA="--reference-face-distance 1.0" to follow a face that drifts far in a clip
     r = subprocess.run(cmd, cwd=FF_DIR, env=env, capture_output=True, text=True, timeout=int(os.environ.get("FF_TIMEOUT", "1800")))  # raise it when the PC is busy
     if not os.path.exists(out):
         print(f"{name}: FaceFusion failed: {(r.stdout + r.stderr)[-200:]}"); return

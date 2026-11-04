@@ -1139,7 +1139,7 @@
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-siege-alex.jpg",
-   "stamp": "138892:1793812137",
+   "stamp": "116492:1793815207",
    "back": false,
    "identity": [
     "alex-1988"
@@ -1147,9 +1147,9 @@
    "where": [
     "7.3"
    ],
-   "score": 0.166,
+   "score": 0.451,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\"))"
+   "verdict": "pass"
   },
   {
    "id": "7.4b",
