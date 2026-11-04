@@ -1,0 +1,41 @@
+// After every deploy: prove the live site can actually talk and speak, not just that the page loads.
+// 2026-11-04: a deploy was reported done while every conversation and voice failed (Vercel still held the old
+// gateway key, 401 "Invalid token"); the only check had been that the start page showed its text.
+// Usage: node scripts/check-live.mjs [site]   (default https://library-of-doors.vercel.app). Exits 1 on any failure.
+const SITE = (process.argv[2] ?? "https://library-of-doors.vercel.app").replace(/\/$/, "");
+let failed = 0;
+const fail = (m) => { failed++; console.log(`✗ ${m}`); };
+const ok = (m) => console.log(`✓ ${m}`);
+const get = (path) => fetch(`${SITE}${path}`, { signal: AbortSignal.timeout(40_000) });
+
+// 1. The start page and a book page load.
+for (const p of ["/", "/play/sandman"]) {
+  const r = await get(p).catch((e) => ({ ok: false, status: String(e) }));
+  r.ok ? ok(`${p} loads`) : fail(`${p} answers ${r.status}`);
+}
+
+// 2. One real (tiny) call through the gateway with the key Vercel holds: conversations and live voices need it.
+try {
+  const j = await (await get("/api/dialogue?warm=1")).json();
+  if (j.warmed) ok(`gateway answers with the live key (${j.ms} ms)`);
+  else fail("gateway refused the live call: conversations and character voices are down. Check INFISTAR_API_KEY in Vercel (Settings > Environment Variables), then redeploy");
+} catch (e) { fail(`dialogue warm-up could not run: ${e}`); }
+
+// 3. Recorded media come from the media store named in the built page, and play as audio.
+try {
+  const html = await (await get("/play/sandman")).text();
+  const chunks = [...new Set(html.match(/\/_next\/static\/[^"']+\.js/g) ?? [])];
+  let base;
+  for (const c of chunks) {
+    const m = (await (await get(c)).text()).match(/"(https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/clips)"/);
+    if (m) { base = m[1]; break; }
+  }
+  if (!base) fail("the built page has no media-store address (NEXT_PUBLIC_CLIP_BASE missing at build): no pictures, music or narration");
+  else {
+    const r = await fetch(`${base}/sandman/audio/music/library.mp3`, { method: "HEAD", signal: AbortSignal.timeout(20_000) });
+    r.ok && /audio/.test(r.headers.get("content-type") ?? "") ? ok("media store serves the music") : fail(`media store answers ${r.status} for the Library theme`);
+  }
+} catch (e) { fail(`media check could not run: ${e}`); }
+
+console.log(failed ? `\n${failed} live check(s) FAILED: do not report the deploy as done.` : "\nLive site checks passed.");
+process.exit(failed ? 1 : 0);
