@@ -313,7 +313,7 @@
         },
         {
           "text": "Without its queen, the Dreaming begins to fall apart. Her palace crumbles into sand.",
-          "clip": "1.3c"
+          "clip": "1.3-crumble"
         },
         {
           "text": "In the waking world, sleep goes wrong. Some people can never sleep again.",
@@ -1643,7 +1643,7 @@
           "aftermath": [
             {
               "text": "Lucienne takes off her spectacles. For the first time in seventy-two years, she smiles.",
-              "clip": "2.1c"
+              "clip": "2.1-smile"
             }
           ]
         }
@@ -3345,10 +3345,11 @@
           "aftermath": [
             {
               "text": "Lucifer takes the knife to his own wings. He does not ask twice.",
-              "clip": "4.1a"
+              "clip": "4.1-knife"
             },
             {
-              "text": "He walks out into the waking world, a free man, and leaves her holding the key to Hell."
+              "text": "He walks out into the waking world, a free man, and leaves her holding the key to Hell.",
+              "clip": "4.1-walkout"
             },
             {
               "text": "Every power in creation will want it.",
@@ -3382,7 +3383,8 @@
               "haptic": "jolt"
             },
             {
-              "text": "Lucifer thanks her, which he has never done before, and walks out into the waking world."
+              "text": "Lucifer thanks her, which he has never done before, and walks out into the waking world.",
+              "clip": "4.1-walkout"
             },
             {
               "text": "Every power in creation will want that key.",
@@ -3567,7 +3569,7 @@
           "aftermath": [
             {
               "text": "Azazel opens the jar. Nada is free.",
-              "still": "still-nada-free"
+              "clip": "4.2-jar"
             },
             {
               "text": "Hell will be worse than it ever was. That is on Aurie now.",
@@ -3709,7 +3711,7 @@
           "aftermath": [
             {
               "text": "Nada strikes her across the face, and walks into the light alone.",
-              "clip": "4.3d"
+              "clip": "4.3-strike"
             }
           ]
         },
@@ -3828,7 +3830,7 @@
         },
         {
           "text": "The palace rises out of the sand. The gates of horn and ivory close again. Dreams that fled come creeping home.",
-          "clip": "aurie-mending"
+          "clip": "3.0-rise"
         },
         {
           "text": "Aurie walked her sister's rounds. Something of that walk has stayed with her.",
@@ -3993,7 +3995,7 @@
           "aftermath": [
             {
               "text": "Aurie opens her hand. Alex falls into the first real sleep he has had in seventy years.",
-              "still": "cellar-1988"
+              "clip": "1.6-sleep"
             },
             {
               "text": "Paul holds him, and weeps, and does not let go.",
@@ -5725,7 +5727,8 @@
           "next": "6.2y",
           "aftermath": [
             {
-              "text": "Delirium gets in the car. She is quiet. Then she is very quiet. Then her colours drain away, and she does not answer at all."
+              "text": "Delirium gets in the car. She is quiet. Then she is very quiet. Then her colours drain away, and she does not answer at all.",
+              "clip": "6.2-drain"
             }
           ]
         }
@@ -6248,7 +6251,7 @@
         },
         {
           "text": "It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.",
-          "still": "still-loki-daniel"
+          "clip": "7.0-loki"
         },
         {
           "text": "Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw everything he was planning. A god of lies cannot rest while someone knows him that well.",
@@ -6750,7 +6753,7 @@
             },
             {
               "text": "Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.",
-              "still": "still-kindly-ones"
+              "clip": "7.2-stand"
             }
           ]
         },
@@ -7225,7 +7228,7 @@
           "aftermath": [
             {
               "text": "Aurie stays in Faerie. Behind her, very far away, her realm goes dark.",
-              "still": "faerie-glade"
+              "clip": "7.4-dark"
             }
           ]
         }
@@ -7526,7 +7529,7 @@
         },
         {
           "text": "And the Endless come, all of them, which has not happened in a very long time.",
-          "still": "still-nuala-glade"
+          "clip": "endA-endless"
         },
         {
           "text": "Destiny, who closes his book for one hour: the only hour in all of time he has not read.",
@@ -7876,7 +7879,8 @@
           "text": "One favour, he says. Of my choosing. At a time of my choosing."
         },
         {
-          "text": "Every demon in Hell watches the Queen of Dreams walk out owing their master."
+          "text": "Every demon in Hell watches the Queen of Dreams walk out owing their master.",
+          "clip": "2.8c-walkout"
         }
       ],
       "next": "end-2b"
@@ -8071,7 +8075,7 @@
       "beats": [
         {
           "text": "Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.",
-          "still": "still-rose-morning"
+          "clip": "5.2e-wake"
         },
         {
           "text": "Rose remembers everything. She remembers the hand that was raised against her.",
@@ -8515,7 +8519,8 @@
           "next": "fin-hob",
           "aftermath": [
             {
-              "text": "Daniel nods, and does not argue. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad."
+              "text": "Daniel nods, and does not argue. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad.",
+              "clip": "fin-wake"
             }
           ]
         },
@@ -8530,7 +8535,8 @@
           "next": "fin-hob",
           "aftermath": [
             {
-              "text": "Daniel promises. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad."
+              "text": "Daniel promises. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad.",
+              "clip": "fin-wake"
             }
           ]
         },
@@ -8545,7 +8551,8 @@
           "next": "fin-hob",
           "aftermath": [
             {
-              "text": "Daniel smiles, and it is not her smile, but it is close. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad."
+              "text": "Daniel smiles, and it is not her smile, but it is close. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad.",
+              "clip": "fin-wake"
             }
           ]
         }
@@ -8792,7 +8799,8 @@
           "next": "6.2",
           "aftermath": [
             {
-              "text": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once."
+              "text": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once.",
+              "clip": "6.2p-hug"
             }
           ]
         },

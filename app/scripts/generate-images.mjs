@@ -346,6 +346,7 @@ if (existsSync(SHOTS_FILE)) {
     const m = f.match(/characters\/([^/]+)\/([^/.]+)/);
     if (m) {
       const name = who[m[1]] ?? m[1];
+      if (/^photo-\d+$/.test(m[2]) && AURIE_SMILE.some((p) => p.replace(/\\/g, "/").endsWith(`${m[2]}.jpg`))) return `real photograph of ${name} smiling: copy her own smile`;
       const kind = { face: "close-up photograph of the real face of", photo: "real photograph of", "photo-2": "second real photograph of", sheet: "costume and styling sheet for", portrait: "approved still of", poses: "pose reference for", expressions: "expression reference for", heads: "head angles (same face from six camera angles) of", turnaround: "turnaround (front, side and back) of" }[m[2]] ?? "reference for";
       return `${kind} ${name}`;
     }
@@ -363,13 +364,20 @@ if (existsSync(SHOTS_FILE)) {
     if (!s.keyframe?.prompt) continue; // shots that `use` an approved image need no keyframe
     const names = s.identity ?? [];
     const withSphere = showsSphere(s);
-    const refs = withLock(names, withSphere ? [...s.keyframe.refs, sphere.ref] : s.keyframe.refs);
+    // her real smile photos, as for Neverwhere, whenever Aurie smiles or laughs in the shot
+    const smiling = names.includes("aurie") && /Aurie[^.;]*\b(smil|grin|laugh)/i.test(s.keyframe.prompt);
+    const refs = [...withLock(names, withSphere ? [...s.keyframe.refs, sphere.ref] : s.keyframe.refs), ...(smiling ? AURIE_SMILE.slice(0, 2) : [])];
     jobs.push({
       sphere: withSphere,
       id: `kf-${s.id}`, group: "keyframes", dir: join(K(s.id), "candidates"), approved: join(K(s.id), "keyframe.png"),
       // the shot names whose face it must carry; before 2026-11-04 only ids on identityOf's list were gated
       who: names.find((n) => n === "aurie" || n === "alex") ?? undefined,
-      prompt: () => `${refGuide(refs)}\n${lockText(names)}\n${s.keyframe.prompt}\n${withSphere ? sphere.lock + "\n" : ""}All people must match their reference images exactly: same faces, hair, spectacles, costumes and builds. Never give one person another person's face.\n${single}\n${STYLE}`.trim(),
+      // a shot that shows Aurie must carry her face lock (still-1988-flash came out with a stranger's face, 2026-11-04)
+      prompt: () => {
+        if (!names.includes("aurie") && /\bAurie\b(?!'s (palace|realm|prison|throne|sphere))/.test(s.keyframe.prompt))
+          throw new Error(`${s.id} shows Aurie but its "identity" does not list "aurie": add it so her face lock applies`);
+        return `${refGuide(refs)}\n${lockText(names)}\n${s.keyframe.prompt}\n${withSphere ? sphere.lock + "\n" : ""}All people must match their reference images exactly: same faces, hair, spectacles, costumes and builds. Never give one person another person's face.\n${single}\n${STYLE}`.trim();
+      },
       refs,
     });
   }

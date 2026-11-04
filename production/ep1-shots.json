@@ -201,9 +201,10 @@
       "seconds": 10,
       "keyframe": {
         "refs": [
-          "assets/plates/cellar-1988/plate.png"
+          "assets/plates/cellar-1988/plate.png",
+          "characters/alex-old/sheet.png"
         ],
-        "prompt": "A dream image: Alex Burgess (about sixty, his own face, grey at the temples, black rectangular glasses) stands in the grey-blue dawn cellar staring in horror at his own much older self, white-haired and slumped in a wheelchair under a tartan blanket, beside an empty cracked glass sphere."
+        "prompt": "Edit the first reference picture, the approved 1988 cellar at dawn: keep its room, camera, light, chalk circle and the cracked sphere on its cradle exactly as they are, the same size and in the same place; add only the people, standing or sitting right beside the sphere at the same distance from the camera, sized to it: the sphere on its cradle is about 2.3 m tall, so a standing man's head reaches only about three-quarters of the way up it and a woman's head a little lower; a man sitting in a wheelchair reaches about half its height. Add, a dream image: Alex Burgess (about sixty, his own face, grey at the temples, black rectangular glasses, cardigan and tie) standing on one side of the sphere, staring in horror across it at his own much older self, white-haired, slumped in a wheelchair under a tartan blanket on the other side of it. Wide shot at eye level, both men and the whole sphere in frame. HEIGHT ANCHORS, measured in the picture: everyone stands at the SAME distance from the camera as the sphere, their feet on the same floor line as its cradle feet; the top of the sphere is about one and a half times as high as a standing woman's head and a third higher than a standing man's head; a standing person's head is level with the upper part of the sphere, never level with its top. If in doubt, make the people smaller, never the sphere."
       },
       "motion": "The old self in the wheelchair slowly raises its head and looks straight at the younger Alex; Alex stumbles backward and screams soundlessly; the dawn light snaps to black.",
       "identity": [
@@ -244,16 +245,21 @@
       "id": "1.5c",
       "model": "video",
       "seconds": 5,
+      "identity": [
+        "aurie",
+        "alex-1988"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A2): 'Paul wheels Alex down, and there she is' was told but not shown.",
       "keyframe": {
         "refs": [
-          "characters/alex-old/portrait.png"
+          "assets/plates/cellar-1988/plate.png",
+          "characters/paul/sheet.png",
+          "characters/alex-old/portrait.png",
+          "characters/aurie/sheet.png"
         ],
-        "prompt": "Recreate the attached scene exactly (the ruined cellar at dawn, the wheelchair, the scream, the shaft of light, the shattered sphere), but the old man's face must be the man in the identity photographs aged to seventy-two."
+        "prompt": "Edit the first reference picture, the approved 1988 cellar at dawn: keep its room, camera, light, chalk circle and the cracked sphere on its cradle exactly as they are, the same size and in the same place; add only the people, standing or sitting right beside the sphere at the same distance from the camera, sized to it: the sphere on its cradle is about 2.3 m tall, so a standing man's head reaches only about three-quarters of the way up it and a woman's head a little lower; a man sitting in a wheelchair reaches about half its height. Add: on one side of the sphere, Paul McGuire from his sheet, old and lean, pushing Alex Burgess, seventy-two, the man in the identity photographs, in a wheelchair under a tartan blanket; Alex has one hand flung up, mouth open in a cry. On the other side of the sphere, close beside it, Aurie in her long black high-collared gown, floor-length and closed, free, standing at full height and facing them, her face an exact likeness of the real woman in the identity photographs, calm and cold; the sphere rises well above her head. Wide shot at eye level, the whole sphere in frame. HEIGHT ANCHORS, measured in the picture: everyone stands at the SAME distance from the camera as the sphere, their feet on the same floor line as its cradle feet; the top of the sphere is about one and a half times as high as a standing woman's head and a third higher than a standing man's head; a standing person's head is level with the upper part of the sphere, never level with its top. If in doubt, make the people smaller, never the sphere."
       },
-      "motion": "Alex is wheeled through the doorway, half turning in the wheelchair, his hand flung up to ward something off, mouth open in a scream; the tartan blanket slides from his knees; dust turns in the dawn shaft.",
-      "identity": [
-        "alex-1988"
-      ]
+      "motion": "Locked-off wide camera. Paul wheels the chair a little way into the room and stops; Alex sees her and shrinks back, his raised hand trembling, the blanket sliding from his knees; Aurie does not move, only lifts her chin; dust turns in the dawn shaft. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
     },
     {
       "id": "1.5d-A",
@@ -296,9 +302,12 @@
           "assets/plates/cellar-1988/plate.png",
           "characters/aurie/sheet.png"
         ],
-        "prompt": "The 1988 cellar at dawn, seen from behind Aurie, the woman from the character sheet, in her long black gown, as she walks away toward the open cellar door and the grey-blue morning beyond; the cracked empty sphere behind her; her bare footprints in the dust."
+        "prompt": "Edit the first reference picture, the approved 1988 cellar at dawn: keep its room, camera, light, chalk circle and the cracked sphere on its cradle exactly as they are, the same size and in the same place; add only the people, standing or sitting right beside the sphere at the same distance from the camera, sized to it: the sphere on its cradle is about 2.3 m tall, so a standing man's head reaches only about three-quarters of the way up it and a woman's head a little lower; a man sitting in a wheelchair reaches about half its height. Add: Aurie, the woman from the character sheet, in her long black high-collared gown, floor-length and closed, seen from behind, walking away past the sphere toward the open cellar door and the grey-blue morning beyond, her bare footprints in the dust behind her; the sphere rises well above her head. Wide shot at eye level, the whole sphere in frame. HEIGHT ANCHORS, measured in the picture: everyone stands at the SAME distance from the camera as the sphere, their feet on the same floor line as its cradle feet; the top of the sphere is about one and a half times as high as a standing woman's head and a third higher than a standing man's head; a standing person's head is level with the upper part of the sphere, never level with its top. If in doubt, make the people smaller, never the sphere."
       },
-      "motion": "Aurie walks slowly out through the door without looking back, the gown swinging, her footprints appearing in the dust behind her; the dawn light grows as she passes into it. Camera stays, slight sway."
+      "motion": "Aurie walks slowly out through the door without looking back, the gown swinging, her footprints appearing in the dust behind her; the dawn light grows as she passes into it. Camera stays, slight sway.",
+      "identity": [
+        "aurie"
+      ]
     },
     {
       "id": "2.1a",
@@ -2735,11 +2744,11 @@
       "id": "still-paul-sings",
       "keyframe": {
         "refs": [
+          "assets/plates/cellar-1988/plate.png",
           "characters/paul/sheet.png",
-          "characters/alex-old/sheet.png",
-          "assets/plates/cellar-1988/plate.png"
+          "characters/alex-old/sheet.png"
         ],
-        "prompt": "Dawn in the cellar from the plate: Paul McGuire from his sheet kneels beside the wheelchair, holding the old man's hand and singing softly, eyes closed; the old man Alex from his sheet sleeps under a plaid blanket. A shaft of dawn light."
+        "prompt": "Edit the first reference picture, the approved 1988 cellar at dawn: keep its room, camera, light, chalk circle and the cracked sphere on its cradle exactly as they are, the same size and in the same place; add only the people, standing or sitting right beside the sphere at the same distance from the camera, sized to it: the sphere on its cradle is about 2.3 m tall, so a standing man's head reaches only about three-quarters of the way up it and a woman's head a little lower; a man sitting in a wheelchair reaches about half its height. Add, right beside the sphere: Paul McGuire from his sheet kneels by the wheelchair, holding the old man's hand and singing softly, eyes closed; the old man Alex from his sheet sleeps in the wheelchair under a plaid blanket. A shaft of dawn light. Medium-wide at eye level, the men and the whole sphere in frame."
       },
       "still": true
     },
@@ -3160,10 +3169,14 @@
       "still": true,
       "keyframe": {
         "refs": [
-          "assets/plates/cellar-1988/plate.png"
+          "assets/plates/cellar-1988/plate.png",
+          "assets/keyframes/sandman/1.1a-v3/keyframe.png"
         ],
-        "prompt": "Close-up in the dim 1988 cellar from the plate: an old man's trembling hand in a grey cardigan sleeve holds an ordinary kitchen knife over a chalk binding circle on the stone floor, about to cut it; behind, out of focus, the glass sphere glows. No face visible. Tense, hushed."
-      }
+        "prompt": "Edit the first reference picture, the approved 1988 cellar: keep its room, camera, light, chalk circle and the sphere exactly where it is and exactly its size on its cradle, but night, lit by the bare bulb, and the sphere mended, whole and unbroken, with no broken glass on the floor. Add: inside the sphere Aurie kneels in her long black gown exactly as in the second reference (the opening cellar frame), at full adult size, about half the sphere's height, facing the camera, her face an exact likeness of the real woman in the identity photographs (Asian, long straight black hair). In the foreground, close to the camera and lower right, an old man's trembling hand in a grey cardigan sleeve holds an ordinary kitchen knife just above the chalk circle, about to cut it; the sphere behind it a little soft. No face of the old man visible. Tense, hushed."
+      },
+      "identity": [
+        "aurie"
+      ]
     },
     {
       "id": "still-alex-key",
@@ -3316,14 +3329,16 @@
       "still": true,
       "keyframe": {
         "refs": [
-          "assets/refs/sphere.png",
-          "characters/paul/sheet.png",
           "assets/plates/cellar-1988/plate.png",
-          "characters/aurie/sheet.png"
+          "assets/keyframes/sandman/1.1a-v3/keyframe.png",
+          "characters/aurie/sheet.png",
+          "characters/paul/sheet.png",
+          "characters/alex-old/sheet.png"
         ],
-        "prompt": "Night, 1988, the cellar from the plate: Alex Burgess from the character sheet, seventy-two, in a wheelchair, grey hair, black rectangular spectacles, a plaid blanket on his knees, sits close beside the glass sphere, one hand resting on the glass; Paul McGuire from his sheet, old, stands behind the chair; inside the sphere, kneeling at life size, a woman in a long black gown with long black hair, seen from behind, faces him. The glass sphere is large, about two metres across, as tall as a standing man, exactly like the sphere in the sphere reference picture, on a low black wrought-iron cradle inside the chalk circle."
+        "prompt": "Edit the first reference picture, the approved 1988 cellar: keep its room, camera, light, chalk circle and the sphere exactly where it is and exactly its size on its cradle, but night, lit by the bare bulb, and the sphere mended, whole and unbroken, with no broken glass on the floor. Add: inside the sphere Aurie kneels in her long black gown exactly as in the second reference (the opening cellar frame), at full adult size, about half the sphere's height, three-quarter back view, her long black hair down her back. Beside the sphere, in a wheelchair, Alex Burgess from his sheet, seventy-two, grey hair, black rectangular spectacles, a plaid blanket on his knees, one hand resting on the glass; Paul McGuire from his sheet, old, lean, stands behind the chair, the sphere's top well above his head. Medium-wide at eye level, the whole sphere and cradle in frame."
       },
       "identity": [
+        "aurie",
         "alex-1988"
       ]
     },
@@ -3333,14 +3348,15 @@
       "seconds": 5,
       "keyframe": {
         "refs": [
-          "assets/refs/sphere.png",
+          "app/public/clips/sandman/stills/still-alex-frees.jpg",
           "characters/paul/sheet.png",
-          "assets/plates/cellar-1988/plate.png"
+          "characters/alex-old/sheet.png"
         ],
-        "prompt": "Night, 1988, the cellar from the plate: Alex Burgess from the character sheet, seventy-two, grey hair, black rectangular spectacles, leans down from his wheelchair and presses an ordinary kitchen knife into the chalk binding circle on the stone floor; Paul McGuire from his sheet steadies the chair. The glass sphere behind them. The glass sphere is large, about two metres across, as tall as a standing man, exactly like the sphere in the sphere reference picture, on a low black wrought-iron cradle inside the chalk circle."
+        "prompt": "The same cellar, same night, same camera as the attached still of Alex at the sphere (the first reference): Alex Burgess, seventy-two, grey hair, black rectangular spectacles, leans down from his wheelchair and presses an ordinary kitchen knife into the chalk binding circle on the stone floor; Paul McGuire steadies the chair. The whole sphere stands behind them on its cradle exactly as in that still, Aurie kneeling inside at the same size."
       },
       "motion": "Locked-off camera, medium shot. The old man slowly drags the knife through the chalk in one long line, his face calm and steady; the circle flares with pale light and breaks; a crack runs up the glass sphere and light pours out. Paul's hand rests on his shoulder.",
       "identity": [
+        "aurie",
         "alex-1988"
       ]
     },
@@ -3438,6 +3454,318 @@
         "prompt": "The cold bare house by the sea from the still, night: Loki exactly as in the still (the lean red-haired Norse god of lies) holds the sleeping two-year-old Daniel above a low silver fire on the floor; in the open doorway behind them stands Lucienne from her sheet, tall, in her dark librarian's suit, round glasses, her lantern raised high, its warm light falling across the room. Wide shot at eye level: Loki and the child left by the fire, Lucienne right in the doorway."
       },
       "motion": "Lucienne speaks one word, her lips moving; Loki freezes, then slowly lowers the sleeping child away from the fire into the crook of his arm and steps back from it; the silver flames sink low. Static camera, then a slow push toward Lucienne. The child is held safely and gently at all times. Bodies keep true human proportions."
+    },
+    {
+      "id": "1.3-crumble",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A1): 'Her palace crumbles into sand' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/1.3c-first.jpg"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The Dreaming without its queen: Aurie's pale palace of towers on its black cliff above the grey mist-sea, the cracked gates of horn and ivory in front; no people. Wide shot at eye level from the causeway, the whole palace in frame."
+      },
+      "motion": "Locked-off wide camera. The tallest towers begin to crumble from the top down, pouring away as streams of grey-gold sand that slide down the cliff into the mist; walls slump into dunes; the far towers follow, one by one; sand blows across the causeway toward the camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "1.6-sleep",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie",
+        "alex-1988"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A3): 'Aurie opens her hand; Alex falls into his first real sleep' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-paul-1988.jpg",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. Add Aurie to the first reference picture: she stands just left of the wheelchair in her long black high-collared gown, floor-length and closed, full height, one hand held out over Alex closed in a loose fist, her face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth, gentle. Paul kneels in the dust beside the chair, Alex sits awake and frightened under his tartan blanket, the broken sphere behind. Medium-wide at eye level."
+      },
+      "motion": "Aurie slowly opens her hand above Alex; a thin trickle of glittering golden sand falls from her palm onto his forehead; his eyes close, his face softens and his head sinks onto Paul's shoulder, asleep; Paul's arms close round him. Locked-off camera, no zoom, no cut: all three people stay in frame, full figure, the whole time. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "2.1-smile",
+      "model": "video",
+      "seconds": 5,
+      "why": "Action audit (owner sign-off 2026-11-04, A4): 'Lucienne takes off her spectacles and smiles' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/2.1c-first.jpg",
+          "characters/lucienne/sheet.png",
+          "characters/lucienne/portrait.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. Lucienne in the dark library from the first reference, tall, in her dark librarian's suit, round wire spectacles on, her lantern raised in one hand, solemn and still. Medium close shot at eye level, her head and shoulders large in frame, the shelves behind."
+      },
+      "motion": "Lucienne lowers the lantern a little, lifts her free hand and slowly takes off her round spectacles, holding them; her eyes are wet; then, for the first time, she smiles, a small warm smile that grows. Slow push-in. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "2.8c-walkout",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A5): 'Hell's demons watch the Queen of Dreams walk out' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-legions.jpg",
+          "characters/aurie/sheet.png",
+          "app/public/clips/sandman/stills/aurie-hell.jpg"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The legions of Hell from the first reference, the red sky and the great arch, rank on rank of demons on either side; Lucifer gone. Down the open path between them Aurie walks away from the camera toward the arch in her long black high-collared gown, floor-length and closed, seen from behind, her long black hair down her back, small and alone between the ranks. Wide shot from behind at eye level."
+      },
+      "motion": "Aurie walks steadily away down the path toward the arch without looking back; the demons on both sides turn their horned heads to follow her as she passes, silent, wings stirring; embers drift. Slow follow from behind. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "2.9-unmade",
+      "model": "video",
+      "seconds": 5,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A6): 'The ruby turns on Dee, and she is nearly unmade' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/2.9c-first.jpg",
+          "characters/dee/sheet.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The all-night diner from the first reference: John Dee from his sheet, gaunt and bald, stands by the counter holding out the glowing red ruby; at the right, in the diner doorway, Aurie in her long black high-collared gown, floor-length and closed has just come in, three-quarter to camera, her face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth; red lightning from the ruby reaches toward her. Wide shot at eye level, Dee left of centre, Aurie right."
+      },
+      "motion": "The red lightning from the ruby strikes Aurie full in the chest; she staggers back against the door frame; the edges of her gown and her hair begin to blow away as black sand, as if she is coming apart; she grips the frame, her face in pain, and holds on. Static camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "3.0-rise",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A7): 'The palace rises out of the sand; the gates close' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/1.3c-first.jpg"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The same view as the first reference but in ruins: where the palace stood on the black cliff there are only grey-gold dunes of sand, with a few stumps of tower; the cracked gates of horn and ivory stand open on the causeway; grey mist-sea; dawn light. No people. Wide shot at eye level."
+      },
+      "motion": "Locked-off wide camera. The sand flows UP the cliff and rises into walls and towers, the palace building itself again from the bottom up; the gates of horn and ivory swing slowly shut and their cracks seal; small lights like returning dreams drift in over the sea toward the palace windows. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "4.1-knife",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A8): 'Lucifer takes the knife to his own wings' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/4.1a-first.jpg",
+          "characters/lucifer/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. Hell's gates from the first reference, grey ash in the air: Lucifer from his sheet, tall, pale, white-blond, in his long black coat, stands centre with his great white wings spread wide; in his right hand, instead of a key, a long thin silver knife held up beside his shoulder. Wide shot at eye level, the whole of him and both wings in frame."
+      },
+      "motion": "Lucifer reaches the silver knife back over his right shoulder to the root of his wing and draws it down in one clean stroke; the wing comes away in a burst of white light and a storm of feathers, no blood; then the other; he stands straight, wingless, eyes closed, feathers falling all round him. Static camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "4.1-walkout",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A9): 'Lucifer thanks her and walks out into the waking world' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/4.1c-last.jpg",
+          "characters/lucifer/sheet.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The same place as the first reference, white feathers still drifting: Lucifer, wingless now, in his black coat, stands facing Aurie, who stands in the left foreground in her long black high-collared gown, floor-length and closed, three-quarter back to the camera; behind Lucifer the great gates of Hell stand open on a pale dawn sky. Medium-wide at eye level."
+      },
+      "motion": "Lucifer bows his head to Aurie, slowly and deeply, and his lips move: thank you. Then he turns and walks away through the open gates toward the pale dawn, his coat moving, growing smaller, the feathers settling round Aurie. Static camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "4.2-jar",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A10): 'Azazel opens the jar; Nada is free' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-azazel.jpg",
+          "characters/azazel/sheet.png",
+          "assets/keyframes/sandman/still-nada/keyframe.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The banquet hall from the first reference, candlelight: Azazel from his sheet, the dark crowned lord of Hell, at the table, his long grey hand resting on the lid of the small glass jar in which a tiny blue-white light glows. Medium shot at eye level, Azazel right, the jar centre on the table."
+      },
+      "motion": "Azazel lifts the lid from the jar; the small light floats up out of it, grows and brightens into the shape of a young African woman in white linen and a gold collar (Nada, as in the third reference), who stands beside the table, free, looking at her hands. Static camera, slow push-in. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "4.3-strike",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A11): 'Nada strikes Aurie across the face and walks into the light alone' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/aurie-nada-first.jpg",
+          "assets/keyframes/sandman/still-nada/keyframe.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The white place from the first reference: Nada, a young African queen in white linen with long gold-threaded braids and a gold collar, stands facing Aurie in her long black high-collared gown, floor-length and closed, close, face to face; Aurie's face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth, still. Behind them a bright doorway of white light. Medium shot at eye level, Nada left, Aurie right, both in profile."
+      },
+      "motion": "Nada swings her open hand and slaps Aurie once, hard and quick, across the cheek; Aurie's head snaps a little to the side and comes back; she does not lift a hand. Nada turns and walks alone into the white light of the doorway until she is gone. Nada keeps her long white linen dress the whole time, floor-length, her gold collar and braids unchanged. Static camera."
+    },
+    {
+      "id": "5.1-sand",
+      "model": "video",
+      "seconds": 5,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A12): 'The cords at her wrists pour away as sand' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/5.1a-first.jpg",
+          "characters/calliope/sheet.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The bare attic room from the first reference, one bulb: Calliope from her sheet sits on the narrow iron bed in her pale shift, her wrists bound in front of her with rough cord; Aurie in her long black high-collared gown, floor-length and closed kneels on the floor in front of her, three-quarter to camera, her face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth, her fingers just touching the cord. Medium shot at eye level, both of them in frame."
+      },
+      "motion": "Aurie's fingers rest on the rough cord round Calliope's wrists; the cord crumbles into fine pale sand that runs off her wrists and pours in a thin stream onto the floorboards, leaving her wrists bare; no glow, no light. Calliope looks down at her free hands, then slowly up at Aurie, her eyes filling. Both women keep their faces and places; static camera."
+    },
+    {
+      "id": "5.2e-wake",
+      "model": "video",
+      "seconds": 5,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A13): 'Rose wakes to find the dream woman by her window' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-rose-morning.jpg",
+          "characters/rose/sheet.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The sunlit boarding-house bedroom from the first reference: Rose Walker from her sheet lies asleep in the bed under the quilt; in the wooden chair by the window sits Aurie in her long black high-collared gown, floor-length and closed, hands folded, the morning light behind her, her face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth, calm. Wide shot at eye level, the bed left, the chair right."
+      },
+      "motion": "Rose stirs, opens her eyes and sits up slowly, holding the quilt; she turns her head and sees the woman in the chair, and goes very still; Aurie looks back at her without moving; dust turns in the window light. Static camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "6.2-drain",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A14): 'Delirium's colours drain away as she goes silent' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-aurie-roadtrip.jpg",
+          "characters/delirium/sheet.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The open car on the desert road from the first reference, but Aurie is driving and Delirium from her sheet sits in the passenger seat, her rainbow hair and striped jumper vivid, little bright fish floating round her head; Aurie's face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth. Medium shot from the bonnet at eye level, both in frame."
+      },
+      "motion": "Delirium stares ahead without a word; the colour slowly drains out of her hair, her clothes and her little fish until all of it is grey; the fish sink and fade; Aurie glances across at her and her face falls. The car drives on. Static camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "6.2p-hug",
+      "model": "video",
+      "seconds": 5,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A15): 'Delirium throws her arms around her sister; every fish turns gold' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-aurie-delirium.jpg",
+          "characters/delirium/sheet.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The starlit throne room from the first reference: Aurie in her long black high-collared gown, floor-length and closed stands in the middle; Delirium from her sheet has just reached her, arms thrown round her waist; Aurie looks down at her, smiling softly, her face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth. The little coloured fish float all round them. Medium shot at eye level, both full figure."
+      },
+      "motion": "Delirium hugs her sister tight; Aurie slowly puts her arms round her; at the same moment every little fish in the hall flashes gold and swirls round them in a ring of golden light. Slow push-in. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.0-loki",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A16): 'Loki carries the sleeping boy away into the night' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-loki-daniel.jpg",
+          "characters/norse/sheet.png",
+          "characters/daniel/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The wet night street from the first reference: Loki, the lean red-haired god in his long brown leather coat, holds the sleeping two-year-old boy Daniel against his shoulder, the child wrapped in a blanket. Wide shot at eye level, Loki right of centre."
+      },
+      "motion": "Loki turns and walks away down the middle of the empty street with the sleeping child held safely against his shoulder, steam rising from a grate; he grows smaller under the street lamps and walks into the dark between them and is gone. Static camera. The child is held safely and gently at all times. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.2-stand",
+      "model": "video",
+      "seconds": 5,
+      "why": "Action audit (owner sign-off 2026-11-04, A17): 'The Crone sets down her thread, and all three rise' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-kindly-ones.jpg",
+          "characters/kindly/sheet.png",
+          "characters/lyta/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The dark place at the loom from the first reference: Lyta Hall stands in the foreground, seen from behind; the three Kindly Ones from their sheet, the Maiden, the Mother and the Crone, sit on the bench in their black hoods, the red thread running through the Crone's fingers. Wide shot at eye level."
+      },
+      "motion": "The Crone looks up at Lyta and slowly lays her red thread down on the bench; then all three women rise to their feet together, tall and silent in their black hoods, and look at Lyta. Static camera, slow push-in. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "7.4-dark",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Action audit (owner sign-off 2026-11-04, A18): 'Her realm darkens behind her' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/faerie-glade.jpg",
+          "characters/aurie/sheet.png",
+          "assets/refs/frames/1.3c-first.jpg"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The misty birch glade in Faerie from the first reference, the dark pool, white flowers: Aurie in her long black high-collared gown, floor-length and closed stands by the pool facing the camera, her face an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth, sorrowful; far behind her, through a gap in the trees on the horizon, the distant towers of her palace (as in the third reference) glow faint gold. Medium-wide at eye level, Aurie centre-left."
+      },
+      "motion": "Aurie does not turn round; far behind her the distant golden glow of her palace flickers and goes out, tower by tower, until the horizon is dark; the light in the glade cools; a tear runs down her cheek. Static camera. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "endA-endless",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A19): 'All the Endless arrive at once' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/still-wake.jpg",
+          "characters/death/sheet.png",
+          "characters/desire/sheet.png",
+          "characters/despair/sheet.png",
+          "characters/destiny/sheet.png",
+          "characters/destruction/sheet.png",
+          "characters/delirium/sheet.png"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The wake in Litharge, city of the dead, from the first reference: the candlelit avenue between the tombs, the bier far up the avenue, mourners lining both sides. At the near end of the avenue, walking toward the bier side by side, the six Endless from their sheets: Destiny, hooded, with his book chained to his wrist; Death in black; Desire; Despair, short and grey; Destruction, big, red-bearded; Delirium with her rainbow hair. Seen from behind at eye level, all six full figure, the mourners turning to look."
+      },
+      "motion": "The six Endless walk slowly side by side up the candlelit avenue toward the bier; the mourners on both sides turn, and one by one bow their heads as they pass; the candle flames all lean toward them. Slow follow from behind. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "fin-wake",
+      "model": "video",
+      "seconds": 6,
+      "why": "Action audit (owner sign-off 2026-11-04, A20): 'Every mourner wakes at once, weeping' was told but not shown.",
+      "keyframe": {
+        "refs": [
+          "assets/refs/frames/fin-sleep-last.jpg"
+        ],
+        "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The wake in Litharge from the first reference at night: the mourners asleep where they sat and lay among the candles, heads bowed, a soft mist over them. Medium-wide at eye level, many sleeping faces near the camera."
+      },
+      "motion": "All at once every mourner wakes and lifts their head; tears run down their faces, and they are smiling; they look at one another and take each other's hands; the mist lifts away and the candles flare. Static camera, slow push-in. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
     }
   ],
   "react": {
