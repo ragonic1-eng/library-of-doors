@@ -349,20 +349,27 @@ if (existsSync(SHOTS_FILE)) {
       const kind = { face: "close-up photograph of the real face of", photo: "real photograph of", "photo-2": "second real photograph of", sheet: "costume and styling sheet for", portrait: "approved still of", poses: "pose reference for", expressions: "expression reference for", heads: "head angles (same face from six camera angles) of", turnaround: "turnaround (front, side and back) of" }[m[2]] ?? "reference for";
       return `${kind} ${name}`;
     }
+    if (f.endsWith(sphere?.ref ?? "\0")) return "the sphere: its exact size against a standing man, and Aurie kneeling inside at true adult size";
     const plate = f.match(/plates\/([^/]+)/);
     if (plate) return `the location (${plate[1]}), no faces to copy from it`;
     return "scene reference";
   };
+  // Owner rule 2026-10-23, repeated 2026-11-04: every shot that shows Aurie's sphere attaches the sphere
+  // reference and states its one size and place (shots.sphere); a shot can set `sphere: false` (e.g. a view from inside).
+  const sphere = shots.sphere;
+  const showsSphere = (s) => Boolean(sphere) && (s.sphere ?? /\bsphere\b/i.test(s.keyframe.prompt));
   const refGuide = (paths) => `Reference images, in order: ${paths.map((p, i) => `(${i + 1}) ${describe(p)}`).join("; ")}.`;
   for (const s of shots.shots) {
     if (!s.keyframe?.prompt) continue; // shots that `use` an approved image need no keyframe
     const names = s.identity ?? [];
-    const refs = withLock(names, s.keyframe.refs);
+    const withSphere = showsSphere(s);
+    const refs = withLock(names, withSphere ? [...s.keyframe.refs, sphere.ref] : s.keyframe.refs);
     jobs.push({
+      sphere: withSphere,
       id: `kf-${s.id}`, group: "keyframes", dir: join(K(s.id), "candidates"), approved: join(K(s.id), "keyframe.png"),
       // the shot names whose face it must carry; before 2026-11-04 only ids on identityOf's list were gated
       who: names.find((n) => n === "aurie" || n === "alex") ?? undefined,
-      prompt: () => `${refGuide(refs)}\n${lockText(names)}\n${s.keyframe.prompt}\nAll people must match their reference images exactly: same faces, hair, spectacles, costumes and builds. Never give one person another person's face.\n${single}\n${STYLE}`.trim(),
+      prompt: () => `${refGuide(refs)}\n${lockText(names)}\n${s.keyframe.prompt}\n${withSphere ? sphere.lock + "\n" : ""}All people must match their reference images exactly: same faces, hair, spectacles, costumes and builds. Never give one person another person's face.\n${single}\n${STYLE}`.trim(),
       refs,
     });
   }
@@ -427,8 +434,14 @@ const plates = [
   ["faerie-glade", "**4.36 "],
   ["litharge", "**4.37 "],
 ];
+// The cellar plates show the sphere with no one beside it, so they too carry the sphere reference and lock (2026-11-04).
+const SPHERE_PLATES = new Set(["cellar-1916", "cellar-1970s", "cellar-1988"]);
+const sphereSpec = existsSync(SHOTS_FILE) ? JSON.parse(readFileSync(SHOTS_FILE, "utf8")).sphere : null;
 for (const [id, label, extra] of plates) {
-  jobs.push({ id, group: "plates", dir: join(P(id), "candidates"), approved: join(P(id), "plate.png"), prompt: () => assemble(block("## 4. Location plates", label), extra), refs: [] });
+  const sphere = Boolean(sphereSpec) && SPHERE_PLATES.has(id);
+  const lock = sphere ? `${sphereSpec.lock} Take only the sphere's size and its cradle from the sphere reference image; this plate has no people in it.` : "";
+  jobs.push({ id, group: "plates", dir: join(P(id), "candidates"), approved: join(P(id), "plate.png"), sphere,
+    prompt: () => assemble(block("## 4. Location plates", label), [extra, lock].filter(Boolean).join(" ")), refs: sphere ? [join(ROOT, sphereSpec.ref)] : [] });
 }
 
 // ---------- gateway calls ----------
@@ -537,6 +550,17 @@ async function viaOpenAI(prompt, refs) {
   throw new Error(`${OPENAI_MODEL}: no image in response`);
 }
 
+// ---------- sphere scale (tools/check_sphere.py: compares with the approved sphere reference) ----------
+function sphereCheck(file) {
+  try {
+    execFileSync("python", ["-I", join(ROOT, "tools", "check_sphere.py"), file], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    return "sphere scale: ok";
+  } catch (e) {
+    const line = String(e.stdout ?? "").split("\n").find((l) => l.startsWith("FAIL"));
+    return line ? `sphere scale: ${line.replace(/^FAIL \S+ \| /, "FAILS: ")}` : "sphere scale: check could not run";
+  }
+}
+
 // ---------- likeness ----------
 // Which real person (if any) a job must look like, from its id.
 const identityOf = (id) => (/(^|-)aurie-|kf-(0\.0a|0\.0c|1\.1a|1\.1b|1\.2b-A|1\.2b-B|1\.5b|5\.3a)(-v\d+)?$/.test(id) ? "aurie"
@@ -602,6 +626,7 @@ async function run(job) {
       }
       kept++;
       console.log(`   saved ${rel(file)}  (${Math.round(buf.length / 1024)} KB)${tag}`);
+      if (job.sphere) console.log(`   ${sphereCheck(file)}`);
     } catch (e) {
       console.log(`   FAILED: ${e.message}`);
       return;

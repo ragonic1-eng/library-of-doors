@@ -104,7 +104,7 @@
         ],
         "prompt": "Medium close shot: inside the glass sphere Aurie has risen to her knees, close to the glass, her face large and sharp in frame, set in cold fury, her breath fogging the glass in front of her. At the right edge of the frame, Burgess recoils a step back, one arm half raised, partly cut off by the frame. FRAMING RULE (overrides everything above about composition): this is a CLOSE-UP. Aurie's head and shoulders fill the frame; her face is at least one third of the frame height, sharp and fully visible, eyes to camera or near it. The location reference image is ONLY for the background colours and textures behind her, softly out of focus; never reproduce its wide composition. Other people appear only as soft shapes at the frame edges, never as faces."
       },
-      "motion": "Burgess stumbles back another step, catching himself on the lectern; the candles nearest the sphere gutter and lean away from it. Aurie remains kneeling, staring. Quick small hand-held reaction. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the large sphere, small within it, with mist above her head; she never grows, moves toward the camera or leaves the sphere.",
+      "motion": "Burgess stumbles back another step, catching himself on the lectern; the candles nearest the sphere gutter and lean away from it. Aurie remains kneeling, staring. Quick small hand-held reaction. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the 2-metre sphere, filling about half its height, with mist above her head; she never grows, shrinks, moves toward the camera or leaves the sphere.",
       "identity": [
         "aurie"
       ]
@@ -120,7 +120,7 @@
         ],
         "prompt": "The 1916 cellar: Roderick Burgess beside the glass sphere, head thrown back in contemptuous laughter, one hand on his chest, candlelight on his teeth."
       },
-      "motion": "Burgess laughs, then stops abruptly and leans close to the glass, the smile gone, wagging one finger slowly. Locked-off camera. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the large sphere, small within it, with mist above her head; she never grows, moves toward the camera or leaves the sphere."
+      "motion": "Burgess laughs, then stops abruptly and leans close to the glass, the smile gone, wagging one finger slowly. Locked-off camera. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the 2-metre sphere, filling about half its height, with mist above her head; she never grows, shrinks, moves toward the camera or leaves the sphere."
     },
     {
       "id": "1.3a",
@@ -1047,7 +1047,7 @@
       "keyframe": {
         "use": "assets/keyframes/sandman/1.1a-v3/keyframe.png"
       },
-      "motion": "Aurie stays kneeling exactly where she is, perfectly still, in her black gown; her face, expression and head position do not change and her mouth stays closed; she only breathes and blinks once, slowly. Pale mist drifts slowly around her inside the clear sphere; the chalk circle on the floor glows brighter; candle flames lean toward the glass; Burgess keeps his hand raised. The camera holds still with the gentlest push-in. The glass stays clear over her face. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the large sphere, small within it, with mist above her head; she never grows, moves toward the camera or leaves the sphere."
+      "motion": "Aurie stays kneeling exactly where she is, perfectly still, in her black gown; her face, expression and head position do not change and her mouth stays closed; she only breathes and blinks once, slowly. Pale mist drifts slowly around her inside the clear sphere; the chalk circle on the floor glows brighter; candle flames lean toward the glass; Burgess keeps his hand raised. The camera holds still with the gentlest push-in. The glass stays clear over her face. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the 2-metre sphere, filling about half its height, with mist above her head; she never grows, shrinks, moves toward the camera or leaves the sphere."
     },
     {
       "id": "still-matthew",
@@ -1249,7 +1249,7 @@
       "keyframe": {
         "use": "assets/keyframes/sandman/aurie-years/keyframe.png"
       },
-      "motion": "Time passing outside the glass: pale daylight from the high window slowly sweeps across the cellar walls and fades and returns, dust drifts and settles, cobwebs stir; the candle stubs stay unlit. Inside the sphere Aurie is completely still, like a statue: her face, expression, head and pose do not change at all, only her eyes move slightly. Locked-off camera, no zoom. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the large sphere, small within it, with mist above her head; she never grows, moves toward the camera or leaves the sphere."
+      "motion": "Time passing outside the glass: pale daylight from the high window slowly sweeps across the cellar walls and fades and returns, dust drifts and settles, cobwebs stir; the candle stubs stay unlit. Inside the sphere Aurie is completely still, like a statue: her face, expression, head and pose do not change at all, only her eyes move slightly. Locked-off camera, no zoom. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the 2-metre sphere, filling about half its height, with mist above her head; she never grows, shrinks, moves toward the camera or leaves the sphere."
     },
     {
       "id": "aurie-ruins",
@@ -2147,6 +2147,23 @@
       "motion": "Burgess reads aloud, his lips moving, and the chalk circle flares with pale light that rises like smoke; candle flames bend toward the book. Slow push-in."
     },
     {
+      "id": "0.0e",
+      "model": "video",
+      "seconds": 6,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Owner 2026-11-04: 'A circle of chalk reaches up through her floor, and pulls her down' was only narrated over Burgess reading; the summoning must be seen.",
+      "keyframe": {
+        "refs": [
+          "assets/plates/throne-room/plate.png",
+          "characters/aurie/sheet.png"
+        ],
+        "prompt": "Aurie's throne room in the Dreaming, from the plate: Aurie in her long black high-collared gown with a faint shimmer of stars has just risen from her throne, standing on the black glass floor; around her feet a wide circle of white chalk lines, Greek and Enochian letters and a pentagram burns up THROUGH the black glass from below, as if drawn on the underside of the floor, pouring hard white light up over her gown and face. Her face is large and lit from below, three-quarter view, an exact likeness of the real woman in the identity photographs: a full round soft face, soft rounded jaw, low straight brows, almond single-lidded eyes, a broad soft nose, a small mouth; shocked, defiant. Medium-wide shot from a low angle, Aurie centre, the throne behind her left."
+      },
+      "motion": "Locked-off wide camera, no zoom: the whole of Aurie stays in frame from head to feet. The chalk circle flares blinding white and the black glass inside it turns to liquid light; Aurie sinks straight down into it feet-first, as if into deep water, slowly and then fast: first her feet, then her knees, her waist, her shoulders; she twists and reaches one hand up toward the throne, her long black hair streaming upward; the light closes over her raised hand and she is gone; only the glowing circle remains, then it fades to dark glass. Her long black high-collared gown stays floor-length, closed and unchanged the whole time, covering her completely from neck to feet; her hair stays black; her face stays the same woman. Her arms and legs keep their true length at all times. Bodies keep true human proportions."
+    },
+    {
       "id": "1.1c",
       "keyframe": {
         "refs": [
@@ -2161,15 +2178,34 @@
       "motion": "Locked-off static camera, no zoom. The three hooded cultists turn slowly and walk out of frame to the right, each carrying exactly what he holds: the black gas-mask helm, the leather pouch, and the one red ruby. Behind them in the glass sphere the woman in white slowly slides her palms down the glass, head bowed. No new objects appear, nothing duplicates."
     },
     {
+      "id": "still-treasures-taken",
+      "still": true,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Made by hand before 2026-11-04 with Aurie as a bust and a small sphere; now a proper shot under the sphere lock.",
+      "keyframe": {
+        "refs": [
+          "characters/aurie/sheet.png",
+          "assets/plates/cellar-1916/plate.png",
+          "assets/refs/helm.png"
+        ],
+        "prompt": "The candlelit cellar from the plate, 1916: three hooded followers of Burgess in long dark robes, faces hidden in shadow, walk away from the circle carrying off Aurie's three treasures: the first holds her helm (the black gas-mask-like helm with its long ribbed hose, from the helm reference), the second a small leather pouch of sand, the third a glowing red ruby. They pass just beside the great glass sphere on its cradle in the centre of the chalk circle, where Aurie in her long black high-collared gown kneels inside, sitting back on her heels, hands on her thighs, watching them go. Wide shot at eye level: the sphere centre, the three followers at the same distance from the camera, left and right of it, its top well above their hoods."
+      }
+    },
+    {
       "id": "still-burgess-alone",
       "keyframe": {
         "refs": [
           "characters/burgess/sheet.png",
           "assets/plates/cellar-1916/plate.png"
         ],
-        "prompt": "Night, the candlelit cellar from the plate, all chairs empty: Roderick Burgess from his sheet, in a red velvet smoking jacket, comes down the worn stone steps alone, one hand on the wall, candle in the other, looking toward the glass sphere below. Brooding, secret."
+        "prompt": "Night, the candlelit cellar from the plate, all chairs empty: Roderick Burgess from his sheet, in a red velvet smoking jacket, has come down the worn stone steps at the left alone, one hand on the wall, a candle in the other, looking across at the great glass sphere on its cradle in the centre of the chalk circle, where Aurie kneels inside. Medium-wide shot at eye level: Burgess left, a few steps from the circle; the sphere right of centre at the same distance from the camera, so its top stands well above his head. Brooding, secret."
       },
-      "still": true
+      "still": true,
+      "identity": [
+        "aurie"
+      ]
     },
     {
       "id": "still-burgess-mirrors",
@@ -3117,7 +3153,7 @@
       "keyframe": {
         "use": "assets/keyframes/sandman/still-aurie-boy-glass/keyframe.png"
       },
-      "motion": "Locked-off static camera. The boy slowly slumps sideways against the glass, falling asleep, his breath fogging a small patch on the glass; the candle flame flickers. The woman inside the sphere does not move at all. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the large sphere, small within it, with mist above her head; she never grows, moves toward the camera or leaves the sphere."
+      "motion": "Locked-off static camera. The boy slowly slumps sideways against the glass, falling asleep, his breath fogging a small patch on the glass; the candle flame flickers. The woman inside the sphere does not move at all. SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the 2-metre sphere, filling about half its height, with mist above her head; she never grows, shrinks, moves toward the camera or leaves the sphere."
     },
     {
       "id": "still-1988-flash",
@@ -3198,8 +3234,11 @@
           "assets/plates/cellar-1916/plate.png",
           "characters/aurie/sheet.png"
         ],
-        "prompt": "The candlelit cellar from the plate: Alex as a boy, exactly the Singaporean Chinese boy from his character sheet (broad round face, small black-framed spectacles, striped pyjamas, tartan dressing gown), ten, stands small and silent before the glass sphere, chin up, refusing to speak; looming behind him, Roderick Burgess from his sheet, red with rage; inside the great glass sphere, Aurie, a woman with long straight black hair in a long black high-collared gown, small and still, her face turned toward him, her palm pressed to the glass toward the boy."
-      }
+        "prompt": "The candlelit cellar from the plate: Alex as a boy, exactly the Singaporean Chinese boy from his character sheet (broad round face, small black-framed spectacles, striped pyjamas, tartan dressing gown), ten, stands small and silent before the glass sphere, chin up, refusing to speak; looming behind him, Roderick Burgess from his sheet, red with rage; inside the great glass sphere, Aurie, a woman with long straight black hair in a long black high-collared gown, kneeling still at full adult size, her face turned toward him, her palm pressed to the glass toward the boy."
+      },
+      "identity": [
+        "aurie"
+      ]
     },
     {
       "id": "still-burgess-nightmare",
@@ -3663,5 +3702,11 @@
       ],
       "lock": "IDENTITY LOCK, highest priority: old Alex must be clearly the same man as in the first photograph (a real photo of him) aged to seventy-two. Keep his exact bone structure and features: very broad round face and wide jaw, narrow single-lidded eyes, broad rounded nose, full lips with a prominent upper lip, prominent ears, rectangular matte-black glasses (now taped at one hinge). Age only through white-grey swept-back hair, deeper lines, looser skin and age spots. Do NOT slim or narrow his face or change his features."
     }
+  },
+  "sphere": {
+    "why": "Owner rule 2026-10-23, repeated 2026-11-04: the sphere is one size, in one place, in every shot, and Aurie kneels inside at true adult size. Applied by generate-images.mjs (keyframes, stills, cellar plates) and generate-clips.mjs; checked by tools/check_sphere.py.",
+    "ref": "assets/refs/sphere.png",
+    "lock": "SPHERE SIZE LOCK (the sphere reference image shows the exact size): Aurie's prison is one clear hand-blown glass sphere exactly 2 metres across, resting on a low black wrought-iron cradle about 30 cm high, in the centre of the chalk circle in the middle of the cellar floor, the lectern with the skull and open book just to its right. With its cradle the top stands about 2.3 m high: well above the head of a 1.80 m man standing beside it, nearly twice the height of the 1.2 m lectern; a ten-year-old boy reaches just over half its height. If Aurie is inside, she is a full-size 1.65 m adult woman kneeling, sitting back on her heels on the curved glass bottom: from crown to knees she fills about half the sphere's height, her head about one-eighth of its height, her shoulders about one-fifth of its width, her whole body from head to knees in view, a wide space of mist above her head. Never a bust or a torso, never doll-sized, never a smaller or larger sphere, never moved off its cradle or out of the circle; people nearer the camera look bigger and people further away smaller, by true perspective only.",
+    "motion": "SCALE LOCK: the glass sphere and Aurie inside it keep exactly their size and proportions from the first frame; she stays a full-size adult kneeling on the bottom of the 2-metre sphere, filling about half its height, with mist above her head; she never grows, shrinks, moves toward the camera or leaves the sphere."
   }
 }

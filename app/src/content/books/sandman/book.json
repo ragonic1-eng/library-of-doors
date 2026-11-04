@@ -38,7 +38,8 @@
         },
         {
           "text": "A circle of chalk reaches up through her floor, and pulls her down.",
-          "haptic": "jolt"
+          "haptic": "jolt",
+          "clip": "0.0e"
         }
       ],
       "next": "1.1",
