@@ -50,6 +50,10 @@ Scores are `tools/face_score.py` cosine similarity against the real photos (0.40
    glasses, so in 1.4b-A (glasses off, hand over his mouth, crying) it painted a ghost outline of glasses
    across his face like a scar, and the likeness score went up regardless. Reverted 2026-10-24; such clips go
    on `NO_RESTORE` in `face_restore.py`. Look at a frame from the middle of every restored clip before publishing.
+   **The score cannot tell WHICH face was changed (2026-11-05).** It takes the best-matching face, so still-siege-alex
+   scored 0.53 after FaceFusion put Alex's face on Paul (the two faces were the same size and the tools ranked them
+   differently). `face_restore.py` now rejects a result where any other face changed or the chosen one did not; still
+   look at every other person in the picture before publishing.
    **Enforced (2026-10-24):** `app/scripts/nw-clips.mjs` runs the restore on every clip with Aurie in it before its checks and logs the verdict in `assets/clips/<book>/_checks.json`; `check-story` fails any published Aurie clip with no restore record. Run the restorer with the main `python -I` (tools/venv lacks OpenCV). A worst frame under 0.1 (no readable face, e.g. a tiny figure) no longer vetoes a clear gain.
 
 ## Reference photos (updated 2026-10-23)

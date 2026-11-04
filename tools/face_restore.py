@@ -52,6 +52,32 @@ def person_position(who, clip):
     return best
 
 
+def other_faces_changed(before, after, pos):
+    """Why the swap touched the wrong face, or None. Faces are matched by where they sit in the first frame."""
+    import cv2
+    def first(p):
+        if p.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+            frame = cv2.imread(p); ok = frame is not None  # VideoCapture cannot open every still (PNG)
+        else:
+            cap = cv2.VideoCapture(p); ok, frame = cap.read(); cap.release()
+        return sorted(fs.faces(frame), key=lambda f: -f[1]) if ok else []
+    b, a = first(before), first(after)
+    if not b or not a:
+        return None
+    centre = lambda f: (f[2][0] + f[2][2] / 2, f[2][1] + f[2][3] / 2)
+    for i, fb in enumerate(b):
+        cx, cy = centre(fb)
+        fa = min(a, key=lambda f: (centre(f)[0] - cx) ** 2 + (centre(f)[1] - cy) ** 2)
+        if ((centre(fa)[0] - cx) ** 2 + (centre(fa)[1] - cy) ** 2) ** 0.5 > max(20, fb[1] * 0.6):
+            continue  # this face is not found again at its place (turned, covered): nothing to compare
+        same = float(fs.recognizer.match(fb[0], fa[0], fs.cv2.FaceRecognizerSF_FR_COSINE))
+        if i != pos and same < 0.75:
+            return f"face #{i + 1} at x={int(fb[2][0])} (not the chosen one) changed (similarity {same:.2f})"
+        if i == pos and same > 0.97:
+            return f"the chosen face #{i + 1} at x={int(fb[2][0])} did not change: the swap landed elsewhere"
+    return None
+
+
 def restore(who, clip, apply):
     name = os.path.basename(clip)
     if os.path.splitext(name)[0] in NO_RESTORE:
@@ -85,6 +111,12 @@ def restore(who, clip, apply):
     # A worst frame under 0.1 is a frame with no readable face (a tiny or turned figure): it cannot veto a clear gain.
     better = (a_avg or 0) > (b_avg or 0) + 0.03 and ((a_worst or 0) >= (b_worst or 0) - 0.02 or (b_worst or 0) < 0.1)
     verdict = "improved" if better else "not better, original kept"
+    # The score takes the best-matching face, so a swap onto the WRONG person raises it too: still-siege-alex put Alex's
+    # face on Paul and scored 0.53 (2026-11-05; FaceFusion and our detector ranked two near-equal faces differently).
+    # So every other face in the first frame must come through unchanged, and the chosen one must have changed.
+    touched = other_faces_changed(clip, out, pos)
+    if touched:
+        better, verdict = False, f"REJECTED: {touched}; original kept (try --face=N)"
     print(f"{name}: {who} face #{pos + 1}; likeness {b_avg:.2f} (worst {b_worst:.2f}) -> {a_avg:.2f} (worst {a_worst:.2f}): {verdict}", flush=True)
     if better and apply:
         pub = os.path.join(PUBLIC_OF(book), *(["react"] if os.sep + "react" + os.sep in os.path.abspath(clip) else []), name)
