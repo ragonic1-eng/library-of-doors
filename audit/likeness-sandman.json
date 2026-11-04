@@ -539,7 +539,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/sandman/1.5k-a.mp4",
-   "stamp": "1047843:1793788823",
+   "stamp": "1145042:1793824271",
    "back": true,
    "identity": [
     "alex-1988",
@@ -548,8 +548,8 @@
    "where": [
     "1.5k"
    ],
-   "score": 0.197,
-   "worst": 0.041,
+   "score": 0.067,
+   "worst": 0.057,
    "verdict": "seen from behind"
   },
   {
@@ -557,7 +557,7 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/sandman/1.5k-a.mp4",
-   "stamp": "1047843:1793788823",
+   "stamp": "1145042:1793824271",
    "back": false,
    "identity": [
     "alex-1988",
@@ -566,8 +566,8 @@
    "where": [
     "1.5k"
    ],
-   "score": 0.123,
-   "worst": 0.029,
+   "score": 0.286,
+   "worst": 0.182,
    "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
   },
   {
