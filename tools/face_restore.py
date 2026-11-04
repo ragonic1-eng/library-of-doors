@@ -37,12 +37,15 @@ def score(who, path):
 
 
 def person_position(who, clip):
-    """Rank (largest first) of the person's face in the first frame, or None when no face is theirs."""
+    """Place (counted from the left) of the person's face in the first frame, or None when no face is theirs."""
     import cv2
-    cap = cv2.VideoCapture(clip); ok, frame = cap.read(); cap.release()
+    if clip.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        frame = cv2.imread(clip); ok = frame is not None
+    else:
+        cap = cv2.VideoCapture(clip); ok, frame = cap.read(); cap.release()
     if not ok:
         return None
-    found = sorted(fs.faces(frame), key=lambda f: -f[1])  # largest first, as FaceFusion's large-small order
+    found = sorted(fs.faces(frame), key=lambda f: f[2][0])  # left to right, as FaceFusion's left-right order (sizes can tie)
     refs = fs.ref_features(who)
     best, best_sim = None, 0.20  # below this, none of the faces is the person
     for rank, (feat, _, _) in enumerate(found):
@@ -60,7 +63,7 @@ def other_faces_changed(before, after, pos):
             frame = cv2.imread(p); ok = frame is not None  # VideoCapture cannot open every still (PNG)
         else:
             cap = cv2.VideoCapture(p); ok, frame = cap.read(); cap.release()
-        return sorted(fs.faces(frame), key=lambda f: -f[1]) if ok else []
+        return sorted(fs.faces(frame), key=lambda f: f[2][0]) if ok else []
     b, a = first(before), first(after)
     if not b or not a:
         return None
@@ -86,15 +89,15 @@ def restore(who, clip, apply):
     skip = os.path.join(OUT_OF(book_of(clip)), ".skip")
     if "--force" not in sys.argv and os.path.exists(skip) and os.path.splitext(name)[0] in open(skip, encoding="utf-8").read().split():
         print(f"{name}: listed in {os.path.relpath(skip, ROOT)}, skipped"); return
-    # --face N names the face by size (1 = largest) when the person's face is too unlike them to be found by
+    # --face N names the face by place, counted from the LEFT (1 = leftmost), when the person's face is too unlike them to be found by
     # resemblance, which is exactly when it most needs restoring (still-paul-sings, Alex at 0.15, 2026-11-04).
     forced = next((int(a.split("=", 1)[1]) - 1 for a in sys.argv if a.startswith("--face=")), None)
     pos = forced if forced is not None else person_position(who, clip)
     if pos is None:
         import cv2
         cap = cv2.VideoCapture(clip); ok, frame = cap.read(); cap.release()
-        found = sorted(fs.faces(frame), key=lambda f: -f[1]) if ok else []
-        print(f"{name}: no {who} face found by resemblance; faces by size: " + ", ".join(f"#{i + 1} {int(f[1])}px at x={int(f[2][0])}" for i, f in enumerate(found)) + "  (rerun with --face=N)"); return
+        found = sorted(fs.faces(frame), key=lambda f: f[2][0]) if ok else []
+        print(f"{name}: no {who} face found by resemblance; faces from the left: " + ", ".join(f"#{i + 1} {int(f[1])}px at x={int(f[2][0])}" for i, f in enumerate(found)) + "  (rerun with --face=N)"); return
     book = book_of(clip)
     os.makedirs(OUT_OF(book), exist_ok=True)
     out = os.path.join(OUT_OF(book), name)
@@ -103,7 +106,7 @@ def restore(who, clip, apply):
            "--source-paths", *[os.path.join(ROOT, s) for s in SOURCES[who]],
            "--target-path", os.path.abspath(clip), "--output-path", out,
            "--face-selector-mode", "reference", "--reference-frame-number", "0", "--reference-face-position", str(pos),
-           "--face-selector-order", "large-small", "--execution-thread-count", "8", "--output-video-quality", "90"]
+           "--face-selector-order", "left-right", "--execution-thread-count", "8", "--output-video-quality", "90"]
     r = subprocess.run(cmd, cwd=FF_DIR, env=env, capture_output=True, text=True, timeout=int(os.environ.get("FF_TIMEOUT", "1800")))  # raise it when the PC is busy
     if not os.path.exists(out):
         print(f"{name}: FaceFusion failed: {(r.stdout + r.stderr)[-200:]}"); return

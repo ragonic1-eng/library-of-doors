@@ -8,7 +8,7 @@
 //
 // Needs BLOB_READ_WRITE_TOKEN: `vercel env pull .env.local` in the project root provides it.
 
-import { readdirSync, statSync, createReadStream, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, statSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, relative, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -87,7 +87,8 @@ for (const f of files) {
   const same = sent[rel] ? sent[rel] === hashes[rel] : existing?.size === size;
   if (!force && existing && same) { sent[rel] = hashes[rel]; skipped++; continue; }
   try {
-    const r = await put(pathname, createReadStream(f), {
+    // the bytes, not a stream: when the store retries a put, a used-up stream fails ("body ... disturbed or locked", 2026-11-05)
+    const r = await put(pathname, readFileSync(f), {
       access: "public", token, addRandomSuffix: false, allowOverwrite: true,
       contentType: f.endsWith(".mp4") ? "video/mp4" : f.endsWith(".jpg") ? "image/jpeg" : f.endsWith(".ogg") ? "audio/ogg" : f.endsWith(".wav") ? "audio/wav" : "audio/mpeg", cacheControlMaxAge: 31536000,
     });
