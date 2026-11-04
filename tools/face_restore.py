@@ -56,6 +56,10 @@ def restore(who, clip, apply):
     name = os.path.basename(clip)
     if os.path.splitext(name)[0] in NO_RESTORE:
         print(f"{name}: on the no-restore list (see NO_RESTORE), skipped"); return
+    # A clip already restored by hand from a newer take is listed in _ff/.skip, so a queued pass never overwrites it.
+    skip = os.path.join(OUT_OF(book_of(clip)), ".skip")
+    if "--force" not in sys.argv and os.path.exists(skip) and os.path.splitext(name)[0] in open(skip, encoding="utf-8").read().split():
+        print(f"{name}: listed in {os.path.relpath(skip, ROOT)}, skipped"); return
     # --face N names the face by size (1 = largest) when the person's face is too unlike them to be found by
     # resemblance, which is exactly when it most needs restoring (still-paul-sings, Alex at 0.15, 2026-11-04).
     forced = next((int(a.split("=", 1)[1]) - 1 for a in sys.argv if a.startswith("--face=")), None)

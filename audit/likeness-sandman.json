@@ -75,7 +75,7 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-treasures-taken.jpg",
-   "stamp": "170555:1793759501",
+   "stamp": "116106:1793811352",
    "back": false,
    "identity": [
     "aurie"
@@ -83,9 +83,9 @@
    "where": [
     "1.1"
    ],
-   "score": 0.302,
+   "score": 0.544,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "still-burgess-alone",
@@ -433,7 +433,7 @@
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-alex-pocket.jpg",
-   "stamp": "149387:1792725915",
+   "stamp": "124209:1793811352",
    "back": false,
    "identity": [
     "alex-1988"
@@ -441,9 +441,9 @@
    "where": [
     "1.5"
    ],
-   "score": 0.142,
+   "score": 0.518,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "1.5d-A",
@@ -503,8 +503,8 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-alex-frees.jpg",
-   "stamp": "142903:1793774421",
-   "back": false,
+   "stamp": "140571:1793808962",
+   "back": true,
    "identity": [
     "alex-1988",
     "aurie"
@@ -512,16 +512,16 @@
    "where": [
     "1.5k"
    ],
-   "score": 0.184,
+   "score": 0.066,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "seen from behind"
   },
   {
    "id": "still-alex-frees",
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-alex-frees.jpg",
-   "stamp": "142903:1793774421",
+   "stamp": "140571:1793808962",
    "back": false,
    "identity": [
     "alex-1988",
@@ -530,9 +530,9 @@
    "where": [
     "1.5k"
    ],
-   "score": 0.029,
+   "score": 0.415,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "1.5k-a",
@@ -540,7 +540,7 @@
    "kind": "clip",
    "file": "app/public/clips/sandman/1.5k-a.mp4",
    "stamp": "1047843:1793788823",
-   "back": false,
+   "back": true,
    "identity": [
     "alex-1988",
     "aurie"
@@ -550,7 +550,7 @@
    ],
    "score": 0.197,
    "worst": 0.041,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "seen from behind"
   },
   {
    "id": "1.5k-a",
@@ -851,16 +851,16 @@
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-paul-1988.jpg",
-   "stamp": "149237:1792752619",
+   "stamp": "132449:1793811352",
    "back": false,
    "identity": [],
    "where": [
     "1.6",
     "1.6/1.6.LIFT"
    ],
-   "score": 0.304,
+   "score": 0.612,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "1.6-sleep",
@@ -918,15 +918,17 @@
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-paul-sings.jpg",
-   "stamp": "208617:1793775758",
+   "stamp": "121821:1793810236",
    "back": false,
-   "identity": [],
+   "identity": [
+    "alex-1988"
+   ],
    "where": [
     "1.6/1.6.KEEP"
    ],
-   "score": 0.151,
+   "score": 0.522,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "still-madoc-sees",
@@ -1137,7 +1139,7 @@
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-siege-alex.jpg",
-   "stamp": "138892:1792754464",
+   "stamp": "116469:1793811352",
    "back": false,
    "identity": [
     "alex-1988"
@@ -1145,9 +1147,9 @@
    "where": [
     "7.3"
    ],
-   "score": 0.166,
+   "score": 0.533,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "7.4b",

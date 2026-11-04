@@ -249,15 +249,14 @@
         "aurie",
         "alex-1988"
       ],
-      "why": "Action audit (owner sign-off 2026-11-04, A2): 'Paul wheels Alex down, and there she is' was told but not shown.",
+      "why": "remake 2026-11-05 (owner OK): Alex was a slim white stranger shouting, Aurie's hair was in a bun; keep the approved composition",
       "keyframe": {
         "refs": [
-          "assets/plates/cellar-1988/plate.png",
-          "characters/paul/sheet.png",
-          "characters/alex-old/portrait.png",
-          "characters/aurie/sheet.png"
+          "assets/stills-src/sandman/1.5c-kf-2026-11-04.png",
+          "characters/alex-old/sheet.png",
+          "characters/alex-old/portrait.png"
         ],
-        "prompt": "Edit the first reference picture, the approved 1988 cellar at dawn: keep its room, camera, light, chalk circle and the cracked sphere on its cradle exactly as they are, the same size and in the same place; add only the people, standing or sitting right beside the sphere at the same distance from the camera, sized to it: the sphere on its cradle is about 2.3 m tall, so a standing man's head reaches only about three-quarters of the way up it and a woman's head a little lower; a man sitting in a wheelchair reaches about half its height. Add: on one side of the sphere, Paul McGuire from his sheet, old and lean, pushing Alex Burgess, seventy-two, the man in the identity photographs, in a wheelchair under a tartan blanket; Alex has one hand flung up, mouth open in a cry. On the other side of the sphere, close beside it, Aurie in her long black high-collared gown, floor-length and closed, free, standing at full height and facing them, her face an exact likeness of the real woman in the identity photographs, calm and cold; the sphere rises well above her head. Wide shot at eye level, the whole sphere in frame. HEIGHT ANCHORS, measured in the picture: everyone stands at the SAME distance from the camera as the sphere, their feet on the same floor line as its cradle feet; the top of the sphere is about one and a half times as high as a standing woman's head and a third higher than a standing man's head; a standing person's head is level with the upper part of the sphere, never level with its top. If in doubt, make the people smaller, never the sphere."
+        "prompt": "Edit the first reference picture and keep it identical in every way: the 1988 cellar at dawn, the camera, the window and its shaft of light, the cracked sphere on its cradle at exactly its size and place, the chalk circle, the lectern with the skull, and Paul McGuire standing behind the wheelchair. Change two things only. First, the old man in the wheelchair: make him exactly the old Alex of his aged sheet, the man in the identity photographs at seventy-two: a heavy-set man with broad shoulders, a thick neck and a full, solid body under his grey cardigan; a very broad, round face and wide jaw, narrow single-lidded eyes, a broad rounded nose, full lips, prominent ears, white-grey hair swept back, rectangular matte-black glasses taped at one hinge. He is frightened: his eyes wide behind the glasses, his lips only slightly parted, one hand half raised; not shouting. Do not make him slim or long-faced; he is not the man who is in the picture now. Second, Aurie standing on the right in her long black high-collared gown: her long straight black hair hangs loose down her back and over her shoulders, no bun, and her face is exactly her own from her identity photographs, calm, chin lifted. Keep both of them in the same place, pose and size."
       },
       "motion": "Locked-off wide camera. Paul wheels the chair a little way into the room and stops; Alex sees her and shrinks back, his raised hand trembling, the blanket sliding from his knees; Aurie does not move, only lifts her chin; dust turns in the dawn shaft. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
     },
@@ -2744,13 +2743,17 @@
       "id": "still-paul-sings",
       "keyframe": {
         "refs": [
-          "assets/plates/cellar-1988/plate.png",
-          "characters/paul/sheet.png",
-          "characters/alex-old/sheet.png"
+          "assets/stills-src/sandman/still-paul-sings.v8.png",
+          "characters/alex-old/sheet.png",
+          "characters/alex-old/portrait.png"
         ],
-        "prompt": "Edit the first reference picture, the approved 1988 cellar at dawn: keep its room, camera, light, chalk circle and the cracked sphere on its cradle exactly as they are, the same size and in the same place; add only the people, standing or sitting right beside the sphere at the same distance from the camera, sized to it: the sphere on its cradle is about 2.3 m tall, so a standing man's head reaches only about three-quarters of the way up it and a woman's head a little lower; a man sitting in a wheelchair reaches about half its height. Add, right beside the sphere: Paul McGuire from his sheet kneels by the wheelchair, holding the old man's hand and singing softly, eyes closed; the old man Alex from his sheet sleeps in the wheelchair under a plaid blanket. A shaft of dawn light. Medium-wide at eye level, the men and the whole sphere in frame."
+        "prompt": "Edit the first reference picture and keep it identical in every way: the 1988 cellar at dawn, the camera, the shaft of light, the cracked sphere, the broken glass, the fallen chair, and Paul McGuire kneeling by the wheelchair, holding the old man's hand and singing softly with his eyes closed. Change one thing only: the old man in the wheelchair, the old Alex of his aged sheet, is AWAKE. He will never sleep again: his eyes are open, red-rimmed and exhausted, behind his rectangular matte-black glasses; he sits up a little, his head upright against the chair back, his broad round face turned fully towards the camera, gazing ahead, listening to Paul sing. Keep him exactly the same heavy-set man with the same grey cardigan, plaid blanket, white-grey swept-back hair and glasses, in the same place and size, his hand in Paul's."
       },
-      "still": true
+      "still": true,
+      "identity": [
+        "alex-1988"
+      ],
+      "why": "remake 2026-11-05 (owner OK): no Alex lock before; and on 1.6.KEEP Alex keeps his curse of waking, so he must be awake, eyes open (a readable face)"
     },
     {
       "id": "still-jed-sun",
@@ -3329,18 +3332,17 @@
       "still": true,
       "keyframe": {
         "refs": [
-          "assets/plates/cellar-1988/plate.png",
-          "assets/keyframes/sandman/1.1a-v3/keyframe.png",
-          "characters/aurie/sheet.png",
-          "characters/paul/sheet.png",
-          "characters/alex-old/sheet.png"
+          "assets/stills-src/sandman/still-alex-frees.ff.jpg",
+          "characters/alex-old/sheet.png",
+          "characters/alex-old/portrait.png"
         ],
-        "prompt": "Edit the first reference picture, the approved 1988 cellar: keep its room, camera, light, chalk circle and the sphere exactly where it is and exactly its size on its cradle, but night, lit by the bare bulb, and the sphere mended, whole and unbroken, with no broken glass on the floor. Add: inside the sphere Aurie kneels in her long black gown exactly as in the second reference (the opening cellar frame), at full adult size, about half the sphere's height, three-quarter back view, her long black hair down her back. Beside the sphere, in a wheelchair, Alex Burgess from his sheet, seventy-two, grey hair, black rectangular spectacles, a plaid blanket on his knees, one hand resting on the glass; Paul McGuire from his sheet, old, lean, stands behind the chair, the sphere's top well above his head. Medium-wide at eye level, the whole sphere and cradle in frame."
+        "prompt": "Edit the first reference picture and keep it identical in every way: the 1988 cellar at night under the bare bulb, the camera, the light, the chalk circle, the whole sphere on its cradle at exactly its size and place, Aurie kneeling inside it in her long black gown seen from behind, and Paul McGuire standing behind the chair. Change one thing only: the old man in the wheelchair. Make him exactly the old Alex of his aged sheet, the man in the identity photographs at seventy-two: a heavy-set man with broad shoulders, a thick neck and a full, solid body under his grey cardigan; a very broad, round face and wide jaw, narrow single-lidded eyes, a broad rounded nose, full lips, prominent ears, white-grey hair swept back, rectangular matte-black glasses taped at one hinge. Do not make him slim, lean or long-faced; he is not the man who is in the picture now. Keep his pose, his hand resting on the glass, the plaid blanket and the wheelchair exactly where they are, at the same size."
       },
       "identity": [
         "aurie",
         "alex-1988"
-      ]
+      ],
+      "why": "remake 2026-11-05 (owner OK, ~¥12 for the 1988 Alex shots): the old man was a slim white stranger; edit the face-restored still to give him Alex's build"
     },
     {
       "id": "1.5k-a",
@@ -3352,13 +3354,14 @@
           "characters/paul/sheet.png",
           "characters/alex-old/sheet.png"
         ],
-        "prompt": "The same cellar, same night, same camera as the attached still of Alex at the sphere (the first reference): Alex Burgess, seventy-two, grey hair, black rectangular spectacles, leans down from his wheelchair and presses an ordinary kitchen knife into the chalk binding circle on the stone floor; Paul McGuire steadies the chair. The whole sphere stands behind them on its cradle exactly as in that still, Aurie kneeling inside at the same size."
+        "prompt": "The same cellar, same night, same camera as the attached still of Alex at the sphere (the first reference): Alex Burgess, seventy-two, exactly the heavy-set old man of that still and of his aged sheet (broad shoulders, a full solid body under his grey cardigan, a very broad round face, white-grey swept-back hair, rectangular matte-black glasses), leans down from his wheelchair and presses an ordinary kitchen knife into the chalk binding circle on the stone floor, his face turned three-quarters towards the camera; Paul McGuire steadies the chair. The whole sphere stands behind them on its cradle exactly as in that still, Aurie kneeling inside at the same size, seen from behind as in that still."
       },
       "motion": "Locked-off camera on a tripod, medium shot: no zoom, no push-in, no pan, no cut; the sphere and Aurie stay exactly the same size and place in frame for the whole shot. The old man slowly drags the knife through the chalk in one long line, his face calm and steady and unchanged (same grey hair, same black spectacles); the circle flares with pale light and breaks; a crack runs up the glass sphere and light pours out. Paul's hand rests on his shoulder.",
       "identity": [
         "aurie",
         "alex-1988"
-      ]
+      ],
+      "why": "remake 2026-11-05 (owner OK): from the remade still-alex-frees, so Alex keeps his build and face"
     },
     {
       "id": "still-siege-alex",
