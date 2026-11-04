@@ -26,7 +26,22 @@ SOURCES = {
 # Clips the pass must never touch. It breaks a face that differs from every source photo in a way it cannot
 # draw: Alex without his glasses (all his photos wear them, so a ghost outline of glasses was painted on his
 # face like a scar), or a hand across the face. Check these by eye; the likeness score cannot see them.
-NO_RESTORE = {"1.4b-A"}
+NO_RESTORE = {"1.4b-A", "1.5d-B"}
+# The same fault, found from the shot list so a new shot cannot slip through: 1.5d-B ("spectacles on the bedside
+# table") came out of the pass at 0.45 with a faint glasses outline drawn round his shut eyes (2026-11-05).
+GLASSES_OFF = r"(spectacles|glasses) (are )?(off|on the (bedside |side )?table|in his hand|folded)|without (his )?(spectacles|glasses)|no (spectacles|glasses)"
+
+
+def glasses_off(clip):
+    import re
+    try:
+        d = json.load(open(os.path.join(ROOT, "production", "ep1-shots.json"), encoding="utf-8"))
+    except OSError:
+        return False
+    shots = d["shots"] if isinstance(d, dict) and "shots" in d else d
+    s = next((x for x in (shots if isinstance(shots, list) else shots.values()) if x.get("id") == os.path.splitext(os.path.basename(clip))[0]), {})
+    txt = ((s.get("keyframe") or {}).get("prompt") or s.get("prompt") or "") + " " + (s.get("motion") or "")
+    return bool(re.search(GLASSES_OFF, txt, re.I))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import face_score as fs  # noqa: E402  (same detector and recogniser as the likeness checks)
 
@@ -85,6 +100,8 @@ def restore(who, clip, apply):
     name = os.path.basename(clip)
     if os.path.splitext(name)[0] in NO_RESTORE:
         print(f"{name}: on the no-restore list (see NO_RESTORE), skipped"); return
+    if who == "alex" and glasses_off(clip) and "--force" not in sys.argv:
+        print(f"{name}: Alex's glasses are off in this shot; the pass paints ghost glasses on him (see GLASSES_OFF), skipped"); return
     # A clip already restored by hand from a newer take is listed in _ff/.skip, so a queued pass never overwrites it.
     skip = os.path.join(OUT_OF(book_of(clip)), ".skip")
     if "--force" not in sys.argv and os.path.exists(skip) and os.path.splitext(name)[0] in open(skip, encoding="utf-8").read().split():

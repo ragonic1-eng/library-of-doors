@@ -13,7 +13,7 @@ from scipy.io.wavfile import write
 # crossroads lost a listening comparison to the existing beds; wings, ruby and friend were too thin and were
 # replaced by MusicGen beds (tools/gen_music.py).
 OUT = Path(__file__).resolve().parents[1] / 'app/public/clips/sandman/audio/music'
-SR, SECONDS = 24000, 40
+SR, SECONDS = 24000, 60  # 40 s was under the sound audit's 55 s for a bed (S6, 2026-11-05)
 # Each phrase shares a small rising three-note motif, with different harmony and space.
 SCORES = {
     'crossroads-v1': ([50, 57, 60, 64], [74, 77, 81, 76, 74, 72, 69, 76], 'wind'),
@@ -66,8 +66,11 @@ def render(chord, melody, texture, seed):
     return stereo.astype(np.float32)
 
 if __name__ == '__main__':
+    import sys
+    only = sys.argv[1:]  # e.g. hell-v1: the others are unused, so leave their files alone
     OUT.mkdir(parents=True, exist_ok=True)
     for i,(name,spec) in enumerate(SCORES.items()):
+        if only and name not in only: continue
         with tempfile.TemporaryDirectory() as tmp:
             wav = Path(tmp)/'score.wav'
             write(wav, SR, render(*spec, i+431))
