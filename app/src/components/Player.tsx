@@ -342,6 +342,7 @@ export default function Player({ book }: { book: Book }) {
   const [featherFall, setFeatherFall] = useState<{ key: number; left: number; top: number } | null>(null);
   // A moment done with her hand (hold or swipe); the timeline waits for it.
   const [gesture, setGesture] = useState<(Gesture & { key: number }) | null>(null);
+  const [eyes, setEyes] = useState<number | null>(null); // a reveal hold: 0 shut (black) to 1 open; null when no such hold is on
   const gestureDone = useRef<(() => void) | null>(null);
   // Vibration on key moments (Android), on unless she turns it off.
   const [vibrateOn, setVibrateOn] = useState(true);
@@ -771,10 +772,12 @@ export default function Player({ book }: { book: Book }) {
           let gestureSkip!: () => void;
           const gestureSkipped = new Promise<void>((r) => (gestureSkip = r));
           skipRef.current = () => gestureSkip();
+          if (b.gesture.reveal) setEyes(0);
           setGesture({ ...b.gesture, key: Date.now() });
           await Promise.race([done, gestureSkipped]);
           gestureDone.current = null;
           setGesture(null);
+          if (b.gesture.reveal) setEyes(null);
           if (token !== runRef.current) return false;
         }
         if (token !== runRef.current) return false;
@@ -1263,6 +1266,25 @@ export default function Player({ book }: { book: Book }) {
     setVol(v);
   }, []);
 
+  // The gate breathes: the opening scene's ambience plays softly under the title (the title page's tap has already
+  // unlocked sound) and fades as the story begins, so the book is never a silent page of words (owner, 2026-11-04).
+  useEffect(() => {
+    if (started) return;
+    const id = book.scenes[book.start]?.ambience;
+    const active = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive;
+    if (!id || !active || !sfxOnRef.current) return;
+    // A mixer closed by an earlier unmount (dev strict mode, or a return to the page) is no mixer at all.
+    if (mixer.current?.state === "closed") mixer.current = null;
+    try { mixer.current ??= new AudioContext(); } catch { /* no Web Audio */ }
+    const a = remoteAudio(media(`${book.id}/audio/ambience/${id}.mp3`));
+    a.loop = true;
+    a.volume = 0;
+    attach(mixer.current, a);
+    setLevel(a, 0);
+    void a.play().then(() => fadeTo(a, AMB_VOLUME * volRef.current.sfx, 3000)).catch(() => undefined);
+    return () => { void fadeTo(a, 0, 1500).then(() => { a.pause(); releaseAudio(a); }); };
+  }, [started, book]);
+
   // Online and offline are shown as they happen.
   useEffect(() => {
     const read = () => setOffline(!navigator.onLine);
@@ -1548,6 +1570,7 @@ export default function Player({ book }: { book: Book }) {
       void enterImmersive();
       // The tap that starts the story is what lets a phone open the audio mixer.
       try {
+        if (mixer.current?.state === "closed") mixer.current = null;
         mixer.current ??= new AudioContext();
         void mixer.current.resume();
       } catch { /* no Web Audio: voices play at their recorded level */ }
@@ -1604,20 +1627,22 @@ export default function Player({ book }: { book: Book }) {
       begin(book.start);
     };
     const chapterTitle = book.scenes[chapterOf(sceneId)]?.episodeTitle ?? scene.title;
+    const firstPicture = (id: string) => { for (const b of book.scenes[id]?.beats ?? []) { if (b.still) return stillUrl(b.still); if (b.clip) return posterUrl(b.clip); } return null; };
+    const art = firstPicture(resuming ? chapterOf(sceneId) : book.start) ?? firstPicture(book.start);
     if (loading) {
       const sum = (t: Tally) => LOAD_KINDS.reduce((n, k) => n + t[k], 0);
       const pct = Math.round((sum(loading.done) / Math.max(sum(loading.all), 1)) * 100);
       const parts = LOAD_KINDS.filter((k) => loading.all[k] > 0).map((k) => `${k} ${Math.min(loading.done[k], loading.all[k])} of ${loading.all[k]}`);
       return (
         <main className="stage">
-          <div className="gate">
+          <div className={`gate waiting ${art ? "art" : ""}`}>
+            {art && <img className="gate-art" src={art} alt="" />}
             <div className="gate-title">{book.title}</div>
             <div className="loading" role="status" aria-live="polite">
               <p className="loading-line">{loading.slow ? "Lucienne is still gathering the pages…" : "Lucienne is gathering the pages…"}</p>
               <p className="loading-what">{chapterTitle}</p>
               <div className="loading-bar"><i style={{ width: `${pct}%` }} /></div>
-              <p className="loading-pct">{pct}%</p>
-              <p className="loading-detail">{parts.join(" · ")}</p>
+              {loading.limit && <p className="loading-detail">{parts.join(" · ")}</p>}
               {/* No "Begin now" while the pages are coming (owner, 2026-10-29: starting before the bar is full defeats the
                   preloader). The story opens by itself when the chapter is in. Only after LOAD_WAIT_MS on a very slow
                   connection does it say so and let her choose. */}
@@ -1636,7 +1661,8 @@ export default function Player({ book }: { book: Book }) {
     }
     return (
       <main className="stage">
-        <div className="gate">
+        <div className={`gate ${art ? "art" : ""}`}>
+          {art && <img className="gate-art" src={art} alt="" />}
           <Link href="/" className="gate-back">‹ The Library</Link>
           <div className="gate-title">{book.title}</div>
           <div className="gate-sub">for Aurie</div>
@@ -1661,7 +1687,7 @@ export default function Player({ book }: { book: Book }) {
             </div>
           )}
           {!resuming && <button className="gate-cta" onClick={() => begin()}>{vp.touch ? "Touch the glass to begin" : "Click to begin"}</button>}
-          <details className="gate-code">
+          <details className="gate-code gate-more">
             <summary>Playing on another phone? Enter your save code</summary>
             <form onSubmit={async (e) => { e.preventDefault(); const to = await loadCode(codeInput); if (to) { setSceneId(to); begin(to); } }}>
               <input value={codeInput} onChange={(e) => setCodeInput(e.target.value)} placeholder="e.g. abcde-fghjk" autoCapitalize="none" autoComplete="off" />
@@ -1736,6 +1762,7 @@ export default function Player({ book }: { book: Book }) {
         {restSrc && <ReactLoop src={restSrc} onMissing={missReact} />}
         {talkSrc && <ReactLoop src={talkSrc} className={`talk ${talking || !restSrc ? "on" : ""}`} paused={!talking && !restSrc} onMissing={missReact} />}
         <Ambience fx={fx} />
+        {eyes !== null && <div className="eyelids" style={{ opacity: 1 - Math.min(1, eyes) }} aria-hidden="true" />}
         <div className="vignette" />
       </div>
       <div className={`curtain ${curtain ? "on" : ""}`} aria-hidden="true" />
@@ -1946,7 +1973,7 @@ export default function Player({ book }: { book: Book }) {
       {gesture && (
         <section className="gesture-layer" key={gesture.key}>
           {gesture.kind === "hold"
-            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} whispers={gesture.whispers} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
+            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
             : <SwipePad prompt={gesture.prompt} onDone={() => { feel("tap"); gestureDone.current?.(); }} />}
         </section>
       )}
@@ -1987,7 +2014,7 @@ export default function Player({ book }: { book: Book }) {
               ? profile.echoes.map((e, i) => <li key={i}>{e.text}</li>)
               : <li>You passed through quietly. No one remembers you yet.</li>}
           </ul>
-          <p className="meta">Mercy {profile.traits.mercy > 0 ? `+${profile.traits.mercy}` : profile.traits.mercy}</p>
+          <p className="meta">{profile.traits.mercy > 0 ? "The Dreaming remembers your mercy." : profile.traits.mercy < 0 ? "The Dreaming remembers how hard you have been." : "The Dreaming is watching what you become."}</p>
           <div className="endactions">
             {scene.next && book.scenes[scene.next] && <button className="primary" onClick={() => goTo(route(profileRef.current, book.id, scene) ?? scene.next!)}>Continue the story</button>}
             <button onClick={playAgain}>Play again, choose differently</button>

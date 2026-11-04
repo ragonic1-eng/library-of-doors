@@ -48,6 +48,7 @@ export interface Gesture {
   prompt: string; // what to do, in the story's words: "Hold on.", "Open it."
   ms?: number; // a hold's length (default 4500)
   whispers?: string[]; // during a hold: what the dark says to make her let go
+  reveal?: boolean; // the picture is dark until she holds: it brightens as she does (opening her eyes); letting go closes them again
 }
 /** A choice made with the body: keep holding to the end for one choice, let go early for another. */
 export interface HoldChoice {

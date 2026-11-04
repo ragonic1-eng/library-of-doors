@@ -29,7 +29,7 @@ function tone(c: AudioContext, out: AudioNode, type: OscillatorType, from: numbe
   o.stop(at + len + 0.02);
 }
 
-export function uiSound(kind: "tap" | "open") {
+export function uiSound(kind: "tap" | "open" | "door") {
   if (read("sfx", "on") === "off") return;
   const level = Math.min(1, Math.max(0, Number(read("volSfx", "1")) || 0));
   if (!level) return;
@@ -41,11 +41,16 @@ export function uiSound(kind: "tap" | "open") {
   // a gentle low-pass keeps both sounds warm, never a digital beep
   const lp = c.createBiquadFilter();
   lp.type = "lowpass";
-  lp.frequency.value = kind === "tap" ? 2400 : 1800;
+  lp.frequency.value = kind === "tap" ? 2400 : kind === "door" ? 900 : 1800;
   out.connect(lp).connect(c.destination);
   if (kind === "tap") {
     tone(c, out, "triangle", 760, 380, t, 0.16, 0.07);
     tone(c, out, "sine", 190, 150, t, 0.08, 0.06);
+  } else if (kind === "door") {
+    // a heavy old door: a slow creak (a sawtooth wobbling down), then the soft thud of it settling
+    tone(c, out, "sawtooth", 95, 62, t, 0.05, 0.75);
+    tone(c, out, "sawtooth", 142, 90, t + 0.05, 0.03, 0.7);
+    tone(c, out, "sine", 70, 38, t + 0.72, 0.22, 0.28);
   } else {
     tone(c, out, "sine", 196, 192, t, 0.12, 0.9);
     tone(c, out, "sine", 294, 290, t + 0.07, 0.09, 1.0);

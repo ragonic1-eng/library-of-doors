@@ -4,13 +4,43 @@
   "hero": "Aurie, Dream of the Endless",
   "trait": "mercy",
   "relic": "sand",
-  "start": "0.0",
+  "start": "0.a",
   "scenes": {
+    "0.a": {
+      "id": "0.a",
+      "title": "Aurie",
+      "pov": "3P",
+      "episodeTitle": "Prologue · The Queen of Dreams",
+      "music": "throne",
+      "ambience": "dreaming",
+      "fx": "glitter",
+      "beats": [
+        {
+          "card": "Aurie"
+        },
+        {
+          "card": "Dream of the Endless"
+        },
+        {
+          "still": "0.0-eyes",
+          "cast": [
+            "aurie"
+          ],
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Open your eyes.",
+            "ms": 2600,
+            "reveal": true
+          }
+        }
+      ],
+      "next": "0.0",
+      "source": "the becoming: her name, then she opens her eyes on her own throne (owner, 2026-11-04: the start must make her feel she is the character)"
+    },
     "0.0": {
       "id": "0.0",
       "title": "The Queen of Dreams",
       "pov": "3P",
-      "episodeTitle": "Prologue · The Queen of Dreams",
       "music": "throne",
       "beats": [
         {

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import RotatePrompt from "@/components/RotatePrompt";
 import TitleControls from "@/components/TitleControls";
+import Door from "@/components/Door";
 import { listAllBooks, listBooks } from "@/lib/story/load";
 
 const futureDoors = ["Neverwhere", "Coraline", "The Alchemist"];
@@ -21,12 +21,7 @@ export default function Home() {
         <div className="vignette" />
       </div>
       <nav className="doors">
-        {books.map((b) => (
-          <Link key={b.id} href={`/play/${b.id}`} className="door open">
-            <span className="door-title">{b.title}</span>
-            <span className="door-sub">Enter</span>
-          </Link>
-        ))}
+        {books.map((b) => <Door key={b.id} href={`/play/${b.id}`} title={b.title} />)}
         {planned.map((b) => (
           <div key={b.id} className="door locked">
             <span className="door-title">{b.title}</span>

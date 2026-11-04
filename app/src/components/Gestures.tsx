@@ -7,9 +7,13 @@ import { useEffect, useRef, useState } from "react";
 
 const RING = 2 * Math.PI * 46;
 
-export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse }: {
+export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse, onProgress, holdingPrompt }: {
   prompt: string;
   ms: number;
+  /** Called as the ring fills (0..1), and with 0 when she lets go early. */
+  onProgress?: (k: number) => void;
+  /** What the prompt says while her finger is down (default "Don't let go…"). */
+  holdingPrompt?: string;
   whispers?: string[];
   onDone: () => void;
   /** Letting go before the end: a choice in itself (Night's Bridge). Without it, the hold simply starts again. */
@@ -47,12 +51,13 @@ export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse }: {
       holding.current = false;
       stopTimers();
       setProgress(1);
+      onProgress?.(1);
       setHeld(false);
       setWhisper(null);
       onDone();
     }, ms);
     if (whispers?.length) talk.current = setInterval(() => setWhisper(k() < 0.08 ? null : whispers[Math.min(whispers.length - 1, Math.floor(k() * whispers.length))]), 250);
-    const draw = () => { setProgress(k()); if (holding.current) raf.current = requestAnimationFrame(draw); };
+    const draw = () => { const v = k(); setProgress(v); onProgress?.(v); if (holding.current) raf.current = requestAnimationFrame(draw); };
     raf.current = requestAnimationFrame(draw);
   };
   const up = () => {
@@ -63,6 +68,7 @@ export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse }: {
     setWhisper(null);
     if (onLetGo) { finished.current = true; onLetGo(); return; }
     setProgress(0); // "Hold on" means the whole way through
+    onProgress?.(0);
   };
 
   return (
@@ -86,7 +92,7 @@ export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse }: {
         </svg>
         <span className="hold-flame" aria-hidden="true" />
       </button>
-      <p className="gesture-prompt">{held ? "Don't let go…" : prompt}</p>
+      <p className="gesture-prompt">{held ? (holdingPrompt ?? "Don't let go…") : prompt}</p>
     </div>
   );
 }

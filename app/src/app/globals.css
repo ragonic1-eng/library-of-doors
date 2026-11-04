@@ -1457,3 +1457,45 @@ img.film.still { background: transparent; }
 /* Taps act at once: no double-tap-zoom wait on phones */
 button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) { .title-gate .gate-cta { animation: none; } }
+
+/* --- The book's gate is a picture, not a page of words: its opening frame under the title (2026-11-04) --- */
+.gate.art { background: #000; }
+.gate.art > * { position: relative; z-index: 1; }
+.gate.art .gate-art {
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; filter: saturate(0.85); animation: gate-art-in 2.6s ease 0.2s forwards;
+}
+.gate.art::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.72) 72%), linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent 48%);
+}
+.gate.art.waiting .gate-art { animation: none; opacity: 0.22; }
+@keyframes gate-art-in { to { opacity: 0.6; } }
+.gate-more { margin-top: 0.6rem; }
+.gate-more summary { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--dim); }
+/* Her eyes: black over the picture, opening as she holds (gesture reveal) */
+.eyelids { position: absolute; inset: 0; z-index: 11; background: #000; pointer-events: none; transition: opacity 0.1s linear; }
+
+/* --- The library doors open before the book does: the leaf swings, light spills, the rest of the room dims --- */
+.door { position: relative; }
+.door-leaf {
+  position: absolute; inset: 0; z-index: 1; border-radius: inherit;
+  background: linear-gradient(to bottom, #15110d, #090706);
+  transform-origin: left center; transition: transform 1s var(--ease-page) 0.08s;
+}
+.door-light {
+  position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 0.9s ease 0.15s;
+  background: radial-gradient(ellipse at 50% 58%, rgba(255, 236, 190, 0.95), rgba(201, 162, 74, 0.4) 45%, transparent 78%);
+}
+.door-title, .door-sub { position: relative; z-index: 2; transition: opacity 0.35s ease; }
+.door.chosen { transform: scale(1.06); border-color: var(--accent); box-shadow: 0 0 70px -8px var(--gold-glow); }
+.door.chosen .door-leaf { transform: perspective(520px) rotateY(-100deg); }
+.door.chosen .door-light { opacity: 1; }
+.door.chosen .door-title, .door.chosen .door-sub { opacity: 0; }
+.doors.opening .door:not(.chosen) { opacity: 0; transition: opacity 0.6s ease; }
+.title:has(.doors.opening) .sway { filter: brightness(0.25); transition: filter 1s ease; }
+.title:has(.doors.opening) .title-hud { opacity: 0; transition: opacity 0.5s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .door-leaf, .door-light, .doors.opening .door:not(.chosen) { transition-duration: 0.2s; }
+  .gate.art .gate-art { animation-duration: 0.3s; }
+}
