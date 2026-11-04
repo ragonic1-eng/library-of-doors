@@ -187,13 +187,15 @@ async function run(c) {
   if (!existsSync(c.keyframe)) return console.log(`… ${c.id} skipped: no approved keyframe yet`);
   if (dry) return console.log(`▶ ${c.id}  ${model}, ${c.seconds}s, from ${rel(c.keyframe)}`);
   try {
+    // resume only the same take: a retake with a changed prompt must not re-download the rejected video (1.5k-a, 2026-11-04)
+    if (ledger[c.id] && ledger[c.id].prompt !== c.prompt) { console.log(`   ${c.id}: prompt changed since task ${ledger[c.id].task}, submitting a new take`); delete ledger[c.id]; saveLedger(); }
     let taskId = ledger[c.id]?.task;
     if (taskId) console.log(`↻ ${c.id} resuming task ${taskId}`);
     else {
       if (!(await canAfford(c))) return;
       let used;
       [taskId, used] = await submitRanked(c, model);
-      ledger[c.id] = { task: taskId, model: used, at: new Date().toISOString() }; saveLedger();
+      ledger[c.id] = { task: taskId, model: used, prompt: c.prompt, at: new Date().toISOString() }; saveLedger();
       console.log(`▶ ${c.id} submitted to ${used} (${c.seconds}s)`);
     }
     await waitAndSave(c, taskId);

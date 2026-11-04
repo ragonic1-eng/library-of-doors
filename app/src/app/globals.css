@@ -1441,3 +1441,19 @@ img.film.still { background: transparent; }
   .deck, .deck-tab svg { transition: none; }
   .deck-paused { animation: none; }
 }
+
+/* --- Start screen: the first tap opens the library (music, full screen), then the doors swing in (2026-11-04) --- */
+.title-gate {
+  position: absolute; inset: 0; z-index: 12;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5rem;
+  padding-bottom: calc(14dvh + env(safe-area-inset-bottom)); cursor: pointer; user-select: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 55%);
+  -webkit-tap-highlight-color: transparent;
+}
+.title-gate .gate-cta { animation: fade-in 1.2s ease 1.2s backwards, breathe 2.6s ease-in-out 2.4s infinite; }
+.title-gate:active .gate-cta { background-color: var(--gold-wash); transform: scale(0.97); }
+.title:has(.title-gate) .doors { display: none; }
+.title-hud { z-index: 14; }
+/* Taps act at once: no double-tap-zoom wait on phones */
+button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) { .title-gate .gate-cta { animation: none; } }

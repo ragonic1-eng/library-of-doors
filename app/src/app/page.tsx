@@ -1,5 +1,6 @@
 import Link from "next/link";
 import RotatePrompt from "@/components/RotatePrompt";
+import TitleControls from "@/components/TitleControls";
 import { listAllBooks, listBooks } from "@/lib/story/load";
 
 const futureDoors = ["Neverwhere", "Coraline", "The Alchemist"];
@@ -39,6 +40,7 @@ export default function Home() {
           </div>
         ))}
       </nav>
+      <TitleControls />
     </main>
   );
 }
