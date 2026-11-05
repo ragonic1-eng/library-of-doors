@@ -697,7 +697,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/sandman/2.9-fail.mp4",
-   "stamp": "1879564:1793901009",
+   "stamp": "1472805:1793901056",
    "back": true,
    "identity": [
     "aurie"
@@ -705,8 +705,8 @@
    "where": [
     "end-2.9-fail"
    ],
-   "score": 0.066,
-   "worst": -0.002,
+   "score": 0.085,
+   "worst": -0.011,
    "verdict": "seen from behind"
   },
   {
