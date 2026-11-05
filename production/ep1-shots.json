@@ -3869,6 +3869,19 @@
         "prompt": "Edit the first reference picture and keep its cold house by the sea, its camera, Loki and the strange silver fire exactly, but the fire has flared up around the child in Loki's hands into a blinding silver-white blaze; Loki's face is lit from below, grinning; a black raven tumbles away at the edge of the frame, feathers loose. The child is only a small dark shape inside the light."
       },
       "motion": "Static camera. The silver fire flares to a blinding white around the child in Loki's hands; the raven tumbles away out of frame; Loki throws his head back, laughing without sound; the white light swallows the frame and fades to black, a few embers drifting last."
+    },
+    {
+      "id": "2.4-fail",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-06: draw the sand out of Rachel too fast and it tears out of her; the kind ending needs a steady hand.",
+      "keyframe": {
+        "refs": [
+          "app/public/clips/sandman/stills/rachel-room.jpg"
+        ],
+        "prompt": "Edit the first reference picture and keep its room, its bed, its light and its camera exactly: Rachel, the sick woman on the bed, has arched up off the pillow, mouth open in a scream, and a torrent of glittering sand is tearing out of her mouth and nose into the air above the bed in a twisting spiral, scattering light across the walls. No one else in the frame."
+      },
+      "motion": "Static camera. The sand tears out of her in a widening glittering spiral that fills the upper half of the room; her body arches and shakes; the bedside lamp gutters; the glitter thickens until it whites out the frame, then the picture falls to black with a few grains drifting last."
     }
   ],
   "react": {

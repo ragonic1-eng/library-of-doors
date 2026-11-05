@@ -50,9 +50,10 @@ her breath), Croup and Vandemar at the door (tap to hold it shut). Same engine, 
 1 the nightmare, 5 the Corinthian, 2 the escape (swipe within 5 s; fail: the guard wakes, "Another year in the glass"),
 3 the Oldest Game (`conversation.timeout`: 25 s to answer, then the written loss), 4 Dee's diner (tap 12 within 4.5 s;
 fail: the ruby burns her out), 7 Loki's fire (tap 10 within 4.5 s, only on Matthew's road; fail: the fire finishes).
-Not built: 6 Rachel's sand. Its failure was meant to take the cold road, not a dead end, and the engine's rule is that
-a timed failure always shows its consequence on video and sends her back; bending that for one scene would blur what
-"fail" means to the player. It stays a choice.
+6 Rachel's sand (owner, 2026-11-06: built after all, as a proper dead end): on the kind choice, "Draw the sand out of
+her. Slowly." is a 4 s hold within 6.5 s, with whispers urging her to hurry; fail = end-2.4-fail, clip 2.4-fail (the
+sand tears out of Rachel in a spiral, whites out, black), "Too fast. The sand tears out of her, and Rachel screams, and
+does not stop. There was a kind ending. This was not it.", back to 2.4.
 
 ## Order and cost
 

@@ -2292,6 +2292,21 @@
           "next": "end-2a",
           "aftermath": [
             {
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Draw the sand out of her. Slowly.",
+                "ms": 4000,
+                "within": 6500,
+                "whispers": [
+                  "Faster. She is in pain.",
+                  "Pull it out of her. End it.",
+                  "Slowly. Slowly.",
+                  "Nearly there."
+                ],
+                "fail": "end-2.4-fail"
+              }
+            },
+            {
               "text": "You give Rachel a dream: a summer garden, and Johanna young beside her.",
               "clip": "2.3c"
             },
@@ -2355,6 +2370,28 @@
       "recap": "Rachel had breathed the sand for years. Aurie decided how her suffering ended, and took the pouch back.",
       "fx": "glitter",
       "ambience": "night-room"
+    },
+    "end-2.4-fail": {
+      "id": "end-2.4-fail",
+      "title": "Too fast",
+      "type": "end",
+      "retryFrom": "2.4",
+      "pov": "POV",
+      "music": "cellar-dread",
+      "ambience": "night-room",
+      "fx": "glitter",
+      "recap": "You drew the sand out of Rachel too fast, and it tore her apart.",
+      "beats": [
+        {
+          "text": "Too fast. The sand tears out of her, and Rachel screams, and does not stop.",
+          "clip": "2.4-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "There was a kind ending. This was not it.",
+          "style": "hook"
+        }
+      ]
     },
     "end-2a": {
       "id": "end-2a",
