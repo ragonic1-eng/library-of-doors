@@ -236,6 +236,7 @@ for (const dir of readdirSync(BOOKS)) {
     if (sc.next) stack.push(sc.next);
     for (const c of sc.choices ?? []) stack.push(c.next, ...(c.branch ?? []).map((b) => b.next));
     for (const b of sc.branch ?? []) stack.push(b.next);
+    for (const bt of [...(sc.beats ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) if (bt.gesture?.fail) stack.push(bt.gesture.fail); // a timed gesture's dead end
   }
   for (const id of Object.keys(S)) if (!reach.has(id)) warn(`${book.id} ${id}: no path from the start reaches this scene`);
   if (!haveMedia) warn(`${book.id}: media folder not present here, picture and narration checks skipped`);
