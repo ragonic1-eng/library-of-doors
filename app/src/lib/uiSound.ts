@@ -1,6 +1,8 @@
-// Sounds for the interface itself, made in the browser so there is nothing to download: a soft wooden tick when a
-// button is pressed and a low warm chime when a door opens or a choice is made. They follow the Sound effects
-// switch and level in the menu (lod.sfx, lod.volSfx) and sit well under the voice (owner: "the UI has no sound", 2026-11-04).
+// Sounds for the interface itself, made in the browser so there is nothing to download: a water drop in a stone
+// cistern when a button is pressed, a knuckle on old wood when a choice is made or a gate opened, an old door's creak,
+// a blade for the wing cut. Nothing that could come from a window or a phone (owner, 2026-11-05: "the click sounded like
+// a Windows click; make it olden, a wood crack or a water droplet"). They follow the Sound effects switch and level in
+// the menu (lod.sfx, lod.volSfx) and sit well under the voice (owner: "the UI has no sound", 2026-11-04).
 
 let ctx: AudioContext | null = null;
 
@@ -44,8 +46,15 @@ export function uiSound(kind: "tap" | "open" | "door" | "slash") {
   lp.frequency.value = kind === "tap" ? 2400 : kind === "door" ? 900 : 1800;
   out.connect(lp).connect(c.destination);
   if (kind === "tap") {
-    tone(c, out, "triangle", 760, 380, t, 0.16, 0.07);
-    tone(c, out, "sine", 190, 150, t, 0.08, 0.06);
+    // A single drop into still water, deep in stone: the tiny "plick" of the surface breaking, then the bubble's
+    // rising "bloop" (a drop's note always rises), and a faint echo off the cistern wall. The pitch wanders a little
+    // so a run of taps never sounds like a machine.
+    const k = 0.9 + Math.random() * 0.25;
+    tone(c, out, "sine", 2600 * k, 900, t, 0.07, 0.018);
+    tone(c, out, "sine", 330 * k, 760 * k, t + 0.012, 0.2, 0.11);
+    const echo = c.createDelay(0.4), eg = c.createGain();
+    echo.delayTime.value = 0.19; eg.gain.value = 0.18;
+    out.connect(echo).connect(eg).connect(lp);
   } else if (kind === "slash") {
     // a blade through air: a short burst of noise swept up through a band-pass
     const len = 0.32, buf = c.createBuffer(1, Math.ceil(c.sampleRate * len), c.sampleRate), ch = buf.getChannelData(0);
@@ -63,8 +72,19 @@ export function uiSound(kind: "tap" | "open" | "door" | "slash") {
     tone(c, out, "sawtooth", 142, 90, t + 0.05, 0.03, 0.7);
     tone(c, out, "sine", 70, 38, t + 0.72, 0.22, 0.28);
   } else {
-    tone(c, out, "sine", 196, 192, t, 0.12, 0.9);
-    tone(c, out, "sine", 294, 290, t + 0.07, 0.09, 1.0);
-    tone(c, out, "triangle", 392, 388, t + 0.14, 0.04, 0.8);
+    // A knuckle on an old oak table: the dry crack of the strike (a pinch of noise through a wooden band), the
+    // body of the wood answering low, and a faint second knock as the hand lifts.
+    const k = 0.92 + Math.random() * 0.16;
+    const len = 0.035, buf = c.createBuffer(1, Math.ceil(c.sampleRate * len), c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 2;
+    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf;
+    bp.type = "bandpass"; bp.Q.value = 1.4; bp.frequency.value = 1500 * k;
+    g.gain.value = 0.55;
+    src.connect(bp).connect(g).connect(out);
+    src.start(t);
+    tone(c, out, "sine", 210 * k, 118 * k, t, 0.3, 0.13);
+    tone(c, out, "triangle", 420 * k, 240 * k, t, 0.06, 0.05);
+    tone(c, out, "sine", 165 * k, 105 * k, t + 0.17, 0.09, 0.09);
   }
 }
