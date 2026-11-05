@@ -54,6 +54,12 @@ Scores are `tools/face_score.py` cosine similarity against the real photos (0.40
    scored 0.53 after FaceFusion put Alex's face on Paul (the two faces were the same size and the tools ranked them
    differently). `face_restore.py` now rejects a result where any other face changed or the chosen one did not; still
    look at every other person in the picture before publishing.
+   **Glasses off is now refused by the tool (2026-11-05):** 1.5d-B (spectacles on the bedside table) rose 0.04 to 0.45
+   with a faint glasses outline drawn round his shut eyes; `face_restore.py` skips Alex on any shot whose prompt has
+   his glasses off (`GLASSES_OFF`).
+   **A small face in a still (Aurie in the sphere, about 45 px): `tools/face_crop.py`.** A whole-picture edit cannot
+   see so small a face; the crop is redrawn by `generate-images.mjs refine`, lined up on the old face by its five
+   points and blended in a soft oval, so nothing else in the picture changes (still-1988-flash 0.33 to 0.42).
    **Enforced (2026-10-24):** `app/scripts/nw-clips.mjs` runs the restore on every clip with Aurie in it before its checks and logs the verdict in `assets/clips/<book>/_checks.json`; `check-story` fails any published Aurie clip with no restore record. Run the restorer with the main `python -I` (tools/venv lacks OpenCV). A worst frame under 0.1 (no readable face, e.g. a tiny figure) no longer vetoes a clear gain.
 
 ## Reference photos (updated 2026-10-23)

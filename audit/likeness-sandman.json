@@ -92,7 +92,7 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-burgess-alone.jpg",
-   "stamp": "160517:1793759501",
+   "stamp": "160863:1793845343",
    "back": false,
    "identity": [
     "aurie"
@@ -100,9 +100,9 @@
    "where": [
     "1.2"
    ],
-   "score": 0.336,
+   "score": 0.442,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "1.2b-B",
@@ -223,7 +223,7 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/sandman/stills/still-1988-flash.jpg",
-   "stamp": "182247:1793777602",
+   "stamp": "182683:1793845138",
    "back": false,
    "identity": [
     "aurie"
@@ -231,9 +231,9 @@
    "where": [
     "1.4x"
    ],
-   "score": 0.332,
+   "score": 0.423,
    "worst": null,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "pass"
   },
   {
    "id": "still-boy-silent",
@@ -479,7 +479,7 @@
    ],
    "score": 0.029,
    "worst": -0.051,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+   "verdict": "waived (owner, 2026-11-05 (\"Accept alex in arm chair\"))"
   },
   {
    "id": "1.5d-C",
@@ -1334,7 +1334,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/sandman/6.2p-hug.mp4",
-   "stamp": "1564861:1793778163",
+   "stamp": "2051047:1793832236",
    "back": false,
    "identity": [
     "aurie"
@@ -1342,8 +1342,8 @@
    "where": [
     "6.2p/6.2p.YES"
    ],
-   "score": 0.208,
-   "worst": 0.143,
+   "score": 0.323,
+   "worst": 0.164,
    "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
   },
   {
