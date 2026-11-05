@@ -42,9 +42,27 @@ const replySchema = {
     trust_delta: { type: "integer" },
     fear_delta: { type: "integer" },
     memory_note: { type: ["string", "null"] },
+    offers: { type: "array", items: { type: "string" } },
   },
-  required: ["subtext", "mood", "dialogue", "narration", "inner_thought", "decision", "consequences", "trust_delta", "fear_delta", "memory_note"],
+  required: ["subtext", "mood", "dialogue", "narration", "inner_thought", "decision", "consequences", "trust_delta", "fear_delta", "memory_note", "offers"],
 };
+
+/** Her possible next lines, kept only when they are short, new, and the scene is still open. */
+function keepOffers(offers: unknown, taken: Iterable<string>, open: boolean): string[] {
+  if (!open || !Array.isArray(offers)) return [];
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+  const seen = new Set([...taken].map(norm));
+  const out: string[] = [];
+  for (const o of offers) {
+    const s = typeof o === "string" ? o.trim() : "";
+    const k = norm(s);
+    if (!s || s.length > 110 || !k || seen.has(k)) continue;
+    seen.add(k);
+    out.push(s);
+    if (out.length === 3) break;
+  }
+  return out;
+}
 
 /** Exits the player can still reach, and consequences still available (not fired, requirements met). */
 function available(scene: Scene, p: Profile, bookId: string) {
@@ -139,6 +157,7 @@ export async function POST(req: Request) {
     if (saved.decision && !Object.hasOwn(exits, saved.decision)) saved.decision = null;
     if (intent) saved.decision = intent;
     saved.consequences = (saved.consequences ?? []).filter((t) => Object.hasOwn(consequences, t));
+    saved.offers = keepOffers(saved.offers, [...Object.values(exits), ...(scene.conversation?.suggestions ?? [])], !saved.decision);
     console.log(`dialogue: saved reply ${key}`);
     return NextResponse.json(saved);
   }
@@ -218,7 +237,9 @@ export async function POST(req: Request) {
     parsed.consequences = [...new Set(parsed.consequences)].filter((t) => Object.hasOwn(consequences, t)).slice(0, 2);
     parsed.trust_delta = clampInt(parsed.trust_delta, -2, 2);
     parsed.fear_delta = clampInt(parsed.fear_delta, -2, 2);
-    if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0 });
+    // Her next lines are offered only while the scene is still open, and never repeat an authored exit or question.
+    parsed.offers = keepOffers(parsed.offers, [...Object.values(exits), ...(scene.conversation?.suggestions ?? [])], body.mode === "talk" && !parsed.decision);
+    if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0, offers: [] });
     if (key) after(() => saveReply(book.id, key, parsed, !!card.speakers));
     return NextResponse.json(parsed);
   } catch (err) {
@@ -280,10 +301,11 @@ function buildSystem(args: {
     `HER INPUT CAN BE SPEECH OR ACTION. If she describes doing something (for example in *asterisks*, or "I press my palm to the glass"), treat it as happening in the scene: put its visible physical effect in "narration" (one sentence, present tense, second person, e.g. "The candle flames lean away from the glass.") and react to it in "dialogue". Otherwise narration may be null, or one short line of what changes in the room.`,
     `CONSEQUENCES. Her words and actions have consequences in this story. When her LATEST input clearly earns one of these, include its tag in "consequences" (at most two; only ones she has truly earned; never fire one just because it is listed):\n${menu || "- (none remaining)"}`,
     `RELATIONSHIP. Set trust_delta and fear_delta (integers -2 to 2) for how her latest input changes YOUR trust in her and fear of her. Usually 0 or 1; 2 only for something remarkable.`,
+    `OFFERS. In "offers", write exactly three things ${p.name} might say or do next, each in HER voice (first person, the Queen of Dreams: calm, ancient, proud; at most 12 words), each a different stance: one tender or honest; one proud, cold or dangerous; one cunning or curious, or an action she does (an action goes in *asterisks*, e.g. "*I press my palm to the glass.*"). Each must follow from the line you have just spoken and open something new in the scene. Never repeat or paraphrase these: ${[...Object.values(exits), ...(scene.conversation?.suggestions ?? [])].map((s) => `"${s}"`).join(", ") || "(none)"}. When you set a decision, offers is [].`,
     `AURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.\nMEMORY OF HER WORDS AND DEEDS:\n${memory}`,
     `STEERING (invisible; never mention options, ideas, buttons, menus or the game): ${steering}`,
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,
-    `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 to 3 sentences, at most 40 words, spoken aloud; like a line in a film, never a speech; only spoken words, no *actions*), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, as the Queen of Dreams: calm, ancient, proud; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null).`,
+    `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 to 3 sentences, at most 40 words, spoken aloud; like a line in a film, never a speech; only spoken words, no *actions*), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, as the Queen of Dreams: calm, ancient, proud; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or []).`,
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
   ].join("\n\n");
 }
@@ -296,7 +318,7 @@ function spokenOnly(line: string) {
 const clampInt = (n: unknown, lo: number, hi: number) => Math.max(lo, Math.min(hi, Math.round(Number(n) || 0)));
 
 function safeParse(raw: string): DialogueReply {
-  const empty: DialogueReply = { dialogue: "", narration: null, inner_thought: null, mood: "neutral", decision: null, consequences: [], trust_delta: 0, fear_delta: 0, memory_note: null };
+  const empty: DialogueReply = { dialogue: "", narration: null, inner_thought: null, mood: "neutral", decision: null, consequences: [], trust_delta: 0, fear_delta: 0, memory_note: null, offers: [] };
   const text = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   const start = text.indexOf("{");
   const candidate = start >= 0 ? text.slice(start) : text;
@@ -312,6 +334,7 @@ function safeParse(raw: string): DialogueReply {
       trust_delta: Number(j.trust_delta) || 0,
       fear_delta: Number(j.fear_delta) || 0,
       memory_note: j.memory_note ?? null,
+      offers: Array.isArray(j.offers) ? j.offers.map(String) : [],
     };
   } catch {
     // Truncated or malformed JSON: salvage the spoken line and nothing else, so raw structure never reaches the screen.
@@ -338,5 +361,6 @@ function mockReply(body: Body, name: string, exits: Record<string, string>, cons
     consequences: hit ? [hit] : [],
     fear_delta: hit ? 1 : 0,
     memory_note: line ? `Said to ${name}: "${line.slice(0, 80)}"` : null,
+    offers: intent || mustDecide ? [] : ["I am not what you think I am.", "You will regret keeping me here.", "*I lay my palm against the glass.*"],
   };
 }

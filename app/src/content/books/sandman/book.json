@@ -380,7 +380,9 @@
           "She tries to use the girl to escape, or commands her coldly: the dream turns grey and Unity is frightened."
         ],
         "exits": {
-          "1.3.W": "Aurie has given her something to keep in the long sleep (a promise, a gift, a warning), or says goodbye and withdraws from the dream."
+          "1.3.W": "Aurie says goodbye without promising or giving anything, and withdraws from the dream.",
+          "1.3.PROMISE": "Aurie promises Unity she will come back for her, or that her life will matter.",
+          "1.3.GIFT": "Aurie gives Unity a good dream to live in during the long sleep."
         },
         "consequences": {
           "UNITY_PROMISE": {
@@ -462,8 +464,113 @@
       },
       "choices": [
         {
+          "id": "1.3.PROMISE",
+          "text": "I will come back for you, Unity. I promise.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "UNITY_PROMISE": true
+            }
+          },
+          "next": "1.3a",
+          "aftermath": [
+            {
+              "text": "Unity will carry your promise through sixty years of sleep.",
+              "if": [
+                "UNITY_PROMISE"
+              ],
+              "clip": "1.3b"
+            },
+            {
+              "text": "She sleeps on, inside the seaside dream you gave her.",
+              "if": [
+                "UNITY_GIFT"
+              ],
+              "still": "still-unity-shore"
+            },
+            {
+              "text": "Her dream stays grey for a long, long time.",
+              "if": [
+                "UNITY_USED"
+              ],
+              "still": "still-unity-grey"
+            },
+            {
+              "text": "And you cannot forget that smell of roses. Someone else was in that dream.",
+              "if": [
+                "SENSED_DESIRE"
+              ],
+              "still": "still-unity-shore"
+            },
+            {
+              "text": "You let go of the girl. The glass closes around you again.",
+              "unless": [
+                "UNITY_PROMISE",
+                "UNITY_GIFT",
+                "UNITY_USED"
+              ],
+              "clip": "aurie-years"
+            }
+          ],
+          "remembered": "Unity will remember that."
+        },
+        {
+          "id": "1.3.GIFT",
+          "text": "Here. A dream of the sea, to keep until you wake.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "UNITY_GIFT": true
+            }
+          },
+          "next": "1.3a",
+          "aftermath": [
+            {
+              "text": "Unity will carry your promise through sixty years of sleep.",
+              "if": [
+                "UNITY_PROMISE"
+              ],
+              "clip": "1.3b"
+            },
+            {
+              "text": "She sleeps on, inside the seaside dream you gave her.",
+              "if": [
+                "UNITY_GIFT"
+              ],
+              "still": "still-unity-shore"
+            },
+            {
+              "text": "Her dream stays grey for a long, long time.",
+              "if": [
+                "UNITY_USED"
+              ],
+              "still": "still-unity-grey"
+            },
+            {
+              "text": "And you cannot forget that smell of roses. Someone else was in that dream.",
+              "if": [
+                "SENSED_DESIRE"
+              ],
+              "still": "still-unity-shore"
+            },
+            {
+              "text": "You let go of the girl. The glass closes around you again.",
+              "unless": [
+                "UNITY_PROMISE",
+                "UNITY_GIFT",
+                "UNITY_USED"
+              ],
+              "clip": "aurie-years"
+            }
+          ]
+        },
+        {
           "id": "1.3.W",
-          "text": "Say goodbye, and leave her dream.",
+          "text": "Say nothing more, and leave her dream.",
           "next": "1.3a",
           "aftermath": [
             {
@@ -1762,7 +1869,9 @@
           "What becomes of me?"
         ],
         "exits": {
-          "2.2.GO": "Aurie says she will go and find her sand (or says goodbye, or thanks them and leaves). Asking questions alone never ends the scene."
+          "2.2.GO": "Aurie says she will go and find her sand, neither thanking nor slighting them. Asking questions alone never ends the scene.",
+          "2.2.THANK": "Aurie thanks the Three sincerely, or offers them something in return, and leaves.",
+          "2.2.COLD": "Aurie leaves coldly, with no thanks, or dismisses them."
         },
         "consequences": {
           "ASKED_FATE": {
@@ -1820,8 +1929,48 @@
       },
       "choices": [
         {
+          "id": "2.2.THANK",
+          "text": "Thank you, sisters. I owe you three kindnesses.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "THANKED_THREE": true
+            }
+          },
+          "next": "2.3",
+          "aftermath": [
+            {
+              "text": "Three answers, in three places.",
+              "still": "crossroads"
+            },
+            {
+              "text": "The sand is in London. The helm is in Hell. The ruby is with Ethel Cripps's son.",
+              "clip": "2.2a"
+            },
+            {
+              "text": "And one answer she did not want.",
+              "if": [
+                "ASKED_OWN_FATE"
+              ],
+              "still": "crossroads"
+            },
+            {
+              "text": "Hell and a madman can wait. Someone in London is dying of her sand.",
+              "clip": "2.3b"
+            },
+            {
+              "text": "She will start with the sand.",
+              "style": "hook",
+              "still": "crossroads"
+            }
+          ],
+          "remembered": "The Three will remember that."
+        },
+        {
           "id": "2.2.GO",
-          "text": "Thank you, sisters. I'll begin with the sand.",
+          "text": "Then I'll begin with the sand.",
           "effects": {},
           "next": "2.3",
           "aftermath": [
@@ -1850,6 +1999,46 @@
               "still": "crossroads"
             }
           ]
+        },
+        {
+          "id": "2.2.COLD",
+          "text": "I have what I came for. Goodbye.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            },
+            "flags": {
+              "RUDE_TO_THREE": true
+            }
+          },
+          "next": "2.3",
+          "aftermath": [
+            {
+              "text": "Three answers, in three places.",
+              "still": "crossroads"
+            },
+            {
+              "text": "The sand is in London. The helm is in Hell. The ruby is with Ethel Cripps's son.",
+              "clip": "2.2a"
+            },
+            {
+              "text": "And one answer she did not want.",
+              "if": [
+                "ASKED_OWN_FATE"
+              ],
+              "still": "crossroads"
+            },
+            {
+              "text": "Hell and a madman can wait. Someone in London is dying of her sand.",
+              "clip": "2.3b"
+            },
+            {
+              "text": "She will start with the sand.",
+              "style": "hook",
+              "still": "crossroads"
+            }
+          ],
+          "remembered": "The Three will remember that."
         }
       ],
       "recap": "The Fates told her where her treasures went: the sand to London, the helm to Hell, the ruby to Ethel's son.",
@@ -1909,7 +2098,8 @@
           "What has my sand done to her?"
         ],
         "exits": {
-          "2.3.IN": "Aurie goes into the house, with Johanna leading the way."
+          "2.3.IN": "Aurie goes into the house, with Johanna leading the way.",
+          "2.3.GENTLE": "Aurie gives Johanna her word that she will be gentle with Rachel, and they go in."
         },
         "consequences": {
           "JOHANNA_CONFIDED": {
@@ -1941,6 +2131,23 @@
         }
       },
       "choices": [
+        {
+          "id": "2.3.GENTLE",
+          "text": "I'll be gentle with her, Johanna. You have my word.",
+          "effects": {
+            "flags": {
+              "JOHANNA_WORD": true
+            }
+          },
+          "next": "2.4",
+          "aftermath": [
+            {
+              "text": "Johanna looks at her a long moment. Then she nods, and leads the way.",
+              "clip": "2.3a"
+            }
+          ],
+          "remembered": "Johanna will remember that."
+        },
         {
           "id": "2.3.IN",
           "text": "Take me to her.",
@@ -2065,6 +2272,27 @@
             {
               "text": "You take the pouch. Behind you, Rachel begins to scream.",
               "still": "rachel-room"
+            },
+            {
+              "text": "You gave her your word on the doorstep. Johanna does not forget a broken one.",
+              "if": [
+                "JOHANNA_WORD"
+              ],
+              "still": "still-johanna"
+            }
+          ],
+          "effectsIf": [
+            {
+              "flag": "JOHANNA_WORD",
+              "effects": {
+                "traits": {
+                  "mercy": -1
+                },
+                "flags": {
+                  "BROKE_WORD": true
+                }
+              },
+              "ripple": "You gave Johanna your word. The Dreaming remembers."
             }
           ]
         }
@@ -2260,7 +2488,8 @@
           "How do I win it back?"
         ],
         "exits": {
-          "2.6.GAME": "Aurie challenges the demon who holds her helm to the Oldest Game."
+          "2.6.GAME": "Aurie challenges the demon who holds her helm to the Oldest Game.",
+          "2.6.THREAT": "Aurie threatens Lucifer or Hell outright instead of asking."
         },
         "consequences": {
           "THREATENED_LUCIFER": {
@@ -2287,6 +2516,31 @@
               "sfx": "arena-roar"
             }
           ]
+        },
+        {
+          "id": "2.6.THREAT",
+          "text": "Give me my helm, or I take Hell apart, stone by stone.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            },
+            "flags": {
+              "LUCIFER_AMUSED": true
+            }
+          },
+          "next": "2.7",
+          "aftermath": [
+            {
+              "text": "Lucifer laughs, delighted, and grants her the Oldest Game anyway.",
+              "clip": "2.5c"
+            },
+            {
+              "text": "The arena roars. The Oldest Game has not been played in Hell for a thousand years.",
+              "still": "hell-arena",
+              "sfx": "arena-roar"
+            }
+          ],
+          "remembered": "Lucifer will remember that."
         }
       ],
       "recap": "Lucifer told her a demon, Choronzon, held her helm.",
@@ -2626,7 +2880,8 @@
           "She threatens him: he panics and smashes it."
         ],
         "exits": {
-          "2.10.X": "Dee smashes the ruby."
+          "2.10.X": "Dee smashes the ruby.",
+          "2.10.PITY": "Aurie pities Dee, or speaks gently of his mother leaving him, and lets him break the stone."
         },
         "consequences": {
           "PITIED_DEE": {
@@ -2644,6 +2899,36 @@
         }
       },
       "choices": [
+        {
+          "id": "2.10.PITY",
+          "text": "You poor, broken thing. She never came back for you, did she?",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "PITIED_DEE": true
+            },
+            "relic": "ruby"
+          },
+          "next": "2.11",
+          "aftermath": [
+            {
+              "text": "He smashes the ruby. He thinks it will kill her.",
+              "clip": "2.9a",
+              "sfx": "ruby-shatter"
+            },
+            {
+              "text": "It does not. Everything she ever poured into that stone comes home to her.",
+              "still": "still-ruby-inside"
+            },
+            {
+              "text": "Three of three.",
+              "style": "hook"
+            }
+          ],
+          "remembered": "John Dee will remember that."
+        },
         {
           "id": "2.10.X",
           "text": "Go on, John. Break it.",
@@ -2680,6 +2965,13 @@
       "beats": [
         {
           "text": "On the diner floor lies a small, broken old man.",
+          "still": "still-dee-floor"
+        },
+        {
+          "text": "He remembers that she pitied him. It is the only kindness anyone has shown him in thirty years.",
+          "if": [
+            "PITIED_DEE"
+          ],
           "still": "still-dee-floor"
         },
         {
@@ -2954,7 +3246,8 @@
           "What does your book say about me?"
         ],
         "exits": {
-          "3.1.IN": "Aurie goes in to the family gathering."
+          "3.1.IN": "Aurie goes in to the family gathering.",
+          "3.1.PAGE": "Aurie asks Destiny to read her what his book says about her, then goes in."
         },
         "triggers": [
           {
@@ -2975,6 +3268,28 @@
         }
       },
       "choices": [
+        {
+          "id": "3.1.PAGE",
+          "text": "First, brother, read me my page.",
+          "effects": {
+            "flags": {
+              "READ_HER_PAGE": true
+            }
+          },
+          "next": "3.2",
+          "aftermath": [
+            {
+              "text": "Destiny reads. The page says only: she went in.",
+              "still": "still-destiny",
+              "sfx": "page-turn"
+            },
+            {
+              "text": "Destiny turns a page, and the garden becomes a hall.",
+              "still": "convocation",
+              "sfx": "page-turn"
+            }
+          ]
+        },
         {
           "id": "3.1.IN",
           "text": "Then let's not keep them waiting.",
@@ -3294,6 +3609,13 @@
             "PRIDE_LOCK"
           ],
           "still": "still-letter"
+        },
+        {
+          "text": "You once threatened to take this place apart stone by stone. He has not forgotten.",
+          "if": [
+            "LUCIFER_AMUSED"
+          ],
+          "still": "hell-gates"
         },
         {
           "text": "The last time she came here, she walked past Nada in the ice.",
@@ -4185,26 +4507,17 @@
         {
           "text": "Calliope prayed to the Three. The Three told her: Dream is free again. Call to her.",
           "still": "still-calliope-prays"
-        }
-      ],
-      "choices": [
+        },
         {
-          "id": "5.0.GO",
-          "text": "Take me to her.",
-          "effects": {},
-          "next": "5.1",
-          "aftermath": [
-            {
-              "card": "London",
-              "still": "madoc-room"
-            },
-            {
-              "text": "A tall house in London. At the top of the stairs, a door with the lock on the outside."
-            }
-          ]
+          "card": "London",
+          "still": "madoc-room"
+        },
+        {
+          "text": "A tall house in London. At the top of the stairs, a door with the lock on the outside."
         }
       ],
-      "ambience": "dreaming"
+      "ambience": "dreaming",
+      "next": "5.1"
     },
     "5.1": {
       "id": "5.1",
@@ -4854,7 +5167,8 @@
           "Are you afraid?"
         ],
         "exits": {
-          "5.2c.LET": "Aurie accepts Unity's gift and lets her take the vortex."
+          "5.2c.LET": "Aurie accepts Unity's gift and lets her take the vortex.",
+          "5.2c.NO": "Aurie refuses Unity's gift and insists on ending the vortex herself."
         },
         "triggers": [
           {
@@ -4919,6 +5233,44 @@
             }
           ],
           "remembered": "Rose Walker will remember that."
+        },
+        {
+          "id": "5.2c.NO",
+          "text": "No. You have given enough, Unity. This is mine to end.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            },
+            "flags": {
+              "ROSE_SPARED": true
+            }
+          },
+          "next": "5.2e",
+          "aftermath": [
+            {
+              "text": "Unity does not wait for permission. She takes Rose's hand.",
+              "still": "still-unity"
+            },
+            {
+              "text": "Unity takes Rose's hand. The light of the vortex flows out of the girl and into the old woman.",
+              "clip": "5.2ca"
+            },
+            {
+              "text": "Unity smiles, and closes her eyes, and is gone. Death is waiting for her, kindly."
+            },
+            {
+              "text": "The walls of the dreams close again. Rose wakes in Florida, alive, with her brother asleep in the next room.",
+              "still": "still-rose-morning"
+            },
+            {
+              "text": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+              "if": [
+                "ROSE_THREATENED"
+              ],
+              "still": "still-aurie-raises-hand"
+            }
+          ],
+          "remembered": "Unity will remember that."
         }
       ],
       "ambience": "night-room"
@@ -5831,7 +6183,8 @@
           "Do you still dream of Eurydice?"
         ],
         "exits": {
-          "6.3.PROMISE": "Aurie agrees to her price: she will come back and give her her death."
+          "6.3.PROMISE": "Aurie agrees to her price: she will come back and give her her death.",
+          "6.3.REFUSE": "Aurie refuses to promise Orphea her death, and demands to be told anyway."
         },
         "triggers": [
           {
@@ -5880,6 +6233,26 @@
               "text": "Come back, Mother, Orphea says. You promised."
             }
           ]
+        },
+        {
+          "id": "6.3.REFUSE",
+          "text": "I will not promise you that. Tell me, or I go without it.",
+          "effects": {
+            "traits": {
+              "mercy": -2
+            },
+            "flags": {
+              "ORPHEUS_NO_PROMISE": true
+            }
+          },
+          "next": "6.4",
+          "aftermath": [
+            {
+              "text": "She tells her anyway. Three thousand years, and still she cannot refuse her mother.",
+              "still": "still-orpheus"
+            }
+          ],
+          "remembered": "Orphea will remember that."
         }
       ],
       "ambience": "sea-cave"
@@ -6009,6 +6382,20 @@
       "beats": [
         {
           "card": "The cave · night",
+          "still": "still-orpheus"
+        },
+        {
+          "text": "You promised her this, in the cave, in return for a name.",
+          "if": [
+            "ORPHEUS_PROMISE"
+          ],
+          "still": "still-orpheus"
+        },
+        {
+          "text": "You promised her nothing. You came back anyway.",
+          "if": [
+            "ORPHEUS_NO_PROMISE"
+          ],
           "still": "still-orpheus"
         },
         {
@@ -6190,16 +6577,8 @@
           ]
         }
       ],
-      "choices": [
-        {
-          "id": "6.6.HOME",
-          "text": "Go home.",
-          "effects": {},
-          "next": "end-ep6",
-          "aftermath": []
-        }
-      ],
-      "ambience": "stream"
+      "ambience": "stream",
+      "next": "end-ep6"
     },
     "end-ep6": {
       "id": "end-ep6",
@@ -8292,7 +8671,8 @@
           "I don't want to go without you."
         ],
         "exits": {
-          "6.2y.SORRY": "Aurie apologises properly and Delirium comes back with her."
+          "6.2y.SORRY": "Aurie apologises properly and Delirium comes back with her.",
+          "6.2y.FIRM": "Aurie does not apologise: she tells Delirium to come, as her sister, and Delirium follows."
         },
         "consequences": {}
       },
@@ -8319,6 +8699,22 @@
             }
           ],
           "remembered": "Delirium will remember that."
+        },
+        {
+          "id": "6.2y.FIRM",
+          "text": "Come. We have work to do, and you are my sister.",
+          "effects": {
+            "traits": {
+              "mercy": 0
+            }
+          },
+          "next": "6.2r",
+          "aftermath": [
+            {
+              "text": "Delirium comes. But her colours stay grey all the way to the sea.",
+              "still": "still-roadtrip"
+            }
+          ]
         }
       ]
     },
@@ -8368,21 +8764,13 @@
         },
         {
           "text": "My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
-        }
-      ],
-      "choices": [
+        },
         {
-          "id": "6.2.GO",
-          "text": "Then I will go to Orphea.",
-          "next": "6.2s",
-          "aftermath": [
-            {
-              "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please."
-            }
-          ]
+          "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please."
         }
       ],
-      "ambience": "desert"
+      "ambience": "desert",
+      "next": "6.2s"
     },
     "6.2o": {
       "id": "6.2o",

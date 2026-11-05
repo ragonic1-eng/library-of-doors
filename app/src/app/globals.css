@@ -497,6 +497,25 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .hook { pointer-events: none; }
 
 /* End of episode recap */
+/* --- Three ways to answer, under the character's line: her possible next lines, tappable; the box stays for her own words --- */
+.offers { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.offers button { padding: 0.45rem 0.8rem; font-size: 0.95rem; border-radius: 999px; background: rgba(0, 0, 0, 0.5); border-color: rgba(201, 162, 74, 0.45); color: #e9dcb8; text-align: left; }
+.offers li { animation: page-in 0.42s var(--ease-page) backwards; }
+.offers li:nth-child(2) { animation-delay: 0.08s; }
+.offers li:nth-child(3) { animation-delay: 0.16s; }
+@media (max-height: 520px) { .offers button { padding: 0.35rem 0.65rem; font-size: 0.88rem; } }
+
+/* --- End of a part: the roads she took and the ones she did not (left), what the world remembers (right) --- */
+.endcols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: min(110ch, 92vw); align-items: start; }
+.endcols > div { min-width: 0; }
+.endcols .echoes { max-width: none; }
+.endcard .threads { list-style: none; margin: 0; padding: 0; max-height: 46dvh; overflow-y: auto; display: grid; gap: 0.55rem; line-height: 1.4; text-align: left; }
+.endcard .threads .took { display: block; color: #efe8da; }
+.endcard .threads .took::before { content: "▸ "; color: var(--accent); }
+.endcard .threads .other { display: block; color: var(--dim); font-size: 0.86em; font-style: italic; padding-left: 1.1em; }
+.endcard .threads .standing { color: #d9c8a0; font-style: italic; }
+@media (max-width: 700px) { .endcols { grid-template-columns: 1fr; gap: 0.8rem; } .endcard .threads, .endcols .echoes { max-height: 24dvh; } }
+
 .endcard .echoes {
   list-style: none;
   margin: 0;

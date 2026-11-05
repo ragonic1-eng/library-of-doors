@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
 import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, remember, route, saveProfile, visitedIn } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
+import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 import { watchPlayback } from "@/lib/story/audio";
@@ -286,6 +287,9 @@ export default function Player({ book }: { book: Book }) {
   const [recap, setRecap] = useState<string[] | null>(null);
   // Diegetic feedback when a consequence fires ("Somewhere above, a man begins to weep.")
   const [ripple, setRipple] = useState<string | null>(null);
+  // Three ways she might answer the line just spoken, written by the model from that line (owner, 2026-11-05: "I don't
+  // know how the reply can be more interesting or open a new branch"). Shown under the reply; free text stays.
+  const [offers, setOffers] = useState<string[]>([]);
   // Reaction loops: while talking, the speaking character's loop for their current mood plays over the scene.
   const [mood, setMood] = useState("neutral");
   const [reactMissing, setReactMissing] = useState<Record<string, boolean>>({});
@@ -967,6 +971,7 @@ export default function Player({ book }: { book: Book }) {
       if (token !== runRef.current) return;
       setSceneId(next);
       setHistory([]);
+      setOffers([]);
       setMood("neutral");
       setInner(null);
       setSubtitle(null);
@@ -1077,6 +1082,7 @@ export default function Player({ book }: { book: Book }) {
     }
     // Her words decided the scene: let the character finish speaking, then the story moves on.
     const c = reply.decision ? sc.choices?.find((x) => x.id === reply.decision) : undefined;
+    setOffers(c ? [] : reply.offers ?? []);
     if (c) {
       setBusy(true); // her next line cannot be lost while the scene is about to move on
       await Promise.race([v.ended, sleep(readingMs(reply.dialogue) + 10_000)]);
@@ -1091,6 +1097,7 @@ export default function Player({ book }: { book: Book }) {
     if (!line || busy || !scene.conversation) return;
     setInput("");
     setShowOptions(false);
+    setOffers([]);
     setTip(false);
     setInner(null);
     inputRef.current?.blur(); // drop the phone keyboard so the reaction loop is visible
@@ -1905,6 +1912,15 @@ export default function Player({ book }: { book: Book }) {
               </p>
             )}
           </div>
+          {!busy && !showOptions && offers.length > 0 && (
+            <ul className="offers" aria-label="Ways to answer">
+              {offers.map((o) => (
+                <li key={o}>
+                  <button onClick={() => send(o)} disabled={busy}>{o}</button>
+                </li>
+              ))}
+            </ul>
+          )}
           {showOptions && (
             <ul className="options">
               {ideas.map((o) => (
@@ -2008,12 +2024,36 @@ export default function Player({ book }: { book: Book }) {
       {phase === "end" && !scene.report && !(scene.retryFrom && book.scenes[scene.retryFrom]) && (
         <section className="endcard">
           <h2>{scene.title}</h2>
-          <p className="meta">What the world remembers about you</p>
-          <ul className="echoes">
-            {(profile.echoes ?? []).length
-              ? profile.echoes.map((e, i) => <li key={i}>{e.text}</li>)
-              : <li>You passed through quietly. No one remembers you yet.</li>}
-          </ul>
+          {(() => {
+            // The roads she took this part, the ones she did not, and how the people she met now stand toward her.
+            const { threads, standing } = threadsOf(book, profile, scene.id, nameOf);
+            return (
+              <div className="endcols">
+                {threads.length > 0 && (
+                  <div>
+                    <p className="meta">The roads you took</p>
+                    <ul className="threads">
+                      {threads.map((t) => (
+                        <li key={t.scene}>
+                          <span className="took">{t.chose}</span>
+                          {t.others.length > 0 && <span className="other">You could have: {t.others.join(" · ")}</span>}
+                        </li>
+                      ))}
+                      {standing.length > 0 && <li className="standing">{standing.join(" ")}</li>}
+                    </ul>
+                  </div>
+                )}
+                <div>
+                  <p className="meta">What the world remembers about you</p>
+                  <ul className="echoes">
+                    {(profile.echoes ?? []).length
+                      ? profile.echoes.map((e, i) => <li key={i}>{e.text}</li>)
+                      : <li>You passed through quietly. No one remembers you yet.</li>}
+                  </ul>
+                </div>
+              </div>
+            );
+          })()}
           <p className="meta">{profile.traits.mercy > 0 ? "The Dreaming remembers your mercy." : profile.traits.mercy < 0 ? "The Dreaming remembers how hard you have been." : "The Dreaming is watching what you become."}</p>
           <div className="endactions">
             {scene.next && book.scenes[scene.next] && <button className="primary" onClick={() => goTo(route(profileRef.current, book.id, scene) ?? scene.next!)}>Continue the story</button>}

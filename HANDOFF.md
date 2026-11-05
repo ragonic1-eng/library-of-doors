@@ -39,7 +39,10 @@ Every conversation has:
 - `consequences`: a menu of tagged outcomes. The model fires a tag only when the player's latest words or actions earn it. Each fires once, applies effects, changes the speaker's trust and fear, can show a `ripple` line on screen, and can leave an `echo`: a story fact that later characters (listed in `knownBy`) remember and mention.
 - `exits`: where the scene may end. The model sets `decision` as soon as her own typed words match an exit, so typing alone moves the story; the suggested lines (the Ideas button) are said to the character with that exit as `intent`. Choices can carry `requires` (hidden until earned) and `effectsIf` (extra cost or reward from earlier deeds).
 
-To add depth to a scene, add to its `possibilities` and `consequences`, and add beats with `if` flags or `knownBy` echoes that pay them off later. Keep consequences tied to the actual books.
+- `offers` (2026-11-05): every reply also carries three things Aurie might say or do next, written by the model from that very line in three stances (tender; proud or cold; cunning, or an action in *asterisks*). The player shows them as tappable lines under the reply, beside the free-text box; `keepOffers` in `route.ts` drops anything long, repeated, or offered after the scene has decided. The reasoning (what players of this genre praise and damn) is in `production/immersion-research.md`.
+- The end-of-part card lists the roads she took this part, the ones she did not, and how the people she met stand toward her, in words (`lib/story/threads.ts`). No scene may close on a single button (`tests/threads.test.mjs`): a talk's exits are different manners of leaving, each wired to a flag a later beat reads.
+
+To add depth to a scene, add to its `possibilities` and `consequences`, and add beats with `if` flags or `knownBy` echoes that pay them off later. Keep consequences tied to the actual books. A new aftermath line needs a narration recording before deploy (check-story fails without one): list new lines for the owner's sign-off first.
 
 ## Production tools (run from `app/`)
 
