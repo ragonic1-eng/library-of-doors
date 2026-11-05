@@ -42,6 +42,8 @@ Every conversation has:
 - `offers` (2026-11-05): every reply also carries three things Aurie might say or do next, written by the model from that very line in three stances (tender; proud or cold; cunning, or an action in *asterisks*). The player shows them as tappable lines under the reply, beside the free-text box; `keepOffers` in `route.ts` drops anything long, repeated, or offered after the scene has decided. The reasoning (what players of this genre praise and damn) is in `production/immersion-research.md`.
 - The end-of-part card lists the roads she took this part, the ones she did not, and how the people she met stand toward her, in words (`lib/story/threads.ts`). No scene may close on a single button (`tests/threads.test.mjs`): a talk's exits are different manners of leaving, each wired to a flag a later beat reads.
 
+- Timed actions with stakes (2026-11-05, `production/interactions-plan.md`): a gesture with `within` (ms) and `fail` (a dead end, type "end" with `retryFrom` and a clip) must be finished in time or the story shows the failure and sends her back; kinds `hold`, `swipe`, and `tap` (`count` taps). check-story refuses a timed gesture without a proper dead end. First one: 0.0, the nightmare coming at her.
+
 To add depth to a scene, add to its `possibilities` and `consequences`, and add beats with `if` flags or `knownBy` echoes that pay them off later. Keep consequences tied to the actual books. A new aftermath line needs a narration recording before deploy (check-story fails without one): list new lines for the owner's sign-off first.
 
 ## Production tools (run from `app/`)

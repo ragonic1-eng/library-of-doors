@@ -15,7 +15,7 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
-import { HoldPad, SwipePad } from "@/components/Gestures";
+import { HoldPad, SwipePad, TapPad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { audioUrl, cachedUrl, inMemory, saveBook, saveFiles, scenesAhead, warm } from "@/lib/story/preload";
 
@@ -157,7 +157,9 @@ const pausableSleep = async (ms: number, paused: () => boolean) => {
   for (let left = ms; left > 0;) { await sleep(100); if (!paused()) left -= 100; }
 };
 /** How long a line takes to read when its audio is missing. */
-const readingMs = (text: string) => Math.max(2200, text.split(/\s+/).length * 380 + 800);
+// A comfortable reading pace, about two and a half words a second with a breath at the end: the least time any line
+// stays on screen, whatever its voice does (owner, 2026-11-05: lines went by before they could be read).
+const readingMs = (text: string) => Math.max(2600, text.split(/\s+/).length * 420 + 1000);
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** A voice that arrived inside a dialogue reply (base64 mp3, or WAV from the backup voice) as a playable blob. */
@@ -495,10 +497,22 @@ export default function Player({ book }: { book: Book }) {
     const entry = lineCache.current.get(url) ?? makeLine(url);
     const a = entry.a;
     lineCache.current.delete(url);
-    let finished = false, shown = false, silentMode = false;
+    let finished = false, shown = false, silentMode = false, shownAt = 0;
     let readTimer: ReturnType<typeof setInterval> | undefined;
     let unwatch = () => {};
-    const show = () => { if (!shown && !finished) { shown = true; onStart(); } };
+    const show = () => { if (!shown && !finished) { shown = true; shownAt = performance.now(); onStart(); } };
+    // The words stay up long enough to be read even when the voice is quicker than the eye (owner, 2026-11-05:
+    // "some text went off before I could even read it"): after the voice ends, the line waits out its reading time.
+    const holdForReading = () => {
+      if (finished) return;
+      let remaining = readingMs(text) - (shown ? performance.now() - shownAt : 0) * speedRef.current;
+      if (remaining <= 0) return finish();
+      clearInterval(readTimer);
+      readTimer = setInterval(() => {
+        if (!pausedRef.current) remaining -= 250 * speedRef.current;
+        if (remaining <= 0) finish();
+      }, 250);
+    };
     const showTimer = setTimeout(show, 2500); // a slow network must not hide the words for long
     const finish = () => {
       if (finished) return;
@@ -518,7 +532,7 @@ export default function Player({ book }: { book: Book }) {
     stoppers.current.add(stop);
     duck();
     a.onplaying = () => { if (silentMode) a.pause(); else show(); };
-    a.onended = finish;
+    a.onended = holdForReading;
     // No audio for this line: show it and give time to read it.
     const silent = () => {
       if (finished || silentMode) return;
@@ -796,11 +810,24 @@ export default function Player({ book }: { book: Book }) {
           skipRef.current = () => gestureSkip();
           if (b.gesture.reveal) setEyes(0);
           setGesture({ ...b.gesture, key: Date.now() });
-          await Promise.race([done, gestureSkipped]);
+          // A timed gesture (the nightmare already coming at her): a jolt as it appears, and when her time runs out,
+          // or she skips it, the story goes to its dead end, which shows what happened and sends her back.
+          const timed = !!(b.gesture.within && b.gesture.fail && book.scenes[b.gesture.fail]);
+          if (timed) feel("jolt");
+          const outcome = await Promise.race([
+            done.then(() => "done" as const),
+            gestureSkipped.then(() => (timed ? "fail" : "done") as "done" | "fail"),
+            ...(timed ? [pausableSleep(b.gesture.within!, () => pausedRef.current).then(() => "fail" as const)] : []),
+          ]);
           gestureDone.current = null;
           setGesture(null);
           if (b.gesture.reveal) setEyes(null);
           if (token !== runRef.current) return false;
+          if (outcome === "fail") {
+            feel("jolt");
+            goTo(b.gesture.fail!);
+            return false;
+          }
         }
         if (token !== runRef.current) return false;
         // Let the clip breathe a moment before the next picture replaces it, but never leave dead air:
@@ -2005,10 +2032,12 @@ export default function Player({ book }: { book: Book }) {
       )}
 
       {gesture && (
-        <section className="gesture-layer" key={gesture.key}>
+        <section className={`gesture-layer ${gesture.within && gesture.fail ? "urgent" : ""}`} key={gesture.key}>
           {gesture.kind === "hold"
-            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
-            : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
+            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail ? gesture.within : undefined} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
+            : gesture.kind === "tap"
+              ? <TapPad prompt={gesture.prompt} count={gesture.count ?? 10} within={gesture.fail ? gesture.within : undefined} onTap={() => feel("tap")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
+              : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} within={gesture.fail ? gesture.within : undefined} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
         </section>
       )}
 

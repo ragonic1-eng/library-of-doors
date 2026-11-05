@@ -44,9 +44,15 @@ export interface Beat {
 export type Haptic = "jolt" | "heartbeat" | "shiver" | "tap";
 /** A moment she does with her hand: hold her finger down for `ms`, or swipe across to open. */
 export interface Gesture {
-  kind: "hold" | "swipe";
+  kind: "hold" | "swipe" | "tap";
   prompt: string; // what to do, in the story's words: "Hold on.", "Open it."
   ms?: number; // a hold's length (default 4500)
+  count?: number; // a tap: how many taps get her through (a fight she must keep pressing at)
+  // A sudden moment with real stakes (owner, 2026-11-05: the nightmare is already coming at her): she has `within` ms
+  // to finish the gesture, shown as a thinning line; when it runs out the story goes to `fail`, a dead end
+  // (type "end", retryFrom) that shows the consequence on video and sends her back. Skip is the fail here, not a pass.
+  within?: number;
+  fail?: string;
   whispers?: string[]; // during a hold: what the dark says to make her let go
   look?: "cut"; // a swipe drawn as a blade (silver edge, trail, a slash across the screen) instead of a door opening
   reveal?: boolean; // the picture is dark until she holds: it brightens as she does (opening her eyes); letting go closes them again

@@ -91,8 +91,21 @@ for (const dir of readdirSync(BOOKS)) {
     if (hc && !(sc.choices ?? []).some((c) => c.id === hc.release)) err(`${book.id} ${sid}: holdChoice.release "${hc.release}" is not one of its choices`);
     if (hc && !(hc.ms >= 2000 && hc.ms <= 15000)) err(`${book.id} ${sid}: holdChoice.ms should be 2 to 15 seconds`);
     for (const b of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
-      if (b.gesture && !["hold", "swipe"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
+      if (b.gesture && !["hold", "swipe", "tap"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
       if (b.gesture && !b.gesture.prompt) err(`${book.id} ${sid}: a gesture needs a prompt`);
+      // A timed gesture (owner, 2026-11-05) always has a dead end that shows the consequence on video and sends her back.
+      const g = b.gesture;
+      if (g?.kind === "tap" && !(g.count >= 2)) err(`${book.id} ${sid}: a tap gesture needs "count" (2 or more taps)`);
+      if (g && (g.within || g.fail)) {
+        if (!(g.within >= 1500 && g.within <= 15000)) err(`${book.id} ${sid}: a timed gesture's "within" should be 1.5 to 15 seconds`);
+        if (!g.fail || !S[g.fail]) err(`${book.id} ${sid}: a timed gesture needs "fail", an existing dead-end scene`);
+        else {
+          const f = S[g.fail];
+          if (f.type !== "end" || !f.retryFrom) err(`${book.id} ${sid}: "${g.fail}" must be a dead end (type "end" with retryFrom), so failing shows the consequence and sends her back`);
+          if (!(f.beats ?? []).some((x) => x.clip)) err(`${book.id} ${sid}: the dead end "${g.fail}" must show the failure on video`);
+        }
+        if (g.kind === "hold" && (g.ms ?? 4500) >= g.within) err(`${book.id} ${sid}: a timed hold's "ms" must fit inside "within"`);
+      }
       if (b.haptic && !["jolt", "heartbeat", "shiver", "tap"].includes(b.haptic)) err(`${book.id} ${sid}: unknown haptic "${b.haptic}"`);
     }
   }
@@ -118,7 +131,7 @@ for (const dir of readdirSync(BOOKS)) {
       else {
         // The scene she goes back to must be able to lead here again, or the dead end can never be undone.
         const seen = new Set(); const st = [sc.retryFrom];
-        while (st.length) { const x = st.pop(); if (seen.has(x) || !S[x]) continue; seen.add(x); const s = S[x]; if (s.next) st.push(s.next); for (const c of s.choices ?? []) st.push(c.next, ...(c.branch ?? []).map((b) => b.next)); for (const b of s.branch ?? []) st.push(b.next); }
+        while (st.length) { const x = st.pop(); if (seen.has(x) || !S[x]) continue; seen.add(x); const s = S[x]; if (s.next) st.push(s.next); for (const c of s.choices ?? []) st.push(c.next, ...(c.branch ?? []).map((b) => b.next)); for (const b of s.branch ?? []) st.push(b.next); for (const bt of [...(s.beats ?? []), ...(s.choices ?? []).flatMap((c) => c.aftermath ?? [])]) if (bt.gesture?.fail) st.push(bt.gesture.fail); }
         if (!seen.has(sid)) err(`${at}: going back to ${sc.retryFrom} cannot lead to this dead end again`);
       }
     }

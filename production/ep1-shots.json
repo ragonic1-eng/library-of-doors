@@ -3769,6 +3769,34 @@
         "prompt": "Keep the place, the light, the camera and every person exactly as in the first reference picture; change only what this prompt says. The wake in Litharge from the first reference at night: the mourners asleep where they sat and lay among the candles, heads bowed, a soft mist over them. Medium-wide at eye level, many sleeping faces near the camera."
       },
       "motion": "All at once every mourner wakes and lifts their head; tears run down their faces, and they are smiling; they look at one another and take each other's hands; the mist lifts away and the candles flare. Static camera, slow push-in. Arms and legs keep their true length; cloth may move, limbs never stretch. Bodies keep true human proportions."
+    },
+    {
+      "id": "0.0-nightmare",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-05: the nightmare must already be coming at her before she is asked to close her hand (a sudden timed action with a real failure).",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/0.0b/keyframe.png",
+          "assets/plates/throne-room/plate.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its camera, its throne room, its starfield walls, its cool silver light and its black glass floor exactly: the same first-person view from the throne, but the pale long-fingered hand in the black sleeve is NOT raised yet, it rests low at the bottom edge of the frame, open and still. The hunched shadowy nightmare creature, all teeth and smoke, the same creature as in the reference, is further away across the floor, about two of its own lengths from the throne, head down, mid-stride, coming straight at the camera, smoke trailing behind it and its many teeth catching the light. No other figure."
+      },
+      "motion": "Static first-person framing from the throne, no camera move. The nightmare creature charges straight at the camera, fast, low, smoke pouring off it, teeth opening wider as it comes, crossing most of the black glass floor; the hand at the bottom of the frame stays low and still. In the last second the creature is close enough that its teeth fill the lower half of the frame."
+    },
+    {
+      "id": "0.0-fail",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-05: when the player fails to close her hand in time, the consequence is seen: the nightmare reaches her.",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/0.0b/keyframe.png",
+          "assets/plates/throne-room/plate.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its camera, its throne room, its starfield walls and its cool silver light exactly: the same first-person view from the throne, but the hunched shadowy nightmare creature, all teeth and smoke, the same creature as in the reference, is now right at the throne, filling the lower two thirds of the frame, jaws wide open toward the camera, smoke flooding in at every edge; the pale long-fingered hand in the black sleeve is half-raised and too late, fingers only beginning to curl. No other figure."
+      },
+      "motion": "Static first-person framing from the throne. The creature's open jaws rush the last stretch at the camera, teeth and smoke swallow the whole frame, the silver light goes out and the picture falls to black, with only a few grains of grey sand drifting across the dark at the very end."
     }
   ],
   "react": {

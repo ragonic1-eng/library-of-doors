@@ -51,10 +51,17 @@
           "text": "Her librarian, Lucienne, reads her the day's report. A nightmare has tried to slip out into the waking world."
         },
         {
+          "text": "It is not slipping out. It is coming for her.",
+          "clip": "0.0-nightmare",
+          "haptic": "jolt"
+        },
+        {
           "gesture": {
             "kind": "hold",
             "prompt": "Close your hand.",
-            "ms": 3000
+            "ms": 2500,
+            "within": 4000,
+            "fail": "end-0.0-fail"
           }
         },
         {
@@ -76,6 +83,28 @@
       "recap": "Aurie, Queen of Dreams, ruled the Dreaming, until a spell pulled her out of it.",
       "fx": "glitter",
       "ambience": "dreaming"
+    },
+    "end-0.0-fail": {
+      "id": "end-0.0-fail",
+      "title": "Too slow",
+      "type": "end",
+      "retryFrom": "0.0",
+      "pov": "POV",
+      "music": "cellar-dread",
+      "ambience": "dreaming",
+      "fx": "ash",
+      "recap": "The nightmare reached you before you could close your hand.",
+      "beats": [
+        {
+          "text": "It reaches her.",
+          "clip": "0.0-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "Dream does not die. But for a moment, she forgets who she is.",
+          "style": "hook"
+        }
+      ]
     },
     "1.1": {
       "id": "1.1",

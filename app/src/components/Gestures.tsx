@@ -8,9 +8,57 @@ import { uiSound } from "@/lib/uiSound";
 
 const RING = 2 * Math.PI * 46;
 
-export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse, onProgress, holdingPrompt }: {
+/** The time she has left: a gold line that thins to nothing and reddens at the end (a timed gesture, 2026-11-05). */
+export function TimeBar({ ms }: { ms: number }) {
+  return (
+    <div className="time-bar" aria-hidden="true">
+      <i style={{ animationDuration: `${ms}ms` }} />
+    </div>
+  );
+}
+
+/** A fight she must keep pressing at: each tap fills the ring a step; `count` taps get her through. */
+export function TapPad({ prompt, count, within, onTap, onDone }: { prompt: string; count: number; within?: number; onTap?: () => void; onDone: () => void }) {
+  const [taps, setTaps] = useState(0);
+  const finished = useRef(false);
+  const tap = () => {
+    if (finished.current) return;
+    onTap?.();
+    setTaps((n) => {
+      const next = n + 1;
+      if (next >= count && !finished.current) { finished.current = true; setTimeout(onDone, 250); }
+      return next;
+    });
+  };
+  const progress = Math.min(1, taps / count);
+  return (
+    <div className={`gesture tap ${taps > 0 ? "held" : ""}`}>
+      {within && <TimeBar ms={within} />}
+      <button
+        type="button"
+        className={`hold-pad tap-pad ${taps > 0 ? "struck" : ""}`}
+        key={taps} // a fresh element each tap, so the strike animation plays every time
+        aria-label={`${prompt} Tap quickly, ${count} times.`}
+        onPointerDown={(e) => { e.preventDefault(); tap(); }}
+        onKeyDown={(e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); tap(); } }}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" className="hold-track" />
+          <circle cx="50" cy="50" r="46" className="hold-fill" style={{ strokeDasharray: RING, strokeDashoffset: RING * (1 - progress) }} />
+        </svg>
+        <span className="hold-flame" aria-hidden="true" />
+      </button>
+      <p className="gesture-prompt">{taps > 0 ? "Again! Keep going…" : prompt}</p>
+    </div>
+  );
+}
+
+export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse, onProgress, holdingPrompt }: {
   prompt: string;
   ms: number;
+  /** A timed hold: how long she has to finish it (the line above thins away). */
+  within?: number;
   /** Called as the ring fills (0..1), and with 0 when she lets go early. */
   onProgress?: (k: number) => void;
   /** What the prompt says while her finger is down (default "Don't let go…"). */
@@ -74,6 +122,7 @@ export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse, onProg
 
   return (
     <div className={`gesture hold ${held ? "held" : ""}`}>
+      {within && <TimeBar ms={within} />}
       {whisper && <p key={whisper} className="gesture-whisper">{whisper}</p>}
       <button
         type="button"
@@ -98,7 +147,7 @@ export function HoldPad({ prompt, ms, whispers, onDone, onLetGo, onPulse, onProg
   );
 }
 
-export function SwipePad({ prompt, onDone, cut }: { prompt: string; onDone: () => void; cut?: boolean }) {
+export function SwipePad({ prompt, onDone, cut, within }: { prompt: string; onDone: () => void; cut?: boolean; within?: number }) {
   const track = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(0); // 0..1 of the way across
   const [dragging, setDragging] = useState(false);
@@ -125,6 +174,7 @@ export function SwipePad({ prompt, onDone, cut }: { prompt: string; onDone: () =
 
   return (
     <div className={`gesture swipe ${cut ? "cut" : ""} ${open ? "open" : ""}`}>
+      {within && <TimeBar ms={within} />}
       {open && cut && <div className="cut-slash" aria-hidden="true" />}
       <div className="swipe-door" aria-hidden="true"><i /><i /></div>
       <div

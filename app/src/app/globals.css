@@ -1152,6 +1152,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, .inner:focus-visible
   animation: fade-in 0.5s ease both;
 }
 .gesture { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+/* A sudden timed moment: the layer snaps in with a red breath at the edges, and a gold line thins away above the pad */
+.gesture-layer.urgent { animation: urgent-in 0.25s ease both; }
+.gesture-layer.urgent::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(120, 10, 10, 0.55) 100%);
+  animation: urgent-breathe 0.9s ease-in-out infinite alternate;
+}
+@keyframes urgent-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes urgent-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+.time-bar { width: min(22rem, 70vw); height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.time-bar i { display: block; height: 100%; width: 100%; transform-origin: left center; background: var(--accent); box-shadow: 0 0 10px var(--gold-glow); animation: time-out linear forwards; }
+@keyframes time-out { 0% { transform: scaleX(1); background: var(--accent); } 70% { background: var(--accent); } 100% { transform: scaleX(0); background: #e0483a; } }
+.tap-pad.struck { animation: struck 0.22s ease-out; }
+@keyframes struck { 0% { transform: scale(0.88); box-shadow: 0 0 40px 6px var(--gold-glow); } 100% { transform: none; } }
 .gesture-prompt {
   margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem);
   color: var(--ink); text-shadow: 0 1px 8px #000; letter-spacing: 0.02em;
