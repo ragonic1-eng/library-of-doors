@@ -14,3 +14,4 @@ app/.next/
 ENV.env.txt
 models.json
 .vercel/
+/review/
