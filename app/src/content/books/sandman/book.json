@@ -4894,6 +4894,24 @@
         {
           "text": "He is their hero. And Aurie is standing at the back of the hall.",
           "still": "still-aurie-convention"
+        },
+        {
+          "text": "He sees her. And he comes for her eyes.",
+          "clip": "5.2a-lunge",
+          "haptic": "jolt"
+        },
+        {
+          "gesture": {
+            "kind": "swipe",
+            "prompt": "Catch him.",
+            "look": "cut",
+            "within": 3500,
+            "fail": "end-5.2a-fail"
+          }
+        },
+        {
+          "text": "Her hand closes on his collar. He stops, an inch from her face, and smiles.",
+          "still": "still-aurie-convention"
         }
       ],
       "conversation": {
@@ -5013,6 +5031,28 @@
         }
       ],
       "ambience": "dreaming"
+    },
+    "end-5.2a-fail": {
+      "id": "end-5.2a-fail",
+      "title": "Her own making",
+      "type": "end",
+      "retryFrom": "5.2a",
+      "pov": "POV",
+      "music": "corinthian",
+      "ambience": "dreaming",
+      "fx": "dust",
+      "recap": "The Corinthian reached you before you could catch him.",
+      "beats": [
+        {
+          "text": "He takes her eyes, the way he has taken a thousand others.",
+          "clip": "5.2a-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "She made him. She should have known what he would do with her.",
+          "style": "hook"
+        }
+      ]
     },
     "5.2b": {
       "id": "5.2b",

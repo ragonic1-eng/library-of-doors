@@ -3797,6 +3797,35 @@
         "prompt": "Edit the first reference picture and keep its camera, its throne room, its starfield walls and its cool silver light exactly: the same first-person view from the throne, but the hunched shadowy nightmare creature, all teeth and smoke, the same creature as in the reference, is now right at the throne, filling the lower two thirds of the frame, jaws wide open toward the camera, smoke flooding in at every edge; the pale long-fingered hand in the black sleeve is half-raised and too late, fingers only beginning to curl. No other figure."
       },
       "motion": "Static first-person framing from the throne. The creature's open jaws rush the last stretch at the camera, teeth and smoke swallow the whole frame, the silver light goes out and the picture falls to black, with only a few grains of grey sand drifting across the dark at the very end."
+    },
+    {
+      "id": "5.2a-lunge",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-06: the Corinthian must already be coming for her eyes before she is asked to catch him (a sudden timed action with a real failure).",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/still-corinthian/keyframe.png",
+          "characters/corinthian/sheet.png",
+          "assets/plates/convention/plate.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its hotel ballroom aisle, its folding chairs, its chandelier light and its camera exactly: the same man, the Corinthian from the character sheet, pale, white-blond, charcoal suit, but now he is striding fast straight at the camera down the aisle, a step closer and mid-stride, one hand pulling his round black sunglasses away from his face to show the two small toothed mouths where his eyes should be, open and grinning, his other hand reaching toward the camera. No other figure in focus."
+      },
+      "motion": "Camera locked at eye level in the aisle, no move. The Corinthian strides straight at the camera, fast, pulling the sunglasses off; the two small mouths where his eyes should be open and close, teeth catching the chandelier light; his reaching hand comes toward the lens; by the last second his face fills most of the frame, an arm's length away."
+    },
+    {
+      "id": "5.2a-fail",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-06: when the player fails to catch him in time, the consequence is seen: he takes her eyes.",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/still-corinthian/keyframe.png",
+          "characters/corinthian/sheet.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its ballroom, its chandelier light and its camera exactly: the Corinthian from the character sheet is now inches from the camera, his face filling the frame, sunglasses gone, the two small toothed mouths where his eyes should be wide open toward the lens, his pale hands at the edges of the frame reaching past it. No other figure."
+      },
+      "motion": "Camera locked, no move. His face rushes the last inch at the lens, the two eye-mouths open wide, teeth and darkness swallow the whole frame, the chandelier light goes out and the picture falls to black; a few grains of dark sand drift across the dark at the very end."
     }
   ],
   "react": {
