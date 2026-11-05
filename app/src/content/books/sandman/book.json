@@ -832,7 +832,8 @@
             }
           ]
         }
-      ]
+      ],
+      "innerVoice": true
     },
     "1.4": {
       "id": "1.4",
@@ -1045,7 +1046,8 @@
             }
           ]
         }
-      ]
+      ],
+      "innerVoice": true
     },
     "1.4m": {
       "id": "1.4m",
@@ -5471,7 +5473,8 @@
           ]
         }
       ],
-      "ambience": "tavern"
+      "ambience": "tavern",
+      "innerVoice": true
     },
     "5.3b": {
       "id": "5.3b",
@@ -6116,7 +6119,8 @@
           ]
         }
       ],
-      "ambience": "desert"
+      "ambience": "desert",
+      "innerVoice": true
     },
     "6.3": {
       "id": "6.3",
@@ -6767,7 +6771,8 @@
           ]
         }
       ],
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "innerVoice": true
     },
     "7.1a": {
       "id": "7.1a",
@@ -6867,7 +6872,8 @@
           ]
         }
       ],
-      "ambience": "sea"
+      "ambience": "sea",
+      "innerVoice": true
     },
     "7.1b": {
       "id": "7.1b",
@@ -7028,7 +7034,8 @@
           "aftermath": []
         }
       ],
-      "ambience": "night-room"
+      "ambience": "night-room",
+      "innerVoice": true
     },
     "7.2": {
       "id": "7.2",

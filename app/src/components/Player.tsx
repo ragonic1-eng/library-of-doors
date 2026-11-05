@@ -726,6 +726,18 @@ export default function Player({ book }: { book: Book }) {
   const skipRef = useRef<(() => void) | null>(null);
   const [skippable, setSkippable] = useState(false);
 
+  // Where each flag came from, in words: the scene she chose it in, or who she said it to.
+  const origins = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const sc of Object.values(book.scenes)) {
+      for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !m.has(f)) m.set(f, `Because of what you chose at ${sc.title}.`);
+      for (const c of Object.values(sc.conversation?.consequences ?? {})) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !m.has(f)) m.set(f, `Because of what you said to ${sc.conversation!.name ?? nameOf(sc.conversation!.character)}.`);
+    }
+    return m;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [book]);
+  const paidOff = useRef(new Set<string>()); // deeds already pointed out this sitting
+
   const passes = (b: Beat, p: Profile | null) => {
     const on = (f: string) => !!p && flagOn(p, book.id, f);
     if (b.if && !b.if.every(on)) return false;
@@ -753,6 +765,12 @@ export default function Player({ book }: { book: Book }) {
         const layer = show(b);
         if (b.sfx) playSfx(b.sfx);
         if (b.haptic) feel(b.haptic);
+        // A beat that plays because of an earlier deed says so, once per deed: the payoff is seen at the moment it
+        // lands, not only stored (Detroit's players replay for exactly this; production/immersion-research.md).
+        for (const f of b.if ?? []) {
+          const o = origins.get(f);
+          if (o && !paidOff.current.has(f)) { paidOff.current.add(f); showRipple(o); break; }
+        }
         // A tap skips the rest of this beat.
         let skipRes!: () => void;
         const skipped = new Promise<void>((r) => (skipRes = r));
