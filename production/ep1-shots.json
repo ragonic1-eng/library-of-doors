@@ -3826,6 +3826,49 @@
         "prompt": "Edit the first reference picture and keep its ballroom, its chandelier light and its camera exactly: the Corinthian from the character sheet is now inches from the camera, his face filling the frame, sunglasses gone, the two small toothed mouths where his eyes should be wide open toward the lens, his pale hands at the edges of the frame reaching past it. No other figure."
       },
       "motion": "Camera locked, no move. His face rushes the last inch at the lens, the two eye-mouths open wide, teeth and darkness swallow the whole frame, the chandelier light goes out and the picture falls to black; a few grains of dark sand drift across the dark at the very end."
+    },
+    {
+      "id": "1.5-fail",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-06: fail to step through the sleeping guard's dream in time and he wakes; the circle holds.",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/1.5a/keyframe.png",
+          "assets/plates/cellar-1988/plate.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its 1988 cellar, its camera, its light, the glass sphere and the young guard exactly, but the guard has just jerked awake: eyes wide open, head lifted off the glass, mouth open, one hand flat on the glass pushing himself back. Nothing else changes."
+      },
+      "motion": "Static camera. The young guard starts awake against the glass, scrambles back from it onto his feet, staring at the sphere; the fog of his breath on the glass clears; the white chalk circle on the floor pulses brighter once, steady and unbroken. The sphere does not open."
+    },
+    {
+      "id": "2.9-fail",
+      "model": "video",
+      "seconds": 5,
+      "identity": [
+        "aurie"
+      ],
+      "why": "Owner 2026-11-06: fail to hold on through the ruby's blast and it burns her out.",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/2.9c/keyframe.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its all-night diner, its camera and John Dee with the ruby exactly, but the ruby's red light has grown to fill most of the frame; Aurie, in her long black high-collared gown, is seen only from behind, a dark silhouette against the red glare, her long black hair lifting, the edges of her figure beginning to break into drifting red sparks. Her face is not visible."
+      },
+      "motion": "Static camera. The red light from the ruby swells until it floods the frame; Aurie's silhouette, seen from behind, comes apart from the edges inward into drifting red sparks that stream back toward the stone; Dee's grin widens; then the red light goes out and the picture falls to black, a few sparks fading last."
+    },
+    {
+      "id": "7.1a-fail",
+      "model": "video",
+      "seconds": 5,
+      "why": "Owner 2026-11-06: fail to drive Loki back in time and the fire finishes its work on the child.",
+      "keyframe": {
+        "refs": [
+          "assets/keyframes/sandman/still-loki-fire/keyframe.png"
+        ],
+        "prompt": "Edit the first reference picture and keep its cold house by the sea, its camera, Loki and the strange silver fire exactly, but the fire has flared up around the child in Loki's hands into a blinding silver-white blaze; Loki's face is lit from below, grinning; a black raven tumbles away at the edge of the frame, feathers loose. The child is only a small dark shape inside the light."
+      },
+      "motion": "Static camera. The silver fire flares to a blinding white around the child in Loki's hands; the raven tumbles away out of frame; Loki throws his head back, laughing without sound; the white light swallows the frame and fades to black, a few embers drifting last."
     }
   ],
   "react": {

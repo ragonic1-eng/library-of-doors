@@ -45,6 +45,15 @@ break the myth), **4.1 the wing cut** (already a blade swipe), **fin-walk "Take 
 The Great Beast's charge (the spear thrust: swipe), the ordeal of the key (hold through the voices), Night's Bridge (hold
 her breath), Croup and Vandemar at the door (tap to hold it shut). Same engine, no new kinds.
 
+## Built (2026-11-06)
+
+1 the nightmare, 5 the Corinthian, 2 the escape (swipe within 5 s; fail: the guard wakes, "Another year in the glass"),
+3 the Oldest Game (`conversation.timeout`: 25 s to answer, then the written loss), 4 Dee's diner (tap 12 within 4.5 s;
+fail: the ruby burns her out), 7 Loki's fire (tap 10 within 4.5 s, only on Matthew's road; fail: the fire finishes).
+Not built: 6 Rachel's sand. Its failure was meant to take the cold road, not a dead end, and the engine's rule is that
+a timed failure always shows its consequence on video and sends her back; bending that for one scene would blur what
+"fail" means to the player. It stays a choice.
+
 ## Order and cost
 
 Engine first (no media, one day), then scene 1 (the owner's example) to feel it on the phone, then 5, 2, 4, 7, 3, 6.

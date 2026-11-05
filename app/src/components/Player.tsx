@@ -15,7 +15,7 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
-import { HoldPad, SwipePad, TapPad } from "@/components/Gestures";
+import { HoldPad, SwipePad, TapPad, TimeBar } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { audioUrl, cachedUrl, inMemory, saveBook, saveFiles, scenesAhead, warm } from "@/lib/story/preload";
 
@@ -1153,6 +1153,23 @@ export default function Player({ book }: { book: Book }) {
     void respond(hist, line, intent);
   }
 
+  // The clock on a timed talk: it starts when the character has spoken and she is free to answer, stops the moment she
+  // sends a line, and when it runs out the scene takes its timeout exit.
+  // A talk against the clock (the Oldest Game): after the character's line she has so long to answer, or the scene
+  // takes its timeout exit (the loss the book already wrote). The line over the box is drawn from the same facts.
+  const timeoutExit = useMemo(() => {
+    const to = scene.conversation?.timeout;
+    const last = history[history.length - 1];
+    const exit = to ? scene.choices?.find((c) => c.id === to.exit) : undefined;
+    return phase === "talk" && !busy && to && exit && last && last.role !== "player" ? { exit, within: to.within } : null;
+  }, [phase, busy, history, scene]);
+  useEffect(() => {
+    if (!timeoutExit) return;
+    const t = setTimeout(() => void choose(timeoutExit.exit), timeoutExit.within);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeoutExit]);
+
   // ---------- pause menu ----------
   function pauseAll() {
     if (!pausedRef.current) {
@@ -1975,6 +1992,7 @@ export default function Player({ book }: { book: Book }) {
               ))}
             </ul>
           )}
+          {timeoutExit && <TimeBar key={`${scene.id}:${history.length}`} ms={timeoutExit.within} />}
           <form
             className="say"
             onSubmit={(e) => {

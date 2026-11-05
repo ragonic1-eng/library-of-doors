@@ -1,7 +1,7 @@
 {
  "book": "sandman",
  "pass": 0.4,
- "bookStamp": 1793899518,
+ "bookStamp": 1793900302,
  "pictures": [
   {
    "id": "0.0-eyes",
@@ -691,6 +691,23 @@
    "score": null,
    "worst": null,
    "verdict": "no readable face"
+  },
+  {
+   "id": "2.9-fail",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/2.9-fail.mp4",
+   "stamp": "1879564:1793901009",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "end-2.9-fail"
+   ],
+   "score": 0.066,
+   "worst": -0.002,
+   "verdict": "seen from behind"
   },
   {
    "id": "aurie-death-bench",

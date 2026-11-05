@@ -109,6 +109,13 @@ for (const dir of readdirSync(BOOKS)) {
       if (b.haptic && !["jolt", "heartbeat", "shiver", "tap"].includes(b.haptic)) err(`${book.id} ${sid}: unknown haptic "${b.haptic}"`);
     }
   }
+  // A talk against the clock names one of its own choices as the way out when time runs out (the Oldest Game).
+  for (const [sid, sc] of Object.entries(S)) {
+    const to = sc.conversation?.timeout;
+    if (!to) continue;
+    if (!(to.within >= 5000 && to.within <= 60000)) err(`${book.id} ${sid}: conversation.timeout.within should be 5 to 60 seconds`);
+    if (!(sc.choices ?? []).some((c) => c.id === to.exit)) err(`${book.id} ${sid}: conversation.timeout.exit "${to.exit}" is not one of its choices`);
+  }
   for (const [id, card] of Object.entries(cards)) {
     if (!card || typeof card !== "object") continue;
     // No voice at all falls back to the default woman's voice: every card needs its own, or one per speaker.

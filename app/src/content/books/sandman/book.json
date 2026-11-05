@@ -1377,7 +1377,9 @@
         {
           "gesture": {
             "kind": "swipe",
-            "prompt": "Step through the glass."
+            "prompt": "Step through the glass.",
+            "within": 5000,
+            "fail": "end-1.5-fail"
           }
         },
         {
@@ -1562,6 +1564,28 @@
       "recap": "1988. Aurie escaped through a sleeping guard's dream, and faced old Alex.",
       "fx": "dust",
       "ambience": "cellar"
+    },
+    "end-1.5-fail": {
+      "id": "end-1.5-fail",
+      "title": "Another year",
+      "type": "end",
+      "retryFrom": "1.5",
+      "pov": "POV",
+      "music": "escape",
+      "ambience": "cellar",
+      "fx": "dust",
+      "recap": "The guard woke before you could step through his dream.",
+      "beats": [
+        {
+          "text": "The guard wakes, and the door in his dream slams shut.",
+          "clip": "1.5-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "Another year in the glass.",
+          "style": "hook"
+        }
+      ]
     },
     "1.5k": {
       "id": "1.5k",
@@ -2639,7 +2663,11 @@
             "player": "\bhope\b",
             "afterCharacter": "anti-life|end of all|the end|ending|unmake all"
           }
-        ]
+        ],
+        "timeout": {
+          "within": 25000,
+          "exit": "2.7.LOSE"
+        }
       },
       "choices": [
         {
@@ -2862,6 +2890,15 @@
               "haptic": "jolt"
             },
             {
+              "gesture": {
+                "kind": "tap",
+                "prompt": "Hold on.",
+                "count": 12,
+                "within": 4500,
+                "fail": "end-2.9-fail"
+              }
+            },
+            {
               "text": "She crawls into the stone itself, wounded, to finish it there.",
               "still": "still-ruby-inside"
             }
@@ -2885,6 +2922,28 @@
       "recap": "John Dee, Ethel's son, was tormenting a diner full of people with the ruby.",
       "fx": "flicker",
       "ambience": "diner"
+    },
+    "end-2.9-fail": {
+      "id": "end-2.9-fail",
+      "title": "Her own stone",
+      "type": "end",
+      "retryFrom": "2.9",
+      "pov": "POV",
+      "music": "ruby",
+      "ambience": "diner",
+      "fx": "flicker",
+      "recap": "The ruby burned you out before you could reach him.",
+      "beats": [
+        {
+          "text": "The ruby burns her out. Everything she ever poured into it, gone in a breath.",
+          "clip": "2.9-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "The Queen of Dreams, undone by her own stone.",
+          "style": "hook"
+        }
+      ]
     },
     "2.10": {
       "id": "2.10",
@@ -6887,6 +6946,18 @@
           "clip": "7.1d"
         },
         {
+          "if": [
+            "MATTHEW_RAVEN"
+          ],
+          "gesture": {
+            "kind": "tap",
+            "prompt": "Drive him back.",
+            "count": 10,
+            "within": 4500,
+            "fail": "end-7.1a-fail"
+          }
+        },
+        {
           "text": "Lucienne steps out of the dark, and says the one name Loki fears.",
           "unless": [
             "MATTHEW_RAVEN"
@@ -6943,6 +7014,28 @@
       ],
       "ambience": "sea",
       "innerVoice": true
+    },
+    "end-7.1a-fail": {
+      "id": "end-7.1a-fail",
+      "title": "The fire finishes",
+      "type": "end",
+      "retryFrom": "7.1a",
+      "pov": "POV",
+      "music": "escape",
+      "ambience": "sea",
+      "fx": "embers",
+      "recap": "Loki finished the fire before you could drive him back.",
+      "beats": [
+        {
+          "text": "Matthew is too slow, and so is she. The fire finishes its work.",
+          "clip": "7.1a-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "The boy is a god's now, and no longer Lyta's.",
+          "style": "hook"
+        }
+      ]
     },
     "7.1b": {
       "id": "7.1b",

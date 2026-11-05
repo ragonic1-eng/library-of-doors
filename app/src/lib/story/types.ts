@@ -110,6 +110,9 @@ export interface Conversation {
   // character's previous line matches `afterCharacter`, if given), the scene ends on `exit` whatever the model said.
   triggers?: { exit: string; player: string; afterCharacter?: string }[];
   consequences?: Record<string, Consequence>; // tag -> consequence; each fires at most once per playthrough
+  // A talk against the clock (the Oldest Game): after each of the character's lines she has `within` ms to answer,
+  // shown as a thinning line over the box; when it runs out the scene takes `exit` (one of its own choices).
+  timeout?: { within: number; exit: string };
 }
 
 export interface Scene {
