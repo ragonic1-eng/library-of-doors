@@ -27,7 +27,10 @@ for (const sc of Object.values(S)) {
     for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v) origin.set(f, [origin.get(f), said].filter(Boolean).join(" or "));
   }
 }
-const plain = (f) => (f.includes(":") ? `(from an earlier book) ${f}` : origin.get(f) ?? `(${f}: set nowhere in this book)`);
+// Choices that later undo a flag (lifting a curse): a line that needs the flag does not play after them.
+const undone = new Map();
+for (const sc of Object.values(S)) for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v === false) undone.set(f, [undone.get(f), `"${c.text}" (${sc.title})`].filter(Boolean).join(" or "));
+const plain = (f) => (f.includes(":") ? `(from an earlier book) ${f}` : (origin.get(f) ?? `(${f}: set nowhere in this book)`) + (undone.has(f) ? `, and you did not later choose ${undone.get(f)}` : ""));
 const when = (x) => [
   ...(x.if ?? []).map((f) => `only if ${plain(f)}`),
   ...(x.unless ?? []).map((f) => `not if ${plain(f)}`),
@@ -45,8 +48,7 @@ const beatLines = (beats, pad) => beats.flatMap((x) => {
   const w = when(x);
   if (x.card) out.push(`${pad}[on screen: "${x.card}"${x.credit ? ` / ${x.credit}` : ""}]`);
   if (x.text) out.push(`${pad}${x.text}${w ? `   <${w}>` : ""}`);
-  else if (w && (x.gesture)) out.push(`${pad}<${w}>`);
-  if (x.gesture) out.push(`${pad}[she must ${x.gesture.kind} "${x.gesture.prompt}"${x.gesture.within ? ` within ${x.gesture.within / 1000} s, or the story goes to "${S[x.gesture.fail]?.title ?? x.gesture.fail}"` : ""}]`);
+  if (x.gesture) out.push(`${pad}[she must ${x.gesture.kind} "${x.gesture.prompt}"${x.gesture.within ? ` within ${x.gesture.within / 1000} s, or the story goes to "${S[x.gesture.fail]?.title ?? x.gesture.fail}"` : ""}]${w && !x.text ? `   <${w}>` : ""}`);
   return out;
 });
 
