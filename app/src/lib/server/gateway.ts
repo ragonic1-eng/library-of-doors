@@ -44,7 +44,10 @@ export function reportModel(model: string, ok: boolean, err?: unknown) {
   if (ok) { benchedUntil.delete(model); return; }
   const status = Number(String((err as Error | undefined)?.message ?? "").match(/gateway \S+ (\d{3})/)?.[1]);
   if (status >= 400 && status < 500 && status !== 408 && status !== 429 && status !== 404 && status !== 403) return;
-  benchedUntil.set(model, Date.now() + BENCH_MS);
+  // A model the gateway has no channel for at all stays gone for hours, not minutes: each retry cost a line's voice
+  // about a second (gpt-audio-1.5, gone since 2026-10-25, was still tried first on every new server).
+  const gone = /model_not_found|No available channel/.test(String((err as Error | undefined)?.message ?? ""));
+  benchedUntil.set(model, Date.now() + (gone ? 6 * 3_600_000 : BENCH_MS));
 }
 export function modelHealth() {
   const now = Date.now();
@@ -83,6 +86,34 @@ export async function gatewayNative<T>(path: string, body: unknown, timeoutMs = 
     return (await res.json()) as T;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/** A streamed chat completion, every event as it arrives (the parsed `data:` JSON). Throws if it cannot start. */
+export async function gatewayEvents(path: string, body: Record<string, unknown>, signal: AbortSignal, onEvent: (e: unknown) => void): Promise<void> {
+  const res = await fetch(`${BASE}${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, stream: true }),
+    signal,
+  });
+  if (!res.ok || !res.body) throw new Error(`gateway ${path} ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const reader = res.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let nl: number;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (payload === "[DONE]") continue;
+      try { onEvent(JSON.parse(payload)); } catch { /* keep-alive or partial line */ }
+    }
   }
 }
 

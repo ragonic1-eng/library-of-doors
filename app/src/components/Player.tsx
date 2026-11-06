@@ -9,6 +9,7 @@ import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 import { watchPlayback } from "@/lib/story/audio";
+import { PcmFeed, playFeed } from "@/lib/story/pcmFeed";
 import { levelVoice } from "@/lib/story/level";
 import Ambience from "@/components/Ambience";
 import ReactLoop from "@/components/ReactLoop";
@@ -163,11 +164,15 @@ const readingMs = (text: string) => Math.max(2600, text.split(/\s+/).length * 42
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** A voice that arrived inside a dialogue reply (base64 mp3, or WAV from the backup voice) as a playable blob. */
-const b64Blob = (b64: string) => {
+const b64Bytes = (b64: string) => {
   const bin = atob(b64);
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: bin.startsWith("RIFF") ? "audio/wav" : "audio/mpeg" });
+  return bytes;
+};
+const b64Blob = (b64: string) => {
+  const bytes = b64Bytes(b64);
+  return new Blob([bytes], { type: bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 ? "audio/wav" : "audio/mpeg" }); // "RIFF"
 };
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID ?? "dev";
 const SLOW_MS = 7000; // after this, the typing bubble reassures her that the reply is still coming
@@ -566,12 +571,27 @@ export default function Player({ book }: { book: Book }) {
     // Healthy playback finishes only on ended; slow delivery and pauses have no deadline.
   });
 
-  /** Fetch a character's voice for one line (or one speaker's part of a line). */
-  const fetchVoice = useCallback(async (text: string, character: string, speaker?: string, mood?: string): Promise<Blob | null> => {
+  /** Whether this phone can play a voice while it is still being made (the mixer is open and the story plays at
+   *  normal speed: a streamed voice cannot be sped up without raising its pitch). */
+  const canStream = () => speedRef.current === 1 && mixer.current?.state === "running" && typeof mixer.current.createScriptProcessor === "function";
+
+  /** Fetch a character's voice for one line (or one speaker's part of a line). `live`: it is wanted now, so it comes
+   *  as it is made when it can. */
+  const fetchVoice = useCallback(async (text: string, character: string, speaker?: string, mood?: string, live = false): Promise<Blob | PcmFeed | null> => {
     // Two tries: a request can fail on a passing network or gateway hiccup.
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, bookId: book.id, character, speaker, mood }), signal: AbortSignal.timeout(95_000) });
+        const stream = live && canStream();
+        const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, bookId: book.id, character, speaker, mood, ...(stream ? { stream: true } : {}) }), signal: AbortSignal.timeout(95_000) });
+        if (res.ok && res.body && res.headers.get("Content-Type")?.startsWith("audio/pcm")) {
+          const feed = new PcmFeed();
+          const reader = res.body.getReader();
+          void (async () => {
+            try { for (;;) { const { done, value } = await reader.read(); if (done) break; feed.push(value); } } catch { /* cut off: play what came */ }
+            feed.end();
+          })();
+          return feed;
+        }
         if (res.ok) return await res.blob();
       } catch {
         /* try again */
@@ -581,7 +601,7 @@ export default function Player({ book }: { book: Book }) {
   }, [book.id]);
 
   /** Play one fetched voice. `started` resolves when it is audible, `ended` when it is over (or stopped). */
-  const playVoice = useCallback((blob: Promise<Blob | null>, text: string) => {
+  const playVoice = useCallback((blob: Promise<Blob | PcmFeed | null>, text: string) => {
     let startRes!: () => void, endRes!: () => void;
     const started = new Promise<void>((r) => (startRes = r));
     const ended = new Promise<void>((r) => (endRes = r));
@@ -613,9 +633,23 @@ export default function Player({ book }: { book: Book }) {
     };
     stoppers.current.add(stop);
     void (async () => {
-      const b = await blob.catch(() => null);
+      let b = await blob.catch(() => null);
       await waitUnpaused();
       if (stopped) return;
+      if (b instanceof PcmFeed) {
+        const ctx = mixer.current;
+        if (ctx?.state === "running") {
+          // Played as it arrives; the same stall watch and overrun backstop as a whole take, in heard time.
+          const f = playFeed(ctx, b, volRef.current.voice, () => pausedRef.current, begin, stop);
+          const unwatchStall = watchPlayback({ get currentTime() { return f.heard(); } }, () => pausedRef.current, stop);
+          const longest = text.split(/\s+/).length / 1.1 + 8;
+          const overrun = setInterval(() => { if (f.heard() > longest) stop(); }, 500);
+          unwatch = () => { unwatchStall(); clearInterval(overrun); f.stop(); };
+          return;
+        }
+        b = await b.whole(); // the mixer closed meanwhile: wait for the whole take and play it as a file
+        if (stopped) return;
+      }
       if (b) {
         objectUrl = URL.createObjectURL(b);
         a = new Audio(objectUrl);
@@ -653,7 +687,7 @@ export default function Player({ book }: { book: Book }) {
   }, []);
 
   /** A whole reply, one speaker after another, each in their own voice. All voices are fetched at once. */
-  const speakAll = useCallback((segments: Segment[], character: string, given?: (Promise<Blob | null> | undefined)[]) => {
+  const speakAll = useCallback((segments: Segment[], character: string, given?: (Promise<Blob | PcmFeed | null> | undefined)[]) => {
     let startRes!: () => void, endRes!: () => void;
     const started = new Promise<void>((r) => (startRes = r));
     const ended = new Promise<void>((r) => (endRes = r));
@@ -883,7 +917,7 @@ export default function Player({ book }: { book: Book }) {
   };
 
   type Voiced = DialogueReply["voice"];
-  type Ask = { reply: DialogueReply; later?: Promise<Voiced | null> } | { error: "offline" | "server" | "timeout" };
+  type Ask = { reply: DialogueReply; later?: Promise<Voiced | PcmFeed | null> } | { error: "offline" | "server" | "timeout" };
   const askAI = useCallback(
     async (sid: string, mode: "talk" | "inner", playerLine: string | undefined, hist: Turn[], intent?: string, prefetch = false): Promise<Ask> => {
       const p = profileRef.current;
@@ -893,7 +927,7 @@ export default function Player({ book }: { book: Book }) {
         const res = await fetch("/api/dialogue", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p, ...(prefetch ? { prefetch: true } : {}) }),
+          body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p, ...(prefetch ? { prefetch: true } : mode === "talk" && canStream() ? { stream: true } : {}) }),
           signal: AbortSignal.timeout(45_000),
         });
         if (!res.ok || !res.body) return { error: "server" };
@@ -914,7 +948,25 @@ export default function Player({ book }: { book: Book }) {
         if (!first) return { error: "server" };
         const reply = JSON.parse(first) as DialogueReply;
         if (!reply.voicePending) return { reply };
-        const later = nextLine().then((l) => (l ? ((JSON.parse(l) as { voice: Voiced | null }).voice ?? null) : null)).catch(() => null);
+        // The voice follows either whole ({voice}) or as it is made ({pcm} pieces, then {pcmEnd}).
+        type Next = { voice?: Voiced | null; pcm?: string; pcmEnd?: boolean };
+        const later = nextLine().then((l): Voiced | PcmFeed | null => {
+          const n = l ? (JSON.parse(l) as Next) : null;
+          if (!n?.pcm) return n?.voice ?? null;
+          const feed = new PcmFeed();
+          feed.push(b64Bytes(n.pcm));
+          void (async () => {
+            try {
+              for (let m = await nextLine(); m; m = await nextLine()) {
+                const x = JSON.parse(m) as Next;
+                if (x.pcm) feed.push(b64Bytes(x.pcm));
+                if (x.pcmEnd) break;
+              }
+            } catch { /* cut off: play what came */ }
+            feed.end();
+          })();
+          return feed;
+        }).catch(() => null);
         return { reply, later };
       } catch (e) {
         if ((e as Error).name === "TimeoutError") return { error: "timeout" };
@@ -925,14 +977,14 @@ export default function Player({ book }: { book: Book }) {
   );
 
   /** Show a character's reply: their voice starts, and the words appear with it (one line per speaker). */
-  const deliver = async (text: string, character: string, token: number, before: Turn[] = [], extra: Turn[] = [], voiced?: DialogueReply["voice"], pre?: Promise<Blob | null>[], later?: Promise<Voiced | null>, mood?: string) => {
+  const deliver = async (text: string, character: string, token: number, before: Turn[] = [], extra: Turn[] = [], voiced?: DialogueReply["voice"], pre?: Promise<Blob | PcmFeed | null>[], later?: Promise<Voiced | PcmFeed | null>, mood?: string) => {
     const segs = splitSpeakers(text, book.scenes[sceneId]?.conversation?.speakerNames);
     // Voices already made on the server (with the reply) or fetched ahead (openings) play at once.
     // A voice still being made on the server plays when it lands; if it never comes, it is fetched as usual.
     const given = voiced && voiced.length === segs.length
       ? voiced.map((v) => (v.audio ? Promise.resolve(b64Blob(v.audio)) : undefined))
       : later
-        ? segs.map((s, i) => later.then((vs) => (vs && vs.length === segs.length && vs[i].audio ? b64Blob(vs[i].audio) : fetchVoice(s.text, character, s.speaker, mood))))
+        ? segs.map((s, i) => later.then((vs) => (vs instanceof PcmFeed ? (i === 0 ? vs : null) : vs && vs.length === segs.length && vs[i].audio ? b64Blob(vs[i].audio) : fetchVoice(s.text, character, s.speaker, mood, true))))
         : pre && pre.length === segs.length ? pre : undefined;
     const v = speakAll(segs, character, given);
     // Words that came ahead of their voice show at once: that is the point of sending them first.
@@ -982,7 +1034,7 @@ export default function Player({ book }: { book: Book }) {
     if (to) goTo(to);
   }
 
-  const openingVoice = useRef<{ scene: string; blobs: Promise<Blob | null>[] } | null>(null);
+  const openingVoice = useRef<{ scene: string; blobs: Promise<Blob | PcmFeed | null>[] } | null>(null);
   async function playScene(id: string, token: number) {
     const sc = book.scenes[id];
     // The opening line of the coming conversation is voiced while she watches, so it plays the instant the talk begins.
@@ -2032,7 +2084,9 @@ export default function Player({ book }: { book: Book }) {
             {inner && !busy && (
               <p className="thought" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>{inner}</p>
             )}
-            {busy && (
+            {/* "Thinking" only while her line waits for its answer: once the answer is on screen (its voice may still
+                be coming, or the scene is about to move on) there is nothing left to think about (owner, 2026-11-06). */}
+            {busy && history[history.length - 1]?.role !== "character" && (
               <p className="typing" aria-live="polite">
                 <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 {slow && <span className="slow">still coming, one moment…</span>}

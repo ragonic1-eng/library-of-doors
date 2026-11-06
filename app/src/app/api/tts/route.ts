@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { mockMode, models } from "@/lib/server/gateway";
-import { synthLine } from "@/lib/server/voice";
+import { streamLine, synthLine } from "@/lib/server/voice";
 import { cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { getBook, getCharacter } from "@/lib/story/load";
 
@@ -26,6 +26,32 @@ export async function POST(req: Request) {
   if (text.length > LIMITS.ttsText) return NextResponse.json({ error: "too long" }, { status: 400 });
   if (!getBook(bookId) || (character !== "dream" && !getCharacter(bookId, character))) return NextResponse.json({ error: "unknown voice" }, { status: 400 });
   if (mockMode) return NextResponse.json({ error: "tts offline" }, { status: 503 });
+  // A phone that can play a voice as it is made gets it in pieces (raw 24 kHz 16-bit sound), from the first piece on;
+  // when no sound comes at all, the checked take below answers as usual.
+  if (raw?.stream === true) {
+    const held: Buffer[] = [];
+    let send: ((pcm: Buffer) => void) | null = null;
+    let heard!: (any: boolean) => void;
+    const first = new Promise<boolean>((r) => (heard = r));
+    const take = streamLine(bookId, character, text, speaker, mood, (pcm) => {
+      if (send) return send(pcm);
+      held.push(pcm);
+      heard(true);
+    }, req.signal);
+    void take.then((t) => heard(!!t), () => heard(false));
+    if (await first) {
+      const body = new ReadableStream<Uint8Array>({
+        async start(ctrl) {
+          const put = (pcm: Buffer) => { try { ctrl.enqueue(new Uint8Array(pcm)); } catch { /* she moved on */ } };
+          held.splice(0).forEach(put);
+          send = put;
+          await take.catch(() => null);
+          try { ctrl.close(); } catch { /* she moved on */ }
+        },
+      });
+      return new Response(body, { headers: { "Content-Type": "audio/pcm;rate=24000", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+    }
+  }
   const audio = await synthLine(bookId, character, text, speaker, mood);
   if (!audio) return NextResponse.json({ error: "no faithful take" }, { status: 422 });
   const type = audio.subarray(0, 4).toString("latin1") === "RIFF" ? "audio/wav" : "audio/mpeg"; // WAV from the backup voice

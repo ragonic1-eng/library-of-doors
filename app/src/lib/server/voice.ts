@@ -2,7 +2,7 @@
 import { faithful } from "@/lib/server/faithful";
 import { flaw, measure, measurePcm } from "@/lib/server/mp3";
 import { getCharacter } from "@/lib/story/load";
-import { gatewayJson, gatewayNative, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayEvents, gatewayJson, gatewayNative, modelOrder, models, reportModel } from "@/lib/server/gateway";
 
 /** How each mood should colour the delivery. */
 const DELIVERY: Record<string, string> = {
@@ -73,7 +73,8 @@ async function geminiTake(script: string, voice: string, direction: string, time
  * checked against the script; the audio itself is measured for dead air. Up to five takes (one, then two at once,
  * then two more after a short pause); null when none is usable (the player then shows the line without a voice).
  */
-export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
+/** Who reads a line, how, and the exact words: the voice, the acting direction for this moment, the script. */
+function casting(bookId: string, character: string, text: string, speaker?: string, mood?: string) {
   const card = getCharacter(bookId, character);
   // A line the model forgot to label ("Mr Vandemar, she means to…") is the first speaker's, never the default woman's
   // voice (owner, 2026-10-25: Mr Croup spoke as a woman).
@@ -83,6 +84,21 @@ export async function synthLine(bookId: string, character: string, text: string,
   // Act the feeling of this moment, not just the character's usual voice.
   const direction = mood && DELIVERY[mood] ? `${base} In this line the feeling is: ${DELIVERY[mood]}. Let it show in pace, breath and pauses.` : base;
   const script = text.replace(/\b[A-Z]{3,}:\s*/g, "").trim();
+  return { voice, direction, script };
+}
+
+/** The reading request: a text-to-speech engine that never converses, for this direction and script. */
+const reading = (direction: string, script: string) => [
+  {
+    role: "system",
+    content: `You are a text-to-speech engine for a film. You never converse. You read the script line you are given aloud, exactly and only those words, in character, then stop. If the line is a question, you ASK it; you never answer it. Every word must be clearly audible at a steady speaking volume from the first word to the last: lower the pitch or slow down for effect, but never whisper, never fade out, and never leave a silence longer than a breath. Performance direction: ${direction}`,
+  },
+  { role: "user", content: `Script line (read it aloud verbatim, nothing before or after):
+<<<${script}>>>` },
+];
+
+export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
+  const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null; // "…" or a pause: nothing to say aloud
   type Reply = { choices: { finish_reason?: string; message: { audio?: { data?: string; transcript?: string } } }[] };
   // The main voice model first; if its gateway channel is down, the backup (same voices) at once, and the
@@ -102,14 +118,7 @@ export async function synthLine(bookId: string, character: string, text: string,
           modalities: ["text", "audio"],
           audio: { voice, format: "mp3" },
           temperature: 0.6,
-          messages: [
-            {
-              role: "system",
-              content: `You are a text-to-speech engine for a film. You never converse. You read the script line you are given aloud, exactly and only those words, in character, then stop. If the line is a question, you ASK it; you never answer it. Every word must be clearly audible at a steady speaking volume from the first word to the last: lower the pitch or slow down for effect, but never whisper, never fade out, and never leave a silence longer than a breath. Performance direction: ${direction}`,
-            },
-            { role: "user", content: `Script line (read it aloud verbatim, nothing before or after):
-<<<${script}>>>` },
-          ],
+          messages: reading(direction, script),
         },
         Math.min(25_000, left() - BACKUP_RESERVE_MS),
         );
@@ -163,6 +172,62 @@ export async function synthLine(bookId: string, character: string, text: string,
   // Every gpt-audio take failed or was refused: the other provider's voice, so the line is never silent.
   return left() > 4_000 ? geminiTake(script, voice, direction, Math.min(20_000, left())) : null;
 }
+
+export const STREAM_RATE = 24_000; // the voice model's streamed audio: 16-bit mono PCM at 24 kHz
+
+/**
+ * A line read aloud as it is made: the audio comes in pieces (onPcm), so she hears the first words about a second
+ * after the request instead of after the whole take, about three (owner, 2026-11-06: the words came, the voice
+ * lagged). Same voice, direction and script as synthLine. A streamed take is heard before it can be checked, so the
+ * transcript is checked at the end only to keep a bad take out of the saved replies (and the logs say so).
+ * Resolves with the whole take and whether it said the script, or null when no audio came at all (nothing was
+ * sent, so the caller can still make a checked take the usual way).
+ */
+export async function streamLine(bookId: string, character: string, text: string, speaker: string | undefined, mood: string | undefined, onPcm: (pcm: Buffer) => void, signal: AbortSignal): Promise<{ pcm: Buffer; faithful: boolean } | null> {
+  const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
+  if (!/[a-z0-9]/i.test(script)) return null;
+  type Chunk = { choices?: { delta?: { audio?: { data?: string; transcript?: string } } }[] };
+  for (const model of modelOrder(models.tts, models.ttsFallbacks)) {
+    if (signal.aborted) return null;
+    const pieces: Buffer[] = [];
+    let transcript = "";
+    // No first sound within a few seconds: give up on streaming (nothing has been sent); a checked take follows.
+    const ctrl = new AbortController();
+    const quiet = setTimeout(() => ctrl.abort(), 6_000);
+    const whole = setTimeout(() => ctrl.abort(), 30_000);
+    const stop = () => ctrl.abort();
+    signal.addEventListener("abort", stop);
+    try {
+      await gatewayEvents("/chat/completions", { model, modalities: ["text", "audio"], audio: { voice, format: "pcm16" }, temperature: 0.6, messages: reading(direction, script) }, ctrl.signal, (e) => {
+        const a = (e as Chunk).choices?.[0]?.delta?.audio;
+        if (a?.transcript) transcript += a.transcript;
+        if (!a?.data) return;
+        const b = Buffer.from(a.data, "base64");
+        if (!pieces.length) clearTimeout(quiet);
+        pieces.push(b);
+        onPcm(b);
+      });
+      reportModel(model, true);
+    } catch (e) {
+      if (!pieces.length && !signal.aborted) {
+        reportModel(model, false, e);
+        console.error(`tts: stream failed on ${model}:`, (e as Error).message.slice(0, 120));
+      } else if (pieces.length) console.error(`tts: stream broke off on ${model}:`, (e as Error).message.slice(0, 120));
+    } finally {
+      clearTimeout(quiet);
+      clearTimeout(whole);
+      signal.removeEventListener("abort", stop);
+    }
+    if (!pieces.length) continue;
+    const ok = faithful(script, transcript);
+    if (!ok) console.error(`tts: off-script streamed take for "${script.slice(0, 40)}": "${transcript.slice(0, 80)}"`);
+    return { pcm: Buffer.concat(pieces), faithful: ok };
+  }
+  return null;
+}
+
+/** A streamed take as a WAV file (the saved replies keep whole takes). */
+export const streamedWav = (pcm: Buffer) => wav(pcm, STREAM_RATE);
 
 /** "MAIDEN: Hello. CRONE: Hush." -> parts per labelled speaker, when the character has speakers. */
 export function splitParts(text: string, labelled: boolean): { speaker?: string; text: string }[] {

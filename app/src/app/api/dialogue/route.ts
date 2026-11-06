@@ -2,7 +2,7 @@ import { after, NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { replyKey, savedReply, saveReply } from "@/lib/server/replyCache";
 import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
-import { splitParts, synthLine } from "@/lib/server/voice";
+import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voice";
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, relationOf } from "@/lib/state/profile";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
@@ -20,6 +20,7 @@ interface Body {
   playerLine?: string;
   intent?: string; // set when she tapped a suggested line: that exit is her decision
   prefetch: boolean; // a reply written ahead for one of the three offers while she reads: words only, no voice
+  stream: boolean; // her phone can play a voice as it is made (it then comes in pieces, right behind the words)
   profile: Profile;
 }
 
@@ -129,6 +130,7 @@ export async function POST(req: Request) {
     playerLine: cleanString(raw.playerLine, LIMITS.line),
     intent: cleanString(raw.intent, 40),
     prefetch: raw.prefetch === true && raw.mode !== "inner",
+    stream: raw.stream === true,
     profile: cleanProfile(raw.profile),
   };
   const book = getBook(body.bookId);
@@ -176,14 +178,29 @@ export async function POST(req: Request) {
     const T0 = Date.now(); const marks: string[] = [];
     let earlyLine: string | null = null;
     let voice: Promise<{ speaker?: string; audio: string | null }[]> | null = null;
+    // A one-voice line on a phone that can play it as it comes: the voice streams (pieces wait here until the words
+    // have gone out, then follow straight behind them).
+    type Streamed = { held: Buffer[]; heard: boolean; send: ((pcm: Buffer) => void) | null; take: Promise<{ pcm: Buffer; faithful: boolean } | null>; stop: AbortController };
+    let streamed = null as Streamed | null;
+    let feel: string | undefined;
     const watch = (soFar: string) => {
-      if (voice || body.mode !== "talk" || body.prefetch) return; // a pre-written reply is voiced only if she taps it
+      if (voice || streamed || body.mode !== "talk" || body.prefetch) return; // a pre-written reply is voiced only if she taps it
       const m = soFar.match(/"dialogue"\s*:\s*"((?:[^"\\]|\\.)*)"/);
       if (!m) return;
       try { earlyLine = spokenOnly(JSON.parse(`"${m[1]}"`) as string); } catch { return; }
-      const feel = soFar.match(/"mood"\s*:\s*"([a-z]+)"/)?.[1];
+      feel = soFar.match(/"mood"\s*:\s*"([a-z]+)"/)?.[1];
       const line = earlyLine; marks.push(`line@${Date.now() - T0}`);
-      voice = Promise.all(splitParts(line, !!card.speakers).map(async (p) => {
+      const parts = splitParts(line, !!card.speakers);
+      if (body.stream && parts.length === 1) {
+        const st: Streamed = { held: [], heard: false, send: null, take: Promise.resolve(null), stop: new AbortController() };
+        st.take = streamLine(book.id, charKey, parts[0].text, parts[0].speaker, feel, (pcm) => {
+          if (!st.heard) { st.heard = true; marks.push(`sound@${Date.now() - T0}`); }
+          if (st.send) st.send(pcm); else st.held.push(pcm);
+        }, st.stop.signal);
+        streamed = st;
+        return;
+      }
+      voice = Promise.all(parts.map(async (p) => {
         const audio = await synthLine(book.id, charKey, p.text, p.speaker, feel); marks.push(`voice@${Date.now() - T0}`);
         return { speaker: p.speaker, audio: audio ? audio.toString("base64") : null };
       }));
@@ -221,6 +238,10 @@ export async function POST(req: Request) {
     parsed.dialogue = spokenOnly(parsed.dialogue);
     if (actions.length && !parsed.narration) parsed.narration = actions.join(" ");
     const pending = voice && earlyLine === parsed.dialogue ? (voice as Promise<{ speaker?: string; audio: string | null }[]>) : null;
+    // A stream started for words that changed afterwards is stopped: its line is not the one she will read.
+    const flowing = streamed as Streamed | null;
+    const live = flowing && earlyLine === parsed.dialogue ? flowing : null;
+    if (flowing && !live) flowing.stop.abort();
     // Never trust the model's ids: keep only exits and consequences that exist and are allowed right now.
     if (parsed.decision && !Object.hasOwn(exits, parsed.decision)) parsed.decision = null;
     if (intent) parsed.decision = intent;
@@ -240,7 +261,7 @@ export async function POST(req: Request) {
     // Her next lines are offered only while the scene is still open, and never repeat an authored exit or question.
     parsed.offers = keepOffers(parsed.offers, [...Object.values(exits), ...(scene.conversation?.suggestions ?? [])], body.mode === "talk" && !parsed.decision);
     if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0, offers: [] });
-    if (!pending) {
+    if (!pending && !live) {
       console.log(`dialogue timing${body.prefetch ? " (pre-written)" : ""}: ${marks.join(" ")} sent@${Date.now() - T0}`);
       if (key) after(() => saveReply(book.id, key, parsed, !!card.speakers));
       return NextResponse.json(parsed);
@@ -256,9 +277,28 @@ export async function POST(req: Request) {
         ctrl.enqueue(enc.encode(JSON.stringify({ ...parsed, voicePending: true }) + "\n"));
         marks.push(`words@${Date.now() - T0}`);
         const wait = Math.max(3_000, Math.min(20_000, BUDGET_MS - (Date.now() - T0)));
-        const v = await Promise.race([pending, new Promise<null>((r) => setTimeout(() => r(null), wait))]).catch(() => null);
-        if (v) parsed.voice = v;
-        try { ctrl.enqueue(enc.encode(JSON.stringify({ voice: v ?? null }) + "\n")); ctrl.close(); } catch { /* she moved on */ }
+        const put = (o: unknown) => { try { ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch { /* she moved on */ } };
+        if (live) {
+          // The voice as it is made: each piece of 24 kHz 16-bit sound on its own line, then the end.
+          const send = (pcm: Buffer) => put({ pcm: pcm.toString("base64") });
+          live.held.splice(0).forEach(send);
+          live.send = send;
+          const take = await live.take.catch(() => null);
+          if (take) {
+            put({ pcmEnd: true });
+            if (take.faithful) parsed.voice = [{ audio: streamedWav(take.pcm).toString("base64") }];
+          } else {
+            // No sound came at all: a checked take, made the usual way, as one piece.
+            const audio = await synthLine(book.id, charKey, parsed.dialogue, undefined, feel).catch(() => null);
+            if (audio) parsed.voice = [{ audio: audio.toString("base64") }];
+            put({ voice: parsed.voice ?? null });
+          }
+        } else {
+          const v = await Promise.race([pending!, new Promise<null>((r) => setTimeout(() => r(null), wait))]).catch(() => null);
+          if (v) parsed.voice = v;
+          put({ voice: v ?? null });
+        }
+        try { ctrl.close(); } catch { /* she moved on */ }
         console.log(`dialogue timing: ${marks.join(" ")} sent@${Date.now() - T0}`);
         finished();
       },
