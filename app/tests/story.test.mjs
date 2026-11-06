@@ -9,7 +9,7 @@ const choice = (sid, cid) => book.scenes[sid].choices.find((c) => c.id === cid);
 test('friends made earlier unlock holding the gates at the siege, and only with four of them', () => {
   const defend = choice('7.3', '7.3.DEFEND');
   let p = newProfile();
-  const allies = [['2.4', '2.4.A'], ['3.0', '3.0.GREEN'], ['4.2', '4.2.D'], ['5.2c', '5.2c.LET'], ['5.3c', '5.3c.FRIEND'], ['6.0', '6.0.ACCEPT'], ['6.2', '6.2.WAIT']];
+  const allies = [['2.4', '2.4.A'], ['3.0', '3.0.GREEN'], ['4.2', '4.2.D'], ['5.2b', '5.2b.WAIT'], ['5.3c', '5.3c.FRIEND'], ['6.0', '6.0.ACCEPT'], ['6.2', '6.2.WAIT']];
   for (const [i, [sid, cid]] of allies.entries()) {
     assert.equal(meets(p, 'sandman', defend.requires), i >= 4, `after ${i} allies`);
     const c = choice(sid, cid);
@@ -22,7 +22,7 @@ test('friends made earlier unlock holding the gates at the siege, and only with 
 
 test('every ally who can come to the siege has a line there, and the defended Dreaming changes the endings', () => {
   const siege = JSON.stringify(book.scenes['7.3'].beats);
-  for (const f of ['CONSTANTINE_ALLY', 'GREEN_FRIEND', 'FAERIE_FRIEND', 'ROSE_SPARED', 'HOB_FRIEND', 'DELIRIUM_LOVED', 'DELIRIUM_FORGAVE', 'THANKED_THREE', 'RUDE_TO_THREE']) assert.ok(siege.includes(`"${f}"`), f);
+  for (const f of ['CONSTANTINE_ALLY', 'GREEN_FRIEND', 'FAERIE_FRIEND', 'ROSE_WAITED', 'HOB_FRIEND', 'DELIRIUM_LOVED', 'DELIRIUM_FORGAVE', 'THANKED_THREE', 'RUDE_TO_THREE']) assert.ok(siege.includes(`"${f}"`), f);
   for (const sid of ['7.5', 'end-A', 'end-B']) assert.ok(JSON.stringify(book.scenes[sid]).includes('DREAMING_DEFENDED'), sid);
 });
 

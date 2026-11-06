@@ -6,6 +6,7 @@
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -109,7 +110,18 @@ for (const dir of readdirSync(BOOKS)) {
       if (b.haptic && !["jolt", "heartbeat", "shiver", "tap"].includes(b.haptic)) err(`${book.id} ${sid}: unknown haptic "${b.haptic}"`);
     }
   }
-  // A talk against the clock names one of its own choices as the way out when time runs out (the Oldest Game).
+  // Sense reads (owner, 2026-11-06: "it kept having gaps"): on this PC, every Sandman chapter's on-screen text must match
+// the fingerprint recorded when it was last read for sense (production/sense-read.md), so a changed chapter cannot go
+// live unread. Vercel has no audit files; the gate runs where the media is, like the likeness gate.
+if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))) {
+  execFileSync(process.execPath, [join(APP, "scripts", "player-view.mjs"), "sandman"], { stdio: "ignore" });
+  const now = JSON.parse(readFileSync(join(ROOT_DIR, "audit", "sandman-chapters.json"), "utf8"));
+  const f = join(ROOT_DIR, "audit", "sense-sandman.json");
+  const read = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).chapters ?? {} : {};
+  const unread = Object.entries(now).filter(([ch, c]) => read[ch]?.hash !== c.hash);
+  for (const [ch, c] of unread) err(`sandman ${ch} (${c.title}): its on-screen text changed since its sense read: read it from audit/sandman-player-view.txt (production/sense-read.md), fix what does not make sense, then record it in audit/sense-sandman.json`);
+}
+// A talk against the clock names one of its own choices as the way out when time runs out (the Oldest Game).
   for (const [sid, sc] of Object.entries(S)) {
     const to = sc.conversation?.timeout;
     if (!to) continue;

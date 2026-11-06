@@ -20,11 +20,11 @@ const order = Object.keys(S); // the player's order, as Player.tsx uses it
 // Where each flag comes from, said the way a player would remember it.
 const origin = new Map();
 for (const sc of Object.values(S)) {
-  for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !origin.has(f)) origin.set(f, `you chose "${c.text}" (${sc.title})`);
+  for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v) origin.set(f, [origin.get(f), `you chose "${c.text}" (${sc.title})`].filter(Boolean).join(" or "));
   for (const [tag, c] of Object.entries(sc.conversation?.consequences ?? {})) {
     const said = `in the talk in ${sc.title}, ${c.when.replace(/^She /, "Aurie ").replace(/^Aurie /, "Aurie ")}`;
     if (!origin.has(`C_${tag}`)) origin.set(`C_${tag}`, said);
-    for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !origin.has(f)) origin.set(f, said);
+    for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v) origin.set(f, [origin.get(f), said].filter(Boolean).join(" or "));
   }
 }
 const plain = (f) => (f.includes(":") ? `(from an earlier book) ${f}` : origin.get(f) ?? `(${f}: set nowhere in this book)`);
@@ -58,7 +58,7 @@ for (const sid of order) {
   if (s.episodeTitle && sid !== chapter) { flush(); chapter = sid; }
   const block = [];
   block.push(`\n=== ${s.episodeTitle ? `${s.episodeTitle} :: ` : ""}${s.title}${s.type === "end" ? (s.retryFrom ? `  (dead end: goes back to "${S[s.retryFrom]?.title}")` : "  (end of a part)") : ""}`);
-  if (s.branch) block.push(`  [this scene is skipped to "${S[s.branch[0].next]?.title}" ${req(s.branch[0].requires)}]`);
+  for (const x of s.branch ?? []) block.push(`  [this scene is skipped to "${S[x.next]?.title}" ${req(x.requires)}]`);
   block.push(...beatLines(s.beats ?? [], "  "));
   if (s.conversation) {
     const c = s.conversation;
@@ -68,7 +68,8 @@ for (const sid of order) {
   }
   for (const ch of s.choices ?? []) {
     const r = req(ch.requires);
-    block.push(`  > ${s.conversation ? "the talk can end with" : "CHOICE"}: "${ch.text}"${r ? `   <${r}>` : ""}  -> next: ${S[ch.next]?.title ?? ch.next}`);
+    const alt = (ch.branch ?? []).map((x) => ` (instead: ${S[x.next]?.title ?? x.next}, ${req(x.requires)})`).join("");
+    block.push(`  > ${s.conversation ? "the talk can end with" : "CHOICE"}: "${ch.text}"${r ? `   <${r}>` : ""}  -> next: ${S[ch.next]?.title ?? ch.next}${alt}`);
     block.push(...beatLines(ch.aftermath ?? [], "      "));
     if (ch.remembered) block.push(`      [shown: ${ch.remembered}]`);
   }

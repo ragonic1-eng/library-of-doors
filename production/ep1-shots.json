@@ -3882,6 +3882,17 @@
         "prompt": "Edit the first reference picture and keep its room, its bed, its light and its camera exactly: Rachel, the sick woman on the bed, has arched up off the pillow, mouth open in a scream, and a torrent of glittering sand is tearing out of her mouth and nose into the air above the bed in a twisting spiral, scattering light across the walls. No one else in the frame."
       },
       "motion": "Static camera. The sand tears out of her in a widening glittering spiral that fills the upper half of the room; her body arches and shakes; the bedside lamp gutters; the glitter thickens until it whites out the frame, then the picture falls to black with a few grains drifting last."
+    },
+    {
+      "id": "still-alex-nursery",
+      "still": true,
+      "why": "Sense read 2026-11-06: Alex was born in 1916, so the night Burgess learns his prisoner is Dream the child upstairs is a baby, not a boy on the stairs.",
+      "keyframe": {
+        "refs": [
+          "characters/burgess/sheet.png"
+        ],
+        "prompt": "Night, 1916, an English country-house nursery lit by a single candle: Roderick Burgess from his character sheet, a heavy bearded magician in a dark velvet smoking jacket, stands very still over a wooden baby's cot, his face pale and shaken, staring down at the crying infant inside, one hand gripping the rail. Faded floral wallpaper, a rocking horse in the shadows, a covered mirror on the wall behind him draped with a black cloth. Medium shot at eye level from the doorway, Burgess left of centre, the cot in the foreground right. Hushed, uneasy, period-accurate."
+      }
     }
   ],
   "react": {

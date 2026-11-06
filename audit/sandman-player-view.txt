@@ -6,12 +6,12 @@
   -> next: The Queen of Dreams
 
 === The Queen of Dreams
-  This is the Dreaming, where every dream begins. Aurie is its queen.
+  This is the Dreaming, where every dream begins. Aurie is its queen: Dream, one of the Endless, a family older than the gods.
   Her librarian, Lucienne, reads her the day's report. A nightmare has tried to slip out into the waking world.
-  It is not slipping out. It is coming for her.
+  It is not slipping out. It is coming for her, as if something far away has already loosened her hold.
   [she must hold "Close your hand." within 4 s, or the story goes to "Too slow"]
   Aurie closes her hand, and the nightmare is unmade.
-  Then, far away in the waking world, a man reads her name from a stolen book.
+  Then, far away in the waking world, a man begins a spell meant to catch Death herself.
   A circle of chalk reaches up through her floor, and pulls her down.
   -> next: The ritual at Fawney Rig
 
@@ -26,7 +26,8 @@
   But Death has a sister. Tonight his spell caught the wrong one.
   Aurie wakes inside a sphere of glass, ringed by a circle she cannot cross.
   His men carry off her three treasures: her helm, her pouch of sand, and her ruby.
-  Without them, she is only a prisoner.
+  Her helm is her crown, and her rule over nightmares. Her sand carries sleep. Her ruby holds every dream she has poured into it.
+  The brothers of his magical order lock them away upstairs. Without them, she is only a prisoner.
   -> next: Burgess's bargain
 
 === Burgess's bargain
@@ -48,8 +49,8 @@
 
 === The Magus Afraid
   Burgess climbs the cellar stairs very slowly, and locks the door behind him, twice.
-  Upstairs, his small son Alex is sitting on the top step in his pyjamas. He has heard everything.
-  Burgess sends him to bed. Then he takes down every mirror in the house.
+  Upstairs, his baby son Alex wakes in the nursery, and screams, and will not stop.
+  Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a lord of dreams can walk through them.
   If he cannot have Death, he will have dreams instead. He will beg you for them for the rest of his life.
   -> next: The world without dreams
 
@@ -57,42 +58,43 @@
   [on screen: "The years that followed"]
   Season after season, Aurie sits in the glass and does not move. Only her eyes follow the years.
   Upstairs, Burgess never speaks his son's name again.   <only if in the talk in Burgess's bargain, Aurie speaks of his dead son Randall, by name or as his son, in a way that wounds or exposes him.>
-  Every night he comes down to beg you for dreams. You give him none.   <only if you chose "You fool. I am not Death. I am Dream, her sister." (Burgess's bargain)>
+  Every night he comes down to beg you for dreams. You give him none.   <only if you chose "You fool. I am not Death. I am Dream, her sister." (Burgess's bargain) or in the talk in Burgess's bargain, Aurie tells him plainly that she is Dream of the Endless, not Death.>
   Once, early on, you pitied him. He never forgave you for it.   <only if in the talk in Burgess's bargain, Aurie shows him real pity or understanding for his grief.>
   Without its queen, the Dreaming begins to fall apart. Her palace crumbles into sand.
   In the waking world, sleep goes wrong. Some people can never sleep again.
   Others fall asleep, and cannot wake. The doctors call it the sleeping sickness.
-  One of them is a girl in Kent named Unity Kincaid. Hers is the only dream Aurie can still reach.
+  One of them is a girl in Kent named Unity Kincaid. Hers is the only dream Aurie can still reach: her sleep never closes, like a door left open, and Aurie, alone in the glass, reaches for company.
   Aurie reaches into the girl's sleep, and finds her waiting in a dream of the sea.
   [TALK with Unity: she types anything she likes, or picks a suggestion]
     Unity opens: "Is somebody there? I can't wake up. It's ever so quiet here... and something keeps visiting me that isn't you. It smells of roses."
   > the talk can end with: "I will come back for you, Unity. I promise."  -> next: The Boy on the Stairs
-      Unity will carry your promise through sixty years of sleep.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams)>
-      She sleeps on, inside the seaside dream you gave her.   <only if you chose "Here. A dream of the sea, to keep until you wake." (The world without dreams)>
+      Unity will carry your promise through seventy years of sleep.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.>
+      She sleeps on, inside the summer you gave her.   <only if you chose "Here. A summer by this sea, with someone to play with, until you wake." (The world without dreams) or in the talk in The world without dreams, Aurie gives her a good dream to live in during the long sleep.>
       Her dream stays grey for a long, long time.   <only if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
       And you cannot forget that smell of roses. Someone else was in that dream.   <only if in the talk in The world without dreams, Aurie asks about the other visitor, or searches the dream for who else is there.>
-      You let go of the girl. The glass closes around you again.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams); not if you chose "Here. A dream of the sea, to keep until you wake." (The world without dreams); not if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
+      You let go of the girl. The glass closes around you again.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.; not if you chose "Here. A summer by this sea, with someone to play with, until you wake." (The world without dreams) or in the talk in The world without dreams, Aurie gives her a good dream to live in during the long sleep.; not if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
       [shown: Unity will remember that.]
-  > the talk can end with: "Here. A dream of the sea, to keep until you wake."  -> next: The Boy on the Stairs
-      Unity will carry your promise through sixty years of sleep.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams)>
-      She sleeps on, inside the seaside dream you gave her.   <only if you chose "Here. A dream of the sea, to keep until you wake." (The world without dreams)>
+  > the talk can end with: "Here. A summer by this sea, with someone to play with, until you wake."  -> next: The Boy on the Stairs
+      Unity will carry your promise through seventy years of sleep.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.>
+      She sleeps on, inside the summer you gave her.   <only if you chose "Here. A summer by this sea, with someone to play with, until you wake." (The world without dreams) or in the talk in The world without dreams, Aurie gives her a good dream to live in during the long sleep.>
       Her dream stays grey for a long, long time.   <only if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
       And you cannot forget that smell of roses. Someone else was in that dream.   <only if in the talk in The world without dreams, Aurie asks about the other visitor, or searches the dream for who else is there.>
-      You let go of the girl. The glass closes around you again.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams); not if you chose "Here. A dream of the sea, to keep until you wake." (The world without dreams); not if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
+      You let go of the girl. The glass closes around you again.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.; not if you chose "Here. A summer by this sea, with someone to play with, until you wake." (The world without dreams) or in the talk in The world without dreams, Aurie gives her a good dream to live in during the long sleep.; not if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
   > the talk can end with: "Say nothing more, and leave her dream."  -> next: The Boy on the Stairs
-      Unity will carry your promise through sixty years of sleep.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams)>
-      She sleeps on, inside the seaside dream you gave her.   <only if you chose "Here. A dream of the sea, to keep until you wake." (The world without dreams)>
+      Unity will carry your promise through seventy years of sleep.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.>
+      She sleeps on, inside the summer you gave her.   <only if you chose "Here. A summer by this sea, with someone to play with, until you wake." (The world without dreams) or in the talk in The world without dreams, Aurie gives her a good dream to live in during the long sleep.>
       Her dream stays grey for a long, long time.   <only if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
       And you cannot forget that smell of roses. Someone else was in that dream.   <only if in the talk in The world without dreams, Aurie asks about the other visitor, or searches the dream for who else is there.>
-      You let go of the girl. The glass closes around you again.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams); not if you chose "Here. A dream of the sea, to keep until you wake." (The world without dreams); not if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
+      You let go of the girl. The glass closes around you again.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.; not if you chose "Here. A summer by this sea, with someone to play with, until you wake." (The world without dreams) or in the talk in The world without dreams, Aurie gives her a good dream to live in during the long sleep.; not if in the talk in The world without dreams, Aurie tries to use the girl as a way out, or commands her coldly.>
 
 === The Boy on the Stairs
   [on screen: "1924"]
-  Eight years into your captivity, a small boy comes down the cellar stairs in the middle of the night.
+  Eight years into your captivity, a small boy comes down the cellar stairs in the middle of the night. He has found where his father hides the key.
   It is Alex, Burgess's son. He was born the year you were caught. He has come to look at the thing his father keeps.
   He does not run. He sits down in front of the glass, and looks at you for a very long time.
   Near dawn, he falls asleep against the glass. His breath fogs it.
   A sleeping mind is a door, and you are the queen of dreams. Even from in here, you can reach a child's.
+  But a child's dream is too small a door for the Queen of Dreams to walk out through. She can visit. She cannot leave.
   [TALK with Alex: she types anything she likes, or picks a suggestion]
     Alex opens: "You're the lady in the glass. Are you an angel? Father says you're a devil, but devils don't look sad."
   > the talk can end with: "(Give him a good dream.)"  -> next: The Unlocked Door
@@ -105,11 +107,12 @@
 
 === The Unlocked Door
   [on screen: "Fawney Rig · 1988"]
-  Sixty-two years from now, an old man will kneel at your circle with a kitchen knife. This is how it begins.
+  A glimpse of what may come, sixty-two years from now: an old man at your circle with a kitchen knife. If it comes, this is how it begins.
   [on screen: "1926"]
-  Ethel Cripps is leaving Roderick Burgess, and she means to take everything he values.
+  Ethel Cripps, Burgess's mistress, is leaving him, and she means to take everything he values.
   She cannot get the cellar key. But Alex can. He is ten now, and for two years you have given him the only kind dreams in that cold house.
   Ethel is kind to him too. So when she asks, he leaves the cellar door unlocked, and goes back to bed, and does not sleep.
+  He does not know what she will take. She told him she only wanted to say goodbye to the lady in the glass.
   In the morning, Ethel is gone. So are your helm, your sand and your ruby.
   Roderick Burgess tears the house apart looking for the traitor.
   On the cellar key, in the dust, there is one small fingerprint.
@@ -122,7 +125,7 @@
   > CHOICE: "(Send Burgess a nightmare so terrible he forgets the key.)"  -> next: Alex Burgess
       Burgess wakes at three in the morning, shrieking, and never speaks of the key again. He does not know why he cannot look at his son.
       [shown: Alex will remember that.]
-  > CHOICE: "(Do nothing. You cannot afford to be seen.)"  -> next: Alex Burgess
+  > CHOICE: "(Do nothing. If he learns you can reach his house, he will double the wards again.)"  -> next: Alex Burgess
       You do nothing. Upstairs, a belt comes down, again and again. Alex never cries out. He never tells.
 
 === Chapter 3 · The Son :: Alex Burgess
@@ -152,33 +155,34 @@
 
 === The Order
   [on screen: "Fawney Rig · 1970s"]
-  The last old men of his father's Order come to the house in their black robes. They want the prisoner. They want what Roderick never got.
+  The last old men of his father's Order come to the house in their black robes. They come down to the cellar to look at the prisoner. They want what Roderick never got.
   They sneer at Alex, the soft son, and at the man he lives with. One of them says the word out loud.
   Alex stands up. For the first time in his life, he is not afraid of a room full of his father's friends.
   > CHOICE: "(Show the old men their own deaths.)"  -> next: Alex Burgess
       Every one of them sees the same thing in the glass: the way he will die. They leave before the tea is cold.
   > CHOICE: "(Let him do this himself. It is his house.)"  -> next: Alex Burgess
       This is my house, Alex says. The Order is finished. Get out. And they go.
-      His father's followers are long gone. Now you know why.
+      They never come back. The Order is finished.
       [shown: Alex will remember that.]
 
 === Alex Burgess
   [on screen: "Fawney Rig · 1970s"]
   Alex is grey now. He was born the year you were caught, and he has grown old listening to you not speak.
-  His father's followers are long gone. Only Alex and Paul still come down the cellar stairs.
-  Alex remembers the night his father came up from the cellar white as chalk, and took down every mirror in the house.   <only if you chose "You fool. I am not Death. I am Dream, her sister." (Burgess's bargain)>
+  His father's Order is finished. Only Alex and Paul McGuire, the guard who came in the war and stayed for Alex's sake, still come down the cellar stairs.
+  Roderick Burgess was a cruel father. Alex has never once spoken of it.
+  Alex grew up on the story of the night his father came up from the cellar white as chalk, and took down every mirror in the house.   <only if you chose "You fool. I am not Death. I am Dream, her sister." (Burgess's bargain) or in the talk in Burgess's bargain, Aurie tells him plainly that she is Dream of the Endless, not Death.>
   He has never once been cruel to you. Tonight, for the first time, he has come down to talk.   <not if you chose "(Give him a good dream.)" (The Boy on the Stairs)>
   Tonight he comes down again, as he has since he was eight. But tonight he has something to ask you.   <only if you chose "(Give him a good dream.)" (The Boy on the Stairs)>
   Behind him, Paul, the man who loves him, pretends not to listen.
   [TALK with Alex: she types anything she likes, or picks a suggestion]
     Alex opens: "I know you can hear me. I have always known. If I let you go... will you hurt me?"
-  > the talk can end with: "Show him the boy his father hurt, so he knows I see him."  -> next: Escape
+  > the talk can end with: "Show him the boy his father hurt, so he knows I see him."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
       He weeps for the little boy his father hurt. No one has ever seen that boy but you.
-  > the talk can end with: "Give him nothing. Look straight through him."  -> next: Escape
+  > the talk can end with: "Give him nothing. Look straight through him."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
       Nothing comes from the glass. He goes upstairs, and does not come down again for years.
-  > the talk can end with: "Show him his own death."  -> next: Escape
+  > the talk can end with: "Show him his own death."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
       He sees himself old and broken, in a wheelchair. He runs from the cellar, screaming.
-  > the talk can end with: "Free me, Alex, and I swear you will come to no harm."  -> next: Escape
+  > the talk can end with: "Free me, Alex, and I swear you will come to no harm."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
       He almost does it. Then he loses his nerve, and walks away.
       But he writes your promise down, and keeps it in his breast pocket for the rest of his life.
 
@@ -202,14 +206,15 @@
 
 === Chapter 4 · Breath on Glass :: Escape
   [on screen: "1988"]
-  Seventy-two years in the glass. Alex is an old man now.
+  Seventy-two years in the glass. Alex is an old man now, and cannot walk. A young guard keeps watch on the cellar at night.
   Since the vision of his death, he has not come down to the cellar once.   <only if you chose "Show him his own death." (Alex Burgess)>
   Tonight, the young guard falls asleep against the glass. His breath fogs it.
-  A sleeping mind is a door. And Aurie is the queen of dreams.
+  A sleeping mind is a door, and a grown man's dream is wide enough to walk through. After seventy years, the wards have worn thin.
   [she must swipe "Step through the glass." within 5 s, or the story goes to "Another year"]
   She steps through his dream, and out of the glass. The circle crumbles to dust.
   Alex hears the glass break. Paul wheels him down, and there she is.
-  In his breast pocket is a folded paper with your promise on it.   <only if you chose "Free me, Alex, and I swear you will come to no harm." (Alex Burgess)>
+  In his breast pocket is a folded paper with your promise on it.   <only if you chose "Free me, Alex, and I swear you will come to no harm." (Alex Burgess) or in the talk in Alex Burgess, Aurie promises he will be safe from her, or that she will not harm him if he frees her.>
+  Whatever he once was to her, he is the son of the man who caged her, and he kept her seventy years.
   [TALK with Alex: she types anything she likes, or picks a suggestion]
     Alex opens: "Please. Please, I never... it was my father, it was all my father. I kept you safe down here. I kept them from hurting you. What... what are you going to do to me?"
   > the talk can end with: "Wake, Alex. Wake forever, each time into something worse."  -> next: Paul
@@ -225,7 +230,7 @@
   [TALK with Paul: she types anything she likes, or picks a suggestion]
     Paul opens: "Please. Please, my lady. He was a frightened boy in a cold house. He never hurt you. Take it off him. Put it on me, if somebody has to pay."
   > the talk can end with: "Enough. I lift it."  -> next: The library between
-      Aurie opens her hand. Alex falls into the first real sleep he has had in seventy years.
+      Aurie opens her hand. Alex falls into the first real sleep he has had since he was a boy.
       Paul holds him, and weeps, and does not let go.
   > the talk can end with: "No. He keeps it."  -> next: The library between
       Aurie walks out into the dawn.
@@ -241,6 +246,7 @@
   She kneels in what is left of her throne room, and lets the grey sand run through her fingers.
   Most of the Dreaming is gone. Only the library still stands.
   On its far wall are three doors she has never seen before.
+  She leaves them shut. Not yet.
   And you have a name to start your search: Ethel Cripps.   <only if in the talk in Escape, Aurie asks where her helm, pouch and ruby went, and he tells her about Ethel Cripps.>
   [TALK with Lucienne: she types anything she likes, or picks a suggestion]
     Lucienne opens: "My lady. Seventy-two years. We thought... forgive me. We thought you were dead. The realm is not as you left it."
@@ -252,6 +258,7 @@
 === End of the first night  (end of a part)
   You are home. But you are not whole.
   Your helm, your sand and your ruby are out there, scattered across the waking world.
+  Ethel Cripps is long dead, and whatever she took has scattered.
   Lucienne knows where to begin: with three women who know where every lost thing goes.
   End of Part One.
   -> next: The Three Who Are One
@@ -266,21 +273,21 @@
     The Three opens: "MAIDEN: Look who's come home at last! MOTHER: Thin as a rake, poor love. CRONE: Three questions, dearie. Ask them nicely, and ask them well."
   > the talk can end with: "Thank you, sisters. I owe you three kindnesses."  -> next: The Sand
       Three answers, in three places.
-      The sand is in London. The helm is in Hell. The ruby is with Ethel Cripps's son.
-      And one answer she did not want.   <only if in the talk in The Three Who Are One, Aurie asks what will become of her, or about her own future or death.>
+      Ethel sold the sand in London, to a woman named Johanna Constantine. She traded the helm to a demon of Hell for her own safety. The ruby went to her son, John Dee, who is mad, and locked away.
+      And one answer she did not want: even the Endless end.   <only if in the talk in The Three Who Are One, Aurie asks what will become of her, or about her own future or death.>
       Hell and a madman can wait. Someone in London is dying of her sand.
       She will start with the sand.
       [shown: The Three will remember that.]
   > the talk can end with: "Then I'll begin with the sand."  -> next: The Sand
       Three answers, in three places.
-      The sand is in London. The helm is in Hell. The ruby is with Ethel Cripps's son.
-      And one answer she did not want.   <only if in the talk in The Three Who Are One, Aurie asks what will become of her, or about her own future or death.>
+      Ethel sold the sand in London, to a woman named Johanna Constantine. She traded the helm to a demon of Hell for her own safety. The ruby went to her son, John Dee, who is mad, and locked away.
+      And one answer she did not want: even the Endless end.   <only if in the talk in The Three Who Are One, Aurie asks what will become of her, or about her own future or death.>
       Hell and a madman can wait. Someone in London is dying of her sand.
       She will start with the sand.
   > the talk can end with: "I have what I came for. Goodbye."  -> next: The Sand
       Three answers, in three places.
-      The sand is in London. The helm is in Hell. The ruby is with Ethel Cripps's son.
-      And one answer she did not want.   <only if in the talk in The Three Who Are One, Aurie asks what will become of her, or about her own future or death.>
+      Ethel sold the sand in London, to a woman named Johanna Constantine. She traded the helm to a demon of Hell for her own safety. The ruby went to her son, John Dee, who is mad, and locked away.
+      And one answer she did not want: even the Endless end.   <only if in the talk in The Three Who Are One, Aurie asks what will become of her, or about her own future or death.>
       Hell and a madman can wait. Someone in London is dying of her sand.
       She will start with the sand.
       [shown: The Three will remember that.]
@@ -290,7 +297,7 @@
   Aurie steps out of her realm into the waking world, following the faint glitter of her own sand.
   It leads her to a rainy street in north London.
   A woman is waiting under a porch, as if she has been expecting trouble.
-  Johanna Constantine. She hunts ghosts and demons for a living. The Fates said her name.
+  Johanna Constantine. She hunts ghosts and demons for a living. All week she has dreamed of a pale woman in black, coming for the sand.
   Years ago, the pouch was hers. Then the woman she loved took it.
   [TALK with Johanna: she types anything she likes, or picks a suggestion]
     Johanna opens: "Well. You're real, then. You're after the sand, aren't you, love? It's up there, and so is Rachel. Whatever you do in that house, you do it gently."
@@ -315,6 +322,7 @@
       [shown: Johanna Constantine will remember that.]
   > the talk can end with: "Take the pouch. Her pain is not my concern."  -> next: Johanna's Curse
       You take the pouch. Behind you, Rachel begins to scream.
+      She dies before morning, in pain.
       You gave her your word on the doorstep. Johanna does not forget a broken one.   <only if you chose "I'll be gentle with her, Johanna. You have my word." (The Sand)>
 
 === The first of three  (end of a part)
@@ -335,7 +343,7 @@
   > the talk can end with: "You're right. It was wrong. I'm sorry."  -> next: The first of three
       Johanna does not forgive her. But she hears it, and for a moment they stand in the rain together.
   > the talk can end with: "Your curse means nothing to me."  -> next: The first of three
-      Johanna spits at her feet. Her curse follows Aurie out of London, and into everything.
+      Johanna spits at her feet. Her curse follows Aurie out of London: every time Aurie opens the pouch, she hears Rachel scream.
 
 === Chapter 8 · Hell :: The Gates of Hell
   [on screen: "Hell"]
@@ -345,6 +353,8 @@
   The damned reach out as she passes, begging for a single dream.
   In a cell of black ice, someone calls to her.
   Nada. A queen Aurie loved ten thousand years ago, and sent here when Nada refused her.
+  Aurie's pride could not bear the refusal. She condemned Nada in anger, and has not let herself think of it since.
+  Without her helm she is too weak to break Lucifer's ice, and Hell is his.
   [TALK with Nada: she types anything she likes, or picks a suggestion]
     Nada opens: "You came. After ten thousand years, you came. Have you forgiven me? Will you let me go?"
   > the talk can end with: "Walk on. Not yet."  -> next: Lucifer
@@ -358,18 +368,20 @@
   At the heart of Hell is an arena, and above it a throne.
   Only Lucifer, who rules here, can make a demon give back what it holds.
   Lucifer Morningstar, first of the fallen. He has been expecting her.
+  Lucifer will not order his demon Choronzon to give the helm back. But anyone may play Choronzon for it, in the Oldest Game.
   [TALK with Lucifer: she types anything she likes, or picks a suggestion]
     Lucifer opens: "Lady Dream. Seventy-two years in a bottle, and you come to my house to ask for favours. How refreshing. What do you want?"
-  > the talk can end with: "Then I challenge your demon to the Oldest Game."  -> next: The Oldest Game
+  > the talk can end with: "Then I challenge Choronzon to the Oldest Game."  -> next: The Oldest Game
       The arena roars. The Oldest Game has not been played in Hell for a thousand years.
   > the talk can end with: "Give me my helm, or I take Hell apart, stone by stone."  -> next: The Oldest Game
-      Lucifer laughs, delighted, and grants her the Oldest Game anyway.
+      Lucifer laughs, delighted. Threats bore him. Let her win it in the Oldest Game, he says, if she can.
       The arena roars. The Oldest Game has not been played in Hell for a thousand years.
       [shown: Lucifer will remember that.]
 
 === Chapter 9 · The Oldest Game :: The Oldest Game
   Choronzon steps into the ring, with her helm in his hand.
   The Oldest Game. Each names a form that defeats the other's last. The first who cannot answer, loses.
+  If she loses, she stays in Hell forever.
   Lucifer will judge. Type your answer: every form must beat his.
   [TALK with Choronzon: she types anything she likes, or picks a suggestion]
     Choronzon opens: "I am a dire wolf, lady. A beast of prey, a stalker, a slayer. Your move."
@@ -378,17 +390,19 @@
       Anti-life. The end of all things. There is only one answer to that.
       I am hope. And the dark has nothing left to say.
       Choronzon drops the helm at her feet. Two of three.
-      Aurie lifts her helm from the stone. For the first time in seventy years, she feels like herself.
+      Aurie lifts her helm from the stone. With the helm on her brow, the nightmares answer to her again. She feels like a queen.
   > the talk can end with: "I have no answer."  -> next: The Oldest Game
       Choronzon's form swallows hers. The arena howls with delight.
       Lucifer, amused, allows one more game.
 
 === Lucifer's Threat
   The helm is hers. But the legions of Hell now block the only way out.
+  Lucifer has been beaten in his own arena, in front of all Hell. He will not let her simply walk away.
   Lucifer smiles. Here, he says, she has no power at all.
   [TALK with Lucifer: she types anything she likes, or picks a suggestion]
     Lucifer opens: "Well played. And yet you have no power here, Lady Dream. Tell me. Why should I let you leave?"
   > the talk can end with: "What power would Hell have, if those imprisoned here could not dream of Heaven?"  -> next: The second of three
+      Hell's whole torment is the Heaven the damned can only dream of. Without dreams, Hell has no power at all.
       Hell has no answer. The legions part like a curtain.
       Lucifer lets her go. He will never forget being bested in his own house.
   > the talk can end with: "Bow to him, and walk away in silence."  -> next: The second of three
@@ -402,9 +416,9 @@
   -> next: Twenty-Four Hours
 
 === A Name in Black Ink
-  Lucifer smiles, and the legions step aside. One day, he will collect.
   Lucifer opens a book bound in something that is not leather, and writes her name in it, in black ink that smokes.
   One favour, he says. Of my choosing. At a time of my choosing.
+  Lucifer smiles, and the legions step aside. One day, he will collect.
   Every demon in Hell watches the Queen of Dreams walk out owing their master.
   -> next: The second of three
 
@@ -412,10 +426,13 @@
   [on screen: "America · 1988"]
   The ruby calls to her across an ocean, like her own voice heard from another room.
   The Fates said the ruby went to Ethel Cripps's son.
-  John Dee has spent forty years in a madhouse, dreaming of that stone.
+  John Dee, Ethel's son, once killed with the ruby. For forty years he has been locked in a madhouse, and the stone in a police vault, and he has dreamed of nothing else.
+  His mother left him when he was a boy, and never came back.
   Tonight he walks out, and takes his mother's ruby back.
   He sits down in an all-night diner, and begins to play with the people inside.
   Every hour he twists their dreams a little further, and the whole world's dreams go wrong with them.
+  Dee wants the whole world to tell the truth, the way he thinks it should. By the time Aurie feels the ruby wake, he has been at it for hours.
+  The ruby holds everything she ever poured into it. In Dee's hands it can be turned against her. And because it is hers, she can go inside it.
   > CHOICE: "Walk into the diner and face him."  -> next: Inside the Ruby
       Dee sees her coming. The ruby turns on her, and she is nearly unmade.
       [she must tap "Hold on." within 4.5 s, or the story goes to "Her own stone"]
@@ -423,14 +440,14 @@
   > CHOICE: "Go in through the dreams of the people inside."  -> next: Through the Dreams
 
 === Inside the Ruby
-  Dee feels her inside his stone. He laughs, and stands, and lifts it high.
+  She comes up inside the stone unhurt. Dee only feels her when it is too late to hide.   <only if you chose "Go in through the dreams of the people inside." (Twenty-Four Hours)>
+  Dee feels her inside his stone. He laughs, and stands, and lifts it high.   <not if you chose "Go in through the dreams of the people inside." (Twenty-Four Hours)>
   [TALK with Dee: she types anything she likes, or picks a suggestion]
     Dee opens: "There you are. My mother's stone, and you inside it like a fly in amber. If I break it, I break you. Shall I?"
   > the talk can end with: "You poor, broken thing. She never came back for you, did she?"  -> next: Dee's Fate
       He smashes the ruby. He thinks it will kill her.
       It does not. Everything she ever poured into that stone comes home to her.
       Three of three.
-      [shown: John Dee will remember that.]
   > the talk can end with: "Go on, John. Break it."  -> next: Dee's Fate
       He smashes the ruby. He thinks it will kill her.
       It does not. Everything she ever poured into that stone comes home to her.
@@ -438,7 +455,8 @@
 
 === Dee's Fate
   On the diner floor lies a small, broken old man.
-  He remembers that she pitied him. It is the only kindness anyone has shown him in thirty years.   <only if you chose "You poor, broken thing. She never came back for you, did she?" (Inside the Ruby)>
+  In the diner, people wake, shaking, but whole. The world's dreams settle.
+  He remembers that she pitied him. It is the only kindness anyone has shown him in forty years.   <only if you chose "You poor, broken thing. She never came back for you, did she?" (Inside the Ruby) or in the talk in Inside the Ruby, Aurie pities him, or speaks gently of his mother leaving him.>
   Behind the counter, Bette the waitress is still asleep, smiling. Dee walked past her a hundred times, and never once saw her.   <only if you chose "Go in through the dreams of the people inside." (Twenty-Four Hours)>
   [TALK with Dee: she types anything she likes, or picks a suggestion]
     Dee opens: "Please. Please don't. I only wanted... I only wanted to be somebody. Mother never came back for me."
@@ -458,12 +476,13 @@
   The trucker dreams of an empty road. The cook dreams of his mother's kitchen. They are already half lost to the ruby.
   Bette the waitress dreams she is writing stories, and every one of them has a happy ending.
   Aurie folds Bette's dream around her like a blanket, and hides her inside it, where no waking eye can find her.
+  Bette is the only one still dreaming of something good. The others Aurie will mend, once the ruby is hers.
   And she steps inside the ruby itself, where he cannot see her coming.
   -> next: Inside the Ruby
 
 === Chapter 11 · Her Sister :: The Sound of Her Wings
   [on screen: "The next morning"]
-  Helm, sand and ruby. All three are hers again. She should feel whole. She feels nothing at all.
+  Helm, sand, and the power from the ruby. All three are hers again. She should feel whole. She feels nothing at all.
   On a park bench, someone is feeding the pigeons, and waiting for her.
   Her older sister, Death. She meets every living thing at the end, and she is the one sibling Aurie has always loved.
   Aurie sits down beside her. Death leans her head on her sister's shoulder, and laughs.
@@ -478,29 +497,30 @@
   An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece.
   A young man on a bridge, who did not mean to fall. Death holds his hand all the way down, and he is not afraid.
   Everyone meets Death in the end. And everyone is met kindly.
-  Aurie goes home with something she did not have before.
+  Aurie goes home knowing something she did not know before: an ending can be kind.
   -> next: The Queen of Dreams, restored
 
 === The Queen of Dreams, restored  (end of a part)
-  Helm, sand and ruby. The Queen of Dreams is whole again.
+  Helm, sand, and the ruby's power. The Queen of Dreams is whole again.
   But the Dreaming remembers everything she did to get them.
-  Somewhere, an old man is still waking up, again and again.   <only if you chose "You kept me seventy years. Wake, Alex. Wake forever." (The Keeper's Son)>
+  Somewhere, an old man is still waking up, again and again.   <only if you chose "You kept me seventy years. Wake, Alex. Wake forever." (The Keeper's Son) or you chose "Wake, Alex. Wake forever, each time into something worse." (Escape)>
   And in Hell, a queen in the ice is waiting for a promise to be kept.   <only if you chose "I will come back for you. I swear it." (The Gates of Hell)>
   End of Part Two.
   -> next: The Mending
 
 === Part Three · Chapter 12 · The Garden :: The Mending
   [on screen: "The Dreaming · weeks later"]
-  With her helm, her sand and her ruby, Aurie begins to rebuild her realm.
-  The palace rises out of the sand. The gates of horn and ivory close again. Dreams that fled come creeping home.
+  With her helm, her sand, and the power that came home from the ruby, Aurie begins to rebuild her realm.
+  The palace rises out of the sand. The gates of true dreams and false close again. Dreams that fled come creeping home.
   Aurie walked her sister's rounds. Something of that walk has stayed with her.   <only if you chose "Can I come with you today?" (The Sound of Her Wings)>
   Then one evening Lucienne comes to her with a letter, sealed with the sign of a book.
   Only one member of her family seals his letters that way.
+  Destiny has called the family together, the first time in eight hundred years, because Desire asked him to.
   [TALK with Lucienne: she types anything she likes, or picks a suggestion]
     Lucienne opens: "My lady. This came for you an hour ago. It carries Destiny's seal. The family is gathering tonight, in his garden."
   > the talk can end with: "Very well. I'll go."  -> next: Destiny's Garden
       Lucienne bows. Behind her spectacles, she looks worried.
-  > the talk can end with: "First, walk with me in the green country."   <only if you chose "I am sorry I was gone so long." (The library between); only if her mercy is at least 2>  -> next: Fiddler's Green
+  > the talk can end with: "First, walk with me in Fiddler's Green."   <only if you chose "I am sorry I was gone so long." (The library between); only if her mercy is at least 2>  -> next: Fiddler's Green
       Lucienne blinks. Then, very slightly, she smiles, and takes off her spectacles.
       [shown: Fiddler's Green will remember that.]
 
@@ -522,7 +542,7 @@
   Fiddler's Green is a place in the Dreaming: a green country of soft hills and slow streams, where sailors dream of going when they die.
   It is also, sometimes, a person, and it has missed her very much.
   The grass leans toward Aurie as she walks. The wildflowers turn their faces to her, the way a cat turns toward a warm hand.
-  For an afternoon, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it.
+  For an hour before the gathering, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it.
   -> next: Destiny's Garden
 
 === Chapter 13 · The Family :: The Family
@@ -530,20 +550,21 @@
   Seven of them: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. Not gods. Older than gods. Aurie is Dream.
   Aurie takes the chair that has always been hers, at her sister's right hand. They have not all sat at one table in a very long time.
   Death, her elder sister.
-  Desire, beautiful and cruel, who smells of roses.
+  Desire, beautiful and cruel, who smells of roses: neither man nor woman, always called it.
   You have smelled those roses before, in a sleeping girl's dream.   <only if in the talk in The world without dreams, Aurie asks about the other visitor, or searches the dream for who else is there.>
   Despair, Desire's twin, quiet and grey.
   Delirium, the youngest, who was once Delight.
   And one chair is empty. Destruction walked away three hundred years ago, and nobody speaks of it.
+  Desire has hated Aurie for as long as either can remember, and wants to see her break one of the old laws, and fall.
   Desire knows exactly where to cut.
   Ten thousand years ago, Aurie loved a mortal queen named Nada. Nada refused her, and Aurie sent her to Hell for it.
-  Aurie passed her in the ice, on the way to her helm.   <only if you chose "I will come back for you. I swear it." (The Gates of Hell)>
+  Aurie passed her in the ice, on the way to her helm.
   Desire leans forward, smiling. It has been waiting for this.
   [TALK with The Endless: she types anything she likes, or picks a suggestion]
     The Endless opens: "DESTINY: The family is gathered. DELIRIUM: You came! You came, and you're all made of night! DESIRE: And still wearing that wounded face. Tell me, sister. How is the woman you left in Hell?"
   > the talk can end with: "You're right. I was wrong. I'll go to Hell and set her free."  -> next: The family
       The table goes quiet. Death squeezes her hand.
-      This time, she means to keep a promise.   <only if you chose "I will come back for you. I swear it." (The Gates of Hell)>
+      She means to keep her promise.   <only if you chose "I will come back for you. I swear it." (The Gates of Hell)>
       Desire smiles, as if this were exactly what it wanted.
       Hell, again.
   > the talk can end with: "I don't have to listen to this. Goodbye, Desire."  -> next: The family
@@ -569,20 +590,25 @@
   Aurie returns to Hell to free Nada, as she told her family she would.   <only if you chose "You're right. I was wrong. I'll go to Hell and set her free." (The Family)>
   Desire's words would not leave her. Within a week she is standing at the gates of Hell anyway.   <only if you chose "I don't have to listen to this. Goodbye, Desire." (The Family)>
   A letter arrives, sealed in black wax. Lucifer wishes to see her, and Lucifer does not ask twice.   <only if you chose "She refused me. Her punishment was just." (The Family)>
-  You once threatened to take this place apart stone by stone. He has not forgotten.   <only if you chose "Give me my helm, or I take Hell apart, stone by stone." (Lucifer)>
-  The last time she came here, she walked past Nada in the ice.
+  You once threatened to take this place apart stone by stone. He has not forgotten.   <only if you chose "Give me my helm, or I take Hell apart, stone by stone." (Lucifer) or in the talk in Lucifer, Aurie threatens Lucifer or Hell.>
+  The last time she came here, she walked past Nada in the ice.   <not if you chose "I will come back for you. I swear it." (The Gates of Hell)>
+  The last time she came here, she knelt at Nada's ice and promised to come back.   <only if you chose "I will come back for you. I swear it." (The Gates of Hell)>
   But Hell is empty.
   Aurie walks the silent cells alone. Her footsteps are the only sound left in Hell.
   Every cell stands open. Every chain lies slack. The damned, and the demons, are gone.
+  Nada's cell is empty too. Aurie stands before it a long time.
   Only Lucifer remains, alone on his throne, as if he has been waiting for her.
   He tells her plainly. For ten billion years he has kept Hell, because someone had to. He is tired of being everyone's excuse. He has resigned.
   He has sent every demon and every damned soul out into the dark. All that is left is the key, and he is giving it to her.
+  He gives it to her because he knows what it will cost her: every power in creation will come to her door for it.
   And he wants one last thing from her: his wings cut off, so he can walk the waking world as an ordinary man.
-  He has not forgotten the favour she owes him. Tonight, he says, he will collect it.   <only if you chose "Let me pass, and I will owe you a favour." (Lucifer's Threat)>
+  He wants it done by the one creature in creation who will not enjoy it.
+  He has not forgotten the favour she owes him. This is it, he says: cut off his wings.   <only if you chose "Let me pass, and I will owe you a favour." (Lucifer's Threat)>
   [TALK with Lucifer: she types anything she likes, or picks a suggestion]
     Lucifer opens: "Lady Dream. You came. I have resigned. Hell is closed, the damned are evicted, and I have one last gift for you. And one last favour to ask."
   > the talk can end with: "Give me the key."  -> next: The Suitors
       Lucifer takes the knife to his own wings. He does not ask twice.
+      Since she will not do it, the favour stays owed.   <only if you chose "Let me pass, and I will owe you a favour." (Lucifer's Threat)>
       He walks out into the waking world, a free man, and leaves her holding the key to Hell.
       Every power in creation will want it.
   > the talk can end with: "Give me the key. And the knife. I will help you."  -> next: The Suitors
@@ -594,22 +620,24 @@
 === Chapter 15 · The Suitors :: The Suitors
   By the time Aurie is home, every realm has heard: the Lady of Dreams holds the key to Hell.
   Lucienne is afraid. Whoever holds that key decides what Hell becomes, and every power refused may become an enemy.
+  She cannot keep it. An empty Hell draws every power to whoever holds its key, and they will not stop coming.
   So Aurie does what the old laws allow. She invites them all as guests, under her roof, where no guest may harm another.
   Aurie takes her throne at the head of the long table, and watches them arrive.
   They come with gifts, and with threats.
-  Odin All-Father, with Thor and Loki, wanting somewhere to wait out the end of the world.
+  Odin All-Father, with Thor and Loki the trickster, wanting somewhere to wait out Ragnarok, the end of the world their prophecies promise.
   Azazel, a lord of Hell, who wants his home back. In a jar at his elbow, a captured soul.
   It is Nada's soul. When the demons left Hell, Azazel took her with him.
   The envoys of Faerie: Cluracan, and his sister Nuala, sent along as a gift.
   And two angels, sent by the Creator, who ask for nothing, and only wait.
   Put simply: whoever she gives the key to will rule the place where the wicked are punished. Everyone she refuses may become her enemy.
+  Aurie once told her family that Nada deserved Hell. Looking at the jar, she cannot say it again.   <only if you chose "She refused me. Her punishment was just." (The Family)>
   And Nada's soul is in that jar. Whatever else happens tonight, Aurie means to leave with it.
   Before the night is over, Aurie must choose.
   [TALK with The Suitors: she types anything she likes, or picks a suggestion]
     The Suitors opens: "ODIN: Lady Dream. We have come a long way, and winter is coming for the gods. AZAZEL: Hell is ours by right. Give it back, and I will give you what is in my jar. CLURACAN: Faerie asks only to be your friend, and has brought you a present. REMIEL: We will abide by your decision."
   > the talk can end with: "The key goes to the angels."  -> next: Nada
       Remiel takes the key. Hell will become a place where suffering heals.
-      Azazel shrieks. The jar cracks, and Nada's soul spills free into Aurie's hands.
+      Heaven's light fills the hall. Azazel shrieks. The jar cracks, and Nada's soul spills free into Aurie's hands.
   > the talk can end with: "The key goes to Odin."  -> next: Nada
       Odin takes the key, and Loki smiles far too widely.
       Aurie must buy Nada's soul from Azazel herself. It costs her a dream she loved.
@@ -618,14 +646,14 @@
       Hell will be worse than it ever was. That is on Aurie now.
   > the talk can end with: "The key goes to Faerie."  -> next: Nada
       Cluracan bows extravagantly. Hell will become a wild and strange court.
-      Aurie takes Nada's soul from Azazel by force, and Faerie stands beside her.
+      Outside her doors, where guest-law ends, Aurie takes Nada's soul from Azazel by force, and Faerie stands beside her.
       [shown: Faerie will remember that.]
 
 === Chapter 16 · Nada :: Nada
   Later, alone, Aurie opens her hand. The small light inside it grows, and becomes a woman.
   Nada stands free for the first time in ten thousand years.
   She was a queen. She loved Aurie, and refused her, because a mortal who loves one of the Endless brings ruin on her people.
-  Aurie condemned her to Hell for it.
+  Aurie, too proud to bear it, condemned her to Hell for it.
   Now they stand face to face, and neither of them looks away.
   [TALK with Nada: she types anything she likes, or picks a suggestion]
     Nada opens: "So. You freed me. Is this where I thank you, Dream? For ten thousand years in the ice?"
@@ -635,7 +663,7 @@
       And Aurie, for the first time in ten thousand years, feels lighter.
   > the talk can end with: "You are free. Now come back to me."  -> next: The key and the queen
       Nada strikes her across the face, and walks into the light alone.
-  > the talk can end with: "Ask for anything. A realm, a crown. Anything but that."  -> next: The key and the queen
+  > the talk can end with: "Ask me for anything. A realm, a crown. Only do not ask me to say I was wrong."  -> next: The key and the queen
       Nada refuses every gift, and leaves without a word.
 
 === The key and the queen  (end of a part)
@@ -647,8 +675,10 @@
   Somewhere in the waking world, a man with no wings plays piano in a bar, and thinks of her kindly.   <only if you chose "Give me the key. And the knife. I will help you." (Hell, Empty)>
   Nada is gone, born again into a life of her own.   <only if you chose "I was wrong. I am sorry, Nada." (Nada)>
   Nada is gone, and she did not forgive.   <not if you chose "I was wrong. I am sorry, Nada." (Nada)>
-  And Nuala of Faerie stays behind in the Dreaming, a gift to its court, with a favour still to be called.
-  When the last guest has gone, Aurie stands alone at the window of her palace. Ten thousand years, and one woman's face she cannot stop seeing.
+  And Nuala of Faerie stays behind in the Dreaming, Faerie's gift to its queen, whoever got the key. One day Nuala may ask a favour in return.
+  She watches Aurie when she thinks no one can see.
+  When the last guest has gone, Aurie stands alone at the window of her palace. Ten thousand years, and one woman's face she cannot stop seeing.   <not if you chose "I was wrong. I am sorry, Nada." (Nada)>
+  When the last guest has gone, Aurie stands alone at the window of her palace. For the first time in ten thousand years, the night is quiet.   <only if you chose "I was wrong. I am sorry, Nada." (Nada)>
   End of Part Four.
   -> next: A Prayer, Kept
 
@@ -657,6 +687,7 @@
   The realm is mended. But some prayers arrived while Aurie was in the glass, and no one was there to hear them.
   Lucienne has kept every one. Tonight she brings the oldest still unanswered.
   It is from Calliope, the eldest of the nine Muses. Once, long ago, Aurie's lover.
+  A Muse breathes ideas into whoever holds her. Whoever keeps a Muse writes like a genius.
   Nada was not the only woman Aurie once loved, and failed.
   In 1927 an old writer trapped her and kept her in his house. When he died, a young novelist bought her.
   His name is Richard Madoc. For three years he has used her, and every book he writes is praised as genius.
@@ -669,7 +700,7 @@
   The lock turns to sand in Aurie's hand. The door swings open.
   Aurie stands in the doorway, and for a moment she cannot speak.
   Calliope sits on the narrow bed, wrists bound, as she has sat for sixty years. She does not look up.
-  She knows who has come. She has known that voice for three thousand years.
+  She knows who has come. She has known that presence for three thousand years.
   [TALK with Calliope: she types anything she likes, or picks a suggestion]
     Calliope opens: "You came. I asked the Three to send you, and I hated asking. Sixty years, Dream. Where were you?"
   > the talk can end with: "First, you. You're free."  -> next: Richard Madoc
@@ -682,20 +713,20 @@
 
 === Richard Madoc
   Madoc is at his desk with a glass of whisky, his latest prize on the shelf behind him.
-  He sees a pale woman in black standing in a room he locked. He understands at once who she has come for.
+  He sees a pale woman in black standing in his study, the key to the room upstairs in her hand. He understands at once who she has come for.
   [TALK with Madoc: she types anything she likes, or picks a suggestion]
     Madoc opens: "Look, whoever you are, she's mine. I paid for her. She isn't even human, you know. It's not as if I hurt anyone real."
-  > the talk can end with: "You wanted ideas. Have them all."  -> next: The Corinthian
+  > the talk can end with: "You wanted ideas. Have them all."  -> next: Dawn
       Ideas pour into Richard Madoc, faster than he can catch them. He writes until the paper runs out.
       Then he writes on the walls, with his own fingers, until they bleed.
       Upstairs, the cords at Calliope's wrists pour away as sand. She walks out into the morning.   <not if you chose "First, you. You're free." (Calliope)>
-      Days later, Calliope asks Aurie to let him go. Aurie does. Not one idea remains to him, ever again.
+      Later, Calliope will ask Aurie to let him go. Aurie will. Not one idea will remain to him, ever again.
   > the talk can end with: "She decides."  -> next: Dawn
       Upstairs, the cords at Calliope's wrists pour away as sand. She walks out into the morning.   <not if you chose "First, you. You're free." (Calliope)>
       Calliope wants only one thing: for him to say aloud what he did.
       Madoc confesses to the world. Then Aurie leaves him to whatever the world decides.
       Calliope looks at Aurie for a long moment. You have changed, she says.
-  > the talk can end with: "Then you'll have nothing."  -> next: The Corinthian
+  > the talk can end with: "Then you'll have nothing."  -> next: Dawn
       Aurie takes every idea he ever had. Madoc sits at his desk and cannot remember what a story is.
       Upstairs, the cords at Calliope's wrists pour away as sand. She walks out into the morning.   <not if you chose "First, you. You're free." (Calliope)>
       Calliope watches it done, and does not look away. But she does not thank Aurie, either.
@@ -703,11 +734,12 @@
 === Dawn
   At dawn, Calliope finds Aurie on the roof of the house that was her prison, watching London wake.
   Three thousand years ago they loved each other. They had a daughter. Her name was Orphea.
-  Calliope has not said his name to anyone in a very long time. She says it now.
+  She still lives, after a fashion, on an island in the sea. She cannot die. Aurie turned her back on her long ago, and has never gone back.
+  Calliope has not said her name to anyone in a very long time. She says it now.
   [TALK with Calliope: she types anything she likes, or picks a suggestion]
     Calliope opens: "I kept hearing her, you know. Sixty years in that room, and some nights I could hear our daughter singing. Have you been to her, Dream? Even once?"
-  > the talk can end with: "I will go to him. I promise you."  -> next: The Corinthian
-      Calliope nods once. Then go soon, she says. He has waited longer than I have.
+  > the talk can end with: "I will go to her. I promise you."  -> next: The Corinthian
+      Calliope nods once. Then go soon, she says. She has waited longer than I have.
       She walks down into the waking city, and does not look back. She does not need to.
   > the talk can end with: "Not yet. I am not ready."  -> next: The Corinthian
       Calliope says nothing at all. She walks down into the waking city, and Aurie watches her go.
@@ -716,11 +748,13 @@
   [on screen: "The Dreaming"]
   Aurie goes home to the Dreaming. Calliope is free. But Lucienne's list of what went wrong while Aurie was in the glass is not finished.
   Lucienne has a list of the dreams and nightmares that fled while Aurie was gone. Most have come home.
-  Not the Corinthian. Aurie made him herself: a nightmare in the shape of a man, with small mouths where his eyes should be.
+  Not the Corinthian. Aurie made him herself: a nightmare in the shape of a man, with small mouths where his eyes should be, hidden behind dark glasses.
   For seventy years he has been loose in the waking world, killing, and taking eyes.
   Then a young woman named Rose Walker begins to dream, and all the lost dreams start drifting toward her.
   Rose is twenty-one, and has no idea that every lost dream in the world is turning toward her.
+  For weeks she has dreamed of a pale woman in black.
   Rose is searching America for her little brother. The Corinthian is drawn to her like a moth.
+  Aurie follows his trail of stolen eyes to a hotel in Georgia. Rose is still on the road, miles away.
   [on screen: "A hotel in Georgia"]
   He has come here to speak at a convention, which the guests call a cereal convention. Every guest is a killer.
   He is their hero. And Aurie is standing at the back of the hall.
@@ -739,12 +773,12 @@
       Then Aurie turns to the killers in their chairs, and makes every one of them see exactly what they are.
   > the talk can end with: "Go, then. You're not my concern."  -> next: Loose
       The Corinthian smiles, puts his glasses back on, and walks out into the night.
-      Somewhere in the Dreaming, a door that should be shut swings quietly open.
+      Lucienne does not cross his name off her list. Somewhere out there, he is free.
 
 === Loose
   [on screen: "Somewhere in America"]
   The Corinthian takes the long road south, and stops wherever he likes.
-  In a locked house in Florida, a little boy named Jed is dreaming of his sister. The Corinthian has heard him.
+  In a locked house in Florida, Rose's little brother, Jed, is dreaming of his sister. The Corinthian has heard him.
   Rose finds her brother first. By one night. She will never know how close it was.
   Aurie feels every dream he walks through. She chose this.
   -> next: The Vortex
@@ -761,6 +795,7 @@
   Lucienne's library is coming apart, page by page. Rose Walker is a vortex.
   Aurie walks into the heart of the storm, and every torn page in the air turns to look at her.
   Once in a great many ages, a vortex is born. If she is not stopped, every dreaming mind will be torn apart.
+  There is only one way to end a vortex. Dream must unmake the dreamer.
   Aurie finds her at the centre of it, small and terrified.
   [TALK with Rose: she types anything she likes, or picks a suggestion]
     Rose opens: "You're the lady from my dreams, aren't you? Please. Tell me what's happening. Everything's falling apart, and I think it's because of me."
@@ -774,9 +809,12 @@
 === Unity
   An old woman stands in the dream. She is eighty-five, in a pale blue dressing gown, and she is smiling.
   Unity Kincaid. The girl who fell asleep in 1916, while Aurie was in the glass, and slept for seventy years.
+  She woke the night Aurie broke free, an old woman.
   Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no Dream to tend it, it passed down her line to Rose.
-  Aurie spoke with her once, in her dream, when she was ten.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams)>
-  Long ago, in that dream, Aurie promised the girl she would not be forgotten. Unity remembers.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams)>
+  Unity bore a child in her sleep, and never knew the father. In her dream, he smelled of roses.
+  That makes Rose of Desire's blood, and so of Aurie's own family. And one of the Endless who spills family blood answers to the Kindly Ones.
+  Aurie spoke with her once, in her dream, when she was ten.   <not if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.>
+  Long ago, in that dream, Aurie promised to come back for her. She is very late. Unity forgives her.   <only if you chose "I will come back for you, Unity. I promise." (The world without dreams) or in the talk in The world without dreams, Aurie promises to remember her, to return for her, or that her life will matter.>
   [TALK with Unity: she types anything she likes, or picks a suggestion]
     Unity opens: "It should have been me, dear. I was meant to be the vortex. I've had a long life, mostly asleep. Let me give Rose the rest of hers."
   > the talk can end with: "Thank you, Unity."  -> next: The Morning After
@@ -785,13 +823,13 @@
       The walls of the dreams close again. Rose wakes in Florida, alive, with her brother asleep in the next room.
       Rose will never forget that the lady from her dreams raised a hand to kill her.   <only if you chose "I'm sorry, Rose. It has to be me who ends this." (The Vortex)>
       [shown: Rose Walker will remember that.]
-  > the talk can end with: "No. You have given enough, Unity. This is mine to end."  -> next: The Morning After
-      Unity does not wait for permission. She takes Rose's hand.
+  > the talk can end with: "No. You have given enough, Unity. I will find another way."  -> next: The Morning After
+      Unity does not wait for permission.
       Unity takes Rose's hand. The light of the vortex flows out of the girl and into the old woman.
       Unity smiles, and closes her eyes, and is gone. Death is waiting for her, kindly.
       The walls of the dreams close again. Rose wakes in Florida, alive, with her brother asleep in the next room.
       Rose will never forget that the lady from her dreams raised a hand to kill her.   <only if you chose "I'm sorry, Rose. It has to be me who ends this." (The Vortex)>
-      [shown: Unity will remember that.]
+      [shown: Rose Walker will remember that.]
 
 === The Morning After
   Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.
@@ -832,12 +870,12 @@
   [on screen: "The White Horse tavern · 1389"]
   Aurie and her sister Death sit in the corner of a smoky London tavern, watching the living.
   A loud young man named Hob Gadling is telling his friends that dying is a mug's game. He doesn't intend to do it.
-  Death laughs. She grants it, for her sister's sake, to see what happens.
+  Death laughs. She agrees: Hob Gadling will not die until he asks to. She does it for her sister, to see what happens.
   Aurie walks over to his table. Meet me here in a hundred years, she tells him, and tell me if you still think so.
   [on screen: "1489"]
   Hob is waiting. He is rich now, and he still loves every day of it.
   [on screen: "1589"]
-  A young writer in the corner, Will Shaxberd, begs Aurie for the gift of telling stories. She makes him a bargain.
+  A young writer in the corner, Will Shaxberd, begs Aurie for the gift of telling stories. She makes him a bargain: the gift of stories, in return for two plays, one day.
   [on screen: "1689"]
   Hob has lost everything, his money, his wife, his son. He still does not want to die.
   [on screen: "1789"]
@@ -892,8 +930,8 @@
   And the Corinthian is still out there, smiling.   <only if you chose "Go, then. You're not my concern." (The Corinthian)>
   Rose Walker is alive. Unity Kincaid sleeps at last, for good.
   Desire has made a dangerous enemy.   <only if you chose "Touch my family again and I will end you." (Desire's Threshold)>
-  And in a London pub, a man who will not die has a friend.   <only if you chose "Perhaps." (1889)>
-  And in a London pub, a man who will not die is still waiting to hear the word.   <not if you chose "Perhaps." (1889)>
+  And in a London pub, a man who will not die has a friend.   <only if you chose "You are my friend, Hob." (1989)>
+  And in a London pub, a man who will not die is still waiting to hear the word.   <not if you chose "You are my friend, Hob." (1989)>
   End of Part Five.
   -> next: The Raven
 
@@ -917,9 +955,11 @@
   Lucienne has one last name on her list of runaways. Two names, in fact.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Two of the lost nightmares never came home: Brute and Glob.
   Deep in the Dreaming, they built a little house, and inside it they kept a dead man's ghost and his living wife.
+  They wanted a little kingdom of their own. They stole Hector's ghost, and drew his grieving wife into sleep beside him.
   Nothing is built in the Dreaming that its queen did not dream. The little house is stolen, room by room, from her realm.
   Her name is Lyta Hall. She has been asleep here, dreaming she is happy, for two years. She is eight months pregnant.
   Eight months pregnant, for two years. Inside the false house, time does not move. Her son can never be born there.
+  A child carried two years inside the Dreaming is of the Dreaming. Aurie can feel him, like a pulse in her own realm.
   Her husband Hector is a ghost who doesn't know he is dead.
   The dead belong to Aurie's sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.
   Aurie walks into the little house as if she owns it. She does.
@@ -952,7 +992,7 @@
   Three hundred years ago he walked out of his realm and never came back. Today, for no reason she can explain, she has decided to find him.
   She goes first to Desire, who laughs at her, and tells her their brother is better off lost.
   Then to Despair, who does not look up from her mirrors, and says nothing at all.
-  So Delirium comes to the Dreaming, skipping through the gates of horn and ivory, trailing little coloured fish through the air.
+  So Delirium comes to the Dreaming, skipping through the gates of true dreams and false, trailing little coloured fish through the air.
   Lucienne opens the palace door, and is very polite to the fish.
   Aurie looks up from her throne, and her youngest sister runs to her across the hall.
   [TALK with Delirium: she types anything she likes, or picks a suggestion]
@@ -981,7 +1021,7 @@
   Aurie does not answer. There are two more names on the list. By the time they reach them, both are already gone.
   Delirium crosses them out, very slowly. The crayon breaks.
   Aurie drives until the road runs out, at the top of a cliff above a dark blue sea, and stops the car.
-  There is one person left who knew him, she says. Someone who cannot die, whatever he does.
+  There is one person left who knew him, she says. Someone who cannot die. Destruction loved her, and visited her island long after the family forgot her.
   Who? Delirium asks.
   My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years.
   Delirium claps her hands. A boat! she says. We have to go in a boat. Please.
@@ -1023,19 +1063,19 @@
   That same afternoon, Eurydice ran laughing into the long grass, and stepped on a snake, and died.
   Orphea came to her mother's throne, and knelt, and begged her to bring her bride back.
   Aurie told her the dead belong to her sister, and refused. She was not cruel. She was correct. To her, that was the same thing.
-  So Orphea went down alone, into the land of the dead, and stood before its king and queen, and sang.
+  So Orphea went down alone, into the land of the dead, and stood before the old king and queen of the Greek dead, who keep that land for Aurie's sister, and sang.
   She sang so well that the rulers of the dead wept, and let Eurydice follow her home, on one condition: she must not look back.
   The way up was long, and dark, and silent. The dead make no sound when they walk.
   Orphea could not hear Eurydice behind her. Not a footstep. Not a breath. Only her own.
   With every step the silence grew louder. What if the king had lied? What if she was climbing out alone, and Eurydice was still down there in the dark?
   She reached the daylight first. Eurydice was one step behind her, still in the shadow. One step. Orphea could not bear not knowing.
-  [she must hold "Don't look back."]
+  [she must hold "Climb with her."]
   At the very last step, with the daylight on her face, she looked back. And Eurydice faded like breath on a mirror.
   She had never stopped loving her. She had only stopped trusting the silence.
   Later, the wild women of the hills found her alone by the river.
   Wine-mad, crowned with ivy, they tore her apart.
   Her lyre floated down the river to the sea, still playing.
-  Only her head survived, and it cannot die. Aurie told her she was dead to her, and never went to see her again.
+  Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against her mother's word, and Aurie's pride never forgave it. She told her she was dead to her, and never went to see her again.
   [on screen: "The Aegean Sea · now"]
   In the boat, Delirium is quiet for a long time. Then she takes her sister's hand, and does not let go.
   -> next: The Daughter
@@ -1044,13 +1084,14 @@
   [on screen: "Lesbos · a sea cave"]
   The boat comes into a little cove at dusk. Delirium stays aboard, teaching the fish to do tricks.
   Aurie climbs the steps to the cave alone, and stops at the door.
-  Her mother sent word that Aurie was coming. She has been listening for her footsteps for weeks.   <only if you chose "I will go to him. I promise you." (Dawn)>
+  Her mother sent word that Aurie was coming. She has been listening for her footsteps for weeks.   <only if you chose "I will go to her. I promise you." (Dawn)>
   Inside, an old priestess has kept her for forty years, as her mother did before her, and hers.
   Orphea rests on a bed of white flowers, only a head now, and still beautiful, and she cannot die.
   Across the water, a small island is catching the last of the sun. Orphea keeps glancing toward it.
-  Once, to Calliope, Aurie spoke her name with sorrow. Calliope must have told her.   <only if in the talk in Calliope, Aurie speaks of their daughter Orphea with sorrow or regret.>
-  [TALK with Orpheus: she types anything she likes, or picks a suggestion]
-    Orpheus opens: "Mother. You came. Three thousand years, and you came because you need something. Of course you did. I know where he is. But I have a price."
+  Once, to Calliope, Aurie spoke her name with sorrow. Calliope must have told her.   <only if in the talk in Calliope, Aurie speaks of their daughter Orphea with sorrow or regret. or you chose "I will go to her. I promise you." (Dawn)>
+  Her price is simple. When Aurie has found her brother, she must come back, and give her daughter the death she has been denied.
+  [TALK with Orphea: she types anything she likes, or picks a suggestion]
+    Orphea opens: "Mother. You came. Three thousand years, and you came because you need something. Of course you did. I know where he is. But I have a price."
   > the talk can end with: "I promise. Tell me where he is."  -> next: Destruction
       She tells her: the little island across the water, the one with the sun on it. Their brother has been painting.
       Come back, Mother, Orphea says. You promised.
@@ -1062,6 +1103,7 @@
   [on screen: "The island across the water"]
   In the morning, the fisherman rows them across the strait. Their brother is exactly where Orphea said he would be.
   Destruction of the Endless, who left his realm three hundred years ago. He paints, very badly, and cooks, and writes terrible poetry.
+  Three hundred years ago he decided he would no longer be Destruction, and simply walked away.
   His dog Barnabas trots down to meet the boat. Barnabas can talk. He would like everyone to know he has opinions about the poetry.
   Delirium runs up the beach and into her brother's arms. He lifts her off her feet and swings her round like a child.
   [TALK with Destruction: she types anything she likes, or picks a suggestion]
@@ -1071,6 +1113,7 @@
   > the talk can end with: "The Endless do not quit."  -> next: The Only Dream
       Destruction only smiles, sadly, and pours more wine.
       In the morning, the cottage is empty. Destruction and Barnabas have gone on, to wherever is next.
+      Delirium sits on the step all morning, and does not cry, and that is worse.
 
 === The Painted Sea
   Aurie stays one more night. Destruction says she needs it, and for once she does not argue.
@@ -1081,7 +1124,9 @@
   -> next: The Only Dream
 
 === The Only Dream
-  At dusk, Aurie rows back across the strait alone, as she promised.
+  At dusk, Aurie rows back across the strait alone, as she promised.   <not if you chose "I will not promise you that. Tell me, or I go without it." (The Daughter)>
+  At dusk, Aurie rows back across the strait alone. She promised nothing. She goes anyway.   <only if you chose "I will not promise you that. Tell me, or I go without it." (The Daughter)>
+  Delirium waits on the island, with her brother's empty house.
   Orphea is waiting. The old priestess has gone outside. She knows what is coming.
   Before you do it, Orphea says, come into my dream. Just once. I want you to see what you are giving me.
   Aurie has walked into more dreams than there are stars. She has never once walked into her daughter's.
@@ -1090,7 +1135,7 @@
   In her dream she is twenty-four forever, and the sea still knows all her songs.
   Then the torches come over the hill, as they do every night of her dream: the wild women of the hills, wine-mad, crowned with ivy, singing a different song.
   Orphea does not run. She never ran. She keeps singing, louder, until the torchlight reaches her and the whole dream burns white.
-  And then it changes, as it always does: a black river under no moon, and on the far bank, a woman in yellow, holding up a lamp.
+  And then it changes, as it always does: a black river under no moon, and on the far bank, Eurydice, in yellow, holding up a lamp.
   Every night for three thousand years, Orphea has dreamed her way to this river. Every night, she wakes before she can cross.
   She is standing beside her mother now, on the near bank, looking at the light.
   [TALK with Orphea: she types anything she likes, or picks a suggestion]
@@ -1107,15 +1152,17 @@
   Aurie opens her eyes in the cave. The lamps have burned low. Her daughter is watching her.
   There are tears on Orphea's face. There are tears on Aurie's too, though the Queen of Dreams does not weep.   <only if you chose "(Hold her.)" (The Only Dream)>
   Her daughter told her the truth: Destruction was there. Now it is Aurie's turn.
-  [TALK with Orpheus: she types anything she likes, or picks a suggestion]
-    Orpheus opens: "Now you've seen her. I'm so tired, Mother. Please. Let me cross."
+  If she gives her daughter death, she spills the blood of her own family, and the Kindly Ones will come for her.
+  [TALK with Orphea: she types anything she likes, or picks a suggestion]
+    Orphea opens: "Now you've seen her. I'm so tired, Mother. Please. Let me cross."
   > the talk can end with: "Go to her, my daughter."  -> next: The Stream
       Aurie touches her daughter's face, and gives her what she asked for.
-      She smiles, and is gone, like light off the water. Far away, on the bank of a dark river, a woman in yellow lifts her lamp, and Orphea, whole, walks across to her.
-      Aurie has spilled the blood of her own family. Far away, three old women look up from their weaving.
+      She smiles, and is gone, like light off the water. Far away, on the bank of a dark river, Eurydice lifts her lamp, and Orphea, whole, walks across to her.
+      Aurie has spilled the blood of her own family. Far away, three old women, the Kindly Ones, look up from their weaving.
   > the talk can end with: "I will not. I cannot."  -> next: The Song
       Aurie turns away. Behind her, Orphea begins to sing, very softly, the same song she has sung for three thousand years.
-      The law has nothing to say about a broken promise. Her daughter has a great deal to say about it, forever.
+      The law has nothing to say about a broken promise. Her daughter has a great deal to say about it, forever.   <not if you chose "I will not promise you that. Tell me, or I go without it." (The Daughter)>
+      She never promised. Her daughter sings anyway, forever.   <only if you chose "I will not promise you that. Tell me, or I go without it." (The Daughter)>
 
 === The Stream
   [on screen: "The Dreaming · dusk"]
@@ -1141,7 +1188,7 @@
 
 === The Song
   [on screen: "The Dreaming · night"]
-  Aurie goes home to her throne. She does not go down to the stream. There is nothing on her hands to wash away.
+  Aurie goes home to her throne. She does not go down to the stream at the edge of her realm. There is nothing on her hands to wash away.
   Lucienne brings her the day's dreams. Aurie listens to none of them.
   Because under every dream, very faintly, she can hear her daughter singing.
   Matthew sits on the back of the throne all night, and for once he does not say a word.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
@@ -1151,14 +1198,16 @@
 === Part Seven · Chapter 25 · The Kindly Ones :: The Empty Crib
   [on screen: "The waking world · two years later"]
   Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.
+  On the burnt pillow lies a scatter of fine, glittering sand: the Sandman's mark. Loki left it there.
   It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.
-  Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw everything he was planning. A god of lies cannot rest while someone knows him that well.
+  Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw the mischief in him, and he knew she had seen it. A god of lies cannot rest while someone knows him that well.
   He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the rest.
-  Loki owes Odin a favour, and Odin was given Hell's key by Aurie's own hand.   <only if you chose "The key goes to Odin." (The Suitors)>
+  Odin has Hell's key from Aurie's own hand, and he let Loki loose to do as he likes. This is what Loki likes.   <only if you chose "The key goes to Odin." (The Suitors)>
   The Corinthian walks beside him, smiling. Aurie let him go, once.   <only if you chose "Go, then. You're not my concern." (The Corinthian)>
   Lyta does not know any of that. She remembers only the pale woman who looked at her son and said: mine.   <only if you chose "The child is mine. One day I will come for him." (The False House)>
-  Lyta does not know any of that. She knows only that her son was conceived in the Dreaming, and that its queen has always watched him.   <not if you chose "The child is mine. One day I will come for him." (The False House)>
-  In the Dreaming, Lucienne brings Aurie the news. Aurie rises from her throne.
+  Lyta does not know any of that. She knows only that her son was carried in the Dreaming, and that its queen has always watched him.   <not if you chose "The child is mine. One day I will come for him." (The False House)>
+  In the Dreaming, Lucienne brings Aurie the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames the Queen of Dreams. It was Loki. Aurie rises from her throne.
+  Far away, Desire watches, and does nothing to stop it.
   > CHOICE: "Find the child. Whatever it takes."  -> next: The Search
       Aurie sends her people out into the waking world, into every dream in every city.
   > CHOICE: "I will go to Lyta myself."   <not if you chose "The child is mine. One day I will come for him." (The False House)>  -> next: Lyta's Door
@@ -1171,56 +1220,63 @@
   A raven flies over a thousand sleeping streets, listening to every dream.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Lucienne walks a thousand sleeping minds, lantern raised, listening.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   In a cold house by the sea, Loki holds the boy above a strange silver fire, to burn away everything mortal in him.
+  A child of the Dreaming made a god would be a weapon against its queen, and Loki would own him.
   The fire would make him a god, and empty him of everything that is Lyta's.
   Matthew dives, screaming, straight at Loki's eyes.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   [she must tap "Drive him back." within 4.5 s, or the story goes to "The fire finishes"]
-  Lucienne steps out of the dark, and says the one name Loki fears.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
+  Lucienne steps out of the dark, and says Odin's name, the one name Loki fears.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Loki drops the child and is gone. Daniel is safe. Daniel is safe.
-  But it is too late. Lyta has already gone looking for the ones who punish crimes against kin.
+  The Corinthian is waiting outside the cold house. When he sees who has come for the boy, he smiles, steps aside, and is gone.   <only if you chose "Go, then. You're not my concern." (The Corinthian)>
+  But it is too late. Lyta has already gone looking for the Kindly Ones, the old powers who punish those who spill their own family's blood.
   > CHOICE: "Bring him to the Dreaming. He will be safe there."  -> next: Thessaly
       Daniel sleeps in the library, among the books, and does not cry once.
   > CHOICE: "Take him home, and wait for his mother."  -> next: Thessaly
       Daniel sleeps in his own crib again. His mother is not there to see it.
 
 === The fire finishes  (dead end: goes back to "The Search")
-  Matthew is too slow, and so is she. The fire finishes its work.
+  Matthew is too slow. The fire finishes its work.
   The boy is a god's now, and no longer Lyta's.
 
 === Chapter 26 · Lyta's Door :: Lyta's Door
   Aurie knocks on the door of a small apartment. It opens before she has finished.
   Lyta has not slept in three days. She is holding a kitchen knife, and she knows exactly who is standing on her step.
   [TALK with Lyta: she types anything she likes, or picks a suggestion]
-    Lyta opens: "You. You have the nerve to come here. Where is he? Where is my son?"
+    Lyta opens: "You. You have the nerve to come here. You took my son. You burned him."
   > the talk can end with: "Then come with me. We'll find him together."   <only if her mercy is at least 5>  -> next: Together
       Lyta puts the knife down on the table, very carefully, and picks up her coat.
   > the talk can end with: "Then there is nothing more to say."  -> next: Thessaly
       Lyta slams the door. Behind it, she starts to walk, barefoot, out of the back of the building and into the night.
+      Lyta will not hear her, and Aurie's pride will not beg.
 
 === Together
+  Lucienne has read it in a hundred dreams: Loki took him, to a cold house by the sea.
   They find Loki in a cold house by the sea, holding the boy above a strange silver fire.
   Lyta does not wait for Aurie. She walks straight into the fire's light, and takes her son out of a god's hands.
   Loki looks at the two of them, and decides he has somewhere else to be.
   Lyta holds Daniel, and shakes, and does not let go.
-  Lyta never goes looking for the Kindly Ones. But they have not forgotten Orphea. A daughter's blood does not need a mother to speak for it.   <only if you chose "Go to her, my daughter." (The Price)>
+  Lyta never goes looking for the Kindly Ones, the old powers who punish those who spill their own family's blood. But they have not forgotten Orphea. Her blood is claim enough, and no one needs to call them.   <only if you chose "Go to her, my daughter." (The Price)>
   And the Kindly Ones, who were never called, and have no claim on her, do not come.   <not if you chose "Go to her, my daughter." (The Price)>
   > CHOICE: "Go home, and wait for them."   <only if you chose "Go to her, my daughter." (The Price)>  -> next: The Choice
-      Aurie goes home to wait for them.
+      Aurie goes home to wait for them. She did what she did. She will not run from it.
   > CHOICE: "Go home. It's over."   <not if you chose "Go to her, my daughter." (The Price)>  -> next: The Song That Never Ends
 
 === Chapter 27 · Thessaly :: Thessaly
   Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.
-  She has one thought left: someone must pay for her son. There are old powers who punish that crime. She does not know their road. She only walks.
+  She has one thought left: someone must pay for her son. There are old powers who punish those who spill their own family's blood. If Aurie ever has, Lyta's grief will lead them to her. She does not know their road. She only walks.
   [on screen: "A crossroads, under a low moon"]
   Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.
   Thessaly, the last of the witches of Thessaly, in Greece. Poets wrote about her kind before Homer: women who can pull the moon down out of the sky.
   Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.
-  When she heard a mother crying that the Queen of Dreams had stolen her son, she believed it. It sounded like Aurie. So she hid Lyta from every dream that came looking, and tonight she will show her the way.
+  When she heard a mother crying that the Queen of Dreams had killed her son, she believed it. It sounded like Aurie. So she hid Lyta from every dream that came looking, and tonight she will show her the way.
   At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.
+  They are the same Three who answered Aurie's questions at the crossroads, long ago. This is their other face.
   They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.   <only if you chose "Go to her, my daughter." (The Price)>
   They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet.   <not if you chose "Go to her, my daughter." (The Price)>
   In the Dreaming, Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.
   Aurie steps out of the mist onto the road.
+  Aurie could show her the boy. But Lyta has stopped hearing anything the Queen of Dreams says. She would call it one more dream.   <only if you chose "Bring him to the Dreaming. He will be safe there." (The Search)>
+  Aurie could show her the boy. But Lyta has stopped hearing anything the Queen of Dreams says. She would call it one more dream.   <only if you chose "Take him home, and wait for his mother." (The Search)>
   [TALK with Thessaly: she types anything she likes, or picks a suggestion]
     Thessaly opens: "Oh, good. It's you. I was hoping we could skip the part where you threaten me. Lyta has a right to ask. Go home."
   > the talk can end with: "Go, then."   <only if you chose "Go to her, my daughter." (The Price)>  -> next: The Siege
@@ -1232,13 +1288,17 @@
       Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.
       Lyta is already at the loom.
   > the talk can end with: "Tell her the truth about Loki. Then go."   <only if you chose "Go to her, my daughter." (The Price)>  -> next: The Siege
-      Thessaly looks at her for a long moment, and nods once. She keeps her word, in her fashion.
+      Thessaly looks at her for a long moment, and nods once. She will tell Lyta. Whether Lyta listens is another matter.
   > the talk can end with: "Then let her see for herself."   <not if you chose "Go to her, my daughter." (The Price)>  -> next: The Song That Never Ends
       Lyta comes to the three old women at the loom, and asks for vengeance. They look at her kindly, and say: we cannot.
 
 === The Song That Never Ends
-  The Kindly Ones have no claim on Aurie. She never spilled her daughter's blood. She only broke her word.
-  Lyta's grief has nowhere to go. Thessaly takes her somewhere far away, and teaches her to live with it.   <not if you chose "Then come with me. We'll find him together." (Lyta's Door)>
+  The Kindly Ones have no claim on Aurie. She never spilled her daughter's blood.
+  She only broke her word to her, and that is a debt no court collects.   <only if you chose "I promise. Tell me where he is." (The Daughter)>
+  Lyta's grief has nowhere to go. Thessaly takes her somewhere far away, and teaches her to live with it.   <not if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "Take him home, and wait for his mother." (The Search)>
+  Lyta comes home to find her son asleep in his crib, alive. She never learns who brought him back.   <only if you chose "Take him home, and wait for his mother." (The Search)>
+  Daniel grows up in the Dreaming's library. One day, Lucienne promises, he will be told who his mother was.   <only if you chose "Bring him to the Dreaming. He will be safe there." (The Search)>
+  Lucienne carries a small boy out of a cold house by the sea. He grows up in the Dreaming's library.   <not if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "Take him home, and wait for his mother." (The Search); not if you chose "Bring him to the Dreaming. He will be safe there." (The Search)>
   Lyta keeps her son. He grows up ordinary, and loved, and dreams very vividly.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door)>
   Aurie keeps her realm. She keeps her throne. She keeps everything.
   And on a Greek island, a head that cannot die is still singing, and on still nights she can hear it from her throne.
@@ -1250,28 +1310,29 @@
   The Kindly Ones come to the Dreaming. Three old women, who were once the Maiden, the Mother and the Crone.
   They do not hurry. They do not need to. Everything they touch turns to sand and is gone.
   Lyta gave them her claim. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.
-  The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They let every dream leave the library before they touch it.   <only if you chose "Thank you, sisters. I owe you three kindnesses." (The Three Who Are One)>
-  The Crone remembers a queen who was rude to her at a crossroads, long ago. They begin with the library.   <only if you chose "I have what I came for. Goodbye." (The Three Who Are One)>
+  The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They let every dream leave the library before they touch it.   <only if you chose "Thank you, sisters. I owe you three kindnesses." (The Three Who Are One) or in the talk in The Three Who Are One, Aurie thanks them sincerely, or offers them something in return.>
+  The Crone remembers a queen who was rude to her at a crossroads, long ago. They begin with the library.   <only if you chose "I have what I came for. Goodbye." (The Three Who Are One) or in the talk in The Three Who Are One, Aurie orders them about, threatens them, or is contemptuous.>
   Lyta walks behind them. She has stopped feeling anything at all.   <not if you chose "Tell her the truth about Loki. Then go." (Thessaly)>
   Lyta walks behind them. Thessaly told her the truth, and she has started, very quietly, to doubt.   <only if you chose "Tell her the truth about Loki. Then go." (Thessaly)>
   She does not know that her son is alive. In a cold house by the sea, Loki was holding him above a silver fire, to burn the mortal out of him.   <not if you chose "Bring him to the Dreaming. He will be safe there." (The Search); not if you chose "Take him home, and wait for his mother." (The Search)>
-  Lucienne found them, because no one had told her not to look. She said the one name Loki fears, and he let the boy go.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib); not if you chose "Bring him to the Dreaming. He will be safe there." (The Search); not if you chose "Take him home, and wait for his mother." (The Search)>
-  When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said the one name Loki fears, and he let the boy go.   <not if you chose "A mortal cannot harm the Dreaming." (The Empty Crib); not if you chose "Bring him to the Dreaming. He will be safe there." (The Search); not if you chose "Take him home, and wait for his mother." (The Search)>
+  Lucienne found them, because no one had told her not to look. She said Odin's name, the one name Loki fears, and he let the boy go.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib); not if you chose "Bring him to the Dreaming. He will be safe there." (The Search); not if you chose "Take him home, and wait for his mother." (The Search)>
+  When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said Odin's name, the one name Loki fears, and he let the boy go.   <not if you chose "A mortal cannot harm the Dreaming." (The Empty Crib); not if you chose "Bring him to the Dreaming. He will be safe there." (The Search); not if you chose "Take him home, and wait for his mother." (The Search)>
   Daniel sleeps in the Dreaming now, among the books, while his mother walks the other way.   <not if you chose "Bring him to the Dreaming. He will be safe there." (The Search); not if you chose "Take him home, and wait for his mother." (The Search)>
   Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library.   <only if you chose "No. This ends here." (Thessaly)>
   Aurie stands on the palace steps and watches her realm burn.
   Lucienne is beside her, lantern in hand. Behind them, every dream that lives here is waiting to be told what to do.
   Matthew lands on her shoulder. Boss. Tell us what to do.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   And then, one by one, the friends she made come to her door.
-  Paul McGuire, an old man now, dreams himself to the gates, holding Alex Burgess by the hand. For once in his life, Alex is not afraid.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son)>
+  Paul McGuire, an old man now, dreams himself to the gates, holding Alex Burgess by the hand. For once in his life, Alex is not afraid.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son)>
   Johanna Constantine walks in out of a dream she should not be able to reach, chalk in one hand, cigarette in the other. You gave Rachel a good death, she says. I pay my debts.   <only if you chose "Give her one last good dream, and let her go in peace." (Rachel)>
-  Fiddler's Green comes too, as a big, gentle man in a green coat, and where he stands, the grass will not burn.   <only if you chose "First, walk with me in the green country." (The Mending)>
+  Fiddler's Green comes too, as a big, gentle man in a green coat, and where he stands, the grass will not burn.   <only if you chose "First, walk with me in Fiddler's Green." (The Mending)>
   From Faerie, a line of pale knights on white horses, sent by the court that holds Hell's key, and remembers who gave it.   <only if you chose "The key goes to Faerie." (The Suitors)>
-  Rose Walker, who was nearly the end of all dreams, dreams a wall of quiet across the eastern gate.   <only if you chose "Thank you, Unity." (Unity)>
-  Hob Gadling, who has been a soldier in four centuries, dreams himself to the gates with a sword, and swears at the Furies in Middle English.   <only if you chose "Perhaps." (1889)>
+  Rose Walker, who was nearly the end of all dreams, dreams a wall of quiet across the eastern gate.   <only if you chose "No. Not you. There has to be another way." (The Vortex)>
+  Hob Gadling, who has been a soldier in four centuries, dreams himself to the gates with a sword, and swears at the Furies in Middle English.   <only if you chose "Perhaps." (1889) or you chose "You are my friend, Hob." (1989)>
   And Delirium arrives in a storm of coloured fish, and sends the Kindly Ones' road wandering in circles.   <only if you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium)>
   And Delirium arrives in a storm of coloured fish, because her sister once came into her realm to say sorry.   <only if you chose "I'm sorry, Delirium. I was unkind. Come back with me." (The Silent Sister); not if you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium)>
-  Aurie looks at who has come for her, and for the first time in her long life, she is not alone.
+  Aurie looks at who has come for her, and for the first time in her long life, she is not alone.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "Give her one last good dream, and let her go in peace." (Rachel) or you chose "First, walk with me in Fiddler's Green." (The Mending) or you chose "The key goes to Faerie." (The Suitors) or you chose "Thank you, Unity." (Unity) or you chose "You are my friend, Hob." (1989) or you chose "Stay, Matthew. Be my raven." (The Raven) or you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium) or you chose "I'm sorry, Delirium. I was unkind. Come back with me." (The Silent Sister)>
+  Aurie looks at the empty steps. No one has come. She has never let anyone close enough to come.   <not if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "Give her one last good dream, and let her go in peace." (Rachel) or you chose "First, walk with me in Fiddler's Green." (The Mending) or you chose "The key goes to Faerie." (The Suitors) or you chose "Thank you, Unity." (Unity) or you chose "You are my friend, Hob." (1989) or you chose "Stay, Matthew. Be my raven." (The Raven) or you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium) or you chose "I'm sorry, Delirium. I was unkind. Come back with me." (The Silent Sister)>
   > CHOICE: "Hold the gates with my friends."   <only if she has at least 4 allies>  -> next: Nuala's Boon
       They hold. All night the Kindly Ones walk up the steps, and all night her friends turn them back.
       By dawn the Dreaming is still standing. The Kindly Ones have not gone. They have only learned to wait.
@@ -1279,11 +1340,12 @@
   > CHOICE: "Take them all and go. Hide. Live."  -> next: Nuala's Boon
       Lucienne leads the dreams out through the back of the library, a long line of lanterns into the dark.
       She looks back once. Aurie does not let her see her face.
-  > CHOICE: "Stand with me. Hold the gates."  -> next: Nuala's Boon
+  > CHOICE: "Stand with me, Lucienne. Just us. Hold the gates."  -> next: Nuala's Boon
       They stand. Lucienne stands at the front, with her lantern, as the three old women come up the steps.
       The lantern goes out.
 
 === Chapter 29 · Nuala's Boon :: Nuala's Boon
+  Months ago, her brother called Nuala home to Faerie. She went, and never stopped wishing she had stayed.
   In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.
   And the old laws pull Aurie out of her burning realm, into a quiet glade in Faerie.
   [TALK with Nuala: she types anything she likes, or picks a suggestion]
@@ -1301,43 +1363,48 @@
   Aurie comes home to what is left of her throne room. The Kindly Ones are at the door, patient as winter.   <not if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "Hold the gates with my friends." (The Siege)>
   Aurie comes home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "Hold the gates with my friends." (The Siege)>
   Aurie comes home to a realm still standing, her friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.   <only if you chose "Hold the gates with my friends." (The Siege)>
-  On the walls, the sigils of her family glow like doors. Desire's is laughing. Delirium's is weeping. Destruction's is open.   <not if you chose "Touch my family again and I will end you." (Desire's Threshold)>
-  On the walls, the sigils of her family glow like doors. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.   <only if you chose "Touch my family again and I will end you." (Desire's Threshold)>
+  On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.   <not if you chose "Touch my family again and I will end you." (Desire's Threshold)>
+  On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.   <only if you chose "Touch my family again and I will end you." (Desire's Threshold)>
   And on the steps of her throne, someone is sitting, feeding crumbs to a pigeon that should not be there.
   Her sister has come to her, at the end, as she comes to everyone.
+  Death tells her what she already knows. If Aurie goes with her, the Kindly Ones' claim ends with her, and the Dreaming passes to the child it has already chosen: Lyta's son.
   [TALK with Death: she types anything she likes, or picks a suggestion]
     Death opens: "Hey. You took your time, you know. Sit down a minute. They'll wait. They always wait for me."
   > the talk can end with: "Take her hand."   <only if you chose "Go to her, my daughter." (The Price); only if her mercy is at least 6>  -> next: The Wake
       Aurie takes her sister's hand.
-      And somewhere in the Dreaming, in the library, a small boy opens his eyes, and they are full of stars.
-  > the talk can end with: "No. I am the queen of this realm."  -> next: The King Who Would Not Change
+      And somewhere in the Dreaming, in the library, a small boy opens his eyes, and they are full of stars.   <not if you chose "Take him home, and wait for his mother." (The Search); not if you chose "Then come with me. We'll find him together." (Lyta's Door)>
+      And in his own bed in the waking world, a small boy opens his eyes, and they are full of stars.   <only if you chose "Take him home, and wait for his mother." (The Search)>
+      And in his own bed in the waking world, a small boy opens his eyes, and they are full of stars.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "Bring him to the Dreaming. He will be safe there." (The Search)>
+  > the talk can end with: "No. I am the queen of this realm."  -> next: The Queen Who Would Not Change
       Aurie stands. Death looks at her for a long time, and then she is gone, and the doors open.
   > the talk can end with: "Walk through Destruction's door."   <only if you chose "Perhaps you're right, brother." (Destruction)>  -> next: The Deserter
       Aurie stands, and crosses the room, and steps through the open door her brother left behind.
 
 === The Wake
-  [on screen: "Litharge, the city of the dead"]
+  [on screen: "Litharge, where the Endless mourn their own"]
   The Dreaming has a new lord. Daniel, grown in a night, robed in white where Aurie wore black.
   Because her friends held the gates, Daniel inherits a Dreaming that is whole: every dream, every door, every book.   <only if you chose "Hold the gates with my friends." (The Siege)>
   He is not her. He is kinder, and he will make his own mistakes. But he remembers her, and he always will.
   Everyone comes to her wake.
-  Hob Gadling, who calls her his friend out loud, to everyone, and dares them to argue.   <only if you chose "Perhaps." (1889)>
-  Rose Walker, alive because an old woman loved her.   <only if you chose "Thank you, Unity." (Unity)>
+  Hob Gadling, who calls her his friend out loud, to everyone, and dares them to argue.   <only if you chose "Perhaps." (1889) or you chose "You are my friend, Hob." (1989)>
+  Rose Walker, alive because an old woman loved her.   <only if you chose "Thank you, Unity." (Unity) or you chose "No. You have given enough, Unity. I will find another way." (Unity)>
   She still has the dream Aurie gave her. She has never told anyone.   <only if you chose "Sleep well, Rose. From tonight, one good dream a night. My word on it." (The Morning After)>
-  Calliope, who came to forgive, and did.   <only if you chose "You wanted ideas. Have them all." (Richard Madoc)>
+  Calliope, who came to forgive her for their daughter, and did.   <only if you chose "You wanted ideas. Have them all." (Richard Madoc) or you chose "She decides." (Richard Madoc) or you chose "Then you'll have nothing." (Richard Madoc)>
   Johanna Constantine, smoking at the back, who will deny that she came.   <only if you chose "Give her one last good dream, and let her go in peace." (Rachel)>
   Matthew, who will not stop saying boss.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
-  Lucienne, who kept the library while the Dreaming burned.   <only if you chose "Take them all and go. Hide. Live." (The Siege)>
-  Lucienne is not there. Her lantern is, on an empty chair.   <only if you chose "Stand with me. Hold the gates." (The Siege)>
+  Lucienne, who led the dreams to safety while the Dreaming burned.   <only if you chose "Take them all and go. Hide. Live." (The Siege)>
+  Lucienne, who held the gates beside her friends, lantern high.   <only if you chose "Hold the gates with my friends." (The Siege)>
+  Lucienne is not there. Her lantern is, on an empty chair.   <only if you chose "Stand with me, Lucienne. Just us. Hold the gates." (The Siege)>
   Lucienne, at the front, with her lantern, who never had to see the Dreaming burn.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door)>
   Nuala of Faerie, holding a single white flower.   <only if you chose "I'll stay. As long as you need." (Nuala's Boon)>
-  And from Fiddler's Green, a whole meadow of wildflowers, which walked there by itself.   <only if you chose "First, walk with me in the green country." (The Mending)>
-  The ghost of Alex Burgess, young again, who finally gets to say thank you.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son); not if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son)>
-  Alex Burgess and Paul McGuire, in a dream they share now, side by side at the back, holding hands. He was the boy on the stairs. He came.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son)>
-  Lyta Hall stands at the back, holding her son's hand, and does not look away.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door)>
+  And from Fiddler's Green, a whole meadow of wildflowers, which walked there by itself.   <only if you chose "First, walk with me in Fiddler's Green." (The Mending)>
+  The ghost of Alex Burgess, young again, who finally gets to say thank you.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "Enough. I lift it." (Paul); not if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son)>
+  Alex Burgess and Paul McGuire, in a dream they share now, side by side at the back, holding hands. He was the boy on the stairs. He came.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son)>
+  Lyta Hall stands at the back. Her son belongs to the Dreaming now. She lets him go, a little, and does not look away.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door)>
+  Lyta Hall does not come. Far away, Thessaly is teaching her to live with what she did.   <not if you chose "Then come with me. We'll find him together." (Lyta's Door)>
   At the very back, a man with no wings, who once owned Hell, plays one quiet song on a borrowed piano.   <only if you chose "Give me the key. And the knife. I will help you." (Hell, Empty)>
   That night a waitress called Bette, who writes stories with happy endings, dreams of the funeral, and cries, and does not know why.   <only if you chose "Go in through the dreams of the people inside." (Twenty-Four Hours)>
-  And the Endless come, all of them, which has not happened in a very long time.
+  And the Endless come, which has not happened in a very long time.
   Destiny, who closes his book for one hour: the only hour in all of time he has not read.
   Desire, who weeps, and is surprised by it.
   Despair, who holds her twin's hand, and lets it.
@@ -1347,9 +1414,11 @@
   And Death, who speaks last. She was the best of us, she says. She learned to change. Most of us never do.
   -> next: The Last Dream
 
-=== The King Who Would Not Change
+=== The Queen Who Would Not Change
   Aurie fights. And because she is Dream of the Endless, she wins.   <not if you chose "Hold the gates with my friends." (The Siege)>
   Aurie fights, with her friends at her side. And because she is Dream of the Endless, she wins.   <only if you chose "Hold the gates with my friends." (The Siege)>
+  It costs her half her people, turned to sand, and the Dreaming is grey for a hundred years.
+  Lyta's son grows up far from the Dreaming, and never learns what he almost was.
   The Kindly Ones are gone. So is almost everything else.   <not if you chose "Hold the gates with my friends." (The Siege)>
   The Kindly Ones are gone. The Dreaming is scarred, but it stands, and her friends are still in it.   <only if you chose "Hold the gates with my friends." (The Siege)>
   She stands before her cracked throne in a realm of ash, and the nightmares she can no longer hold drift out into the waking world.
@@ -1358,11 +1427,12 @@
   -> next: The End
 
 === The Deserter
-  Aurie walks away from the Dreaming, as her brother once walked away from his realm.
+  Aurie walks away from the Dreaming, as her brother once walked away from his realm.   <not if you chose "Then keep me here. Let the Dreaming go." (Nuala's Boon)>
+  Aurie stays in Faerie with Nuala, and lets the Dreaming go.   <only if you chose "Then keep me here. Let the Dreaming go." (Nuala's Boon)>
   Without her, the Dreaming fades, slowly, like a dream does after waking.
-  Delirium comes looking for her, years later, and finds only ruins and a door that will not open.
+  Delirium comes looking for her, years later, and finds only ruins and a door that will not open.   <not if you chose "Perhaps you're right, brother." (Destruction)>
   In Destiny's book, her chapter stops in the middle of a sentence.
-  Somewhere far away, in a small house by a painted sea, two sisters laugh at a very bad poem.   <only if you chose "Perhaps you're right, brother." (Destruction)>
+  Somewhere far away, in a small house by a painted sea, a brother and a sister laugh at a very bad poem. Delirium finds them, in the end, and stays.   <only if you chose "Perhaps you're right, brother." (Destruction)>
   -> next: The End
 
 === Chapter 31 · The Wake :: The Last Dream
@@ -1381,8 +1451,8 @@
 === Sunday Mourning
   [on screen: "The White Horse · years later"]
   Hob Gadling comes to the White Horse every year now, on the same day, and buys two pints.
-  He raises one to the empty chair. To my friend, he says, to anyone who will listen.   <only if you chose "Perhaps." (1889)>
-  He never did hear her say the word. He buys her a pint anyway.   <not if you chose "Perhaps." (1889)>
+  He raises one to the empty chair. To my friend, he says, to anyone who will listen.   <only if you chose "Perhaps." (1889) or you chose "You are my friend, Hob." (1989)>
+  He never did hear her say the word. He buys her a pint anyway.   <not if you chose "You are my friend, Hob." (1989)>
   One year, the chair is not empty. A young woman in black, with a silver ankh at her throat, sits down across from him.
   Hello, Hob, says Death. My sister asked me to look in on you. Do you want to come with me?
   Hob thinks about it for a long time. Then he grins like a boy. Not yet, he says. Life's too good. Ask me again in a hundred years.
@@ -1401,10 +1471,11 @@
 === Hand in Hand
   And somewhere past the end of every story, two sisters walk together down a long road of light.
   [she must hold "Take her hand."]
-  One of them wears black, and has finally stopped being afraid.
+  One of them, the queen who wore black, has finally stopped being afraid of change.
   Behind them, in the Dreaming, a new lord in white is being kind to a frightened dream.   <only if you chose "Be kinder than I was. It is not weakness. I learned that too late." (The Last Dream)>
   Behind them, in the Dreaming, a new lord in white keeps a promise that costs him something.   <only if you chose "Keep your word, even when it costs you everything. Especially then." (The Last Dream)>
-  Behind them, in the Dreaming, a new lord in white lets a raven fall asleep on his shoulder.   <only if you chose "Let them love you. I never let anyone close enough. Don't make my mistake." (The Last Dream)>
+  Behind them, in the Dreaming, a new lord in white lets a raven fall asleep on his shoulder.   <only if you chose "Let them love you. I never let anyone close enough. Don't make my mistake." (The Last Dream); only if you chose "Stay, Matthew. Be my raven." (The Raven)>
+  Behind them, in the Dreaming, a new lord in white lets a frightened dream fall asleep in his arms.   <only if you chose "Let them love you. I never let anyone close enough. Don't make my mistake." (The Last Dream); not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   -> next: The End
 
 === The End  (end of a part)
