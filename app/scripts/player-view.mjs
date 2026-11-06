@@ -1,0 +1,83 @@
+// The story as the player sees it, and nothing else: every line on screen, every choice and what it shows next, with
+// each conditional line labelled by the choice that unlocks it in plain words. No canon, no notes, no flag names, no
+// prompts. It is what a sense read is done against (owner, 2026-11-06: "it kept having gaps; can we do a deep finding
+// instead?"). Earlier story reads used the full script with its notes, or one play-through, so a reader who knew the
+// comic filled in what the screen never said. Also writes a hash of each chapter's on-screen text, so check-story can
+// refuse a chapter that changed since it was last read for sense (audit/sense-<book>.json).
+//   node scripts/player-view.mjs <bookId>          -> ../audit/<bookId>-player-view.txt, ../audit/<bookId>-chapters.json
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const id = process.argv[2];
+if (!id) { console.error("usage: player-view.mjs <bookId>"); process.exit(2); }
+const book = JSON.parse(readFileSync(join(here, "..", "src", "content", "books", id, "book.json"), "utf8"));
+const S = book.scenes;
+const order = Object.keys(S); // the player's order, as Player.tsx uses it
+
+// Where each flag comes from, said the way a player would remember it.
+const origin = new Map();
+for (const sc of Object.values(S)) {
+  for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !origin.has(f)) origin.set(f, `you chose "${c.text}" (${sc.title})`);
+  for (const [tag, c] of Object.entries(sc.conversation?.consequences ?? {})) {
+    const said = `in the talk in ${sc.title}, ${c.when.replace(/^She /, "Aurie ").replace(/^Aurie /, "Aurie ")}`;
+    if (!origin.has(`C_${tag}`)) origin.set(`C_${tag}`, said);
+    for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !origin.has(f)) origin.set(f, said);
+  }
+}
+const plain = (f) => (f.includes(":") ? `(from an earlier book) ${f}` : origin.get(f) ?? `(${f}: set nowhere in this book)`);
+const when = (x) => [
+  ...(x.if ?? []).map((f) => `only if ${plain(f)}`),
+  ...(x.unless ?? []).map((f) => `not if ${plain(f)}`),
+].join("; ");
+const req = (r) => !r ? "" : [
+  ...(r.flags ?? []).map((f) => `only if ${plain(f)}`),
+  ...(r.notFlags ?? []).map((f) => `not if ${plain(f)}`),
+  ...Object.entries(r.traits ?? {}).map(([t, n]) => `only if her ${t} is at least ${n}`),
+  ...Object.entries(r.vars ?? {}).map(([t, n]) => `only if she has at least ${n} ${t}`),
+].join("; ");
+const name = (k) => k.split("-")[0].replace(/^./, (c) => c.toUpperCase());
+
+const beatLines = (beats, pad) => beats.flatMap((x) => {
+  const out = [];
+  const w = when(x);
+  if (x.card) out.push(`${pad}[on screen: "${x.card}"${x.credit ? ` / ${x.credit}` : ""}]`);
+  if (x.text) out.push(`${pad}${x.text}${w ? `   <${w}>` : ""}`);
+  else if (w && (x.gesture)) out.push(`${pad}<${w}>`);
+  if (x.gesture) out.push(`${pad}[she must ${x.gesture.kind} "${x.gesture.prompt}"${x.gesture.within ? ` within ${x.gesture.within / 1000} s, or the story goes to "${S[x.gesture.fail]?.title ?? x.gesture.fail}"` : ""}]`);
+  return out;
+});
+
+const lines = [], chapters = {};
+let chapter = book.start, buf = [];
+const flush = () => { if (buf.length) chapters[chapter] = { title: S[chapter]?.episodeTitle ?? S[chapter]?.title ?? chapter, hash: createHash("sha1").update(buf.join("\n")).digest("hex").slice(0, 16) }; buf = []; };
+for (const sid of order) {
+  const s = S[sid];
+  if (s.episodeTitle && sid !== chapter) { flush(); chapter = sid; }
+  const block = [];
+  block.push(`\n=== ${s.episodeTitle ? `${s.episodeTitle} :: ` : ""}${s.title}${s.type === "end" ? (s.retryFrom ? `  (dead end: goes back to "${S[s.retryFrom]?.title}")` : "  (end of a part)") : ""}`);
+  if (s.branch) block.push(`  [this scene is skipped to "${S[s.branch[0].next]?.title}" ${req(s.branch[0].requires)}]`);
+  block.push(...beatLines(s.beats ?? [], "  "));
+  if (s.conversation) {
+    const c = s.conversation;
+    block.push(`  [TALK with ${c.name ?? name(c.character)}: she types anything she likes, or picks a suggestion]`);
+    if (c.opening) block.push(`    ${c.name ?? name(c.character)} opens: "${c.opening}"`);
+    if (c.timeout) block.push(`    [she has ${c.timeout.within / 1000} s to answer each line]`);
+  }
+  for (const ch of s.choices ?? []) {
+    const r = req(ch.requires);
+    block.push(`  > ${s.conversation ? "the talk can end with" : "CHOICE"}: "${ch.text}"${r ? `   <${r}>` : ""}  -> next: ${S[ch.next]?.title ?? ch.next}`);
+    block.push(...beatLines(ch.aftermath ?? [], "      "));
+    if (ch.remembered) block.push(`      [shown: ${ch.remembered}]`);
+  }
+  if (s.next) block.push(`  -> next: ${S[s.next]?.title ?? s.next}`);
+  lines.push(...block);
+  buf.push(...block);
+}
+flush();
+const out = join(here, "..", "..", "audit", `${id}-player-view.txt`);
+writeFileSync(out, lines.join("\n") + "\n");
+writeFileSync(join(here, "..", "..", "audit", `${id}-chapters.json`), JSON.stringify(chapters, null, 1) + "\n");
+console.log(`${order.length} scenes, ${Object.keys(chapters).length} chapters -> ${out}`);

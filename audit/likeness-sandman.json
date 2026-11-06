@@ -1,7 +1,7 @@
 {
  "book": "sandman",
  "pass": 0.4,
- "bookStamp": 1793931110,
+ "bookStamp": 1793931649,
  "pictures": [
   {
    "id": "0.0-eyes",
@@ -378,6 +378,78 @@
    "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
   },
   {
+   "id": "still-alex-frees",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-alex-frees.jpg",
+   "stamp": "140571:1793808962",
+   "back": true,
+   "identity": [
+    "alex-1988",
+    "aurie"
+   ],
+   "where": [
+    "1.5k"
+   ],
+   "score": 0.066,
+   "worst": null,
+   "verdict": "seen from behind"
+  },
+  {
+   "id": "still-alex-frees",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-alex-frees.jpg",
+   "stamp": "140571:1793808962",
+   "back": false,
+   "identity": [
+    "alex-1988",
+    "aurie"
+   ],
+   "where": [
+    "1.5k"
+   ],
+   "score": 0.415,
+   "worst": null,
+   "verdict": "pass"
+  },
+  {
+   "id": "1.5k-a",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/1.5k-a.mp4",
+   "stamp": "1145042:1793824271",
+   "back": true,
+   "identity": [
+    "alex-1988",
+    "aurie"
+   ],
+   "where": [
+    "1.5k"
+   ],
+   "score": 0.067,
+   "worst": 0.057,
+   "verdict": "seen from behind"
+  },
+  {
+   "id": "1.5k-a",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/1.5k-a.mp4",
+   "stamp": "1145042:1793824271",
+   "back": false,
+   "identity": [
+    "alex-1988",
+    "aurie"
+   ],
+   "where": [
+    "1.5k"
+   ],
+   "score": 0.286,
+   "worst": 0.182,
+   "verdict": "waived (owner, 2026-11-05 (\"Accept them\"))"
+  },
+  {
    "id": "1.5b",
    "who": "aurie",
    "kind": "clip",
@@ -501,76 +573,88 @@
    "verdict": "no readable face"
   },
   {
-   "id": "still-alex-frees",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-alex-frees.jpg",
-   "stamp": "140571:1793808962",
-   "back": true,
-   "identity": [
-    "alex-1988",
-    "aurie"
-   ],
-   "where": [
-    "1.5k"
-   ],
-   "score": 0.066,
-   "worst": null,
-   "verdict": "seen from behind"
-  },
-  {
-   "id": "still-alex-frees",
+   "id": "still-paul-1988",
    "who": "alex",
    "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-alex-frees.jpg",
-   "stamp": "140571:1793808962",
+   "file": "app/public/clips/sandman/stills/still-paul-1988.jpg",
+   "stamp": "132449:1793811352",
    "back": false,
-   "identity": [
-    "alex-1988",
-    "aurie"
-   ],
+   "identity": [],
    "where": [
-    "1.5k"
+    "1.6",
+    "1.6/1.6.LIFT"
    ],
-   "score": 0.415,
+   "score": 0.612,
    "worst": null,
    "verdict": "pass"
   },
   {
-   "id": "1.5k-a",
+   "id": "1.6-sleep",
    "who": "aurie",
    "kind": "clip",
-   "file": "app/public/clips/sandman/1.5k-a.mp4",
-   "stamp": "1145042:1793824271",
-   "back": true,
-   "identity": [
-    "alex-1988",
-    "aurie"
-   ],
-   "where": [
-    "1.5k"
-   ],
-   "score": 0.067,
-   "worst": 0.057,
-   "verdict": "seen from behind"
-  },
-  {
-   "id": "1.5k-a",
-   "who": "alex",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/1.5k-a.mp4",
-   "stamp": "1145042:1793824271",
+   "file": "app/public/clips/sandman/1.6-sleep.mp4",
+   "stamp": "1102122:1793827774",
    "back": false,
    "identity": [
     "alex-1988",
     "aurie"
    ],
    "where": [
-    "1.5k"
+    "1.6/1.6.LIFT"
    ],
-   "score": 0.286,
-   "worst": 0.182,
-   "verdict": "waived (owner, 2026-11-05 (\"Accept them\"))"
+   "score": 0.534,
+   "worst": 0.486,
+   "verdict": "pass"
+  },
+  {
+   "id": "1.6-sleep",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/1.6-sleep.mp4",
+   "stamp": "1102122:1793827774",
+   "back": false,
+   "identity": [
+    "alex-1988",
+    "aurie"
+   ],
+   "where": [
+    "1.6/1.6.LIFT"
+   ],
+   "score": 0.361,
+   "worst": 0.108,
+   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+  },
+  {
+   "id": "still-aurie-dawn",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-aurie-dawn.jpg",
+   "stamp": "95816:1792725915",
+   "back": true,
+   "identity": [],
+   "where": [
+    "1.6/1.6.KEEP"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "still-paul-sings",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-paul-sings.jpg",
+   "stamp": "121821:1793810236",
+   "back": false,
+   "identity": [
+    "alex-1988"
+   ],
+   "where": [
+    "1.6/1.6.KEEP"
+   ],
+   "score": 0.522,
+   "worst": null,
+   "verdict": "pass"
   },
   {
    "id": "2.1a",
@@ -675,6 +759,23 @@
    "verdict": "no readable face"
   },
   {
+   "id": "2.8c-walkout",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/2.8c-walkout.mp4",
+   "stamp": "2064236:1793774366",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.8c"
+   ],
+   "score": 0.107,
+   "worst": 0.064,
+   "verdict": "seen from behind"
+  },
+  {
    "id": "still-ruby-inside",
    "who": "aurie",
    "kind": "still",
@@ -728,6 +829,43 @@
    "verdict": "pass"
   },
   {
+   "id": "aurie-mending",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/aurie-mending.mp4",
+   "stamp": "943277:1792853000",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.0"
+   ],
+   "score": 0.539,
+   "worst": 0.499,
+   "verdict": "pass"
+  },
+  {
+   "id": "aurie-news",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/aurie-news.mp4",
+   "stamp": "463828:1792853002",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.0/3.0.GO",
+    "4.2",
+    "5.2a",
+    "6.6b"
+   ],
+   "score": 0.452,
+   "worst": 0.427,
+   "verdict": "pass"
+  },
+  {
    "id": "aurie-family-close",
    "who": "aurie",
    "kind": "clip",
@@ -756,9 +894,9 @@
    ],
    "where": [
     "end-ep3",
-    "end-B",
+    "6.6b",
     "end-R",
-    "6.6b"
+    "end-B"
    ],
    "score": 0.505,
    "worst": 0.476,
@@ -813,26 +951,6 @@
    "verdict": "seen from behind"
   },
   {
-   "id": "aurie-news",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/aurie-news.mp4",
-   "stamp": "463828:1792853002",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "4.2",
-    "3.0/3.0.GO",
-    "5.2a",
-    "7.0"
-   ],
-   "score": 0.452,
-   "worst": 0.427,
-   "verdict": "pass"
-  },
-  {
    "id": "4.3-strike",
    "who": "aurie",
    "kind": "clip",
@@ -848,107 +966,6 @@
    "score": 0.386,
    "worst": 0.118,
    "verdict": "waived (owner, 2026-11-05 (\"Accept them\"))"
-  },
-  {
-   "id": "aurie-mending",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/aurie-mending.mp4",
-   "stamp": "943277:1792853000",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "3.0"
-   ],
-   "score": 0.539,
-   "worst": 0.499,
-   "verdict": "pass"
-  },
-  {
-   "id": "still-paul-1988",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-paul-1988.jpg",
-   "stamp": "132449:1793811352",
-   "back": false,
-   "identity": [],
-   "where": [
-    "1.6",
-    "1.6/1.6.LIFT"
-   ],
-   "score": 0.612,
-   "worst": null,
-   "verdict": "pass"
-  },
-  {
-   "id": "1.6-sleep",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/1.6-sleep.mp4",
-   "stamp": "1102122:1793827774",
-   "back": false,
-   "identity": [
-    "alex-1988",
-    "aurie"
-   ],
-   "where": [
-    "1.6/1.6.LIFT"
-   ],
-   "score": 0.534,
-   "worst": 0.486,
-   "verdict": "pass"
-  },
-  {
-   "id": "1.6-sleep",
-   "who": "alex",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/1.6-sleep.mp4",
-   "stamp": "1102122:1793827774",
-   "back": false,
-   "identity": [
-    "alex-1988",
-    "aurie"
-   ],
-   "where": [
-    "1.6/1.6.LIFT"
-   ],
-   "score": 0.361,
-   "worst": 0.108,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
-  },
-  {
-   "id": "still-aurie-dawn",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-aurie-dawn.jpg",
-   "stamp": "95816:1792725915",
-   "back": true,
-   "identity": [],
-   "where": [
-    "1.6/1.6.KEEP"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "still-paul-sings",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-paul-sings.jpg",
-   "stamp": "121821:1793810236",
-   "back": false,
-   "identity": [
-    "alex-1988"
-   ],
-   "where": [
-    "1.6/1.6.KEEP"
-   ],
-   "score": 0.522,
-   "worst": null,
-   "verdict": "pass"
   },
   {
    "id": "still-madoc-sees",
@@ -983,6 +1000,23 @@
    "verdict": "seen from behind"
   },
   {
+   "id": "5.2e-wake",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/5.2e-wake.mp4",
+   "stamp": "1311386:1793778098",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "5.2e"
+   ],
+   "score": 0.425,
+   "worst": 0.393,
+   "verdict": "pass"
+  },
+  {
    "id": "5.3a",
    "who": "aurie",
    "kind": "clip",
@@ -999,6 +1033,36 @@
    "score": 0.501,
    "worst": 0.046,
    "verdict": "pass"
+  },
+  {
+   "id": "5.3x",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/5.3x.mp4",
+   "stamp": "1103185:1792852961",
+   "back": true,
+   "identity": [],
+   "where": [
+    "5.3w"
+   ],
+   "score": 0.084,
+   "worst": -0.004,
+   "verdict": "seen from behind"
+  },
+  {
+   "id": "5.3y",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/5.3y.mp4",
+   "stamp": "470530:1792852962",
+   "back": true,
+   "identity": [],
+   "where": [
+    "5.3w"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
   },
   {
    "id": "aurie-hob",
@@ -1020,6 +1084,23 @@
    "verdict": "pass"
   },
   {
+   "id": "6.2p-hug",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/6.2p-hug.mp4",
+   "stamp": "2051047:1793832236",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "6.2p/6.2p.YES"
+   ],
+   "score": 0.323,
+   "worst": 0.164,
+   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
+  },
+  {
    "id": "6.2-drain",
    "who": "aurie",
    "kind": "clip",
@@ -1035,6 +1116,81 @@
    "score": 0.375,
    "worst": 0.305,
    "verdict": "waived (owner, 2026-11-05 (\"Accept them\"))"
+  },
+  {
+   "id": "6.2r-a",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/6.2r-a.mp4",
+   "stamp": "1485224:1792852973",
+   "back": true,
+   "identity": [],
+   "where": [
+    "6.2r"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "still-seacliff-car",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-seacliff-car.jpg",
+   "stamp": "128614:1792722290",
+   "back": false,
+   "identity": [],
+   "where": [
+    "6.2r"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "6.2s-a",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/6.2s-a.mp4",
+   "stamp": "2069232:1792853317",
+   "back": true,
+   "identity": [],
+   "where": [
+    "6.2s"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "6.5r",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/6.5r.mp4",
+   "stamp": "1058146:1792852983",
+   "back": true,
+   "identity": [],
+   "where": [
+    "6.5d"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "still-orphea-river",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-orphea-river.jpg",
+   "stamp": "85550:1792727525",
+   "back": false,
+   "identity": [],
+   "where": [
+    "6.5d"
+   ],
+   "score": 0.176,
+   "worst": null,
+   "verdict": "waived (owner, 2026-11-05 (\"river stays\"))"
   },
   {
    "id": "aurie-stream",
@@ -1102,6 +1258,23 @@
    "score": null,
    "worst": null,
    "verdict": "no readable face"
+  },
+  {
+   "id": "aurie-listens",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/sandman/aurie-listens.mp4",
+   "stamp": "814604:1792852999",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "end-R"
+   ],
+   "score": 0.482,
+   "worst": 0.411,
+   "verdict": "pass"
   },
   {
    "id": "aurie-siege",
@@ -1238,179 +1411,6 @@
    "score": 0.428,
    "worst": 0.378,
    "verdict": "pass"
-  },
-  {
-   "id": "aurie-listens",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/aurie-listens.mp4",
-   "stamp": "814604:1792852999",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "end-R"
-   ],
-   "score": 0.482,
-   "worst": 0.411,
-   "verdict": "pass"
-  },
-  {
-   "id": "2.8c-walkout",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/2.8c-walkout.mp4",
-   "stamp": "2064236:1793774366",
-   "back": true,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.8c"
-   ],
-   "score": 0.107,
-   "worst": 0.064,
-   "verdict": "seen from behind"
-  },
-  {
-   "id": "5.2e-wake",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/5.2e-wake.mp4",
-   "stamp": "1311386:1793778098",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "5.2e"
-   ],
-   "score": 0.425,
-   "worst": 0.393,
-   "verdict": "pass"
-  },
-  {
-   "id": "5.3x",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/5.3x.mp4",
-   "stamp": "1103185:1792852961",
-   "back": true,
-   "identity": [],
-   "where": [
-    "5.3w"
-   ],
-   "score": 0.084,
-   "worst": -0.004,
-   "verdict": "seen from behind"
-  },
-  {
-   "id": "5.3y",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/5.3y.mp4",
-   "stamp": "470530:1792852962",
-   "back": true,
-   "identity": [],
-   "where": [
-    "5.3w"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "6.2r-a",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/6.2r-a.mp4",
-   "stamp": "1485224:1792852973",
-   "back": true,
-   "identity": [],
-   "where": [
-    "6.2r"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "still-seacliff-car",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-seacliff-car.jpg",
-   "stamp": "128614:1792722290",
-   "back": false,
-   "identity": [],
-   "where": [
-    "6.2r"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "6.2p-hug",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/6.2p-hug.mp4",
-   "stamp": "2051047:1793832236",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "6.2p/6.2p.YES"
-   ],
-   "score": 0.323,
-   "worst": 0.164,
-   "verdict": "waived (owner, 2026-11-04 23:50 (\"Deploy fix now\": ship the wing-cut fix before the face repairs))"
-  },
-  {
-   "id": "6.2s-a",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/6.2s-a.mp4",
-   "stamp": "2069232:1792853317",
-   "back": true,
-   "identity": [],
-   "where": [
-    "6.2s"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "6.5r",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/sandman/6.5r.mp4",
-   "stamp": "1058146:1792852983",
-   "back": true,
-   "identity": [],
-   "where": [
-    "6.5d"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "still-orphea-river",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/sandman/stills/still-orphea-river.jpg",
-   "stamp": "85550:1792727525",
-   "back": false,
-   "identity": [],
-   "where": [
-    "6.5d"
-   ],
-   "score": 0.176,
-   "worst": null,
-   "verdict": "waived (owner, 2026-11-05 (\"river stays\"))"
   }
  ]
 }

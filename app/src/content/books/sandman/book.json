@@ -335,6 +335,34 @@
       "fx": "dust",
       "ambience": "cellar"
     },
+    "1.2d": {
+      "id": "1.2d",
+      "title": "The Magus Afraid",
+      "pov": "3P",
+      "music": "cellar-dread",
+      "fx": "dust",
+      "ambience": "cellar",
+      "recap": "Aurie told Burgess what she was. He went upstairs white as chalk, and never came down alone again.",
+      "beats": [
+        {
+          "text": "Burgess climbs the cellar stairs very slowly, and locks the door behind him, twice.",
+          "still": "still-burgess-stairs"
+        },
+        {
+          "text": "Upstairs, his small son Alex is sitting on the top step in his pyjamas. He has heard everything.",
+          "still": "still-alex-stairs"
+        },
+        {
+          "text": "Burgess sends him to bed. Then he takes down every mirror in the house.",
+          "still": "still-burgess-mirrors"
+        },
+        {
+          "text": "If he cannot have Death, he will have dreams instead. He will beg you for them for the rest of his life.",
+          "still": "cellar-1916"
+        }
+      ],
+      "next": "1.3"
+    },
     "1.3": {
       "id": "1.3",
       "title": "The world without dreams",
@@ -1347,6 +1375,128 @@
       "ambience": "cellar",
       "recap": "Ethel Cripps stole the three treasures in 1926. Burgess died in 1947, and his son Alex took over the cellar."
     },
+    "1.5k": {
+      "id": "1.5k",
+      "title": "The Keeper's Son",
+      "pov": "POV",
+      "music": "keepers-son",
+      "fx": "glitter",
+      "ambience": "cellar",
+      "recap": "In 1988 Alex Burgess, old and in a wheelchair, broke his father's circle himself and set you free.",
+      "beats": [
+        {
+          "card": "1988",
+          "still": "cellar-1988"
+        },
+        {
+          "text": "Seventy-two years in the glass. Alex is an old man now."
+        },
+        {
+          "text": "All this week he has come down every night to sit with you, the way he did when he was eight.",
+          "still": "still-alex-frees"
+        },
+        {
+          "text": "Tonight he brings a kitchen knife, and Paul does not stop him.",
+          "clip": "1.5k-a"
+        },
+        {
+          "text": "He scrapes one long line through his father's chalk. The circle breaks. The glass sighs, and opens.",
+          "sfx": "wall-scratch"
+        },
+        {
+          "text": "Sixty-two years ago a little boy unlocked a door for someone he loved. Tonight he has unlocked another.",
+          "style": "hook"
+        }
+      ],
+      "conversation": {
+        "character": "alex-freer",
+        "maxTurns": 3,
+        "canon": [
+          "It is 1988. Alex Burgess, seventy-two, in a wheelchair, has just broken his father's binding circle and freed Aurie (Dream of the Endless) after seventy-two years. Paul McGuire, his partner of forty years, stands behind him.",
+          "As a boy Alex came down every night and Aurie gave him kind dreams; at ten he unlocked the door for Ethel Cripps. In the 1970s he threw his father's Order out of the house.",
+          "If Aurie protected him from his father (flag ALEX_PROTECTED), he knows it now and thanks her. If she showed him the boy she remembered (flag ALEX_TRUSTS), he says it was the kindest thing anyone ever did for him.",
+          "He is not pleading for his life. He is tired, unafraid, and only wants to know if she will remember him."
+        ],
+        "opening": "There. It's done. I should have done it when I was ten. Will you go now? Will you... remember me?",
+        "possibilities": [
+          "She thanks him: he laughs, and cries, and Paul takes his hand.",
+          "She asks why now: he says because he is dying, and he wanted to die a free man's son, not a jailer's.",
+          "She is cold: he says he expected nothing, and he is still glad he did it."
+        ],
+        "suggestions": [
+          "Why now, after all these years?",
+          "I will remember you, Alex.",
+          "You were the only one who ever came down to see me."
+        ],
+        "exits": {
+          "1.5k.THANK": "Aurie thanks Alex and blesses his sleep.",
+          "1.5k.CURSE": "Aurie curses him anyway, for seventy years in the glass.",
+          "1.5k.WALK": "Aurie walks out without a word."
+        },
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "1.5k.THANK",
+          "text": "Thank you, Alex. Sleep well, from tonight until the end.",
+          "next": "2.1",
+          "effects": {
+            "traits": {
+              "mercy": 2
+            },
+            "flags": {
+              "ALEX_FREED_HER": true,
+              "ALEX_RELENTED": true
+            },
+            "vars": {
+              "allies": 1
+            }
+          },
+          "remembered": "Alex and Paul will remember that.",
+          "aftermath": [
+            {
+              "text": "For the first time in seventy years, Alex Burgess falls asleep without being afraid of what he will dream."
+            },
+            {
+              "text": "Paul wheels him upstairs. Behind them, the cellar is only a cellar."
+            }
+          ]
+        },
+        {
+          "id": "1.5k.CURSE",
+          "text": "You kept me seventy years. Wake, Alex. Wake forever.",
+          "next": "1.6",
+          "effects": {
+            "traits": {
+              "mercy": -3
+            },
+            "flags": {
+              "ALEX_CURSED": true
+            }
+          },
+          "aftermath": [
+            {
+              "text": "He freed you, and you curse him anyway. He wakes, and wakes, and wakes, each time into something worse."
+            }
+          ]
+        },
+        {
+          "id": "1.5k.WALK",
+          "text": "(Walk out without a word.)",
+          "next": "2.1",
+          "effects": {
+            "flags": {
+              "ALEX_FREED_HER": true
+            }
+          },
+          "aftermath": [
+            {
+              "text": "You walk out without a word. Behind you, an old man laughs and cries at once, because he did it, and it was enough."
+            }
+          ]
+        }
+      ]
+    },
     "1.5": {
       "id": "1.5",
       "title": "Escape",
@@ -1565,6 +1715,109 @@
       "fx": "dust",
       "ambience": "cellar"
     },
+    "1.6": {
+      "id": "1.6",
+      "title": "Paul",
+      "pov": "POV",
+      "music": "escape",
+      "fx": "dust",
+      "recap": "Paul McGuire begged Aurie to lift the curse from Alex.",
+      "beats": [
+        {
+          "text": "Aurie turns to leave. Paul McGuire is on his knees in the dust, beside the chair.",
+          "still": "still-paul-1988"
+        },
+        {
+          "text": "Fifty years he has loved Alex Burgess. He has never once begged anyone for anything."
+        }
+      ],
+      "conversation": {
+        "character": "paul",
+        "maxTurns": 3,
+        "canon": [
+          "It is 1988. Aurie has just cursed Alex Burgess with eternal waking: he will wake from every sleep into a worse nightmare, forever.",
+          "Paul McGuire has loved Alex for fifty years. He begs Aurie to lift the curse, and offers to bear it himself.",
+          "Alex never hurt Aurie; his father did. Alex was a frightened boy in a cold house who grew into a frightened old man.",
+          "Aurie can lift the curse with a gesture, or refuse."
+        ],
+        "opening": "Please. Please, my lady. He was a frightened boy in a cold house. He never hurt you. Take it off him. Put it on me, if somebody has to pay.",
+        "possibilities": [
+          "She asks why he loves Alex: Paul tells her one small, true thing about him.",
+          "She is moved: Paul can hardly believe it.",
+          "She is cold: Paul does not stop asking, quietly, until she leaves.",
+          "She offers to put the curse on Paul instead: he says yes at once, without a breath."
+        ],
+        "suggestions": [
+          "Why do you love him?",
+          "Would you really take it for him?"
+        ],
+        "exits": {
+          "1.6.LIFT": "Aurie lifts the curse from Alex.",
+          "1.6.KEEP": "Aurie refuses and leaves the curse in place."
+        },
+        "consequences": {
+          "HEARD_PAUL": {
+            "when": "She asks why he loves Alex, and listens.",
+            "effects": {
+              "flags": {
+                "HEARD_PAUL": true
+              }
+            },
+            "ripple": "In the chair, Alex wakes, and wakes, and says Paul's name."
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "1.6.LIFT",
+          "text": "Enough. I lift it.",
+          "effects": {
+            "traits": {
+              "mercy": 2
+            },
+            "flags": {
+              "ALEX_CURSED": false,
+              "ALEX_RELENTED": true
+            }
+          },
+          "next": "2.1",
+          "aftermath": [
+            {
+              "text": "Aurie opens her hand. Alex falls into the first real sleep he has had in seventy years.",
+              "clip": "1.6-sleep"
+            },
+            {
+              "text": "Paul holds him, and weeps, and does not let go.",
+              "still": "still-paul-1988"
+            }
+          ]
+        },
+        {
+          "id": "1.6.KEEP",
+          "text": "No. He keeps it.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            },
+            "flags": {
+              "PAUL_GRIEF": true
+            }
+          },
+          "next": "2.1",
+          "aftermath": [
+            {
+              "text": "Aurie walks out into the dawn.",
+              "still": "still-aurie-dawn"
+            },
+            {
+              "text": "Behind her, Paul begins to sing, very softly, to keep Alex company in the waking.",
+              "still": "still-paul-sings"
+            }
+          ]
+        }
+      ],
+      "ambience": "cellar"
+    },
     "end-1.5-fail": {
       "id": "end-1.5-fail",
       "title": "Another year",
@@ -1584,128 +1837,6 @@
         {
           "text": "Another year in the glass.",
           "style": "hook"
-        }
-      ]
-    },
-    "1.5k": {
-      "id": "1.5k",
-      "title": "The Keeper's Son",
-      "pov": "POV",
-      "music": "keepers-son",
-      "fx": "glitter",
-      "ambience": "cellar",
-      "recap": "In 1988 Alex Burgess, old and in a wheelchair, broke his father's circle himself and set you free.",
-      "beats": [
-        {
-          "card": "1988",
-          "still": "cellar-1988"
-        },
-        {
-          "text": "Seventy-two years in the glass. Alex is an old man now."
-        },
-        {
-          "text": "All this week he has come down every night to sit with you, the way he did when he was eight.",
-          "still": "still-alex-frees"
-        },
-        {
-          "text": "Tonight he brings a kitchen knife, and Paul does not stop him.",
-          "clip": "1.5k-a"
-        },
-        {
-          "text": "He scrapes one long line through his father's chalk. The circle breaks. The glass sighs, and opens.",
-          "sfx": "wall-scratch"
-        },
-        {
-          "text": "Sixty-two years ago a little boy unlocked a door for someone he loved. Tonight he has unlocked another.",
-          "style": "hook"
-        }
-      ],
-      "conversation": {
-        "character": "alex-freer",
-        "maxTurns": 3,
-        "canon": [
-          "It is 1988. Alex Burgess, seventy-two, in a wheelchair, has just broken his father's binding circle and freed Aurie (Dream of the Endless) after seventy-two years. Paul McGuire, his partner of forty years, stands behind him.",
-          "As a boy Alex came down every night and Aurie gave him kind dreams; at ten he unlocked the door for Ethel Cripps. In the 1970s he threw his father's Order out of the house.",
-          "If Aurie protected him from his father (flag ALEX_PROTECTED), he knows it now and thanks her. If she showed him the boy she remembered (flag ALEX_TRUSTS), he says it was the kindest thing anyone ever did for him.",
-          "He is not pleading for his life. He is tired, unafraid, and only wants to know if she will remember him."
-        ],
-        "opening": "There. It's done. I should have done it when I was ten. Will you go now? Will you... remember me?",
-        "possibilities": [
-          "She thanks him: he laughs, and cries, and Paul takes his hand.",
-          "She asks why now: he says because he is dying, and he wanted to die a free man's son, not a jailer's.",
-          "She is cold: he says he expected nothing, and he is still glad he did it."
-        ],
-        "suggestions": [
-          "Why now, after all these years?",
-          "I will remember you, Alex.",
-          "You were the only one who ever came down to see me."
-        ],
-        "exits": {
-          "1.5k.THANK": "Aurie thanks Alex and blesses his sleep.",
-          "1.5k.CURSE": "Aurie curses him anyway, for seventy years in the glass.",
-          "1.5k.WALK": "Aurie walks out without a word."
-        },
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "1.5k.THANK",
-          "text": "Thank you, Alex. Sleep well, from tonight until the end.",
-          "next": "2.1",
-          "effects": {
-            "traits": {
-              "mercy": 2
-            },
-            "flags": {
-              "ALEX_FREED_HER": true,
-              "ALEX_RELENTED": true
-            },
-            "vars": {
-              "allies": 1
-            }
-          },
-          "remembered": "Alex and Paul will remember that.",
-          "aftermath": [
-            {
-              "text": "For the first time in seventy years, Alex Burgess falls asleep without being afraid of what he will dream."
-            },
-            {
-              "text": "Paul wheels him upstairs. Behind them, the cellar is only a cellar."
-            }
-          ]
-        },
-        {
-          "id": "1.5k.CURSE",
-          "text": "You kept me seventy years. Wake, Alex. Wake forever.",
-          "next": "1.6",
-          "effects": {
-            "traits": {
-              "mercy": -3
-            },
-            "flags": {
-              "ALEX_CURSED": true
-            }
-          },
-          "aftermath": [
-            {
-              "text": "He freed you, and you curse him anyway. He wakes, and wakes, and wakes, each time into something worse."
-            }
-          ]
-        },
-        {
-          "id": "1.5k.WALK",
-          "text": "(Walk out without a word.)",
-          "next": "2.1",
-          "effects": {
-            "flags": {
-              "ALEX_FREED_HER": true
-            }
-          },
-          "aftermath": [
-            {
-              "text": "You walk out without a word. Behind you, an old man laughs and cries at once, because he did it, and it was enough."
-            }
-          ]
         }
       ]
     },
@@ -2371,28 +2502,6 @@
       "fx": "glitter",
       "ambience": "night-room"
     },
-    "end-2.4-fail": {
-      "id": "end-2.4-fail",
-      "title": "Too fast",
-      "type": "end",
-      "retryFrom": "2.4",
-      "pov": "POV",
-      "music": "cellar-dread",
-      "ambience": "night-room",
-      "fx": "glitter",
-      "recap": "You drew the sand out of Rachel too fast, and it tore her apart.",
-      "beats": [
-        {
-          "text": "Too fast. The sand tears out of her, and Rachel screams, and does not stop.",
-          "clip": "2.4-fail",
-          "haptic": "jolt"
-        },
-        {
-          "text": "There was a kind ending. This was not it.",
-          "style": "hook"
-        }
-      ]
-    },
     "end-2a": {
       "id": "end-2a",
       "title": "The first of three",
@@ -2416,6 +2525,115 @@
       "next": "2.5",
       "fx": "dust",
       "ambience": "dreaming"
+    },
+    "end-2.4-fail": {
+      "id": "end-2.4-fail",
+      "title": "Too fast",
+      "type": "end",
+      "retryFrom": "2.4",
+      "pov": "POV",
+      "music": "cellar-dread",
+      "ambience": "night-room",
+      "fx": "glitter",
+      "recap": "You drew the sand out of Rachel too fast, and it tore her apart.",
+      "beats": [
+        {
+          "text": "Too fast. The sand tears out of her, and Rachel screams, and does not stop.",
+          "clip": "2.4-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "There was a kind ending. This was not it.",
+          "style": "hook"
+        }
+      ]
+    },
+    "2.4b": {
+      "id": "2.4b",
+      "title": "Johanna's Curse",
+      "pov": "POV",
+      "music": "cellar-wait",
+      "fx": "rain",
+      "recap": "Johanna Constantine cursed Aurie for leaving Rachel to die in pain.",
+      "beats": [
+        {
+          "text": "Out on the street, the rain has not stopped. Johanna is waiting.",
+          "still": "still-johanna",
+          "sfx": "thunder"
+        },
+        {
+          "text": "She has buried a lot of people. She has never hated anyone the way she hates Aurie now."
+        }
+      ],
+      "conversation": {
+        "character": "johanna",
+        "maxTurns": 2,
+        "canon": [
+          "Rachel is DEAD. She died minutes ago, screaming, upstairs. Johanna has just come down from her body.",
+          "Aurie has just taken the pouch and let Rachel die screaming, when she could have given her a gentle end.",
+          "Johanna is shaking with grief and rage. She curses Aurie: may she remember the screaming every time she opens the pouch.",
+          "An apology will not undo it, and Johanna will not pretend it does; but she will hear it."
+        ],
+        "opening": "You could have made it kind. You had it in your hand, and you chose that. I hope you hear her screaming every time you open that pouch.",
+        "possibilities": [
+          "She apologises: Johanna does not forgive, but the anger cracks into grief.",
+          "She is cold or threatens: Johanna spits at her feet and walks into the rain.",
+          "She explains herself: Johanna says there is no explaining it."
+        ],
+        "exits": {
+          "2.4b.SORRY": "Aurie admits it was wrong, or says she is sorry.",
+          "2.4b.COLD": "Aurie stays cold and walks away."
+        },
+        "consequences": {},
+        "triggers": [
+          {
+            "exit": "2.4b.COLD",
+            "player": "means nothing|don.t care|walk away|not my concern|leave me|out of my way"
+          },
+          {
+            "exit": "2.4b.SORRY",
+            "player": "\bsorry\b|i was wrong|forgive me"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "2.4b.SORRY",
+          "text": "You're right. It was wrong. I'm sorry.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "JOHANNA_HEARD_SORRY": true
+            }
+          },
+          "next": "end-2a",
+          "aftermath": [
+            {
+              "text": "Johanna does not forgive her. But she hears it, and for a moment they stand in the rain together.",
+              "clip": "2.3a"
+            }
+          ]
+        },
+        {
+          "id": "2.4b.COLD",
+          "text": "Your curse means nothing to me.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            }
+          },
+          "next": "end-2a",
+          "aftermath": [
+            {
+              "text": "Johanna spits at her feet. Her curse follows Aurie out of London, and into everything.",
+              "still": "london-rain"
+            }
+          ]
+        }
+      ],
+      "ambience": "rain"
     },
     "2.5": {
       "id": "2.5",
@@ -2872,6 +3090,34 @@
       "fx": "dust",
       "ambience": "dreaming"
     },
+    "2.8c": {
+      "id": "2.8c",
+      "title": "A Name in Black Ink",
+      "pov": "3P",
+      "music": "lucifer",
+      "fx": "sparks",
+      "ambience": "hell",
+      "recap": "Aurie promised Lucifer a favour. He wrote her name in his book.",
+      "beats": [
+        {
+          "text": "Lucifer smiles, and the legions step aside. One day, he will collect.",
+          "still": "still-legions"
+        },
+        {
+          "text": "Lucifer opens a book bound in something that is not leather, and writes her name in it, in black ink that smokes.",
+          "still": "still-lucifer-book",
+          "haptic": "shiver"
+        },
+        {
+          "text": "One favour, he says. Of my choosing. At a time of my choosing."
+        },
+        {
+          "text": "Every demon in Hell watches the Queen of Dreams walk out owing their master.",
+          "clip": "2.8c-walkout"
+        }
+      ],
+      "next": "end-2b"
+    },
     "2.9": {
       "id": "2.9",
       "title": "Twenty-Four Hours",
@@ -2959,28 +3205,6 @@
       "recap": "John Dee, Ethel's son, was tormenting a diner full of people with the ruby.",
       "fx": "flicker",
       "ambience": "diner"
-    },
-    "end-2.9-fail": {
-      "id": "end-2.9-fail",
-      "title": "Her own stone",
-      "type": "end",
-      "retryFrom": "2.9",
-      "pov": "POV",
-      "music": "ruby",
-      "ambience": "diner",
-      "fx": "flicker",
-      "recap": "The ruby burned you out before you could reach him.",
-      "beats": [
-        {
-          "text": "The ruby burns her out. Everything she ever poured into it, gone in a breath.",
-          "clip": "2.9-fail",
-          "haptic": "jolt"
-        },
-        {
-          "text": "The Queen of Dreams, undone by her own stone.",
-          "style": "hook"
-        }
-      ]
     },
     "2.10": {
       "id": "2.10",
@@ -3189,6 +3413,60 @@
       "fx": "flicker",
       "ambience": "diner"
     },
+    "end-2.9-fail": {
+      "id": "end-2.9-fail",
+      "title": "Her own stone",
+      "type": "end",
+      "retryFrom": "2.9",
+      "pov": "POV",
+      "music": "ruby",
+      "ambience": "diner",
+      "fx": "flicker",
+      "recap": "The ruby burned you out before you could reach him.",
+      "beats": [
+        {
+          "text": "The ruby burns her out. Everything she ever poured into it, gone in a breath.",
+          "clip": "2.9-fail",
+          "haptic": "jolt"
+        },
+        {
+          "text": "The Queen of Dreams, undone by her own stone.",
+          "style": "hook"
+        }
+      ]
+    },
+    "2.9d": {
+      "id": "2.9d",
+      "title": "Through the Dreams",
+      "pov": "3P",
+      "music": "ruby",
+      "fx": "glitter",
+      "ambience": "diner",
+      "recap": "Aurie came in through the diner's dreams, and hid Bette the waitress inside her own dream where Dee could not find her.",
+      "beats": [
+        {
+          "text": "Aurie does not come in through the door. She comes in through the dreams.",
+          "still": "still-diner-dreams"
+        },
+        {
+          "text": "The trucker dreams of an empty road. The cook dreams of his mother's kitchen. They are already half lost to the ruby."
+        },
+        {
+          "text": "Bette the waitress dreams she is writing stories, and every one of them has a happy ending.",
+          "still": "still-bette-dream"
+        },
+        {
+          "text": "Aurie folds Bette's dream around her like a blanket, and hides her inside it, where no waking eye can find her.",
+          "fx": "glitter",
+          "still": "still-diner-dreams"
+        },
+        {
+          "text": "And she steps inside the ruby itself, where he cannot see her coming.",
+          "still": "still-ruby-inside"
+        }
+      ],
+      "next": "2.10"
+    },
     "2.12": {
       "id": "2.12",
       "title": "The Sound of Her Wings",
@@ -3293,6 +3571,36 @@
       "fx": "dust",
       "ambience": "park"
     },
+    "2.12b": {
+      "id": "2.12b",
+      "title": "Her Sister's Rounds",
+      "pov": "3P",
+      "music": "death",
+      "fx": "dust",
+      "ambience": "park",
+      "recap": "Aurie spent a day on her sister's rounds, and came home changed.",
+      "beats": [
+        {
+          "text": "Aurie spends the day at her sister's side, and nobody but the dying can see them.",
+          "still": "still-death-rounds"
+        },
+        {
+          "text": "An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece."
+        },
+        {
+          "text": "A young man on a bridge, who did not mean to fall. Death holds his hand all the way down, and he is not afraid.",
+          "clip": "2.12c"
+        },
+        {
+          "text": "Everyone meets Death in the end. And everyone is met kindly.",
+          "still": "park"
+        },
+        {
+          "text": "Aurie goes home with something she did not have before."
+        }
+      ],
+      "next": "end-ep2"
+    },
     "end-ep2": {
       "id": "end-ep2",
       "title": "The Queen of Dreams, restored",
@@ -3329,6 +3637,121 @@
       ],
       "fx": "dust",
       "next": "3.0",
+      "ambience": "dreaming"
+    },
+    "3.0": {
+      "id": "3.0",
+      "title": "The Mending",
+      "pov": "POV",
+      "episodeTitle": "Part Three · Chapter 12 · The Garden",
+      "music": "library",
+      "fx": "dust",
+      "recap": "Aurie rebuilt the Dreaming. Then Lucienne brought her a letter from Destiny.",
+      "beats": [
+        {
+          "card": "The Dreaming · weeks later",
+          "still": "throne-room"
+        },
+        {
+          "text": "With her helm, her sand and her ruby, Aurie begins to rebuild her realm.",
+          "clip": "aurie-mending"
+        },
+        {
+          "text": "The palace rises out of the sand. The gates of horn and ivory close again. Dreams that fled come creeping home.",
+          "clip": "3.0-rise"
+        },
+        {
+          "text": "Aurie walked her sister's rounds. Something of that walk has stayed with her.",
+          "if": [
+            "DEATH_ROUNDS"
+          ],
+          "still": "still-death-rounds"
+        },
+        {
+          "text": "Then one evening Lucienne comes to her with a letter, sealed with the sign of a book.",
+          "still": "still-letter"
+        },
+        {
+          "text": "Only one member of her family seals his letters that way."
+        }
+      ],
+      "conversation": {
+        "character": "lucienne",
+        "maxTurns": 3,
+        "canon": [
+          "The Dreaming is being rebuilt. Lucienne has kept the library and the records through it all.",
+          "The letter is from Destiny, eldest of the Endless: a summons to a family gathering in his garden tonight. It has not happened in centuries.",
+          "The Endless are seven siblings older than the gods: Destiny, Death, Dream (Aurie), Destruction, Desire, Despair and Delirium. Destruction walked away from his duties three hundred years ago.",
+          "Lucienne fears Desire will be there; Desire has always enjoyed hurting Aurie."
+        ],
+        "opening": "My lady. This came for you an hour ago. It carries Destiny's seal. The family is gathering tonight, in his garden.",
+        "possibilities": [
+          "She asks who the Endless are: Lucienne tells her plainly, a line on each, and lingers on Desire.",
+          "She asks how the realm is: Lucienne reports with quiet pride, and a little worry.",
+          "She does not want to go: Lucienne reminds her that Destiny's summons are never refused.",
+          "She confides that she feels changed: Lucienne notices, and is glad."
+        ],
+        "suggestions": [
+          "Remind me who my family are.",
+          "How is the Dreaming?",
+          "Do I have to go?"
+        ],
+        "exits": {
+          "3.0.GO": "Aurie decides to answer Destiny's summons and go.",
+          "3.0.GREEN": "Aurie asks Lucienne to walk with her in Fiddler's Green before she goes."
+        },
+        "triggers": [
+          {
+            "exit": "3.0.GO",
+            "player": "i.ll go|i will go|let.s go|take me|i must go|very well"
+          }
+        ],
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "3.0.GO",
+          "text": "Very well. I'll go.",
+          "effects": {},
+          "next": "3.1",
+          "aftermath": [
+            {
+              "text": "Lucienne bows. Behind her spectacles, she looks worried.",
+              "clip": "aurie-news"
+            }
+          ]
+        },
+        {
+          "id": "3.0.GREEN",
+          "text": "First, walk with me in the green country.",
+          "requires": {
+            "flags": [
+              "LUCIENNE_LOYAL"
+            ],
+            "traits": {
+              "mercy": 2
+            }
+          },
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "GREEN_FRIEND": true
+            },
+            "vars": {
+              "allies": 1
+            }
+          },
+          "next": "3.0g",
+          "aftermath": [
+            {
+              "text": "Lucienne blinks. Then, very slightly, she smiles, and takes off her spectacles."
+            }
+          ],
+          "remembered": "Fiddler's Green will remember that."
+        }
+      ],
       "ambience": "dreaming"
     },
     "3.1": {
@@ -3432,6 +3855,34 @@
         }
       ],
       "ambience": "stream"
+    },
+    "3.0g": {
+      "id": "3.0g",
+      "title": "Fiddler's Green",
+      "pov": "3P",
+      "music": "faerie",
+      "fx": "glitter",
+      "ambience": "meadow",
+      "recap": "Before facing her family, Aurie walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend.",
+      "beats": [
+        {
+          "card": "Fiddler's Green",
+          "still": "fiddlers-green"
+        },
+        {
+          "text": "Fiddler's Green is a place in the Dreaming: a green country of soft hills and slow streams, where sailors dream of going when they die."
+        },
+        {
+          "text": "It is also, sometimes, a person, and it has missed her very much."
+        },
+        {
+          "text": "The grass leans toward Aurie as she walks. The wildflowers turn their faces to her, the way a cat turns toward a warm hand."
+        },
+        {
+          "text": "For an afternoon, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it."
+        }
+      ],
+      "next": "3.1"
     },
     "3.2": {
       "id": "3.2",
@@ -4291,311 +4742,6 @@
       "next": "5.0",
       "ambience": "dreaming"
     },
-    "3.0": {
-      "id": "3.0",
-      "title": "The Mending",
-      "pov": "POV",
-      "episodeTitle": "Part Three · Chapter 12 · The Garden",
-      "music": "library",
-      "fx": "dust",
-      "recap": "Aurie rebuilt the Dreaming. Then Lucienne brought her a letter from Destiny.",
-      "beats": [
-        {
-          "card": "The Dreaming · weeks later",
-          "still": "throne-room"
-        },
-        {
-          "text": "With her helm, her sand and her ruby, Aurie begins to rebuild her realm.",
-          "clip": "aurie-mending"
-        },
-        {
-          "text": "The palace rises out of the sand. The gates of horn and ivory close again. Dreams that fled come creeping home.",
-          "clip": "3.0-rise"
-        },
-        {
-          "text": "Aurie walked her sister's rounds. Something of that walk has stayed with her.",
-          "if": [
-            "DEATH_ROUNDS"
-          ],
-          "still": "still-death-rounds"
-        },
-        {
-          "text": "Then one evening Lucienne comes to her with a letter, sealed with the sign of a book.",
-          "still": "still-letter"
-        },
-        {
-          "text": "Only one member of her family seals his letters that way."
-        }
-      ],
-      "conversation": {
-        "character": "lucienne",
-        "maxTurns": 3,
-        "canon": [
-          "The Dreaming is being rebuilt. Lucienne has kept the library and the records through it all.",
-          "The letter is from Destiny, eldest of the Endless: a summons to a family gathering in his garden tonight. It has not happened in centuries.",
-          "The Endless are seven siblings older than the gods: Destiny, Death, Dream (Aurie), Destruction, Desire, Despair and Delirium. Destruction walked away from his duties three hundred years ago.",
-          "Lucienne fears Desire will be there; Desire has always enjoyed hurting Aurie."
-        ],
-        "opening": "My lady. This came for you an hour ago. It carries Destiny's seal. The family is gathering tonight, in his garden.",
-        "possibilities": [
-          "She asks who the Endless are: Lucienne tells her plainly, a line on each, and lingers on Desire.",
-          "She asks how the realm is: Lucienne reports with quiet pride, and a little worry.",
-          "She does not want to go: Lucienne reminds her that Destiny's summons are never refused.",
-          "She confides that she feels changed: Lucienne notices, and is glad."
-        ],
-        "suggestions": [
-          "Remind me who my family are.",
-          "How is the Dreaming?",
-          "Do I have to go?"
-        ],
-        "exits": {
-          "3.0.GO": "Aurie decides to answer Destiny's summons and go.",
-          "3.0.GREEN": "Aurie asks Lucienne to walk with her in Fiddler's Green before she goes."
-        },
-        "triggers": [
-          {
-            "exit": "3.0.GO",
-            "player": "i.ll go|i will go|let.s go|take me|i must go|very well"
-          }
-        ],
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "3.0.GO",
-          "text": "Very well. I'll go.",
-          "effects": {},
-          "next": "3.1",
-          "aftermath": [
-            {
-              "text": "Lucienne bows. Behind her spectacles, she looks worried.",
-              "clip": "aurie-news"
-            }
-          ]
-        },
-        {
-          "id": "3.0.GREEN",
-          "text": "First, walk with me in the green country.",
-          "requires": {
-            "flags": [
-              "LUCIENNE_LOYAL"
-            ],
-            "traits": {
-              "mercy": 2
-            }
-          },
-          "effects": {
-            "traits": {
-              "mercy": 1
-            },
-            "flags": {
-              "GREEN_FRIEND": true
-            },
-            "vars": {
-              "allies": 1
-            }
-          },
-          "next": "3.0g",
-          "aftermath": [
-            {
-              "text": "Lucienne blinks. Then, very slightly, she smiles, and takes off her spectacles."
-            }
-          ],
-          "remembered": "Fiddler's Green will remember that."
-        }
-      ],
-      "ambience": "dreaming"
-    },
-    "1.6": {
-      "id": "1.6",
-      "title": "Paul",
-      "pov": "POV",
-      "music": "escape",
-      "fx": "dust",
-      "recap": "Paul McGuire begged Aurie to lift the curse from Alex.",
-      "beats": [
-        {
-          "text": "Aurie turns to leave. Paul McGuire is on his knees in the dust, beside the chair.",
-          "still": "still-paul-1988"
-        },
-        {
-          "text": "Fifty years he has loved Alex Burgess. He has never once begged anyone for anything."
-        }
-      ],
-      "conversation": {
-        "character": "paul",
-        "maxTurns": 3,
-        "canon": [
-          "It is 1988. Aurie has just cursed Alex Burgess with eternal waking: he will wake from every sleep into a worse nightmare, forever.",
-          "Paul McGuire has loved Alex for fifty years. He begs Aurie to lift the curse, and offers to bear it himself.",
-          "Alex never hurt Aurie; his father did. Alex was a frightened boy in a cold house who grew into a frightened old man.",
-          "Aurie can lift the curse with a gesture, or refuse."
-        ],
-        "opening": "Please. Please, my lady. He was a frightened boy in a cold house. He never hurt you. Take it off him. Put it on me, if somebody has to pay.",
-        "possibilities": [
-          "She asks why he loves Alex: Paul tells her one small, true thing about him.",
-          "She is moved: Paul can hardly believe it.",
-          "She is cold: Paul does not stop asking, quietly, until she leaves.",
-          "She offers to put the curse on Paul instead: he says yes at once, without a breath."
-        ],
-        "suggestions": [
-          "Why do you love him?",
-          "Would you really take it for him?"
-        ],
-        "exits": {
-          "1.6.LIFT": "Aurie lifts the curse from Alex.",
-          "1.6.KEEP": "Aurie refuses and leaves the curse in place."
-        },
-        "consequences": {
-          "HEARD_PAUL": {
-            "when": "She asks why he loves Alex, and listens.",
-            "effects": {
-              "flags": {
-                "HEARD_PAUL": true
-              }
-            },
-            "ripple": "In the chair, Alex wakes, and wakes, and says Paul's name."
-          }
-        }
-      },
-      "choices": [
-        {
-          "id": "1.6.LIFT",
-          "text": "Enough. I lift it.",
-          "effects": {
-            "traits": {
-              "mercy": 2
-            },
-            "flags": {
-              "ALEX_CURSED": false,
-              "ALEX_RELENTED": true
-            }
-          },
-          "next": "2.1",
-          "aftermath": [
-            {
-              "text": "Aurie opens her hand. Alex falls into the first real sleep he has had in seventy years.",
-              "clip": "1.6-sleep"
-            },
-            {
-              "text": "Paul holds him, and weeps, and does not let go.",
-              "still": "still-paul-1988"
-            }
-          ]
-        },
-        {
-          "id": "1.6.KEEP",
-          "text": "No. He keeps it.",
-          "effects": {
-            "traits": {
-              "mercy": -1
-            },
-            "flags": {
-              "PAUL_GRIEF": true
-            }
-          },
-          "next": "2.1",
-          "aftermath": [
-            {
-              "text": "Aurie walks out into the dawn.",
-              "still": "still-aurie-dawn"
-            },
-            {
-              "text": "Behind her, Paul begins to sing, very softly, to keep Alex company in the waking.",
-              "still": "still-paul-sings"
-            }
-          ]
-        }
-      ],
-      "ambience": "cellar"
-    },
-    "2.4b": {
-      "id": "2.4b",
-      "title": "Johanna's Curse",
-      "pov": "POV",
-      "music": "cellar-wait",
-      "fx": "rain",
-      "recap": "Johanna Constantine cursed Aurie for leaving Rachel to die in pain.",
-      "beats": [
-        {
-          "text": "Out on the street, the rain has not stopped. Johanna is waiting.",
-          "still": "still-johanna",
-          "sfx": "thunder"
-        },
-        {
-          "text": "She has buried a lot of people. She has never hated anyone the way she hates Aurie now."
-        }
-      ],
-      "conversation": {
-        "character": "johanna",
-        "maxTurns": 2,
-        "canon": [
-          "Rachel is DEAD. She died minutes ago, screaming, upstairs. Johanna has just come down from her body.",
-          "Aurie has just taken the pouch and let Rachel die screaming, when she could have given her a gentle end.",
-          "Johanna is shaking with grief and rage. She curses Aurie: may she remember the screaming every time she opens the pouch.",
-          "An apology will not undo it, and Johanna will not pretend it does; but she will hear it."
-        ],
-        "opening": "You could have made it kind. You had it in your hand, and you chose that. I hope you hear her screaming every time you open that pouch.",
-        "possibilities": [
-          "She apologises: Johanna does not forgive, but the anger cracks into grief.",
-          "She is cold or threatens: Johanna spits at her feet and walks into the rain.",
-          "She explains herself: Johanna says there is no explaining it."
-        ],
-        "exits": {
-          "2.4b.SORRY": "Aurie admits it was wrong, or says she is sorry.",
-          "2.4b.COLD": "Aurie stays cold and walks away."
-        },
-        "consequences": {},
-        "triggers": [
-          {
-            "exit": "2.4b.COLD",
-            "player": "means nothing|don.t care|walk away|not my concern|leave me|out of my way"
-          },
-          {
-            "exit": "2.4b.SORRY",
-            "player": "\bsorry\b|i was wrong|forgive me"
-          }
-        ]
-      },
-      "choices": [
-        {
-          "id": "2.4b.SORRY",
-          "text": "You're right. It was wrong. I'm sorry.",
-          "effects": {
-            "traits": {
-              "mercy": 1
-            },
-            "flags": {
-              "JOHANNA_HEARD_SORRY": true
-            }
-          },
-          "next": "end-2a",
-          "aftermath": [
-            {
-              "text": "Johanna does not forgive her. But she hears it, and for a moment they stand in the rain together.",
-              "clip": "2.3a"
-            }
-          ]
-        },
-        {
-          "id": "2.4b.COLD",
-          "text": "Your curse means nothing to me.",
-          "effects": {
-            "traits": {
-              "mercy": -1
-            }
-          },
-          "next": "end-2a",
-          "aftermath": [
-            {
-              "text": "Johanna spits at her feet. Her curse follows Aurie out of London, and into everything.",
-              "still": "london-rain"
-            }
-          ]
-        }
-      ],
-      "ambience": "rain"
-    },
     "5.0": {
       "id": "5.0",
       "title": "A Prayer, Kept",
@@ -4937,6 +5083,95 @@
       ],
       "ambience": "night-room"
     },
+    "5.1c": {
+      "id": "5.1c",
+      "title": "Dawn",
+      "pov": "POV",
+      "music": "greek-lyre",
+      "fx": "dust",
+      "ambience": "park",
+      "recap": "At dawn on Madoc's roof, Calliope spoke to Aurie of their daughter.",
+      "beats": [
+        {
+          "text": "At dawn, Calliope finds Aurie on the roof of the house that was her prison, watching London wake.",
+          "still": "still-aurie-calliope-dawn"
+        },
+        {
+          "text": "Three thousand years ago they loved each other. They had a daughter. Her name was Orphea."
+        },
+        {
+          "text": "Calliope has not said his name to anyone in a very long time. She says it now."
+        }
+      ],
+      "conversation": {
+        "character": "calliope",
+        "maxTurns": 4,
+        "canon": [
+          "It is dawn on the roof of Richard Madoc's house. Calliope is free; she chose to make Madoc confess rather than destroy him, and Aurie let her choose.",
+          "Calliope and Aurie were lovers three thousand years ago. Their daughter Orphea, the singer, lost her bride Eurydice, was torn apart by the Maenads, and lives on as a living head on a Greek island, kept by a priestess, unable to die. Aurie has not visited her in centuries; she cannot bear to.",
+          "Calliope is dignified, tired, and not yet ready to forgive, but she has noticed that Aurie has changed. She wants to know if Aurie will go to their daughter.",
+          "If Aurie promises to go, Calliope says: then go soon. If Aurie refuses, Calliope says nothing, and that is worse."
+        ],
+        "opening": "I kept hearing her, you know. Sixty years in that room, and some nights I could hear our daughter singing. Have you been to her, Dream? Even once?",
+        "possibilities": [
+          "She admits she has not: Calliope asks why, quietly, without anger.",
+          "She says she cannot bear it: Calliope says that is not his burden to carry.",
+          "She promises to go: Calliope's face softens for the first time.",
+          "She changes the subject: Calliope lets her, and the silence says everything."
+        ],
+        "suggestions": [
+          "I have not. I could not.",
+          "Does he ask for me?",
+          "What would you have me say to him?"
+        ],
+        "exits": {
+          "5.1c.GO": "Aurie promises Calliope she will go to their daughter.",
+          "5.1c.NOT": "Aurie says she is not ready."
+        },
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "5.1c.GO",
+          "text": "I will go to him. I promise you.",
+          "effects": {
+            "traits": {
+              "mercy": 2
+            },
+            "flags": {
+              "CALLIOPE_ASKED_ORPHEUS": true,
+              "NAMED_ORPHEUS": true
+            }
+          },
+          "next": "5.2a",
+          "aftermath": [
+            {
+              "text": "Calliope nods once. Then go soon, she says. He has waited longer than I have."
+            },
+            {
+              "text": "She walks down into the waking city, and does not look back. She does not need to.",
+              "still": "still-calliope-free"
+            }
+          ]
+        },
+        {
+          "id": "5.1c.NOT",
+          "text": "Not yet. I am not ready.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            }
+          },
+          "next": "5.2a",
+          "aftermath": [
+            {
+              "text": "Calliope says nothing at all. She walks down into the waking city, and Aurie watches her go.",
+              "still": "still-calliope-free"
+            }
+          ]
+        }
+      ]
+    },
     "5.2a": {
       "id": "5.2a",
       "title": "The Corinthian",
@@ -5127,6 +5362,37 @@
         }
       ],
       "ambience": "dreaming"
+    },
+    "5.2f": {
+      "id": "5.2f",
+      "title": "Loose",
+      "pov": "3P",
+      "music": "corinthian",
+      "fx": "dust",
+      "recap": "Aurie let the Corinthian go. He took the long road south, and came within one night of Rose's brother.",
+      "beats": [
+        {
+          "card": "Somewhere in America",
+          "still": "still-corinthian-free"
+        },
+        {
+          "text": "The Corinthian takes the long road south, and stops wherever he likes."
+        },
+        {
+          "text": "In a locked house in Florida, a little boy named Jed is dreaming of his sister. The Corinthian has heard him.",
+          "still": "still-jed-sleeps"
+        },
+        {
+          "text": "Rose finds her brother first. By one night. She will never know how close it was.",
+          "still": "still-rose-jed"
+        },
+        {
+          "text": "Aurie feels every dream he walks through. She chose this.",
+          "still": "still-jed-sleeps"
+        }
+      ],
+      "next": "5.2b",
+      "ambience": "rain"
     },
     "end-5.2a-fail": {
       "id": "end-5.2a-fail",
@@ -5442,6 +5708,96 @@
       ],
       "ambience": "night-room"
     },
+    "5.2e": {
+      "id": "5.2e",
+      "title": "The Morning After",
+      "pov": "POV",
+      "music": "wings",
+      "fx": "dust",
+      "ambience": "night-room",
+      "recap": "Rose woke in Florida and spoke to Aurie one last time.",
+      "beats": [
+        {
+          "text": "Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.",
+          "clip": "5.2e-wake"
+        },
+        {
+          "text": "Rose remembers everything. She remembers the hand that was raised against her.",
+          "if": [
+            "ROSE_THREATENED"
+          ]
+        },
+        {
+          "text": "Rose remembers everything. She remembers the hand that was lowered.",
+          "if": [
+            "ROSE_WAITED"
+          ]
+        },
+        {
+          "text": "And she remembers an old woman in a blue dressing gown, who took her place.",
+          "still": "still-unity-window"
+        }
+      ],
+      "conversation": {
+        "character": "rose",
+        "maxTurns": 4,
+        "canon": [
+          "It is the morning after the vortex. Rose is awake, alive, in her room in the Florida boarding house; her little brother Jed is asleep next door. Unity Kincaid, her great-grandmother, took the vortex into herself and died in the dream so Rose could live.",
+          "If Aurie raised her hand to kill Rose (flag ROSE_THREATENED), Rose is frightened of her and angry, and wants her gone; she can be calmed only by honesty, never by excuses.",
+          "If Aurie lowered her hand (flag ROSE_WAITED), Rose is shaken but grateful, and wants to understand what Unity was to her.",
+          "Rose is twenty-one, brave, sharp, and tired. She asks direct questions."
+        ],
+        "opening": "You're real, then. I thought maybe I'd made you up. I remember all of it. The library. Unity. Your hand. So tell me the truth: were you going to do it?",
+        "possibilities": [
+          "She tells Rose the truth: Rose goes quiet, then thanks her for not lying.",
+          "She makes excuses: Rose tells her to leave.",
+          "She tells Rose about Unity: Rose cries, and asks if Unity was in pain. (No. Death was kind.)",
+          "She promises Rose will never be troubled by dreams again: Rose says she would rather keep her dreams, thank you."
+        ],
+        "suggestions": [
+          "Yes. I was going to. I am sorry.",
+          "Unity loved you. She said so.",
+          "What will you do now?"
+        ],
+        "exits": {
+          "5.2e.GIFT": "Aurie gives Rose a gift before she goes: every night, one good dream of her brother safe.",
+          "5.2e.GO": "Aurie leaves Rose in peace."
+        },
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "5.2e.GIFT",
+          "text": "Sleep well, Rose. From tonight, one good dream a night. My word on it.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "ROSE_GIFT": true
+            }
+          },
+          "next": "5.2d",
+          "aftermath": [
+            {
+              "text": "Rose does not thank her. But that night, and every night after, she dreams of her brother laughing in the sun.",
+              "still": "still-jed-sun"
+            }
+          ]
+        },
+        {
+          "id": "5.2e.GO",
+          "text": "(Stand, and go, and leave her to her life.)",
+          "effects": {},
+          "next": "5.2d",
+          "aftermath": [
+            {
+              "text": "Aurie leaves the way she came. Rose sits in the sunlight for a long time, and then goes to wake her brother."
+            }
+          ]
+        }
+      ]
+    },
     "5.2d": {
       "id": "5.2d",
       "title": "Desire's Threshold",
@@ -5535,6 +5891,40 @@
         }
       ],
       "ambience": "desire"
+    },
+    "5.2g": {
+      "id": "5.2g",
+      "title": "The Grey Sister",
+      "pov": "3P",
+      "music": "despair",
+      "fx": "mist",
+      "ambience": "despair",
+      "recap": "On the way home from Desire, Aurie passed through Despair's grey realm, and her sister warned her.",
+      "beats": [
+        {
+          "text": "The way home from Desire's heart runs through the realm of its twin.",
+          "still": "still-despair"
+        },
+        {
+          "text": "Despair's realm is grey, and full of mirrors. In every one, someone is looking at the worst thing they have ever done.",
+          "still": "still-despair-mirrors"
+        },
+        {
+          "text": "Despair is waiting by one of them. She does not look up. She almost never does.",
+          "still": "still-despair"
+        },
+        {
+          "text": "You frightened our sibling, she says. Desire does not forgive being frightened. It will not stop now. It never does."
+        },
+        {
+          "text": "Aurie sees her own face in the mirror beside Despair, and for a moment does not know which of them is reflected.",
+          "still": "still-aurie-mirror"
+        },
+        {
+          "text": "Then she walks on, and the grey closes behind her."
+        }
+      ],
+      "next": "5.3"
     },
     "5.3": {
       "id": "5.3",
@@ -5747,6 +6137,37 @@
         }
       ],
       "ambience": "tavern"
+    },
+    "5.3w": {
+      "id": "5.3w",
+      "title": "The Fog",
+      "pov": "3P",
+      "music": "cellar-wait",
+      "fx": "mist",
+      "ambience": "rain",
+      "recap": "Aurie walked out on Hob in 1889, and spent the night alone in the London fog.",
+      "beats": [
+        {
+          "text": "The fog of 1889 is thick enough to lose a city in. Aurie walks into it, and lets it close behind her.",
+          "still": "still-aurie-fog"
+        },
+        {
+          "text": "She walks past the sleeping poor on the steps of churches, and gives each of them one warm dream. It costs her nothing. She does it anyway.",
+          "clip": "5.3x"
+        },
+        {
+          "text": "At the river she stops, and stands until the lamps go out.",
+          "clip": "5.3y"
+        },
+        {
+          "text": "A man who cannot die has just called her his friend, and she walked away from him, and she does not entirely know why."
+        },
+        {
+          "text": "Behind her, in the fog, a drunk man is still sitting in a tavern with two glasses, refusing to go home.",
+          "still": "still-hob-two-glasses"
+        }
+      ],
+      "next": "5.3c"
     },
     "5.3c": {
       "id": "5.3c",
@@ -6245,6 +6666,138 @@
       ],
       "ambience": "night-room"
     },
+    "6.1b": {
+      "id": "6.1b",
+      "title": "The Oath",
+      "pov": "3P",
+      "music": "lullaby",
+      "fx": "rain",
+      "recap": "Lyta swore that no one would ever take her son. She meant Aurie.",
+      "beats": [
+        {
+          "text": "Lyta does not sleep that night, or the next.",
+          "still": "still-lyta-oath"
+        },
+        {
+          "text": "She tells no one about the pale woman, because no one would believe her."
+        },
+        {
+          "text": "But she buys a lock for the nursery door, and then another one."
+        },
+        {
+          "text": "And every night she says the same words to her sleeping belly: no one will take you. No one."
+        }
+      ],
+      "next": "6.2p",
+      "ambience": "rain"
+    },
+    "6.2p": {
+      "id": "6.2p",
+      "title": "The Youngest",
+      "pov": "3P",
+      "music": "delirium",
+      "fx": "glitter",
+      "ambience": "dreaming",
+      "episodeTitle": "Chapter 23 · The Prodigal",
+      "recap": "Delirium, the youngest of the Endless, asked her family to help her find their lost brother. Only Aurie listened.",
+      "beats": [
+        {
+          "card": "Some weeks later",
+          "still": "still-delirium-realm"
+        },
+        {
+          "text": "Far away, in a realm of colours that have no names, the youngest of the Endless is missing someone."
+        },
+        {
+          "text": "Delirium was Delight, once, before something happened that nobody talks about. Her brother Destruction used to hold her hand when the colours got too loud."
+        },
+        {
+          "text": "Three hundred years ago he walked out of his realm and never came back. Today, for no reason she can explain, she has decided to find him."
+        },
+        {
+          "text": "She goes first to Desire, who laughs at her, and tells her their brother is better off lost.",
+          "still": "still-delirium-desire"
+        },
+        {
+          "text": "Then to Despair, who does not look up from her mirrors, and says nothing at all.",
+          "still": "still-delirium-despair"
+        },
+        {
+          "text": "So Delirium comes to the Dreaming, skipping through the gates of horn and ivory, trailing little coloured fish through the air.",
+          "clip": "6.2a"
+        },
+        {
+          "text": "Lucienne opens the palace door, and is very polite to the fish."
+        },
+        {
+          "text": "Aurie looks up from her throne, and her youngest sister runs to her across the hall.",
+          "still": "still-aurie-delirium"
+        }
+      ],
+      "conversation": {
+        "character": "delirium",
+        "maxTurns": 4,
+        "canon": [
+          "Delirium, the youngest of the Endless, who was once Delight, has come to the Dreaming to ask Aurie to help her find their brother Destruction, who abandoned his realm three hundred years ago.",
+          "Desire laughed at her and Despair ignored her. Aurie is her last hope, and she is frightened that Aurie will say no too.",
+          "Delirium talks in bright, scattered, odd images, jumping between thoughts, but what she wants is clear: her big brother back, and someone to go with her.",
+          "If Aurie agrees, Delirium is overjoyed. If Aurie refuses, Delirium does not argue; she goes very small and quiet and leaves."
+        ],
+        "opening": "Sister! Your hall is all made of night again, I like it. I need... I need to find our brother. The big one, with the red beard, who left. Desire laughed. Despair did that thing with her face. You won't laugh. Will you?",
+        "possibilities": [
+          "She asks why now: Delirium says because yesterday she dreamed of his hands and they were empty.",
+          "She is gentle: Delirium's fish turn gold and she starts to hope.",
+          "She is cold or dismissive: the fish go grey and Delirium's voice goes very small.",
+          "She asks what Destruction would want: Delirium says he would want someone to ask."
+        ],
+        "suggestions": [
+          "Why now, little sister?",
+          "What makes you think he wants to be found?",
+          "Tell me about the fish."
+        ],
+        "exits": {
+          "6.2p.YES": "Aurie agrees to help Delirium find their brother.",
+          "6.2p.NO": "Aurie refuses."
+        },
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "6.2p.YES",
+          "text": "Yes. I'll help you find him.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            }
+          },
+          "next": "6.2",
+          "aftermath": [
+            {
+              "text": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once.",
+              "clip": "6.2p-hug"
+            }
+          ]
+        },
+        {
+          "id": "6.2p.NO",
+          "text": "No. He left. Let him stay lost.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            },
+            "flags": {
+              "DELIRIUM_REFUSED_FIRST": true
+            }
+          },
+          "next": "6.2q",
+          "aftermath": [
+            {
+              "text": "Delirium does not argue. She goes very small and very quiet, and walks out, and her fish follow her, grey."
+            }
+          ]
+        }
+      ]
+    },
     "6.2": {
       "id": "6.2",
       "title": "Delirium",
@@ -6313,6 +6866,321 @@
       ],
       "ambience": "desert",
       "innerVoice": true
+    },
+    "6.2r": {
+      "id": "6.2r",
+      "title": "The Last One Who Knows",
+      "pov": "3P",
+      "music": "escape",
+      "fx": "dust",
+      "recap": "Everyone who knew where Destruction went is dying before Aurie and Delirium can reach them. Only one person left knows, and cannot die: Aurie's daughter.",
+      "beats": [
+        {
+          "card": "The waking world · the search",
+          "still": "still-delirium-list"
+        },
+        {
+          "text": "Delirium has a list, written in purple crayon: everyone who ever knew where their brother went."
+        },
+        {
+          "text": "The first name is an old lawyer in a little desert town, who has kept Destruction's papers for sixty years."
+        },
+        {
+          "text": "As they cross the street toward his office, the whole old building simply falls down, in a roar of brick and dust.",
+          "clip": "6.2r-a",
+          "sfx": "collapse"
+        },
+        {
+          "text": "Delirium holds Aurie's sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found."
+        },
+        {
+          "text": "Aurie does not answer. There are two more names on the list. By the time they reach them, both are already gone.",
+          "still": "still-delirium-list"
+        },
+        {
+          "text": "Delirium crosses them out, very slowly. The crayon breaks."
+        },
+        {
+          "text": "Aurie drives until the road runs out, at the top of a cliff above a dark blue sea, and stops the car.",
+          "still": "still-seacliff-car",
+          "ambience": "sea"
+        },
+        {
+          "text": "There is one person left who knew him, she says. Someone who cannot die, whatever he does."
+        },
+        {
+          "text": "Who? Delirium asks."
+        },
+        {
+          "text": "My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
+        },
+        {
+          "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please."
+        }
+      ],
+      "ambience": "desert",
+      "next": "6.2s"
+    },
+    "6.2y": {
+      "id": "6.2y",
+      "title": "The Silent Sister",
+      "pov": "POV",
+      "music": "delirium",
+      "fx": "glitter",
+      "ambience": "dreaming",
+      "recap": "Aurie hurt Delirium on the road, and went into her realm to find her and say sorry.",
+      "beats": [
+        {
+          "text": "Delirium has gone somewhere inside herself, and her body sits in the car like an empty coat.",
+          "still": "still-delirium-empty"
+        },
+        {
+          "text": "So Aurie follows her in: into Delirium's realm, where the colours have no names and the ground changes its mind.",
+          "still": "still-aurie-delirium-realm"
+        },
+        {
+          "text": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister."
+        }
+      ],
+      "conversation": {
+        "character": "delirium-lost",
+        "maxTurns": 4,
+        "canon": [
+          "Aurie snapped at Delirium on the road and told her to be quiet. Delirium, the youngest of the Endless, who was once Delight, retreated deep into her own realm and went silent.",
+          "Aurie has followed her into her realm of shifting, nameless colours. Delirium is small, hurt, and frightened; she talks in fragments and odd images, but what she means is clear: you were cruel, and you are always cruel, and I only wanted to be with you.",
+          "Delirium will come back only for a real apology: simple, honest, and kind. Orders, logic or impatience make her retreat further."
+        ],
+        "opening": "Go away. No. Don't. Everyone always goes away. The frog was going to tell me something important and you made me leave it. You're all made of no.",
+        "possibilities": [
+          "She apologises simply: Delirium looks up, and a little colour comes back into the air.",
+          "She explains why she was impatient: Delirium says explanations are just sorry with the sorry taken out.",
+          "She orders Delirium to come back: the colours darken and Delirium curls up smaller.",
+          "She asks what the frog would have said: Delirium almost smiles."
+        ],
+        "suggestions": [
+          "I'm sorry, little sister. I was unkind.",
+          "What was the secret?",
+          "I don't want to go without you."
+        ],
+        "exits": {
+          "6.2y.SORRY": "Aurie apologises properly and Delirium comes back with her.",
+          "6.2y.FIRM": "Aurie does not apologise: she tells Delirium to come, as her sister, and Delirium follows."
+        },
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "6.2y.SORRY",
+          "text": "I'm sorry, Delirium. I was unkind. Come back with me.",
+          "effects": {
+            "traits": {
+              "mercy": 2
+            },
+            "flags": {
+              "DELIRIUM_FORGAVE": true
+            },
+            "vars": {
+              "allies": 1
+            }
+          },
+          "next": "6.2r",
+          "aftermath": [
+            {
+              "text": "Delirium takes her hand. When Aurie opens her eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
+              "still": "still-roadtrip"
+            }
+          ],
+          "remembered": "Delirium will remember that."
+        },
+        {
+          "id": "6.2y.FIRM",
+          "text": "Come. We have work to do, and you are my sister.",
+          "effects": {
+            "traits": {
+              "mercy": 0
+            }
+          },
+          "next": "6.2r",
+          "aftermath": [
+            {
+              "text": "Delirium comes. But her colours stay grey all the way to the sea.",
+              "still": "still-roadtrip"
+            }
+          ]
+        }
+      ]
+    },
+    "6.2q": {
+      "id": "6.2q",
+      "title": "Second Thoughts",
+      "pov": "3P",
+      "music": "delirium",
+      "fx": "dust",
+      "ambience": "dreaming",
+      "recap": "Aurie refused Delirium, then changed her mind and went after her.",
+      "beats": [
+        {
+          "text": "The hall is very quiet after she has gone. One grey fish is still circling the throne, lost.",
+          "still": "throne-room"
+        },
+        {
+          "text": "A raven on the back of the throne clears his throat. Boss. She's your sister, he says.",
+          "if": [
+            "MATTHEW_RAVEN"
+          ]
+        },
+        {
+          "text": "Lucienne picks up a single grey scale from the floor, and puts it on the arm of the throne, and says nothing.",
+          "unless": [
+            "MATTHEW_RAVEN"
+          ]
+        },
+        {
+          "text": "Aurie sits with it for a long time. Then she stands, and goes after her sister.",
+          "still": "still-aurie-delirium"
+        },
+        {
+          "text": "She finds Delirium on the palace steps, drawing sad faces in the sand. I'm sorry, Aurie says. I'll come."
+        }
+      ],
+      "next": "6.2"
+    },
+    "6.2s": {
+      "id": "6.2s",
+      "title": "The Wine-Dark Sea",
+      "pov": "3P",
+      "music": "greek-lyre",
+      "fx": "glitter",
+      "ambience": "sea",
+      "recap": "Aurie and Delirium crossed the Aegean in a fisherman's boat, and Aurie told her sister about the daughter she had abandoned.",
+      "beats": [
+        {
+          "card": "The Aegean Sea · sunset",
+          "clip": "6.2s-a"
+        },
+        {
+          "text": "They leave the car on the cliff and take a fisherman's boat, because Delirium wants to, and because Aurie is in no hurry to arrive."
+        },
+        {
+          "text": "Delirium trails her hand in the water. Little coloured fish follow it, and after a while, some real ones too."
+        },
+        {
+          "text": "You have a daughter, Delirium says. You never said.",
+          "still": "still-aurie-boat"
+        },
+        {
+          "text": "No, says Aurie. I didn't."
+        },
+        {
+          "text": "And then, because the sea is very wide and her sister is still waiting, she tells her."
+        }
+      ],
+      "next": "6.2o",
+      "episodeTitle": "Chapter 24 · Orphea"
+    },
+    "6.2o": {
+      "id": "6.2o",
+      "title": "The Song of Orphea",
+      "pov": "3P",
+      "music": "greek-lyre",
+      "fx": "dust",
+      "ambience": "greek-grove",
+      "recap": "Aurie's daughter Orphea lost her bride Eurydice, went down to the dead to bring her back, and looked back. Aurie refused to help her, and told her she was dead to her.",
+      "beats": [
+        {
+          "card": "Thrace · three thousand years ago",
+          "clip": "6.2o-a"
+        },
+        {
+          "text": "Once, Aurie and the Muse Calliope had a daughter. Orphea, whose songs could make the stones weep."
+        },
+        {
+          "text": "She loved a dancer called Eurydice. On their wedding day, in an olive grove full of music, Aurie came, and even smiled."
+        },
+        {
+          "text": "That same afternoon, Eurydice ran laughing into the long grass, and stepped on a snake, and died.",
+          "still": "still-eurydice-snake"
+        },
+        {
+          "text": "Orphea came to her mother's throne, and knelt, and begged her to bring her bride back.",
+          "still": "still-aurie-refusal"
+        },
+        {
+          "text": "Aurie told her the dead belong to her sister, and refused. She was not cruel. She was correct. To her, that was the same thing."
+        },
+        {
+          "text": "So Orphea went down alone, into the land of the dead, and stood before its king and queen, and sang.",
+          "clip": "6.2o-b",
+          "ambience": "underworld"
+        },
+        {
+          "text": "She sang so well that the rulers of the dead wept, and let Eurydice follow her home, on one condition: she must not look back."
+        },
+        {
+          "text": "The way up was long, and dark, and silent. The dead make no sound when they walk.",
+          "clip": "6.2o-e"
+        },
+        {
+          "text": "Orphea could not hear Eurydice behind her. Not a footstep. Not a breath. Only her own."
+        },
+        {
+          "text": "With every step the silence grew louder. What if the king had lied? What if she was climbing out alone, and Eurydice was still down there in the dark?",
+          "clip": "6.2o-f"
+        },
+        {
+          "text": "She reached the daylight first. Eurydice was one step behind her, still in the shadow. One step. Orphea could not bear not knowing.",
+          "clip": "6.2o-g"
+        },
+        {
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Don't look back.",
+            "ms": 5000,
+            "whispers": [
+              "Not a footstep. Not a breath.",
+              "What if the king lied?",
+              "One step. Just one look.",
+              "The daylight is on your face."
+            ]
+          }
+        },
+        {
+          "text": "At the very last step, with the daylight on her face, she looked back. And Eurydice faded like breath on a mirror.",
+          "clip": "6.2o-c",
+          "haptic": "shiver"
+        },
+        {
+          "text": "She had never stopped loving her. She had only stopped trusting the silence."
+        },
+        {
+          "text": "Later, the wild women of the hills found her alone by the river.",
+          "clip": "6.2o-h",
+          "ambience": "stream"
+        },
+        {
+          "text": "Wine-mad, crowned with ivy, they tore her apart.",
+          "clip": "6.2o-i",
+          "ambience": "stream",
+          "haptic": "jolt"
+        },
+        {
+          "text": "Her lyre floated down the river to the sea, still playing.",
+          "clip": "6.2o-d",
+          "ambience": "stream"
+        },
+        {
+          "text": "Only her head survived, and it cannot die. Aurie told her she was dead to her, and never went to see her again."
+        },
+        {
+          "card": "The Aegean Sea · now",
+          "still": "still-aurie-boat",
+          "ambience": "sea"
+        },
+        {
+          "text": "In the boat, Delirium is quiet for a long time. Then she takes her sister's hand, and does not let go."
+        }
+      ],
+      "next": "6.3"
     },
     "6.3": {
       "id": "6.3",
@@ -6567,6 +7435,155 @@
         }
       ],
       "ambience": "sea"
+    },
+    "6.4b": {
+      "id": "6.4b",
+      "title": "The Painted Sea",
+      "pov": "3P",
+      "music": "destruction",
+      "fx": "glitter",
+      "recap": "Aurie stayed one more night with Destruction and Delirium, and for an evening nobody needed her to be anything.",
+      "beats": [
+        {
+          "text": "Aurie stays one more night. Destruction says she needs it, and for once she does not argue.",
+          "still": "still-painted-sea"
+        },
+        {
+          "text": "He paints her portrait. It is a very bad painting. She keeps it.",
+          "still": "still-bad-portrait"
+        },
+        {
+          "text": "Delirium teaches Barnabas a song with no words. Barnabas has opinions about that, too.",
+          "still": "still-painted-sea"
+        },
+        {
+          "text": "For one evening, nobody needs Aurie to be anything at all. She had forgotten what that was like."
+        },
+        {
+          "text": "In the morning, the cottage is empty. Destruction and Barnabas have gone on, to wherever is next.",
+          "still": "destruction-island"
+        }
+      ],
+      "next": "6.5d",
+      "ambience": "sea"
+    },
+    "6.5d": {
+      "id": "6.5d",
+      "title": "The Only Dream",
+      "pov": "3P",
+      "music": "greek-lament",
+      "fx": "mist",
+      "ambience": "sea",
+      "recap": "Before paying her price, Orphea asked her mother to walk into her dream. Aurie saw her daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
+      "beats": [
+        {
+          "text": "At dusk, Aurie rows back across the strait alone, as she promised.",
+          "clip": "6.5r"
+        },
+        {
+          "text": "Orphea is waiting. The old priestess has gone outside. She knows what is coming.",
+          "still": "still-orpheus",
+          "ambience": "sea-cave"
+        },
+        {
+          "text": "Before you do it, Orphea says, come into my dream. Just once. I want you to see what you are giving me."
+        },
+        {
+          "text": "Aurie has walked into more dreams than there are stars. She has never once walked into her daughter's.",
+          "still": "still-aurie-son"
+        },
+        {
+          "card": "Orphea's dream",
+          "clip": "6.5d-a",
+          "ambience": "sea"
+        },
+        {
+          "text": "And there she is, whole again, on a moonlit beach in Thrace, barefoot in the surf, singing."
+        },
+        {
+          "text": "In her dream she is twenty-four forever, and the sea still knows all her songs."
+        },
+        {
+          "text": "Then the torches come over the hill, as they do every night of her dream: the wild women of the hills, wine-mad, crowned with ivy, singing a different song.",
+          "clip": "6.5d-b",
+          "ambience": "greek-grove"
+        },
+        {
+          "text": "Orphea does not run. She never ran. She keeps singing, louder, until the torchlight reaches her and the whole dream burns white."
+        },
+        {
+          "text": "And then it changes, as it always does: a black river under no moon, and on the far bank, a woman in yellow, holding up a lamp.",
+          "still": "still-eurydice-river",
+          "ambience": "underworld"
+        },
+        {
+          "text": "Every night for three thousand years, Orphea has dreamed her way to this river. Every night, she wakes before she can cross."
+        },
+        {
+          "text": "She is standing beside her mother now, on the near bank, looking at the light.",
+          "still": "still-orphea-river"
+        }
+      ],
+      "conversation": {
+        "character": "orphea-dream",
+        "maxTurns": 3,
+        "canon": [
+          "This is Orphea's own dream, the only dream she has had for three thousand years: a moonlit Thracian shore, the night the wild women killed her, and then a dark river with Eurydice waiting on the far bank with a lamp. She always wakes before she can cross.",
+          "In her dream Orphea is whole: a beautiful young woman, barefoot, in her white chiton, her lyre on her back. She is calmer and braver here than in the cave, and franker.",
+          "She brought her mother here so that Aurie would understand what she is asking for: not death as an ending, but the chance to finally cross this river.",
+          "She may ask the question she has carried for three thousand years: why her mother would not help her then. She forgave her long ago, but she has never heard the answer.",
+          "If Aurie apologised to her in the cave (flag SORRY_ORPHEUS), she says so: it was the first time her mother had ever said it.",
+          "Nothing is decided here. When the talk ends, Aurie wakes in the cave and must still choose."
+        ],
+        "opening": "You see her? Every night she holds up that lamp, and every night I wake before my feet touch the water. Tell me the truth, Mother. Why wouldn't you help me, back then?",
+        "possibilities": [
+          "Aurie explains the law, the dead belong to Death: Orphea says she knows, and that it was never the law she needed, it was her mother.",
+          "Aurie admits she was wrong, or afraid: Orphea is silent, then takes her hand.",
+          "Aurie asks about Eurydice: Orphea tells her how Eurydice laughed, and that she has not heard that laugh in three thousand years.",
+          "Aurie is cold: Orphea says, quietly, that this is why she wanted her to see it."
+        ],
+        "suggestions": [
+          "Tell me about her.",
+          "I was afraid, Orphea. Not of the law. Of losing you.",
+          "The dead belong to my sister. That was the law."
+        ],
+        "exits": {
+          "6.5d.HOLD": "Aurie holds her daughter, there on the riverbank.",
+          "6.5d.WAKE": "Aurie leaves the dream and wakes in the cave."
+        },
+        "consequences": {}
+      },
+      "choices": [
+        {
+          "id": "6.5d.HOLD",
+          "text": "(Hold her.)",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            },
+            "flags": {
+              "HELD_ORPHEA": true
+            }
+          },
+          "next": "6.5",
+          "aftermath": [
+            {
+              "text": "For the first time in three thousand years, the Queen of Dreams holds her daughter. On the far bank, the lamp burns a little brighter."
+            }
+          ]
+        },
+        {
+          "id": "6.5d.WAKE",
+          "text": "I've seen enough. Wake up, Orphea.",
+          "next": "6.5",
+          "aftermath": [
+            {
+              "text": "The river, the lamp and the shore fold away like a page turning.",
+              "sfx": "page-turn"
+            }
+          ]
+        }
+      ]
     },
     "6.5": {
       "id": "6.5",
@@ -6836,6 +7853,45 @@
         }
       ],
       "next": "7.0",
+      "ambience": "dreaming"
+    },
+    "6.6b": {
+      "id": "6.6b",
+      "title": "The Song",
+      "pov": "3P",
+      "music": "the-years",
+      "fx": "dust",
+      "recap": "Aurie refused her daughter and went home. Under every dream, she could hear her singing.",
+      "beats": [
+        {
+          "card": "The Dreaming · night",
+          "still": "throne-room"
+        },
+        {
+          "text": "Aurie goes home to her throne. She does not go down to the stream. There is nothing on her hands to wash away.",
+          "clip": "aurie-alone"
+        },
+        {
+          "text": "Lucienne brings her the day's dreams. Aurie listens to none of them.",
+          "clip": "aurie-news"
+        },
+        {
+          "text": "Because under every dream, very faintly, she can hear her daughter singing.",
+          "still": "still-orpheus"
+        },
+        {
+          "text": "Matthew sits on the back of the throne all night, and for once he does not say a word.",
+          "if": [
+            "MATTHEW_RAVEN"
+          ],
+          "still": "still-raven-throne"
+        },
+        {
+          "text": "She tells herself she kept the law. The law does not answer.",
+          "still": "throne-room"
+        }
+      ],
+      "next": "end-ep6",
       "ambience": "dreaming"
     },
     "7.0": {
@@ -7481,6 +8537,49 @@
         }
       ],
       "ambience": "night-forest"
+    },
+    "end-R": {
+      "id": "end-R",
+      "title": "The Song That Never Ends",
+      "ending": true,
+      "pov": "3P",
+      "music": "greek-lament",
+      "fx": "dust",
+      "beats": [
+        {
+          "text": "The Kindly Ones have no claim on Aurie. She never spilled her daughter's blood. She only broke her word.",
+          "still": "still-kindly-ones"
+        },
+        {
+          "text": "Lyta's grief has nowhere to go. Thessaly takes her somewhere far away, and teaches her to live with it.",
+          "unless": [
+            "LYTA_LISTENED"
+          ],
+          "still": "still-lyta-thessaly-island"
+        },
+        {
+          "text": "Lyta keeps her son. He grows up ordinary, and loved, and dreams very vividly.",
+          "if": [
+            "LYTA_LISTENED"
+          ],
+          "still": "still-lyta-son-kitchen"
+        },
+        {
+          "text": "Aurie keeps her realm. She keeps her throne. She keeps everything.",
+          "clip": "aurie-listens"
+        },
+        {
+          "text": "And on a Greek island, a head that cannot die is still singing, and on still nights she can hear it from her throne.",
+          "still": "still-orpheus",
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "She will be queen of the Dreaming forever. She will never change. That was her choice.",
+          "clip": "aurie-alone"
+        }
+      ],
+      "ambience": "sea",
+      "next": "fin-credits"
     },
     "7.3": {
       "id": "7.3",
@@ -8303,812 +9402,6 @@
       "ambience": "night-forest",
       "next": "fin-credits"
     },
-    "end-R": {
-      "id": "end-R",
-      "title": "The Song That Never Ends",
-      "ending": true,
-      "pov": "3P",
-      "music": "greek-lament",
-      "fx": "dust",
-      "beats": [
-        {
-          "text": "The Kindly Ones have no claim on Aurie. She never spilled her daughter's blood. She only broke her word.",
-          "still": "still-kindly-ones"
-        },
-        {
-          "text": "Lyta's grief has nowhere to go. Thessaly takes her somewhere far away, and teaches her to live with it.",
-          "unless": [
-            "LYTA_LISTENED"
-          ],
-          "still": "still-lyta-thessaly-island"
-        },
-        {
-          "text": "Lyta keeps her son. He grows up ordinary, and loved, and dreams very vividly.",
-          "if": [
-            "LYTA_LISTENED"
-          ],
-          "still": "still-lyta-son-kitchen"
-        },
-        {
-          "text": "Aurie keeps her realm. She keeps her throne. She keeps everything.",
-          "clip": "aurie-listens"
-        },
-        {
-          "text": "And on a Greek island, a head that cannot die is still singing, and on still nights she can hear it from her throne.",
-          "still": "still-orpheus",
-          "haptic": "heartbeat"
-        },
-        {
-          "text": "She will be queen of the Dreaming forever. She will never change. That was her choice.",
-          "clip": "aurie-alone"
-        }
-      ],
-      "ambience": "sea",
-      "next": "fin-credits"
-    },
-    "5.2f": {
-      "id": "5.2f",
-      "title": "Loose",
-      "pov": "3P",
-      "music": "corinthian",
-      "fx": "dust",
-      "recap": "Aurie let the Corinthian go. He took the long road south, and came within one night of Rose's brother.",
-      "beats": [
-        {
-          "card": "Somewhere in America",
-          "still": "still-corinthian-free"
-        },
-        {
-          "text": "The Corinthian takes the long road south, and stops wherever he likes."
-        },
-        {
-          "text": "In a locked house in Florida, a little boy named Jed is dreaming of his sister. The Corinthian has heard him.",
-          "still": "still-jed-sleeps"
-        },
-        {
-          "text": "Rose finds her brother first. By one night. She will never know how close it was.",
-          "still": "still-rose-jed"
-        },
-        {
-          "text": "Aurie feels every dream he walks through. She chose this.",
-          "still": "still-jed-sleeps"
-        }
-      ],
-      "next": "5.2b",
-      "ambience": "rain"
-    },
-    "6.1b": {
-      "id": "6.1b",
-      "title": "The Oath",
-      "pov": "3P",
-      "music": "lullaby",
-      "fx": "rain",
-      "recap": "Lyta swore that no one would ever take her son. She meant Aurie.",
-      "beats": [
-        {
-          "text": "Lyta does not sleep that night, or the next.",
-          "still": "still-lyta-oath"
-        },
-        {
-          "text": "She tells no one about the pale woman, because no one would believe her."
-        },
-        {
-          "text": "But she buys a lock for the nursery door, and then another one."
-        },
-        {
-          "text": "And every night she says the same words to her sleeping belly: no one will take you. No one."
-        }
-      ],
-      "next": "6.2p",
-      "ambience": "rain"
-    },
-    "6.4b": {
-      "id": "6.4b",
-      "title": "The Painted Sea",
-      "pov": "3P",
-      "music": "destruction",
-      "fx": "glitter",
-      "recap": "Aurie stayed one more night with Destruction and Delirium, and for an evening nobody needed her to be anything.",
-      "beats": [
-        {
-          "text": "Aurie stays one more night. Destruction says she needs it, and for once she does not argue.",
-          "still": "still-painted-sea"
-        },
-        {
-          "text": "He paints her portrait. It is a very bad painting. She keeps it.",
-          "still": "still-bad-portrait"
-        },
-        {
-          "text": "Delirium teaches Barnabas a song with no words. Barnabas has opinions about that, too.",
-          "still": "still-painted-sea"
-        },
-        {
-          "text": "For one evening, nobody needs Aurie to be anything at all. She had forgotten what that was like."
-        },
-        {
-          "text": "In the morning, the cottage is empty. Destruction and Barnabas have gone on, to wherever is next.",
-          "still": "destruction-island"
-        }
-      ],
-      "next": "6.5d",
-      "ambience": "sea"
-    },
-    "6.6b": {
-      "id": "6.6b",
-      "title": "The Song",
-      "pov": "3P",
-      "music": "the-years",
-      "fx": "dust",
-      "recap": "Aurie refused her daughter and went home. Under every dream, she could hear her singing.",
-      "beats": [
-        {
-          "card": "The Dreaming · night",
-          "still": "throne-room"
-        },
-        {
-          "text": "Aurie goes home to her throne. She does not go down to the stream. There is nothing on her hands to wash away.",
-          "clip": "aurie-alone"
-        },
-        {
-          "text": "Lucienne brings her the day's dreams. Aurie listens to none of them.",
-          "clip": "aurie-news"
-        },
-        {
-          "text": "Because under every dream, very faintly, she can hear her daughter singing.",
-          "still": "still-orpheus"
-        },
-        {
-          "text": "Matthew sits on the back of the throne all night, and for once he does not say a word.",
-          "if": [
-            "MATTHEW_RAVEN"
-          ],
-          "still": "still-raven-throne"
-        },
-        {
-          "text": "She tells herself she kept the law. The law does not answer.",
-          "still": "throne-room"
-        }
-      ],
-      "next": "end-ep6",
-      "ambience": "dreaming"
-    },
-    "1.2d": {
-      "id": "1.2d",
-      "title": "The Magus Afraid",
-      "pov": "3P",
-      "music": "cellar-dread",
-      "fx": "dust",
-      "ambience": "cellar",
-      "recap": "Aurie told Burgess what she was. He went upstairs white as chalk, and never came down alone again.",
-      "beats": [
-        {
-          "text": "Burgess climbs the cellar stairs very slowly, and locks the door behind him, twice.",
-          "still": "still-burgess-stairs"
-        },
-        {
-          "text": "Upstairs, his small son Alex is sitting on the top step in his pyjamas. He has heard everything.",
-          "still": "still-alex-stairs"
-        },
-        {
-          "text": "Burgess sends him to bed. Then he takes down every mirror in the house.",
-          "still": "still-burgess-mirrors"
-        },
-        {
-          "text": "If he cannot have Death, he will have dreams instead. He will beg you for them for the rest of his life.",
-          "still": "cellar-1916"
-        }
-      ],
-      "next": "1.3"
-    },
-    "2.8c": {
-      "id": "2.8c",
-      "title": "A Name in Black Ink",
-      "pov": "3P",
-      "music": "lucifer",
-      "fx": "sparks",
-      "ambience": "hell",
-      "recap": "Aurie promised Lucifer a favour. He wrote her name in his book.",
-      "beats": [
-        {
-          "text": "Lucifer smiles, and the legions step aside. One day, he will collect.",
-          "still": "still-legions"
-        },
-        {
-          "text": "Lucifer opens a book bound in something that is not leather, and writes her name in it, in black ink that smokes.",
-          "still": "still-lucifer-book",
-          "haptic": "shiver"
-        },
-        {
-          "text": "One favour, he says. Of my choosing. At a time of my choosing."
-        },
-        {
-          "text": "Every demon in Hell watches the Queen of Dreams walk out owing their master.",
-          "clip": "2.8c-walkout"
-        }
-      ],
-      "next": "end-2b"
-    },
-    "2.9d": {
-      "id": "2.9d",
-      "title": "Through the Dreams",
-      "pov": "3P",
-      "music": "ruby",
-      "fx": "glitter",
-      "ambience": "diner",
-      "recap": "Aurie came in through the diner's dreams, and hid Bette the waitress inside her own dream where Dee could not find her.",
-      "beats": [
-        {
-          "text": "Aurie does not come in through the door. She comes in through the dreams.",
-          "still": "still-diner-dreams"
-        },
-        {
-          "text": "The trucker dreams of an empty road. The cook dreams of his mother's kitchen. They are already half lost to the ruby."
-        },
-        {
-          "text": "Bette the waitress dreams she is writing stories, and every one of them has a happy ending.",
-          "still": "still-bette-dream"
-        },
-        {
-          "text": "Aurie folds Bette's dream around her like a blanket, and hides her inside it, where no waking eye can find her.",
-          "fx": "glitter",
-          "still": "still-diner-dreams"
-        },
-        {
-          "text": "And she steps inside the ruby itself, where he cannot see her coming.",
-          "still": "still-ruby-inside"
-        }
-      ],
-      "next": "2.10"
-    },
-    "2.12b": {
-      "id": "2.12b",
-      "title": "Her Sister's Rounds",
-      "pov": "3P",
-      "music": "death",
-      "fx": "dust",
-      "ambience": "park",
-      "recap": "Aurie spent a day on her sister's rounds, and came home changed.",
-      "beats": [
-        {
-          "text": "Aurie spends the day at her sister's side, and nobody but the dying can see them.",
-          "still": "still-death-rounds"
-        },
-        {
-          "text": "An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece."
-        },
-        {
-          "text": "A young man on a bridge, who did not mean to fall. Death holds his hand all the way down, and he is not afraid.",
-          "clip": "2.12c"
-        },
-        {
-          "text": "Everyone meets Death in the end. And everyone is met kindly.",
-          "still": "park"
-        },
-        {
-          "text": "Aurie goes home with something she did not have before."
-        }
-      ],
-      "next": "end-ep2"
-    },
-    "3.0g": {
-      "id": "3.0g",
-      "title": "Fiddler's Green",
-      "pov": "3P",
-      "music": "faerie",
-      "fx": "glitter",
-      "ambience": "meadow",
-      "recap": "Before facing her family, Aurie walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend.",
-      "beats": [
-        {
-          "card": "Fiddler's Green",
-          "still": "fiddlers-green"
-        },
-        {
-          "text": "Fiddler's Green is a place in the Dreaming: a green country of soft hills and slow streams, where sailors dream of going when they die."
-        },
-        {
-          "text": "It is also, sometimes, a person, and it has missed her very much."
-        },
-        {
-          "text": "The grass leans toward Aurie as she walks. The wildflowers turn their faces to her, the way a cat turns toward a warm hand."
-        },
-        {
-          "text": "For an afternoon, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it."
-        }
-      ],
-      "next": "3.1"
-    },
-    "5.1c": {
-      "id": "5.1c",
-      "title": "Dawn",
-      "pov": "POV",
-      "music": "greek-lyre",
-      "fx": "dust",
-      "ambience": "park",
-      "recap": "At dawn on Madoc's roof, Calliope spoke to Aurie of their daughter.",
-      "beats": [
-        {
-          "text": "At dawn, Calliope finds Aurie on the roof of the house that was her prison, watching London wake.",
-          "still": "still-aurie-calliope-dawn"
-        },
-        {
-          "text": "Three thousand years ago they loved each other. They had a daughter. Her name was Orphea."
-        },
-        {
-          "text": "Calliope has not said his name to anyone in a very long time. She says it now."
-        }
-      ],
-      "conversation": {
-        "character": "calliope",
-        "maxTurns": 4,
-        "canon": [
-          "It is dawn on the roof of Richard Madoc's house. Calliope is free; she chose to make Madoc confess rather than destroy him, and Aurie let her choose.",
-          "Calliope and Aurie were lovers three thousand years ago. Their daughter Orphea, the singer, lost her bride Eurydice, was torn apart by the Maenads, and lives on as a living head on a Greek island, kept by a priestess, unable to die. Aurie has not visited her in centuries; she cannot bear to.",
-          "Calliope is dignified, tired, and not yet ready to forgive, but she has noticed that Aurie has changed. She wants to know if Aurie will go to their daughter.",
-          "If Aurie promises to go, Calliope says: then go soon. If Aurie refuses, Calliope says nothing, and that is worse."
-        ],
-        "opening": "I kept hearing her, you know. Sixty years in that room, and some nights I could hear our daughter singing. Have you been to her, Dream? Even once?",
-        "possibilities": [
-          "She admits she has not: Calliope asks why, quietly, without anger.",
-          "She says she cannot bear it: Calliope says that is not his burden to carry.",
-          "She promises to go: Calliope's face softens for the first time.",
-          "She changes the subject: Calliope lets her, and the silence says everything."
-        ],
-        "suggestions": [
-          "I have not. I could not.",
-          "Does he ask for me?",
-          "What would you have me say to him?"
-        ],
-        "exits": {
-          "5.1c.GO": "Aurie promises Calliope she will go to their daughter.",
-          "5.1c.NOT": "Aurie says she is not ready."
-        },
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "5.1c.GO",
-          "text": "I will go to him. I promise you.",
-          "effects": {
-            "traits": {
-              "mercy": 2
-            },
-            "flags": {
-              "CALLIOPE_ASKED_ORPHEUS": true,
-              "NAMED_ORPHEUS": true
-            }
-          },
-          "next": "5.2a",
-          "aftermath": [
-            {
-              "text": "Calliope nods once. Then go soon, she says. He has waited longer than I have."
-            },
-            {
-              "text": "She walks down into the waking city, and does not look back. She does not need to.",
-              "still": "still-calliope-free"
-            }
-          ]
-        },
-        {
-          "id": "5.1c.NOT",
-          "text": "Not yet. I am not ready.",
-          "effects": {
-            "traits": {
-              "mercy": -1
-            }
-          },
-          "next": "5.2a",
-          "aftermath": [
-            {
-              "text": "Calliope says nothing at all. She walks down into the waking city, and Aurie watches her go.",
-              "still": "still-calliope-free"
-            }
-          ]
-        }
-      ]
-    },
-    "5.2e": {
-      "id": "5.2e",
-      "title": "The Morning After",
-      "pov": "POV",
-      "music": "wings",
-      "fx": "dust",
-      "ambience": "night-room",
-      "recap": "Rose woke in Florida and spoke to Aurie one last time.",
-      "beats": [
-        {
-          "text": "Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.",
-          "clip": "5.2e-wake"
-        },
-        {
-          "text": "Rose remembers everything. She remembers the hand that was raised against her.",
-          "if": [
-            "ROSE_THREATENED"
-          ]
-        },
-        {
-          "text": "Rose remembers everything. She remembers the hand that was lowered.",
-          "if": [
-            "ROSE_WAITED"
-          ]
-        },
-        {
-          "text": "And she remembers an old woman in a blue dressing gown, who took her place.",
-          "still": "still-unity-window"
-        }
-      ],
-      "conversation": {
-        "character": "rose",
-        "maxTurns": 4,
-        "canon": [
-          "It is the morning after the vortex. Rose is awake, alive, in her room in the Florida boarding house; her little brother Jed is asleep next door. Unity Kincaid, her great-grandmother, took the vortex into herself and died in the dream so Rose could live.",
-          "If Aurie raised her hand to kill Rose (flag ROSE_THREATENED), Rose is frightened of her and angry, and wants her gone; she can be calmed only by honesty, never by excuses.",
-          "If Aurie lowered her hand (flag ROSE_WAITED), Rose is shaken but grateful, and wants to understand what Unity was to her.",
-          "Rose is twenty-one, brave, sharp, and tired. She asks direct questions."
-        ],
-        "opening": "You're real, then. I thought maybe I'd made you up. I remember all of it. The library. Unity. Your hand. So tell me the truth: were you going to do it?",
-        "possibilities": [
-          "She tells Rose the truth: Rose goes quiet, then thanks her for not lying.",
-          "She makes excuses: Rose tells her to leave.",
-          "She tells Rose about Unity: Rose cries, and asks if Unity was in pain. (No. Death was kind.)",
-          "She promises Rose will never be troubled by dreams again: Rose says she would rather keep her dreams, thank you."
-        ],
-        "suggestions": [
-          "Yes. I was going to. I am sorry.",
-          "Unity loved you. She said so.",
-          "What will you do now?"
-        ],
-        "exits": {
-          "5.2e.GIFT": "Aurie gives Rose a gift before she goes: every night, one good dream of her brother safe.",
-          "5.2e.GO": "Aurie leaves Rose in peace."
-        },
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "5.2e.GIFT",
-          "text": "Sleep well, Rose. From tonight, one good dream a night. My word on it.",
-          "effects": {
-            "traits": {
-              "mercy": 1
-            },
-            "flags": {
-              "ROSE_GIFT": true
-            }
-          },
-          "next": "5.2d",
-          "aftermath": [
-            {
-              "text": "Rose does not thank her. But that night, and every night after, she dreams of her brother laughing in the sun.",
-              "still": "still-jed-sun"
-            }
-          ]
-        },
-        {
-          "id": "5.2e.GO",
-          "text": "(Stand, and go, and leave her to her life.)",
-          "effects": {},
-          "next": "5.2d",
-          "aftermath": [
-            {
-              "text": "Aurie leaves the way she came. Rose sits in the sunlight for a long time, and then goes to wake her brother."
-            }
-          ]
-        }
-      ]
-    },
-    "5.2g": {
-      "id": "5.2g",
-      "title": "The Grey Sister",
-      "pov": "3P",
-      "music": "despair",
-      "fx": "mist",
-      "ambience": "despair",
-      "recap": "On the way home from Desire, Aurie passed through Despair's grey realm, and her sister warned her.",
-      "beats": [
-        {
-          "text": "The way home from Desire's heart runs through the realm of its twin.",
-          "still": "still-despair"
-        },
-        {
-          "text": "Despair's realm is grey, and full of mirrors. In every one, someone is looking at the worst thing they have ever done.",
-          "still": "still-despair-mirrors"
-        },
-        {
-          "text": "Despair is waiting by one of them. She does not look up. She almost never does.",
-          "still": "still-despair"
-        },
-        {
-          "text": "You frightened our sibling, she says. Desire does not forgive being frightened. It will not stop now. It never does."
-        },
-        {
-          "text": "Aurie sees her own face in the mirror beside Despair, and for a moment does not know which of them is reflected.",
-          "still": "still-aurie-mirror"
-        },
-        {
-          "text": "Then she walks on, and the grey closes behind her."
-        }
-      ],
-      "next": "5.3"
-    },
-    "5.3w": {
-      "id": "5.3w",
-      "title": "The Fog",
-      "pov": "3P",
-      "music": "cellar-wait",
-      "fx": "mist",
-      "ambience": "rain",
-      "recap": "Aurie walked out on Hob in 1889, and spent the night alone in the London fog.",
-      "beats": [
-        {
-          "text": "The fog of 1889 is thick enough to lose a city in. Aurie walks into it, and lets it close behind her.",
-          "still": "still-aurie-fog"
-        },
-        {
-          "text": "She walks past the sleeping poor on the steps of churches, and gives each of them one warm dream. It costs her nothing. She does it anyway.",
-          "clip": "5.3x"
-        },
-        {
-          "text": "At the river she stops, and stands until the lamps go out.",
-          "clip": "5.3y"
-        },
-        {
-          "text": "A man who cannot die has just called her his friend, and she walked away from him, and she does not entirely know why."
-        },
-        {
-          "text": "Behind her, in the fog, a drunk man is still sitting in a tavern with two glasses, refusing to go home.",
-          "still": "still-hob-two-glasses"
-        }
-      ],
-      "next": "5.3c"
-    },
-    "6.2y": {
-      "id": "6.2y",
-      "title": "The Silent Sister",
-      "pov": "POV",
-      "music": "delirium",
-      "fx": "glitter",
-      "ambience": "dreaming",
-      "recap": "Aurie hurt Delirium on the road, and went into her realm to find her and say sorry.",
-      "beats": [
-        {
-          "text": "Delirium has gone somewhere inside herself, and her body sits in the car like an empty coat.",
-          "still": "still-delirium-empty"
-        },
-        {
-          "text": "So Aurie follows her in: into Delirium's realm, where the colours have no names and the ground changes its mind.",
-          "still": "still-aurie-delirium-realm"
-        },
-        {
-          "text": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister."
-        }
-      ],
-      "conversation": {
-        "character": "delirium-lost",
-        "maxTurns": 4,
-        "canon": [
-          "Aurie snapped at Delirium on the road and told her to be quiet. Delirium, the youngest of the Endless, who was once Delight, retreated deep into her own realm and went silent.",
-          "Aurie has followed her into her realm of shifting, nameless colours. Delirium is small, hurt, and frightened; she talks in fragments and odd images, but what she means is clear: you were cruel, and you are always cruel, and I only wanted to be with you.",
-          "Delirium will come back only for a real apology: simple, honest, and kind. Orders, logic or impatience make her retreat further."
-        ],
-        "opening": "Go away. No. Don't. Everyone always goes away. The frog was going to tell me something important and you made me leave it. You're all made of no.",
-        "possibilities": [
-          "She apologises simply: Delirium looks up, and a little colour comes back into the air.",
-          "She explains why she was impatient: Delirium says explanations are just sorry with the sorry taken out.",
-          "She orders Delirium to come back: the colours darken and Delirium curls up smaller.",
-          "She asks what the frog would have said: Delirium almost smiles."
-        ],
-        "suggestions": [
-          "I'm sorry, little sister. I was unkind.",
-          "What was the secret?",
-          "I don't want to go without you."
-        ],
-        "exits": {
-          "6.2y.SORRY": "Aurie apologises properly and Delirium comes back with her.",
-          "6.2y.FIRM": "Aurie does not apologise: she tells Delirium to come, as her sister, and Delirium follows."
-        },
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "6.2y.SORRY",
-          "text": "I'm sorry, Delirium. I was unkind. Come back with me.",
-          "effects": {
-            "traits": {
-              "mercy": 2
-            },
-            "flags": {
-              "DELIRIUM_FORGAVE": true
-            },
-            "vars": {
-              "allies": 1
-            }
-          },
-          "next": "6.2r",
-          "aftermath": [
-            {
-              "text": "Delirium takes her hand. When Aurie opens her eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
-              "still": "still-roadtrip"
-            }
-          ],
-          "remembered": "Delirium will remember that."
-        },
-        {
-          "id": "6.2y.FIRM",
-          "text": "Come. We have work to do, and you are my sister.",
-          "effects": {
-            "traits": {
-              "mercy": 0
-            }
-          },
-          "next": "6.2r",
-          "aftermath": [
-            {
-              "text": "Delirium comes. But her colours stay grey all the way to the sea.",
-              "still": "still-roadtrip"
-            }
-          ]
-        }
-      ]
-    },
-    "6.2r": {
-      "id": "6.2r",
-      "title": "The Last One Who Knows",
-      "pov": "3P",
-      "music": "escape",
-      "fx": "dust",
-      "recap": "Everyone who knew where Destruction went is dying before Aurie and Delirium can reach them. Only one person left knows, and cannot die: Aurie's daughter.",
-      "beats": [
-        {
-          "card": "The waking world · the search",
-          "still": "still-delirium-list"
-        },
-        {
-          "text": "Delirium has a list, written in purple crayon: everyone who ever knew where their brother went."
-        },
-        {
-          "text": "The first name is an old lawyer in a little desert town, who has kept Destruction's papers for sixty years."
-        },
-        {
-          "text": "As they cross the street toward his office, the whole old building simply falls down, in a roar of brick and dust.",
-          "clip": "6.2r-a",
-          "sfx": "collapse"
-        },
-        {
-          "text": "Delirium holds Aurie's sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found."
-        },
-        {
-          "text": "Aurie does not answer. There are two more names on the list. By the time they reach them, both are already gone.",
-          "still": "still-delirium-list"
-        },
-        {
-          "text": "Delirium crosses them out, very slowly. The crayon breaks."
-        },
-        {
-          "text": "Aurie drives until the road runs out, at the top of a cliff above a dark blue sea, and stops the car.",
-          "still": "still-seacliff-car",
-          "ambience": "sea"
-        },
-        {
-          "text": "There is one person left who knew him, she says. Someone who cannot die, whatever he does."
-        },
-        {
-          "text": "Who? Delirium asks."
-        },
-        {
-          "text": "My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
-        },
-        {
-          "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please."
-        }
-      ],
-      "ambience": "desert",
-      "next": "6.2s"
-    },
-    "6.2o": {
-      "id": "6.2o",
-      "title": "The Song of Orphea",
-      "pov": "3P",
-      "music": "greek-lyre",
-      "fx": "dust",
-      "ambience": "greek-grove",
-      "recap": "Aurie's daughter Orphea lost her bride Eurydice, went down to the dead to bring her back, and looked back. Aurie refused to help her, and told her she was dead to her.",
-      "beats": [
-        {
-          "card": "Thrace · three thousand years ago",
-          "clip": "6.2o-a"
-        },
-        {
-          "text": "Once, Aurie and the Muse Calliope had a daughter. Orphea, whose songs could make the stones weep."
-        },
-        {
-          "text": "She loved a dancer called Eurydice. On their wedding day, in an olive grove full of music, Aurie came, and even smiled."
-        },
-        {
-          "text": "That same afternoon, Eurydice ran laughing into the long grass, and stepped on a snake, and died.",
-          "still": "still-eurydice-snake"
-        },
-        {
-          "text": "Orphea came to her mother's throne, and knelt, and begged her to bring her bride back.",
-          "still": "still-aurie-refusal"
-        },
-        {
-          "text": "Aurie told her the dead belong to her sister, and refused. She was not cruel. She was correct. To her, that was the same thing."
-        },
-        {
-          "text": "So Orphea went down alone, into the land of the dead, and stood before its king and queen, and sang.",
-          "clip": "6.2o-b",
-          "ambience": "underworld"
-        },
-        {
-          "text": "She sang so well that the rulers of the dead wept, and let Eurydice follow her home, on one condition: she must not look back."
-        },
-        {
-          "text": "The way up was long, and dark, and silent. The dead make no sound when they walk.",
-          "clip": "6.2o-e"
-        },
-        {
-          "text": "Orphea could not hear Eurydice behind her. Not a footstep. Not a breath. Only her own."
-        },
-        {
-          "text": "With every step the silence grew louder. What if the king had lied? What if she was climbing out alone, and Eurydice was still down there in the dark?",
-          "clip": "6.2o-f"
-        },
-        {
-          "text": "She reached the daylight first. Eurydice was one step behind her, still in the shadow. One step. Orphea could not bear not knowing.",
-          "clip": "6.2o-g"
-        },
-        {
-          "gesture": {
-            "kind": "hold",
-            "prompt": "Don't look back.",
-            "ms": 5000,
-            "whispers": [
-              "Not a footstep. Not a breath.",
-              "What if the king lied?",
-              "One step. Just one look.",
-              "The daylight is on your face."
-            ]
-          }
-        },
-        {
-          "text": "At the very last step, with the daylight on her face, she looked back. And Eurydice faded like breath on a mirror.",
-          "clip": "6.2o-c",
-          "haptic": "shiver"
-        },
-        {
-          "text": "She had never stopped loving her. She had only stopped trusting the silence."
-        },
-        {
-          "text": "Later, the wild women of the hills found her alone by the river.",
-          "clip": "6.2o-h",
-          "ambience": "stream"
-        },
-        {
-          "text": "Wine-mad, crowned with ivy, they tore her apart.",
-          "clip": "6.2o-i",
-          "ambience": "stream",
-          "haptic": "jolt"
-        },
-        {
-          "text": "Her lyre floated down the river to the sea, still playing.",
-          "clip": "6.2o-d",
-          "ambience": "stream"
-        },
-        {
-          "text": "Only her head survived, and it cannot die. Aurie told her she was dead to her, and never went to see her again."
-        },
-        {
-          "card": "The Aegean Sea · now",
-          "still": "still-aurie-boat",
-          "ambience": "sea"
-        },
-        {
-          "text": "In the boat, Delirium is quiet for a long time. Then she takes her sister's hand, and does not let go."
-        }
-      ],
-      "next": "6.3"
-    },
     "fin-dream": {
       "id": "fin-dream",
       "title": "The Last Dream",
@@ -9366,299 +9659,6 @@
         },
         {
           "text": "Three more doors are waiting in the Library."
-        }
-      ]
-    },
-    "6.2p": {
-      "id": "6.2p",
-      "title": "The Youngest",
-      "pov": "3P",
-      "music": "delirium",
-      "fx": "glitter",
-      "ambience": "dreaming",
-      "episodeTitle": "Chapter 23 · The Prodigal",
-      "recap": "Delirium, the youngest of the Endless, asked her family to help her find their lost brother. Only Aurie listened.",
-      "beats": [
-        {
-          "card": "Some weeks later",
-          "still": "still-delirium-realm"
-        },
-        {
-          "text": "Far away, in a realm of colours that have no names, the youngest of the Endless is missing someone."
-        },
-        {
-          "text": "Delirium was Delight, once, before something happened that nobody talks about. Her brother Destruction used to hold her hand when the colours got too loud."
-        },
-        {
-          "text": "Three hundred years ago he walked out of his realm and never came back. Today, for no reason she can explain, she has decided to find him."
-        },
-        {
-          "text": "She goes first to Desire, who laughs at her, and tells her their brother is better off lost.",
-          "still": "still-delirium-desire"
-        },
-        {
-          "text": "Then to Despair, who does not look up from her mirrors, and says nothing at all.",
-          "still": "still-delirium-despair"
-        },
-        {
-          "text": "So Delirium comes to the Dreaming, skipping through the gates of horn and ivory, trailing little coloured fish through the air.",
-          "clip": "6.2a"
-        },
-        {
-          "text": "Lucienne opens the palace door, and is very polite to the fish."
-        },
-        {
-          "text": "Aurie looks up from her throne, and her youngest sister runs to her across the hall.",
-          "still": "still-aurie-delirium"
-        }
-      ],
-      "conversation": {
-        "character": "delirium",
-        "maxTurns": 4,
-        "canon": [
-          "Delirium, the youngest of the Endless, who was once Delight, has come to the Dreaming to ask Aurie to help her find their brother Destruction, who abandoned his realm three hundred years ago.",
-          "Desire laughed at her and Despair ignored her. Aurie is her last hope, and she is frightened that Aurie will say no too.",
-          "Delirium talks in bright, scattered, odd images, jumping between thoughts, but what she wants is clear: her big brother back, and someone to go with her.",
-          "If Aurie agrees, Delirium is overjoyed. If Aurie refuses, Delirium does not argue; she goes very small and quiet and leaves."
-        ],
-        "opening": "Sister! Your hall is all made of night again, I like it. I need... I need to find our brother. The big one, with the red beard, who left. Desire laughed. Despair did that thing with her face. You won't laugh. Will you?",
-        "possibilities": [
-          "She asks why now: Delirium says because yesterday she dreamed of his hands and they were empty.",
-          "She is gentle: Delirium's fish turn gold and she starts to hope.",
-          "She is cold or dismissive: the fish go grey and Delirium's voice goes very small.",
-          "She asks what Destruction would want: Delirium says he would want someone to ask."
-        ],
-        "suggestions": [
-          "Why now, little sister?",
-          "What makes you think he wants to be found?",
-          "Tell me about the fish."
-        ],
-        "exits": {
-          "6.2p.YES": "Aurie agrees to help Delirium find their brother.",
-          "6.2p.NO": "Aurie refuses."
-        },
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "6.2p.YES",
-          "text": "Yes. I'll help you find him.",
-          "effects": {
-            "traits": {
-              "mercy": 1
-            }
-          },
-          "next": "6.2",
-          "aftermath": [
-            {
-              "text": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once.",
-              "clip": "6.2p-hug"
-            }
-          ]
-        },
-        {
-          "id": "6.2p.NO",
-          "text": "No. He left. Let him stay lost.",
-          "effects": {
-            "traits": {
-              "mercy": -1
-            },
-            "flags": {
-              "DELIRIUM_REFUSED_FIRST": true
-            }
-          },
-          "next": "6.2q",
-          "aftermath": [
-            {
-              "text": "Delirium does not argue. She goes very small and very quiet, and walks out, and her fish follow her, grey."
-            }
-          ]
-        }
-      ]
-    },
-    "6.2q": {
-      "id": "6.2q",
-      "title": "Second Thoughts",
-      "pov": "3P",
-      "music": "delirium",
-      "fx": "dust",
-      "ambience": "dreaming",
-      "recap": "Aurie refused Delirium, then changed her mind and went after her.",
-      "beats": [
-        {
-          "text": "The hall is very quiet after she has gone. One grey fish is still circling the throne, lost.",
-          "still": "throne-room"
-        },
-        {
-          "text": "A raven on the back of the throne clears his throat. Boss. She's your sister, he says.",
-          "if": [
-            "MATTHEW_RAVEN"
-          ]
-        },
-        {
-          "text": "Lucienne picks up a single grey scale from the floor, and puts it on the arm of the throne, and says nothing.",
-          "unless": [
-            "MATTHEW_RAVEN"
-          ]
-        },
-        {
-          "text": "Aurie sits with it for a long time. Then she stands, and goes after her sister.",
-          "still": "still-aurie-delirium"
-        },
-        {
-          "text": "She finds Delirium on the palace steps, drawing sad faces in the sand. I'm sorry, Aurie says. I'll come."
-        }
-      ],
-      "next": "6.2"
-    },
-    "6.2s": {
-      "id": "6.2s",
-      "title": "The Wine-Dark Sea",
-      "pov": "3P",
-      "music": "greek-lyre",
-      "fx": "glitter",
-      "ambience": "sea",
-      "recap": "Aurie and Delirium crossed the Aegean in a fisherman's boat, and Aurie told her sister about the daughter she had abandoned.",
-      "beats": [
-        {
-          "card": "The Aegean Sea · sunset",
-          "clip": "6.2s-a"
-        },
-        {
-          "text": "They leave the car on the cliff and take a fisherman's boat, because Delirium wants to, and because Aurie is in no hurry to arrive."
-        },
-        {
-          "text": "Delirium trails her hand in the water. Little coloured fish follow it, and after a while, some real ones too."
-        },
-        {
-          "text": "You have a daughter, Delirium says. You never said.",
-          "still": "still-aurie-boat"
-        },
-        {
-          "text": "No, says Aurie. I didn't."
-        },
-        {
-          "text": "And then, because the sea is very wide and her sister is still waiting, she tells her."
-        }
-      ],
-      "next": "6.2o",
-      "episodeTitle": "Chapter 24 · Orphea"
-    },
-    "6.5d": {
-      "id": "6.5d",
-      "title": "The Only Dream",
-      "pov": "3P",
-      "music": "greek-lament",
-      "fx": "mist",
-      "ambience": "sea",
-      "recap": "Before paying her price, Orphea asked her mother to walk into her dream. Aurie saw her daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
-      "beats": [
-        {
-          "text": "At dusk, Aurie rows back across the strait alone, as she promised.",
-          "clip": "6.5r"
-        },
-        {
-          "text": "Orphea is waiting. The old priestess has gone outside. She knows what is coming.",
-          "still": "still-orpheus",
-          "ambience": "sea-cave"
-        },
-        {
-          "text": "Before you do it, Orphea says, come into my dream. Just once. I want you to see what you are giving me."
-        },
-        {
-          "text": "Aurie has walked into more dreams than there are stars. She has never once walked into her daughter's.",
-          "still": "still-aurie-son"
-        },
-        {
-          "card": "Orphea's dream",
-          "clip": "6.5d-a",
-          "ambience": "sea"
-        },
-        {
-          "text": "And there she is, whole again, on a moonlit beach in Thrace, barefoot in the surf, singing."
-        },
-        {
-          "text": "In her dream she is twenty-four forever, and the sea still knows all her songs."
-        },
-        {
-          "text": "Then the torches come over the hill, as they do every night of her dream: the wild women of the hills, wine-mad, crowned with ivy, singing a different song.",
-          "clip": "6.5d-b",
-          "ambience": "greek-grove"
-        },
-        {
-          "text": "Orphea does not run. She never ran. She keeps singing, louder, until the torchlight reaches her and the whole dream burns white."
-        },
-        {
-          "text": "And then it changes, as it always does: a black river under no moon, and on the far bank, a woman in yellow, holding up a lamp.",
-          "still": "still-eurydice-river",
-          "ambience": "underworld"
-        },
-        {
-          "text": "Every night for three thousand years, Orphea has dreamed her way to this river. Every night, she wakes before she can cross."
-        },
-        {
-          "text": "She is standing beside her mother now, on the near bank, looking at the light.",
-          "still": "still-orphea-river"
-        }
-      ],
-      "conversation": {
-        "character": "orphea-dream",
-        "maxTurns": 3,
-        "canon": [
-          "This is Orphea's own dream, the only dream she has had for three thousand years: a moonlit Thracian shore, the night the wild women killed her, and then a dark river with Eurydice waiting on the far bank with a lamp. She always wakes before she can cross.",
-          "In her dream Orphea is whole: a beautiful young woman, barefoot, in her white chiton, her lyre on her back. She is calmer and braver here than in the cave, and franker.",
-          "She brought her mother here so that Aurie would understand what she is asking for: not death as an ending, but the chance to finally cross this river.",
-          "She may ask the question she has carried for three thousand years: why her mother would not help her then. She forgave her long ago, but she has never heard the answer.",
-          "If Aurie apologised to her in the cave (flag SORRY_ORPHEUS), she says so: it was the first time her mother had ever said it.",
-          "Nothing is decided here. When the talk ends, Aurie wakes in the cave and must still choose."
-        ],
-        "opening": "You see her? Every night she holds up that lamp, and every night I wake before my feet touch the water. Tell me the truth, Mother. Why wouldn't you help me, back then?",
-        "possibilities": [
-          "Aurie explains the law, the dead belong to Death: Orphea says she knows, and that it was never the law she needed, it was her mother.",
-          "Aurie admits she was wrong, or afraid: Orphea is silent, then takes her hand.",
-          "Aurie asks about Eurydice: Orphea tells her how Eurydice laughed, and that she has not heard that laugh in three thousand years.",
-          "Aurie is cold: Orphea says, quietly, that this is why she wanted her to see it."
-        ],
-        "suggestions": [
-          "Tell me about her.",
-          "I was afraid, Orphea. Not of the law. Of losing you.",
-          "The dead belong to my sister. That was the law."
-        ],
-        "exits": {
-          "6.5d.HOLD": "Aurie holds her daughter, there on the riverbank.",
-          "6.5d.WAKE": "Aurie leaves the dream and wakes in the cave."
-        },
-        "consequences": {}
-      },
-      "choices": [
-        {
-          "id": "6.5d.HOLD",
-          "text": "(Hold her.)",
-          "effects": {
-            "traits": {
-              "mercy": 1
-            },
-            "flags": {
-              "HELD_ORPHEA": true
-            }
-          },
-          "next": "6.5",
-          "aftermath": [
-            {
-              "text": "For the first time in three thousand years, the Queen of Dreams holds her daughter. On the far bank, the lamp burns a little brighter."
-            }
-          ]
-        },
-        {
-          "id": "6.5d.WAKE",
-          "text": "I've seen enough. Wake up, Orphea.",
-          "next": "6.5",
-          "aftermath": [
-            {
-              "text": "The river, the lamp and the shore fold away like a page turning.",
-              "sfx": "page-turn"
-            }
-          ]
         }
       ]
     }
