@@ -181,7 +181,7 @@
   Tonight he comes down again, as he has since he was eight. But tonight he has something to ask you.   <only if you chose "(Give him a good dream.)" (The Boy on the Stairs)>
   Behind him, Paul, the man who loves him, pretends not to listen.
   [TALK with Alex: she types anything she likes, or picks a suggestion]
-    Alex opens: "I know you can hear me. I have always known. If I let you go... will you hurt me?"
+    Alex opens: "I know you can hear me. If I let you go... will you hurt me?"
   > the talk can end with: "Show him the boy his father hurt, so he knows I see him."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
       He weeps for the little boy his father hurt. No one has ever seen that boy but you.
   > the talk can end with: "Give him nothing. Look straight through him."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
@@ -275,7 +275,7 @@
   [on screen: "The edge of the Dreaming"]
   Where three roads meet, at the edge of the Dreaming, live the Three Who Are One.
   A Maiden, a Mother and a Crone. Mortals call them the Fates.
-  They will answer three questions, for anyone who asks politely.
+  They will answer three questions for anyone who asks. They remember how they were asked.
   Aurie calls them, and they come.
   [TALK with The Three: she types anything she likes, or picks a suggestion]
     The Three opens: "MAIDEN: Look who's come home at last! MOTHER: Thin as a rake, poor love. CRONE: Three questions, dearie. Ask them nicely, and ask them well."
@@ -437,7 +437,7 @@
   The Fates said the ruby went to Ethel Cripps's son.
   John Dee, Ethel's son, once killed with the ruby. For forty years he has been locked in a madhouse, and the stone in a police vault, and he has dreamed of nothing else.
   His mother left him when he was a boy, with the ruby and nothing else, and never came back.
-  The ruby wakes the night its mistress takes back her helm. So does he. Tonight he walks out, and takes his mother's ruby back.
+  The ruby wakes the night its mistress takes back her helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.
   He sits down in an all-night diner, and begins to play with the people inside.
   Every hour he twists their dreams a little further, and the whole world's dreams go wrong with them.
   Dee wants the whole world to tell the truth, the way he thinks it should. By the time Aurie feels the ruby wake, he has been at it for hours.
@@ -566,7 +566,7 @@
   Despair, Desire's twin, quiet and grey.
   Delirium, the youngest, who was once Delight.
   And one chair is empty. Destruction walked away three hundred years ago, and nobody speaks of it.
-  Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is.
+  Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle her: the first push of many.
   Desire knows exactly where to cut.
   Ten thousand years ago, Aurie loved a mortal queen named Nada. Nada refused her, and Aurie sent her to Hell for it.
   Aurie passed her in the ice, on the way to her helm.
@@ -969,7 +969,7 @@
 
 === Chapter 22 · Lyta :: The False House
   Matthew's first errand is to fly the borders of the Dreaming and count the runaways. He comes back with two names.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
-  Lucienne has one last name on her list of runaways. Two names, in fact.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
+  Lucienne has two more names on her list of runaways.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Two of the lost nightmares never came home: Brute and Glob.
   They hid their house in a fold of the Dreaming that no one ever visits.
   Deep in the Dreaming, they built a little house, and inside it they kept a dead man's ghost and his living wife.
@@ -1193,7 +1193,7 @@
   Aurie kneels by a stream at the edge of her realm. Her hands are clean. It does not help.   <not if you chose "Go to her, my daughter." (The Price)>
   She stays there until the first stars come out.
   A raven lands on a stone beside her. Boss? Matthew asks. Are you all right?   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
-  Lucienne comes down from the library with a lantern, and waits beside her, saying nothing.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
+  Lucienne comes down from the library with a lantern, and waits beside her. My lady, she says at last. Are you all right?   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   No, Aurie says. But I think I will be.   <only if you chose "Go to her, my daughter." (The Price)>
   I broke my word to my own daughter, Aurie says. I will hear her singing for the rest of my life.   <not if you chose "Go to her, my daughter." (The Price)>
   -> next: Change
@@ -1250,12 +1250,13 @@
   [she must tap "Drive him back." within 4.5 s, or the story goes to "The fire finishes"]   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Lucienne steps out of the dark, and says the name of Loki's master, Odin, who once bound him in chains.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Loki drops the child and is gone. Daniel is safe. Daniel is safe.
+  Lucienne, close behind the raven with her lantern, gathers the boy up.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   The Corinthian is waiting outside the cold house. When he sees who has come for the boy, he smiles, steps aside, and is gone.   <only if you chose "Go, then. You're not my concern." (The Corinthian)>
   But it is too late. Lyta has already walked out into the night, barefoot, with one thought: someone must pay.
   > CHOICE: "Bring him to the Dreaming. He will be safe there."  -> next: Thessaly
       Daniel sleeps in the library, among the books, and does not cry once.
   > CHOICE: "Take him home, and wait for his mother."  -> next: Thessaly
-      Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, and keeps watch until his mother comes home.
+      Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, until a neighbour, sent a dream, comes in to sit with him. Then she hurries home to her queen.
 
 === The fire finishes  (dead end: goes back to "The Search")
   Matthew is too slow. The fire finishes its work.
@@ -1290,11 +1291,13 @@
   Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.
   She has one thought left: someone must pay for her son. There are old powers who punish those who spill their own family's blood. If Aurie ever has, Lyta's grief will lead them to her. She does not know their road. She only walks.
   [on screen: "A crossroads, under a low moon"]
-  Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.
+  Someone is waiting for her at the last crossroads. A small blonde woman in black, who looks twenty-five and is three thousand years old.
   Thessaly, the last of the witches of Thessaly, in Greece. Poets wrote about her kind before Homer: women who can pull the moon down out of the sky.
   Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.
   When she heard a mother crying that the Queen of Dreams had killed her son, she believed it. It sounded like Aurie. So she hid Lyta from every dream that came looking, and tonight she will show her the way.
-  And Thessaly told Lyta the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood. Lyta does not know about Orphea. Thessaly does.
+  Tonight, on the road, Thessaly found her, and told her the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood.
+  Lyta does not know about Orphea. Thessaly does.   <only if you chose "Go to her, my daughter." (The Price)>
+  Thessaly does not know whether Aurie has ever spilled her family's blood. She believes the worst of her.   <not if you chose "Go to her, my daughter." (The Price)>
   At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.
   They are the same Three who answered Aurie's questions at the crossroads, a few years ago. This is their other face.
   They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.   <only if you chose "Go to her, my daughter." (The Price)>
@@ -1302,8 +1305,8 @@
   Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.
   Even Aurie cannot ignore that. She goes looking.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib)>
   Aurie steps out of the mist onto the road.
-  Aurie could show her the boy. But Thessaly's spell hides Lyta from anything Aurie sends, even a living child.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "Then there is nothing more to say." (Lyta's Door)>
-  Aurie could show her the boy. But Thessaly's spell hides Lyta from anything Aurie sends, even a living child.   <only if you chose "Take him home, and wait for his mother." (The Search)>
+  Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "Then there is nothing more to say." (Lyta's Door)>
+  Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child.   <only if you chose "Take him home, and wait for his mother." (The Search)>
   [TALK with Thessaly: she types anything she likes, or picks a suggestion]
     Thessaly opens: "Oh, good. It's you. I was hoping we could skip the part where you threaten me. Lyta has a right to ask. Go home."
   > the talk can end with: "Go, then."   <only if you chose "Go to her, my daughter." (The Price)>  -> next: The Siege
@@ -1316,7 +1319,7 @@
       Lyta is already at the loom.
   > the talk can end with: "Tell her the truth about Loki. Then go."   <only if you chose "Go to her, my daughter." (The Price)>  -> next: The Siege
       Thessaly looks at her for a long moment, and nods once. She will tell Lyta. Whether Lyta listens is another matter.
-      But Lyta has already asked, and the Kindly Ones do not give back what they are given.
+      But by the time Thessaly reaches her, Lyta has already asked, and the Kindly Ones do not give back what they are given.
   > the talk can end with: "Then let her see for herself."   <not if you chose "Go to her, my daughter." (The Price)>  -> next: The Song That Never Ends
       Lyta comes to the three old women at the loom, and asks for vengeance. They look at her kindly, and say: we cannot.
 
@@ -1337,15 +1340,16 @@
   They do not hurry. They do not need to. Everything they touch turns to sand and is gone.
   Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.
   The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams said thank you. They let every dream leave the library before they touch it.   <only if you chose "Answer my questions, sisters, and I will owe you three kindnesses." (The Three Who Are One) or in the talk in The Three Who Are One, Aurie thanks them sincerely, or offers them something in return.>
-  The Crone remembers a queen who was rude to her at a crossroads, long ago. They begin with the library.   <only if you chose "Tell me where my things are. I owe you nothing." (The Three Who Are One) or in the talk in The Three Who Are One, Aurie orders them about, threatens them, or is contemptuous.>
+  The Crone remembers a queen who was rude to her at a crossroads, a few years ago. They begin with the library.   <only if you chose "Tell me where my things are. I owe you nothing." (The Three Who Are One) or in the talk in The Three Who Are One, Aurie orders them about, threatens them, or is contemptuous.>
   Lyta walks behind them. She has stopped feeling anything at all.   <not if you chose "Tell her the truth about Loki. Then go." (Thessaly)>
   Lyta walks behind them. Thessaly told her the truth, and she has started, very quietly, to doubt.   <only if you chose "Tell her the truth about Loki. Then go." (Thessaly)>
   She does not know that her son is alive. In a cold house by the sea, Loki was holding him above a silver fire, to burn the mortal out of him.   <not if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "Then there is nothing more to say." (Lyta's Door); not if you chose "Take him home, and wait for his mother." (The Search)>
   Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library.   <only if you chose "No. This ends here." (Thessaly)>
   Aurie stands on the palace steps and watches her realm burn.
   Lucienne is beside her, lantern in hand. Behind them, every dream that lives here is waiting to be told what to do.
+  Lucienne has carried the sleeping boy to the deepest room of the palace. The Kindly Ones do not touch the child the Dreaming has chosen.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "Then there is nothing more to say." (Lyta's Door)>
   Matthew lands on her shoulder. Boss. Tell us what to do.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
-  And then, one by one, the friends she made come to her door.
+  And then, one by one, the friends she made come to her door.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son) or you chose "Give her one last good dream, and let her go in peace." (Rachel) or you chose "First, walk with me in Fiddler's Green." (The Mending) or you chose "The key goes to Faerie." (The Suitors) or you chose "No. Not you. There has to be another way." (The Vortex) or you chose "Perhaps." (1889) or you chose "You are my friend, Hob." (1989) or you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium) or you chose "I'm sorry, Delirium. I was unkind. Come back with me." (The Silent Sister)>
   Paul McGuire, an old man now, dreams himself to the gates, holding Alex Burgess by the hand. For once in his life, Alex is not afraid.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son)>
   Johanna Constantine walks in out of a dream she should not be able to reach, chalk in one hand, cigarette in the other. You gave Rachel a good death, she says. I pay my debts.   <only if you chose "Give her one last good dream, and let her go in peace." (Rachel)>
   Fiddler's Green comes too, as a big, gentle man in a green coat, and where he stands, the grass will not burn.   <only if you chose "First, walk with me in Fiddler's Green." (The Mending)>
@@ -1362,14 +1366,17 @@
       [shown: The Dreaming will remember this night.]
   > CHOICE: "Take them all and go. Hide. Live."  -> next: Nuala's Boon
       Lucienne leads the dreams out through the back of the library, a long line of lanterns into the dark.
+      Her friends go with Lucienne, to guard the dreams on the road.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son) or you chose "Give her one last good dream, and let her go in peace." (Rachel) or you chose "First, walk with me in Fiddler's Green." (The Mending) or you chose "The key goes to Faerie." (The Suitors) or you chose "No. Not you. There has to be another way." (The Vortex) or you chose "Perhaps." (1889) or you chose "You are my friend, Hob." (1989) or you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium) or you chose "I'm sorry, Delirium. I was unkind. Come back with me." (The Silent Sister)>
       She looks back once. Aurie does not let her see her face.
   > CHOICE: "Stand with me, Lucienne. Just us. Hold the gates."  -> next: Nuala's Boon
+      She sends her friends home. This is hers to hold.   <only if you chose "Thank you, Alex. Sleep well, from tonight until the end." (The Keeper's Son) or you chose "(Walk out without a word.)" (The Keeper's Son) or you chose "Give her one last good dream, and let her go in peace." (Rachel) or you chose "First, walk with me in Fiddler's Green." (The Mending) or you chose "The key goes to Faerie." (The Suitors) or you chose "No. Not you. There has to be another way." (The Vortex) or you chose "Perhaps." (1889) or you chose "You are my friend, Hob." (1989) or you chose "Go on, then. Tell the frog your secret. I'll wait." (Delirium) or you chose "I'm sorry, Delirium. I was unkind. Come back with me." (The Silent Sister)>
       They stand. Lucienne stands at the front, with her lantern, as the three old women come up the steps.
       The lantern goes out.
 
 === Chapter 29 · Nuala's Boon :: Nuala's Boon
   Months ago, her brother called Nuala home to Faerie. She went, and never stopped wishing she had stayed.
-  In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.
+  In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.   <not if you chose "Hold the gates with my friends." (The Siege)>
+  At dawn, with the gates held, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.   <only if you chose "Hold the gates with my friends." (The Siege)>
   And the old laws pull Aurie out of her burning realm, into a quiet glade in Faerie.   <not if you chose "Hold the gates with my friends." (The Siege)>
   And the old laws pull Aurie away from her gates, into a quiet glade in Faerie.   <only if you chose "Hold the gates with my friends." (The Siege)>
   [TALK with Nuala: she types anything she likes, or picks a suggestion]
@@ -1396,7 +1403,7 @@
     Death opens: "Hey. You took your time, you know. Sit down a minute. They'll wait. They always wait for me."
   > the talk can end with: "Take her hand."   <only if you chose "Go to her, my daughter." (The Price); only if her mercy is at least 6>  -> next: The Wake
       Aurie takes her sister's hand.
-      And somewhere in the Dreaming, in the library, a small boy opens his eyes, and they are full of stars.   <not if you chose "Take him home, and wait for his mother." (The Search); not if you chose "Then come with me. We'll find him together." (Lyta's Door)>
+      And somewhere in the Dreaming, in the deepest room of the palace, a small boy opens his eyes, and they are full of stars.   <not if you chose "Take him home, and wait for his mother." (The Search); not if you chose "Then come with me. We'll find him together." (Lyta's Door)>
       And in his own bed in the waking world, a small boy opens his eyes, and they are full of stars.   <only if you chose "Take him home, and wait for his mother." (The Search)>
       And in his own bed in the waking world, a small boy opens his eyes, and they are full of stars.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "Then there is nothing more to say." (Lyta's Door)>
   > the talk can end with: "No. I am the queen of this realm."  -> next: The Queen Who Would Not Change
@@ -1441,7 +1448,8 @@
 === The Queen Who Would Not Change
   Aurie fights. She burns half the Dreaming to do it, and because she is Dream of the Endless, she wins.   <not if you chose "Hold the gates with my friends." (The Siege)>
   Aurie fights, with her friends at her side. It costs them dearly, but because she is Dream of the Endless, she wins.   <only if you chose "Hold the gates with my friends." (The Siege)>
-  Half her people are sand, and the Dreaming is grey for a hundred years.   <not if you chose "Hold the gates with my friends." (The Siege)>
+  Half her people are sand, and the Dreaming is grey for a hundred years.   <not if you chose "Hold the gates with my friends." (The Siege); not if you chose "Take them all and go. Hide. Live." (The Siege)>
+  The realm is laid waste. But her people come home from hiding, one by one, to rebuild it.   <only if you chose "Take them all and go. Hide. Live." (The Siege)>
   After the battle, the dreams carry Daniel home to his mother. He grows up far from the Dreaming, and never learns what he almost was.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "Then there is nothing more to say." (Lyta's Door)>
   Lyta comes home to her son, asleep in his crib. He grows up far from the Dreaming, and never learns what he almost was.   <only if you chose "Take him home, and wait for his mother." (The Search)>
   Lyta keeps her son. He grows up far from the Dreaming, and never learns what he almost was.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door)>

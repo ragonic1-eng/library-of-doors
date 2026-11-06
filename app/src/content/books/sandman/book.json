@@ -1214,7 +1214,7 @@
           "1.4.C": "Aurie shows Alex a vision of his own death.",
           "1.4.D": "Aurie asks Alex to free her and swears he will come to no harm."
         },
-        "opening": "I know you can hear me. I have always known. If I let you go... will you hurt me?",
+        "opening": "I know you can hear me. If I let you go... will you hurt me?",
         "possibilities": [
           "She is kind: he softens, and may confess what he almost did in 1950.",
           "She promises not to harm him: he holds onto it for years.",
@@ -1503,7 +1503,8 @@
             "flags": {
               "ALEX_FREED_HER": true,
               "ALEX_RELENTED": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -1544,7 +1545,8 @@
           "effects": {
             "flags": {
               "ALEX_FREED_HER": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             }
           },
           "aftermath": [
@@ -2090,7 +2092,7 @@
           "clip": "2.2a"
         },
         {
-          "text": "They will answer three questions, for anyone who asks politely.",
+          "text": "They will answer three questions for anyone who asks. They remember how they were asked.",
           "still": "crossroads"
         },
         {
@@ -2482,7 +2484,8 @@
             },
             "flags": {
               "CONSTANTINE_ALLY": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "relic": "sand",
             "vars": {
@@ -3241,7 +3244,7 @@
           "text": "His mother left him when he was a boy, with the ruby and nothing else, and never came back."
         },
         {
-          "text": "The ruby wakes the night its mistress takes back her helm. So does he. Tonight he walks out, and takes his mother's ruby back.",
+          "text": "The ruby wakes the night its mistress takes back her helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
           "clip": "2.9b"
         },
         {
@@ -3867,7 +3870,8 @@
             },
             "flags": {
               "GREEN_FRIEND": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -4061,7 +4065,7 @@
           "still": "convocation"
         },
         {
-          "text": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is.",
+          "text": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle her: the first push of many.",
           "still": "still-desire"
         },
         {
@@ -4680,7 +4684,8 @@
               "HELL_KEY_FAERIE": true,
               "FAERIE_FRIEND": true,
               "NADA_FREED": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -5735,7 +5740,8 @@
             },
             "flags": {
               "ROSE_WAITED": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -6346,7 +6352,8 @@
             },
             "flags": {
               "HOB_FRIEND": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             }
           },
           "next": "5.3c",
@@ -6483,7 +6490,8 @@
             "flags": {
               "HOB_FRIEND": true,
               "HOB_AT_WAKE": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -6729,7 +6737,7 @@
           ]
         },
         {
-          "text": "Lucienne has one last name on her list of runaways. Two names, in fact.",
+          "text": "Lucienne has two more names on her list of runaways.",
           "still": "library-hub",
           "unless": [
             "MATTHEW_RAVEN"
@@ -7066,7 +7074,8 @@
             },
             "flags": {
               "DELIRIUM_LOVED": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -7233,7 +7242,8 @@
             },
             "flags": {
               "DELIRIUM_FORGAVE": true,
-              "ANY_ALLY": true
+              "ANY_ALLY": true,
+              "ANY_GUEST": true
             },
             "vars": {
               "allies": 1
@@ -8071,7 +8081,7 @@
           "still": "still-raven-stream"
         },
         {
-          "text": "Lucienne comes down from the library with a lantern, and waits beside her, saying nothing.",
+          "text": "Lucienne comes down from the library with a lantern, and waits beside her. My lady, she says at last. Are you all right?",
           "unless": [
             "MATTHEW_RAVEN"
           ],
@@ -8404,6 +8414,12 @@
           "still": "still-daniel-safe"
         },
         {
+          "text": "Lucienne, close behind the raven with her lantern, gathers the boy up.",
+          "if": [
+            "MATTHEW_RAVEN"
+          ]
+        },
+        {
           "text": "The Corinthian is waiting outside the cold house. When he sees who has come for the boy, he smiles, steps aside, and is gone.",
           "if": [
             "CORINTHIAN_FREE"
@@ -8447,7 +8463,7 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, and keeps watch until his mother comes home.",
+              "text": "Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, until a neighbour, sent a dream, comes in to sit with him. Then she hurries home to her queen.",
               "still": "lyta-nursery"
             }
           ]
@@ -8677,7 +8693,7 @@
           "still": "witch-crossroads"
         },
         {
-          "text": "Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.",
+          "text": "Someone is waiting for her at the last crossroads. A small blonde woman in black, who looks twenty-five and is three thousand years old.",
           "clip": "7.2-thessaly"
         },
         {
@@ -8693,7 +8709,19 @@
           "still": "witch-crossroads"
         },
         {
-          "text": "And Thessaly told Lyta the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood. Lyta does not know about Orphea. Thessaly does."
+          "text": "Tonight, on the road, Thessaly found her, and told her the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood."
+        },
+        {
+          "text": "Lyta does not know about Orphea. Thessaly does.",
+          "if": [
+            "ORPHEUS_RELEASED"
+          ]
+        },
+        {
+          "text": "Thessaly does not know whether Aurie has ever spilled her family's blood. She believes the worst of her.",
+          "unless": [
+            "ORPHEUS_RELEASED"
+          ]
         },
         {
           "text": "At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.",
@@ -8731,13 +8759,13 @@
           "clip": "aurie-thessaly"
         },
         {
-          "text": "Aurie could show her the boy. But Thessaly's spell hides Lyta from anything Aurie sends, even a living child.",
+          "text": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child.",
           "if": [
             "DANIEL_IN_DREAMING"
           ]
         },
         {
-          "text": "Aurie could show her the boy. But Thessaly's spell hides Lyta from anything Aurie sends, even a living child.",
+          "text": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child.",
           "if": [
             "DANIEL_HOME"
           ]
@@ -8876,7 +8904,7 @@
               "still": "still-kindly-ones"
             },
             {
-              "text": "But Lyta has already asked, and the Kindly Ones do not give back what they are given."
+              "text": "But by the time Thessaly reaches her, Lyta has already asked, and the Kindly Ones do not give back what they are given."
             }
           ]
         },
@@ -8989,7 +9017,7 @@
           ]
         },
         {
-          "text": "The Crone remembers a queen who was rude to her at a crossroads, long ago. They begin with the library.",
+          "text": "The Crone remembers a queen who was rude to her at a crossroads, a few years ago. They begin with the library.",
           "still": "still-kindly-ones",
           "if": [
             "RUDE_TO_THREE"
@@ -9032,6 +9060,12 @@
           "still": "still-siege-steps"
         },
         {
+          "text": "Lucienne has carried the sleeping boy to the deepest room of the palace. The Kindly Ones do not touch the child the Dreaming has chosen.",
+          "if": [
+            "DANIEL_IN_DREAMING"
+          ]
+        },
+        {
           "text": "Matthew lands on her shoulder. Boss. Tell us what to do.",
           "if": [
             "MATTHEW_RAVEN"
@@ -9041,7 +9075,10 @@
         {
           "text": "And then, one by one, the friends she made come to her door.",
           "still": "still-siege-steps",
-          "haptic": "heartbeat"
+          "haptic": "heartbeat",
+          "if": [
+            "ANY_GUEST"
+          ]
         },
         {
           "text": "Paul McGuire, an old man now, dreams himself to the gates, holding Alex Burgess by the hand. For once in his life, Alex is not afraid.",
@@ -9164,6 +9201,12 @@
               "still": "still-lucienne-flee"
             },
             {
+              "text": "Her friends go with Lucienne, to guard the dreams on the road.",
+              "if": [
+                "ANY_GUEST"
+              ]
+            },
+            {
               "text": "She looks back once. Aurie does not let her see her face."
             }
           ]
@@ -9182,6 +9225,12 @@
           },
           "next": "7.4",
           "aftermath": [
+            {
+              "text": "She sends her friends home. This is hers to hold.",
+              "if": [
+                "ANY_GUEST"
+              ]
+            },
             {
               "text": "They stand. Lucienne stands at the front, with her lantern, as the three old women come up the steps.",
               "still": "still-lucienne-stand"
@@ -9222,6 +9271,16 @@
         },
         {
           "text": "In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
+          "still": "faerie-glade",
+          "unless": [
+            "DREAMING_DEFENDED"
+          ]
+        },
+        {
+          "text": "At dawn, with the gates held, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
+          "if": [
+            "DREAMING_DEFENDED"
+          ],
           "still": "faerie-glade"
         },
         {
@@ -9465,7 +9524,7 @@
               "clip": "aurie-death-hand"
             },
             {
-              "text": "And somewhere in the Dreaming, in the library, a small boy opens his eyes, and they are full of stars.",
+              "text": "And somewhere in the Dreaming, in the deepest room of the palace, a small boy opens his eyes, and they are full of stars.",
               "clip": "7.5b",
               "unless": [
                 "DANIEL_HOME",
@@ -9752,7 +9811,14 @@
         {
           "text": "Half her people are sand, and the Dreaming is grey for a hundred years.",
           "unless": [
-            "DREAMING_DEFENDED"
+            "DREAMING_DEFENDED",
+            "SAVED_PEOPLE"
+          ]
+        },
+        {
+          "text": "The realm is laid waste. But her people come home from hiding, one by one, to rebuild it.",
+          "if": [
+            "SAVED_PEOPLE"
           ]
         },
         {
