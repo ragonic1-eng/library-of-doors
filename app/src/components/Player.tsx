@@ -880,7 +880,8 @@ export default function Player({ book }: { book: Book }) {
     commit({ ...p, journal });
   };
 
-  type Ask = { reply: DialogueReply } | { error: "offline" | "server" | "timeout" };
+  type Voiced = DialogueReply["voice"];
+  type Ask = { reply: DialogueReply; later?: Promise<Voiced | null> } | { error: "offline" | "server" | "timeout" };
   const askAI = useCallback(
     async (sid: string, mode: "talk" | "inner", playerLine: string | undefined, hist: Turn[], intent?: string): Promise<Ask> => {
       const p = profileRef.current;
@@ -893,8 +894,26 @@ export default function Player({ book }: { book: Book }) {
           body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p }),
           signal: AbortSignal.timeout(45_000),
         });
-        if (!res.ok) return { error: "server" };
-        return { reply: (await res.json()) as DialogueReply };
+        if (!res.ok || !res.body) return { error: "server" };
+        // The reply is one JSON line; when its voice is still being made, a second line brings it later.
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "";
+        const nextLine = async (): Promise<string | null> => {
+          for (;;) {
+            const nl = buf.indexOf("\n");
+            if (nl >= 0) { const l = buf.slice(0, nl); buf = buf.slice(nl + 1); if (l.trim()) return l; continue; }
+            const { done, value } = await reader.read();
+            if (done) { const l = buf; buf = ""; return l.trim() ? l : null; }
+            buf += dec.decode(value, { stream: true });
+          }
+        };
+        const first = await nextLine();
+        if (!first) return { error: "server" };
+        const reply = JSON.parse(first) as DialogueReply;
+        if (!reply.voicePending) return { reply };
+        const later = nextLine().then((l) => (l ? ((JSON.parse(l) as { voice: Voiced | null }).voice ?? null) : null)).catch(() => null);
+        return { reply, later };
       } catch (e) {
         if ((e as Error).name === "TimeoutError") return { error: "timeout" };
         return { error: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "server" };
@@ -904,14 +923,18 @@ export default function Player({ book }: { book: Book }) {
   );
 
   /** Show a character's reply: their voice starts, and the words appear with it (one line per speaker). */
-  const deliver = async (text: string, character: string, token: number, before: Turn[] = [], extra: Turn[] = [], voiced?: DialogueReply["voice"], pre?: Promise<Blob | null>[]) => {
+  const deliver = async (text: string, character: string, token: number, before: Turn[] = [], extra: Turn[] = [], voiced?: DialogueReply["voice"], pre?: Promise<Blob | null>[], later?: Promise<Voiced | null>) => {
     const segs = splitSpeakers(text, book.scenes[sceneId]?.conversation?.speakerNames);
     // Voices already made on the server (with the reply) or fetched ahead (openings) play at once.
+    // A voice still being made on the server plays when it lands; if it never comes, it is fetched as usual.
     const given = voiced && voiced.length === segs.length
       ? voiced.map((v) => (v.audio ? Promise.resolve(b64Blob(v.audio)) : undefined))
-      : pre && pre.length === segs.length ? pre : undefined;
+      : later
+        ? segs.map((s, i) => later.then((vs) => (vs && vs.length === segs.length && vs[i].audio ? b64Blob(vs[i].audio) : fetchVoice(s.text, character, s.speaker))))
+        : pre && pre.length === segs.length ? pre : undefined;
     const v = speakAll(segs, character, given);
-    await Promise.race([v.started, sleep(NPC_TEXT_WAIT_MS)]);
+    // Words that came ahead of their voice show at once: that is the point of sending them first.
+    if (!later) await Promise.race([v.started, sleep(NPC_TEXT_WAIT_MS)]);
     if (token !== runRef.current) return v;
     setBusy(false);
     setHistory([...before, ...extra, ...segs.map((s) => ({ role: "character" as const, text: s.text, who: s.name }))]);
@@ -1110,7 +1133,7 @@ export default function Player({ book }: { book: Book }) {
     }
     const reply = r.reply;
     const extra: Turn[] = reply.narration ? [{ role: "narration", text: reply.narration }] : [];
-    const v = await deliver(reply.dialogue, who, token, hist, extra, reply.voice);
+    const v = await deliver(reply.dialogue, who, token, hist, extra, reply.voice, undefined, r.later);
     if (token !== runRef.current) return;
     if (reply.mood) setMood(reply.mood);
     if (reply.inner_thought) {

@@ -215,11 +215,7 @@ export async function POST(req: Request) {
     const actions = [...parsed.dialogue.matchAll(/\*([^*]+)\*/g)].map((a) => a[1].trim()).filter(Boolean);
     parsed.dialogue = spokenOnly(parsed.dialogue);
     if (actions.length && !parsed.narration) parsed.narration = actions.join(" ");
-    if (voice && earlyLine === parsed.dialogue) {
-      const v = voice as Promise<{ speaker?: string; audio: string | null }[]>;
-      const wait = Math.max(3_000, Math.min(20_000, BUDGET_MS - (Date.now() - T0)));
-      parsed.voice = await Promise.race([v, new Promise<null>((r) => setTimeout(() => r(null), wait))]) ?? undefined;
-    }
+    const pending = voice && earlyLine === parsed.dialogue ? (voice as Promise<{ speaker?: string; audio: string | null }[]>) : null;
     // Never trust the model's ids: keep only exits and consequences that exist and are allowed right now.
     if (parsed.decision && !Object.hasOwn(exits, parsed.decision)) parsed.decision = null;
     if (intent) parsed.decision = intent;
@@ -233,15 +229,37 @@ export async function POST(req: Request) {
         break;
       }
     }
-    console.log(`dialogue timing: ${marks.join(" ")} sent@${Date.now() - T0}`);
     parsed.consequences = [...new Set(parsed.consequences)].filter((t) => Object.hasOwn(consequences, t)).slice(0, 2);
     parsed.trust_delta = clampInt(parsed.trust_delta, -2, 2);
     parsed.fear_delta = clampInt(parsed.fear_delta, -2, 2);
     // Her next lines are offered only while the scene is still open, and never repeat an authored exit or question.
     parsed.offers = keepOffers(parsed.offers, [...Object.values(exits), ...(scene.conversation?.suggestions ?? [])], body.mode === "talk" && !parsed.decision);
     if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0, offers: [] });
-    if (key) after(() => saveReply(book.id, key, parsed, !!card.speakers));
-    return NextResponse.json(parsed);
+    if (!pending) {
+      console.log(`dialogue timing: ${marks.join(" ")} sent@${Date.now() - T0}`);
+      if (key) after(() => saveReply(book.id, key, parsed, !!card.speakers));
+      return NextResponse.json(parsed);
+    }
+    // The words go out the moment the model has written them; the voice (made and checked as before) follows
+    // on a second line of the same response, so she is not kept on "is thinking" while it is recorded
+    // (owner, 2026-11-06: make it think faster without cutting what it knows or how it replies).
+    const enc = new TextEncoder();
+    let finished!: () => void;
+    const done = new Promise<void>((r) => (finished = r));
+    const stream = new ReadableStream<Uint8Array>({
+      async start(ctrl) {
+        ctrl.enqueue(enc.encode(JSON.stringify({ ...parsed, voicePending: true }) + "\n"));
+        marks.push(`words@${Date.now() - T0}`);
+        const wait = Math.max(3_000, Math.min(20_000, BUDGET_MS - (Date.now() - T0)));
+        const v = await Promise.race([pending, new Promise<null>((r) => setTimeout(() => r(null), wait))]).catch(() => null);
+        if (v) parsed.voice = v;
+        try { ctrl.enqueue(enc.encode(JSON.stringify({ voice: v ?? null }) + "\n")); ctrl.close(); } catch { /* she moved on */ }
+        console.log(`dialogue timing: ${marks.join(" ")} sent@${Date.now() - T0}`);
+        finished();
+      },
+    });
+    if (key) after(async () => { await done; await saveReply(book.id, key, parsed, !!card.speakers); });
+    return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
   } catch (err) {
     console.error(err);
     return NextResponse.json({ error: "dialogue unavailable" }, { status: 502 });

@@ -239,4 +239,5 @@ export interface DialogueReply {
   memory_note: string | null;
   offers?: string[]; // three things Aurie might say or do next, each a different stance, written from this very line
   voice?: { speaker?: string; audio: string | null }[]; // the spoken line, already voiced (base64 mp3 per speaker)
+  voicePending?: boolean; // the words came first; the voice follows on the next line of the same response
 }
