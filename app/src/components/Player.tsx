@@ -333,6 +333,9 @@ export default function Player({ book }: { book: Book }) {
   const [holding, setHolding] = useState(false);
   // Playback drawer: her own pause (no menu over the picture), a faster pace, and Skip.
   const [drawer, setDrawer] = useState(true);
+  // In a talk the controls tuck away so they never sit on the words (owner, 2026-11-06: "the entire screen got wall
+  // of text"); the tab still opens them for that talk, without changing her remembered choice.
+  const [peek, setPeek] = useState(false);
   const [onHold, setOnHold] = useState(false);
   const onHoldRef = useRef(false);
   const [speed, setSpeed] = useState(1);
@@ -1017,6 +1020,7 @@ export default function Player({ book }: { book: Book }) {
       setSceneId(next);
       setHistory([]);
       setOffers([]);
+      setPeek(false);
       setMood("neutral");
       setInner(null);
       setSubtitle(null);
@@ -1542,6 +1546,7 @@ export default function Player({ book }: { book: Book }) {
   }, [options, scene]);
   // A choice made with her hand, when both of its choices are open to her (else the ordinary buttons).
   const holdChoice = scene.holdChoice && options.some((o) => o.id === scene.holdChoice!.hold) && options.some((o) => o.id === scene.holdChoice!.release) ? scene.holdChoice : undefined;
+  const deckOpen = phase === "talk" ? peek : drawer;
   const speakerName = scene.conversation ? scene.conversation.name ?? nameOf(scene.conversation.character) : "";
   const fx = beatFx ?? scene.fx;
   const chapters = useMemo(() => order.filter((id) => book.scenes[id].episodeTitle), [order, book]);
@@ -1838,20 +1843,20 @@ export default function Player({ book }: { book: Book }) {
 
       {/* Left edge: the playback drawer. Its tab hides or shows Play/Pause, fast forward and Skip. */}
       {phase !== "end" && !menu && (
-        <div className={`deck ${drawer ? "open" : ""}`}>
-          <div className="deck-tray" id="deck-tray" aria-hidden={!drawer}>
-            <button className={`deck-btn ${onHold ? "on" : ""}`} tabIndex={drawer ? 0 : -1} aria-label={onHold ? "Play" : "Pause"} title={onHold ? "Play" : "Pause"} onClick={togglePause}>
+        <div className={`deck ${deckOpen ? "open" : ""}`}>
+          <div className="deck-tray" id="deck-tray" aria-hidden={!deckOpen}>
+            <button className={`deck-btn ${onHold ? "on" : ""}`} tabIndex={deckOpen ? 0 : -1} aria-label={onHold ? "Play" : "Pause"} title={onHold ? "Play" : "Pause"} onClick={togglePause}>
               {onHold
                 ? <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
                 : <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1" fill="currentColor" /><rect x="13.5" y="5.5" width="4" height="13" rx="1" fill="currentColor" /></svg>}
             </button>
-            <button className={`deck-btn speed ${speed > 1 ? "on" : ""}`} tabIndex={drawer ? 0 : -1} aria-label={`Fast forward, now ${speed} times`} title="Fast forward: 1x, 1.5x, 2x" onClick={cycleSpeed}>
+            <button className={`deck-btn speed ${speed > 1 ? "on" : ""}`} tabIndex={deckOpen ? 0 : -1} aria-label={`Fast forward, now ${speed} times`} title="Fast forward: 1x, 1.5x, 2x" onClick={cycleSpeed}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 6v12l8-6zM12.5 6v12l8-6z" fill="currentColor" /></svg>
               <b>{speed}x</b>
             </button>
             <button
               className={`deck-btn skip ${holding ? "holding" : ""}`}
-              tabIndex={drawer ? 0 : -1}
+              tabIndex={deckOpen ? 0 : -1}
               disabled={!skippable || onHold}
               aria-label="Skip. Hold to skip this whole part."
               title="Tap: next line. Hold: skip this part."
@@ -1865,7 +1870,7 @@ export default function Player({ book }: { book: Book }) {
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6v12l9-6z" fill="currentColor" /><rect x="15.5" y="6" width="3" height="12" rx="1" fill="currentColor" /></svg>
             </button>
           </div>
-          <button className="deck-tab" aria-expanded={drawer} aria-controls="deck-tray" aria-label={drawer ? "Hide the playback controls" : "Show the playback controls"} title={drawer ? "Hide controls" : "Show controls"} onClick={toggleDrawer}>
+          <button className="deck-tab" aria-expanded={deckOpen} aria-controls="deck-tray" aria-label={deckOpen ? "Hide the playback controls" : "Show the playback controls"} title={deckOpen ? "Hide controls" : "Show controls"} onClick={phase === "talk" ? () => setPeek((v) => !v) : toggleDrawer}>
             <svg viewBox="0 0 12 24" width="10" height="20" aria-hidden="true"><path d="M3 5l6 7-6 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           {onHold && <span className="deck-paused" aria-live="polite">Paused</span>}
@@ -1927,7 +1932,7 @@ export default function Player({ book }: { book: Book }) {
 
       {/* Her thought and a ripple share one column at the top, so they stack instead of overlapping. */}
       <div className="topnotes">
-        {inner && (phase === "talk" || phase === "choose") && (
+        {inner && phase === "choose" && (
           <div className="inner" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>
             <span className="inner-who">{profile.name}, thinking</span>{inner}
           </div>
@@ -1961,12 +1966,17 @@ export default function Player({ book }: { book: Book }) {
       {phase === "talk" && scene.conversation && (
         <section className="talk">
           <div className="transcript">
-            {history.slice(vp.h < 520 ? -3 : -5).map((t, i) => (
+            {/* Only the exchange in front of her: her last line (one line, dimmed) and what was said back. Everything
+                earlier is in the menu's "Lines so far" (owner, 2026-11-06: the whole screen was a wall of text). */}
+            {history.slice(Math.max(0, history.map((h) => h.role).lastIndexOf("player"))).slice(vp.h < 520 ? -3 : -4).map((t, i) => (
               <p key={i} className={t.role === "narration" ? "aside" : t.role}>
                 {t.role === "character" ? <span className="who">{t.who ?? speakerName}</span> : t.role === "player" ? <span className="who">{profile.name}</span> : null}
                 {t.text}
               </p>
             ))}
+            {inner && !busy && (
+              <p className="thought" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>{inner}</p>
+            )}
             {busy && (
               <p className="typing" aria-live="polite">
                 <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
