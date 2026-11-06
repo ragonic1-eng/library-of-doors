@@ -6075,14 +6075,24 @@
       "episodeTitle": "Chapter 22 · Lyta",
       "music": "cellar-wait",
       "fx": "mist",
-      "recap": "Aurie found a false house hidden in the Dreaming, where Lyta Hall had been kept dreaming for two years with her dead husband's ghost.",
+      "recap": "Two runaway nightmares had hidden Lyta Hall in a stolen house with her dead husband's ghost, where her son could never be born. You unmade it, and Hector with it.",
       "beats": [
         {
-          "text": "There is one last name on Lucienne's list of runaways. Two names, in fact.",
-          "clip": "6.0a"
+          "text": "Matthew's first errand is to fly the borders of the Dreaming and count the runaways. He comes back with two names.",
+          "clip": "6.0a",
+          "if": [
+            "MATTHEW_RAVEN"
+          ]
         },
         {
-          "text": "Two of the lost nightmares never came home. Brute and Glob. Lucienne has found where they went.",
+          "text": "Lucienne has one last name on her list of runaways. Two names, in fact.",
+          "still": "library-hub",
+          "unless": [
+            "MATTHEW_RAVEN"
+          ]
+        },
+        {
+          "text": "Two of the lost nightmares never came home: Brute and Glob.",
           "still": "false-house",
           "ambience": "dreaming"
         },
@@ -6090,7 +6100,15 @@
           "text": "Deep in the Dreaming, they built a little house, and inside it they kept a dead man's ghost and his living wife."
         },
         {
+          "text": "Nothing is built in the Dreaming that its queen did not dream. The little house is stolen, room by room, from her realm.",
+          "still": "false-house"
+        },
+        {
           "text": "Her name is Lyta Hall. She has been asleep here, dreaming she is happy, for two years. She is eight months pregnant.",
+          "still": "still-lyta"
+        },
+        {
+          "text": "Eight months pregnant, for two years. Inside the false house, time does not move. Her son can never be born there.",
           "still": "still-lyta"
         },
         {
@@ -6098,7 +6116,15 @@
           "still": "still-lyta"
         },
         {
+          "text": "The dead belong to Aurie's sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.",
+          "still": "still-lyta"
+        },
+        {
           "text": "Aurie walks into the little house as if she owns it. She does.",
+          "still": "still-aurie-false-house"
+        },
+        {
+          "text": "Brute and Glob see her face, and run. There is only one way to end this, and it will break Lyta's heart.",
           "still": "still-aurie-false-house"
         },
         {
@@ -6115,6 +6141,7 @@
         "canon": [
           "Lyta Hall is about twenty-eight and eight months pregnant. Her husband Hector died; two runaway nightmares, Brute and Glob, hid his ghost in a false house in the Dreaming and kept Lyta asleep there with him for two years.",
           "Aurie has just unmade the false house, and Hector's ghost with it. Lyta has lost him twice.",
+          "Aurie unmade the house for three reasons she can name: it was stolen from her realm; the dead belong to her sister Death; and inside it time did not move, so Lyta's son could never have been born (she had been eight months pregnant for two years).",
           "Lyta's unborn child was conceived and carried in the Dreaming, so he belongs, in some way, to the Dreaming. In the book, Dream told her: the child is mine, and one day I will come for him. Lyta never forgave that.",
           "Lyta is furious, grieving and fiercely protective of her baby. She will fight anyone who threatens him."
         ],
