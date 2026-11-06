@@ -137,6 +137,14 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
   }
   if (!S[book.start]) err(`${book.id}: start scene "${book.start}" does not exist`);
 
+  // One recording per wording: the same words said by two voices (narrator and a character, or two characters) would share a file.
+  const voiceOf = new Map();
+  for (const [sid, sc] of Object.entries(S)) for (const b of [...(sc.beats ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
+    if (!b.text) continue;
+    const t = b.text.trim(), v = b.who ?? "narrator";
+    if (voiceOf.has(t) && voiceOf.get(t) !== v) err(`${book.id} ${sid}: "${t.slice(0, 40)}…" is said by both ${voiceOf.get(t)} and ${v}; reword one`);
+    voiceOf.set(t, v);
+  }
   for (const [sid, sc] of Object.entries(S)) {
     const at = `${book.id} ${sid}`;
     if (sc.id !== sid) err(`${at}: id "${sc.id}" does not match its key`);
@@ -166,6 +174,13 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
       if (haveMedia && b.still && !existsSync(join(media, "stills", `${b.still}.jpg`))) want(`${at}: still ${b.still}.jpg is missing`);
       if (bed(b.ambience)) err(`${at}: ambience ${b.ambience}.mp3 is missing (run tools/gen_ambience.py)`);
       if (haveMedia && b.sfx && !existsSync(join(media, "audio", "sfx", `${b.sfx}.mp3`))) want(`${at}: sound effect ${b.sfx}.mp3 is missing (run tools/gen_sfx.py)`);
+      // A character's own line (owner, 2026-11-06): a real card with a voice, shown under a name the player knows.
+      if (b.who) {
+        if (!b.text) err(`${at}: a line for ${b.who} with no words`);
+        else if (!cards[b.who]?.ttsVoice) err(`${at}: "${b.text.slice(0, 40)}…" is said by "${b.who}", which has no character card with a voice`);
+        if (b.style) err(`${at}: ${b.who}'s line cannot also be a ${b.style} card`);
+        if (b.who === "orpheus") err(`${at}: say it as "orphea-dream", so the name on screen reads Orphea`);
+      }
       if (haveMedia && b.text && !existsSync(join(media, "audio", "lines", `${lineId(b.text)}.mp3`))) want(`${at}: no narration recording for "${b.text.slice(0, 50)}" (run tools/gen_narration.py, then tools/pace_lines.py)`);
     }
 

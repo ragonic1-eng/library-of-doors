@@ -132,6 +132,8 @@ video.film { background: transparent; }
 }
 .transcript p { margin: 0.35rem 0; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.45; text-shadow: 0 1px 4px #000; }
 .transcript .who { color: var(--accent); margin-right: 0.6em; font-variant: small-caps; letter-spacing: 0.05em; }
+/* A character's own line inside the film: their name, as in the talk, so she knows who is speaking. */
+.subtitle .who { display: block; color: var(--accent); font-variant: small-caps; letter-spacing: 0.06em; font-size: 0.8em; margin-bottom: 0.1em; }
 .transcript .player { color: var(--dim); }
 .say { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 .say input {

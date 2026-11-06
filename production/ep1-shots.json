@@ -3893,6 +3893,35 @@
         ],
         "prompt": "Night, 1916, an English country-house nursery lit by a single candle: Roderick Burgess from his character sheet, a heavy bearded magician in a dark velvet smoking jacket, stands very still over a wooden baby's cot, his face pale and shaken, staring down at the crying infant inside, one hand gripping the rail. Faded floral wallpaper, a rocking horse in the shadows, a covered mirror on the wall behind him draped with a black cloth. Medium shot at eye level from the doorway, Burgess left of centre, the cot in the foreground right. Hushed, uneasy, period-accurate."
       }
+    },
+    {
+      "id": "still-burgess-close",
+      "still": true,
+      "why": "Owner 2026-11-06: thin scenes enriched; a new moment needs its own picture (one beat, one picture).",
+      "keyframe": {
+        "refs": [
+          "characters/burgess/sheet.png",
+          "assets/plates/cellar-1916/plate.png",
+          "assets/refs/sphere.png"
+        ],
+        "prompt": "Night, the candlelit cellar from the plate: Roderick Burgess from his sheet, in a red velvet smoking jacket, sits on a wooden chair just outside the chalk circle, an oil lamp on the stone floor at his feet, leaning forward with his face close to the great glass sphere, greedy and grieving at once. Inside the sphere, about two metres across, Aurie kneels at true adult proportions, her head about one ninth of the sphere's height, knees visible, in her long black gown, perfectly still, watching him. Medium two-shot at eye level from the side: Burgess left, the sphere right, his face a hand's width from the glass, lamp light under his chin. Hushed, intimate, menacing."
+      },
+      "identity": [
+        "aurie"
+      ]
+    },
+    {
+      "id": "still-alex-waking",
+      "still": true,
+      "why": "Owner 2026-11-06: thin scenes enriched; a new moment needs its own picture (one beat, one picture).",
+      "keyframe": {
+        "refs": [
+          "characters/alex-old/sheet.png",
+          "characters/paul/sheet.png",
+          "assets/plates/cellar-1988/plate.png"
+        ],
+        "prompt": "The 1988 cellar from the location plate at grey dawn, the glass sphere shattered behind. Alex Burgess, the old man from the first character sheet, in his late seventies, sits in an old wheelchair, jerked bolt upright as if waking from a nightmare, eyes wide and unfocused, hands clawed on the armrests. Paul McGuire, the man from the second character sheet, kneels in the dust beside the chair reaching for him. Close medium shot at eye level, Alex centre, Paul at the right edge. Cold dawn light through the high window, dust in the air. Frightened, pitiful."
+      }
     }
   ],
   "react": {

@@ -53,6 +53,22 @@ def line_id(text):
         h = (h * 0x01000193) & 0xFFFFFFFF
     return f"{h:08x}"
 
+def speakers(book):
+    """Text -> character key for every beat a character says in their own voice ("who"); the rest are the narrator's."""
+    out = {}
+    for sc in book["scenes"].values():
+        for b in list(sc.get("beats", [])) + [a for c in sc.get("choices", []) for a in c.get("aftermath", [])]:
+            if b.get("who") and (b.get("text") or "").strip():
+                out[b["text"].strip()] = b["who"]
+    return out
+
+def character_voice(who):
+    """(voice, direction) for a character's own line, from the book's character cards (as the live talk uses them)."""
+    cards = json.load(open(os.path.join(ROOT, "app", "src", "content", "characters", f"{BOOK_ID}.json"), encoding="utf-8"))
+    card = (cards.get("characters") or cards)[who]
+    return card.get("ttsVoice") or "marin", ("You are an actor speaking one line of dialogue in a film, in character, to the person in front of you. "
+            f"{card.get('voiceDirection') or ''} Natural, present, as if in the same room. Add nothing to the words.")
+
 def lines(book):
     """(scene id, text) for every narrated beat and choice aftermath, without duplicates."""
     out, seen = [], set()
@@ -75,17 +91,17 @@ def _channel_down(err):
     body = err.read().decode("utf-8", "replace") if hasattr(err, "read") else str(err)
     return getattr(err, "code", 0) == 404 or "no available channel" in body.lower() or "model_not_found" in body
 
-def gateway_tts(text, voice):
+def gateway_tts(text, voice, direction=DIRECTION):
     for model in [m for m in TTS_MODELS if m not in _down] or TTS_MODELS[-1:]:
         try:
-            return _gateway_tts(text, voice, model)
+            return _gateway_tts(text, voice, model, direction)
         except urllib.error.HTTPError as e:
             if not _channel_down(e): raise
             print(f"   {model} is down, using the next voice model", flush=True)
             _down.add(model)
     raise RuntimeError("every voice model is down")
 
-def _gateway_tts(text, voice, model):
+def _gateway_tts(text, voice, model, direction=DIRECTION):
     base = os.environ["INFISTAR_BASE_URL"].rstrip("/")
     body = json.dumps({
         "model": model,
@@ -94,7 +110,7 @@ def _gateway_tts(text, voice, model):
             {"role": "system", "content": "You are a text-to-speech engine recording narration for a film. You read the script line you are given aloud, "
                                           "exactly and only those words, then stop. The performance direction below is for you only: never speak it, "
                                           "describe it or announce a pause. Every word must be clearly audible from the first to the last. "
-                                          f"Performance direction: {DIRECTION}"},
+                                          f"Performance direction: {direction}"},
             {"role": "user", "content": f"Script line (read it aloud verbatim, nothing before or after):\n<<<{text}>>>"},
         ],
     }).encode()
@@ -354,6 +370,7 @@ def main():
     load_env()
     book = json.load(open(BOOK, encoding="utf-8"))
     every = lines(book)
+    who = speakers(book)  # a character's own lines are recorded in that character's voice (owner, 2026-11-06)
     todo = [(s, t) for s, t in every if (not only or s in only) and (ids is None or line_id(t) in ids)]
     done = skipped = failed = 0
     for sid, text in todo:
@@ -364,11 +381,15 @@ def main():
         if os.path.exists(path) and not force:
             skipped += 1; continue
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        if text in who and engine != "gateway":
+            print(f"- {sid} {line_id(text)}: {who[text]}'s own line is recorded only with --engine gateway (the characters' voices)", flush=True)
+            skipped += 1; continue
+        line_voice, line_direction = character_voice(who[text]) if text in who else (voice, DIRECTION)
         try:
             if engine == "gateway":
                 dull = []  # takes whose only fault is tone: pace_lines lifts the treble of a dull one
                 for take in range(1, 5):
-                    data = gateway_tts(text, voice)
+                    data = gateway_tts(text, line_voice, line_direction)
                     why = problem(text, data)
                     if not why:
                         break

@@ -47,7 +47,9 @@ const beatLines = (beats, pad) => beats.flatMap((x) => {
   const out = [];
   const w = when(x);
   if (x.card) out.push(`${pad}[on screen: "${x.card}"${x.credit ? ` / ${x.credit}` : ""}]`);
-  if (x.text) out.push(`${pad}${x.text}${w ? `   <${w}>` : ""}`);
+  // A character's own line reads as dialogue, under the name the player sees on screen.
+  const said = x.who ? `${x.who.split("-")[0].replace(/^./, (c) => c.toUpperCase())}: "${x.text}"` : x.text;
+  if (x.text) out.push(`${pad}${said}${w ? `   <${w}>` : ""}`);
   if (x.gesture) out.push(`${pad}[she must ${x.gesture.kind} "${x.gesture.prompt}"${x.gesture.within ? ` within ${x.gesture.within / 1000} s, or the story goes to "${S[x.gesture.fail]?.title ?? x.gesture.fail}"` : ""}]${w && !x.text ? `   <${w}>` : ""}`);
   return out;
 });

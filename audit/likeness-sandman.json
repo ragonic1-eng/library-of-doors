@@ -1,7 +1,7 @@
 {
  "book": "sandman",
  "pass": 0.4,
- "bookStamp": 1793934308,
+ "bookStamp": 1793969309,
  "pictures": [
   {
    "id": "0.0-eyes",
@@ -583,6 +583,7 @@
    "identity": [],
    "where": [
     "1.6",
+    "1.6",
     "1.6/1.6.LIFT"
    ],
    "score": 0.612,
@@ -786,9 +787,9 @@
    "identity": [],
    "where": [
     "2.9/2.9.A",
+    "2.10",
     "2.10/2.10.PITY",
-    "2.10/2.10.X",
-    "2.9d"
+    "2.10/2.10.X"
    ],
    "score": null,
    "worst": null,

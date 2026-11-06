@@ -25,6 +25,9 @@ export type Fx = "rain" | "embers" | "sparks" | "ash" | "dust" | "glitter" | "sn
 /** One moment of the film: a picture, and at most one narrated sentence shown exactly while it is spoken. */
 export interface Beat {
   text?: string; // narrator line; its audio file is audio/lines/<lineId(text)>.mp3
+  // The line is said by this character (a key in the book's characters file), recorded in their own voice and shown
+  // under their name, so a scene can play as dialogue before the talk opens (owner, 2026-11-06: "3 lines of dialog").
+  who?: string;
   clip?: string; // video to show; it holds on its last frame until another picture is named
   still?: string; // still image to show instead (slow push-in); file stills/<id>.jpg
   card?: string; // silent full-screen time/place card ("England · 1916"), about 2.5 s

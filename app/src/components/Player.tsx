@@ -279,7 +279,7 @@ export default function Player({ book }: { book: Book }) {
   const [layers, setLayers] = useState<Layer[]>([]);
   const [missing, setMissing] = useState<string | null>(null);
   const [card, setCard] = useState<{ text: string; credit?: string } | null>(null);
-  const [subtitle, setSubtitle] = useState<{ text: string; hook: boolean } | null>(null);
+  const [subtitle, setSubtitle] = useState<{ text: string; hook: boolean; who?: string } | null>(null);
   const [beatFx, setBeatFx] = useState<Fx | undefined>(undefined);
   const [beatAmb, setBeatAmb] = useState<string | undefined>(undefined);
   // The moment a decision is made, shown plainly so she always knows what she chose.
@@ -803,7 +803,7 @@ export default function Player({ book }: { book: Book }) {
           if (token === runRef.current) setCard(null); // an old card's timer must not clear the next scene's card
         }
         if (b.text && token === runRef.current) {
-          await Promise.race([playLine(b.text, () => { if (token === runRef.current) { setSubtitle({ text: b.text!, hook: b.style === "hook" }); logLine("Narrator", b.text!); } }), skipped]);
+          await Promise.race([playLine(b.text, () => { if (token === runRef.current) { const who = b.who ? nameOf(b.who) : undefined; setSubtitle({ text: b.text!, hook: b.style === "hook", who }); logLine(who ?? "Narrator", b.text!); } }), skipped]);
           setSubtitle(null);
         }
         // Her hand: the story waits for the hold or the swipe (Skip passes it, so it can never trap her).
@@ -1966,7 +1966,7 @@ export default function Player({ book }: { book: Book }) {
         </div>
       )}
 
-      {subtitle && !subtitle.hook && <div key={subtitle.text} className="subtitle">{subtitle.text}</div>}
+      {subtitle && !subtitle.hook && <div key={subtitle.text} className={subtitle.who ? "subtitle said" : "subtitle"}>{subtitle.who && <span className="who">{subtitle.who}</span>}{subtitle.text}</div>}
       {subtitle?.hook && <div key={subtitle.text} className="hook">{subtitle.text}</div>}
 
       {chosen && (
