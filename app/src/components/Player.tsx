@@ -292,6 +292,8 @@ export default function Player({ book }: { book: Book }) {
   // Three ways she might answer the line just spoken, written by the model from that line (owner, 2026-11-05: "I don't
   // know how the reply can be more interesting or open a new branch"). Shown under the reply; free text stays.
   const [offers, setOffers] = useState<string[]>([]);
+  // Replies written ahead for the offers on screen, keyed by offer; dropped as soon as she says anything.
+  const prewritten = useRef<{ token: number; size: number; map: Map<string, Promise<Ask>> } | null>(null);
   // Reaction loops: while talking, the speaking character's loop for their current mood plays over the scene.
   const [mood, setMood] = useState("neutral");
   const [reactMissing, setReactMissing] = useState<Record<string, boolean>>({});
@@ -565,11 +567,11 @@ export default function Player({ book }: { book: Book }) {
   });
 
   /** Fetch a character's voice for one line (or one speaker's part of a line). */
-  const fetchVoice = useCallback(async (text: string, character: string, speaker?: string): Promise<Blob | null> => {
+  const fetchVoice = useCallback(async (text: string, character: string, speaker?: string, mood?: string): Promise<Blob | null> => {
     // Two tries: a request can fail on a passing network or gateway hiccup.
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, bookId: book.id, character, speaker }), signal: AbortSignal.timeout(95_000) });
+        const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, bookId: book.id, character, speaker, mood }), signal: AbortSignal.timeout(95_000) });
         if (res.ok) return await res.blob();
       } catch {
         /* try again */
@@ -883,7 +885,7 @@ export default function Player({ book }: { book: Book }) {
   type Voiced = DialogueReply["voice"];
   type Ask = { reply: DialogueReply; later?: Promise<Voiced | null> } | { error: "offline" | "server" | "timeout" };
   const askAI = useCallback(
-    async (sid: string, mode: "talk" | "inner", playerLine: string | undefined, hist: Turn[], intent?: string): Promise<Ask> => {
+    async (sid: string, mode: "talk" | "inner", playerLine: string | undefined, hist: Turn[], intent?: string, prefetch = false): Promise<Ask> => {
       const p = profileRef.current;
       if (!p) return { error: "server" };
       if (typeof navigator !== "undefined" && !navigator.onLine) return { error: "offline" };
@@ -891,7 +893,7 @@ export default function Player({ book }: { book: Book }) {
         const res = await fetch("/api/dialogue", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p }),
+          body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p, ...(prefetch ? { prefetch: true } : {}) }),
           signal: AbortSignal.timeout(45_000),
         });
         if (!res.ok || !res.body) return { error: "server" };
@@ -923,14 +925,14 @@ export default function Player({ book }: { book: Book }) {
   );
 
   /** Show a character's reply: their voice starts, and the words appear with it (one line per speaker). */
-  const deliver = async (text: string, character: string, token: number, before: Turn[] = [], extra: Turn[] = [], voiced?: DialogueReply["voice"], pre?: Promise<Blob | null>[], later?: Promise<Voiced | null>) => {
+  const deliver = async (text: string, character: string, token: number, before: Turn[] = [], extra: Turn[] = [], voiced?: DialogueReply["voice"], pre?: Promise<Blob | null>[], later?: Promise<Voiced | null>, mood?: string) => {
     const segs = splitSpeakers(text, book.scenes[sceneId]?.conversation?.speakerNames);
     // Voices already made on the server (with the reply) or fetched ahead (openings) play at once.
     // A voice still being made on the server plays when it lands; if it never comes, it is fetched as usual.
     const given = voiced && voiced.length === segs.length
       ? voiced.map((v) => (v.audio ? Promise.resolve(b64Blob(v.audio)) : undefined))
       : later
-        ? segs.map((s, i) => later.then((vs) => (vs && vs.length === segs.length && vs[i].audio ? b64Blob(vs[i].audio) : fetchVoice(s.text, character, s.speaker))))
+        ? segs.map((s, i) => later.then((vs) => (vs && vs.length === segs.length && vs[i].audio ? b64Blob(vs[i].audio) : fetchVoice(s.text, character, s.speaker, mood))))
         : pre && pre.length === segs.length ? pre : undefined;
     const v = speakAll(segs, character, given);
     // Words that came ahead of their voice show at once: that is the point of sending them first.
@@ -1115,14 +1117,17 @@ export default function Player({ book }: { book: Book }) {
   }
 
   /** Ask the character to answer what she just said (also used by Retry, without repeating her line). */
-  async function respond(hist: Turn[], line: string, intent?: string) {
+  async function respond(hist: Turn[], line: string, intent?: string, pre?: Promise<Ask>) {
     const sc = scene;
     if (!sc.conversation) return;
     const token = runRef.current;
     setNetError(null);
     retryRef.current = null;
     setBusy(true);
-    const r = await askAI(sc.id, "talk", line, hist, intent);
+    // A tapped offer whose reply was written while she read: use it (its voice is made now, with its mood);
+    // if that pre-write failed, ask live as always.
+    const ready = pre ? await pre : undefined;
+    const r: Ask = ready && !("error" in ready) ? { reply: ready.reply, later: Promise.resolve(null) } : await askAI(sc.id, "talk", line, hist, intent);
     if (token !== runRef.current) return;
     const who = sc.conversation.character;
     if ("error" in r) {
@@ -1133,7 +1138,7 @@ export default function Player({ book }: { book: Book }) {
     }
     const reply = r.reply;
     const extra: Turn[] = reply.narration ? [{ role: "narration", text: reply.narration }] : [];
-    const v = await deliver(reply.dialogue, who, token, hist, extra, reply.voice, undefined, r.later);
+    const v = await deliver(reply.dialogue, who, token, hist, extra, reply.voice, undefined, r.later, reply.mood);
     if (token !== runRef.current) return;
     if (reply.mood) setMood(reply.mood);
     if (reply.inner_thought) {
@@ -1155,6 +1160,11 @@ export default function Player({ book }: { book: Book }) {
     // Her words decided the scene: let the character finish speaking, then the story moves on.
     const c = reply.decision ? sc.choices?.find((x) => x.id === reply.decision) : undefined;
     setOffers(c ? [] : reply.offers ?? []);
+    if (!c && reply.offers?.length) {
+      // The talk exactly as it now stands on screen (what deliver showed), so a pre-written reply sees what a live one would.
+      const shown: Turn[] = [...hist, ...extra, ...splitSpeakers(reply.dialogue, sc.conversation.speakerNames).map((s) => ({ role: "character" as const, text: s.text, who: s.name }))];
+      prewrite(sc.id, shown, reply.offers, token, v.started);
+    }
     if (c) {
       setBusy(true); // her next line cannot be lost while the scene is about to move on
       await Promise.race([v.ended, sleep(readingMs(reply.dialogue) + 10_000)]);
@@ -1177,7 +1187,29 @@ export default function Player({ book }: { book: Book }) {
     const hist: Turn[] = [...history, { role: "player", text: line }];
     setHistory(hist);
     logLine(profileRef.current?.name ?? "Aurie", line);
-    void respond(hist, line, intent);
+    const w = prewritten.current;
+    prewritten.current = null;
+    const pre = !intent && w && w.token === runRef.current && w.size === history.length ? w.map.get(line) : undefined;
+    void respond(hist, line, intent, pre);
+  }
+
+  /**
+   * While she reads, write the character's reply to each of the three offers (words only, the same request a tap
+   * would make), so a tapped offer answers at once; its voice is made only if she taps it. Starts once the current
+   * line's voice is playing, so the pre-writes never crowd that voice out at the gateway (owner, 2026-11-06).
+   */
+  function prewrite(sid: string, shown: Turn[], offers: string[], token: number, after: Promise<void>) {
+    const map = new Map<string, Promise<Ask>>();
+    const w = { token, size: shown.length, map };
+    prewritten.current = w;
+    void after.then(() => {
+      offers.slice(0, 3).forEach((o, i) => {
+        map.set(o, sleep(i * 400).then(() =>
+          prewritten.current === w && token === runRef.current
+            ? askAI(sid, "talk", o, [...shown, { role: "player", text: o }], undefined, true)
+            : ({ error: "server" } as const)));
+      });
+    });
   }
 
   // The clock on a timed talk: it starts when the character has spoken and she is free to answer, stops the moment she

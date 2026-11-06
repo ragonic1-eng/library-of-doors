@@ -19,6 +19,7 @@ interface Body {
   history: Turn[];
   playerLine?: string;
   intent?: string; // set when she tapped a suggested line: that exit is her decision
+  prefetch: boolean; // a reply written ahead for one of the three offers while she reads: words only, no voice
   profile: Profile;
 }
 
@@ -127,6 +128,7 @@ export async function POST(req: Request) {
     history: cleanHistory(raw.history),
     playerLine: cleanString(raw.playerLine, LIMITS.line),
     intent: cleanString(raw.intent, 40),
+    prefetch: raw.prefetch === true && raw.mode !== "inner",
     profile: cleanProfile(raw.profile),
   };
   const book = getBook(body.bookId);
@@ -151,7 +153,7 @@ export async function POST(req: Request) {
   if (mockMode) return NextResponse.json(mockReply(body, card.name, exits, consequences, mustDecide, intent));
 
   // A tapped Idea that has been answered before: replay that reply and its voice at once, no model call.
-  const key = body.mode === "talk" ? replyKey(book.id, scene, card, body.profile, body.playerLine, intent, turnsSoFar) : null;
+  const key = body.mode === "talk" && !body.prefetch ? replyKey(book.id, scene, card, body.profile, body.playerLine, intent, turnsSoFar) : null;
   const saved = key ? await savedReply(book.id, key) : null;
   if (saved) {
     if (saved.decision && !Object.hasOwn(exits, saved.decision)) saved.decision = null;
@@ -175,7 +177,7 @@ export async function POST(req: Request) {
     let earlyLine: string | null = null;
     let voice: Promise<{ speaker?: string; audio: string | null }[]> | null = null;
     const watch = (soFar: string) => {
-      if (voice || body.mode !== "talk") return;
+      if (voice || body.mode !== "talk" || body.prefetch) return; // a pre-written reply is voiced only if she taps it
       const m = soFar.match(/"dialogue"\s*:\s*"((?:[^"\\]|\\.)*)"/);
       if (!m) return;
       try { earlyLine = spokenOnly(JSON.parse(`"${m[1]}"`) as string); } catch { return; }
@@ -196,7 +198,9 @@ export async function POST(req: Request) {
     // If the main model's upstream channel fails or stalls, answer from a fallback rather than break the scene.
     let content: string | undefined;
     let lastErr: unknown;
-    for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
+    // A pre-written reply gets one try on the model a live reply would use now; if it fails, the tap simply asks live.
+    const order = modelOrder(models.dialogue, models.dialogueFallbacks);
+    for (const model of body.prefetch ? order.slice(0, 1) : order) {
       if (Date.now() - T0 > BUDGET_MS - 15_000) break; // no time left for another model inside her wait
       try {
         content = await call(model);
@@ -204,7 +208,8 @@ export async function POST(req: Request) {
         break;
       } catch (e) {
         lastErr = e;
-        reportModel(model, false, e);
+        // Three pre-writes at once may be refused as a burst; that must never bench the model for her live replies.
+        if (!body.prefetch) reportModel(model, false, e);
         console.error(`dialogue: ${model} failed:`, (e as Error).message.slice(0, 160));
       }
     }
@@ -236,7 +241,7 @@ export async function POST(req: Request) {
     parsed.offers = keepOffers(parsed.offers, [...Object.values(exits), ...(scene.conversation?.suggestions ?? [])], body.mode === "talk" && !parsed.decision);
     if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0, offers: [] });
     if (!pending) {
-      console.log(`dialogue timing: ${marks.join(" ")} sent@${Date.now() - T0}`);
+      console.log(`dialogue timing${body.prefetch ? " (pre-written)" : ""}: ${marks.join(" ")} sent@${Date.now() - T0}`);
       if (key) after(() => saveReply(book.id, key, parsed, !!card.speakers));
       return NextResponse.json(parsed);
     }
