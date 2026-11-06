@@ -355,11 +355,11 @@
           "still": "still-burgess-stairs"
         },
         {
-          "text": "Upstairs, his baby son Alex wakes in the nursery, and screams, and will not stop.",
+          "text": "Upstairs, his baby son Alex wakes from his first nightmare, and screams, and will not stop.",
           "still": "still-alex-nursery"
         },
         {
-          "text": "Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a lord of dreams can walk through them.",
+          "text": "Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a queen of dreams can walk through them.",
           "still": "still-burgess-mirrors"
         },
         {
@@ -417,10 +417,10 @@
           "clip": "1.3b"
         },
         {
-          "text": "One of them is a girl in Kent named Unity Kincaid. Hers is the only dream Aurie can still reach: her sleep never closes, like a door left open, and Aurie, alone in the glass, reaches for company."
+          "text": "One of them is a girl in Kent named Unity Kincaid. Beyond the walls of this house, hers is the only dream Aurie can still reach: her sleep never closes, like a door left open, and Aurie, alone in the glass, reaches for company."
         },
         {
-          "text": "She can visit a dream from inside the glass. She can only walk out through a dreamer asleep against it."
+          "text": "From the glass she can still visit the dreams of the house above her. But she can only walk out through a dreamer asleep against the glass."
         },
         {
           "text": "Aurie reaches into the girl's sleep, and finds her waiting in a dream of the sea.",
@@ -805,11 +805,11 @@
       "recap": "In 1926, ten-year-old Alex left the cellar door unlocked so Ethel Cripps could steal your helm, sand and ruby. His father found one small fingerprint on the key.",
       "beats": [
         {
-          "card": "Fawney Rig · 1988",
+          "card": "A glimpse ahead · Fawney Rig · 1988",
           "still": "still-1988-flash"
         },
         {
-          "text": "A glimpse of what may come, sixty-two years from now: Alex, an old man, at your circle with a kitchen knife. If it comes, it begins on this night in 1926.",
+          "text": "A glimpse of what may come, sixty-two years from now: Alex, an old man, at your circle with a kitchen knife, come to set you free. If it comes, it begins on this night in 1926.",
           "style": "hook"
         },
         {
@@ -829,6 +829,9 @@
         },
         {
           "text": "He does not know what she will take. She told him she only wanted to say goodbye to the lady in the glass."
+        },
+        {
+          "text": "That night Aurie watches Ethel open the strongbox beside the glass. Bound in the circle, she can only watch."
         },
         {
           "text": "In the morning, Ethel is gone. So are your helm, your sand and your ruby.",
@@ -887,7 +890,7 @@
         },
         {
           "id": "1.4y.NOTHING",
-          "text": "(Do nothing. If he learns you can reach his house, he will double the wards that hold you.)",
+          "text": "(Do nothing. If he learns how far you can reach, he will punish the boy, and tighten the wards.)",
           "next": "1.4",
           "effects": {
             "traits": {
@@ -1146,7 +1149,23 @@
           "clip": "1.4a"
         },
         {
-          "text": "His father's Order has died out, one old man at a time. Only Alex and Paul McGuire, the guard who came in the war and stayed for Alex's sake, still come down the cellar stairs."
+          "text": "His father's Order has died out, one old man at a time. Only Alex and Paul McGuire, the guard who came in the war and stayed for Alex's sake, still come down the cellar stairs.",
+          "unless": [
+            "ORDER_FLED",
+            "ALEX_STOOD_ALONE"
+          ]
+        },
+        {
+          "text": "Since the night the Order fled the cellar, only Alex and Paul still come down the stairs.",
+          "if": [
+            "ORDER_FLED"
+          ]
+        },
+        {
+          "text": "Since the night Alex threw the Order out, only Alex and Paul still come down the stairs.",
+          "if": [
+            "ALEX_STOOD_ALONE"
+          ]
         },
         {
           "text": "Roderick Burgess was a cruel father. Alex has never once spoken of it."
@@ -1427,6 +1446,12 @@
           "text": "He will not leave you here for whoever comes after him."
         },
         {
+          "text": "In his breast pocket is the folded paper with your promise on it. It is why he dares.",
+          "if": [
+            "ALEX_PROMISE"
+          ]
+        },
+        {
           "text": "Tonight he brings a kitchen knife, and Paul does not stop him.",
           "clip": "1.5k-a"
         },
@@ -1487,7 +1512,7 @@
           "remembered": "Alex and Paul will remember that.",
           "aftermath": [
             {
-              "text": "For the first time in seventy years, Alex Burgess falls asleep without being afraid of what he will dream."
+              "text": "For the first time since the night he opened the door for Ethel, Alex Burgess falls asleep without being afraid of what he will dream."
             },
             {
               "text": "Paul wheels him upstairs. Behind them, the cellar is only a cellar."
@@ -1903,7 +1928,7 @@
           "text": "On its far wall are three doors she has never seen before."
         },
         {
-          "text": "She leaves them shut. Not yet."
+          "text": "She does not know whose doors they are. She leaves them shut. Not yet."
         },
         {
           "text": "And you have a name to start your search: Ethel Cripps.",
@@ -2030,7 +2055,7 @@
           "still": "still-treasures-lost"
         },
         {
-          "text": "Ethel Cripps is long dead, and whatever she took has scattered.",
+          "text": "Lucienne has heard that Ethel Cripps is long dead, and whatever she took has scattered.",
           "still": "library-hub"
         },
         {
@@ -2159,7 +2184,7 @@
       "choices": [
         {
           "id": "2.2.THANK",
-          "text": "Thank you, sisters. I owe you three kindnesses.",
+          "text": "Answer my questions, sisters, and I will owe you three kindnesses.",
           "effects": {
             "traits": {
               "mercy": 1
@@ -2199,7 +2224,7 @@
         },
         {
           "id": "2.2.GO",
-          "text": "Then I'll begin with the sand.",
+          "text": "Answer me, and I will go after what is mine.",
           "effects": {},
           "next": "2.3",
           "aftermath": [
@@ -2231,7 +2256,7 @@
         },
         {
           "id": "2.2.COLD",
-          "text": "I have what I came for. I owe you nothing.",
+          "text": "Tell me where my things are. I owe you nothing.",
           "effects": {
             "traits": {
               "mercy": -1
@@ -2831,7 +2856,7 @@
           "text": "Lucifer Morningstar, first of the fallen. He has been expecting her."
         },
         {
-          "text": "Lucifer will not order his demon Choronzon to give the helm back: in Hell, what a demon holds is his. But anyone may play Choronzon for it, in the Oldest Game."
+          "text": "Lucifer could order his demon Choronzon to give the helm back. He enjoys this too much. But he will let her play Choronzon for it, in the Oldest Game."
         }
       ],
       "conversation": {
@@ -3143,7 +3168,13 @@
           "clip": "aurie-helm"
         },
         {
-          "text": "Only the ruby remains, and the madman who wants it back.",
+          "text": "Even with her helm, Lucifer's ice answers only to Lucifer. She will need more than a helm to keep her promise to Nada.",
+          "if": [
+            "NADA_PROMISE"
+          ]
+        },
+        {
+          "text": "Only the ruby remains, locked away from the madman who wants it.",
           "still": "still-arkham"
         },
         {
@@ -3207,10 +3238,10 @@
           "still": "still-arkham"
         },
         {
-          "text": "His mother left him when he was a boy, and never came back."
+          "text": "His mother left him when he was a boy, with the ruby and nothing else, and never came back."
         },
         {
-          "text": "The ruby wakes the night its mistress goes free. So does he. Tonight he walks out, and takes his mother's ruby back.",
+          "text": "The ruby wakes the night its mistress takes back her helm. So does he. Tonight he walks out, and takes his mother's ruby back.",
           "clip": "2.9b"
         },
         {
@@ -3301,7 +3332,7 @@
           ]
         },
         {
-          "text": "If the stone breaks, everything in it comes home to her. Only whole, in Dee's hand, can it hurt her."
+          "text": "If the stone breaks, everything in it comes home to her. Only whole, in Dee's hand, can it hurt her. She cannot break her own stone from inside. Dee must do it for her."
         }
       ],
       "conversation": {
@@ -3545,7 +3576,7 @@
           "still": "still-bette-dream"
         },
         {
-          "text": "Aurie folds Bette's dream around her like a blanket, and hides her inside it, where no waking eye can find her.",
+          "text": "Aurie folds Bette's dream around her like a blanket, and hides Bette inside it, where Dee cannot find her.",
           "fx": "glitter",
           "still": "still-diner-dreams"
         },
@@ -3688,7 +3719,7 @@
           "still": "park"
         },
         {
-          "text": "Aurie goes home knowing something she did not know before: an ending can be kind."
+          "text": "Aurie goes home knowing something she did not know before: her sister is kind to every one of them, every time."
         }
       ],
       "next": "end-ep2"
@@ -3758,6 +3789,9 @@
             "DEATH_ROUNDS"
           ],
           "still": "still-death-rounds"
+        },
+        {
+          "text": "Lucienne has not rested in seventy years. Neither has Fiddler's Green, the gentlest place in the Dreaming, who is also, when he likes, a person."
         },
         {
           "text": "Then one evening Lucienne comes to her with a letter, sealed with the sign of a book.",
@@ -4027,7 +4061,7 @@
           "still": "convocation"
         },
         {
-          "text": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall.",
+          "text": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is.",
           "still": "still-desire"
         },
         {
@@ -4495,7 +4529,7 @@
           "still": "still-faerie"
         },
         {
-          "text": "And two angels, sent by the Creator, who ask for nothing, and only wait.",
+          "text": "And two angels, Remiel and Duma, sent by the Creator, who ask for nothing, and only wait.",
           "still": "still-angels"
         },
         {
@@ -4691,6 +4725,9 @@
         },
         {
           "text": "Aurie, too proud to bear it, condemned her to Hell for it."
+        },
+        {
+          "text": "In the ice she begged. Free, she can finally say what ten thousand years have taught her."
         },
         {
           "text": "Now they stand face to face, and neither of them looks away.",
@@ -4925,7 +4962,7 @@
           "still": "still-madoc-desk"
         },
         {
-          "text": "For sixty years Calliope prayed, to anyone who might hear. When Aurie was free, the Three told her: call to Dream.",
+          "text": "For sixty years Calliope prayed to the Dreaming, and no one answered. When Aurie was free, the Three told Calliope: call to her again.",
           "still": "still-calliope-prays"
         },
         {
@@ -5150,7 +5187,7 @@
               "text": "Then he writes on the walls, with his own fingers, until they bleed."
             },
             {
-              "text": "Upstairs, the cords at Calliope's wrists pour away as sand. She walks out into the morning.",
+              "text": "Upstairs, the cords at Calliope's wrists pour away as sand. She comes down the stairs.",
               "unless": [
                 "CALLIOPE_FIRST"
               ],
@@ -5177,7 +5214,7 @@
           "next": "5.1c",
           "aftermath": [
             {
-              "text": "Upstairs, the cords at Calliope's wrists pour away as sand. She walks out into the morning.",
+              "text": "Upstairs, the cords at Calliope's wrists pour away as sand. She comes down the stairs.",
               "unless": [
                 "CALLIOPE_FIRST"
               ],
@@ -5221,7 +5258,7 @@
               "still": "still-madoc-ideas"
             },
             {
-              "text": "Upstairs, the cords at Calliope's wrists pour away as sand. She walks out into the morning.",
+              "text": "Upstairs, the cords at Calliope's wrists pour away as sand. She comes down the stairs.",
               "unless": [
                 "CALLIOPE_FIRST"
               ],
@@ -5250,10 +5287,10 @@
           "still": "still-aurie-calliope-dawn"
         },
         {
-          "text": "Three thousand years ago they loved each other. They had a daughter. Her name was Orphea."
+          "text": "Three thousand years ago they loved each other. The Endless wear whatever shape they choose. They had a daughter. Her name was Orphea."
         },
         {
-          "text": "She still lives, after a fashion, on an island in the sea. She cannot die. Aurie turned her back on her long ago, and has never gone back."
+          "text": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago Orphea defied her, and Aurie's pride turned its back on her. She has never gone back."
         },
         {
           "text": "Calliope has not said her name to anyone in a very long time. She says it now."
@@ -5382,7 +5419,7 @@
           "ambience": "crowd"
         },
         {
-          "text": "He has come here to speak at a convention, which the guests call a cereal convention. Every guest is a killer.",
+          "text": "He has come here to speak at a convention, which the guests call a cereal convention: a joke, for serial killers. Every guest is a killer.",
           "still": "still-convention"
         },
         {
@@ -5540,6 +5577,9 @@
         },
         {
           "text": "The Corinthian takes the long road south, and stops wherever he likes."
+        },
+        {
+          "text": "For years Jed has been kept locked in a house in Florida by the cruel relatives paid to raise him."
         },
         {
           "text": "In a locked house in Florida, Rose's little brother, Jed, is dreaming of his sister. The Corinthian has heard him.",
@@ -5735,6 +5775,9 @@
         },
         {
           "text": "She woke the night Aurie broke free, an old woman."
+        },
+        {
+          "text": "She has walked a long way through the shared dream, from a nursing home in England."
         },
         {
           "text": "Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no Dream to tend it, it passed down her line to Rose."
@@ -6130,7 +6173,7 @@
           "sfx": "tavern-laughter"
         },
         {
-          "text": "Death laughs. She agrees: Hob Gadling will not die until he asks to. She does it for her sister, to see what happens.",
+          "text": "Death laughs. She agrees: Hob Gadling will not die until he asks to. Aurie asked her to, to see what happens.",
           "clip": "5.3a"
         },
         {
@@ -6698,6 +6741,9 @@
           "ambience": "dreaming"
         },
         {
+          "text": "They hid their house in a fold of the Dreaming that no one ever visits."
+        },
+        {
           "text": "Deep in the Dreaming, they built a little house, and inside it they kept a dead man's ghost and his living wife."
         },
         {
@@ -6738,7 +6784,7 @@
           "text": "Lucienne will find them. They will come home in chains."
         },
         {
-          "text": "Aurie unmakes the false house. As it comes apart, so does Hector.",
+          "text": "Aurie unmakes the false house. As it comes apart into glittering sand, so does Hector.",
           "clip": "6.1a"
         },
         {
@@ -6799,7 +6845,7 @@
           "next": "6.1b",
           "aftermath": [
             {
-              "text": "Lyta wakes in her own bed in the waking world, alone, her hands over her belly.",
+              "text": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
               "still": "still-lyta-wakes"
             },
             {
@@ -6821,7 +6867,7 @@
           "next": "6.2p",
           "aftermath": [
             {
-              "text": "Lyta wakes in her own bed in the waking world, alone, her hands over her belly.",
+              "text": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
               "still": "still-lyta-wakes"
             },
             {
@@ -6843,7 +6889,7 @@
           "next": "6.2p",
           "aftermath": [
             {
-              "text": "Lyta wakes in her own bed in the waking world, alone, her hands over her belly.",
+              "text": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
               "still": "still-lyta-wakes"
             },
             {
@@ -7001,7 +7047,7 @@
           "ambience": "desert"
         },
         {
-          "text": "They set out the next morning, two of the Endless in a borrowed car, as mortals do.",
+          "text": "They set out the next morning, two of the Endless in a borrowed car, as mortals do. Destruction left no trail in any realm. He can only be found the way mortals find each other, one name at a time.",
           "still": "still-aurie-roadtrip"
         },
         {
@@ -7073,7 +7119,7 @@
           "text": "Delirium has a list, written in purple crayon: everyone who ever knew where their brother went."
         },
         {
-          "text": "The first name is an old lawyer in a little desert town, who has kept Destruction's papers for sixty years."
+          "text": "The first name is an old lawyer in a little desert town in Spain, who has kept Destruction's papers for sixty years."
         },
         {
           "text": "As they cross the street toward his office, the whole old building simply falls down, in a roar of brick and dust.",
@@ -7105,7 +7151,26 @@
           "text": "My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
         },
         {
-          "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please."
+          "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please.",
+          "if": [
+            "DELIRIUM_LOVED"
+          ]
+        },
+        {
+          "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please.",
+          "if": [
+            "DELIRIUM_FORGAVE"
+          ],
+          "unless": [
+            "DELIRIUM_LOVED"
+          ]
+        },
+        {
+          "text": "Delirium only nods. Her colours are still grey.",
+          "unless": [
+            "DELIRIUM_LOVED",
+            "DELIRIUM_FORGAVE"
+          ]
         }
       ],
       "ambience": "desert",
@@ -7344,7 +7409,7 @@
           "text": "She had never stopped loving her. She had only stopped trusting the silence."
         },
         {
-          "text": "Later, the wild women of the hills found her alone by the river.",
+          "text": "Later, the Maenads, wild women of the hills who worship wine and madness, found her alone by the river, singing of no god but her lost bride.",
           "clip": "6.2o-h",
           "ambience": "stream"
         },
@@ -7418,7 +7483,10 @@
           ]
         },
         {
-          "text": "Her price is simple. When Aurie has found her brother, she must come back, and give her daughter the death she has been denied. Death will not take a child of the Endless. Only her parent can let her go."
+          "text": "Destruction once told her that his family might come looking for him one day."
+        },
+        {
+          "text": "Her price is simple. When Aurie has found her brother, she must come back, and give her daughter the death she has been denied. Death will not take a child of the Endless. Only her parent can let her go. To do it would be to spill her own family's blood."
         }
       ],
       "conversation": {
@@ -7539,10 +7607,10 @@
           "still": "still-destruction-painting"
         },
         {
-          "text": "Three hundred years ago he decided he would no longer be Destruction, and simply walked away."
+          "text": "Three hundred years ago he decided he would no longer be Destruction, He did not want to be the reason things end any more. So he simply walked away."
         },
         {
-          "text": "The lawyer, the falling buildings: he did not do it. That is only what happens near a brother who does not want to be found."
+          "text": "The lawyer, the falling buildings: he did not do it. That is only what follows anyone who goes looking for a brother who does not want to be found."
         },
         {
           "text": "His dog Barnabas trots down to meet the boat. Barnabas can talk. He would like everyone to know he has opinions about the poetry.",
@@ -7698,7 +7766,7 @@
           "clip": "6.5r"
         },
         {
-          "text": "Delirium waits on the island, with her brother's empty house."
+          "text": "Delirium waits on the island, with her brother's empty house. In the morning, Aurie will take her home."
         },
         {
           "text": "Orphea is waiting. The old priestess has gone outside. She knows what is coming.",
@@ -7926,7 +7994,7 @@
               "clip": "6.5e"
             },
             {
-              "text": "Aurie has spilled the blood of her own family. Far away, three old women, the Kindly Ones, look up from their weaving."
+              "text": "Aurie has spilled the blood of her own family. Far away, the Three, in their other face, the Kindly Ones, look up from their weaving."
             }
           ]
         },
@@ -8145,7 +8213,7 @@
           "still": "still-empty-crib"
         },
         {
-          "text": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw it once, in the false house. Loki left it there."
+          "text": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw it once, in the false house. Loki scattered it there."
         },
         {
           "text": "It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.",
@@ -8160,7 +8228,7 @@
           "still": "still-empty-crib"
         },
         {
-          "text": "Odin has Hell's key from Aurie's own hand, and he let Loki loose to do as he likes. This is what Loki likes.",
+          "text": "Odin has Hell's key from Aurie's own hand, and in the bustle of moving house, Loki slipped his leash.",
           "if": [
             "LOKI_DEBT"
           ],
@@ -8188,7 +8256,7 @@
           "still": "still-loki-daniel"
         },
         {
-          "text": "In the Dreaming, Lucienne brings Aurie the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames the Queen of Dreams, and her grief is looking for a way to hurt her. It was Loki. Aurie rises from her throne.",
+          "text": "In the Dreaming, Lucienne brings Aurie the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames the Queen of Dreams, and her grief is looking for a way to hurt her. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. Aurie rises from her throne.",
           "clip": "aurie-news",
           "ambience": "dreaming"
         },
@@ -8244,7 +8312,8 @@
               "mercy": -2
             },
             "flags": {
-              "IGNORED_LYTA": true
+              "IGNORED_LYTA": true,
+              "DANIEL_IN_DREAMING": true
             }
           },
           "next": "7.2",
@@ -8254,6 +8323,10 @@
             },
             {
               "text": "But that night, without asking, Lucienne takes her lantern and goes looking for the child."
+            },
+            {
+              "text": "She finds him in Loki's hands, and says the name of Loki's master, Odin, who once bound him in chains. Loki lets the boy go. Lucienne carries him to the Dreaming's library.",
+              "still": "still-daniel-library"
             }
           ]
         }
@@ -8320,7 +8393,7 @@
           }
         },
         {
-          "text": "Lucienne steps out of the dark, and says Odin's name, the one name Loki fears.",
+          "text": "Lucienne steps out of the dark, and says the name of Loki's master, Odin, who once bound him in chains.",
           "unless": [
             "MATTHEW_RAVEN"
           ],
@@ -8374,7 +8447,7 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "Daniel sleeps in his own crib again. A small dream sits by it and keeps watch until his mother comes home.",
+              "text": "Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, and keeps watch until his mother comes home.",
               "still": "lyta-nursery"
             }
           ]
@@ -8420,7 +8493,7 @@
           "sfx": "knock"
         },
         {
-          "text": "Lyta has not slept in three days. She is holding a kitchen knife, and she knows exactly who is standing on her step."
+          "text": "Lyta has not slept since she found the crib. She is holding a kitchen knife, and she knows exactly who is standing on her step."
         }
       ],
       "conversation": {
@@ -8482,7 +8555,8 @@
           "text": "Then there is nothing more to say.",
           "effects": {
             "flags": {
-              "LYTA_CURSED_AURIE": true
+              "LYTA_CURSED_AURIE": true,
+              "DANIEL_IN_DREAMING": true
             }
           },
           "next": "7.2",
@@ -8494,6 +8568,10 @@
             },
             {
               "text": "Lyta will not hear her, and Aurie's pride will not beg."
+            },
+            {
+              "text": "So Aurie sends Lucienne after the boy. She finds him in Loki's hands, says the name of Loki's master, Odin, and carries the child to the Dreaming's library.",
+              "still": "still-daniel-library"
             }
           ]
         }
@@ -8531,7 +8609,7 @@
           "fx": "glitter"
         },
         {
-          "text": "Lyta never goes looking for the Kindly Ones, the old powers who punish those who spill their own family's blood. But they have not forgotten Orphea. Her blood is claim enough, and no one needs to call them.",
+          "text": "Lyta never goes looking for the Kindly Ones, the old powers who punish those who spill their own family's blood. But they have not forgotten Orphea. Her blood is claim enough. They have waited two years, patient as winter. Tonight, with Aurie out of her realm, they begin to walk.",
           "if": [
             "ORPHEUS_RELEASED"
           ]
@@ -8599,12 +8677,6 @@
           "still": "witch-crossroads"
         },
         {
-          "text": "By morning Aurie can feel Lyta's grief moving through older places, and goes after her after all.",
-          "if": [
-            "IGNORED_LYTA"
-          ]
-        },
-        {
           "text": "Someone is waiting for her. A small blonde woman in black, who looks twenty-five and is three thousand years old.",
           "clip": "7.2-thessaly"
         },
@@ -8621,11 +8693,14 @@
           "still": "witch-crossroads"
         },
         {
+          "text": "And Thessaly told Lyta the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood. Lyta does not know about Orphea. Thessaly does."
+        },
+        {
           "text": "At the end of this road sit three women at a loom: the Maiden, the Mother and the Crone, who spin what will be. The Greeks called them the Kindly Ones, because no one dared use their other name: the Furies.",
           "clip": "7.2-loom"
         },
         {
-          "text": "They are the same Three who answered Aurie's questions at the crossroads, long ago. This is their other face."
+          "text": "They are the same Three who answered Aurie's questions at the crossroads, a few years ago. This is their other face."
         },
         {
           "text": "They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.",
@@ -8642,21 +8717,27 @@
           ]
         },
         {
-          "text": "In the Dreaming, Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.",
+          "text": "Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.",
           "clip": "7.2-hole"
+        },
+        {
+          "text": "Even Aurie cannot ignore that. She goes looking.",
+          "if": [
+            "IGNORED_LYTA"
+          ]
         },
         {
           "text": "Aurie steps out of the mist onto the road.",
           "clip": "aurie-thessaly"
         },
         {
-          "text": "Aurie could show her the boy. But Lyta has stopped hearing anything the Queen of Dreams says. She would call it one more dream.",
+          "text": "Aurie could show her the boy. But Thessaly's spell hides Lyta from anything Aurie sends, even a living child.",
           "if": [
             "DANIEL_IN_DREAMING"
           ]
         },
         {
-          "text": "Aurie could show her the boy. But Lyta has stopped hearing anything the Queen of Dreams says. She would call it one more dream.",
+          "text": "Aurie could show her the boy. But Thessaly's spell hides Lyta from anything Aurie sends, even a living child.",
           "if": [
             "DANIEL_HOME"
           ]
@@ -8793,6 +8874,9 @@
             {
               "text": "Thessaly looks at her for a long moment, and nods once. She will tell Lyta. Whether Lyta listens is another matter.",
               "still": "still-kindly-ones"
+            },
+            {
+              "text": "But Lyta has already asked, and the Kindly Ones do not give back what they are given."
             }
           ]
         },
@@ -8927,34 +9011,6 @@
         {
           "text": "She does not know that her son is alive. In a cold house by the sea, Loki was holding him above a silver fire, to burn the mortal out of him.",
           "still": "still-loki-fire",
-          "unless": [
-            "DANIEL_IN_DREAMING",
-            "DANIEL_HOME"
-          ]
-        },
-        {
-          "text": "Lucienne found them, because no one had told her not to look. She said Odin's name, the one name Loki fears, and he let the boy go.",
-          "clip": "7.3-rescue",
-          "if": [
-            "IGNORED_LYTA"
-          ],
-          "unless": [
-            "DANIEL_IN_DREAMING",
-            "DANIEL_HOME"
-          ]
-        },
-        {
-          "text": "When Lyta slammed her door, Aurie sent Lucienne after the child. She found him in Loki's hands, said Odin's name, the one name Loki fears, and he let the boy go.",
-          "clip": "7.3-rescue",
-          "unless": [
-            "IGNORED_LYTA",
-            "DANIEL_IN_DREAMING",
-            "DANIEL_HOME"
-          ]
-        },
-        {
-          "text": "Daniel sleeps in the Dreaming now, among the books, while his mother walks the other way.",
-          "still": "still-daniel-library",
           "unless": [
             "DANIEL_IN_DREAMING",
             "DANIEL_HOME"
@@ -9120,7 +9176,8 @@
               "mercy": -1
             },
             "flags": {
-              "PEOPLE_STOOD": true
+              "PEOPLE_STOOD": true,
+              "LUCIENNE_FELL": true
             }
           },
           "next": "7.4",
@@ -9246,7 +9303,7 @@
         },
         {
           "id": "7.4.BREAK",
-          "text": "I can't. My realm is dying.",
+          "text": "I can't. My realm needs me.",
           "effects": {
             "traits": {
               "mercy": -2
@@ -9606,7 +9663,7 @@
           "still": "still-lyta-daniel"
         },
         {
-          "text": "Lyta Hall does not come. Far away, Thessaly is teaching her to live with what she did.",
+          "text": "Lyta Hall does not come. Someone has told her that her son lived, and what he has become. She does not forgive. She does not quite hate, either.",
           "unless": [
             "LYTA_LISTENED"
           ]
@@ -9693,10 +9750,28 @@
           ]
         },
         {
-          "text": "Half her people are sand, and the Dreaming is grey for a hundred years."
+          "text": "Half her people are sand, and the Dreaming is grey for a hundred years.",
+          "unless": [
+            "DREAMING_DEFENDED"
+          ]
         },
         {
-          "text": "After the battle, Lucienne gives Lyta back her son. He grows up far from the Dreaming, and never learns what he almost was."
+          "text": "After the battle, the dreams carry Daniel home to his mother. He grows up far from the Dreaming, and never learns what he almost was.",
+          "if": [
+            "DANIEL_IN_DREAMING"
+          ]
+        },
+        {
+          "text": "Lyta comes home to her son, asleep in his crib. He grows up far from the Dreaming, and never learns what he almost was.",
+          "if": [
+            "DANIEL_HOME"
+          ]
+        },
+        {
+          "text": "Lyta keeps her son. He grows up far from the Dreaming, and never learns what he almost was.",
+          "if": [
+            "LYTA_LISTENED"
+          ]
         },
         {
           "text": "The Kindly Ones are gone. So is almost everything else.",
@@ -9715,7 +9790,17 @@
         {
           "text": "She stands before her cracked throne in a realm of ash, and the nightmares she can no longer hold drift out into the waking world.",
           "clip": "aurie-alone",
-          "haptic": "shiver"
+          "haptic": "shiver",
+          "unless": [
+            "DREAMING_DEFENDED"
+          ]
+        },
+        {
+          "text": "She stands before her scarred throne, and some of the nightmares she can no longer hold drift out into the waking world.",
+          "if": [
+            "DREAMING_DEFENDED"
+          ],
+          "clip": "aurie-alone"
         },
         {
           "text": "Once, only once, her sister visits. You won, Death says. Was it worth it?"
@@ -9775,7 +9860,19 @@
           ]
         },
         {
-          "text": "The Kindly Ones' claim dies with the Dreaming she left. Lucienne leads the last dreams to Daniel, who will build a smaller Dreaming of his own."
+          "text": "The Kindly Ones' claim was on Dream of the Endless. When she stops being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son."
+        },
+        {
+          "text": "Lucienne leads the last dreams to Daniel, who will build a smaller Dreaming of his own.",
+          "unless": [
+            "LUCIENNE_FELL"
+          ]
+        },
+        {
+          "text": "The last dreams find their own way to Daniel, who will build a smaller Dreaming of his own.",
+          "if": [
+            "LUCIENNE_FELL"
+          ]
         },
         {
           "text": "In Faerie, Nuala never asks her for anything again. It is enough.",
@@ -9872,7 +9969,7 @@
         },
         {
           "id": "fin-dream.LOVE",
-          "text": "Let them love you. I never let anyone close enough. Don't make my mistake.",
+          "text": "Let them love you. I let them close too late. Don't make my mistake.",
           "effects": {
             "flags": {
               "GIFT_LOVE": true
