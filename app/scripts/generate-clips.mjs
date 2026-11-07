@@ -23,7 +23,7 @@ import { execFileSync } from "node:child_process";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
-for (const f of [join(ROOT, ".env"), join(ROOT, "app", ".env.local")]) {
+for (const f of [join(ROOT, "app", ".env.local"), join(ROOT, ".env")]) {
   if (existsSync(f)) try { process.loadEnvFile(f); } catch { /* ignore */ }
 }
 const BASE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, "");

@@ -280,7 +280,10 @@
           "aftermath": [
             {
               "text": "From now on you give him nothing. Not a word, not a flicker.",
-              "clip": "1.2b-A-v2"
+              "clip": "1.2b-A-v2",
+              "cast": [
+                "aurie"
+              ]
             },
             {
               "text": "He leaves. He will come back every night for thirty years, and you will never answer him.",
@@ -833,7 +836,10 @@
         },
         {
           "card": "1926",
-          "still": "still-ethel-1926"
+          "still": "still-ethel-1926",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "Ethel Cripps, Burgess's mistress, is leaving him, and she means to take everything he values."
@@ -882,7 +888,10 @@
       "beats": [
         {
           "text": "Burgess drags the boy down to the cellar, to the glass, and demands to know who helped her.",
-          "still": "still-boy-dragged"
+          "still": "still-boy-dragged",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "Who was it? Who helped her? Look at me, boy, not at that thing.",
@@ -959,6 +968,9 @@
           "still": "still-ethel-1926",
           "unless": [
             "ALEX_CHILD_KIND"
+          ],
+          "cast": [
+            "aurie"
           ]
         },
         {
@@ -1018,7 +1030,10 @@
       "beats": [
         {
           "card": "1947",
-          "still": "still-alex-1947-glass"
+          "still": "still-alex-1947-glass",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "The night his father is buried, Alex comes down to the cellar alone. He is thirty-one."
@@ -2014,7 +2029,10 @@
           "if": [
             "KNOWS_ETHEL"
           ],
-          "still": "still-ethel-1926"
+          "still": "still-ethel-1926",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "clip": "2.1c"
@@ -3353,7 +3371,10 @@
         },
         {
           "text": "The Fates said the ruby went to Ethel Cripps's son.",
-          "still": "still-ethel-1926"
+          "still": "still-ethel-1926",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "John Dee, Ethel's son, once killed with the ruby. For forty years he has been locked in a madhouse, and the stone in a police vault, and he has dreamed of nothing else.",

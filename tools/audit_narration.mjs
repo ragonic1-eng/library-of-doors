@@ -10,7 +10,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-process.loadEnvFile(join(ROOT, ".env"));
+for (const f of [join(ROOT, "app", ".env.local"), join(ROOT, ".env")]) process.loadEnvFile(f); // first wins: the root .env key is old
 const BASE = process.env.INFISTAR_BASE_URL.replace(/\/$/, ""), KEY = process.env.INFISTAR_API_KEY;
 const { measure, flaw } = await import(pathToFileURL(join(ROOT, "app/src/lib/server/mp3.ts")).href);
 

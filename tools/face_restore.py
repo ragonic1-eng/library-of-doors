@@ -51,20 +51,24 @@ def score(who, path):
     return r.get("score"), r.get("worst", r.get("score"))
 
 
-def person_position(who, clip):
-    """Place (counted from the left) of the person's face in the first frame, or None when no face is theirs."""
+def resemblances(who, clip):
+    """How much each face in the first frame, counted from the left, already looks like the person."""
     import cv2
     if clip.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
         frame = cv2.imread(clip); ok = frame is not None
     else:
         cap = cv2.VideoCapture(clip); ok, frame = cap.read(); cap.release()
     if not ok:
-        return None
+        return []
     found = sorted(fs.faces(frame), key=lambda f: f[2][0])  # left to right, as FaceFusion's left-right order (sizes can tie)
     refs = fs.ref_features(who)
+    return [float(sum(fs.recognizer.match(r, feat, fs.cv2.FaceRecognizerSF_FR_COSINE) for r in refs) / len(refs)) for feat, _, _ in found]
+
+
+def person_position(who, clip):
+    """Place (counted from the left) of the person's face in the first frame, or None when no face is theirs."""
     best, best_sim = None, 0.20  # below this, none of the faces is the person
-    for rank, (feat, _, _) in enumerate(found):
-        sim = float(sum(fs.recognizer.match(r, feat, fs.cv2.FaceRecognizerSF_FR_COSINE) for r in refs) / len(refs))
+    for rank, sim in enumerate(resemblances(who, clip)):
         if sim > best_sim:
             best, best_sim = rank, sim
     return best
@@ -115,6 +119,14 @@ def restore(who, clip, apply):
         cap = cv2.VideoCapture(clip); ok, frame = cap.read(); cap.release()
         found = sorted(fs.faces(frame), key=lambda f: f[2][0]) if ok else []
         print(f"{name}: no {who} face found by resemblance; faces from the left: " + ", ".join(f"#{i + 1} {int(f[1])}px at x={int(f[2][0])}" for i, f in enumerate(found)) + "  (rerun with --face=N)"); return
+    # The chosen face must not be a stranger next to the person: still-boy-dragged (10-24) got Aurie's face on Burgess
+    # (0.19 before) while her own face, already 0.36, was left; the swap "improved" the score and Burgess looked like her
+    # for two weeks (owner, 2026-11-07). A swap may only land on a face at least as like the person as any other.
+    sims = resemblances(who, clip)
+    if pos < len(sims) and max(sims) > sims[pos] + 0.10 and "--wrong-face-ok" not in sys.argv:
+        likest = sims.index(max(sims))
+        print(f"{name}: REFUSED: face #{pos + 1} looks like {who} {sims[pos]:.2f}, but face #{likest + 1} already {max(sims):.2f}; "
+              f"that is probably {who} (--face={likest + 1})"); return
     book = book_of(clip)
     os.makedirs(OUT_OF(book), exist_ok=True)
     out = os.path.join(OUT_OF(book), name)

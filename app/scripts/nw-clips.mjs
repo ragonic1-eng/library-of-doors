@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-for (const f of [join(ROOT, ".env"), join(ROOT, "app", ".env.local")]) if (existsSync(f)) try { process.loadEnvFile(f); } catch { /* ignore */ }
+for (const f of [join(ROOT, "app", ".env.local"), join(ROOT, ".env")]) if (existsSync(f)) try { process.loadEnvFile(f); } catch { /* ignore */ }
 const BASE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, ""), ORIGIN = new URL(BASE).origin;
 const KEY = process.env.INFISTAR_API_KEY ?? "";
 const MODEL = process.env.MODEL_VIDEO_NW ?? "wan2.7-i2v", YUAN_PER_SEC = 0.6, QUOTA_PER_CNY = 500000;

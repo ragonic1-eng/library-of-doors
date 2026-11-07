@@ -8,7 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-for (const f of [join(ROOT, ".env"), join(ROOT, "app", ".env.local")]) if (existsSync(f)) try { process.loadEnvFile(f); } catch { /* ignore */ }
+for (const f of [join(ROOT, "app", ".env.local"), join(ROOT, ".env")]) if (existsSync(f)) try { process.loadEnvFile(f); } catch { /* ignore */ }
 const BASE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, "");
 const KEY = process.env.INFISTAR_API_KEY;
 const argv = process.argv.slice(2);

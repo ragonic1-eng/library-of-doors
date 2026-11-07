@@ -121,7 +121,7 @@ def finish(wave, sr, path, ffmpeg, max_secs=None):
 
 def gateway():
     """Base URL and key of the gateway, from the project's .env files (same as the clip and voice tools)."""
-    for f in (os.path.join(ROOT, ".env"), os.path.join(ROOT, "app", ".env.local")):
+    for f in (os.path.join(ROOT, "app", ".env.local"), os.path.join(ROOT, ".env")):
         if os.path.exists(f):
             for line in open(f, encoding="utf-8"):
                 if "=" in line and not line.startswith("#"):

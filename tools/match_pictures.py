@@ -10,7 +10,7 @@ import os, sys, json, urllib.request, concurrent.futures as cf, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-for f in (os.path.join(ROOT, ".env"), os.path.join(ROOT, "app", ".env.local")):
+for f in (os.path.join(ROOT, "app", ".env.local"), os.path.join(ROOT, ".env")):
     if os.path.exists(f):
         for line in open(f, encoding="utf-8"):
             if "=" in line and not line.startswith("#"):

@@ -44,7 +44,7 @@ def people(pid, cast):
     ids = set(s.get("identity") or [])
     txt = ((s.get("keyframe") or {}).get("prompt") or s.get("prompt") or "") + " " + (s.get("motion") or "")
     who = {}
-    if any(i.startswith("aurie") for i in ids) or "aurie" in cast or re.search(r"\bAurie\b(?!'s (palace|realm|prison|throne|sphere))", txt):
+    if any(i.startswith("aurie") for i in ids) or "aurie" in cast or re.search(r"(^|-)aurie(-|$)", pid) or re.search(r"\bAurie\b(?!'s (palace|realm|prison|throne|sphere))", txt):
         who["aurie"] = bool(re.search(r"\bAurie\b[^.]*?" + BACK, txt, re.I))
     child = re.search(r"characters/alex-child", json.dumps(s)) or re.search(r"\b(small boy|little boy|a boy|child|pyjamas)\b", txt, re.I)
     if any(i in ("alex-1970s", "alex-1988") for i in ids) or any(c.startswith("alex") and c != "alex-child" for c in cast) or (re.search(r"\bAlex\b", txt) and not child):
@@ -65,9 +65,13 @@ for pid, e in used.items():
     if not os.path.exists(p): continue
     st = os.stat(p); stamp = f"{st.st_size}:{int(st.st_mtime)}"
     who, ids = people(pid, e["cast"])
+    # Aurie and Alex are also looked for where nothing lists them: a face of theirs there is on someone else
+    # (still-boy-dragged wore Aurie's face on Burgess for two weeks, listed nowhere, so never checked; owner, 2026-11-07).
+    for w in ("aurie", "alex"):
+        if w not in who: who[w] = None
     for w, back in who.items():
         row = {"id": pid, "who": w, "kind": e["kind"], "file": os.path.relpath(p, ROOT).replace("\\", "/"), "stamp": stamp,
-               "back": back, "identity": ids, "where": e["where"][:4]}
+               "back": back, "identity": ids, "where": e["where"][:4], **({"unlisted": True} if back is None else {})}
         prev = old.get((pid, w))
         if prev and prev.get("stamp") == stamp and "score" in prev:
             row.update(score=prev["score"], worst=prev.get("worst"))
@@ -88,6 +92,9 @@ for w, rs in todo.items():
 
 for r in rows:
     key = f"{r['id']}:{r['who']}"
+    if r.get("unlisted"):
+        r["verdict"] = (f"waived ({waivers[key].get('by', '?')})" if key in waivers else "FAIL") if (r["score"] or 0) >= PASS else "not in it"
+        continue
     if r["score"] is None: r["verdict"] = "no readable face"
     elif r["back"]: r["verdict"] = "seen from behind"
     elif r["score"] >= PASS: r["verdict"] = "pass"
@@ -98,10 +105,11 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({"book": BOOK, "pass": PASS, "bookStamp": int(os.stat(os.path.join(ROOT, "app", "src", "content", "books", BOOK, "book.json")).st_mtime),
            "pictures": rows}, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 for w in ("aurie", "alex"):
-    rs = [r for r in rows if r["who"] == w]
+    rs = [r for r in rows if r["who"] == w and r["verdict"] != "not in it"]
     bad = sorted([r for r in rs if r["verdict"] == "FAIL"], key=lambda r: r["score"])
     print(f"{w}: {len(rs)} pictures, {sum(r['verdict'] == 'pass' for r in rs)} pass, {len(bad)} FAIL"
           f" ({sum(r['verdict'].startswith('waived') for r in rs)} waived, {sum(r['verdict'] in ('no readable face', 'seen from behind') for r in rs)} not judged)")
     for r in bad:
-        print(f"  {r['score']:.3f}{'  worst %.3f' % r['worst'] if r.get('worst') is not None else ''}  {r['kind']:5} {r['id']:24} at {', '.join(r['where'])}")
+        print(f"  {r['score']:.3f}{'  worst %.3f' % r['worst'] if r.get('worst') is not None else ''}  {r['kind']:5} {r['id']:24} at {', '.join(r['where'])}"
+              + (f"  (looks like {w} but the shot does not list {w}: on someone else? list {w} in the beat's cast or the shot's identity)" if r.get("unlisted") else ""))
 sys.exit(1 if any(r["verdict"] == "FAIL" for r in rows) else 0)
