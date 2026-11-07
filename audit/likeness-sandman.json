@@ -105,6 +105,23 @@
    "verdict": "pass"
   },
   {
+   "id": "still-burgess-close",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-burgess-close.jpg",
+   "stamp": "151877:1794024366",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "1.2"
+   ],
+   "score": 0.461,
+   "worst": null,
+   "verdict": "pass"
+  },
+  {
    "id": "1.2b-B",
    "who": "aurie",
    "kind": "clip",
@@ -587,6 +604,23 @@
     "1.6/1.6.LIFT"
    ],
    "score": 0.612,
+   "worst": null,
+   "verdict": "pass"
+  },
+  {
+   "id": "still-alex-waking",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/sandman/stills/still-alex-waking.jpg",
+   "stamp": "134370:1794024366",
+   "back": false,
+   "identity": [
+    "alex-1988"
+   ],
+   "where": [
+    "1.6"
+   ],
+   "score": 0.573,
    "worst": null,
    "verdict": "pass"
   },

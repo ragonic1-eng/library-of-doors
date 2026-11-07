@@ -38,7 +38,8 @@ DIRECTION = ("You are the narrator of a prestige dark-fantasy series: think the 
              "Never flat, never sing-song, never a documentary read. Add nothing to the words.")
 
 def load_env():
-    for f in (os.path.join(ROOT, ".env"), os.path.join(ROOT, ".env.local")):
+    # app/.env.local first (setdefault: the first file wins); the root .env holds an old gateway key (401).
+    for f in (os.path.join(ROOT, "app", ".env.local"), os.path.join(ROOT, ".env"), os.path.join(ROOT, ".env.local")):
         if os.path.exists(f):
             for line in open(f, encoding="utf-8"):
                 if "=" in line and not line.startswith("#"):

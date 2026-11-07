@@ -30,7 +30,9 @@ const ROOT = resolve(HERE, "..", ".."); // project root (EBOOK)
 const PROMPTS = join(ROOT, "character-prompts.md");
 
 // ---------- env ----------
-for (const f of [join(ROOT, ".env"), join(ROOT, "app", ".env.local")]) {
+// app/.env.local first: the first file to set a value wins, and the root .env holds an old gateway key that the image
+// route answers with a 502 (every image job failed that way on 2026-11-07, looking like a gateway outage).
+for (const f of [join(ROOT, "app", ".env.local"), join(ROOT, ".env")]) {
   if (existsSync(f)) {
     try { process.loadEnvFile(f); } catch { /* ignore malformed lines */ }
   }
@@ -490,6 +492,8 @@ async function post(url, init, label) {
     }
     const err = new Error(`${label}: HTTP ${res.status} ${body}`);
     err.status = res.status;
+    // Still failing on the server's side after every retry (2026-11-07: a 502 on every try): move to the next backup model.
+    err.channelDown = res.status >= 500;
     throw err;
   }
 }
