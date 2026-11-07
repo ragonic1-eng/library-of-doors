@@ -45,9 +45,11 @@ export interface Beat {
 
 /** Vibration patterns for moments that should land in her hand (owner, 2026-10-28). */
 export type Haptic = "jolt" | "heartbeat" | "shiver" | "tap";
-/** A moment she does with her hand: hold her finger down for `ms`, or swipe across to open. */
+/** A moment she does with her hand: hold her finger down for `ms`, or swipe across to open. The games between the story
+ *  (owner, 2026-11-07: "I still don't see a lot of interactive games in between story") are gestures too: find something
+ *  in the picture, trace a sigil, or win a battle of wits. */
 export interface Gesture {
-  kind: "hold" | "swipe" | "tap";
+  kind: "hold" | "swipe" | "tap" | "find" | "trace" | "duel";
   prompt: string; // what to do, in the story's words: "Hold on.", "Open it."
   ms?: number; // a hold's length (default 4500)
   count?: number; // a tap: how many taps get her through (a fight she must keep pressing at)
@@ -59,6 +61,21 @@ export interface Gesture {
   whispers?: string[]; // during a hold: what the dark says to make her let go
   look?: "cut"; // a swipe drawn as a blade (silver edge, trail, a slash across the screen) instead of a door opening
   reveal?: boolean; // the picture is dark until she holds: it brightens as she does (opening her eyes); letting go closes them again
+  // find: where the thing is in the picture on screen, in the picture's own terms (x, y from its top-left, 0..1 of its
+  // width and height; r, how near a tap must land, as a share of its height). Untimed, it glows after a while as a hint.
+  spot?: { x: number; y: number; r: number };
+  shape?: "circle" | "star" | "triangle" | "spiral"; // trace: the sigil she draws in one stroke over its faint guide
+  // duel: a battle of wits against `by` (a character key): each round the foe says something and she picks the one
+  // answer that beats it, before the line thins away (`within` here is each round's time, default 10 s). A wrong or late
+  // answer goes to `fail` when there is one; otherwise the foe laughs and the duel starts again.
+  by?: string;
+  rounds?: DuelRound[];
+  done?: string; // find, trace, duel: what the screen says when she wins (the result, shown, not narrated)
+}
+export interface DuelRound {
+  line: string; // what the foe says
+  options: string[]; // her three answers, shown shuffled
+  answer: number; // which of `options` wins
 }
 /** A choice made with the body: keep holding to the end for one choice, let go early for another. */
 export interface HoldChoice {

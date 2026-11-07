@@ -16,7 +16,7 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
-import { HoldPad, SwipePad, TapPad, TimeBar } from "@/components/Gestures";
+import { DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { audioUrl, cachedUrl, inMemory, saveBook, saveFiles, scenesAhead, warm } from "@/lib/story/preload";
 
@@ -360,6 +360,7 @@ export default function Player({ book }: { book: Book }) {
   const [gesture, setGesture] = useState<(Gesture & { key: number }) | null>(null);
   const [eyes, setEyes] = useState<number | null>(null); // a reveal hold: 0 shut (black) to 1 open; null when no such hold is on
   const gestureDone = useRef<(() => void) | null>(null);
+  const gestureFail = useRef<(() => void) | null>(null); // a game lost on its own terms (a duel answered wrong)
   // Vibration on key moments (Android), on unless she turns it off.
   const [vibrateOn, setVibrateOn] = useState(true);
   const vibrateRef = useRef(true);
@@ -843,6 +844,7 @@ export default function Player({ book }: { book: Book }) {
         // Her hand: the story waits for the hold or the swipe (Skip passes it, so it can never trap her).
         if (b.gesture && token === runRef.current) {
           const done = new Promise<void>((r) => (gestureDone.current = r));
+          const lost = new Promise<void>((r) => (gestureFail.current = r));
           // Its own Skip: a tap that cut the line short must not also pass the gesture that follows it.
           let gestureSkip!: () => void;
           const gestureSkipped = new Promise<void>((r) => (gestureSkip = r));
@@ -853,12 +855,16 @@ export default function Player({ book }: { book: Book }) {
           // or she skips it, the story goes to its dead end, which shows what happened and sends her back.
           const timed = !!(b.gesture.within && b.gesture.fail && book.scenes[b.gesture.fail]);
           if (timed) feel("jolt");
+          // A duel keeps its own time, round by round; every other timed gesture has one clock for the whole of it.
+          const clock = timed && b.gesture.kind !== "duel";
           const outcome = await Promise.race([
             done.then(() => "done" as const),
+            lost.then(() => "fail" as const),
             gestureSkipped.then(() => (timed ? "fail" : "done") as "done" | "fail"),
-            ...(timed ? [pausableSleep(b.gesture.within!, () => pausedRef.current).then(() => "fail" as const)] : []),
+            ...(clock ? [pausableSleep(b.gesture.within!, () => pausedRef.current).then(() => "fail" as const)] : []),
           ]);
           gestureDone.current = null;
+          gestureFail.current = null;
           setGesture(null);
           if (b.gesture.reveal) setEyes(null);
           if (token !== runRef.current) return false;
@@ -2169,12 +2175,18 @@ export default function Player({ book }: { book: Book }) {
       )}
 
       {gesture && (
-        <section className={`gesture-layer ${gesture.within && gesture.fail ? "urgent" : ""}`} key={gesture.key}>
+        <section className={`gesture-layer ${gesture.within && gesture.fail ? "urgent" : ""} ${gesture.kind === "find" ? "finding" : ""}`} key={gesture.key}>
           {gesture.kind === "hold"
             ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail ? gesture.within : undefined} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
             : gesture.kind === "tap"
               ? <TapPad prompt={gesture.prompt} count={gesture.count ?? 10} within={gesture.fail ? gesture.within : undefined} onTap={() => feel("tap")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
-              : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} within={gesture.fail ? gesture.within : undefined} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
+              : gesture.kind === "find" && gesture.spot
+                ? <><FindPad prompt={gesture.prompt} spot={gesture.spot} done={gesture.done} onMiss={() => feel("shiver")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />{gesture.within && gesture.fail && <TimeBar ms={gesture.within} />}</>
+                : gesture.kind === "trace"
+                  ? <><TracePad prompt={gesture.prompt} shape={gesture.shape ?? "circle"} done={gesture.done} onBreak={() => feel("shiver")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />{gesture.within && gesture.fail && <TimeBar ms={gesture.within} />}</>
+                  : gesture.kind === "duel" && gesture.rounds?.length
+                    ? <DuelPad prompt={gesture.prompt} done={gesture.done} foe={gesture.by ? (/\s/.test(gesture.by) ? gesture.by : nameOf(gesture.by)) : "The dark"} rounds={gesture.rounds} within={gesture.within ?? 10000} onWrong={() => feel("jolt")} onFail={gesture.fail && book.scenes[gesture.fail] ? () => gestureFail.current?.() : undefined} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
+                    : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} within={gesture.fail ? gesture.within : undefined} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
         </section>
       )}
 

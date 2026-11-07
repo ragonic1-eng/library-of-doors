@@ -92,13 +92,27 @@ for (const dir of readdirSync(BOOKS)) {
     if (hc && !(sc.choices ?? []).some((c) => c.id === hc.release)) err(`${book.id} ${sid}: holdChoice.release "${hc.release}" is not one of its choices`);
     if (hc && !(hc.ms >= 2000 && hc.ms <= 15000)) err(`${book.id} ${sid}: holdChoice.ms should be 2 to 15 seconds`);
     for (const b of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
-      if (b.gesture && !["hold", "swipe", "tap"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
+      if (b.gesture && !["hold", "swipe", "tap", "find", "trace", "duel"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
       if (b.gesture && !b.gesture.prompt) err(`${book.id} ${sid}: a gesture needs a prompt`);
       // A timed gesture (owner, 2026-11-05) always has a dead end that shows the consequence on video and sends her back.
       const g = b.gesture;
       if (g?.kind === "tap" && !(g.count >= 2)) err(`${book.id} ${sid}: a tap gesture needs "count" (2 or more taps)`);
-      if (g && (g.within || g.fail)) {
-        if (!(g.within >= 1500 && g.within <= 15000)) err(`${book.id} ${sid}: a timed gesture's "within" should be 1.5 to 15 seconds`);
+      // The games between the story (owner, 2026-11-07): each needs what it plays with, or it would show nothing to do.
+      if (g?.kind === "find") {
+        const sp = g.spot;
+        if (!sp || !(sp.x > 0 && sp.x < 1 && sp.y > 0 && sp.y < 1 && sp.r >= 0.02 && sp.r <= 0.3)) err(`${book.id} ${sid}: a find needs "spot" {x, y inside 0..1, r 0.02 to 0.3}`);
+        if (!b.still) err(`${book.id} ${sid}: a find must be on a beat with its own "still" (the spot is in that picture)`);
+      }
+      if (g?.kind === "trace" && !["circle", "star", "triangle", "spiral"].includes(g.shape)) err(`${book.id} ${sid}: a trace needs "shape": circle, star, triangle or spiral`);
+      if (g?.kind === "duel") {
+        if (!g.by) err(`${book.id} ${sid}: a duel needs "by", who she faces`);
+        if (!(g.rounds?.length >= 2)) err(`${book.id} ${sid}: a duel needs 2 or more rounds`);
+        for (const [i, r] of (g.rounds ?? []).entries())
+          if (!r.line || r.options?.length !== 3 || !(r.answer >= 0 && r.answer < 3) || new Set(r.options).size !== 3) err(`${book.id} ${sid}: duel round ${i + 1} needs a line, three different options and the winning one's index`);
+        if (g.within && !(g.within >= 5000 && g.within <= 20000)) err(`${book.id} ${sid}: a duel's "within" (each round) should be 5 to 20 seconds`);
+      }
+      if (g && g.kind !== "duel" && (g.within || g.fail) || g?.kind === "duel" && g.fail) {
+        if (g.kind !== "duel" && !(g.within >= 1500 && g.within <= 15000)) err(`${book.id} ${sid}: a timed gesture's "within" should be 1.5 to 15 seconds`);
         if (!g.fail || !S[g.fail]) err(`${book.id} ${sid}: a timed gesture needs "fail", an existing dead-end scene`);
         else {
           const f = S[g.fail];
@@ -127,6 +141,19 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
     if (!to) continue;
     if (!(to.within >= 5000 && to.within <= 60000)) err(`${book.id} ${sid}: conversation.timeout.within should be 5 to 60 seconds`);
     if (!(sc.choices ?? []).some((c) => c.id === to.exit)) err(`${book.id} ${sid}: conversation.timeout.exit "${to.exit}" is not one of its choices`);
+  }
+  // A game in every chapter (owner, 2026-11-07: "I still don't see a lot of interactive games in between story"): each
+  // Sandman chapter has at least one moment done with her hand (a gesture, a hold choice) or a talk against the clock.
+  if (book.id === "sandman") {
+    let chapter = null;
+    const played = new Map();
+    for (const [sid, sc] of Object.entries(S)) {
+      if (sc.episodeTitle) { chapter = sc.episodeTitle; played.set(chapter, played.get(chapter) ?? []); }
+      if (!chapter) continue;
+      const hands = [...(sc.beats ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])].some((b) => b.gesture);
+      if (hands || sc.holdChoice || sc.conversation?.timeout) played.get(chapter).push(sid);
+    }
+    for (const [ch, sids] of played) if (!sids.length) err(`${book.id} ${ch}: no game in this chapter (a find, trace, duel, hold, swipe or tap, a hold choice, or a timed talk)`);
   }
   for (const [id, card] of Object.entries(cards)) {
     if (!card || typeof card !== "object") continue;

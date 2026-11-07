@@ -26,6 +26,7 @@
   But Death has a sister. Tonight his spell caught the wrong one.
   Aurie wakes inside a sphere of glass, ringed by a circle she cannot cross.
   His men take her three treasures from her: her helm, her pouch of sand, and her ruby.
+  [she must find "Her ruby holds her power. Find it in their hands before it is locked away."]
   Her helm is her crown, and her rule over nightmares. Her sand carries sleep. Her ruby holds every dream she has poured into it, and much of her power.
   The brothers of his magical order lock them in a strongbox in the cellar, where she can see them and never reach them. Without them, she is only a prisoner.
   -> next: Burgess's bargain
@@ -125,6 +126,7 @@
   In the morning, Ethel is gone. So are your helm, your sand and your ruby.
   Roderick Burgess tears the house apart looking for the traitor.
   On the cellar key, in the dust, there is one small fingerprint.
+  [she must find "Find the small fingerprint on the key."] -> on screen: "A child's fingerprint. Burgess will know whose."
   -> next: The Fingerprint
 
 === The Fingerprint
@@ -171,6 +173,10 @@
   [on screen: "Fawney Rig · 1970s"]
   The last old men of his father's Order come to the house in their black robes. They come down to the cellar to look at the prisoner. They want what Roderick never got.
   They sneer at Alex, the soft son, and at the man he lives with. One of them says the ugly word for men like Alex and Paul out loud.
+  [duel] The Order: "Roderick's prize. Still pretty, in her bottle."  (she picks: Let me out. / *I have outlived kings, old man.* / Please.)
+  [duel] The Order: "Now Roderick is gone, her wishes are ours."  (she picks: *I grant nothing to thieves.* / Name your price. / Take what you want.)
+  [duel] The Order: "Look at her. She will not even answer us."  (she picks: Look away. / I am afraid of you. / *I can wait. Your time is shorter than mine.*)
+  [she must win the duel "They talk about you as if you were furniture. Answer them, in your head at least.": each answer within 12 s; a wrong one starts it again]
   Alex stands up. For the first time in his life, he is not afraid of a room full of his father's friends.
   Paul is in the doorway behind them, very still, his hands at his sides.
   Alex: "You will speak of Paul with respect in this house, or you will not speak at all."
@@ -270,6 +276,7 @@
 === Chapter 5 · The Library Between :: The library between
   Free, but weak. No helm, no sand, no ruby. Aurie goes home.
   The great gates of her realm are cracked. One lantern still burns.
+  [she must trace "Trace the sign of the Dreaming, so the gates know their queen."] -> on screen: "The gates know their queen, and open."
   She kneels in what is left of her throne room, and lets the grey sand run through her fingers.
   Most of the Dreaming is gone. Only the library still stands.
   On its far wall are three doors she has never seen before.
@@ -297,6 +304,10 @@
   They will answer three questions for anyone who asks. They remember how they were asked.
   Aurie calls them, and they come.
   They share one shawl, and one cooking pot. Something in it smells of every kitchen there ever was.
+  [duel] The Three: "What is always coming, and never arrives?"  (she picks: *Tomorrow* / Yesterday / The tide)
+  [duel] The Three: "What fills a room, and takes up no room at all?"  (she picks: Furniture / *Light* / Sand)
+  [duel] The Three: "Where does every sleeper go each night, that no one awake can find?"  (she picks: The grave / The past / *The Dreaming*)
+  [she must win the duel "Before they answer, they ask.": each answer within 12 s; a wrong one starts it again] -> on screen: "The Crone cackles. Well answered, dearie."
   [TALK with The Three: she types anything she likes, or picks a suggestion]
     The Three opens: "MAIDEN: Look who's come home at last! MOTHER: Thin as a rake, poor love. CRONE: Three questions, dearie. Ask them nicely, and ask them well."
   > the talk can end with: "Answer my questions, sisters, and I will owe you three kindnesses."  -> next: The Sand
@@ -347,7 +358,7 @@
   [TALK with Johanna: she types anything she likes, or picks a suggestion]
     Johanna opens: "Christ. Rach. Look at her. You can't fix this, can you? Then for God's sake, make it kind."
   > the talk can end with: "Give her one last good dream, and let her go in peace."  -> next: The first of three
-      [she must hold "Draw the sand out of her. Slowly." within 6.5 s, or the story goes to "Too fast"]
+      [she must hold "Draw the sand out of her. Hold steady, and don't let go." within 6.5 s, or the story goes to "Too fast"]
       You give Rachel a dream: a summer garden, and Johanna young beside her.
       It is the garden Johanna told you about.   <only if in the talk in Rachel, Aurie asks Johanna what Rachel loved, and listens.>
       She dies smiling. The sand flows home into the pouch.
@@ -540,6 +551,7 @@
 
 === Her Sister's Rounds
   Aurie spends the day at her sister's side, and nobody but the dying can see them.
+  [she must find "Only the dying can see her. Find the silver ankh at Death's throat."] -> on screen: "Found. Someone in this room is ready to go with her."
   An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece.
   Death lets Aurie rest a hand on his shoulder while he plays the last bar.
   A young man on a bridge, who did not mean to fall. Death holds his hand all the way down, and he is not afraid.
@@ -557,6 +569,7 @@
 === Part Three · Chapter 12 · The Garden :: The Mending
   [on screen: "The Dreaming · weeks later"]
   With her helm, her sand, and the power that came home from the ruby, Aurie begins to rebuild her realm.
+  [she must trace "Trace the sign of the Dreaming again, and let her palace rise."] -> on screen: "The sand begins to rise."
   The palace rises out of the sand. Its great gates, one for true dreams and one for false, close again. Dreams that fled come creeping home.
   Aurie walked her sister's rounds. Something of that walk has stayed with her.   <only if you chose "Can I come with you today?" (The Sound of Her Wings)>
   Lucienne has not rested in seventy years. Neither has Fiddler's Green, the gentlest place in the Dreaming, who is also, when he likes, a person.
@@ -602,6 +615,7 @@
   Aurie takes the chair that has always been hers, at her sister's right hand. They have not all sat at one table in a very long time.
   Death, her elder sister.
   Desire, beautiful and cruel, who smells of roses: neither man nor woman, and so the family calls Desire it.
+  [she must find "Desire smells of roses. Find the rose it wears."]
   You have smelled those roses before, in a sleeping girl's dream.   <only if in the talk in The world without dreams, Aurie asks about the other visitor, or searches the dream for who else is there.>
   Despair, Desire's twin, quiet and grey.
   Delirium, the youngest, who was once Delight.
@@ -687,6 +701,10 @@
   And two angels, Remiel and Duma, sent by the Creator, who ask for nothing, and only wait.
   Aurie once told her family that Nada deserved Hell. Looking at the jar, she cannot say it again.   <only if you chose "She refused me. Her punishment was just." (The Family), and you did not later choose "I was wrong. I am sorry, Nada." (Nada) or "Go to her, my daughter." (The Price)>
   And Nada's soul is in that jar. Whatever else happens tonight, Aurie means to leave with it.
+  [duel] azazel: "Guest-right binds you too, Lady. You cannot take the jar from my table."  (she picks: Keep her, then. I will leave. / *Then it stays at your elbow, and you stay at my table.* / I will take it anyway.)
+  [duel] azazel: "Your guests are watching, Lady. Show them you can be bought."  (she picks: Very well. / *Under my roof, nothing is sold before the night is done.* / Take the key, then.)
+  [duel] azazel: "And if I simply leave with her?"  (she picks: Then go. / Then I will strike you down. / *A guest who leaves early leaves my protection.*)
+  [she must win the duel "Under her roof no guest may harm another. Azazel tries to make her break that law first.": each answer within 12 s; a wrong one starts it again]
   Before the night is over, Aurie must choose.
   [TALK with The Suitors: she types anything she likes, or picks a suggestion]
     The Suitors opens: "ODIN: Lady Dream. We have come a long way, and winter is coming for the gods. AZAZEL: Hell is ours by right. Give it back, and I will give you what is in my jar. CLURACAN: Faerie asks only to be your friend, and has brought you a present. REMIEL: We will abide by your decision."
@@ -706,6 +724,7 @@
 
 === Chapter 16 · Nada :: Nada
   Later, alone, Aurie opens her hand. The small light inside it grows, and becomes a woman.
+  [she must trace "Draw the light out into Nada's shape."]
   Nada stands free for the first time in ten thousand years.
   She was a queen. She loved Aurie, and refused her, because a mortal who loves one of the Endless brings ruin on her people.
   In the ice she begged. Free, she can finally say what ten thousand years have taught her.
@@ -774,6 +793,10 @@
   He sees a pale woman in black standing in his study, the sand of the attic lock still on her fingers. He understands at once who she has come for.
   His eyes go up to the ceiling, toward the attic room, and back to her.
   Madoc: "That attic door was locked. I locked it myself. I have the only key."
+  [duel] madoc: "She's mine. I have the papers to prove it."  (she picks: How much? / *A person cannot be owned, Madoc. Only imprisoned.* / Then she is yours.)
+  [duel] madoc: "Without her I'm nothing. Do you want me to be nothing?"  (she picks: *Then you have been a thief all along.* / Then keep her, and be great. / Perhaps.)
+  [duel] madoc: "And who are you, to judge me?"  (she picks: A guest. / Nobody. / *Someone who has been a prisoner too.*)
+  [she must win the duel "Madoc defends himself. Answer him.": each answer within 12 s; a wrong one starts it again]
   [TALK with Madoc: she types anything she likes, or picks a suggestion]
     Madoc opens: "Look, whoever you are, she's mine. I paid for her. She isn't even human, you know. It's not as if I hurt anyone real."
   > the talk can end with: "You wanted ideas. Have them all."  -> next: Dawn
@@ -860,6 +883,7 @@
   Lucienne's library is coming apart, page by page. Rose Walker is a vortex.
   Aurie walks into the heart of the storm, and every torn page in the air turns to look at her.
   Once in a great many ages, a vortex is born. If she is not stopped, every dreaming mind will be torn apart.
+  [she must trace "Hold the storm still long enough to reach her."]
   Dream knows only one way to end a vortex: unmake the dreamer.
   Aurie finds her at the centre of it, small and terrified.
   [TALK with Rose: she types anything she likes, or picks a suggestion]
@@ -944,6 +968,7 @@
   [on screen: "1489"]
   Hob is waiting. He is rich now, and he still loves every day of it.
   [on screen: "1589"]
+  [she must find "A hundred years on. Find Hob in the crowd."] -> on screen: "There he is, at the back: a little older-looking, still raising a pot."
   A young writer in the corner, Will Shaxberd, begs Aurie for the gift of telling stories. She makes him a bargain: the gift of stories, in return for two plays, one day.
   [on screen: "1689"]
   Hob has lost everything, his money, his wife, his son. He still does not want to die.
@@ -1017,9 +1042,11 @@
   [TALK with Matthew: she types anything she likes, or picks a suggestion]
     Matthew opens: "Er. Hi. Sorry about the papers. They tell me you're the boss. I'm Matthew. I think I'm a bird now? I'd like to stay, if that's all right."
   > the talk can end with: "Stay, Matthew. Be my raven."  -> next: The False House
+      [she must trace "Draw the sign that binds a raven to the Dreaming."]
       Matthew hops onto her shoulder, very carefully. Lucienne pretends not to smile.
       [shown: Matthew will remember that.]
   > the talk can end with: "I need no company. Go on, to wherever the dead go."  -> next: The False House
+      [she must trace "Draw the sign that sends a dreamer on."]
       The raven bows his head and flies out of the window. Lucienne quietly picks up her papers.
 
 === Chapter 22 · Lyta :: The False House
@@ -1036,6 +1063,7 @@
   Her husband Hector is a ghost who doesn't know he is dead.
   The dead belong to Aurie's sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.
   Aurie walks into the little house as if she owns it. She does.
+  [she must find "Find where this house was cut from your realm. The seam still shows."]
   Hector looks up from his armchair, puzzled and polite, as if she were a neighbour.
   Brute and Glob see her face, and run. There is only one way to end this, and it will break Lyta's heart.
   Lucienne will find Brute and Glob. They will come home in chains.
@@ -1086,6 +1114,7 @@
   For three hundred miles she sings along to the radio, which is not on.
   Delirium: "Stop! Stop the car! There's a frog, and I have to tell him something!"
   Aurie pulls over, somewhere in the middle of nowhere.
+  [she must find "Delirium has something to tell a frog. Find him."]
   > CHOICE: "Go on, then. Tell the frog your secret. I'll wait."  -> next: The Last One Who Knows
       Delirium whispers to the frog for a long time. When she climbs back into the car, her little fish have turned gold, and she holds Aurie's hand all the way to the next town.
       [shown: Delirium will remember that.]
@@ -1154,7 +1183,7 @@
   Orphea could not hear Eurydice behind her. Not a footstep. Not a breath. Only her own.
   With every step the silence grew louder. What if the king had lied? What if she was climbing out alone, and Eurydice was still down there in the dark?
   She reached the daylight first. Eurydice was one step behind her, still in the shadow. One step. Orphea could not bear not knowing.
-  [she must hold "Hold the silence, as long as she could."]
+  [she must hold "Hold the silence with her."]
   At the very last step, with the daylight on her face, she looked back. And Eurydice faded like breath on a mirror.
   She had never stopped loving her. She had only stopped trusting the silence.
   Later, the Maenads, wild women of the hills who worship wine and madness, found her alone by the river, singing of no god but her lost bride.
@@ -1290,6 +1319,7 @@
 === Part Seven · Chapter 25 · The Kindly Ones :: The Empty Crib
   [on screen: "The waking world · two years later"]
   Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.
+  [she must find "Lift the blanket. Find what Lyta found."]
   On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw the same sand once, the night the pale woman unmade her husband.
   It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.
   Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw the mischief in him, and he knew she had seen it. A god of lies cannot rest while someone knows him that well.
@@ -1316,7 +1346,7 @@
   A child of the Dreaming made a god would be a weapon against its queen, and Loki would own him.
   The fire would make him a god, and empty him of everything that is Lyta's.
   Matthew dives, screaming, straight at Loki's eyes.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
-  [she must tap "Drive him back." within 4.5 s, or the story goes to "The fire finishes"]   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
+  [she must tap "Help Matthew: strike at Loki's hand." within 4.5 s, or the story goes to "The fire finishes"]   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Lucienne steps out of the dark, and says Odin's name, and that the All-Father is already on his way.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Loki drops the child and is gone. Daniel is safe.
   Lucienne, close behind the raven with her lantern, gathers the boy up.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
@@ -1349,6 +1379,10 @@
 === Together
   Lucienne has read it in a hundred dreams: Loki took him, to a cold house by the sea.
   They find Loki in a cold house by the sea, holding the boy above a strange silver fire.
+  [duel] loki: "The Lady of Dreams, at my little fire. Come to bargain?"  (she picks: I will do anything. / *Look at me, Loki. Remember what I saw in you.* / Please, let him go.)
+  [duel] loki: "Then you'll stand there while the boy burns?"  (she picks: Please don't. / *Not while you're looking at me, Loki.* / I will wait outside.)
+  [duel] loki: "The mother hates you, you know."  (she picks: *She does. Look at me, Loki, not at her.* / I know. / Leave.)
+  [she must win the duel "Lyta is edging toward the fire. Keep Loki's eyes on you.": each answer within 12 s; a wrong one starts it again]
   Lyta does not wait for Aurie. She walks straight into the fire's light, and takes her son out of a god's hands.
   Loki looks at the two of them, and decides he has somewhere else to be.
   Lyta holds Daniel, and shakes, and does not let go.
@@ -1374,6 +1408,7 @@
   They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.   <only if you chose "Go to her, my daughter." (The Price)>
   They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet.   <not if you chose "Go to her, my daughter." (The Price)>
   Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.
+  [she must trace "Trace the edge of the dark place in the dreams."]
   She told Lucienne a mortal could not harm the Dreaming. She is no longer sure.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib)>
   Aurie steps out of the mist onto the road.
   Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "(Lyta will not listen.)" (Lyta's Door)>
@@ -1451,7 +1486,9 @@
   For a year after the night of the suitors, Nuala kept the Dreaming's gardens, and never asked Aurie for anything.
   Months ago, her brother called Nuala home to Faerie. She went, and never stopped wishing she had stayed.
   In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.   <not if you chose "Hold the gates with my friends." (The Siege)>
+  [she must trace "Answer Nuala's call: draw the sign of the favour you owe her."]
   At dawn, with the gates held, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.   <only if you chose "Hold the gates with my friends." (The Siege)>
+  [she must trace "Answer Nuala's call: draw the sign of the favour you owe her."]
   And the old laws pull Aurie out of her burning realm, into a quiet glade in Faerie.   <not if you chose "Hold the gates with my friends." (The Siege)>
   And the old laws pull Aurie away from her gates, into a quiet glade in Faerie.   <only if you chose "Hold the gates with my friends." (The Siege)>
   [TALK with Nuala: she types anything she likes, or picks a suggestion]
@@ -1470,7 +1507,9 @@
   Aurie comes home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter.   <only if you chose "Then come with me. We'll find him together." (Lyta's Door); not if you chose "Hold the gates with my friends." (The Siege)>
   Aurie comes home to a realm still standing, her friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.   <only if you chose "Hold the gates with my friends." (The Siege)>
   On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.   <not if you chose "Touch my family again and I will end you." (Desire's Threshold)>
+  [she must find "Find the door that stands open."]
   On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.   <only if you chose "Touch my family again and I will end you." (Desire's Threshold)>
+  [she must find "Find the door that stands open."]
   Lucienne's lantern lies cold on the palace steps. Aurie carries it in with her.   <only if you chose "Stand with me, Lucienne. Just us. Hold the gates." (The Siege)>
   And on the steps of her throne, someone is sitting, feeding crumbs to a pigeon that should not be there.
   Her sister has come to her, at the end, as she comes to everyone.

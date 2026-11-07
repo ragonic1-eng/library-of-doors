@@ -134,7 +134,16 @@
         },
         {
           "text": "His men take her three treasures from her: her helm, her pouch of sand, and her ruby.",
-          "still": "still-treasures-taken"
+          "still": "still-treasures-taken",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.675,
+              "y": 0.37,
+              "r": 0.05
+            },
+            "prompt": "Her ruby holds her power. Find it in their hands before it is locked away."
+          }
         },
         {
           "text": "Her helm is her crown, and her rule over nightmares. Her sand carries sleep. Her ruby holds every dream she has poured into it, and much of her power."
@@ -872,7 +881,17 @@
         {
           "text": "On the cellar key, in the dust, there is one small fingerprint.",
           "style": "hook",
-          "still": "still-key-print"
+          "still": "still-key-print",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.74,
+              "y": 0.46,
+              "r": 0.09
+            },
+            "prompt": "Find the small fingerprint on the key.",
+            "done": "A child's fingerprint. Burgess will know whose."
+          }
         }
       ],
       "next": "1.4y"
@@ -1133,6 +1152,43 @@
         },
         {
           "text": "They sneer at Alex, the soft son, and at the man he lives with. One of them says the ugly word for men like Alex and Paul out loud."
+        },
+        {
+          "gesture": {
+            "kind": "duel",
+            "by": "The Order",
+            "prompt": "They talk about you as if you were furniture. Answer them, in your head at least.",
+            "within": 12000,
+            "rounds": [
+              {
+                "line": "Roderick's prize. Still pretty, in her bottle.",
+                "options": [
+                  "Let me out.",
+                  "I have outlived kings, old man.",
+                  "Please."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "Now Roderick is gone, her wishes are ours.",
+                "options": [
+                  "I grant nothing to thieves.",
+                  "Name your price.",
+                  "Take what you want."
+                ],
+                "answer": 0
+              },
+              {
+                "line": "Look at her. She will not even answer us.",
+                "options": [
+                  "Look away.",
+                  "I am afraid of you.",
+                  "I can wait. Your time is shorter than mine."
+                ],
+                "answer": 2
+              }
+            ]
+          }
         },
         {
           "text": "Alex stands up. For the first time in his life, he is not afraid of a room full of his father's friends.",
@@ -2011,6 +2067,14 @@
           "text": "The great gates of her realm are cracked. One lantern still burns."
         },
         {
+          "gesture": {
+            "kind": "trace",
+            "shape": "star",
+            "prompt": "Trace the sign of the Dreaming, so the gates know their queen.",
+            "done": "The gates know their queen, and open."
+          }
+        },
+        {
           "text": "She kneels in what is left of her throne room, and lets the grey sand run through her fingers.",
           "clip": "aurie-ruins"
         },
@@ -2196,6 +2260,44 @@
         },
         {
           "text": "They share one shawl, and one cooking pot. Something in it smells of every kitchen there ever was."
+        },
+        {
+          "gesture": {
+            "kind": "duel",
+            "by": "The Three",
+            "prompt": "Before they answer, they ask.",
+            "within": 12000,
+            "rounds": [
+              {
+                "line": "What is always coming, and never arrives?",
+                "options": [
+                  "Tomorrow",
+                  "Yesterday",
+                  "The tide"
+                ],
+                "answer": 0
+              },
+              {
+                "line": "What fills a room, and takes up no room at all?",
+                "options": [
+                  "Furniture",
+                  "Light",
+                  "Sand"
+                ],
+                "answer": 1
+              },
+              {
+                "line": "Where does every sleeper go each night, that no one awake can find?",
+                "options": [
+                  "The grave",
+                  "The past",
+                  "The Dreaming"
+                ],
+                "answer": 2
+              }
+            ],
+            "done": "The Crone cackles. Well answered, dearie."
+          }
         }
       ],
       "conversation": {
@@ -2611,7 +2713,7 @@
             {
               "gesture": {
                 "kind": "hold",
-                "prompt": "Draw the sand out of her. Slowly.",
+                "prompt": "Draw the sand out of her. Hold steady, and don't let go.",
                 "ms": 4000,
                 "within": 6500,
                 "whispers": [
@@ -3865,7 +3967,17 @@
       "beats": [
         {
           "text": "Aurie spends the day at her sister's side, and nobody but the dying can see them.",
-          "still": "still-death-rounds"
+          "still": "still-death-rounds",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.57,
+              "y": 0.586,
+              "r": 0.05
+            },
+            "prompt": "Only the dying can see her. Find the silver ankh at Death's throat.",
+            "done": "Found. Someone in this room is ready to go with her."
+          }
         },
         {
           "text": "An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece."
@@ -3937,6 +4049,14 @@
         {
           "text": "With her helm, her sand, and the power that came home from the ruby, Aurie begins to rebuild her realm.",
           "clip": "aurie-mending"
+        },
+        {
+          "gesture": {
+            "kind": "trace",
+            "shape": "star",
+            "prompt": "Trace the sign of the Dreaming again, and let her palace rise.",
+            "done": "The sand begins to rise."
+          }
         },
         {
           "text": "The palace rises out of the sand. Its great gates, one for true dreams and one for false, close again. Dreams that fled come creeping home.",
@@ -4213,7 +4333,16 @@
         },
         {
           "text": "Desire, beautiful and cruel, who smells of roses: neither man nor woman, and so the family calls Desire it.",
-          "still": "still-desire"
+          "still": "still-desire",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.425,
+              "y": 0.645,
+              "r": 0.05
+            },
+            "prompt": "Desire smells of roses. Find the rose it wears."
+          }
         },
         {
           "text": "You have smelled those roses before, in a sleeping girl's dream.",
@@ -4736,6 +4865,43 @@
           "text": "And Nada's soul is in that jar. Whatever else happens tonight, Aurie means to leave with it."
         },
         {
+          "gesture": {
+            "kind": "duel",
+            "by": "azazel",
+            "prompt": "Under her roof no guest may harm another. Azazel tries to make her break that law first.",
+            "within": 12000,
+            "rounds": [
+              {
+                "line": "Guest-right binds you too, Lady. You cannot take the jar from my table.",
+                "options": [
+                  "Keep her, then. I will leave.",
+                  "Then it stays at your elbow, and you stay at my table.",
+                  "I will take it anyway."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "Your guests are watching, Lady. Show them you can be bought.",
+                "options": [
+                  "Very well.",
+                  "Under my roof, nothing is sold before the night is done.",
+                  "Take the key, then."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "And if I simply leave with her?",
+                "options": [
+                  "Then go.",
+                  "Then I will strike you down.",
+                  "A guest who leaves early leaves my protection."
+                ],
+                "answer": 2
+              }
+            ]
+          }
+        },
+        {
           "text": "Before the night is over, Aurie must choose."
         }
       ],
@@ -4906,7 +5072,12 @@
         {
           "text": "Later, alone, Aurie opens her hand. The small light inside it grows, and becomes a woman.",
           "ambience": "dreaming",
-          "clip": "aurie-ruins"
+          "clip": "aurie-ruins",
+          "gesture": {
+            "kind": "trace",
+            "shape": "triangle",
+            "prompt": "Draw the light out into Nada's shape."
+          }
         },
         {
           "text": "Nada stands free for the first time in ten thousand years.",
@@ -5335,6 +5506,43 @@
         {
           "text": "That attic door was locked. I locked it myself. I have the only key.",
           "who": "madoc"
+        },
+        {
+          "gesture": {
+            "kind": "duel",
+            "by": "madoc",
+            "prompt": "Madoc defends himself. Answer him.",
+            "within": 12000,
+            "rounds": [
+              {
+                "line": "She's mine. I have the papers to prove it.",
+                "options": [
+                  "How much?",
+                  "A person cannot be owned, Madoc. Only imprisoned.",
+                  "Then she is yours."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "Without her I'm nothing. Do you want me to be nothing?",
+                "options": [
+                  "Then you have been a thief all along.",
+                  "Then keep her, and be great.",
+                  "Perhaps."
+                ],
+                "answer": 0
+              },
+              {
+                "line": "And who are you, to judge me?",
+                "options": [
+                  "A guest.",
+                  "Nobody.",
+                  "Someone who has been a prisoner too."
+                ],
+                "answer": 2
+              }
+            ]
+          }
         }
       ],
       "conversation": {
@@ -5872,7 +6080,12 @@
         },
         {
           "text": "Once in a great many ages, a vortex is born. If she is not stopped, every dreaming mind will be torn apart.",
-          "clip": "5.2ba"
+          "clip": "5.2ba",
+          "gesture": {
+            "kind": "trace",
+            "shape": "spiral",
+            "prompt": "Hold the storm still long enough to reach her."
+          }
         },
         {
           "text": "Dream knows only one way to end a vortex: unmake the dreamer."
@@ -6421,7 +6634,17 @@
         {
           "card": "1589",
           "sfx": "church-bell",
-          "still": "still-hob-1589"
+          "still": "still-hob-1589",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.61,
+              "y": 0.15,
+              "r": 0.08
+            },
+            "prompt": "A hundred years on. Find Hob in the crowd.",
+            "done": "There he is, at the back: a little older-looking, still raising a pot."
+          }
         },
         {
           "text": "A young writer in the corner, Will Shaxberd, begs Aurie for the gift of telling stories. She makes him a bargain: the gift of stories, in return for two plays, one day."
@@ -6932,6 +7155,13 @@
           "next": "6.1",
           "aftermath": [
             {
+              "gesture": {
+                "kind": "trace",
+                "shape": "triangle",
+                "prompt": "Draw the sign that binds a raven to the Dreaming."
+              }
+            },
+            {
               "text": "Matthew hops onto her shoulder, very carefully. Lucienne pretends not to smile.",
               "still": "still-aurie-raven"
             }
@@ -6948,6 +7178,13 @@
           },
           "next": "6.1",
           "aftermath": [
+            {
+              "gesture": {
+                "kind": "trace",
+                "shape": "circle",
+                "prompt": "Draw the sign that sends a dreamer on."
+              }
+            },
             {
               "text": "The raven bows his head and flies out of the window. Lucienne quietly picks up her papers."
             }
@@ -7018,7 +7255,16 @@
         },
         {
           "text": "Aurie walks into the little house as if she owns it. She does.",
-          "still": "still-aurie-false-house"
+          "still": "still-aurie-false-house",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.21,
+              "y": 0.2,
+              "r": 0.12
+            },
+            "prompt": "Find where this house was cut from your realm. The seam still shows."
+          }
         },
         {
           "text": "Hector looks up from his armchair, puzzled and polite, as if she were a neighbour."
@@ -7318,7 +7564,16 @@
         {
           "text": "Aurie pulls over, somewhere in the middle of nowhere.",
           "still": "still-delirium-frog",
-          "sfx": "frog"
+          "sfx": "frog",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.64,
+              "y": 0.79,
+              "r": 0.06
+            },
+            "prompt": "Delirium has something to tell a frog. Find him."
+          }
         }
       ],
       "choices": [
@@ -7667,7 +7922,7 @@
         {
           "gesture": {
             "kind": "hold",
-            "prompt": "Hold the silence, as long as she could.",
+            "prompt": "Hold the silence with her.",
             "ms": 5000,
             "whispers": [
               "Not a footstep. Not a breath.",
@@ -8503,7 +8758,16 @@
         },
         {
           "text": "Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.",
-          "still": "still-empty-crib"
+          "still": "still-empty-crib",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.36,
+              "y": 0.66,
+              "r": 0.09
+            },
+            "prompt": "Lift the blanket. Find what Lyta found."
+          }
         },
         {
           "text": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw the same sand once, the night the pale woman unmade her husband."
@@ -8679,7 +8943,7 @@
           ],
           "gesture": {
             "kind": "tap",
-            "prompt": "Drive him back.",
+            "prompt": "Help Matthew: strike at Loki's hand.",
             "count": 10,
             "within": 4500,
             "fail": "end-7.1a-fail"
@@ -8901,6 +9165,43 @@
           "ambience": "sea"
         },
         {
+          "gesture": {
+            "kind": "duel",
+            "by": "loki",
+            "prompt": "Lyta is edging toward the fire. Keep Loki's eyes on you.",
+            "within": 12000,
+            "rounds": [
+              {
+                "line": "The Lady of Dreams, at my little fire. Come to bargain?",
+                "options": [
+                  "I will do anything.",
+                  "Look at me, Loki. Remember what I saw in you.",
+                  "Please, let him go."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "Then you'll stand there while the boy burns?",
+                "options": [
+                  "Please don't.",
+                  "Not while you're looking at me, Loki.",
+                  "I will wait outside."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "The mother hates you, you know.",
+                "options": [
+                  "She does. Look at me, Loki, not at her.",
+                  "I know.",
+                  "Leave."
+                ],
+                "answer": 0
+              }
+            ]
+          }
+        },
+        {
           "text": "Lyta does not wait for Aurie. She walks straight into the fire's light, and takes her son out of a god's hands.",
           "clip": "7.1e"
         },
@@ -9035,7 +9336,12 @@
         },
         {
           "text": "Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.",
-          "clip": "7.2-hole"
+          "clip": "7.2-hole",
+          "gesture": {
+            "kind": "trace",
+            "shape": "circle",
+            "prompt": "Trace the edge of the dark place in the dreams."
+          }
         },
         {
           "text": "She told Lucienne a mortal could not harm the Dreaming. She is no longer sure.",
@@ -9584,14 +9890,24 @@
           "still": "faerie-glade",
           "unless": [
             "DREAMING_DEFENDED"
-          ]
+          ],
+          "gesture": {
+            "kind": "trace",
+            "shape": "star",
+            "prompt": "Answer Nuala's call: draw the sign of the favour you owe her."
+          }
         },
         {
           "text": "At dawn, with the gates held, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
           "if": [
             "DREAMING_DEFENDED"
           ],
-          "still": "faerie-glade"
+          "still": "faerie-glade",
+          "gesture": {
+            "kind": "trace",
+            "shape": "star",
+            "prompt": "Answer Nuala's call: draw the sign of the favour you owe her."
+          }
         },
         {
           "text": "And the old laws pull Aurie out of her burning realm, into a quiet glade in Faerie.",
@@ -9759,14 +10075,32 @@
           "still": "still-family-sigils",
           "unless": [
             "DESIRE_THREATENED"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.37,
+              "y": 0.48,
+              "r": 0.07
+            },
+            "prompt": "Find the door that stands open."
+          }
         },
         {
           "text": "On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.",
           "still": "still-family-sigils",
           "if": [
             "DESIRE_THREATENED"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.37,
+              "y": 0.48,
+              "r": 0.07
+            },
+            "prompt": "Find the door that stands open."
+          }
         },
         {
           "text": "Lucienne's lantern lies cold on the palace steps. Aurie carries it in with her.",
