@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import UiSounds from "@/components/UiSounds";
+import Offline from "@/components/Offline";
 
 // Display type for titles, cards and headings: a tall bookish serif (body and subtitles stay in Georgia, which reads
 // best over moving pictures). Bundled at build time, so nothing is fetched while she plays.
@@ -26,7 +27,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={display.variable}>
-      <body><UiSounds />{children}</body>
+      <body><UiSounds /><Offline />{children}</body>
     </html>
   );
 }

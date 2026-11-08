@@ -104,16 +104,60 @@ export async function saveFiles(urls: string[], onProgress?: Progress, parallel 
   return saved;
 }
 
-/** Saves every listed file on the phone (what lies ahead of her first), then drops saved files the book no longer
- *  uses (an older version of a picture). Reports how far it got. */
-export async function saveBook(urls: string[], onProgress?: (done: number, all: number) => void, parallel = 2): Promise<void> {
+/** Saves every listed file on the phone (what lies ahead of her first), then drops saved files under `scope` (the
+ *  book's own folder) that the book no longer uses (an older version of a picture). Other books' files are kept, so
+ *  both books stay playable offline (they were wiped when the other book was opened, 2026-11-09). Returns how many
+ *  files are still not on the phone (a failed or offline fetch), so "saved" is only said when it is true. */
+export async function saveBook(urls: string[], scope: string, onProgress?: (done: number, all: number) => void, parallel = 2): Promise<number> {
   const s = await store();
-  if (!s) return;
+  if (!s) return urls.length;
   const list = [...new Set(urls)];
   const saved = await saveFiles(list, onProgress, parallel);
   const abs = (u: string) => new URL(u, location.href).href;
   const wanted = new Set(list.map(abs));
-  for (const k of saved) if (!wanted.has(k)) await s.delete(k).catch(() => undefined);
+  const mine = abs(scope);
+  for (const k of saved) if (k.startsWith(mine) && !wanted.has(k)) await s.delete(k).catch(() => undefined);
+  const have = new Set((await s.keys().catch(() => [])).map((r) => r.url));
+  return [...wanted].filter((u) => !have.has(u)).length;
+}
+
+// Characters' voices for lines known ahead (each conversation's opening), saved so they play with no connection
+// (owner, 2026-11-09: a flight with no internet). Kept apart from the media, which saveBook prunes.
+const VOICES = "lod-voice-v1";
+const VOICE_VERSION = "1"; // raise when a character's voice changes, so old saved takes are not replayed
+export type Spoken = { bookId: string; character: string; speaker?: string; text: string };
+const fnv = (s: string) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193); return (h >>> 0).toString(16); };
+/** The made-up address a saved voice is filed under (never fetched). */
+const voiceKey = (v: Spoken) => `/__voice/${VOICE_VERSION}/${v.bookId}/${fnv(`${v.character}|${v.speaker ?? ""}|${v.text}`)}-${v.text.length}`;
+const voices = () => (typeof caches !== "undefined" ? caches.open(VOICES).catch(() => null) : Promise.resolve(null));
+
+/** A line's saved voice, or null. */
+export async function savedVoice(v: Spoken): Promise<Blob | null> {
+  const hit = await (await voices())?.match(voiceKey(v)).catch(() => undefined);
+  return hit ? hit.blob() : null;
+}
+
+/** Saves the voices of these lines, one at a time, skipping those saved already. `make` voices a line (null when it
+ *  cannot); a line that fails is simply shown as text when she is offline. Returns how many are still not saved. */
+export async function saveVoices(lines: Spoken[], make: (v: Spoken) => Promise<Blob | null>, onProgress?: (done: number, all: number) => void): Promise<number> {
+  const s = await voices();
+  let done = 0, missing = 0, failing = 0;
+  for (const v of lines) {
+    if (!s || failing >= 2) missing++; // two failures in a row: no connection worth waiting on; the next visit tries again
+    else if (!(await s.match(voiceKey(v)).catch(() => undefined))) {
+      const b = await make(v).catch(() => null);
+      const ok = b ? await s.put(voiceKey(v), new Response(b, { headers: { "Content-Type": b.type || "audio/mpeg" } })).then(() => true, () => false) : false;
+      if (!ok) missing++;
+      failing = ok ? 0 : failing + 1;
+    }
+    onProgress?.(++done, lines.length);
+  }
+  return missing;
+}
+
+/** Asks the phone not to clear the saved book when space runs low (Android keeps it for an installed app). */
+export function keepStorage(): void {
+  try { void navigator.storage?.persist?.().catch(() => undefined); } catch { /* not offered */ }
 }
 
 /** Every scene she can reach from here within `depth` steps, nearest first (any choice, any branch). */

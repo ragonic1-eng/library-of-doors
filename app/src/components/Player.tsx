@@ -18,7 +18,8 @@ import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
 import { DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
-import { audioUrl, cachedUrl, inMemory, saveBook, saveFiles, scenesAhead, warm } from "@/lib/story/preload";
+import { audioUrl, cachedUrl, inMemory, keepStorage, savedVoice, saveBook, saveFiles, saveVoices, scenesAhead, warm } from "@/lib/story/preload";
+import { THEME_URL } from "@/components/TitleControls";
 
 // film: narrated beats are playing. talk: a live conversation. choose: a pure decision. end: part over.
 type Phase = "film" | "talk" | "choose" | "end";
@@ -253,7 +254,8 @@ export default function Player({ book }: { book: Book }) {
   // The loading page before the story starts: the whole chapter ahead of her, counted by kind, and whether it is slow.
   const [loading, setLoading] = useState<{ done: Tally; all: Tally; slow: boolean; limit: boolean } | null>(null);
   const gateOpened = useRef(false);
-  const [savedBook, setSavedBook] = useState<{ done: number; all: number } | null>(null); // the whole book saved on the phone
+  const [savedBook, setSavedBook] = useState<{ done: number; all: number; missing?: number } | null>(null); // the whole book saved on the phone (missing: files that could not be saved yet)
+  const [talkFailed, setTalkFailed] = useState(false); // a reply could not be had (no connection): the talk offers the story's choices
   const savingBook = useRef(false);
   const chaptersFetched = useRef(new Set<string>()); // chapters already asked for ahead of time
   // A picture not on the phone yet: a soft ring while it arrives, never a black frame.
@@ -463,6 +465,22 @@ export default function Player({ book }: { book: Book }) {
     ...[...scenes.map((sc) => sc.ambience), ...beatsOf(scenes).map((b) => b.ambience)].filter((a): a is string => !!a && a !== "none").map((a) => media(`${book.id}/audio/ambience/${a}.mp3`)),
   ];
 
+  /** What else the book needs to play with no connection: sound effects, the characters' reaction loops, the
+   *  Library theme, and the voice of each conversation's opening line (owner, 2026-11-09: a flight with no internet). */
+  const extrasOf = (scenes: Scene[]) => [
+    ...beatsOf(scenes).filter((b) => b.sfx).map((b) => media(`${book.id}/audio/sfx/${b.sfx}.mp3`)),
+    ...scenes.flatMap((sc) => {
+      const c = sc.conversation;
+      const pre = c ? `${book.id}/react/${c.loop ?? c.character}-` : null;
+      return pre ? Object.keys(VERSIONS).filter((k) => k.startsWith(pre) && k.endsWith(".mp4")).map(media) : [];
+    }),
+    THEME_URL,
+  ];
+  const openingsOf = (scenes: Scene[]) => scenes.flatMap((sc) => {
+    const c = sc.conversation;
+    return c?.opening ? splitSpeakers(c.opening, c.speakerNames).map((sg) => ({ bookId: book.id, character: c.character, speaker: sg.speaker, text: sg.text })) : [];
+  });
+
   // Preloaded narrator lines (from the phone's saved copy when it has one), so each starts the instant its subtitle
   // appears. `ready` resolves once the element has a source; `blob` is revoked when the line has been heard.
   type LineEntry = { a: HTMLAudioElement; ready: Promise<void>; blob?: string };
@@ -579,6 +597,8 @@ export default function Player({ book }: { book: Book }) {
   /** Fetch a character's voice for one line (or one speaker's part of a line). `live`: it is wanted now, so it comes
    *  as it is made when it can. */
   const fetchVoice = useCallback(async (text: string, character: string, speaker?: string, mood?: string, live = false): Promise<Blob | PcmFeed | null> => {
+    // A line voiced ahead (a conversation's opening) plays from the phone, with or without a connection.
+    if (!mood) { const kept = await savedVoice({ bookId: book.id, character, speaker, text }).catch(() => null); if (kept) return kept; }
     // Two tries: a request can fail on a passing network or gateway hiccup.
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
@@ -1137,6 +1157,9 @@ export default function Player({ book }: { book: Book }) {
     stopAllVoices();
     setShowOptions(false);
     setInner(null);
+    setTalkFailed(false);
+    setNetError(null); // a reply that could not be had belongs to the talk she has just left
+    retryRef.current = null;
     setPhase("film");
     // Say plainly what she chose, so a decision never passes unnoticed, and let a mistaken tap be undone.
     const backTo: Phase = sc0.conversation ? "talk" : "choose";
@@ -1190,11 +1213,13 @@ export default function Player({ book }: { book: Book }) {
     const who = sc.conversation.character;
     if ("error" in r) {
       setBusy(false);
-      setNetError(describeFailure(r.error));
+      setTalkFailed(true);
+      if (r.error !== "offline") setNetError(describeFailure(r.error)); // offline: the story's choices are on screen instead
       retryRef.current = () => void respond(hist, line, intent);
       return;
     }
     const reply = r.reply;
+    setTalkFailed(false);
     const extra: Turn[] = reply.narration ? [{ role: "narration", text: reply.narration }] : [];
     const v = await deliver(reply.dialogue, who, token, hist, extra, reply.voice, undefined, r.later, reply.mood);
     if (token !== runRef.current) return;
@@ -1642,6 +1667,9 @@ export default function Player({ book }: { book: Book }) {
   const restSrc = okSrc(reactFor(mood)) ?? okSrc(reactFor("neutral"));
   const talkSrc = okSrc(reactFor("talking"));
   const missReact = (u: string) => setReactMissing((m) => ({ ...m, [u]: true }));
+  // With no connection the characters cannot answer: the talk offers the scene's own choices instead (owner, 2026-11-09).
+  const noTalk = offline || talkFailed;
+  const bookOnPhone = !!savedBook && savedBook.done >= savedBook.all && !savedBook.missing;
   // Choices closed off by earlier events are hidden (and the AI cannot steer to them either).
   const options = useMemo(() => (scene.choices ?? []).filter((c) => !profile || meets(profile, book.id, c.requires)), [scene, profile, book.id]);
   // Ideas: questions first, then the lines that decide the scene; never the same words twice.
@@ -1797,7 +1825,22 @@ export default function Player({ book }: { book: Book }) {
         const ahead = scenesAhead(book, startAt, 999);
         const later = Object.values(book.scenes).filter((s) => !ahead.includes(s));
         const inOrder = [...ahead, ...later];
-        void ready.then(() => saveBook([...mediaOf(inOrder), ...soundsOf(inOrder)], (d, a) => setSavedBook({ done: d, all: a })));
+        const lines = openingsOf(inOrder);
+        keepStorage();
+        void ready.then(async () => {
+          const lost = await saveBook([...mediaOf(inOrder), ...soundsOf(inOrder), ...extrasOf(inOrder)], `${CLIP_BASE}/${book.id}/`, (d, a) => setSavedBook({ done: d, all: a + lines.length }));
+          const mute = await saveVoices(lines, async (v) => {
+            if (!navigator.onLine) return null;
+            const b = await fetchVoice(v.text, v.character, v.speaker);
+            return b instanceof Blob ? b : null;
+          }, (d) => setSavedBook((s) => (s ? { done: s.all - lines.length + d, all: s.all } : s)));
+          setSavedBook((s) => (s ? { ...s, done: s.all, missing: lost + mute } : s));
+          // Said once on this phone, the first time the whole book is really on it: she knows it is ready for a flight.
+          if (lost + mute === 0 && pref(`offline.${book.id}`, "") !== "1") {
+            setPref(`offline.${book.id}`, "1");
+            softNote("The whole book is on this phone now. It will play without internet.");
+          }
+        });
       }
     };
     /** The story begins (once): when every page is in, or when she chooses to start on a slow connection. */
@@ -2069,9 +2112,9 @@ export default function Player({ book }: { book: Book }) {
 
       {note && <div className="toast" role="status" key={note}>{note}</div>}
 
-      {(netError || offline) && (
+      {(netError || (offline && !bookOnPhone && phase !== "talk")) && (
         <div className="netbar" role="alert">
-          <span>{offline ? "You are offline. The story will carry on when the connection comes back." : netError}</span>
+          <span>{offline ? "No connection. Parts of this book not yet saved on this phone are missing until it comes back." : netError}</span>
           {netError && !offline && retryRef.current && <button onClick={() => retryRef.current?.()}>Retry</button>}
         </div>
       )}
@@ -2092,6 +2135,9 @@ export default function Player({ book }: { book: Book }) {
             )}
             {/* "Thinking" only while her line waits for its answer: once the answer is on screen (its voice may still
                 be coming, or the scene is about to move on) there is nothing left to think about (owner, 2026-11-06). */}
+            {noTalk && !busy && options.length > 0 && (
+              <p className="aside">No connection, so {speakerName} cannot answer freely. Choose what {profile.name} does.</p>
+            )}
             {busy && history[history.length - 1]?.role !== "character" && (
               <p className="typing" aria-live="polite">
                 <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
@@ -2099,7 +2145,16 @@ export default function Player({ book }: { book: Book }) {
               </p>
             )}
           </div>
-          {!busy && !showOptions && offers.length > 0 && (
+          {noTalk && !busy && options.length > 0 && (
+            <ul className="options">
+              {options.map((c) => (
+                <li key={c.id}>
+                  <button onClick={() => void choose(c)}>{c.text}</button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {!noTalk && !busy && !showOptions && offers.length > 0 && (
             <ul className="offers" aria-label="Ways to answer">
               {offers.map((o) => (
                 <li key={o}>
@@ -2108,7 +2163,7 @@ export default function Player({ book }: { book: Book }) {
               ))}
             </ul>
           )}
-          {showOptions && (
+          {!noTalk && showOptions && (
             <ul className="options">
               {ideas.map((o) => (
                 <li key={o.intent ?? o.text}>
@@ -2118,7 +2173,7 @@ export default function Player({ book }: { book: Book }) {
             </ul>
           )}
           {timeoutExit && <TimeBar key={`${scene.id}:${history.length}`} ms={timeoutExit.within} />}
-          <form
+          {!noTalk && <form
             className="say"
             onSubmit={(e) => {
               e.preventDefault();
@@ -2142,7 +2197,7 @@ export default function Player({ book }: { book: Book }) {
                 {showOptions ? "Hide" : "Ideas"}
               </button>
             )}
-          </form>
+          </form>}
         </section>
       )}
 
@@ -2294,7 +2349,11 @@ export default function Player({ book }: { book: Book }) {
                 <Link href="/" className="menu-link">‹ Back to the Library</Link>
                 {savedBook && savedBook.all > 0 && (
                   <p className="menu-where">
-                    {savedBook.done >= savedBook.all ? "The whole book is saved on this phone." : `Saving the book on this phone… ${Math.round((savedBook.done / savedBook.all) * 100)}%. It will play without internet once done.`}
+                    {savedBook.done < savedBook.all
+                      ? `Saving the book on this phone… ${Math.round((savedBook.done / savedBook.all) * 100)}%. It will play without internet once done.`
+                      : savedBook.missing
+                        ? `${savedBook.missing} pieces of this book are not on this phone yet. Open it once more with internet to finish saving.`
+                        : "The whole book is saved on this phone. It plays without internet, even on a plane."}
                   </p>
                 )}
                 {book.feathers && Object.keys(book.feathers).length > 0 && (

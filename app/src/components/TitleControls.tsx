@@ -9,7 +9,7 @@ import { uiAudio } from "@/lib/uiSound";
 // library: it starts the Library theme, goes full screen and locks landscape, all in one gesture.
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
 const THEME = "sandman/audio/music/library.mp3";
-const THEME_URL = `${CLIP_BASE}/${THEME}${(VERSIONS as Record<string, string>)[THEME] ? `?v=${(VERSIONS as Record<string, string>)[THEME]}` : ""}`;
+export const THEME_URL = `${CLIP_BASE}/${THEME}${(VERSIONS as Record<string, string>)[THEME] ? `?v=${(VERSIONS as Record<string, string>)[THEME]}` : ""}`;
 const MUSIC_VOLUME = 0.38; // the same bed level as in the story
 const read = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(`lod.${k}`, v); } catch { /* private mode */ } };

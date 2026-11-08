@@ -32,6 +32,7 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
   // Endings found add up over every playthrough: the saved reading carries them across "play again".
   const found = [...new Set([...(saved?.found ?? []), ...endings.filter((s) => visited.has(s.id)).map((s) => s.id)])];
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0); // asked again when the connection comes back (played on a plane, 2026-11-09)
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -44,7 +45,13 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
     return () => { live = false; };
     // Written once per ending and set of choices.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, attempt]);
+  useEffect(() => {
+    if (!failed || reading) return;
+    const again = () => { setFailed(false); setAttempt((n) => n + 1); };
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [failed, reading]);
 
   const rel = Object.entries(profile.relations ?? {}).filter(([who]) => getCharacter(book.id, who));
   const nameOf = (who: string) => getCharacter(book.id, who)?.name ?? who;
@@ -64,7 +71,10 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
           <p className="reading-tagline">{reading.tagline}</p>
         </>
       ) : (
-        <h2 className="reading-wait">{failed ? "The End" : "Lucienne is writing your page…"}</h2>
+        <>
+          <h2 className="reading-wait">{failed ? "The End" : "Lucienne is writing your page…"}</h2>
+          {failed && <p className="reading-tagline">Lucienne will write your page when the connection comes back.</p>}
+        </>
       )}
 
       <div className="reading-grid">

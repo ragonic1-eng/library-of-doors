@@ -18,7 +18,8 @@ export default function Door({ href, title }: { href: string; title: string }) {
     uiSound("door");
     router.prefetch(href);
     document.querySelector(".doors")?.classList.add("opening");
-    setTimeout(() => router.push(href), OPEN_MS);
+    // With no connection the page opens from the phone's saved copy (public/sw.js), which needs a full page load.
+    setTimeout(() => (navigator.onLine ? router.push(href) : window.location.assign(href)), OPEN_MS);
   };
   return (
     <a href={href} className={`door open ${opening ? "chosen" : ""}`} onClick={open}>

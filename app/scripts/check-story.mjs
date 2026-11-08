@@ -255,6 +255,13 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
         seen.set(k, o);
       }
       if (!cv.opening) warn(`${at}: conversation has no opening line`);
+      // With no connection the talk offers its choices as buttons (played on a plane, 2026-11-09), so one must always be
+      // open: a choice with no requirement, or a pair that splits on one flag (one needs it, the other needs it unset).
+      const reqs = (sc.choices ?? []).map((c) => c.requires);
+      const only = (r, k) => r && Object.keys(r).length === 1 && r[k]?.length === 1 ? r[k][0] : null;
+      const open = reqs.some((r) => !r || !Object.keys(r).length)
+        || reqs.some((r) => only(r, "flags") && reqs.some((q) => only(q, "notFlags") === only(r, "flags")));
+      if (!open) err(`${at}: every choice has a requirement, so a talk played offline can leave no button; give one choice no requirement`);
     } else {
       const offered = (sc.choices ?? []).map((c) => norm(c.text));
       if (new Set(offered).size !== offered.length) err(`${at}: two choices have the same text`);
