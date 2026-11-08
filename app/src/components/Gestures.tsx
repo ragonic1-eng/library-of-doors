@@ -271,7 +271,7 @@ export function FindPad({ prompt, spot, done: won, onMiss, onDone }: { prompt: s
 }
 
 /** The sigils, drawn in one stroke on a unit square, in the order her finger should follow. */
-function sigil(shape: "circle" | "star" | "triangle" | "spiral"): [number, number][] {
+function sigil(shape: "circle" | "star" | "triangle" | "spiral" | "door"): [number, number][] {
   const pts: [number, number][] = [];
   if (shape === "circle") for (let i = 0; i <= 64; i++) { const a = -Math.PI / 2 + (i / 64) * 2 * Math.PI; pts.push([0.5 + 0.4 * Math.cos(a), 0.5 + 0.4 * Math.sin(a)]); }
   if (shape === "spiral") for (let i = 0; i <= 90; i++) { const t = i / 90, a = -Math.PI / 2 + t * 4 * Math.PI, r = 0.06 + 0.36 * t; pts.push([0.5 + r * Math.cos(a), 0.5 + r * Math.sin(a)]); }
@@ -281,12 +281,17 @@ function sigil(shape: "circle" | "star" | "triangle" | "spiral"): [number, numbe
     for (let i = 0; i < n; i++) { const [x0, y0] = corner(i), [x1, y1] = corner(i + 1); for (let j = 0; j < 16; j++) pts.push([x0 + ((x1 - x0) * j) / 16, y0 + ((y1 - y0) * j) / 16]); }
     pts.push(corner(0));
   }
+  if (shape === "door") { // Door's way through a wall: up one side, over the arch, down the other
+    for (let i = 0; i <= 20; i++) pts.push([0.3, 0.9 - (0.45 * i) / 20]);
+    for (let i = 1; i <= 32; i++) { const a = Math.PI + (i / 32) * Math.PI; pts.push([0.5 + 0.2 * Math.cos(a), 0.45 + 0.2 * Math.sin(a)]); }
+    for (let i = 1; i <= 20; i++) pts.push([0.7, 0.45 + (0.45 * i) / 20]);
+  }
   return pts;
 }
 
 /** Trace a sigil: one stroke over its faint guide. It holds when she covers nearly all of it without wandering far;
  *  otherwise the line breaks and she draws it again. */
-export function TracePad({ prompt, shape, done, onBreak, onDone }: { prompt: string; shape: "circle" | "star" | "triangle" | "spiral"; done?: string; onBreak?: () => void; onDone: () => void }) {
+export function TracePad({ prompt, shape, done, onBreak, onDone }: { prompt: string; shape: "circle" | "star" | "triangle" | "spiral" | "door"; done?: string; onBreak?: () => void; onDone: () => void }) {
   const [guide] = useState(() => sigil(shape));
   const pad = useRef<SVGSVGElement>(null);
   const [stroke, setStroke] = useState<[number, number][]>([]);

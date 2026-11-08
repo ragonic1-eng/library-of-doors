@@ -103,7 +103,7 @@ for (const dir of readdirSync(BOOKS)) {
         if (!sp || !(sp.x > 0 && sp.x < 1 && sp.y > 0 && sp.y < 1 && sp.r >= 0.02 && sp.r <= 0.3)) err(`${book.id} ${sid}: a find needs "spot" {x, y inside 0..1, r 0.02 to 0.3}`);
         if (!b.still) err(`${book.id} ${sid}: a find must be on a beat with its own "still" (the spot is in that picture)`);
       }
-      if (g?.kind === "trace" && !["circle", "star", "triangle", "spiral"].includes(g.shape)) err(`${book.id} ${sid}: a trace needs "shape": circle, star, triangle or spiral`);
+      if (g?.kind === "trace" && !["circle", "star", "triangle", "spiral", "door"].includes(g.shape)) err(`${book.id} ${sid}: a trace needs "shape": circle, star, triangle, spiral or door`);
       if (g?.kind === "duel") {
         if (!g.by) err(`${book.id} ${sid}: a duel needs "by", who she faces`);
         if (!(g.rounds?.length >= 2)) err(`${book.id} ${sid}: a duel needs 2 or more rounds`);
@@ -143,17 +143,36 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
     if (!(sc.choices ?? []).some((c) => c.id === to.exit)) err(`${book.id} ${sid}: conversation.timeout.exit "${to.exit}" is not one of its choices`);
   }
   // A game in every chapter (owner, 2026-11-07: "I still don't see a lot of interactive games in between story"): each
-  // Sandman chapter has at least one moment done with her hand (a gesture, a hold choice) or a talk against the clock.
-  if (book.id === "sandman") {
+  // chapter of every book has at least one moment done with her hand (a gesture, a hold choice) or a talk against the
+  // clock (Neverwhere too, owner 2026-11-08: "do the same for Neverwhere").
+  // The game must play whatever she chose before (2026-11-08: Neverwhere's Hob find was only for players whose Sandman
+  // Aurie befriended Hob): every road through the chapter meets one, on a beat with no condition, on both sides of one
+  // condition, after the choice she took, or in a scene further down that road.
+  {
+    const games = (bs) => bs.filter((b) => b.gesture);
+    const always = (bs) => games(bs).some((b) => !b.if?.length && !b.unless?.length || b.if?.length === 1 && games(bs).some((o) => o.unless?.length === 1 && o.unless[0] === b.if[0]));
+    const chapterOf = new Map(), starts = [];
     let chapter = null;
-    const played = new Map();
     for (const [sid, sc] of Object.entries(S)) {
-      if (sc.episodeTitle) { chapter = sc.episodeTitle; played.set(chapter, played.get(chapter) ?? []); }
-      if (!chapter) continue;
-      const hands = [...(sc.beats ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])].some((b) => b.gesture);
-      if (hands || sc.holdChoice || sc.conversation?.timeout) played.get(chapter).push(sid);
+      if (sc.episodeTitle) { chapter = sc.episodeTitle; starts.push(sid); }
+      chapterOf.set(sid, chapter);
     }
-    for (const [ch, sids] of played) if (!sids.length) err(`${book.id} ${ch}: no game in this chapter (a find, trace, duel, hold, swipe or tap, a hold choice, or a timed talk)`);
+    const road = (sid, ch, seen) => {
+      const sc = S[sid];
+      if (!sc || chapterOf.get(sid) !== ch || seen.has(sid)) return false; // left the chapter, or went round, with no game
+      if (sc.type === "end") return true; // a dead end sends her back to play it again
+      const next = new Set([...seen, sid]);
+      const skipped = (sc.branch ?? []).every((x) => road(x.next, ch, next)); // the scene may be passed over entirely
+      if (sc.holdChoice || sc.conversation?.timeout || always(sc.beats ?? [])) return skipped;
+      const exits = [...(sc.choices ?? []).filter((c) => !always(c.aftermath ?? [])).flatMap((c) => [c.next, ...(c.branch ?? []).map((x) => x.next)]), ...(sc.next ? [sc.next] : [])];
+      return skipped && (sc.choices?.length || sc.next ? exits.every((n) => road(n, ch, next)) : false);
+    };
+    for (const sid of starts) {
+      const ch = chapterOf.get(sid), mine = Object.keys(S).filter((k) => chapterOf.get(k) === ch);
+      if (road(sid, ch, new Set())) continue;
+      const any = mine.some((k) => S[k].holdChoice || S[k].conversation?.timeout || games([...(S[k].beats ?? []), ...(S[k].choices ?? []).flatMap((c) => c.aftermath ?? [])]).length);
+      err(any ? `${book.id} ${ch}: its game is missed on some roads through the chapter; give it one that always plays` : `${book.id} ${ch}: no game in this chapter (a find, trace, duel, hold, swipe or tap, a hold choice, or a timed talk)`);
+    }
   }
   for (const [id, card] of Object.entries(cards)) {
     if (!card || typeof card !== "object") continue;

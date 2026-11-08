@@ -64,7 +64,7 @@ export interface Gesture {
   // find: where the thing is in the picture on screen, in the picture's own terms (x, y from its top-left, 0..1 of its
   // width and height; r, how near a tap must land, as a share of its height). Untimed, it glows after a while as a hint.
   spot?: { x: number; y: number; r: number };
-  shape?: "circle" | "star" | "triangle" | "spiral"; // trace: the sigil she draws in one stroke over its faint guide
+  shape?: "circle" | "star" | "triangle" | "spiral" | "door"; // trace: the sigil she draws in one stroke over its faint guide
   // duel: a battle of wits against `by` (a character key): each round the foe says something and she picks the one
   // answer that beats it, before the line thins away (`within` here is each round's time, default 10 s). A wrong or late
   // answer goes to `fail` when there is one; otherwise the foe laughs and the duel starts again.

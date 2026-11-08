@@ -746,7 +746,13 @@
           "text": "A sleeping mind is a door, and you are the queen of dreams. Even from in here, you can reach a child's."
         },
         {
-          "text": "She can visit his dream. She cannot leave by it."
+          "text": "She can visit his dream. She cannot leave by it.",
+          "gesture": {
+            "kind": "trace",
+            "shape": "spiral",
+            "prompt": "Trace a way in, through the fog of his breath.",
+            "done": "His dream opens to her."
+          }
         }
       ],
       "conversation": {
@@ -1319,7 +1325,17 @@
           ]
         },
         {
-          "text": "Behind him, Paul, the man who loves him, pretends not to listen."
+          "text": "Behind him, Paul, the man who loves him, pretends not to listen.",
+          "still": "still-alex-talks",
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.74,
+              "y": 0.3,
+              "r": 0.12
+            },
+            "prompt": "Find Paul, waiting behind Alex."
+          }
         }
       ],
       "pov": "POV",
@@ -3026,6 +3042,13 @@
           "next": "2.6",
           "aftermath": [
             {
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Keep walking. Do not look back.",
+                "ms": 3000
+              }
+            },
+            {
               "text": "Aurie walks on. Behind her, Nada does not call out again.",
               "still": "hell-arena",
               "fx": "sparks",
@@ -3835,7 +3858,12 @@
         },
         {
           "text": "Bette the waitress dreams she is writing stories, and every one of them has a happy ending.",
-          "still": "still-bette-dream"
+          "still": "still-bette-dream",
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Dee must not find Bette. Fold her good dream around her, and hold it close.",
+            "ms": 3500
+          }
         },
         {
           "text": "Aurie folds Bette's dream around her like a blanket, and hides Bette inside it, where Dee cannot find her.",
@@ -4742,6 +4770,13 @@
           },
           "next": "4.2",
           "aftermath": [
+            {
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Hold out your hand for the key, and nothing else.",
+                "ms": 3000
+              }
+            },
             {
               "text": "Lucifer takes the knife to his own wings. He does not ask twice.",
               "clip": "4.1-knife"
@@ -8915,7 +8950,12 @@
             "MATTHEW_RAVEN"
           ],
           "still": "library-hub",
-          "ambience": "dreaming"
+          "ambience": "dreaming",
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Listen for the child's dream.",
+            "ms": 3500
+          }
         },
         {
           "text": "In a cold house by the sea, Loki holds the boy above a strange silver fire, to burn away everything mortal in him.",
@@ -9062,7 +9102,12 @@
           "text": "Behind her, every light in the flat is on. She has not turned one off since that night."
         },
         {
-          "text": "The knife does not shake. Her voice does."
+          "text": "The knife does not shake. Her voice does.",
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Stay still. Let her see you.",
+            "ms": 3500
+          }
         }
       ],
       "conversation": {

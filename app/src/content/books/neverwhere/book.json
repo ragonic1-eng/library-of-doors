@@ -362,7 +362,13 @@
           "text": "She will not remember being anything else until the story ends.",
           "unless": [
             "sandman:last=end-C|end-A|end-B|end-R"
-          ]
+          ],
+          "gesture": {
+            "kind": "trace",
+            "shape": "star",
+            "prompt": "Trace the Dreaming's sigil on the door, so it knows her.",
+            "done": "The door knows its queen."
+          }
         },
         {
           "text": "She does not have to become anyone. She already is Aurie Mayhew.",
@@ -380,7 +386,13 @@
             "sandman:last=end-C|end-A|end-B|end-R"
           ],
           "still": "nw-0.1-newdoor",
-          "cast": []
+          "cast": [],
+          "gesture": {
+            "kind": "trace",
+            "shape": "star",
+            "prompt": "Trace the Dreaming's sigil on the door, so it knows her.",
+            "done": "The door knows its queen."
+          }
         },
         {
           "text": "Lucienne’s raven, Matthew, has flown in ahead of her.",
@@ -707,7 +719,13 @@
           "clip": "nw-1.1-wall-v",
           "cast": [
             "door"
-          ]
+          ],
+          "gesture": {
+            "kind": "trace",
+            "shape": "door",
+            "prompt": "She needs a way out. Draw her a door in the wall.",
+            "done": "The wall opens."
+          }
         }
       ],
       "next": "1.2",
@@ -1223,6 +1241,22 @@
               ]
             },
             {
+              "still": "nw-2.2-machine",
+              "cast": [
+                "aurie",
+                "door"
+              ],
+              "gesture": {
+                "kind": "find",
+                "spot": {
+                  "x": 0.635,
+                  "y": 0.5,
+                  "r": 0.12
+                },
+                "prompt": "The bathroom was empty. So where is the girl?"
+              }
+            },
+            {
               "text": "The girl is in the kitchen, making tea. I'm Door, she says.",
               "still": "nw-2.2-tea",
               "cast": [
@@ -1318,6 +1352,22 @@
               "cast": [
                 "aurie"
               ]
+            },
+            {
+              "still": "nw-2.2-machine",
+              "cast": [
+                "aurie",
+                "door"
+              ],
+              "gesture": {
+                "kind": "find",
+                "spot": {
+                  "x": 0.635,
+                  "y": 0.5,
+                  "r": 0.12
+                },
+                "prompt": "The bathroom was empty. So where is the girl?"
+              }
             },
             {
               "text": "The girl is in the kitchen, making tea. I'm Door, she says.",
@@ -1423,6 +1473,22 @@
               "cast": [
                 "aurie"
               ]
+            },
+            {
+              "still": "nw-2.2-machine",
+              "cast": [
+                "aurie",
+                "door"
+              ],
+              "gesture": {
+                "kind": "find",
+                "spot": {
+                  "x": 0.635,
+                  "y": 0.5,
+                  "r": 0.12
+                },
+                "prompt": "The bathroom was empty. So where is the girl?"
+              }
             },
             {
               "text": "The girl is simply there in the kitchen, making tea.",
@@ -1609,7 +1675,12 @@
           "still": "nw-3.1-alley",
           "cast": [
             "aurie"
-          ]
+          ],
+          "gesture": {
+            "kind": "trace",
+            "shape": "circle",
+            "prompt": "Turn three times, widdershins, the wrong way round. Trace the circle."
+          }
         },
         {
           "text": "She turns three times widdershins, feeling foolish.",
@@ -1993,7 +2064,16 @@
           "still": "nw-4.1-platform",
           "cast": [
             "aurie"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.5,
+              "y": 0.45,
+              "r": 0.1
+            },
+            "prompt": "Nobody makes room for her. Find Aurie in the crowd."
+          }
         },
         {
           "text": "Her coat sleeve catches in the closing doors.",
@@ -2666,6 +2746,44 @@
         },
         {
           "text": "An Upworlder, in the rat-speakers' hall. Nobody comes here uninvited."
+        },
+        {
+          "gesture": {
+            "kind": "duel",
+            "within": 12000,
+            "by": "The Rat-speaker",
+            "prompt": "Glass at her throat. Do not show fear.",
+            "done": "The glass stays at her throat. But the Rat-speaker is listening.",
+            "rounds": [
+              {
+                "line": "What does an Upworlder want in the rat-speakers' hall?",
+                "options": [
+                  "Nothing. I took a wrong turning.",
+                  "I'm looking for a girl called Door.",
+                  "Whatever's cooking. I'm starving."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "And why would the rats help you find anyone?",
+                "options": [
+                  "Because I'll ask them politely.",
+                  "Because I'll pay them.",
+                  "Because they owe me."
+                ],
+                "answer": 0
+              },
+              {
+                "line": "Upworlders don't walk out of this hall.",
+                "options": [
+                  "Please. I just want to go home.",
+                  "Then I'll be the first.",
+                  "Then let me go now."
+                ],
+                "answer": 1
+              }
+            ]
+          }
         },
         {
           "text": "A thin girl tips out her bag onto the floor.",
@@ -3778,7 +3896,16 @@
           "cast": [
             "aurie",
             "lamia"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.71,
+              "y": 0.55,
+              "r": 0.1
+            },
+            "prompt": "Five sisters sweep past. One is not dressed like the others. Find her."
+          }
         },
         {
           "text": "Dark green, chocolate, royal blue, blood."
@@ -4411,7 +4538,16 @@
           "cast": [
             "aurie",
             "door"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.61,
+              "y": 0.35,
+              "r": 0.12
+            },
+            "prompt": "Someone has come back. Find them."
+          }
         },
         {
           "text": "Door stands over her.",
@@ -5255,7 +5391,16 @@
         {
           "text": "Umbrellas, dentures, a wooden leg, four garden gnomes.",
           "still": "nw-9.5-shelf",
-          "cast": []
+          "cast": [],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.86,
+              "y": 0.55,
+              "r": 0.1
+            },
+            "prompt": "Four garden gnomes, somewhere in all this. Find one."
+          }
         },
         {
           "text": "Portico asked me about change, the earl mumbles. Things getting better.",
@@ -6646,7 +6791,16 @@
           "cast": [
             "aurie",
             "door"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.565,
+              "y": 0.63,
+              "r": 0.06
+            },
+            "prompt": "The angel gave Door a black statuette, to bring her safely back. Find it."
+          }
         },
         {
           "text": "Door turns the black statuette over. My father had one of these."
@@ -6991,6 +7145,44 @@
             "serpentine",
             "aurie"
           ]
+        },
+        {
+          "gesture": {
+            "kind": "duel",
+            "within": 12000,
+            "by": "serpentine",
+            "prompt": "Serpentine is testing her. Answer back, and don't flinch.",
+            "done": "Serpentine's mouth twitches. It might be a smile.",
+            "rounds": [
+              {
+                "line": "Does your hero always sleep in other people's stables?",
+                "options": [
+                  "Sorry. I'll go.",
+                  "Only when someone carries me there.",
+                  "I don't usually drink."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "And what is Portico's daughter doing with a stray from Above?",
+                "options": [
+                  "I'm her bodyguard.",
+                  "I'm just passing through.",
+                  "Ask her. She's the one keeping me."
+                ],
+                "answer": 2
+              },
+              {
+                "line": "London Below eats Upworlders, child.",
+                "options": [
+                  "It's been trying for days. I'm still here.",
+                  "Then I'd better go home.",
+                  "Please don't let it."
+                ],
+                "answer": 0
+              }
+            ]
+          }
         },
         {
           "text": "She's not my hero, says Door. I'm afraid she is.",
@@ -8075,7 +8267,17 @@
         {
           "text": "On the wall, still wet: a fresh, unflattering painting of the three of them.",
           "still": "nw-15.1-painting",
-          "cast": []
+          "cast": [],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.61,
+              "y": 0.46,
+              "r": 0.1
+            },
+            "prompt": "Unflattering, but recognisable. Which one is Aurie?",
+            "done": "The boy has caught her exactly."
+          }
         },
         {
           "text": "And still no sign of the marquis.",
@@ -8634,7 +8836,12 @@
         {
           "text": "A spiral road winds down round a bottomless well. Tiny fires burn far below.",
           "still": "nw-16.1-spiral",
-          "cast": []
+          "cast": [],
+          "gesture": {
+            "kind": "trace",
+            "shape": "spiral",
+            "prompt": "Trace the road, round and down the well."
+          }
         },
         {
           "text": "Twenty feet of plank lead to the road."
@@ -9296,6 +9503,44 @@
           ]
         },
         {
+          "gesture": {
+            "kind": "duel",
+            "within": 12000,
+            "by": "hunter",
+            "prompt": "Keep Hunter talking. The marquis cannot be far behind.",
+            "done": "Hunter is still talking. She does not hear the footsteps behind her.",
+            "rounds": [
+              {
+                "line": "Go home, Upworlder. This was never your hunt.",
+                "options": [
+                  "Fine. Go.",
+                  "Then why did you keep saving my life?",
+                  "I hope it kills you."
+                ],
+                "answer": 1
+              },
+              {
+                "line": "The Beast of London. The last great hunt. Nothing else matters.",
+                "options": [
+                  "It's in my dreams every night. It's bigger than you think.",
+                  "Good luck with that.",
+                  "Then go. Leave us alone."
+                ],
+                "answer": 0
+              },
+              {
+                "line": "Everyone knows what I am. A hunter.",
+                "options": [
+                  "A traitor. Yes.",
+                  "She trusted you anyway.",
+                  "Then you won't mind if she forgets you."
+                ],
+                "answer": 1
+              }
+            ]
+          }
+        },
+        {
           "text": "A crossbow at her back: the marquis, barefoot, implacable.",
           "still": "nw-17.3-crossbow",
           "cast": [
@@ -9871,7 +10116,16 @@
             "door",
             "croup",
             "vandemar"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.565,
+              "y": 0.49,
+              "r": 0.09
+            },
+            "prompt": "Croup knows the door by its glass. Find the mirror."
+          }
         },
         {
           "text": "Croup touches the glass, and clears his throat.",
@@ -10625,7 +10879,16 @@
         {
           "text": "A dark, silent hall. One candle still burns.",
           "still": "nw-20.2-hall",
-          "cast": []
+          "cast": [],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.545,
+              "y": 0.72,
+              "r": 0.06
+            },
+            "prompt": "In all that dark, one light. Find it."
+          }
         },
         {
           "text": "Door sits beside it, one wrist still chained to a pillar.",
@@ -11332,7 +11595,16 @@
           "still": "nw-21.1-door",
           "cast": [
             "door"
-          ]
+          ],
+          "gesture": {
+            "kind": "find",
+            "spot": {
+              "x": 0.645,
+              "y": 0.52,
+              "r": 0.08
+            },
+            "prompt": "Door is pretending not to watch her. Find what she is hiding behind."
+          }
         },
         {
           "text": "You lied to an angel for her, Door says, not looking up.",

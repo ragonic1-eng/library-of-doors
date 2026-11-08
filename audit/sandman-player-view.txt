@@ -103,6 +103,7 @@
   Near dawn, he falls asleep against the glass. His breath fogs it.
   A sleeping mind is a door, and you are the queen of dreams. Even from in here, you can reach a child's.
   She can visit his dream. She cannot leave by it.
+  [she must trace "Trace a way in, through the fog of his breath."] -> on screen: "His dream opens to her."
   [TALK with Alex: she types anything she likes, or picks a suggestion]
     Alex opens: "You're the lady in the glass. Are you an angel? Father says you're a devil, but devils don't look sad."
   > the talk can end with: "(Give him a good dream.)"  -> next: The Unlocked Door
@@ -200,6 +201,7 @@
   His father is dead, the Order is gone, and he is tired of keeping his father's prisoner.   <not if you chose "(Give him a good dream.)" (The Boy on the Stairs)>
   Tonight he comes down again, as he has since he was eight. But tonight he has something to ask you.   <only if you chose "(Give him a good dream.)" (The Boy on the Stairs)>
   Behind him, Paul, the man who loves him, pretends not to listen.
+  [she must find "Find Paul, waiting behind Alex."]
   [TALK with Alex: she types anything she likes, or picks a suggestion]
     Alex opens: "If I let you go... will you hurt me? Tell me true."
   > the talk can end with: "Show him the boy his father hurt, so he knows I see him."  -> next: Escape (instead: The Keeper's Son, only if you chose "(Give him a good dream.)" (The Boy on the Stairs); not if you chose "Show him his own death." (Alex Burgess))
@@ -405,6 +407,7 @@
   [TALK with Nada: she types anything she likes, or picks a suggestion]
     Nada opens: "You came. After ten thousand years, you came. Have you forgiven me? Will you let me go?"
   > the talk can end with: "Walk on. Not yet."  -> next: Lucifer
+      [she must hold "Keep walking. Do not look back."]
       Aurie walks on. Behind her, Nada does not call out again.
   > the talk can end with: "I will come back for you. I swear it."  -> next: Lucifer
       [she must hold "Press your hand to the ice."]
@@ -532,6 +535,7 @@
   Aurie does not come in through the door. She comes in through the dreams.
   The trucker dreams of an empty road. The cook dreams of his mother's kitchen. They are already half lost to the ruby.
   Bette the waitress dreams she is writing stories, and every one of them has a happy ending.
+  [she must hold "Dee must not find Bette. Fold her good dream around her, and hold it close."]
   Aurie folds Bette's dream around her like a blanket, and hides Bette inside it, where Dee cannot find her.
   Bette is the only one still dreaming of something good. The others Aurie will mend, once the ruby is hers.
   And she steps inside the ruby itself, where he cannot see her coming.
@@ -676,6 +680,7 @@
   [TALK with Lucifer: she types anything she likes, or picks a suggestion]
     Lucifer opens: "So. Will you take the key, and do me one last kindness?"
   > the talk can end with: "Give me the key. I will not cut you."  -> next: The Suitors
+      [she must hold "Hold out your hand for the key, and nothing else."]
       Lucifer takes the knife to his own wings. He does not ask twice.
       He waves the favour away. Watching her refuse, he says, was payment enough.   <only if you chose "Let me pass, and I will owe you a favour." (Lucifer's Threat)>
       He walks out into the waking world, a free man, and leaves her holding the key to Hell.
@@ -1342,6 +1347,7 @@
 === Chapter 26 · The Search :: The Search
   A raven flies over a thousand sleeping streets, listening to every dream.   <only if you chose "Stay, Matthew. Be my raven." (The Raven)>
   Lucienne walks a thousand sleeping minds, lantern raised, listening.   <not if you chose "Stay, Matthew. Be my raven." (The Raven)>
+  [she must hold "Listen for the child's dream."]
   In a cold house by the sea, Loki holds the boy above a strange silver fire, to burn away everything mortal in him.
   A child of the Dreaming made a god would be a weapon against its queen, and Loki would own him.
   The fire would make him a god, and empty him of everything that is Lyta's.
@@ -1366,6 +1372,7 @@
   Lyta has not slept since she found the crib. She is holding a kitchen knife, and she knows exactly who is standing on her step.
   Behind her, every light in the flat is on. She has not turned one off since that night.
   The knife does not shake. Her voice does.
+  [she must hold "Stay still. Let her see you."]
   [TALK with Lyta: she types anything she likes, or picks a suggestion]
     Lyta opens: "You. You have the nerve to come here. You took my son. You burned him."
   > the talk can end with: "Then come with me. We'll find him together."   <only if her mercy is at least 5>  -> next: Together
