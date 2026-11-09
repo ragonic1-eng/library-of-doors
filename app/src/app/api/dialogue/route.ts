@@ -27,6 +27,8 @@ interface Body {
 // A dialogue turn may wait on the model and then on its voice; never longer than a phone player waits (45 s).
 export const maxDuration = 60;
 const BUDGET_MS = 38_000;
+// Claude Haiku 5.5 begins its reply in 2.9 s (median), 5.6 s for 9 in 10 (tools/bench_dialogue.mjs, 88 turns).
+const HEDGE_MS = 6_000;
 
 const MOODS = ["neutral", "warm", "wary", "hostile", "amused", "afraid", "grieving"];
 
@@ -205,32 +207,44 @@ export async function POST(req: Request) {
         return { speaker: p.speaker, audio: audio ? audio.toString("base64") : null };
       }));
     };
-    const call = (model: string) => gatewayStream("/chat/completions", {
+    const call = (model: string, onText: (soFar: string) => void) => gatewayStream("/chat/completions", {
       model,
       messages,
       ...temperatureFor(model, 0.9),
       max_tokens: 1200,
       response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: replySchema } },
-    }, 15_000, watch);
+    }, 15_000, onText);
     // If the main model's upstream channel fails or stalls, answer from a fallback rather than break the scene.
-    let content: string | undefined;
-    let lastErr: unknown;
+    // The main model gets a head start: if it has not begun its reply within HEDGE_MS, the next model starts too, and
+    // whichever begins first answers (owner, 2026-11-09: replies stay quick when a gateway channel hangs). The one
+    // left behind finishes in the background only to report its health; it is never shown.
     // A pre-written reply gets one try on the model a live reply would use now; if it fails, the tap simply asks live.
     const order = modelOrder(models.dialogue, models.dialogueFallbacks);
-    for (const model of body.prefetch ? order.slice(0, 1) : order) {
-      if (Date.now() - T0 > BUDGET_MS - 15_000) break; // no time left for another model inside her wait
-      try {
-        content = await call(model);
-        reportModel(model, true);
-        break;
-      } catch (e) {
-        lastErr = e;
-        // Three pre-writes at once may be refused as a burst; that must never bench the model for her live replies.
-        if (!body.prefetch) reportModel(model, false, e);
-        console.error(`dialogue: ${model} failed:`, (e as Error).message.slice(0, 160));
-      }
-    }
-    if (content === undefined) throw lastErr;
+    const list = body.prefetch ? order.slice(0, 1) : order;
+    const running: Promise<unknown>[] = [];
+    const content = await new Promise<string>((resolve, reject) => {
+      let leader: string | null = null, live = 0, next = 0, done = false, lastErr: unknown;
+      const start = () => {
+        if (done) return;
+        if (next >= list.length || Date.now() - T0 > BUDGET_MS - 15_000) { if (!live) reject(lastErr ?? new Error("no dialogue model left")); return; }
+        const model = list[next++];
+        live++;
+        const hedge = next < list.length ? setTimeout(() => { if (!leader) start(); }, HEDGE_MS) : undefined;
+        running.push(call(model, (t) => { leader ??= model; if (leader === model && !done) watch(t); }).then(
+          (text) => { live--; clearTimeout(hedge); reportModel(model, true); if (!done) { done = true; resolve(text); } },
+          (e) => {
+            live--; clearTimeout(hedge); lastErr = e;
+            // Three pre-writes at once may be refused as a burst; that must never bench the model for her live replies.
+            if (!body.prefetch) reportModel(model, false, e);
+            console.error(`dialogue: ${model} failed:`, (e as Error).message.slice(0, 160));
+            if (leader === model) leader = null;
+            if (!live) start();
+          },
+        ));
+      };
+      start();
+    });
+    after(() => Promise.allSettled(running));
     marks.push(`reply@${Date.now() - T0}`);
     const parsed: DialogueReply = safeParse(content);
     // Stage directions in *asterisks* are not spoken: they move to the narration line.
