@@ -247,6 +247,16 @@ function describeFailure(kind: "offline" | "server" | "timeout"): string {
   return "The storyteller could not answer just now (server error). Tap Retry.";
 }
 
+/** Can the game's server actually be reached? Plane wifi can say "connected" and carry nothing (owner, 2026-11-09). */
+async function reachable(ms = 4000): Promise<boolean> {
+  try {
+    const res = await fetch(`/api/version?ping=${Date.now()}`, { cache: "no-store", signal: AbortSignal.timeout(ms) });
+    return res.ok && typeof ((await res.json()) as { id?: unknown }).id === "string";
+  } catch {
+    return false;
+  }
+}
+
 export default function Player({ book }: { book: Book }) {
   const vp = useViewport();
   const fs = useFullscreen();
@@ -950,12 +960,18 @@ export default function Player({ book }: { book: Book }) {
       const p = profileRef.current;
       if (!p) return { error: "server" };
       if (typeof navigator !== "undefined" && !navigator.onLine) return { error: "offline" };
+      // A slow reply gets the line checked after 10 s: a dead line gives up then, not after the full 45 s.
+      const ctl = new AbortController();
+      let cut: "timeout" | "offline" | null = null;
+      let heard = false;
+      setTimeout(() => { cut ??= "timeout"; ctl.abort(); }, 45_000);
+      if (mode === "talk" && !prefetch) setTimeout(() => void reachable().then((ok) => { if (!ok && !heard) { cut ??= "offline"; ctl.abort(); } }), 10_000);
       try {
         const res = await fetch("/api/dialogue", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p, ...(prefetch ? { prefetch: true } : mode === "talk" && canStream() ? { stream: true } : {}) }),
-          signal: AbortSignal.timeout(45_000),
+          signal: ctl.signal,
         });
         if (!res.ok || !res.body) return { error: "server" };
         // The reply is one JSON line; when its voice is still being made, a second line brings it later.
@@ -972,6 +988,7 @@ export default function Player({ book }: { book: Book }) {
           }
         };
         const first = await nextLine();
+        heard = true;
         if (!first) return { error: "server" };
         const reply = JSON.parse(first) as DialogueReply;
         if (!reply.voicePending) return { reply };
@@ -996,7 +1013,7 @@ export default function Player({ book }: { book: Book }) {
         }).catch(() => null);
         return { reply, later };
       } catch (e) {
-        if ((e as Error).name === "TimeoutError") return { error: "timeout" };
+        if (cut) return { error: cut };
         return { error: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "server" };
       }
     },
@@ -1031,6 +1048,8 @@ export default function Player({ book }: { book: Book }) {
     if (sc.type === "end") return setPhase("end");
     if (sc.conversation) {
       setPhase("talk");
+      // Before she types, check the line really works; if not, the talk opens as the story's choices at once.
+      if (navigator.onLine) void reachable().then((ok) => { if (!ok && token === runRef.current) setTalkFailed(true); });
       if (pref("tipSeen", "") !== "1") {
         setPref("tipSeen", "1");
         setTip(true); // first conversation: the hint lives in the input and on the Ideas button, never over the talk
