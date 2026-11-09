@@ -773,6 +773,9 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .gate-code summary { cursor: pointer; }
 .gate-code form { margin-top: 0.5rem; }
 .gate-note { color: var(--accent); margin: 0.4rem 0 0; }
+/* Offline: said plainly on the start page and in a talk that the characters cannot reply freely (owner, 2026-11-09). */
+.gate-offline { max-width: 34rem; text-align: center; font-size: 0.9rem; line-height: 1.45; }
+.transcript .offline-talk strong { font-style: normal; color: var(--accent); letter-spacing: 0.04em; }
 
 /* Ambient motion over the picture */
 .fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; } /* over the picture and the talking loop */

@@ -254,8 +254,9 @@ export default function Player({ book }: { book: Book }) {
   // The loading page before the story starts: the whole chapter ahead of her, counted by kind, and whether it is slow.
   const [loading, setLoading] = useState<{ done: Tally; all: Tally; slow: boolean; limit: boolean } | null>(null);
   const gateOpened = useRef(false);
-  const [savedBook, setSavedBook] = useState<{ done: number; all: number; missing?: number } | null>(null); // the whole book saved on the phone (missing: files that could not be saved yet)
+  const [savedBook, setSavedBook] = useState<{ done: number; all: number; missing?: number; mute?: number } | null>(null); // the whole book saved on the phone (missing: files not saved yet; mute: opening lines whose voice is not saved yet)
   const [talkFailed, setTalkFailed] = useState(false); // a reply could not be had (no connection): the talk offers the story's choices
+  const [picked, setPicked] = useState(false); // an offline answer was tapped: her line shows, then the story answers
   const savingBook = useRef(false);
   const chaptersFetched = useRef(new Set<string>()); // chapters already asked for ahead of time
   // A picture not on the phone yet: a soft ring while it arrives, never a black frame.
@@ -264,10 +265,10 @@ export default function Player({ book }: { book: Book }) {
   // Quiet notices about things that did not arrive (a voice, a picture): said once, softly, and the story carries on.
   const [note, setNote] = useState<string | null>(null);
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const softNote = (text: string) => {
+  const softNote = (text: string, ms = 5000) => {
     setNote(text);
     if (noteTimer.current) clearTimeout(noteTimer.current);
-    noteTimer.current = setTimeout(() => setNote(null), 5000);
+    noteTimer.current = setTimeout(() => setNote(null), ms);
   };
   // She may carry on with the phone upright (letterboxed) instead of turning it.
   const [upright, setUpright] = useState(false);
@@ -1158,6 +1159,7 @@ export default function Player({ book }: { book: Book }) {
     setShowOptions(false);
     setInner(null);
     setTalkFailed(false);
+    setPicked(false);
     setNetError(null); // a reply that could not be had belongs to the talk she has just left
     retryRef.current = null;
     setPhase("film");
@@ -1255,6 +1257,20 @@ export default function Player({ book }: { book: Book }) {
       await sleep(700);
       if (token === runRef.current) void choose(c);
     }
+  }
+
+  /** Offline, her tapped answer is still heard: it shows as her line in the talk, a beat passes with the character
+   *  listening, then the story answers with what the book wrote for that road (owner, 2026-11-09: keep it reactive). */
+  function answerOffline(c: Choice) {
+    if (busy || picked) return;
+    setPicked(true);
+    setInner(null);
+    stopAllVoices();
+    feel("tap");
+    setHistory((h) => [...h, { role: "player", text: c.text }]);
+    logLine(profileRef.current?.name ?? "Aurie", c.text);
+    const token = runRef.current;
+    setTimeout(() => { if (token === runRef.current) void choose(c); }, 1400);
   }
 
   /** Her line (typed, or a tapped idea; a tapped exit carries its id as intent) goes to the character. */
@@ -1500,9 +1516,12 @@ export default function Player({ book }: { book: Book }) {
   useEffect(() => {
     const read = () => setOffline(!navigator.onLine);
     read();
-    window.addEventListener("online", read);
-    window.addEventListener("offline", read);
-    return () => { window.removeEventListener("online", read); window.removeEventListener("offline", read); };
+    // Said as it happens, so she knows why the talks change (owner, 2026-11-09: tell her offline is not AI-driven).
+    const lost = () => { read(); softNote("Offline. The story carries on from this phone, but the characters cannot answer in their own words: conversations become choices until you are back online.", 12_000); };
+    const back = () => { read(); setTalkFailed(false); softNote("Back online. The characters answer in their own words again."); };
+    window.addEventListener("online", back);
+    window.addEventListener("offline", lost);
+    return () => { window.removeEventListener("online", back); window.removeEventListener("offline", lost); };
   }, []);
 
   // The first tap starts the current scene; coming back to a saved story opens with "Previously...".
@@ -1834,7 +1853,7 @@ export default function Player({ book }: { book: Book }) {
             const b = await fetchVoice(v.text, v.character, v.speaker);
             return b instanceof Blob ? b : null;
           }, (d) => setSavedBook((s) => (s ? { done: s.all - lines.length + d, all: s.all } : s)));
-          setSavedBook((s) => (s ? { ...s, done: s.all, missing: lost + mute } : s));
+          setSavedBook((s) => (s ? { ...s, done: s.all, missing: lost, mute } : s));
           // Said once on this phone, the first time the whole book is really on it: she knows it is ready for a flight.
           if (lost + mute === 0 && pref(`offline.${book.id}`, "") !== "1") {
             setPref(`offline.${book.id}`, "1");
@@ -1925,6 +1944,12 @@ export default function Player({ book }: { book: Book }) {
             </form>
             {syncNote && <p className="gate-note">{syncNote}</p>}
           </details>
+          {offline && (
+            <p className="gate-note gate-offline">
+              You are offline. The book plays from this phone, but it is not the full experience: the characters cannot
+              answer in their own words without internet, so in conversations you choose {profile?.name ?? "Aurie"}&apos;s answer from the story&apos;s paths. Free talk comes back when you are online.
+            </p>
+          )}
           <div className="gate-hint">Sound on. Best with your phone sideways.</div>
         </div>
       </main>
@@ -2135,8 +2160,10 @@ export default function Player({ book }: { book: Book }) {
             )}
             {/* "Thinking" only while her line waits for its answer: once the answer is on screen (its voice may still
                 be coming, or the scene is about to move on) there is nothing left to think about (owner, 2026-11-06). */}
-            {noTalk && !busy && options.length > 0 && (
-              <p className="aside">No connection, so {speakerName} cannot answer freely. Choose what {profile.name} does.</p>
+            {noTalk && !busy && !picked && options.length > 0 && (
+              <p className="aside offline-talk">
+                <strong>Offline.</strong> Without internet, {speakerName} cannot reply freely, so this talk works differently: choose what {profile.name} does, and the story answers. Every choice still changes what happens.
+              </p>
             )}
             {busy && history[history.length - 1]?.role !== "character" && (
               <p className="typing" aria-live="polite">
@@ -2145,11 +2172,11 @@ export default function Player({ book }: { book: Book }) {
               </p>
             )}
           </div>
-          {noTalk && !busy && options.length > 0 && (
+          {noTalk && !busy && !picked && options.length > 0 && (
             <ul className="options">
               {options.map((c) => (
                 <li key={c.id}>
-                  <button onClick={() => void choose(c)}>{c.text}</button>
+                  <button onClick={() => answerOffline(c)}>{c.text}</button>
                 </li>
               ))}
             </ul>
@@ -2353,7 +2380,9 @@ export default function Player({ book }: { book: Book }) {
                       ? `Saving the book on this phone… ${Math.round((savedBook.done / savedBook.all) * 100)}%. It will play without internet once done.`
                       : savedBook.missing
                         ? `${savedBook.missing} pieces of this book are not on this phone yet. Open it once more with internet to finish saving.`
-                        : "The whole book is saved on this phone. It plays without internet, even on a plane."}
+                        : savedBook.mute
+                          ? `The book is saved on this phone. ${savedBook.mute} of the characters' first lines have no voice saved yet, so offline they show as words; open the book once more with internet to fetch them.`
+                          : "The whole book is saved on this phone. It plays without internet, even on a plane."}
                   </p>
                 )}
                 {book.feathers && Object.keys(book.feathers).length > 0 && (
