@@ -274,7 +274,7 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
   if (book.replyRules === 2) {
     const h = createHash("sha256");
     for (const f of ["src/app/api/imagine/route.ts", "src/app/api/dialogue/route.ts"]) h.update(readFileSync(join(APP, f)));
-    h.update(JSON.stringify(cards));
+    h.update(JSON.stringify(cards, (k, v) => (k === "look" ? undefined : v))); // how someone looks is for pictures, not replies
     h.update(JSON.stringify(Object.values(S).map((s) => [s.id, s.summary, s.imagine, s.conversation])));
     const now = h.digest("hex").slice(0, 16);
     const file = join(APP, "src", "content", "reply-check.json");

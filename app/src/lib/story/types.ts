@@ -216,6 +216,7 @@ export interface CharacterCard {
   secrets: string[]; // revealed only when earned
   redLines: string[]; // things they can never do or grant
   address: string; // how they address Aurie
+  look?: string; // how they look, in words, for a picture made while she plays (until an approved sheet is attached instead)
   ttsVoice?: string; // gateway voice id
   voiceDirection?: string; // how the voice actor should deliver this character's lines
   // Characters who are several people (the Three): replies label each part "MAIDEN: ...", and each label has
