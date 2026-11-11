@@ -91,6 +91,7 @@ const AMB_DUCK = 0.25; // ambience while someone speaks
 const LINES_VERSION = "2"; // raise when narration files are re-made under the same names
 const CURTAIN_MS = 700; // dip to black between scenes; the music starts to cross-fade with it
 const RECAP_MS = 7000; // the "Previously" card when she comes back
+const TITLE_HOLD_MS = 2600; // through a door: the book's title over its first frame, at least this long
 const HOLD_SKIP_MS = 900; // holding Skip this long skips the whole narrated stretch
 const LETTER_AFTER_MS = 2 * 86_400_000; // days away before a letter waits for her
 const OPTION_GUARD_MS = 400; // taps on freshly shown Ideas are ignored (no accidental double-tap choices)
@@ -243,6 +244,13 @@ async function leaveFullscreen() {
 }
 
 /** A friendly sentence for a failed request. */
+/** Calls `go` once, after the first paint: the page opened by itself because she came through a door. */
+function AutoBegin({ go }: { go: () => void }) {
+  const done = useRef(false);
+  useEffect(() => { if (!done.current) { done.current = true; go(); } }, [go]);
+  return null;
+}
+
 function describeFailure(kind: "offline" | "server" | "timeout"): string {
   if (kind === "offline") return "No internet connection. Check your signal, then tap Retry.";
   if (kind === "timeout") return "The reply is taking too long (the connection may be weak). Tap Retry.";
@@ -286,6 +294,18 @@ export default function Player({ book }: { book: Book }) {
   const [upright, setUpright] = useState(false);
   const [confirmBox, setConfirmBox] = useState<Confirm | null>(null);
   const [gateConfirm, setGateConfirm] = useState(false); // "Start from the beginning" on the start screen asks first
+  // She came through a door in the library on one continuous touch (Library.tsx): no second gate, the book opens
+  // itself, and its title lands over the first frame while the pages come in. The flag is read once and cleared.
+  const [entered, setEntered] = useState(false);
+  const enteredAt = useRef(0);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try {
+        if (sessionStorage.getItem("lod.enter") === book.id) { sessionStorage.removeItem("lod.enter"); enteredAt.current = Date.now(); setEntered(true); }
+      } catch { /* private mode */ }
+    }, 0);
+    return () => clearTimeout(t);
+  }, [book.id]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [sceneId, setSceneId] = useState(book.start);
   const [phase, setPhase] = useState<Phase>("film");
@@ -1919,6 +1939,9 @@ export default function Player({ book }: { book: Book }) {
     /** The story begins (once): when every page is in, or when she chooses to start on a slow connection. */
     const openGate = () => {
       if (gateOpened.current) return;
+      // Through a door, the title holds over the first frame for a moment even when every page is already here.
+      const hold = enteredAt.current ? TITLE_HOLD_MS - (Date.now() - enteredAt.current) : 0;
+      if (hold > 0) { setTimeout(openGate, hold); return; }
       gateOpened.current = true;
       setLoading(null);
       setStarted(true);
@@ -1932,6 +1955,7 @@ export default function Player({ book }: { book: Book }) {
     const chapterTitle = book.scenes[chapterOf(sceneId)]?.episodeTitle ?? scene.title;
     const firstPicture = (id: string) => { for (const b of book.scenes[id]?.beats ?? []) { if (b.still) return stillUrl(b.still); if (b.clip) return posterUrl(b.clip); } return null; };
     const art = firstPicture(resuming ? chapterOf(sceneId) : book.start) ?? firstPicture(book.start);
+    if (entered && !loading && !gateOpened.current) return <main className="stage"><AutoBegin go={() => begin()} />{art && <div className="gate art waiting"><img className="gate-art" src={art} alt="" /><div className="gate-title">{book.title}</div></div>}</main>;
     if (loading) {
       const sum = (t: Tally) => LOAD_KINDS.reduce((n, k) => n + t[k], 0);
       const pct = Math.round((sum(loading.done) / Math.max(sum(loading.all), 1)) * 100);
@@ -1968,8 +1992,6 @@ export default function Player({ book }: { book: Book }) {
           {art && <img className="gate-art" src={art} alt="" />}
           <Link href="/" className="gate-back">‹ The Library</Link>
           <div className="gate-title">{book.title}</div>
-          <div className="gate-sub">for Aurie</div>
-          <div className="dedication">Specially prepared and programmed for Charmaine Lim</div>
           {resuming && !gateConfirm && (
             <>
               <button className="gate-cta" onClick={() => begin()}>Continue</button>
@@ -2004,7 +2026,6 @@ export default function Player({ book }: { book: Book }) {
               answer in their own words without internet, so in conversations you choose {profile?.name ?? "Aurie"}&apos;s answer from the story&apos;s paths. Free talk comes back when you are online.
             </p>
           )}
-          <div className="gate-hint">Sound on. Best with your phone sideways.</div>
         </div>
       </main>
     );

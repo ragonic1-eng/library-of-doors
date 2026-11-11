@@ -80,22 +80,19 @@ export default function TitleControls() {
       setOpen(true);
       if (musicWanted()) startMusic();
     }
+    // The lantern on the table is her first touch (Library.tsx): it starts the music and the full screen here.
     // A door was chosen: let the theme fall away while the story page opens.
-    const leave = (e: Event) => { if ((e.target as Element | null)?.closest?.(".door.open")) stopMusic(700); };
-    document.addEventListener("click", leave, true);
+    const lantern = () => { setOpen(true); void enterImmersive(); if (musicWanted()) startMusic(); };
+    const leave = () => stopMusic(900);
+    document.addEventListener("lod:lantern", lantern);
+    document.addEventListener("lod:door", leave);
     return () => {
       document.removeEventListener("fullscreenchange", sync);
-      document.removeEventListener("click", leave, true);
+      document.removeEventListener("lod:lantern", lantern);
+      document.removeEventListener("lod:door", leave);
       stopMusic(300);
     };
   }, []);
-
-  const begin = () => {
-    if (open) return;
-    setOpen(true);
-    void enterImmersive();
-    if (music) startMusic();
-  };
 
   const toggleMusic = () => {
     const on = !music;
@@ -107,13 +104,7 @@ export default function TitleControls() {
 
   return (
     <>
-      {!open && (
-        <div className="title-gate" role="button" tabIndex={0} aria-label="Open the library" onClick={begin} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && begin()}>
-          <span className="gate-cta">Touch to open the library</span>
-          <span className="gate-hint">Sound on · it plays full screen</span>
-        </div>
-      )}
-      <div className="hud title-hud">
+      <div className={`hud title-hud ${open ? "" : "dim"}`}>
         {fs.can && (
           <button className="hud-btn" aria-label={fs.on ? "Exit full screen" : "Full screen"} title={fs.on ? "Exit full screen" : "Full screen"}
             onClick={() => void (fs.on ? document.exitFullscreen().catch(() => {}) : enterImmersive())}>

@@ -31,7 +31,7 @@ function tone(c: AudioContext, out: AudioNode, type: OscillatorType, from: numbe
   o.stop(at + len + 0.02);
 }
 
-export function uiSound(kind: "tap" | "open" | "door" | "slash") {
+export function uiSound(kind: "tap" | "open" | "door" | "slash" | "lantern") {
   if (read("sfx", "on") === "off") return;
   const level = Math.min(1, Math.max(0, Number(read("volSfx", "1")) || 0));
   if (!level) return;
@@ -66,6 +66,20 @@ export function uiSound(kind: "tap" | "open" | "door" | "slash") {
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5 * level, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
     src.connect(bp).connect(g).connect(c.destination); // past the warm low-pass: a blade is bright
     src.start(t);
+  } else if (kind === "lantern") {
+    // A lantern being lit: the scratch of a match (a short burst of noise through a dry band), the flame taking with
+    // a soft "whump", then the warm low note of the glass as the light comes up and settles.
+    const len = 0.12, buf = c.createBuffer(1, Math.ceil(c.sampleRate * len), c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.sin((i / ch.length) * Math.PI) ** 0.5;
+    const src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf;
+    bp.type = "bandpass"; bp.Q.value = 0.9; bp.frequency.value = 2600;
+    g.gain.value = 0.35;
+    src.connect(bp).connect(g).connect(out);
+    src.start(t);
+    tone(c, out, "sine", 60, 48, t + 0.14, 0.26, 0.5);
+    tone(c, out, "triangle", 196, 164, t + 0.2, 0.08, 1.6);
+    tone(c, out, "sine", 392, 330, t + 0.35, 0.03, 1.4);
   } else if (kind === "door") {
     // a heavy old door: a slow creak (a sawtooth wobbling down), then the soft thud of it settling
     tone(c, out, "sawtooth", 95, 62, t, 0.05, 0.75);

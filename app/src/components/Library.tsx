@@ -1,0 +1,140 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { pictureBox } from "@/components/Gestures";
+import { uiSound } from "@/lib/uiSound";
+import { loadProfile } from "@/lib/state/profile";
+import Ambience from "@/components/Ambience";
+
+// The entrance (owner, 2026-11-12: "it's not a mystical vibe; what is this lamp; the flow is wrong"). The title page is
+// the library itself, Lucienne's reading room with the Doors wall, as it is filmed in the Sandman. It opens dark, lit
+// by nothing. Her first touch lights the lantern on the table: the room comes up out of the dark from the lantern,
+// the theme rises, the dedication is said once. The doors are the doors in the picture. Touching one walks her into it:
+// the camera goes through the door and the book opens on its first frame, with no second title page between
+// (production/entrance-research.md).
+
+export interface LibraryBook {
+  id: string;
+  title: string;
+  state: "open" | "building" | "locked";
+  at: { x: number; y: number }; // where its door is in the picture, 0..1 of width and height
+  order?: string[]; // its scene ids in order, so a saved place can be named by its chapter
+  episodes?: Record<string, string>; // scene id -> chapter title, for the scenes that open a chapter
+}
+
+const PICTURE = "sandman/stills/library-hub.jpg";
+const LANTERN = { x: 0.502, y: 0.76 };
+const THROUGH_MS = 1400; // the walk through the door, before the book page opens
+const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
+const read = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
+
+export default function Library({ books, version }: { books: LibraryBook[]; version?: string }) {
+  const router = useRouter();
+  const [lit, setLit] = useState<"dark" | "lighting" | "lit">("dark");
+  const [spots, setSpots] = useState<Record<string, { left: number; top: number }>>({});
+  const [lantern, setLantern] = useState<{ left: number; top: number } | null>(null);
+  const [through, setThrough] = useState<string | null>(null); // the book whose door she is walking through
+  const [notYet, setNotYet] = useState<string | null>(null);
+  const [where, setWhere] = useState<Record<string, string>>({}); // book id -> the chapter her saved place is in
+  const img = useRef<HTMLImageElement>(null);
+  const going = useRef(false);
+
+  // Back from a book, the page has already been touched: the room is lit from the start.
+  useEffect(() => {
+    const t = setTimeout(() => {
+    if ((navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive) setLit("lit");
+    // Her saved place in each book, named by its chapter, so the door itself is "Continue".
+    const p = loadProfile();
+    const w: Record<string, string> = {};
+    for (const b of books) {
+      const at = p.position?.book === b.id ? p.position.scene : null;
+      if (!at || !b.order || !b.episodes) continue;
+      const i = b.order.indexOf(at);
+      for (let k = i; k >= 0; k--) { const t = b.episodes[b.order[k]]; if (t) { w[b.id] = t; break; } }
+    }
+    setWhere(w);
+    }, 0);
+    return () => clearTimeout(t);
+  }, [books]);
+
+  // Where the doors and the lantern are on screen right now (the picture is fitted to the screen and slowly moves).
+  useEffect(() => {
+    const place = () => {
+      const b = pictureBox();
+      if (!b) return;
+      setLantern({ left: b.left + LANTERN.x * b.w, top: b.top + LANTERN.y * b.h });
+      setSpots(Object.fromEntries(books.map((bk) => [bk.id, { left: b.left + bk.at.x * b.w, top: b.top + bk.at.y * b.h }])));
+    };
+    const first = setTimeout(place, 0), every = setInterval(place, 500);
+    window.addEventListener("resize", place);
+    return () => { clearTimeout(first); clearInterval(every); window.removeEventListener("resize", place); };
+  }, [books]);
+
+  /** Her first touch: the lantern lights, and with it the sound and the full screen (one gesture does all three). */
+  const light = () => {
+    if (lit !== "dark") return;
+    setLit("lighting");
+    uiSound("lantern");
+    document.dispatchEvent(new CustomEvent("lod:lantern")); // TitleControls: music, full screen, landscape
+    setTimeout(() => setLit("lit"), 2600);
+  };
+
+  const enter = (b: LibraryBook) => {
+    if (lit !== "lit" || going.current) return;
+    if (b.state !== "open") {
+      uiSound("tap");
+      setNotYet(b.id);
+      setTimeout(() => setNotYet((n) => (n === b.id ? null : n)), 1800);
+      return;
+    }
+    going.current = true;
+    uiSound("door");
+    document.dispatchEvent(new CustomEvent("lod:door")); // the theme falls away as she goes through
+    const href = `/play/${b.id}`;
+    router.prefetch(href);
+    // The camera goes through this door: the picture grows from where the door is.
+    const el = img.current, box = pictureBox();
+    if (el && box) {
+      const r = el.getBoundingClientRect();
+      el.style.transformOrigin = `${box.left + b.at.x * box.w - r.left}px ${box.top + b.at.y * box.h - r.top}px`;
+    }
+    setThrough(b.id);
+    // Entered from the library on one continuous touch: the book opens at once, with no second gate (Player.tsx).
+    // With no connection the page must load whole, which forgets the touch, so the book keeps its own gate then.
+    if (navigator.onLine) { try { sessionStorage.setItem("lod.enter", b.id); } catch { /* private mode */ } }
+    setTimeout(() => (navigator.onLine ? router.push(href) : window.location.assign(href)), THROUGH_MS);
+  };
+
+  const src = `${CLIP_BASE}/${PICTURE}${version ? `?v=${version}` : ""}`;
+  const wants = read("dedication", "") !== "seen"; // the dedication is said once per phone
+
+  return (
+    <div className={`library ${lit} ${through ? "through" : ""}`} onClick={lit === "dark" ? light : undefined} role={lit === "dark" ? "button" : undefined} tabIndex={lit === "dark" ? 0 : undefined} aria-label={lit === "dark" ? "Light the lantern" : undefined} onKeyDown={(e) => { if (lit === "dark" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); light(); } }}>
+      <div className="sway">
+        <img ref={img} className="film" src={src} alt="" />
+        <Ambience fx="dust" />
+        <div className="library-dark" style={lantern ? { ["--lx" as string]: `${lantern.left}px`, ["--ly" as string]: `${lantern.top}px` } : undefined} />
+        <div className="vignette" />
+      </div>
+      {lantern && lit === "dark" && <span className="lantern-hint" style={{ left: lantern.left, top: lantern.top }} aria-hidden="true" />}
+      <div className="library-title" aria-hidden={lit === "dark" ? undefined : true}>
+        <h1>The Library of Doors</h1>
+        <p className="sub">for Aurie</p>
+      </div>
+      {lit !== "dark" && wants && <p className="dedication library-dedication" onAnimationEnd={() => { try { localStorage.setItem("lod.dedication", "seen"); } catch { /* private mode */ } }}>Specially prepared and programmed for Charmaine Lim</p>}
+      {lit === "lit" && !through && books.map((b) => {
+        const s = spots[b.id];
+        if (!s) return null;
+        return (
+          <button key={b.id} className={`hot ${b.state} ${notYet === b.id ? "shut" : ""}`} style={{ left: s.left, top: s.top }} onClick={() => enter(b)} aria-label={b.state === "open" ? `Enter ${b.title}` : `${b.title}, not yet`}>
+            <i aria-hidden="true" />
+            {b.state === "open" && <span className="hot-name">{b.title}</span>}
+            {b.state === "open" && where[b.id] && <span className="hot-where">{where[b.id]}</span>}
+            {notYet === b.id && <span className="hot-where">Not yet.</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

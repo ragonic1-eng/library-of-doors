@@ -187,25 +187,6 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .endcard .meta { color: var(--dim); font-size: 0.9rem; }
 .endcard a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); }
 
-/* Title screen doors */
-.doors {
-  position: absolute; left: 0; right: 0; bottom: 6%;
-  display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; padding: 0 1rem;
-}
-.door {
-  width: 11rem; aspect-ratio: 2 / 3;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25rem;
-  padding: 1rem; border-radius: 6px 6px 2px 2px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(to bottom, #15110d, #090706);
-  color: var(--ink); text-decoration: none;
-  transition: transform 0.4s ease, border-color 0.4s ease;
-}
-.door.open:hover { transform: translateY(-4px); border-color: var(--accent); }
-.door.locked { opacity: 0.45; }
-.door-title { font-size: 1rem; letter-spacing: 0.08em; }
-.door-sub { font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.2em; }
-
 /* Micro-episode title card (fades in, holds, fades out on its own) */
 .epcard {
   position: absolute;
@@ -257,7 +238,6 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .film.react.under { z-index: 2; }
 .film.react.talk { opacity: 0; transition: opacity 0.35s ease; }
 .film.react.talk.on { opacity: 1; }
-
 
 /* Consequence ripple: the world reacting to what she said */
 .ripple {
@@ -356,16 +336,11 @@ button.ghost { border-color: transparent; color: var(--dim); }
 
 /* Title screen doors on small screens */
 @media (max-width: 760px) {
-  .doors { gap: 0.6rem; bottom: calc(4% + env(safe-area-inset-bottom)); }
-  .door { width: 7.2rem; padding: 0.7rem; }
-  .door-title { font-size: 0.85rem; }
   .title-plate h1 { font-size: clamp(1.6rem, 7vw, 3rem); }
 }
 @media (max-height: 520px) and (max-width: 1100px) {
   .title-plate h1 { font-size: 2rem; }
-  .door { width: 6.5rem; aspect-ratio: 2 / 2.6; padding: 0.6rem; }
 }
-
 
 /* Legibility on the picture: one readable column, never two overlapping layers */
 .transcript { max-width: 78ch; }
@@ -998,7 +973,7 @@ button.ghost { border-color: transparent; color: var(--dim); }
 }
 
 /* Display type: titles, cards, chapter tags, the moment of choosing, menu headings */
-.title-plate h1, .gate-title, .door-title, .timecard, .credit-name, .eptag, .chosen-text,
+.title-plate h1, .gate-title, .timecard, .credit-name, .eptag, .chosen-text,
 .menu-panel h2, .endcard h2, .reading h2, .reading-dream h3, .placeholder-title, .hook {
   font-family: var(--display);
 }
@@ -1009,16 +984,10 @@ button.ghost { border-color: transparent; color: var(--dim); }
 @media (max-height: 520px) { .hook { font-size: 1.25rem; } }
 
 /* --- Buttons: warm on hover, a hair of lift, a press you can feel, a clear ring for the keyboard --- */
-button, .door, .gate-cta, .endcard a, .reading a {
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.25s ease, transform 0.18s var(--ease-page), opacity 0.18s ease;
-  -webkit-tap-highlight-color: transparent;
-}
+
 button:not(:disabled):hover { background-color: var(--gold-wash); box-shadow: 0 0 18px -6px var(--gold-glow); }
 button:not(:disabled):active { transform: scale(0.97); transition-duration: 0.06s; }
-button:focus-visible, a:focus-visible, input:focus-visible, .inner:focus-visible, .door:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+
 /* Touch screens have no hover: the warmth shows while the finger is down instead, and never sticks afterwards. */
 @media (hover: none) {
   button:not(:disabled):hover { background-color: transparent; box-shadow: none; }
@@ -1108,21 +1077,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, .inner:focus-visible
 @keyframes lamp { 0%, 100% { opacity: 0.75; } 45% { opacity: 1; } 55% { opacity: 0.85; } }
 .loading-bar i { background: linear-gradient(90deg, rgba(201, 162, 74, 0.5), var(--accent)); }
 
-/* --- Title page doors: they come up in turn; an open door lets light out under it when she reaches for it --- */
-.door { position: relative; overflow: hidden; animation: page-in 0.7s var(--ease-page) backwards; }
-.doors > :nth-child(2) { animation-delay: 0.08s; }
-.doors > :nth-child(3) { animation-delay: 0.16s; }
-.doors > :nth-child(4) { animation-delay: 0.24s; }
-.doors > :nth-child(n + 5) { animation-delay: 0.32s; }
-.door::after {
-  content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 2px;
-  background: var(--accent); box-shadow: 0 0 16px 3px var(--gold-glow);
-  opacity: 0; transform: scaleX(0.4); transition: opacity 0.35s ease, transform 0.45s var(--ease-page);
-}
-.door.open { border-color: rgba(201, 162, 74, 0.35); }
-.door.open:hover::after, .door.open:focus-visible::after, .door.open:active::after { opacity: 1; transform: none; }
-.door.open:active { transform: translateY(-2px) scale(0.98); }
-
 /* --- End cards --- */
 .endactions button, .endactions a { animation: page-in 0.6s var(--ease-page) backwards; }
 .endactions > :nth-child(2) { animation-delay: 0.1s; }
@@ -1148,10 +1102,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .inner:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .options li, .transcript p, .subtitle, .chosen, .recapcard, .chosen-label::after, .menu-panel, .menu-panel > *,
   .gate-title, .title-plate h1, .gate-sub, .title-plate .sub, .gate-cta, .gate-links, .gate-code, .gate-hint, .gate::before,
-  .door, .endactions button, .endactions a, .updatebar, .netbar, .feather-fall { animation: none !important; }
   .subtitle { transform: translateX(-50%); }
   .chosen, .recapcard { transform: translate(-50%, -50%); }
-  button, .door { transition-duration: 0.01s; }
 }
 
 /* ===================== Her hand, her phone, her letters (owner, 2026-10-28) ===================== */
@@ -1488,24 +1440,12 @@ img.film.still { background: transparent; }
   .deck-paused { animation: none; }
 }
 
-/* --- Start screen: the first tap opens the library (music, full screen), then the doors swing in (2026-11-04) --- */
-.title-gate {
-  position: absolute; inset: 0; z-index: 12;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5rem;
-  padding-bottom: calc(14dvh + env(safe-area-inset-bottom)); cursor: pointer; user-select: none;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 55%);
-  -webkit-tap-highlight-color: transparent;
-}
-.title-gate .gate-cta { animation: fade-in 1.2s ease 1.2s backwards, breathe 2.6s ease-in-out 2.4s infinite; }
-.title-gate:active .gate-cta { background-color: var(--gold-wash); transform: scale(0.97); }
-.title:has(.title-gate) .doors { display: none; }
 .title-hud { z-index: 14; }
 /* Taps act at once: no double-tap-zoom wait on phones */
-button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulation; }
+button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 /* ...but a swipe or a hold belongs to her finger, not the browser: with "manipulation" a phone took the sideways
    drag as a pan and cancelled the wing cut halfway (owner, 2026-11-04). Must stay after the rule above (check-story). */
 .swipe-track, .hold-pad { touch-action: none; }
-@media (prefers-reduced-motion: reduce) { .title-gate .gate-cta { animation: none; } }
 
 /* --- The book's gate is a picture, not a page of words: its opening frame under the title (2026-11-04) --- */
 .gate.art { background: #000; }
@@ -1525,27 +1465,7 @@ button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulati
 /* Her eyes: black over the picture, opening as she holds (gesture reveal) */
 .eyelids { position: absolute; inset: 0; z-index: 11; background: #000; pointer-events: none; transition: opacity 0.1s linear; }
 
-/* --- The library doors open before the book does: the leaf swings, light spills, the rest of the room dims --- */
-.door { position: relative; }
-.door-leaf {
-  position: absolute; inset: 0; z-index: 1; border-radius: inherit;
-  background: linear-gradient(to bottom, #15110d, #090706);
-  transform-origin: left center; transition: transform 1s var(--ease-page) 0.08s;
-}
-.door-light {
-  position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 0.9s ease 0.15s;
-  background: radial-gradient(ellipse at 50% 58%, rgba(255, 236, 190, 0.95), rgba(201, 162, 74, 0.4) 45%, transparent 78%);
-}
-.door-title, .door-sub { position: relative; z-index: 2; transition: opacity 0.35s ease; }
-.door.chosen { transform: scale(1.06); border-color: var(--accent); box-shadow: 0 0 70px -8px var(--gold-glow); }
-.door.chosen .door-leaf { transform: perspective(520px) rotateY(-100deg); }
-.door.chosen .door-light { opacity: 1; }
-.door.chosen .door-title, .door.chosen .door-sub { opacity: 0; }
-.doors.opening .door:not(.chosen) { opacity: 0; transition: opacity 0.6s ease; }
-.title:has(.doors.opening) .sway { filter: brightness(0.25); transition: filter 1s ease; }
-.title:has(.doors.opening) .title-hud { opacity: 0; transition: opacity 0.5s ease; }
 @media (prefers-reduced-motion: reduce) {
-  .door-leaf, .door-light, .doors.opening .door:not(.chosen) { transition-duration: 0.2s; }
   .gate.art .gate-art { animation-duration: 0.3s; }
 }
 
@@ -1637,3 +1557,45 @@ button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulati
 @keyframes ink-in { from { opacity: 0; filter: blur(14px) contrast(1.6) brightness(1.5); } 60% { opacity: 1; filter: blur(3px) contrast(1.15) brightness(1.1); } to { opacity: 1; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .thing i, .beat-tools button.on { animation: none; } .film.still.drawn:not(.prev) { animation: fade-in 0.9s ease both; } }
 @media (max-height: 520px) { .transcript.beat { max-height: 46dvh; } }
+
+/* --- The entrance: the library itself, dark until her touch lights the lantern (components/Library.tsx) --- */
+.library { position: absolute; inset: 0; cursor: default; }
+.library.dark { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.library .film { transition: transform 1.4s cubic-bezier(0.55, 0, 0.9, 0.4), filter 1.4s ease; }
+/* The dark: everything but a breath of the lantern, until it is lit; then it opens from the lantern outward */
+.library-dark { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #000;
+  -webkit-mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 75%), transparent 0, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 40px));
+  mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 75%), transparent 0, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 40px)); }
+.library.dark .library-dark { --r: 0px; opacity: 0.94; }
+.library.lighting .library-dark { animation: lantern-open 2.6s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
+.library.lit .library-dark { --r: 300vmax; opacity: 0.1; }
+@keyframes lantern-open { from { --r: 0px; opacity: 0.94; } 30% { --r: 9vmax; opacity: 0.8; } to { --r: 300vmax; opacity: 0.1; } }
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.lantern-hint { position: absolute; z-index: 5; width: 26px; height: 26px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  box-shadow: 0 0 22px 10px rgba(255, 214, 120, 0.55), 0 0 60px 30px rgba(201, 162, 74, 0.22); animation: lantern-breathe 3.2s ease-in-out infinite; }
+@keyframes lantern-breathe { 0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); } 50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); } }
+.library-title { position: absolute; z-index: 6; left: 0; right: 0; top: 11dvh; text-align: center; pointer-events: none; animation: fade-in 2.4s ease 1.4s backwards; transition: opacity 1.2s ease; }
+.library-title h1 { font-size: clamp(1.7rem, 5vw, 3.6rem); font-weight: 400; letter-spacing: 0.14em; margin: 0; color: #e6dcc4; text-shadow: 0 2px 18px #000, 0 0 40px rgba(0, 0, 0, 0.8); }
+.library-title .sub { margin: 0.3rem 0 0; color: var(--accent); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.78rem; text-shadow: 0 1px 8px #000; }
+.library.through .library-title { opacity: 0; }
+.library-dedication { position: absolute; z-index: 6; left: 0; right: 0; top: 23dvh; margin: 0; pointer-events: none; animation: dedication 7s ease 1.2s both; }
+@keyframes dedication { 0% { opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+/* The doors, in the picture: a small light where each is, its name carved beside it, her saved place under the open one */
+.hot { position: absolute; z-index: 7; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.6rem 0.8rem; border: 0; background: none; color: #efe4c8; text-shadow: 0 1px 6px #000, 0 0 14px #000; animation: fade-in 1.2s ease both; }
+.hot i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--accent), 0 0 18px 5px var(--gold-glow); animation: thing-glow 2.6s ease-in-out infinite; }
+.hot-name { font-size: clamp(0.72rem, 1.25vw, 0.9rem); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
+.hot-where { font-size: 0.78rem; font-style: italic; color: var(--accent); letter-spacing: 0.03em; }
+.hot.building i, .hot.locked i { box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.35); animation: none; opacity: 0.45; }
+.hot.building, .hot.locked { padding: 1.2rem; } /* a wide, quiet touch target on a carved door */
+.hot.open:hover .hot-name, .hot.open:focus-visible .hot-name { color: var(--accent); }
+.hot.shut { animation: hot-shut 0.5s ease; }
+@keyframes hot-shut { 25%, 75% { transform: translate(-50%, -50%) translateX(-3px); } 50% { transform: translate(-50%, -50%) translateX(3px); } }
+/* Through the door: the picture grows from the door she chose, and the room brightens as she passes into its light */
+.library.through .film { transform: scale(3.4); filter: brightness(1.6) blur(1px); }
+.library.through .library-dark { opacity: 0; transition: opacity 1.2s ease; }
+.title-hud.dim { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) {
+  .library.lighting .library-dark { animation-duration: 0.4s; }
+  .lantern-hint, .hot i { animation: none; }
+  .library .film { transition-duration: 0.3s; }
+}
