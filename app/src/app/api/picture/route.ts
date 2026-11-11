@@ -53,12 +53,14 @@ async function gate(room: string | null, picture: string, mime: string): Promise
 const STYLE = "Photorealistic cinematic film still, indistinguishable from a photograph. Shot on a full-frame cinema camera with a 50mm anamorphic lens at f/2.0, shallow depth of field. Natural skin, fabric with real weave, creases and dust. Motivated practical lighting only, soft falloff, deep shadows that still hold detail. Muted desaturated palette, cool shadows, one warm accent source. Fine 35mm film grain, slight halation around highlights. 16:9. No text, no watermark. Not a cartoon, not an illustration, not a painting.";
 const HEROINE = "THE HEROINE, if she is in the picture at all: an adult woman with dark shoulder-length hair in a blue hooded coat, seen ONLY from behind or as a dark silhouette, once, as one whole figure: no extra hands or arms reaching into the frame. Her face is never visible, not even in a mirror or a reflection. She never has buttons for eyes.";
 
-// The room's picture, kept between requests (a few hundred kilobytes each; a book has a handful).
-const rooms = new Map<string, string | null>();
-async function roomPicture(url: string): Promise<string | null> {
-  if (rooms.has(url)) return rooms.get(url) ?? null;
+// The room's picture and the approved sheets, kept between requests (a few hundred kilobytes each; a book has a handful).
+// An approved sheet lives at clips/<book>/sheets/<character>.jpg (uploaded with the clips); a character without one is
+// described in words from their card instead, and their face will drift until the sheet is approved.
+const pictures = new Map<string, string | null>();
+async function picture(url: string): Promise<string | null> {
+  if (pictures.has(url)) return pictures.get(url) ?? null;
   const data = await fetch(url, { signal: AbortSignal.timeout(8000) }).then(async (r) => (r.ok ? Buffer.from(await r.arrayBuffer()).toString("base64") : null)).catch(() => null);
-  if (data) rooms.set(url, data); // a miss is tried again next time: the picture may not be uploaded yet
+  if (data) pictures.set(url, data); // a miss is tried again next time: the picture may not be uploaded yet
   return data;
 }
 
@@ -76,16 +78,24 @@ export async function POST(req: Request) {
 
   // The scene's last still is the room she is standing in.
   const still = [...scene.beats].reverse().find((b) => b.still)?.still;
-  const room = still ? await roomPicture(`${CLIP_BASE.startsWith("http") ? CLIP_BASE : new URL(req.url).origin + CLIP_BASE}/${book.id}/stills/${still}.jpg`) : null;
-  // Who else is here, as they look (their card's "look", until each has an approved sheet to attach).
-  const people = im.cast.map((key) => getCharacter(book.id, key)).filter((c) => c?.look).map((c) => `- ${c!.name}: ${c!.look}`).join("\n");
+  const base = `${CLIP_BASE.startsWith("http") ? CLIP_BASE : new URL(req.url).origin + CLIP_BASE}/${book.id}`;
+  const room = still ? await picture(`${base}/stills/${still}.jpg`) : null;
+  // Who else is here: the approved sheet of each, attached (the only thing that holds a face), else their card's look.
+  const cast = await Promise.all(im.cast.map(async (key) => ({ key, card: getCharacter(book.id, key), sheet: await picture(`${base}/sheets/${key}.jpg`) })));
+  const attached = cast.filter((c) => c.sheet && c.card);
+  const described = cast.filter((c) => !c.sheet && c.card?.look).map((c) => `- ${c.card!.name}: ${c.card!.look}`).join("\n");
+  // Each attached picture is named, in order, so the model never mixes a sheet up with the room.
+  const parts: ({ inlineData: { mimeType: string; data: string } } | { text: string })[] = [];
+  if (room) { parts.push({ text: "PICTURE 1: the room where this happens, as it is filmed." }, { inlineData: { mimeType: "image/jpeg", data: room } }); }
+  attached.forEach((c, i) => parts.push({ text: `PICTURE ${(room ? 2 : 1) + i}: the reference sheet of ${c.card!.name}: this exact person, face, hair, build and clothes, from three sides.` }, { inlineData: { mimeType: "image/jpeg", data: c.sheet! } }));
   const prompt = [
     room
-      ? "The attached picture is the room where this happens, as it is filmed. Make a NEW film still of the moment below in THAT SAME ROOM: the same furniture, walls, colours and light, and the same camera look. You may move the camera a little to show the moment. Only the people named below; nobody else."
+      ? "Make a NEW film still of the moment below in the room of PICTURE 1: the same furniture, walls, colours and light, and the same camera look. You may move the camera a little to show the moment. Only the people named below; nobody else."
       : `THE PLACE: ${im.place} Only the people named below; nobody else.`,
     `THE MOMENT: ${moment}`,
     HEROINE,
-    people ? `THE OTHERS, only if the moment names them. They are REAL LIVING PEOPLE as a film camera would photograph them, with real human proportions: never dolls, puppets, or animated or stop-motion characters. Each casts a shadow:\n${people}` : "",
+    attached.length ? `THE OTHERS, only if the moment names them: ${attached.map((c) => `${c.card!.name} is the person in their reference sheet, the same face and clothes exactly`).join("; ")}. They are REAL LIVING PEOPLE as a film camera would photograph them, with real human proportions: never dolls, puppets, or animated or stop-motion characters.` : "",
+    described ? `ALSO HERE, only if the moment names them, real living people as a camera would photograph them:\n${described}` : "",
     STYLE,
   ].filter(Boolean).join("\n\n");
   type Part = { inlineData?: { data?: string; mimeType?: string }; inline_data?: { data?: string; mime_type?: string } };
@@ -95,7 +105,7 @@ export async function POST(req: Request) {
     if (Date.now() - T0 > 30_000) break; // no time left for another picture and its gate inside her wait
     try {
       const j = await gatewayNative<Reply>(`/models/${encodeURIComponent(model)}:generateContent`, {
-        contents: [{ role: "user", parts: [...(room ? [{ inlineData: { mimeType: "image/jpeg", data: room } }] : []), { text: prompt }] }],
+        contents: [{ role: "user", parts: [...parts, { text: prompt }] }],
         generationConfig: { responseModalities: ["TEXT", "IMAGE"], imageConfig: { aspectRatio: "16:9" } },
       }, Math.min(30_000, 50_000 - (Date.now() - T0)));
       const part = (j.candidates ?? []).flatMap((c) => c.content?.parts ?? []).find((p) => p.inlineData?.data || p.inline_data?.data);
@@ -105,7 +115,7 @@ export async function POST(req: Request) {
       const made = Date.now() - T0;
       const failed = await gate(room, d.data, mime);
       if (failed?.length) { console.log(`picture: ${model} refused by the gate (${failed.join(", ")}) at ${Date.now() - T0} ms`); continue; }
-      console.log(`picture: ${model} in ${made} ms${room ? ", in the scene's room" : ", no room picture"}, ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);
+      console.log(`picture: ${model} in ${made} ms${room ? ", in the scene's room" : ", no room picture"}, ${attached.length} sheet(s), ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);
       return new Response(new Uint8Array(Buffer.from(d.data, "base64")), { headers: { "Content-Type": mime, "Cache-Control": "no-store" } });
     } catch (e) {
       console.error(`picture: ${model} failed:`, (e as Error).message.slice(0, 160));

@@ -960,6 +960,35 @@ SURREAL DETAIL: the sawdust at his feet drifts away from him in a slow ring, as 
 
 ---
 
+## 3a-C. Coraline (Book 3): approved sheets
+
+Approved by the owner on 2026-11-12 ("1 approve"), drawn with gemini-3-pro-image, kept at `characters/<id>/sheet.jpg`
+and, for the live pictures of the pilot, at `app/public/clips/coraline/sheets/<id>.jpg` (uploaded with the clips). The
+other parents are Chinese, as Aurie's own would be. The other mother came out less tall, thin and paper-white than
+the novel says; the owner approved her as drawn.
+
+### C01 The other mother (tier A)
+
+**Reference sheet:**
+```
+[Reference sheet frame]
+The other mother, from a dark fairy tale: a Chinese woman who appears about forty-five, the heroine's mother as a child would remember her, but wrong: taller and thinner than a real woman, about 1.80 m, with skin as white as paper. An original, unknown person who resembles no real actor, celebrity or public figure. A REAL LIVING WOMAN photographed in a studio: not a doll, not a puppet, not an animated character; real human proportions. Face: a narrow oval face, fine cheekbones, thin dark-red lips in a small fixed smile. Eyes: where her eyes should be, two large glossy black four-hole buttons are sewn on with black thread; there are no eyes beneath them. Hair: black, glossy, pinned up in a neat old-fashioned roll, a few strands drifting as if underwater. Hands: long restless fingers, too long, with curved dark-red nails. Clothing: a plain dark grey wool dress to the calf with a high collar, a clean cream apron tied at the waist, flat dark house shoes. Posture: very upright, head tilted a little, hands loosely clasped. Expression: warm, patient, hungry.
+SURREAL DETAIL: her shadow on the backdrop is a little too thin and too tall.
+[Style Bible]
+```
+
+### C02 The other father (tier A)
+
+**Reference sheet:**
+```
+[Reference sheet frame]
+The other father, from a dark fairy tale: a Chinese man who appears about fifty, the heroine's father as a child would remember him, but soft and vague, about 1.72 m. An original, unknown person who resembles no real actor, celebrity or public figure. A REAL LIVING MAN photographed in a studio: not a doll, not a puppet, not an animated character; real human proportions. Face: a round, mild, slightly doughy face, pale, a gentle uncertain smile, thinning black hair combed flat. Eyes: where his eyes should be, two large glossy black four-hole buttons are sewn on with black thread; there are no eyes beneath them. Clothing: a moss-green knitted cardigan over a cream shirt, brown trousers, carpet slippers. Posture: slightly stooped, hands hanging as if waiting to be told what to do. Expression: kindly, anxious to please.
+SURREAL DETAIL: one cardigan button is the same black button as his eyes.
+[Style Bible]
+```
+
+---
+
 ## 3b. Expression and pose sheets (movement library)
 
 Every speaking character gets two extra sheets, always generated from their approved reference sheet. They give Kling more to work with (more varied, more natural movement per clip) and they are the source frames for the **reaction loops**: short looping clips, one per mood, that play behind live dialogue so a character visibly reacts to what Aurie says (see `ai-dialogue-design.md` §6).

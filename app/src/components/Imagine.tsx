@@ -20,6 +20,9 @@ const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a par
 const PICTURES = 6; // pictures she may have drawn in a book for now (about 0.46 yuan each)
 const REDO_MS = 9000; // how long "Not like that" stays after a beat
 const REDOS = 2; // rewrites in one stretch (each costs a beat)
+// A voice take costs about twenty times the words (production/budget.md): the people's spoken lines are voiced
+// unasked, the narrator's paragraphs only when she taps their speaker button (owner, 2026-11-12).
+const voiced = (who: string) => who !== NARRATOR;
 const STEERS: [string, string][] = [["Gentler", "more gently, with less menace"], ["Stranger", "stranger and more dreamlike"], ["Faster", "faster, with less talk and more happening"]];
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const now = () => performance.now();
@@ -177,7 +180,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       let buf = "";
       const take = (l: Line) => {
         if (l.head) { mood.current = l.head.mood; setSound(l.head); }
-        if (l.p) { got.push(l.p); voices.current.push(fetchVoice(l.p.text, l.p.who, undefined, mood.current)); setParas([...got]); more(); }
+        if (l.p) { got.push(l.p); voices.current.push(voiced(l.p.who) ? fetchVoice(l.p.text, l.p.who, undefined, mood.current) : Promise.resolve(null)); setParas([...got]); more(); }
         if (l.beat) whole = l.beat;
         if (l.error && !got.length) throw new Error(l.error);
       };
@@ -200,7 +203,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     // The checked beat: anything the first sight of a paragraph missed is put right, and what it changes is applied.
     // A beat cut off part-way stands as what reached her.
     const b: StoryBeat = whole ?? { paragraphs: got.map(({ who, text }) => ({ who, text })), mood: mood.current, mark: null, moves: [], ambience: null, music: null, sfx: [], offers: [] };
-    for (let i = got.length; i < b.paragraphs.length; i++) { got.push(b.paragraphs[i]); voices.current.push(fetchVoice(b.paragraphs[i].text, b.paragraphs[i].who, undefined, mood.current)); }
+    for (let i = got.length; i < b.paragraphs.length; i++) { got.push(b.paragraphs[i]); voices.current.push(voiced(b.paragraphs[i].who) ? fetchVoice(b.paragraphs[i].text, b.paragraphs[i].who, undefined, mood.current) : Promise.resolve(null)); }
     setParas([...got]);
     over = true;
     more();
