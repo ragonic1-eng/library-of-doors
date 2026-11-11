@@ -16,13 +16,14 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
+import Imagine from "@/components/Imagine";
 import { DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { audioUrl, cachedUrl, inMemory, keepStorage, savedVoice, saveBook, saveFiles, saveVoices, scenesAhead, warm } from "@/lib/story/preload";
 import { THEME_URL } from "@/components/TitleControls";
 
 // film: narrated beats are playing. talk: a live conversation. choose: a pure decision. end: part over.
-type Phase = "film" | "talk" | "choose" | "end";
+type Phase = "film" | "imagine" | "talk" | "choose" | "end";
 
 interface Turn {
   role: "player" | "character" | "narration";
@@ -37,6 +38,7 @@ interface Layer {
   still: boolean;
   shot?: string; // the still's id (Matthew's feathers are keyed by it)
   poster?: string; // a clip's first frame, shown at once while the video loads
+  drawn?: boolean; // made for her just now from what she imagined: it arrives as ink bleeding into paper
   cold: boolean; // nothing of it is in memory yet (no picture, no poster): the story waits a moment for it, with a soft ring
 }
 
@@ -300,6 +302,7 @@ export default function Player({ book }: { book: Book }) {
   const [subtitle, setSubtitle] = useState<{ text: string; hook: boolean; who?: string } | null>(null);
   const [beatFx, setBeatFx] = useState<Fx | undefined>(undefined);
   const [beatAmb, setBeatAmb] = useState<string | undefined>(undefined);
+  const [beatMusic, setBeatMusic] = useState<string | undefined>(undefined); // a written beat names its own music (an imagined stretch); the scene's returns with the next scene
   // The moment a decision is made, shown plainly so she always knows what she chose.
   const [chosen, setChosen] = useState<string | null>(null);
   const [curtain, setCurtain] = useState(false); // black between scenes
@@ -465,8 +468,9 @@ export default function Player({ book }: { book: Book }) {
   const clipUrl = (clip: string) => media(`${book.id}/${clip}.mp4`);
   const stillUrl = (still: string) => media(`${book.id}/stills/${still}.jpg`);
   const posterUrl = (clip: string) => media(`${book.id}/posters/${clip}.jpg`);
-  /** Every picture of these scenes (narrated beats and every choice's aftermath), each clip's poster before the clip. */
-  const beatsOf = (scenes: Scene[]) => scenes.flatMap((sc) => [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]);
+  /** Every picture of these scenes (narrated beats, the beats that call her back from an imagined stretch, and every
+   *  choice's aftermath), each clip's poster before the clip. */
+  const beatsOf = (scenes: Scene[]) => scenes.flatMap((sc) => [...sc.beats, ...(sc.imagine?.back ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]);
   const mediaOf = (scenes: Scene[]) =>
     beatsOf(scenes).flatMap((b) => (b.clip ? [posterUrl(b.clip), clipUrl(b.clip)] : b.still ? [stillUrl(b.still)] : []));
   /** Every sound of these scenes: each narrated line, the music and the ambience beds they name. */
@@ -514,6 +518,7 @@ export default function Player({ book }: { book: Book }) {
     return entry;
   };
   const preloadLines = (texts: string[]) => {
+    if (book.unvoiced) return; // a pilot's lines are not recorded yet: nothing to fetch
     for (const t of texts) {
       const url = lineUrl(t);
       if (!lineCache.current.has(url)) makeLine(url);
@@ -534,7 +539,7 @@ export default function Player({ book }: { book: Book }) {
    *  or missing) and resolves when the line has been fully heard, or read at reading speed if there is no audio. */
   const playLine = (text: string, onStart: () => void) => new Promise<void>((resolve) => {
     const url = lineUrl(text);
-    const entry = lineCache.current.get(url) ?? makeLine(url);
+    const entry: LineEntry = book.unvoiced ? { a: remoteAudio(), ready: Promise.resolve() } : lineCache.current.get(url) ?? makeLine(url);
     const a = entry.a;
     lineCache.current.delete(url);
     let finished = false, shown = false, silentMode = false, shownAt = 0;
@@ -588,6 +593,7 @@ export default function Player({ book }: { book: Book }) {
     };
     // The file itself could not be played (missing, or the connection dropped): say so softly, once, and read along.
     a.onerror = () => { if (!finished && !silentMode) softNote("The narrator's voice for this line did not arrive. Read along; the story carries on."); silent(); };
+    if (book.unvoiced) { silent(); return; } // not recorded yet: the line shows for its reading time
     void entry.ready.then(() => {
       if (finished) return;
       a.currentTime = 0;
@@ -775,6 +781,16 @@ export default function Player({ book }: { book: Book }) {
     if (cold) setTimeout(() => { if (topLayer.current?.key === layer.key && !picReady.current.keys.has(layer.key)) setWaitingPic(layer.key); }, 500);
     return layer;
   };
+  /** A picture drawn for her just now (an imagined moment) goes up as the scene's picture. */
+  const showPicture = (picture: Blob) => {
+    const url = URL.createObjectURL(picture);
+    const layer: Layer = { url, src: url, key: `${url}#${++layerSeq.current}`, still: true, cold: false, drawn: true };
+    topLayer.current = layer;
+    clipDone.current.waiters.splice(0).forEach((w) => w());
+    clipDone.current = { key: layer.key, done: true, waiters: [] };
+    setMissing(null);
+    setLayers((ls) => [...ls.slice(-1), layer]);
+  };
   /** The picture has a frame on screen: the ring goes, and a line waiting for it may begin. */
   const markPicReady = (key: string) => {
     const r = picReady.current;
@@ -832,7 +848,9 @@ export default function Player({ book }: { book: Book }) {
 
   /** Plays beats in order. Resolves true when finished, false when cancelled by a newer timeline. */
   const runTimeline = async (beats: Beat[], token: number): Promise<boolean> => {
-    const list = beats.filter((b) => passes(b, profileRef.current));
+    // A "mark" beat speaks of the latest lasting thing she did in an imagined stretch; with none, it is not played.
+    const mark = profileRef.current?.marks?.[book.id]?.at(-1);
+    const list = beats.filter((b) => passes(b, profileRef.current) && (!b.mark || !!mark)).map((b) => (b.mark ? { ...b, text: mark!.later } : b));
     preloadLines(list.filter((b) => b.text).map((b) => b.text!));
     setSkippable(true);
     try {
@@ -1046,6 +1064,12 @@ export default function Player({ book }: { book: Book }) {
     if (token !== runRef.current) return;
     if (!sc.choices?.length) logJournal(sc.id);
     if (sc.type === "end") return setPhase("end");
+    // A stretch she steers herself comes first, once, and only with a connection (offline, the canon beats carry on).
+    if (sc.imagine && !imagined.current.has(sc.id)) {
+      imagined.current.add(sc.id);
+      if (navigator.onLine && await reachable()) { if (token === runRef.current) setPhase("imagine"); return; }
+      if (token !== runRef.current || !(await runTimeline(sc.imagine.back, token))) return;
+    }
     if (sc.conversation) {
       setPhase("talk");
       // Before she types, check the line really works; if not, the talk opens as the story's choices at once.
@@ -1080,9 +1104,19 @@ export default function Player({ book }: { book: Book }) {
     if (to) goTo(to);
   }
 
+  /** Her imagined stretch is over: the story calls her back in its own voice, then the scene goes on as written. */
+  const imagined = useRef(new Set<string>());
+  async function afterImagine() {
+    const sc = scene, token = runRef.current;
+    if (!sc.imagine) return;
+    setPhase("film");
+    if (await runTimeline(sc.imagine.back, token)) await afterFilm(sc, token);
+  }
+
   const openingVoice = useRef<{ scene: string; blobs: Promise<Blob | PcmFeed | null>[] } | null>(null);
   async function playScene(id: string, token: number) {
     const sc = book.scenes[id];
+    imagined.current.delete(id); // a scene played again offers its imagined stretch again
     // The opening line of the coming conversation is voiced while she watches, so it plays the instant the talk begins.
     if (sc.conversation?.opening && openingVoice.current?.scene !== id) {
       const segs = splitSpeakers(sc.conversation.opening, sc.conversation.speakerNames);
@@ -1151,6 +1185,7 @@ export default function Player({ book }: { book: Book }) {
       setNetError(null);
       setBeatFx(undefined);
       setBeatAmb(undefined);
+      setBeatMusic(undefined);
       const p = profileRef.current;
       if (p) commit({ ...p, position: { book: book.id, scene: next } });
       void playScene(next, token);
@@ -1584,7 +1619,7 @@ export default function Player({ book }: { book: Book }) {
   }, [started]);
 
   // Music follows the scene; a scene without a track keeps the previous one, "none" stops it.
-  const wantedTrack = scene.music ?? musicRef.current.track;
+  const wantedTrack = beatMusic ?? scene.music ?? musicRef.current.track;
   useEffect(() => {
     if (!started) return;
     const m = musicRef.current;
@@ -1989,7 +2024,7 @@ export default function Player({ book }: { book: Book }) {
             const spot = at && !(profile.feathers?.[book.id] ?? []).includes(l.shot!) ? featherSpot(at[0], at[1], vp.w, vp.h) : null;
             return (
               <Fragment key={l.key}>
-                <img className={`film still ${isTop ? "" : "prev"}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && pictureFailed(l.key)} />
+                <img className={`film still ${isTop ? "" : "prev"} ${l.drawn ? "drawn" : ""}`} src={l.url} alt="" onLoad={() => isTop && layerReady(l.key)} onError={() => isTop && pictureFailed(l.key)} />
                 {spot && (
                   <div className="feather-layer">
                     <button className="feather-spot" style={{ left: spot.left, top: spot.top }} aria-label="A raven" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); keepFeather(l.shot!, { left: r.left + r.width / 2, top: r.top + r.height / 2 }); }} />
@@ -2161,6 +2196,28 @@ export default function Player({ book }: { book: Book }) {
           <span>{offline ? "No connection. Parts of this book not yet saved on this phone are missing until it comes back." : netError}</span>
           {netError && !offline && retryRef.current && <button onClick={() => retryRef.current?.()}>Retry</button>}
         </div>
+      )}
+
+      {phase === "imagine" && scene.imagine && (
+        <Imagine
+          key={scene.id}
+          book={book}
+          scene={scene}
+          im={scene.imagine}
+          profile={profile}
+          commit={commit}
+          nameOf={nameOf}
+          fetchVoice={fetchVoice}
+          playVoice={playVoice}
+          stopVoices={stopAllVoices}
+          playSfx={playSfx}
+          setSound={(s) => { if (s.ambience) setBeatAmb(s.ambience); if (s.music) setBeatMusic(s.music); }}
+          showPicture={showPicture}
+          logLine={logLine}
+          softNote={softNote}
+          ripple={showRipple}
+          onDone={() => void afterImagine()}
+        />
       )}
 
       {phase === "talk" && scene.conversation && (

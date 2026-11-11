@@ -207,7 +207,7 @@ export function SwipePad({ prompt, onDone, cut, within }: { prompt: string; onDo
 
 /** Where the picture on screen really is: the top film, through however it is fitted (cover, or contain on square
  *  screens), positioned and slowly zoomed right now. Null while no picture has loaded. */
-function pictureBox() {
+export function pictureBox() {
   const el = document.querySelector<HTMLImageElement | HTMLVideoElement>(".film:not(.prev)");
   if (!el) return null;
   const iw = "naturalWidth" in el ? el.naturalWidth : el.videoWidth, ih = "naturalHeight" in el ? el.naturalHeight : el.videoHeight;

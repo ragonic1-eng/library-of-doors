@@ -1,5 +1,12 @@
 # Older narration notes from the 2026-11-07 sense reads (for the owner)
 
+> **Status, 2026-11-11.** The owner approved all of these ("1 to 5 approve"), and the two older Neverwhere lines with
+> them (the Rat-speaker's talk opener; "behind the throne" in a train carriage). **None is applied yet:** the same
+> night the gateway had no voice model at all, so a changed line could not be re-recorded and would play silent.
+> When a narrator voice is back: write each fix, re-read it against the scene as it now stands (notes 1 and 6 look
+> partly met already: 1.3 says "beyond the walls of this house", 3.0 says "their sibling Desire"), show the owner the
+> final lines, record, run the sense reads and the story check, then deploy on his word.
+
 The fresh readers who checked the new games also tripped over these older narrated lines. Changing them means new
 narration, so nothing here has been changed yet; on the owner's word, the fixes are written, signed off and recorded.
 

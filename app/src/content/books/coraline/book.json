@@ -1,0 +1,186 @@
+{
+  "id": "coraline",
+  "title": "Coraline",
+  "hero": "Aurie",
+  "trait": "courage",
+  "relic": "button_key",
+  "start": "2.2",
+  "status": "planning",
+  "unvoiced": true,
+  "replyRules": 2,
+  "_plan": [
+    "PILOT (2026-11-11, owner: \"pilot\"): two scenes of Episode 2 and one cutaway, to try the stretch she steers herself (plan-coraline.md, section 5) before any chapter is built. Not the book: its door stays shut on the Library page.",
+    "The words are pilot words, not signed off and not recorded (unvoiced). The two pictures are placeholder rooms with nobody in them: no character sheet is drawn or approved yet.",
+    "Scene ids follow story-map-coraline.md (2.2, 2.3); 2.31 is the cutaway after 2.3 and 2.99 closes the pilot."
+  ],
+  "sounds": {
+    "music": ["other-welcome", "beldam", "rats-dream", "meanwhile"],
+    "ambience": ["other-kitchen", "other-bedroom"],
+    "sfx": {
+      "pan-sizzle": "food frying in a pan on the stove",
+      "chair-scrape": "a wooden chair dragged or pushed on the floor",
+      "buttons-click": "the other mother's button eyes tapping, or buttons on china",
+      "windup-angels": "the clockwork tin angels whirring and fluttering",
+      "skulls-chatter": "the little dinosaur skulls chattering their teeth",
+      "rats-pour": "many rats running across the floor at once"
+    }
+  },
+  "scenes": {
+    "2.2": {
+      "id": "2.2",
+      "title": "The other mother",
+      "episodeTitle": "Pilot · The other mother",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "other-welcome",
+      "ambience": "other-kitchen",
+      "source": "story map 2.2 (chapter 3)",
+      "recap": "Through the door that used to open on bricks, Aurie found her own flat, almost, and a woman with button eyes who has cooked for her.",
+      "summary": "Aurie has come through the door in the drawing room, down a dark passage, into a flat that is almost her own. In the kitchen a woman who looks a little like her mother, taller and thinner, with paper-white skin, long restless fingers, dark-red nails and big black buttons for eyes, has cooked a roast chicken. A man with button eyes looks up from a keyboard in the study. The table is laid for three. They say they have been waiting for her a long time.",
+      "beats": [
+        { "card": "The other flat" },
+        { "text": "It smells of roast chicken. Her mother never roasts a chicken.", "still": "cor-other-kitchen", "sfx": "pan-sizzle" },
+        { "text": "A woman stands at the stove with her back turned." },
+        { "text": "Taller than her mother. Thinner. Her fingers never stop moving." },
+        { "text": "She turns. Her eyes are big black buttons.", "sfx": "buttons-click", "haptic": "shiver" },
+        { "text": "Aurie. We've been waiting for you such a long time.", "who": "other-mother" },
+        { "text": "In the study, a man looks up from a keyboard. Buttons, too." },
+        { "text": "Hello, Aurie.", "who": "other-father" },
+        { "text": "The table is laid for three. A golden chicken. Fried potatoes. Tiny peas." },
+        { "text": "Everyone has an other mother, darling.", "who": "other-mother" }
+      ],
+      "imagine": {
+        "where": "other",
+        "prompt": "The table is laid, and they are both watching you. What do you do?",
+        "place": "The kitchen of an old English flat at night, almost Aurie's own kitchen but too warm and too perfect. An old gas stove with a frying pan and a kettle. A wooden table with a white cloth laid for three: a golden roast chicken, fried potatoes, tiny peas. One chair pulled out for her. A tall sash window with black night outside and nothing in it. Through an open door, a dim study with a desk and a keyboard. A lamp over the table; deep shadows in the corners.",
+        "cast": ["other-mother", "other-father"],
+        "offers": ["*I sit down, and do not touch the food.*", "Where are my real mother and father?", "*I look closely at the buttons.*"],
+        "things": [
+          { "id": "chicken", "label": "the chicken", "line": "*I tear a piece off the chicken and smell it.*", "x": 0.68, "y": 0.62, "r": 0.08 },
+          { "id": "chair", "label": "the chair", "line": "*I take the chair that was pulled out for me, and turn it round the other way.*", "x": 0.465, "y": 0.73, "r": 0.08 },
+          { "id": "stove", "label": "the stove", "line": "*I go to the stove and look at what she is really cooking.*", "x": 0.18, "y": 0.6, "r": 0.08 },
+          { "id": "window", "label": "the window", "line": "*I go to the window and look out.*", "x": 0.72, "y": 0.3, "r": 0.08 },
+          { "id": "study", "label": "the study", "line": "*I walk past them into the study and read what he has typed.*", "x": 0.42, "y": 0.43, "r": 0.08 }
+        ],
+        "senses": ["the smell of roast chicken and hot fat", "the heat of the stove", "the tick of the kitchen clock", "the cold of the black window glass", "the small click of button eyes when a head turns", "the rough white tablecloth under her fingers"],
+        "maxBeats": 3,
+        "back": [
+          { "text": "The other mother smooths the tablecloth flat with one long hand." },
+          { "text": "Manners, darling. It's getting cold.", "who": "other-mother", "sfx": "chair-scrape" }
+        ],
+        "moves": {
+          "ATE": { "when": "Aurie eats or drinks something the other mother made.", "effects": { "vars": { "fog": 1 } }, "ripple": "It is the best thing she has ever eaten. That is the trouble." },
+          "DEFIED": { "when": "Aurie openly refuses, insults or defies the other mother to her face.", "fear": 1, "ripple": "The other mother will remember that. Fondly." }
+        }
+      },
+      "conversation": {
+        "character": "other-mother",
+        "maxTurns": 4,
+        "canon": [
+          "This is the other mother's flat; she made it. She says only that everyone has an other mother.",
+          "Dinner is roast chicken, fried potatoes and tiny peas, and it is the best Aurie has ever smelled.",
+          "The other father is in the room and agrees with whatever the other mother says.",
+          "Nobody mentions buttons for Aurie's eyes tonight.",
+          "Aurie's real mother and father are not here, and the other mother will not say where they are."
+        ],
+        "opening": "Sit and eat, my sweet. Then you may ask me anything you like.",
+        "exits": {
+          "2.2.A": "Aurie eats the dinner.",
+          "2.2.B": "Aurie refuses to eat, though she is hungry.",
+          "2.2.L": "Aurie tells her she has been offered everything before, by better liars."
+        },
+        "possibilities": [
+          "If she asks who they are: everyone has an other mother; it is a silly question, eat.",
+          "If she asks about her real parents: a little sigh, a change of subject, more potatoes.",
+          "If she flatters her: the other mother glows, and offers more.",
+          "If she refuses: the sweetness does not drop, but the fingers go still."
+        ],
+        "suggestions": ["Who are you, really?", "Why do you have buttons?", "Did you make all this for me?"],
+        "consequences": {
+          "ASKED_PARENTS": { "when": "Aurie asks where her real mother and father are.", "effects": { "flags": { "ASKED_PARENTS": true } }, "ripple": "The other mother's fingers stop moving, once." }
+        }
+      },
+      "choices": [
+        { "id": "2.2.A", "text": "*I eat. It is the best chicken I have ever had.*", "effects": { "vars": { "fog": 1 } }, "aftermath": [{ "text": "It is the best chicken she has ever eaten." }, { "text": "The other mother watches every mouthful go down." }], "next": "2.3" },
+        { "id": "2.2.B", "text": "No, thank you. I'm not hungry.", "effects": { "traits": { "courage": 1 }, "flags": { "BELDAM_WARY": true } }, "remembered": "The other mother will remember that.", "aftermath": [{ "text": "She is starving. She does not eat." }, { "text": "The other mother's smile stays exactly where it is." }], "next": "2.3" },
+        { "id": "2.2.L", "text": "I have been offered everything before. By better liars.", "requires": { "flags": ["sandman:@2.6"] }, "effects": { "traits": { "courage": 1 }, "flags": { "BELDAM_WARY": true } }, "remembered": "She has sat across a table from Lucifer.", "aftermath": [{ "text": "For one moment, the other mother looks at her as if she were the meal." }], "next": "2.3" }
+      ]
+    },
+    "2.3": {
+      "id": "2.3",
+      "title": "The other bedroom",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "other-welcome",
+      "ambience": "other-bedroom",
+      "source": "story map 2.3 (chapter 3)",
+      "recap": "Her other bedroom was full of things that wanted to be played with, and rats that sang.",
+      "summary": "After dinner the other mother sends Aurie to her other bedroom. It is green and a peculiar pink, full of wonderful things: wind-up tin angels that flutter round the ceiling, picture books whose pictures move, little dinosaur skulls that chatter their teeth, a toybox. Under the bed, fifty small red eyes: rats.",
+      "beats": [
+        { "text": "Her other bedroom is green, and a peculiar pink.", "still": "cor-other-bedroom" },
+        { "text": "Tin angels flutter near the ceiling like startled sparrows.", "sfx": "windup-angels" },
+        { "text": "On the shelf, small skulls chatter as she passes.", "sfx": "skulls-chatter" },
+        { "text": "A rat watches her from the top of the wardrobe. It does not blink.", "if": ["BELDAM_WARY"] },
+        { "text": "Something under the bed is looking back.", "still": "cor-other-bedroom", "gesture": { "kind": "find", "prompt": "Something under the bed is looking back. Find it.", "spot": { "x": 0.5, "y": 0.83, "r": 0.09 }, "done": "Fifty small red eyes." } }
+      ],
+      "imagine": {
+        "where": "other",
+        "prompt": "The room is yours. Everything in it wants to be played with. What do you do?",
+        "place": "A bedroom in an old English flat at night, made for Aurie: walls an odd green and a peculiar pink. A tall dark wardrobe. A single iron bed with a patchwork quilt; under it, darkness and many small red eyes (rats). A painted toybox with its lid a little open and a glow inside. Small clockwork tin angels fluttering near the ceiling. A shelf of picture books whose pictures move, and a row of little dinosaur skulls that chatter. A window with a huge moon. The other mother and the other father are in the doorway behind her, watching, smiling.",
+        "cast": ["other-mother", "other-father"],
+        "offers": ["*I open the toybox.*", "I don't want any of this. Where is my real room?", "*I kneel and look under the bed.*"],
+        "things": [
+          { "id": "toybox", "label": "the toybox", "line": "*I open the toybox.*", "x": 0.85, "y": 0.68, "r": 0.09 },
+          { "id": "wardrobe", "label": "the wardrobe", "line": "*I open the wardrobe.*", "x": 0.18, "y": 0.43, "r": 0.09 },
+          { "id": "bed", "label": "under the bed", "line": "*I kneel and look under the bed.*", "x": 0.5, "y": 0.83, "r": 0.09 },
+          { "id": "angels", "label": "the angels", "line": "*I catch one of the tin angels out of the air.*", "x": 0.41, "y": 0.15, "r": 0.08 },
+          { "id": "skulls", "label": "the skulls", "line": "*I pick up one of the chattering skulls.*", "x": 0.84, "y": 0.385, "r": 0.08 },
+          { "id": "window", "label": "the window", "line": "*I open the window and lean out.*", "x": 0.59, "y": 0.27, "r": 0.08 }
+        ],
+        "senses": ["the tick and whirr of clockwork", "the dusty smell of old toys", "the cold iron of the bedstead", "the dry click of small teeth", "the soft rush of many small feet", "the quilt, too soft, like something breathing"],
+        "maxBeats": 3,
+        "back": [
+          { "text": "In the doorway now, an old man in a tall black hat." },
+          { "text": "Rats pour up his coat like water running the wrong way.", "sfx": "rats-pour", "haptic": "shiver" },
+          { "text": "Would she like to come up, he asks, and watch them feed?" }
+        ],
+        "moves": {
+          "PLAYED": { "when": "Aurie plays with the toys, wears the clothes, or lets the room delight her.", "effects": { "vars": { "fog": 1 } }, "ripple": "It is a wonderful room. She could stay a while." },
+          "LOOKED": { "when": "Aurie, though plainly afraid, makes herself look closely at the rats or at whatever frightens her here.", "effects": { "traits": { "courage": 1 } }, "ripple": "She was afraid, and she looked anyway." }
+        }
+      },
+      "choices": [
+        { "id": "2.3.A", "text": "No, thank you. I'm going exploring.", "aftermath": [{ "text": "She walks past them, down the hall, toward the front door." }], "next": "2.31" },
+        { "id": "2.3.B", "text": "*I stay, and play with the toys.*", "effects": { "vars": { "fog": 1 } }, "aftermath": [{ "text": "Her other parents wave from the doorway." }, { "text": "They smile the whole time." }], "next": "2.31" }
+      ]
+    },
+    "2.31": {
+      "id": "2.31",
+      "title": "Cutaway · Meanwhile, in the kitchen",
+      "pov": "3P",
+      "music": "meanwhile",
+      "ambience": "other-kitchen",
+      "source": "plan-coraline.md, section 5 (not in the novel)",
+      "beats": [
+        { "card": "Meanwhile" },
+        { "text": "In the kitchen, the other father practises a sentence.", "still": "cor-other-kitchen" },
+        { "text": "Did you have a nice time, Aurie. Did you. Have a nice time.", "who": "other-father" },
+        { "mark": true, "text": "Something she did is still being dealt with." },
+        { "text": "She asked about them. They always do, at first.", "who": "other-mother", "if": ["ASKED_PARENTS"] },
+        { "text": "The other mother scrapes one plate into the bin. The plate was not touched.", "if": ["BELDAM_WARY"], "sfx": "buttons-click" },
+        { "text": "She'll come back. They always want to be asked twice.", "who": "other-mother" }
+      ],
+      "next": "2.99"
+    },
+    "2.99": {
+      "id": "2.99",
+      "title": "Pilot · credits",
+      "type": "end",
+      "pov": "3P",
+      "music": "meanwhile",
+      "beats": [
+        { "card": "End of the pilot" }
+      ]
+    }
+  }
+}

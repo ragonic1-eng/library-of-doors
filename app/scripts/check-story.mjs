@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -266,6 +267,57 @@ if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))
       const offered = (sc.choices ?? []).map((c) => norm(c.text));
       if (new Set(offered).size !== offered.length) err(`${at}: two choices have the same text`);
     }
+  }
+
+  // The second reply rules (plan-coraline.md, section 2): a book that uses them ships only with a passing reply check
+  // made on the prompts, cards and scenes as they are now (scripts/check-replies.mjs keeps the same fingerprint).
+  if (book.replyRules === 2) {
+    const h = createHash("sha256");
+    for (const f of ["src/app/api/imagine/route.ts", "src/app/api/dialogue/route.ts"]) h.update(readFileSync(join(APP, f)));
+    h.update(JSON.stringify(cards));
+    h.update(JSON.stringify(Object.values(S).map((s) => [s.id, s.summary, s.imagine, s.conversation])));
+    const now = h.digest("hex").slice(0, 16);
+    const file = join(APP, "src", "content", "reply-check.json");
+    const rec = existsSync(file) ? JSON.parse(readFileSync(file, "utf8"))[book.id] : null;
+    const say = book.status === "planning" ? warn : err; // a pilot may be played while it is still being tuned
+    if (!rec) say(`${book.id}: no reply check on record (run: node --env-file=.env.local scripts/check-replies.mjs ${book.id})`);
+    else if (rec.fingerprint !== now) say(`${book.id}: the prompts, cards or scenes changed since the reply check of ${rec.at.slice(0, 10)}: run it again`);
+    else if (!rec.passed) say(`${book.id}: the reply check failed (${rec.fails.length} problem(s)): ${rec.fails[0]}`);
+  }
+
+  // A stretch she steers herself (plan-coraline.md, sections 5 and 8; owner, 2026-11-11): it lives on the other side of
+  // the door or in a dream, never in the real house; it always offers all three ways to move (three lines to tap, a
+  // box to type in, things to tap in the picture); it names the beat that calls her back; and every sound a written
+  // beat may pick is one the book owns, so a made-up moment is never silent and never asks for a file that is not there.
+  const snd = book.sounds;
+  if (snd) {
+    const own = { music: new Set(snd.music ?? []), ambience: new Set(snd.ambience ?? []), sfx: new Set(Object.keys(snd.sfx ?? {})) };
+    for (const [kind, ids] of Object.entries(own)) for (const id of ids) if (haveMedia && !existsSync(join(media, "audio", kind, `${id}.mp3`))) want(`${book.id}: sounds.${kind} lists ${id}, but ${id}.mp3 is not made`);
+    for (const [sid, sc] of Object.entries(S)) {
+      if (sc.music && sc.music !== "none" && !own.music.has(sc.music)) err(`${book.id} ${sid}: music "${sc.music}" is not in the book's sounds`);
+      if (sc.ambience && sc.ambience !== "none" && !own.ambience.has(sc.ambience)) err(`${book.id} ${sid}: ambience "${sc.ambience}" is not in the book's sounds`);
+      for (const b of [...(sc.beats ?? []), ...(sc.imagine?.back ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) if (b.sfx && !own.sfx.has(b.sfx)) err(`${book.id} ${sid}: sound effect "${b.sfx}" is not in the book's sounds`);
+    }
+  }
+  for (const [sid, sc] of Object.entries(S)) {
+    const im = sc.imagine;
+    if (!im) continue;
+    const at = `${book.id} ${sid}`;
+    if (!snd?.music?.length || !snd?.ambience?.length) err(`${at}: an imagined stretch needs the book's "sounds" lists (music and ambience), or its beats would be silent`);
+    if (!cards.narrator?.ttsVoice) err(`${at}: an imagined stretch needs a "narrator" card with a voice`);
+    if (!["other", "dream"].includes(im.where)) err(`${at}: an imagined stretch must say where it is: "other" (the other side of the door) or "dream"; never the real house`);
+    if (!im.prompt || !im.place) err(`${at}: an imagined stretch needs a prompt and a place`);
+    if (!(im.cast?.length >= 1)) err(`${at}: an imagined stretch needs someone in the room (cast)`);
+    for (const c of im.cast ?? []) if (!cards[c]?.ttsVoice) err(`${at}: "${c}" may speak in the imagined stretch but has no character card with a voice`);
+    if ((im.offers ?? []).length !== 3 || new Set((im.offers ?? []).map(norm)).size !== 3) err(`${at}: an imagined stretch opens with exactly three different offers`);
+    if (!((im.things ?? []).length >= 2)) err(`${at}: an imagined stretch needs two or more things to tap in the picture (the third way to move)`);
+    for (const t of im.things ?? []) if (!t.label || !t.line || !(t.x > 0 && t.x < 1 && t.y > 0 && t.y < 1)) err(`${at}: thing "${t.id}" needs a label, a line and a place inside the picture`);
+    if ((im.things ?? []).length && ![...(sc.beats ?? [])].reverse().find((b) => b.still || b.clip)?.still) err(`${at}: the things to tap need a still as the scene's last picture`);
+    if (!((im.senses ?? []).length >= 3)) err(`${at}: an imagined stretch needs three or more senses of the room`);
+    if (!(im.maxBeats >= 2 && im.maxBeats <= 3)) err(`${at}: an imagined stretch runs 2 or 3 beats`);
+    if (!(im.back ?? []).some((b) => b.text)) err(`${at}: an imagined stretch must name the beat that calls her back`);
+    for (const b of im.back ?? []) if (b.who && !cards[b.who]?.ttsVoice) err(`${at}: the call back is said by "${b.who}", which has no character card with a voice`);
+    if (!sc.conversation && !(sc.choices ?? []).length && !sc.next) err(`${at}: nothing follows the imagined stretch`);
   }
 
   // Flags: everything read (requires, if/unless, effectsIf, branches) must be settable; in a planning skeleton

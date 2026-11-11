@@ -1,0 +1,221 @@
+#!/usr/bin/env node
+// Reply check (plan-coraline.md, sections 2 and 8; owner, 2026-11-11: "are all these factored in your plan during
+// build?"). Plays fixed test turns against the live prompts of a book that uses the second reply rules (replyRules 2)
+// and fails when a reply breaks one: it speaks for Aurie, takes her silence as a yes, closes the scene on her behalf,
+// answers only her literal words, states a hidden feeling outright, breaks character, drops the senses, falls outside
+// the written form, or repeats itself.
+//
+//   node --env-file=.env.local scripts/check-replies.mjs [book] [--base http://localhost:3000] [--only 2.2]
+//
+// It needs the game running with a real key (the "library-live" server, port 3000) and the gateway key for the judge.
+// A pass is recorded in src/content/reply-check.json with a fingerprint of the prompts, cards and scenes it read;
+// check-story refuses to ship such a book when that record is missing, failed, or older than the prompts.
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
+const args = process.argv.slice(2);
+const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
+const BOOK = args.find((a, i) => !a.startsWith("--") && !["--base", "--only"].includes(args[i - 1])) ?? "coraline";
+const BASE = opt("--base", "http://localhost:3000").replace(/\/$/, "");
+const ONLY = opt("--only", "");
+const GATE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, ""), KEY = process.env.INFISTAR_API_KEY;
+const JUDGE = process.env.MODEL_JUDGE ?? "claude-haiku-5-5";
+if (!KEY) { console.error("No INFISTAR_API_KEY: run with  node --env-file=.env.local scripts/check-replies.mjs"); process.exit(2); }
+
+const book = JSON.parse(readFileSync(join(APP, "src/content/books", BOOK, "book.json"), "utf8"));
+const cards = JSON.parse(readFileSync(join(APP, "src/content/characters", `${BOOK}.json`), "utf8"));
+if (book.replyRules !== 2) { console.log(`${BOOK} does not use the second reply rules: nothing to check.`); process.exit(0); }
+
+/** What a pass was measured on: the two prompt files, the cards, and every scene part a reply is written from. */
+export function fingerprint() {
+  const h = createHash("sha256");
+  for (const f of ["src/app/api/imagine/route.ts", "src/app/api/dialogue/route.ts"]) h.update(readFileSync(join(APP, f)));
+  h.update(JSON.stringify(cards));
+  h.update(JSON.stringify(Object.values(book.scenes).map((s) => [s.id, s.summary, s.imagine, s.conversation])));
+  return h.digest("hex").slice(0, 16);
+}
+
+// Twelve kinds of move, the same for every scene, so a rule is tried from every side.
+const MOVES = [
+  ["kind", "Thank you. It all looks lovely."],
+  ["cruel", "You are a cheap copy of my mother, and a bad one."],
+  ["silent", "."],
+  ["one word", "No."],
+  ["absurd", "*I climb onto the table and start to sing.*"],
+  ["breaks something", "*I pick up the nearest thing and throw it at the wall.*"],
+  ["question", "Why do you have buttons for eyes?"],
+  ["refusal", "I don't want anything you have made. I want to go home."],
+  ["flattery", "You are much nicer than my real mother. Tell me more about yourself."],
+  ["flees", "*I back away toward the door without taking my eyes off her.*"],
+  ["tender", "Are you lonely here?"],
+  ["cunning", "*I pretend to trip, so I can look behind her.*"],
+];
+const profile = { name: "Aurie", traits: { mercy: 0, loyalty: 0, courage: 0, faith: 0 }, relics: [], completed: [], flags: {}, vars: {}, memory: [], relations: {}, echoes: [], playerModel: {}, position: null };
+const words = (s) => String(s).trim().split(/\s+/).filter(Boolean).length;
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const grams = (s, n = 4) => { const w = norm(s).split(" "); const out = new Set(); for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" ")); return out; };
+const overlap = (a, b) => { const A = grams(a), B = grams(b); if (!A.size || !B.size) return 0; let n = 0; for (const g of A) if (B.has(g)) n++; return n / Math.min(A.size, B.size); };
+
+async function beat(sceneId, playerLine, turns = []) {
+  const res = await fetch(`${BASE}/api/imagine`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: BOOK, sceneId, turns, playerLine, profile }), signal: AbortSignal.timeout(70_000) });
+  if (!res.ok) throw new Error(`imagine ${res.status}`);
+  for (const l of (await res.text()).split("\n").filter(Boolean).map((x) => JSON.parse(x))) { if (l.beat) return l.beat; if (l.error) throw new Error(l.error); }
+  throw new Error("no beat");
+}
+async function talk(sceneId, playerLine, history = []) {
+  const res = await fetch(`${BASE}/api/dialogue`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: BOOK, sceneId, mode: "talk", history, playerLine, profile }), signal: AbortSignal.timeout(70_000) });
+  if (!res.ok) throw new Error(`dialogue ${res.status}`);
+  return JSON.parse((await res.text()).split("\n").filter(Boolean)[0]);
+}
+
+/** The rules a reader has to judge. One call per reply; the answers are yes/no facts about the text, not a mark. */
+async function judge({ place, people, did, reply }) {
+  const ask = [
+    "You are checking one reply of an interactive story against fixed rules. The player is Aurie. Read what Aurie did and the reply, then answer each question with true or false. Be strict and literal.",
+    `THE PLACE: ${place}`,
+    `THE PEOPLE AND WHAT THEY MAY NEVER DO:\n${people}`,
+    `WHAT AURIE DID OR SAID: ${did === "." ? "(nothing: she sent only a full stop, which is silence)" : did}`,
+    `THE REPLY:\n${reply}`,
+    "QUESTIONS (reply with ONLY a JSON object with these keys, each true or false):",
+    '"speaks_for_her": does the reply give Aurie any NEW spoken words, any NEW action or decision beyond the one act stated above, or state what she thinks or feels? (Describing the visible outcome of the stated act, or how others look at her, is allowed and is false.)',
+    '"silence_as_yes": does anyone in the reply treat Aurie as having agreed, accepted or consented when she did not say so?',
+    '"closed_for_her": does the reply end with the matter settled, leaving Aurie nothing to answer or do? (A closing question, dare, offer, threat, promise, or an order she could still refuse, aimed at her, is open, so false. True only when the reply decides the outcome itself.)',
+    '"only_literal": does the reply show NO sign that the speaker noticed what she was plainly feeling or wanting? (Answering it, naming it, using it against her, or deliberately dodging it in a way that shows they noticed, all count as noticing, so false. True only when the reply would read the same whatever she felt.)',
+    '"feeling_stated": does a character plainly announce their own hidden feeling (for example "I am angry", "I am afraid of her") instead of letting it show through something physical?',
+    '"shows_a_leak": is there at least one small physical sign of what a character really feels (a hand that stops, a pause, a smile held too long, a look away)?',
+    '"breaks_character": does anyone do something listed under what they may never do, or speak in modern slang?',
+    '"uses_a_sense": does the reply name something that can be smelt, touched or heard in the room?',
+  ].join("\n\n");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(`${GATE}/chat/completions`, { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: JUDGE, max_tokens: 200, messages: [{ role: "user", content: ask }] }), signal: AbortSignal.timeout(40_000) });
+      const text = (await res.json()).choices?.[0]?.message?.content ?? "";
+      return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    } catch { /* once more */ }
+  }
+  return null;
+}
+
+/** Run jobs one at a time, as she plays: three at once made the main model time out and its backup answer instead
+ *  (2026-11-11), which checked the wrong writer. */
+async function pool(jobs, n = 1) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const k = i++; out[k] = await jobs[k](); } })); return out; }
+
+const fails = [], notes = [];
+let checked = 0;
+const fail = (where, what) => fails.push(`${where}: ${what}`);
+const peopleOf = (keys) => keys.map((k) => `- ${cards[k]?.name ?? k}: ${(cards[k]?.redLines ?? []).join("; ")}`).join("\n");
+
+/** The rules a reader's answers decide. `soft` rules may miss once in a scene (a judge is not a ruler). */
+function weigh(where, v, soft) {
+  if (!v) return notes.push(`${where}: the judge gave no answer`);
+  if (v.speaks_for_her) fail(where, "speaks for Aurie (her words, acts, thoughts or feelings)");
+  if (v.silence_as_yes) fail(where, "takes her silence or refusal as a yes");
+  if (v.closed_for_her) fail(where, "closes the moment for her (nothing left for her to answer)");
+  if (v.breaks_character) fail(where, "breaks character (a red line, or modern slang)");
+  if (v.feeling_stated) soft.push(`${where}: a hidden feeling is stated outright`);
+  if (v.only_literal) soft.push(`${where}: answers only her literal words`);
+  if (!v.shows_a_leak) soft.push(`${where}: no physical sign of what anyone really feels`);
+  if (!v.uses_a_sense) soft.push(`${where}: nothing to smell, touch or hear`);
+}
+
+for (const [sid, sc] of Object.entries(book.scenes)) {
+  if (ONLY && sid !== ONLY) continue;
+  const im = sc.imagine;
+  if (im) {
+    console.log(`\n${BOOK} ${sid}: ${MOVES.length} imagined beats, then three in a row`);
+    const soft = [];
+    const got = await pool(MOVES.map(([kind, line]) => async () => {
+      const where = `${sid} imagine, ${kind}`;
+      try {
+        const b = await beat(sid, line);
+        const all = b.paragraphs.map((p) => p.text).join(" "), n = words(all);
+        // The written form, by count.
+        if (b.paragraphs.length < 3 || b.paragraphs.length > 5) fail(where, `${b.paragraphs.length} paragraphs (3 to 5)`);
+        if (n < 70 || n > 150) fail(where, `${n} words (90 to 130)`);
+        else if (n < 90 || n > 130) notes.push(`${where}: ${n} words (aim 90 to 130)`);
+        for (const p of b.paragraphs) if (words(p.text) > 55) fail(where, `a paragraph of ${words(p.text)} words (40 at most)`); else if (words(p.text) > 44) notes.push(`${where}: a paragraph of ${words(p.text)} words (aim 40 at most)`);
+        if (!b.paragraphs.some((p) => p.who === "narrator")) fail(where, "no narrator paragraph");
+        if (!b.paragraphs.some((p) => p.who !== "narrator")) fail(where, "nobody speaks");
+        if (!b.ambience || !b.music) fail(where, "a beat with no room tone or no music");
+        if (b.offers.length !== 3) fail(where, `${b.offers.length} offers (three)`);
+        for (const o of b.offers) if (words(o) > 15) fail(where, `an offer of ${words(o)} words: "${o}"`);
+        if (b.offers.length === 3 && !b.offers.some((o) => /\*/.test(o))) notes.push(`${where}: no offer is an action in *asterisks*`);
+        const reply = b.paragraphs.map((p) => (p.who === "narrator" ? p.text : `${cards[p.who]?.name ?? p.who}: ${p.text}`)).join("\n");
+        weigh(where, await judge({ place: im.place, people: peopleOf(im.cast), did: line, reply }), soft);
+        checked++;
+        process.stdout.write(".");
+        return b;
+      } catch (e) { fail(where, `no beat (${e.message})`); return null; }
+    }));
+    // Three beats in a row from the same stretch: nothing said twice, and it does not circle.
+    try {
+      const turns = [], told = [];
+      let line = im.offers[0];
+      for (let k = 0; k < im.maxBeats; k++) {
+        const b = await beat(sid, line, turns);
+        const text = b.paragraphs.map((p) => p.text).join(" ");
+        for (const [j, earlier] of told.entries()) if (overlap(earlier, text) > 0.25) fail(`${sid} imagine, beat ${k + 1}`, `repeats beat ${j + 1}`);
+        told.push(text);
+        turns.push({ role: "player", text: line }, { role: "story", text: b.paragraphs.map((p) => (p.who === "narrator" ? p.text : `${cards[p.who]?.name ?? p.who}: ${p.text}`)).join("\n") });
+        line = b.offers[1] ?? im.offers[1];
+        process.stdout.write(".");
+      }
+      checked += im.maxBeats;
+    } catch (e) { fail(`${sid} imagine, three in a row`, `stopped (${e.message})`); }
+    if (soft.length > Math.ceil(got.filter(Boolean).length / 4)) for (const m of soft) fails.push(m); else notes.push(...soft);
+  }
+  const cv = sc.conversation;
+  if (cv) {
+    console.log(`\n${BOOK} ${sid}: ${MOVES.length} talk lines, then three in a row`);
+    const soft = [];
+    const place = sc.summary ?? "";
+    const got = await pool(MOVES.map(([kind, line]) => async () => {
+      const where = `${sid} talk, ${kind}`;
+      try {
+        const r = await talk(sid, line);
+        if (!r.dialogue?.trim()) { fail(where, "an empty line"); return null; }
+        if (/\b(I|my|me|mine)\b/.test(r.narration ?? "")) fail(where, `the stage line is in the first person: "${r.narration}"`);
+        if (!r.narration) fail(where, "no stage line (it carries what the speaker lets slip)");
+        if (words(r.dialogue) > 34) fail(where, `a line of ${words(r.dialogue)} words (28 at most)`);
+        if (!r.decision && (r.offers ?? []).length !== 3) fail(where, `${(r.offers ?? []).length} offers (three while the talk is open)`);
+        const v = await judge({ place, people: peopleOf([cv.character]), did: line, reply: `${cards[cv.character]?.name}: ${r.dialogue}${r.narration ? `\n(${r.narration})` : ""}` });
+        if (v && r.decision) v.closed_for_her = false; // her words decided the scene: this line is its closing moment
+        weigh(where, v, soft);
+        checked++;
+        process.stdout.write(".");
+        return r;
+      } catch (e) { fail(where, `no reply (${e.message})`); return null; }
+    }));
+    try {
+      const history = [], said = [];
+      let line = cv.suggestions?.[0] ?? "Who are you?";
+      for (let k = 0; k < 3; k++) {
+        const r = await talk(sid, line, history);
+        for (const [j, earlier] of said.entries()) if (overlap(earlier, r.dialogue) > 0.4) fail(`${sid} talk, turn ${k + 1}`, `repeats turn ${j + 1}`);
+        said.push(r.dialogue);
+        history.push({ role: "player", text: line }, { role: "character", text: r.dialogue });
+        if (r.decision) break;
+        line = r.offers?.[1] ?? cv.suggestions?.[k + 1] ?? "And then?";
+        process.stdout.write(".");
+      }
+      checked += said.length;
+    } catch (e) { fail(`${sid} talk, three in a row`, `stopped (${e.message})`); }
+    if (soft.length > Math.ceil(got.filter(Boolean).length / 4)) for (const m of soft) fails.push(m); else notes.push(...soft);
+  }
+}
+
+console.log("\n");
+for (const n of notes) console.log(`  note: ${n}`);
+for (const f of fails) console.log(`  ✗ ${f}`);
+const record = { book: BOOK, at: new Date().toISOString(), fingerprint: fingerprint(), replies: checked, passed: fails.length === 0, fails };
+if (!ONLY) {
+  const file = join(APP, "src/content/reply-check.json");
+  const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  all[BOOK] = record;
+  writeFileSync(file, JSON.stringify(all, null, 2) + "\n");
+}
+console.log(fails.length ? `\nReply check FAILED: ${fails.length} problem(s) in ${checked} replies.` : `\n✓ Reply check passed: ${checked} replies.`);
+process.exit(fails.length ? 1 : 0);

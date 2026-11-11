@@ -1,0 +1,221 @@
+import { NextResponse } from "next/server";
+import { getBook, getCharacter } from "@/lib/story/load";
+import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
+import { consequenceFlag, meets, relationOf } from "@/lib/state/profile";
+import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
+
+// One written beat of a stretch she steers herself (plan-coraline.md, section 5): she says what she does, and the story
+// answers with a few short paragraphs in several voices, ending on something aimed at her. Words only: each paragraph's
+// voice and any picture are asked for afterwards, so nothing here waits on them.
+//
+// The gateway hands over a Claude reply all at once when it is finished, so her wait grows with the length of the
+// reply (measured 2026-11-11: 13 to 21 s for a whole beat in one call). The beat is therefore written in two calls:
+// first the paragraphs, which go to her at once, then what the beat changes and her next three offers, worked out
+// while she reads. The answer is lines of JSON: {head} (the room's mood and sound), {p} for each paragraph, then
+// {beat}, the whole checked beat.
+export const maxDuration = 60;
+const TELL_WAIT_MS = 25_000, AFTER_WAIT_MS = 15_000;
+
+const MOODS = ["neutral", "warm", "wary", "hostile", "amused", "afraid", "grieving"];
+
+interface Turn { role: "player" | "story"; text: string }
+interface Body {
+  bookId: string;
+  sceneId: string;
+  turns: Turn[]; // this stretch so far: her lines and the beats that answered them (as plain text)
+  playerLine: string;
+  steer?: string; // "Not like that": rewrite the last beat this way (gentler, stranger, faster, or her own words)
+  profile: Profile;
+}
+type Para = { who: string; text: string; sfx: string | null };
+
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const s = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
+const pick = (v: unknown, list: string[]) => (typeof v === "string" && list.includes(v) ? v : null);
+/** The JSON object in a model's reply, whatever it wrapped it in. */
+const parse = (raw: string): Record<string, unknown> => {
+  const j: unknown = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
+  return j && typeof j === "object" ? (j as Record<string, unknown>) : {};
+};
+
+/** Moves her acts here can still earn (not fired, requirements met). */
+function movesLeft(im: Imagine, p: Profile, bookId: string): Record<string, Consequence> {
+  return Object.fromEntries(Object.entries(im.moves ?? {}).filter(([tag, c]) => !p.flags[bookId]?.[consequenceFlag(tag)] && meets(p, bookId, c.requires)));
+}
+
+/** The first call: the beat itself. Its rules are the reply qualities of plan-coraline.md, section 2. */
+function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string }) {
+  const { book, scene, im, cast, profile: p, beatNo, steer } = args;
+  const summary = scene.summary ?? scene.beats.filter((b) => b.text && !b.if).map((b) => b.text).join(" ");
+  const people = Object.entries(cast).map(([key, c]) => {
+    const rel = relationOf(p, key);
+    return `- "${key}" = ${c.name}. Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).`;
+  }).join("\n");
+  const marks = (p.marks?.[book.id] ?? []).slice(-8).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
+  const sounds = book.sounds ?? { music: [], ambience: [], sfx: {} };
+  const last = beatNo >= im.maxBeats;
+  const back = im.back.filter((b) => b.text).map((b) => b.text).join(" ");
+  return [
+    `You are the storyteller of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}, who plays Coraline at her own adult age; everything she sends is what ${p.name} says or does inside the story. She has just told you what she does. Write what happens next: one short beat. Never mention options, choices, the game, or that this is a story.`,
+    `SCENE: ${scene.title}. What the audience has just seen: ${summary}`,
+    `THE PLACE: ${im.place}`,
+    `WHO IS HERE (only these may speak; use the quoted key as "who"):\n${people}`,
+    `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
+    `FORM. Exactly 4 paragraphs, 90 to 130 words in all (count them: never more than 130), each paragraph at most 40 words. A paragraph is either the narrator's ("who": "narrator": third person, present tense, what the room and the people in it do) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
+    `1. READ HER FIRST. In "read" (private, at most 14 words): what ${p.name} is really feeling and wanting beneath what she did: fear, pride, mischief, testing them, hunger, loneliness. Answer THAT, not only the literal act.`,
+    `2. MASKS. In "masks" (private, at most 14 words for each person here): what they feel, and what they let her see. What they say must fit what they let her see; what they feel leaks ONCE, through something physical the narrator notices (a hand that stops, an answer that comes too quickly, a smile held a moment too long). Never state the hidden feeling outright.`,
+    `3. IN CHARACTER. Each person speaks only as their voice and wants allow and never crosses a "Never". No modern slang.`,
+    `4. HER TURN IS HERS. Begin from what she did, as done: show what it does to the room and to them. You may describe the outcome of her act. NEVER add a further act, word, thought or feeling of ${p.name}'s. If she sent nothing, a full stop or one word, that is silence: nobody may take it as yes. The LAST paragraph ends on something aimed at her and left open: a promise, a threat, a dare, an offer or a question. Never settle it for her.`,
+    `5. THE SENSES. Use at least one of these, plainly, where she would meet it: ${im.senses.join("; ")}.`,
+    `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
+    `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above.`,
+    `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
+    `9. FORWARD. This is beat ${beatNo} of ${im.maxBeats}. ${last ? `It is the last: let the beat lean toward what comes next, without writing it: ${back}` : "Open something new each beat; do not circle."}`,
+    `SOUND. The beat is never silent. "ambience": exactly one of [${sounds.ambience.join(", ")}]. "music": exactly one of [${sounds.music.join(", ")}] (the one that fits how the room feels now). Each paragraph has "sfx": null, or, only if that paragraph really contains the sound, one of these (at most two paragraphs in a beat):\n${Object.entries(sounds.sfx).map(([id, what]) => `- ${id}: ${what}`).join("\n") || "- (none)"}\nUse no name that is not on these lists.`,
+    steer ? `SHE DID NOT LIKE YOUR LAST BEAT. Write that same moment again, not a later one, this way: ${steer}. Keep what she did; change how it is told and what the others do.` : "",
+    `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room), ambience, music, read, masks, paragraphs (an array of {"who", "text", "sfx"}).`,
+  ].filter(Boolean).join("\n\n");
+}
+
+/** The second call, made while she reads: what the beat leaves behind, what it changes, and what she might do next. */
+function afterSystem(args: { book: Book; scene: Scene; im: Imagine; profile: Profile }) {
+  const { book, scene, im, profile: p } = args;
+  const moves = Object.entries(movesLeft(im, p, book.id)).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n") || "- (none left)";
+  return [
+    `You keep the continuity of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}. Below are what she just did and the beat that answered it (scene: ${scene.title}). Reply with ONLY a JSON object, no code fences: {"mark", "moves", "offers"}.`,
+    `"mark": if HER act changed something that would still be so tomorrow (she broke, took, opened, promised, named or frightened something or someone), {"what": the fact in at most 12 words, "later": ONE sentence, at most 22 words, third person, present tense, of someone in this house noticing or dealing with it later when she is not there, dry and a little sinister}. Otherwise null. Looking, asking or refusing leaves no mark.`,
+    `"moves": the tags, from this list only, of what HER act clearly did (usually none):\n${moves}`,
+    `"offers": exactly three things ${p.name} might do next, each in HER voice, first person, at most 12 words, plain and dry, each a different stance: one honest or tender; one defiant or dangerous; one curious or cunning, written as an action in *asterisks* (for example "*I pick up the fork and look at my reflection in it.*"). Each must answer the beat's last paragraph. Never "I could" or "I might": she does it.`,
+  ].join("\n\n");
+}
+
+/** One paragraph as it may be shown: the narrator's, or the spoken words of someone who is in the room. */
+function cleanPara(x: unknown, book: Book, cast: Record<string, CharacterCard>): Para | null {
+  const o = (x && typeof x === "object" ? x : {}) as Record<string, unknown>;
+  const who = s(o.who, 40);
+  const spoken = who !== "narrator" && Object.hasOwn(cast, who);
+  // A spoken paragraph is words only: stray quotation marks and *stage directions* go.
+  const text = spoken ? s(o.text, 400).replace(/\*[^*]*\*/g, " ").replace(/^["“”']+|["“”']+$/g, "").replace(/\s+/g, " ").trim() : s(o.text, 400);
+  return text ? { who: spoken ? who : "narrator", text, sfx: pick(o.sfx, Object.keys(book.sounds?.sfx ?? {})) } : null;
+}
+
+/** A paragraph over 45 words is cut in two at the sentence end nearest its middle (its sound stays with the first half). */
+function halved(p: Para): Para[] {
+  if (words(p.text) <= 45) return [p];
+  const ends = [...p.text.matchAll(/[.!?…]["\u201d']?\s+/g)].map((m) => m.index + m[0].length);
+  if (!ends.length) return [p];
+  const cut = ends.reduce((best, e) => (Math.abs(e - p.text.length / 2) < Math.abs(best - p.text.length / 2) ? e : best));
+  return [{ ...p, text: p.text.slice(0, cut).trim() }, { who: p.who, text: p.text.slice(cut).trim(), sfx: null }];
+}
+
+/** What the second call may change: only a mark that reads as one, moves the scene still offers, three new lines. */
+function cleanAfter(raw: Record<string, unknown>, left: Record<string, Consequence>): Pick<StoryBeat, "mark" | "moves" | "offers"> {
+  const m = (raw.mark && typeof raw.mark === "object" ? raw.mark : null) as Record<string, unknown> | null;
+  const seen = new Set<string>();
+  return {
+    mark: m && s(m.what, 120) && s(m.later, 220) ? { what: s(m.what, 120), later: s(m.later, 220) } : null,
+    moves: [...new Set((Array.isArray(raw.moves) ? raw.moves : []).filter((t): t is string => typeof t === "string" && Object.hasOwn(left, t)))].slice(0, 2),
+    offers: (Array.isArray(raw.offers) ? raw.offers : []).map((o) => s(o, 110)).filter((o) => words(o) <= 14).filter((o) => { const k = o.toLowerCase().replace(/[^a-z0-9 ]/g, ""); if (!o || !k || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3),
+  };
+}
+
+export async function POST(req: Request) {
+  const raw = await readJson(req);
+  if (!raw) return NextResponse.json({ error: "bad request" }, { status: 400 });
+  const body: Body = {
+    bookId: cleanString(raw.bookId, 40) ?? "",
+    sceneId: cleanString(raw.sceneId, 20) ?? "",
+    turns: (Array.isArray(raw.turns) ? raw.turns : []).filter((t) => t && (t.role === "player" || t.role === "story") && typeof t.text === "string" && t.text.trim()).slice(-8).map((t) => ({ role: t.role, text: String(t.text).slice(0, 1200) })),
+    playerLine: cleanString(raw.playerLine, LIMITS.line) ?? "",
+    steer: cleanString(raw.steer, 120),
+    profile: cleanProfile(raw.profile),
+  };
+  const book = getBook(body.bookId);
+  const scene = book && Object.hasOwn(book.scenes, body.sceneId) ? book.scenes[body.sceneId] : undefined;
+  const im = scene?.imagine;
+  if (!book || !scene || !im) return NextResponse.json({ error: "unknown scene" }, { status: 400 });
+  const cast: Record<string, CharacterCard> = {};
+  for (const key of im.cast) { const c = getCharacter(book.id, key); if (c) cast[key] = c; }
+  const sounds = book.sounds ?? { music: [], ambience: [], sfx: {} };
+
+  // A rewrite answers the same moment again: its beat number is the last one's, not a new one.
+  const toldSoFar = body.turns.filter((t) => t.role === "story").length;
+  const beatNo = Math.min(im.maxBeats, toldSoFar + (body.steer ? 0 : 1));
+  const did = body.steer ? body.turns.filter((t) => t.role === "player").at(-1)?.text ?? "" : body.playerLine.trim();
+  const messages = [
+    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer }) },
+    ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
+    { role: "user", content: body.steer ? `(Not like that. Again, ${body.steer}.)` : did || `(${body.profile.name} does nothing, and says nothing.)` },
+  ];
+  // Which model writes the beats is a measured choice (MODEL_IMAGINE); on the owner's computer a request may name one,
+  // to compare them on the same beat.
+  const asked = process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined;
+  const order = asked ? [asked] : modelOrder(models.imagine, models.imagineFallbacks).slice(0, 2);
+  type Reply = { choices: { message: { content?: string } }[] };
+  const ask = async (model: string, msgs: unknown[], max: number, wait: number, temp: number) => {
+    const data = await gatewayJson<Reply>("/chat/completions", { model, messages: msgs, ...temperatureFor(model, temp), max_tokens: max }, wait);
+    return parse(data.choices?.[0]?.message?.content ?? "");
+  };
+
+  const enc = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(ctrl) {
+      const put = (o: unknown) => { try { ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch { /* she moved on */ } };
+      const T0 = Date.now();
+      if (mockMode) {
+        const who = im.cast[0];
+        const paragraphs = [
+          { who: "narrator", text: `(Offline stand-in.) The room takes what ${body.profile.name} has done and holds still around it.` },
+          { who, text: "Well. Aren't you a surprise, darling." },
+          { who: "narrator", text: "Nobody moves. Somewhere, something small is ticking." },
+          { who, text: "Go on, then. What will you do next?" },
+        ];
+        put({ head: { mood: "wary", ambience: sounds.ambience[0] ?? null, music: sounds.music[0] ?? null } });
+        for (const p of paragraphs) put({ p: { ...p, sfx: null } });
+        put({ beat: { paragraphs, mood: "wary", mark: null, moves: [], ambience: sounds.ambience[0] ?? null, music: sounds.music[0] ?? null, sfx: [], offers: im.offers } satisfies StoryBeat });
+        return ctrl.close();
+      }
+      // 1. The paragraphs, and at once to her.
+      let told: Para[] = [], head = { mood: "neutral", ambience: null as string | null, music: null as string | null }, writer = "", lastErr: unknown;
+      for (const model of order) {
+        try {
+          const j = await ask(model, messages, 900, TELL_WAIT_MS, 0.9);
+          told = (Array.isArray(j.paragraphs) ? j.paragraphs : []).map((x) => cleanPara(x, book, cast)).filter((x) => x !== null).flatMap(halved).slice(0, 5);
+          if (!told.length) throw new Error("no paragraphs");
+          // A beat far under its form (a model that wrote two lines) is refused while another model can still be asked.
+          if ((told.length < 3 || told.reduce((n, x) => n + words(x.text), 0) < 60) && model !== order.at(-1)) throw new Error("no paragraphs");
+          head = { mood: pick(j.mood, MOODS) ?? "neutral", ambience: pick(j.ambience, sounds.ambience), music: pick(j.music, sounds.music) };
+          reportModel(model, true);
+          writer = model;
+          break;
+        } catch (e) {
+          lastErr = e;
+          // A reply that came but could not be read says nothing about the channel.
+          if (!(e instanceof SyntaxError) && (e as Error).message !== "no paragraphs") reportModel(model, false, e);
+          console.error(`imagine: ${model} failed:`, (e as Error).message.slice(0, 160));
+        }
+      }
+      if (!told.length) { put({ error: String((lastErr as Error)?.message ?? "no reply").slice(0, 120) }); return ctrl.close(); }
+      put({ head });
+      for (const p of told) put({ p });
+      const toldAt = Date.now() - T0;
+      // 2. What it changes, and her next three offers, while she reads. If this cannot be had, the beat still stands.
+      const paragraphs = told.map(({ who, text }) => ({ who, text }));
+      let after: Pick<StoryBeat, "mark" | "moves" | "offers"> = { mark: null, moves: [], offers: [] };
+      const beatText = paragraphs.map((p) => (p.who === "narrator" ? p.text : `${cast[p.who]?.name ?? p.who}: ${p.text}`)).join("\n");
+      try {
+        after = cleanAfter(await ask(writer, [
+          { role: "system", content: afterSystem({ book, scene, im, profile: body.profile }) },
+          { role: "user", content: `WHAT SHE DID: ${did || "(nothing; she stayed silent)"}\n\nTHE BEAT:\n${beatText}` },
+        ], 400, AFTER_WAIT_MS, 0.8), movesLeft(im, body.profile, book.id));
+      } catch (e) {
+        console.error("imagine: the follow-up failed:", (e as Error).message.slice(0, 160));
+      }
+      console.log(`imagine: ${writer} beat ${beatNo}/${im.maxBeats}, ${paragraphs.reduce((n, x) => n + words(x.text), 0)} words: told at ${toldAt} ms, whole at ${Date.now() - T0} ms`);
+      put({ beat: { paragraphs, ...head, ...after, sfx: told.flatMap((x, at) => (x.sfx ? [{ id: x.sfx, at }] : [])).slice(0, 2) } satisfies StoryBeat });
+      ctrl.close();
+    },
+  });
+  return new Response(stream, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+}

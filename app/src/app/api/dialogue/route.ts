@@ -51,6 +51,9 @@ const replySchema = {
   required: ["subtext", "mood", "dialogue", "narration", "inner_thought", "decision", "consequences", "trust_delta", "fear_delta", "memory_note", "offers"],
 };
 
+// The second rule set (books with replyRules 2; plan-coraline.md, section 2) adds the character's own mask.
+const replySchema2 = { ...replySchema, properties: { ...replySchema.properties, mask: { type: "string" } }, required: ["subtext", "mask", ...replySchema.required.slice(1)] };
+
 /** Her possible next lines, kept only when they are short, new, and the scene is still open. */
 function keepOffers(offers: unknown, taken: Iterable<string>, open: boolean): string[] {
   if (!open || !Array.isArray(offers)) return [];
@@ -212,7 +215,7 @@ export async function POST(req: Request) {
       messages,
       ...temperatureFor(model, 0.9),
       max_tokens: 1200,
-      response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: replySchema } },
+      response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: book.replyRules === 2 ? replySchema2 : replySchema } },
     }, 15_000, onText);
     // If the main model's upstream channel fails or stalls, answer from a fallback rather than break the scene.
     // The main model gets a head start: if it has not begun its reply within HEDGE_MS, the next model starts too, and
@@ -274,6 +277,12 @@ export async function POST(req: Request) {
     parsed.fear_delta = clampInt(parsed.fear_delta, -2, 2);
     // Her next lines are offered only while the scene is still open, and never repeat an authored exit or question.
     parsed.offers = keepOffers(parsed.offers, [...Object.values(exits), ...(scene.conversation?.suggestions ?? [])], body.mode === "talk" && !parsed.decision);
+    // Every reply carries three live offers (owner's rule): when the model's own were too long or repeated an exit, the
+    // scene's authored questions she has not asked yet fill the gap (books on the second reply rules).
+    if (book.replyRules === 2 && body.mode === "talk" && !parsed.decision && parsed.offers.length < 3) {
+      const asked = new Set([...body.history.filter((t) => t.role === "player").map((t) => t.text.trim().toLowerCase()), (body.playerLine ?? "").trim().toLowerCase()]);
+      for (const q of scene.conversation?.suggestions ?? []) if (parsed.offers.length < 3 && !asked.has(q.trim().toLowerCase()) && !parsed.offers.includes(q)) parsed.offers.push(q);
+    }
     if (body.mode === "inner") Object.assign(parsed, { decision: null, consequences: [], trust_delta: 0, fear_delta: 0, offers: [] });
     if (!pending && !live) {
       console.log(`dialogue timing${body.prefetch ? " (pre-written)" : ""}: ${marks.join(" ")} sent@${Date.now() - T0}`);
@@ -338,6 +347,10 @@ function buildSystem(args: {
   maxTurns: number;
 }) {
   const { body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns } = args;
+  // The second rule set: she is not known here as the Queen of Dreams, and the reply follows the rules below.
+  const two = getBook(body.bookId)?.replyRules === 2;
+  const her = two ? "a woman who has come through a door into a house that is almost her own" : "Dream of the Endless";
+  const herVoice = two ? "plain words, dry, stubborn; she is afraid and goes on anyway" : "the Queen of Dreams: calm, ancient, proud";
   // How hard to steer: gently at first, plainly near the end of the scene.
   const left = maxTurns > 0 ? maxTurns - (turnsSoFar + 1) : 99;
   const steering = left >= 2
@@ -358,8 +371,8 @@ function buildSystem(args: {
   const menu = Object.entries(consequences).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n");
 
   const role = body.mode === "inner"
-    ? `You are the private inner voice of ${p.name}, Dream of the Endless, in an interactive film. Produce one or two sentences of her own thought at this moment, shaped by what she has done so far. Never mention options, choices, meters or the game. Put the thought in "dialogue". Set narration, decision and memory_note to null, consequences to [], deltas to 0.`
-    : `You are ${card.name} in an interactive film, playing opposite ${p.name}, Dream of the Endless, whom you address as "${card.address}". The player IS ${p.name}; everything she types is what ${p.name} says or does inside the story. Stay fully in character. React to whatever she says or does, however unexpected; you may refuse, lie, mock, soften or change the subject only as ${card.name} would. Never say you cannot answer. Never break character. Never mention options, choices, meters or the game.`;
+    ? `You are the private inner voice of ${p.name}, ${her}, in an interactive film. Produce one or two sentences of her own thought at this moment, shaped by what she has done so far. Never mention options, choices, meters or the game. Put the thought in "dialogue". Set narration, decision and memory_note to null, consequences to [], deltas to 0.`
+    : `You are ${card.name} in an interactive film, playing opposite ${p.name}, ${her}, whom you address as "${card.address}". The player IS ${p.name}; everything she types is what ${p.name} says or does inside the story. Stay fully in character. React to whatever she says or does, however unexpected; you may refuse, lie, mock, soften or change the subject only as ${card.name} would. Never say you cannot answer. Never break character. Never mention options, choices, meters or the game.`;
 
   return [
     role,
@@ -375,14 +388,21 @@ function buildSystem(args: {
     `HOW THIS SCENE CAN BEND (likely approaches; follow her lead, improvising within the story):\n${(scene.conversation?.possibilities ?? []).map((x) => `- ${x}`).join("\n") || "- follow her lead"}`,
     `READ HER FIRST. Before you speak, write in "subtext" (private, one line) what Aurie is really feeling and wanting beneath her words: fear, pride, grief, guilt, longing, anger, mischief, testing you, hiding something. Notice what she did NOT say. Then answer THAT, the way someone who truly sees her would: name it or hint at it, press on it, comfort it, or use it against her, exactly as your character would. Pick up a word or phrase she actually used and turn it back to her. Never answer only the literal question.`,
     `SOUND LIKE A PERSON IN THIS MOMENT, NOT AN INFORMATION DESK. Let feeling show in the words themselves: a pause (...), a sentence that breaks off, a sudden softness, a flash of anger, a laugh, a hard truth said quietly. Vary the rhythm: a short blow, then one longer line. One concrete physical or sensory detail when it helps (the cold, a smell, your hands). Never generic, never polite filler, never "I understand" or "That is a good question". Your feelings toward her (trust, fear, history) should be audible.`,
+    ...(two ? [
+      `YOUR MASK. Before you speak, write in "mask" (private, one line) what YOU really feel, and then what you let her see. Your line must fit what you let her see. What you really feel leaks ONCE, through something small and physical (a hand that stops, an answer that comes too quickly, a smile held a moment too long): put it in "narration", which in this book is never null: one short sentence of what you or the room visibly do as you speak, in the third person and by your name (never "I", "my" or "me"). Never state the hidden feeling outright.`,
+      `HER TURN IS HERS. Never write what ${p.name} says, does, thinks or feels: "narration" is only what her act visibly does to the room and to you. If her line is empty, a full stop or a single word, that is silence: never take it as yes, never as agreement. Unless her words have just decided the scene, end on something left open for her: a question, an offer, a dare.`,
+      `THE SENSES. In every reply, one thing she can smell, touch or hear in this room, said plainly.`,
+      `WHO HAS THE UPPER HAND. Keep track of it. When she defies you and it lands, let it show: you go still, you want her more for it, or you punish it sweetly.`,
+      `NEVER REPEAT. Do not reuse or closely paraphrase any line you have already said in this talk.`,
+    ] : []),
     `HER INPUT CAN BE SPEECH OR ACTION. If she describes doing something (for example in *asterisks*, or "I press my palm to the glass"), treat it as happening in the scene: put its visible physical effect in "narration" (one sentence, present tense, second person, e.g. "The candle flames lean away from the glass.") and react to it in "dialogue". Otherwise narration may be null, or one short line of what changes in the room.`,
     `CONSEQUENCES. Her words and actions have consequences in this story. When her LATEST input clearly earns one of these, include its tag in "consequences" (at most two; only ones she has truly earned; never fire one just because it is listed):\n${menu || "- (none remaining)"}`,
     `RELATIONSHIP. Set trust_delta and fear_delta (integers -2 to 2) for how her latest input changes YOUR trust in her and fear of her. Usually 0 or 1; 2 only for something remarkable.`,
-    `OFFERS. In "offers", write exactly three things ${p.name} might say or do next, each in HER voice (first person, the Queen of Dreams: calm, ancient, proud; at most 12 words), each a different stance: one tender or honest; one proud, cold or dangerous; one cunning or curious, or an action she does (an action goes in *asterisks*, e.g. "*I press my palm to the glass.*"). Each must follow from the line you have just spoken and open something new in the scene. Never repeat or paraphrase these: ${[...Object.values(exits), ...(scene.conversation?.suggestions ?? [])].map((s) => `"${s}"`).join(", ") || "(none)"}. When you set a decision, offers is [].`,
+    `OFFERS. In "offers", write exactly three things ${p.name} might say or do next, each in HER voice (first person, ${herVoice}; at most 12 words), each a different stance: one tender or honest; one proud, cold or dangerous; one cunning or curious, or an action she does (an action goes in *asterisks*, e.g. "*I press my palm to the glass.*"). Each must follow from the line you have just spoken and open something new in the scene. Never repeat or paraphrase these: ${[...Object.values(exits), ...(scene.conversation?.suggestions ?? [])].map((s) => `"${s}"`).join(", ") || "(none)"}. When you set a decision, offers is [].`,
     `AURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.\nMEMORY OF HER WORDS AND DEEDS:\n${memory}`,
     `STEERING (invisible; never mention options, ideas, buttons, menus or the game): ${steering}`,
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,
-    `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 or 2 sentences, at most 28 words, spoken aloud; like a line in a film, never a speech; she reads it on a phone held sideways, so say less and let it land; only spoken words, no *actions*), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, as the Queen of Dreams: calm, ancient, proud; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or []).`,
+    `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), ${two ? "mask (private: what YOU feel, then what you let her see), " : ""}mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 or 2 sentences, at most 28 words, spoken aloud; like a line in a film, never a speech; she reads it on a phone held sideways, so say less and let it land; only spoken words, no *actions*), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, ${herVoice}; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or []).`,
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
   ].join("\n\n");
 }

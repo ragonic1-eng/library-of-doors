@@ -83,6 +83,13 @@ SFX = {
     "atm": (4, "A cash machine beeping and whirring, then banknotes dispensed with a flutter, on a city street"),
     "vending": (4, "A vending machine rattling and dropping several chocolate bars into a metal helmet, in a train carriage"),
     "glass-dagger": (2, "A glass blade drawn quickly, a sharp bright ring of glass, close"),
+    # Coraline pilot (2026-11-11): the other mother's kitchen and the other bedroom. BOOK_ID=coraline.
+    "pan-sizzle": (4, "Food frying and sizzling in a hot pan on a kitchen stove, close, steady sizzle"),
+    "chair-scrape": (2, "A wooden chair leg scraping across a wooden kitchen floor, short, close"),
+    "buttons-click": (2, "Two hard plastic buttons tapped twice on a china plate, small sharp clicks, close, quiet room"),
+    "windup-angels": (4, "Small clockwork wind-up toys whirring and fluttering, tin wings flapping quickly, ticking gears"),
+    "skulls-chatter": (3, "Small plastic toy teeth chattering rapidly, clacking, close"),
+    "rats-pour": (4, "Many small animals scurrying quickly across a wooden floor, dozens of tiny claws skittering, a rush"),
 }
 NEGATIVE = "low quality, music, speech, talking, singing, distortion, noise, bell, chime, beep, static"
 BELL_OK = {"phone-ring", "handbell", "church-bell", "bell-three"}  # these may ring: no bell in their negative prompt
@@ -97,6 +104,7 @@ GEN_SECONDS = 8.0
 STEPS, GUIDANCE, CANDIDATES = 200, 5.0, 2
 TRIES = 4  # seeds tried per key before giving up (the dud is removed, not kept)
 LISTEN_MODEL = os.environ.get("SFX_LISTEN_MODEL", "gpt-audio")
+LISTEN_BACKUP = os.environ.get("MODEL_LISTEN_BACKUP", "gemini-3-flash")  # hears the take when the main listener is down
 
 
 def finish(wave, sr, path, ffmpeg, max_secs=None):
@@ -145,7 +153,16 @@ def describe(path, intent):
         {"type": "input_audio", "input_audio": {"data": data, "format": "mp3"}}, {"type": "text", "text": ask}]}]}
     req = urllib.request.Request(f"{base}/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    text = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"].strip()
+    try:
+        text = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"].strip()
+    except Exception:
+        # The listening model's channel is down (2026-11-11: every gpt-audio channel gone, six takes kept unheard):
+        # the backup listener, a Gemini model on the gateway's own route, hears the same file and is asked the same.
+        req = urllib.request.Request(f"{base.rsplit('/v1', 1)[0]}/v1beta/models/{LISTEN_BACKUP}:generateContent",
+                                     data=json.dumps({"contents": [{"role": "user", "parts": [{"inlineData": {"mimeType": "audio/mp3", "data": data}}, {"text": ask}]}]}).encode(),
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        parts = json.load(urllib.request.urlopen(req, timeout=120))["candidates"][0]["content"]["parts"]
+        return (lambda t: (t, "match: yes" in t.lower()))(" ".join(p.get("text", "") for p in parts).strip())
     if "match:" not in text.lower():  # it answered without listening (rare); one more ask
         text = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"].strip()
     ok = "match: yes" in text.lower()

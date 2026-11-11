@@ -5,16 +5,20 @@ import neverwhere from "@/content/books/neverwhere/book.json";
 import neverwhereCast from "@/content/characters/neverwhere.json";
 import neverwhereShots from "@/content/books/neverwhere/shots.json";
 import neverwhereReady from "@/content/books/neverwhere/ready.json";
+import coraline from "@/content/books/coraline/book.json";
+import coralineCast from "@/content/characters/coraline.json";
 
 // Adding a book = adding a folder under content/books and one line here.
 const books: Record<string, Book> = {
   sandman: sandman as unknown as Book,
   neverwhere: neverwhere as unknown as Book,
+  coraline: coraline as unknown as Book, // a two-scene pilot (status "planning": its door stays shut)
 };
 
 const casts: Record<string, Record<string, CharacterCard>> = {
   sandman: sandmanCast as unknown as Record<string, CharacterCard>,
   neverwhere: neverwhereCast as unknown as Record<string, CharacterCard>,
+  coraline: coralineCast as unknown as Record<string, CharacterCard>,
 };
 
 export function getBook(id: string): Book | undefined {

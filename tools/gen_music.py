@@ -74,6 +74,12 @@ TRACKS = {
     "serpentine": "cold severe aristocratic menace, slow low strings and a dry harpsichord, a stern old lady in a ruined grand house, proud and dangerous, cinematic, slow, no drums",
     "farewell": "bittersweet farewell theme, solo violin and piano over warm strings, a door closing behind a friend, hope and loss together, cinematic, slow, no drums",
     "above": "bright warm hopeful London morning, light strings and gentle piano, playful clarinet, sunshine after the dark, relief and joy, cinematic, moderate tempo",
+    # Coraline pilot (2026-11-11). The other house plays the real house's plain piano tune made warm and a little too
+    # sweet; the other mother's theme is that tune on a music box. BOOK_ID=coraline.
+    "other-welcome": "warm sweet lullaby waltz in a major key, celesta and soft strings with a woman humming the melody, cosy and inviting, a little too sweet, like a perfect home, slow, cinematic, no drums",
+    "beldam": "eerie slow lullaby on a slightly out of tune music box, a single thin high violin note held above it, unsettling and patient, dark fairy tale, very slow, no drums",
+    "rats-dream": "small sinister marching tune, toy piano and tiny hand drums, a creeping children's chant rhythm, mischievous and dark, moderate tempo, cinematic",
+    "meanwhile": "a lonely music box playing a slow lullaby in an empty room, long silences between phrases, cold and quiet, very slow, no drums",
 }
 
 def parse():

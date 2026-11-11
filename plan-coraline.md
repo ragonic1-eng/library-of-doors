@@ -301,3 +301,33 @@ sheets about ¥15, live pictures in play about ¥3 a chapter, sound ¥0. **About
 3. Her face never in live pictures (from behind, silhouette, hands): acceptable?
 4. The three stopped dreams as the reason to go (◆ not in any of the books): approve, or keep it to the cat alone?
 5. The cutaways to the other mother (◆ not in the novel): approve?
+
+---
+
+## 9. The pilot, as built (2026-11-11)
+
+The owner approved all five decisions of section 8 and said "pilot". Built: scenes 2.2 and 2.3, a cutaway (2.31),
+with two placeholder rooms (nobody in them) and unrecorded pilot words. It is a hidden book: its door stays shut on
+the Library page; it opens at `/play/coraline?from=2.2`.
+
+| Piece | Where | What it does |
+|---|---|---|
+| Story beats | `app/src/app/api/imagine/route.ts` | Two calls: the four paragraphs first (to her at once), then the mark, the moves and three new offers while she reads |
+| The panel | `app/src/components/Imagine.tsx` | Three ways to move; paragraphs one at a time with a speaker and a picture button each; "Not like that"; "Walk on" |
+| Live pictures | `app/src/app/api/picture/route.ts` | Ink and wash; Aurie from behind only; six a book for now |
+| Talk rules 2 | `app/src/app/api/dialogue/route.ts` | Only for books with `replyRules: 2`: the character's own mask, her turn left to her, the senses, no repeats |
+| Reply check | `app/scripts/check-replies.mjs` | 12 test moves per scene part plus three in a row; a judge for the rules a count cannot see; record in `src/content/reply-check.json` |
+| Story check | `app/scripts/check-story.mjs` | Imagined stretches: never the real house, three ways to move, a named return beat, sounds from the book's own lists; a rules-2 book ships only with a passing, current reply check |
+| Sound | `tools/gen_sfx.py`, `gen_ambience.py`, `gen_music.py` | 6 effects, 2 room tones, 4 music beds for the pilot; a backup listener (Gemini) when the main one is down |
+
+**Measured.**
+- Who writes the beats: GPT-5.4 keeps the form (4 paragraphs, about 120 words) with words on screen in 6 to 7 s.
+  Claude Haiku 5.5 writes the sharpest lines but took 10 to 17 s and timed out under load; Gemini 3 Flash is quick
+  (3 s) and writes half the length. GPT-5.4 leads, Haiku backs it up (`MODEL_IMAGINE`, `MODEL_IMAGINE_FALLBACK`).
+- This gateway hands over a Claude reply in one piece when it is finished, so a wait grows with the reply's length.
+  That is why the beat is two calls and not one.
+- Live pictures: 8 s (gemini-3.1-flash-lite-image) to 13 s when the gateway is well; 30 to 50 s, or nothing, when not.
+
+**Not in the pilot yet:** recorded narration (no voice at the gateway on the day, and the words are not signed off);
+character sheets (so live pictures invent the other mother's face each time: once her sheet is approved it is attached
+to every live picture); the scrapbook on the reading table; the diary pages; going back to a fork; the theatre.

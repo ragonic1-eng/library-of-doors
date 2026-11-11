@@ -41,6 +41,7 @@ export interface Beat {
   cast?: string[]; // who is in the picture (planning and identity locks); "aurie" marks the hero on screen
   haptic?: Haptic; // the phone answers this moment in her hand (Android; iPhones ignore it)
   gesture?: Gesture; // the story waits for her to do this with her hand (Skip always passes it)
+  mark?: boolean; // the line is the latest thing she left behind in an imagined stretch (its "later" sentence); skipped when she left nothing
 }
 
 /** Vibration patterns for moments that should land in her hand (owner, 2026-10-28). */
@@ -135,6 +136,36 @@ export interface Conversation {
   timeout?: { within: number; exit: string };
 }
 
+/** A stretch she steers herself (owner, 2026-11-11, from his wife's Emochi play: "they generate the next thing that
+ *  happens"): after the scene's beats she says, types or taps what she does, and the story answers with a short written
+ *  beat of several voices, two or three times, before the authored story calls her back (plan-coraline.md, section 5). */
+export interface Imagine {
+  prompt: string; // what the screen asks her
+  where: "other" | "dream"; // the other side of the door, or a dream: never the real house (check-story enforces it)
+  place: string; // the room as it stands, for the writer and for a picture of it: what is here, how it looks
+  cast: string[]; // who is here and may speak (character keys); the narrator always may
+  offers: string[]; // her first three ways in; after that each beat brings three new ones
+  things?: ImagineThing[]; // things in the picture she can tap
+  senses: string[]; // what can be smelt, touched or heard here: every beat uses one
+  maxBeats: number; // 2 or 3, then the story calls her back
+  back: Beat[]; // how the story calls her back, in its own voice
+  moves?: Record<string, Consequence>; // what her acts here can change in the story (each at most once)
+}
+/** A thing in the picture she can tap: where it is (as a find's spot: 0..1 of the picture) and what tapping it does. */
+export interface ImagineThing { id: string; label: string; line: string; x: number; y: number; r: number }
+
+/** One written beat of an imagined stretch: a few short paragraphs, each the narrator's or one character's spoken words. */
+export interface StoryBeat {
+  paragraphs: { who: string; text: string }[]; // who: "narrator" or a character key
+  mood: string;
+  mark: { what: string; later: string } | null; // something lasting she did, and how someone deals with it later
+  moves: string[]; // tags from the scene's moves her act has earned
+  ambience: string | null; // from the book's own lists (Book.sounds), so a made-up beat is never silent
+  music: string | null;
+  sfx: { id: string; at: number }[]; // at: the paragraph it belongs to
+  offers: string[];
+}
+
 export interface Scene {
   id: string;
   title: string;
@@ -149,6 +180,7 @@ export interface Scene {
   ambience?: string; // looping background bed for this scene only (rain, fire, crowd); file audio/ambience/<id>.mp3
   episodeTitle?: string; // micro-episode title shown as a card when this scene opens
   innerVoice?: boolean; // ask the AI for Aurie's private thought before choices
+  imagine?: Imagine; // a stretch she steers herself, after the beats and before the talk or the choices
   conversation?: Conversation;
   choices?: Choice[];
   next?: string; // for scenes with no choices
@@ -170,6 +202,9 @@ export interface Book {
   status?: "planning"; // a branch skeleton: visible in the Developer menu, its door still locked on the title page
   signedOff?: Record<string, string>; // batch letter -> when and by whom it was signed off (plan rule 12: no narration before)
   dense?: string[]; // batches rebuilt to the Sandman's density: one short sentence per beat, a picture on most beats
+  unvoiced?: boolean; // a pilot: its narration is not recorded yet, so lines show for their reading time with no "voice did not arrive" note
+  replyRules?: 2; // the second set of reply rules (plan-coraline.md, section 2): the character's own mask, her turn left to her, the senses
+  sounds?: { music: string[]; ambience: string[]; sfx: Record<string, string> }; // every sound the book owns (sfx: id -> what it is), the lists a written beat may pick from
   feathers?: Record<string, [number, number]>; // Matthew the raven hidden in one still per chapter: still id -> his centre (0..1 of the picture's width, height)
 }
 
@@ -218,6 +253,7 @@ export interface Profile {
   readings?: Record<string, Reading>; // book id -> her Reading at the end of that book (kept when she plays again)
   lastPlayed?: number; // when she last played (ms), so a letter can wait for her after days away
   lettersRead?: number; // when the last letter-while-away was shown (ms): one per absence
+  marks?: Record<string, { what: string; later: string }[]>; // book id -> lasting things she did in imagined stretches, newest last
   feathers?: Record<string, string[]>; // book id -> the stills where she found Matthew and kept his feather (kept when she plays again)
 }
 

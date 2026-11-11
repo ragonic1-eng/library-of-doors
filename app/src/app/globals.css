@@ -1608,3 +1608,32 @@ button, a, .door, .gate, .title-gate, [role="button"] { touch-action: manipulati
 /* A find: the prompt panel lets taps through to the picture (a thing low in the frame sits under it) */
 .gesture-layer.finding { pointer-events: none; }
 .gesture-layer.finding .find-field { pointer-events: auto; }
+
+/* --- A stretch she steers herself (components/Imagine.tsx): written beats of several voices, read a paragraph at a time --- */
+.talk.imagine { z-index: 12; }
+.transcript.beat { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 1.2rem); mask-image: linear-gradient(180deg, transparent, #000 1.2rem); padding-top: 1rem; }
+.transcript.beat::-webkit-scrollbar { display: none; }
+.transcript.beat p { animation: page-in 0.5s var(--ease-page) backwards; }
+.transcript.beat p:not(:last-child):not(.player) { opacity: 0.72; }
+.transcript.beat .told { font-style: italic; color: #ddd2b6; }
+.beat-tools { display: inline-flex; gap: 0.15rem; margin-left: 0.5rem; vertical-align: middle; opacity: 0.6; }
+.beat-tools button { padding: 0.2rem 0.3rem; border: 0; border-radius: 999px; line-height: 0; color: var(--accent); }
+.beat-tools button:hover, .beat-tools button.on { background: rgba(201, 162, 74, 0.18); }
+.beat-tools button.on { animation: breathe 1.4s ease-in-out infinite; }
+.transcript .drawing { opacity: 0.8; }
+.imagine .redo { display: block; margin: 0.3rem 0 0; padding: 0.2rem 0; font-size: 0.85rem; font-style: italic; text-decoration: underline dotted; }
+.redo-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; align-items: center; }
+.redo-pick button { padding: 0.4rem 0.8rem; font-size: 0.9rem; border-radius: 999px; background: rgba(0, 0, 0, 0.5); }
+.redo-pick input { flex: 1; min-width: 9rem; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); color: var(--ink); font: inherit; font-size: 0.95rem; padding: 0.4rem 0.7rem; border-radius: 999px; outline: none; }
+.touch .redo-pick input { font-size: 16px; }
+/* A thing in the picture she can tap: a small breathing light where it is, its name beside it */
+.thing { position: fixed; z-index: 11; transform: translate(calc(-0.5rem - 7px), -50%); display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem; border: 0; background: none; color: #f1e6c8; font-size: 0.82rem; font-style: italic; text-shadow: 0 1px 5px #000, 0 0 12px #000; }
+.thing i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--accent), 0 0 16px 4px var(--gold-glow); animation: thing-glow 2.2s ease-in-out infinite; }
+.thing span { opacity: 0.85; }
+.thing:hover span { opacity: 1; color: var(--accent); }
+@keyframes thing-glow { 0%, 100% { opacity: 0.45; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+/* A picture drawn for her just now arrives as ink bleeding into paper */
+.film.still.drawn:not(.prev) { animation: ink-in 2.6s ease-out both; }
+@keyframes ink-in { from { opacity: 0; filter: blur(14px) contrast(1.6) brightness(1.5); } 60% { opacity: 1; filter: blur(3px) contrast(1.15) brightness(1.1); } to { opacity: 1; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .thing i, .beat-tools button.on { animation: none; } .film.still.drawn:not(.prev) { animation: fade-in 0.9s ease both; } }
+@media (max-height: 520px) { .transcript.beat { max-height: 46dvh; } }

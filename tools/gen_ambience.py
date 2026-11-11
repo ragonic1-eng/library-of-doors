@@ -65,6 +65,9 @@ BEDS = {
     "island-dawn": "Dawn on a wild riverbank with no city at all, a wide river flowing, a dawn chorus of birds, a cold light wind in long grass",
     "hell-empty": "A vast empty cavern after a fire, embers hissing and dying, a faint low wind, a slow drip, cold and silent",
     "meadow": "A summer meadow in the afternoon, bees humming, skylarks singing high up, a soft breeze in long grass",
+    # Coraline pilot (2026-11-11). BOOK_ID=coraline.
+    "other-kitchen": "A cosy kitchen, a kettle simmering gently on a stove, a small fire crackling softly in a hearth, a slow clock ticking, warm and quiet",
+    "other-bedroom": "A quiet bedroom full of clockwork toys, many small mechanisms ticking and softly whirring, a faint music box mechanism turning, no melody",
 }
 NEGATIVE = "low quality, music, speech, singing, distortion, noise, clicks"
 TARGET_DB = -26.0  # a bed under the music (about -19) and the voices (-22), never competing with them

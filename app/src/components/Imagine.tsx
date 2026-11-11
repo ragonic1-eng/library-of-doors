@@ -1,0 +1,273 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Book, Imagine as ImagineT, Profile, Scene, StoryBeat } from "@/lib/story/types";
+import { applyConsequence, applyEffect, remember } from "@/lib/state/profile";
+import type { PcmFeed } from "@/lib/story/pcmFeed";
+import { pictureBox } from "@/components/Gestures";
+
+// A stretch she steers herself (plan-coraline.md, section 5; owner, 2026-11-11, from his wife's Emochi play). She taps
+// an offered line, types her own, or taps a thing in the picture; the story answers with a short written beat in
+// several voices, its own sound, and a picture when she asks for one. After two or three beats the authored story
+// calls her back. Needs a connection: the player skips it offline and plays the canon beats.
+
+type Voice = Promise<Blob | PcmFeed | null>;
+interface Turn { role: "player" | "story"; text: string }
+interface Para { who: string; text: string; sfx?: string | null }
+type Line = { head?: { mood: string; ambience: string | null; music: string | null }; p?: Para; beat?: StoryBeat; error?: string };
+
+const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
+const PICTURES = 6; // pictures she may have drawn in a book for now (about 0.46 yuan each)
+const REDO_MS = 9000; // how long "Not like that" stays after a beat
+const STEERS: [string, string][] = [["Gentler", "more gently, with less menace"], ["Stranger", "stranger and more dreamlike"], ["Faster", "faster, with less talk and more happening"]];
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const now = () => performance.now();
+const readingMs = (text: string) => Math.max(2600, text.split(/\s+/).length * 420 + 1000);
+
+export default function Imagine({ book, scene, im, profile, commit, nameOf, fetchVoice, playVoice, stopVoices, playSfx, setSound, showPicture, logLine, softNote, ripple, onDone }: {
+  book: Book;
+  scene: Scene;
+  im: ImagineT;
+  profile: Profile;
+  commit: (p: Profile) => void;
+  nameOf: (character: string) => string;
+  fetchVoice: (text: string, character: string, speaker?: string, mood?: string) => Voice;
+  playVoice: (blob: Voice, text: string) => { started: Promise<void>; ended: Promise<void> };
+  stopVoices: () => void;
+  playSfx: (id: string) => void;
+  setSound: (s: { ambience: string | null; music: string | null }) => void;
+  showPicture: (picture: Blob) => void;
+  logLine: (who: string, text: string) => void;
+  softNote: (text: string) => void;
+  ripple: (text?: string) => void;
+  onDone: () => void;
+}) {
+  const [paras, setParas] = useState<Para[]>([]); // the beat on screen, as far as it has been written
+  const [shown, setShown] = useState(0); // how many of them she has been shown
+  const [her, setHer] = useState<string | null>(null);
+  const [offers, setOffers] = useState<string[]>(im.offers);
+  const [busy, setBusy] = useState(false); // her move is sent and nothing of the answer is on screen yet
+  const [mine, setMine] = useState(true); // her turn: the offers, the things and the box are live
+  const [redo, setRedo] = useState<"offer" | "pick" | null>(null);
+  const [input, setInput] = useState("");
+  const [how, setHow] = useState("");
+  const [drawing, setDrawing] = useState<number | null>(null);
+  const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
+  const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
+  const token = useRef(0);
+  const turns = useRef<Turn[]>([]);
+  const told = useRef(0);
+  const voices = useRef<Voice[]>([]);
+  const mood = useRef("neutral");
+  const before = useRef<Profile | null>(null); // her state before the beat on screen, so a rewrite replaces what it did
+  const latest = useRef(profile);
+  useEffect(() => { latest.current = profile; }, [profile]);
+  const save = (p: Profile) => { latest.current = p; commit(p); };
+  const box = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const used = profile.vars[book.id]?.pictures ?? 0;
+
+  // Leaving (the scene moves on, or she opens another chapter) silences whatever this stretch was saying.
+  useEffect(() => () => { token.current++; }, []);
+  // The newest paragraph is the one in view.
+  useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [shown, busy, drawing]);
+  // Where the tappable things are on screen right now (the picture is fitted to the screen and slowly zooms). A thing
+  // that falls under the words is left out: it could not be seen or tapped there.
+  useEffect(() => {
+    if (!mine || drawn || !im.things?.length) return;
+    const place = () => {
+      const b = pictureBox(), floor = (panel.current?.getBoundingClientRect().top ?? window.innerHeight) - 16;
+      setSpots(b ? im.things!.map((t) => ({ id: t.id, left: b.left + t.x * b.w, top: b.top + t.y * b.h })).filter((t) => t.top < floor && t.top > 40 && t.left > 30 && t.left < window.innerWidth - 60) : []);
+    };
+    const first = setTimeout(place, 0), every = setInterval(place, 600);
+    return () => { clearTimeout(first); clearInterval(every); };
+  }, [mine, drawn, im.things, paras.length]);
+
+  const finish = () => { token.current++; stopVoices(); onDone(); };
+
+  /** What the beat changes in the story: the moves her act earned, and the mark it leaves. */
+  const applied = (b: StoryBeat, base: Profile, line: string): Profile => {
+    let p = base;
+    for (const tag of b.moves) {
+      const c = im.moves?.[tag];
+      if (!c) continue;
+      p = applyConsequence(p, book.id, im.cast[0], tag, c);
+      ripple(c.ripple);
+    }
+    if (b.mark) p = { ...p, marks: { ...(p.marks ?? {}), [book.id]: [...(p.marks?.[book.id] ?? []), b.mark].slice(-12) }, echoes: [...(p.echoes ?? []), { text: b.mark.what, knownBy: im.cast }] };
+    return remember(p, `At ${scene.title}: ${line}`);
+  };
+
+  const draw = async (i: number, list: Para[], line: string | null) => {
+    if (drawing !== null) return;
+    if ((latest.current.vars[book.id]?.pictures ?? 0) >= PICTURES) return softNote("That is every picture this part can hold. They are kept for you.");
+    const t = token.current;
+    setDrawing(i);
+    // The narrator's words nearest this paragraph say what is to be seen; a spoken line alone would draw a talking head.
+    const seen = [...list.slice(0, i + 1)].reverse().find((x) => x.who === NARRATOR)?.text ?? list.find((x) => x.who === NARRATOR)?.text ?? list[i].text;
+    try {
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(58_000) });
+      if (!res.ok) throw new Error(String(res.status));
+      const picture = await res.blob();
+      if (t !== token.current) return;
+      showPicture(picture);
+      setDrawn(true);
+      save(applyEffect(latest.current, book.id, { vars: { pictures: 1 } }));
+    } catch {
+      if (t === token.current) softNote("The picture would not come. The story carries on.");
+    } finally {
+      setDrawing(null);
+    }
+  };
+
+  /** She does something (or, with `steer`, asks for the last beat again another way). The answer arrives a paragraph
+   *  at a time while it is still being written; each is shown, sounded and spoken as it lands. */
+  const act = async (line: string, steer?: string) => {
+    if (busy || !mine) return;
+    const t = ++token.current;
+    stopVoices();
+    setBusy(true);
+    setMine(false);
+    setRedo(null);
+    setInput("");
+    setHow("");
+    setParas([]);
+    setShown(0);
+    voices.current = [];
+    if (!steer) { setHer(line); logLine(profile.name, line); before.current = latest.current; }
+    const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
+    const first = !steer && told.current === 0;
+
+    // What has arrived so far, and a way for the telling to wait for more.
+    const got: Para[] = [];
+    let whole: StoryBeat | null = null, over = false, wake: (() => void) | null = null;
+    const more = () => { wake?.(); wake = null; };
+    const next = async (i: number) => { while (got.length <= i && !over) await new Promise<void>((r) => (wake = r)); return got[i] ?? null; };
+
+    const telling = (async () => {
+      let pictured = false;
+      for (let i = 0; ; i++) {
+        const pg = await next(i);
+        if (!pg || t !== token.current) return;
+        setBusy(false);
+        setShown(i + 1);
+        if (pg.sfx) playSfx(pg.sfx);
+        logLine(pg.who === NARRATOR ? "Narrator" : nameOf(pg.who), pg.text);
+        // The first beat of a stretch is drawn unasked, from the first thing the narrator shows; after that she asks.
+        if (first && !pictured && pg.who === NARRATOR) { pictured = true; void draw(i, got, line); }
+        // The words are up at once. Their voice plays if it arrives while she is still reading them; a slow voice never
+        // holds the next paragraph back (it stays on the paragraph's speaker button).
+        const began = now();
+        const voice = await Promise.race([voices.current[i], sleep(readingMs(pg.text)).then(() => undefined)]);
+        if (t !== token.current) return;
+        if (voice) await playVoice(Promise.resolve(voice), pg.text).ended;
+        else { const left = readingMs(pg.text) - (now() - began); if (left > 0) await sleep(left); }
+        await sleep(250);
+      }
+    })();
+
+    try {
+      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, turns: turns.current, playerLine: line, steer, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      if (!res.ok || !res.body) throw new Error(String(res.status));
+      const reader = res.body.getReader(), dec = new TextDecoder();
+      let buf = "";
+      const take = (l: Line) => {
+        if (l.head) { mood.current = l.head.mood; setSound(l.head); }
+        if (l.p) { got.push(l.p); voices.current.push(fetchVoice(l.p.text, l.p.who, undefined, mood.current)); setParas([...got]); more(); }
+        if (l.beat) whole = l.beat;
+        if (l.error && !got.length) throw new Error(l.error);
+      };
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (t !== token.current) return;
+        buf += dec.decode(value ?? new Uint8Array(), { stream: !done });
+        for (let nl = buf.indexOf("\n"); nl >= 0; nl = buf.indexOf("\n")) { const l = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1); if (l) take(JSON.parse(l) as Line); }
+        if (done) break;
+      }
+    } catch {
+      if (t !== token.current) return;
+      if (!got.length) {
+        // No beat could be had: the story she was promised carries on from its own next line.
+        softNote("The story could not follow you there just now. It carries on.");
+        return finish();
+      }
+    }
+    if (t !== token.current) return;
+    // The checked beat: anything the first sight of a paragraph missed is put right, and what it changes is applied.
+    // A beat cut off part-way stands as what reached her.
+    const b: StoryBeat = whole ?? { paragraphs: got.map(({ who, text }) => ({ who, text })), mood: mood.current, mark: null, moves: [], ambience: null, music: null, sfx: [], offers: [] };
+    for (let i = got.length; i < b.paragraphs.length; i++) { got.push(b.paragraphs[i]); voices.current.push(fetchVoice(b.paragraphs[i].text, b.paragraphs[i].who, undefined, mood.current)); }
+    setParas([...got]);
+    over = true;
+    more();
+    const text = got.map((pg) => (pg.who === NARRATOR ? pg.text : `${nameOf(pg.who)}: ${pg.text}`)).join("\n");
+    if (steer) turns.current = [...turns.current.slice(0, -1), { role: "story", text }];
+    else { turns.current = [...turns.current, { role: "player", text: line }, { role: "story", text }]; told.current++; }
+    // A rewrite starts again from her state before the beat it replaces (keeping the pictures drawn since).
+    const base = steer && before.current ? applyEffect(before.current, book.id, { vars: { pictures: (latest.current.vars[book.id]?.pictures ?? 0) - (before.current.vars[book.id]?.pictures ?? 0) } }) : latest.current;
+    save(applied(b, base, said));
+    await telling;
+    if (t !== token.current) return;
+    if (told.current >= im.maxBeats) { await sleep(1600); if (t === token.current) finish(); return; }
+    setOffers(b.offers.length === 3 ? b.offers : im.offers);
+    setMine(true);
+    setRedo("offer");
+    setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS);
+  };
+
+  const speak = (i: number) => {
+    const pg = paras[i];
+    if (!pg) return;
+    stopVoices();
+    void playVoice((voices.current[i] ?? Promise.resolve(null)).then((v) => v ?? fetchVoice(pg.text, pg.who, undefined, mood.current)), pg.text);
+  };
+
+  return (
+    <section className="talk imagine" ref={panel}>
+      {mine && !busy && !drawn && spots.map((s) => {
+        const thing = im.things!.find((x) => x.id === s.id)!;
+        return <button key={s.id} className="thing" style={{ left: s.left, top: s.top }} onClick={() => void act(thing.line)}><i aria-hidden="true" /><span>{thing.label}</span></button>;
+      })}
+      <div className="transcript beat" ref={box}>
+        {!her && <p className="aside">{im.prompt}</p>}
+        {her && <p className="player"><span className="who">{profile.name}</span>{her}</p>}
+        {paras.slice(0, shown).map((pg, i) => (
+          <p key={i} className={pg.who === NARRATOR ? "told" : "character"}>
+            {pg.who !== NARRATOR && <span className="who">{nameOf(pg.who)}</span>}
+            {pg.text}
+            <span className="beat-tools">
+              <button aria-label="Hear this" title="Hear this" onClick={() => speak(i)}>
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+              </button>
+              <button aria-label="Draw this" title={used >= PICTURES ? "Every picture is drawn" : "Draw this"} disabled={drawing !== null || used >= PICTURES} className={drawing === i ? "on" : ""} onClick={() => void draw(i, paras, her)}>
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M6 16l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+              </button>
+            </span>
+          </p>
+        ))}
+        {busy && <p className="typing" aria-live="polite">The house is deciding what happens<span className="dots" aria-hidden="true"><i /><i /><i /></span></p>}
+        {drawing !== null && <p className="aside drawing" aria-live="polite">Ink is finding the paper…</p>}
+      </div>
+      {mine && !busy && redo === "offer" && <button className="ghost redo" onClick={() => setRedo("pick")}>Not like that</button>}
+      {mine && !busy && redo === "pick" && (
+        <form className="redo-pick" onSubmit={(e) => { e.preventDefault(); if (how.trim()) void act("", how.trim()); }}>
+          {STEERS.map(([label, steer]) => <button type="button" key={label} onClick={() => void act("", steer)}>{label}</button>)}
+          <input value={how} onChange={(e) => setHow(e.target.value)} placeholder="or say how…" maxLength={100} autoComplete="off" />
+          <button type="button" className="ghost" onClick={() => setRedo(null)}>Keep it</button>
+        </form>
+      )}
+      {mine && !busy && redo !== "pick" && (
+        <ul className="offers" aria-label="Things you might do">
+          {offers.map((o) => <li key={o}><button onClick={() => void act(o)}>{o}</button></li>)}
+        </ul>
+      )}
+      {mine && !busy && redo !== "pick" && (
+        <form className="say" onSubmit={(e) => { e.preventDefault(); if (input.trim()) void act(input.trim()); }}>
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={`Do or say anything, as ${profile.name}…`} enterKeyHint="send" autoComplete="off" autoCapitalize="sentences" maxLength={300} />
+          <button type="submit" disabled={!input.trim()}>Do it</button>
+          {told.current > 0 && <button type="button" className="ghost" onClick={finish}>Walk on</button>}
+        </form>
+      )}
+    </section>
+  );
+}
