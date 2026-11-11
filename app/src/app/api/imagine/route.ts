@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
+import { spend } from "@/lib/server/budget";
 import { consequenceFlag, meets, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -138,6 +139,8 @@ export async function POST(req: Request) {
   const cast: Record<string, CharacterCard> = {};
   for (const key of im.cast) { const c = getCharacter(book.id, key); if (c) cast[key] = c; }
   const sounds = book.sounds ?? { music: [], ambience: [], sfx: {} };
+  // The cap (lib/server/budget.ts): past it, no beat is written and the panel lets the authored story carry on.
+  if (!mockMode) { const budget = await spend(); if (budget.over) { console.log(`imagine: not written, ${budget.reason}`); return NextResponse.json({ error: "capped", reason: budget.reason }, { status: 429 }); } }
 
   // A rewrite answers the same moment again: its beat number is the last one's, not a new one.
   const toldSoFar = body.turns.filter((t) => t.role === "story").length;

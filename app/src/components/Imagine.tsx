@@ -19,6 +19,7 @@ type Line = { head?: { mood: string; ambience: string | null; music: string | nu
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
 const PICTURES = 6; // pictures she may have drawn in a book for now (about 0.46 yuan each)
 const REDO_MS = 9000; // how long "Not like that" stays after a beat
+const REDOS = 2; // rewrites in one stretch (each costs a beat)
 const STEERS: [string, string][] = [["Gentler", "more gently, with less menace"], ["Stranger", "stranger and more dreamlike"], ["Faster", "faster, with less talk and more happening"]];
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const now = () => performance.now();
@@ -57,6 +58,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const token = useRef(0);
   const turns = useRef<Turn[]>([]);
   const told = useRef(0);
+  const redone = useRef(0);
   const voices = useRef<Voice[]>([]);
   const mood = useRef("neutral");
   const before = useRef<Profile | null>(null); // her state before the beat on screen, so a rewrite replaces what it did
@@ -107,6 +109,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     const seen = [...list.slice(0, i + 1)].reverse().find((x) => x.who === NARRATOR)?.text ?? list.find((x) => x.who === NARRATOR)?.text ?? list[i].text;
     try {
       const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(58_000) });
+      if (res.status === 429) { if (t === token.current) softNote("No more pictures today. The story carries on."); return; }
       if (!res.ok) throw new Error(String(res.status));
       const picture = await res.blob();
       if (t !== token.current) return;
@@ -134,7 +137,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     setParas([]);
     setShown(0);
     voices.current = [];
-    if (!steer) { setHer(line); logLine(profile.name, line); before.current = latest.current; }
+    if (!steer) { setHer(line); logLine(profile.name, line); before.current = latest.current; } else redone.current++;
     const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
     const first = !steer && told.current === 0;
 
@@ -168,6 +171,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
 
     try {
       const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, turns: turns.current, playerLine: line, steer, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      if (res.status === 429) { softNote("The house has told enough stories for today. The written story carries on."); return finish(); }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader(), dec = new TextDecoder();
       let buf = "";
@@ -211,8 +215,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     if (told.current >= im.maxBeats) { await sleep(1600); if (t === token.current) finish(); return; }
     setOffers(b.offers.length === 3 ? b.offers : im.offers);
     setMine(true);
-    setRedo("offer");
-    setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS);
+    if (redone.current < REDOS) { setRedo("offer"); setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS); }
   };
 
   const speak = (i: number) => {
