@@ -1,0 +1,303 @@
+# Coraline, Part One: build plan
+
+Written 2026-11-11 after the owner's three questions (are the reply qualities built in; how do the first two books
+lead into this one; is there sound) and Charmaine's four Emochi screenshots. Nothing here is built. Lines in quotes
+are proposals: narration is recorded only after the owner signs it off.
+
+Reads with: `story-map-coraline.md` (the scenes), `bridges.md` (the six-part link), `production/emochi-research.md`
+(the FlowGPT study), `production/directing-method.md`, `LIKENESS.md`.
+
+**Part One = the link from the library + Episode 1 (5 scenes, the real house) + Episode 2 (6 scenes, the other
+house).** The two are built together because the free play she likes only begins in Episode 2.
+
+---
+
+## 1. What her screenshots show, and what changes because of them
+
+Her story: persona "Bella", character "Liam" (a mafia boss), 150 messages in, free "Vanilla" model.
+
+| What is on her screen | What it means | Change to the plan |
+|---|---|---|
+| One reply is about 130 words in four paragraphs, novel prose, third person | She likes to *read a scene*, not trade one-liners | Our talk lines are capped at 28 words. Coraline gets a second reply form, the **story beat**: 3 to 4 short paragraphs, 90 to 130 words |
+| Viktor and Liam both speak in one reply | An ensemble, not one voice | A story beat may carry up to three speakers plus the narrator, each in their own voice |
+| The scene is one she is **not in**: his men drag him from the bin and drive him to a clinic | The story shows what her act did after she left, and what people say about her ("You don't handle a hurricane") | **Cutaways**: after she leaves the other flat, a short scene of the other mother and the rats talking about her |
+| She beat a crime boss and threw him in a bin, and the story took it seriously (three broken ribs) | Her acts land hard and the world keeps the damage | An imagined act leaves a mark that stays: a broken thing stays broken, and is named again later |
+| "She's perfect." He is obsessed with the woman who hurt him | The other person's fixation on *her* is the pull | The other mother is exactly this: she wants Aurie more the more Aurie defies her. Written that way from 2.2 |
+| It ends: "tell her... next time she's going to have to find a bigger bin" | Every beat ends on a hook aimed at her | A story beat's last paragraph is a promise, a threat or a dare addressed to her |
+| A speaker button and a picture button beside **each paragraph** | She chooses which moment to hear and which to see | Same two small buttons on each paragraph of a story beat |
+| The pictures show the scene from outside, her own character in it, dark, near-monochrome with red | She likes seeing herself in the scene | See section 5: her face cannot be drawn live, so she is shown from behind, in silhouette, or by her hands |
+| Dry, dark humour ("like a prize-winning pig") | Tone | The cat and the narrator carry it; Gaiman's own register |
+
+---
+
+## 2. The reply qualities: where each one lives and how it is checked
+
+Kaon's nine groups, most frequent first. "Now" is the live prompt in `app/src/app/api/dialogue/route.ts`
+(`buildSystem`) as it stands today.
+
+| Quality | Now | Added for Coraline | The failing check (`check-replies`, new) |
+|---|---|---|---|
+| **Answers her emotional state** (17%) | **Yes.** "READ HER FIRST": a private `subtext` line on what she feels beneath her words, then answer that | Unchanged | A judge reads her line, the `subtext` and the reply: fail if the reply answers only the literal words |
+| **Gap between what the character shows and means** (16%) | **No.** `subtext` reads *her*, not the character | New private field `mask`: "what you feel" and "what you let her see". The spoken line must fit the second and leak the first once (a pause, a too-quick answer, a hand that stops). The other mother is all mask | Fail if `mask` is empty, or if the spoken line states the hidden feeling outright |
+| **Stays in character and setting** (13%) | **Yes.** Voice, wants, knows, secrets, red lines, canon | Coraline cards written to the map §6 notes (she never admits the snow globe, never plays fair; the cat never gives its name) | Fail on any red line or canon line contradicted; fail on modern slang |
+| **Leaves her room to act** (12%) | **Partly.** "End on something that invites her to decide" | Plain rules: never write what Aurie says, does, thinks or feels. A blank or one-word line from her is silence, not consent. A story beat's last paragraph ends open | Fail if a reply contains Aurie speaking or acting; fail if a silent test line is treated as agreement; fail if the last sentence closes the scene with no exit set |
+| **Physical action and the senses** (12%) | **Partly.** "One concrete physical or sensory detail when it helps" | Required, not optional, in the other house: one thing she can smell, touch or hear in every beat, drawn from the map's list for that room | Fail if no sense word from the room's list appears across two beats running |
+| **Narrative style and tone** (9%) | **Yes.** "Adult, literary, Gaiman register" | Coraline register: plain words, short sentences, dry | Judge compares against three sample paragraphs of the novel's rhythm |
+| **Grounded in what was said** (7%) | **Yes.** "Turn a phrase she used back to her"; memory of her last 12 deeds | Marks: things she broke, took or promised in imagined beats are listed in the prompt for the rest of the book | Fail if a listed mark is contradicted |
+| **Relationship and power** (7%) | **Yes.** Trust and fear numbers colour each line | Adds `hold`: who has the upper hand this turn. When Aurie defies the other mother and lands it, the room shows it (the rats go quiet, the other father looks at her) | Fail if trust or fear moves by 2 with nothing in her line to earn it |
+| **Moves the scene forward** (7%) | **Yes.** Steering toward the exits | Imagined stretches end after 2 to 3 beats on the scene's named return beat | `check-story`: every imagine window names its return beat |
+
+Two more rules from Kaon's findings, both checked: no line repeated or closely paraphrased within four turns (the
+top player complaint), and "Not like that" taps are counted per scene, so a scene that draws many is rewritten.
+
+`check-replies` runs 12 fixed test turns per character (kind, cruel, silent, absurd, an action, a question, a
+refusal, and so on) through the live prompt and fails the build on any rule above. It joins `npm run deploy` beside
+`check-story`.
+
+---
+
+## 3. How the Sandman and Neverwhere lead her here
+
+The six parts of `bridges.md`, made exact. Nothing in the two earlier books is edited; Coraline reads their saves.
+
+### 3a. The reason to go: three dreams that stopped
+
+In the library, a black cat is sitting on the reading table, on the open ledger. Cats walk between dreams in the
+Sandman, so it needs no door. Lucienne shows what it is sitting on: three children's dreams in the ledger that
+stopped in the middle of a sentence, long ago, and were never closed ◆. Their dreamers are somewhere no dream can
+reach. The Queen of Dreams cannot enter that place as herself; it is not the Dreaming and it was never hers. She can
+only go the way it takes children: small, bored, new to a house, through a door that opens on bricks.
+
+That is the Sandman's thread (she is Dream; lost dreamers are hers to find) and Neverwhere's (the people who fall
+through the cracks, the lost child Anaesthesia) tied to the three ghost children of Coraline 3.8, whom she will find
+behind the mirror. The player learns in scene one why this matters to *her*.
+
+### 3b. One opening per ending: scene 0.1 "The library between"
+
+Same scene title as in both earlier books. One still each.
+
+| Where she stands | How Coraline opens |
+|---|---|
+| Neverwhere unfinished | The Neverwhere door still rattles. The cat sits with its back to it, facing the small one: that will keep; this will not |
+| Neverwhere **A**, went back with the marquis (23.1) | She wakes with the silver key. The cat: you followed a man through a wall because he yawned at you; this door will be politer |
+| Neverwhere **A**, Door opened the wall (23.2) | The cat: you know a girl who opens doors. This one was opened by something that should not be able to |
+| Neverwhere **B**, Lady of the Underside (23.3) | The cat finds her at the Floating Market, between two stalls. A lady with a barony can still be fetched by a cat |
+| Neverwhere **C**, the grey Saturday life (23.4) | Lucienne never shelved the book. The cat walks across the picture the girl from Computer Services hung. Lucienne shelves Neverwhere at last as Aurie stands |
+| On top: the Sandman ended at the Wake (end-A) | Daniel is at the shelf; he reads the three stopped dreams aloud and cannot finish them either |
+| On top: the Sandman unfinished, or any other ending | No Daniel; Lucienne reads them |
+
+### 3c. The thread from Gaiman's own text: keys
+
+She arrives carrying the silver Angel's key on its thread (Neverwhere's relic, in her hand in its last scene). In
+Coraline 1.2 her mother takes down "the oldest, blackest key". In 2.1 the black key is "colder than the silver one
+ever was" (only if she holds it). In 3.5 the silver key rattles in the door home and does not fit: relics are not
+shortcuts. At the end the black button key lies on the reading table beside the silver key and the pouch of sand.
+
+### 3d. The way in: three beats, with their sound
+
+| Beat | Picture | Sound |
+|---|---|---|
+| **Approach** (library, 5 s) | Aurie walks to the small brown door; the cat goes ahead. Lucienne: "It is a small door. Most of the important ones are." | Library ambience full: lantern, pages. Library music bed |
+| **Threshold** (library, 10 s) | The door opens on rain; drizzle blows across the reading table; the lantern flame leans. Inner voice, one line. She sits. **Her act:** she presses and holds to close her eyes | Cue: door-creak-old. Rain ambience rises under the library's over 8 s. Library music thins to one held note |
+| **Arrival** (Coraline, 10 s, clip) | The same door from the other side, closing: now a drawing-room door in the corner. A woman in a blue hooded coat seen from behind at a rain-streaked window. **Her act:** she holds to open her eyes | Library sound finishes fading. Old-house ambience: a clock, pipes. The book's piano enters only on the first narrated line |
+
+No black frame, no page of words (the immersive-opening rule).
+
+### 3e. Death at the dead ends
+
+Coraline has two: accepting the buttons (2.6C) and leaving without her parents. At each, her sister is waiting, the
+shared clip reused from Neverwhere at no cost: you don't die in a dream, little sister; you wake. The picture cuts at
+the needle; Aurie is never shown with buttons (standing rule). She is rolled back a few scenes.
+
+### 3f. Echoes in Part One (read from her saves; words only)
+
+| Coraline scene | If earlier she... | Then |
+|---|---|---|
+| 1.3 the dream of the rats | met the Corinthian (Sandman) | Inner voice: she has met a thing that kept other people's eyes |
+| 1.4 the fog | crossed Night's Bridge (Neverwhere 6.2) | She counts herself when she comes out of it, and does not know why |
+| 1.5 the stone | kept the feather (Neverwhere) | It goes in the same pocket. Miss Spink: a girl who keeps things. Good |
+| 2.2 the other mother's table | sat across from Lucifer (Sandman 2.6) | **A new choice:** "I have been offered everything before. By better liars." Counts as refusing; she is wary from then on |
+| 2.4 the cat | took Matthew (Sandman) | The cat: you keep a raven. I have decided not to mind |
+| any | always | Her mercy and loyalty numbers arrive with her |
+
+`check-story` already fails the build if any of these names a scene or flag that does not exist.
+
+---
+
+## 4. Sound: every scene has music, a room tone and effects
+
+Three layers, as in both earlier books, and the standing rules hold: music never louder than the voice
+(`level_audio.py`), `audit_sound.py` must pass, beds at least 55 s, every effect checked by ear before it is kept.
+All made locally at no cost: music with `tools/gen_music.py` (MusicGen), room tones with `tools/gen_ambience.py`
+and effects with `tools/gen_sfx.py` (AudioLDM 2).
+
+### 4a. Music beds (11 new)
+
+| Bed | What it is | Where |
+|---|---|---|
+| rain-day | Upright piano, few notes, a lot of air. Plain on purpose | 1.1, 1.2, 2.1 |
+| hall-night | Low bowed strings; a dry ticking figure | 1.3 |
+| rats-dream | Small drums and a toy piano, a marching round | 1.3 dream, 2.3 |
+| fog | Muted clarinet over harp harmonics | 1.4 |
+| parlour-waltz | A faded music-hall waltz, as if from a gramophone in the next room | 1.5 |
+| other-welcome | **The rain-day tune again**, now warm: celesta, strings, a hummed line. A little too sweet | 2.2, 2.3 |
+| beldam | The same tune on a music box, one note flat | 2.2 when she refuses; 2.6 |
+| cat | Plucked double bass and brushes. Dry | 2.4 |
+| theatre | A pit orchestra overture, slightly out of tune | 2.5 |
+| buttons | The beldam bed stripped to one held note and a needle-thin high string | 2.6 |
+| meanwhile | The music box alone, slower | The cutaways |
+
+The passage between the houses has **no music**, only its room tone. The library reuses its existing bed.
+
+**The copy decays in the music too.** `other-welcome` will exist in four states across the book: perfect (Part
+One), one instrument a quarter-tone flat (Episode 3), flat and boxy like a photograph (Episode 4), then only the
+scratch of its rhythm. Part One uses the first and lets the second in for the last ten seconds of 2.6.
+
+### 4b. Room tones (9 new loops, 3 reused)
+
+old-house-day (a clock, pipes, far traffic) · fog-garden (dripping, everything muffled) · parlour (a clock, a dog
+snoring, knitting needles) · store (shop murmur, a tannoy) · other-kitchen (a pan, a kettle, a fire that is too
+cosy) · other-bedroom (clockwork ticking and whirring) · other-garden (crickets that stop when she moves) ·
+theatre-house (dogs panting and shifting in velvet seats) · passage (slow air, like breath, far too big).
+Reused: rain, night-room, the library.
+
+### 4c. Effects (30 new)
+
+| Scene | Cues |
+|---|---|
+| Link | door-creak-old, cat-land |
+| 1.1 | pebble-plop-well, long-grass, cat-drop-wall |
+| 1.2 | rain-on-pane, typing-keys, key-clink-doorframe, key-turn-clunk, bricks (a palm on brick) |
+| 1.3 | scuttle-ttt, long-creak, light-switch |
+| 1.4 | boots-wet-steps, mice-feet |
+| 1.5 | teacup-china, stone-in-palm |
+| 2.1 | chair-drag, key-cold-clink, key-turn-clunk, cold-air |
+| 2.2 | pan-sizzle, chair-scrape, buttons-click (two taps, like fingernails on glass) |
+| 2.3 | windup-angels, skulls-chatter, rats-pour |
+| 2.4 | bulbs-buzz, cat-land |
+| 2.5 | torch-click, unicycle, knife-thud-board, dogs-applause, chocolate-box |
+| 2.6 | buttons-on-china, needle-ting, hand-scuttle, heartbeat, armchair-settle |
+
+### 4d. Animated overlays (standing rule: every scene has one, above the picture)
+
+Rain streaks (1.2, 2.1) · fog drift (1.4) · dust in a shaft of light (drawing room, parlour) · red points in the
+dark (1.3, 2.3) · bulbs flickering blue and red (2.4, 2.5) · black thread drifting like weed (2.6) · the passage
+walls breathing.
+
+### 4e. Sound in the parts she imagines
+
+A generated beat is never silent. With each story beat the model also returns, from **closed lists** (the tables
+above): one room tone, up to two effects with the paragraph each belongs to, and one music bed. The player plays
+them exactly as it plays authored beats. A name not on the list is dropped and logged; `check-replies` fails if the
+test turns return any. So if she writes that she kicks the kitchen table, she hears chair-scrape and the other
+kitchen, under the beldam bed.
+
+### 4f. Voices
+
+Cast voices are chosen with their character sheets and approved the same way. One known problem to solve first: both
+main voice channels at the gateway are gone, so live lines come from the backup voice at 10 to 19 s each. A
+four-paragraph story beat cannot wait a minute. So: the words show at once; the first paragraph's voice is made
+first and plays when ready; the rest are made side by side in the background; and each paragraph has its own speaker
+button, as on her Emochi screen. The pilot measures this before anything else is built on it.
+
+---
+
+## 5. The parts she imagines: exact behaviour
+
+**Where.** Only where the map marks it, and only on the other side of the door, with one exception: the dream at
+the end of 1.3 (she is Dream; a dream is hers to steer). Part One has five: the 1.3 dream, 2.2 at the table, 2.3
+the bedroom, 2.3A exploring the flat, 2.5 on the stage.
+
+**How she moves.** Three ways, always all three: tap one of three offered lines; type or speak her own; tap a
+thing in the picture (the wardrobe, the toybox, the hall picture of the boy and the bubbles).
+
+**What comes back.** A story beat as in section 1: 3 to 4 paragraphs, 90 to 130 words, up to three speakers and the
+narrator, last paragraph a hook aimed at her. Paragraphs appear one at a time with their voice, never a wall of
+text. Then three new offers.
+
+**Marks.** What she breaks, takes, promises or names is stored and stays true: listed to the model for the rest of
+the book, and named again by someone later (rule 2 above; the screenshot's "three broken ribs").
+
+**How long.** Two or three beats, then the scene's return beat arrives in the story's own voice (the other mother
+calls her to dinner; the cat is on the wall). She can end it sooner by walking on.
+
+**"Not like that."** For five seconds after a beat: gentler, stranger, faster, or her own words. One rewrite.
+
+**Pictures.** A small picture button on each paragraph; the first beat of each window draws one unasked. The picture
+arrives 20 to 40 s after the words, as ink bleeding into paper, which suits a world still being made for her. Drawn
+as one to three comic panels in ink and wash, near-monochrome with one colour (the red of the other mother's nails).
+**Her face is never drawn live:** the likeness audit runs on this computer, not on the live site, so it cannot check
+a picture made while she plays. Aurie appears from behind, in silhouette, or as her hands. Her face stays in the
+authored stills and clips, which are audited. Cap: 6 pictures a chapter (about ¥3). All are kept on the reading
+table as her own comic of the chapter.
+
+**The effect on the story.** Eating, wearing or playing with the other mother's things in an imagined beat raises
+FOG; politeness to the cat raises CAT_TRUST; COURAGE moves only if she was afraid and did it anyway (pillar 1). The
+model proposes; the game allows only moves the scene lists.
+
+**Cutaways.** Two in Part One, authored and recorded, with one generated paragraph inside each that uses her marks:
+after 2.3 (the other father, alone, practising what to say to her) and after 2.6 (the other mother clearing the
+china plate, the rats asking whether she will come back: "She will. They always want to be asked twice.").
+
+**Offline.** Imagine windows, picture buttons and "Not like that" need the internet. Offline they are hidden and the
+canon beat plays; talks fall to the story's choices as now.
+
+---
+
+## 6. Scene sheet
+
+Per the cost rule, stills with an animated overlay by default; video for the key moment of a scene. Every scene has
+at least two choices or a talk, never one button. A game in each chapter, on every road.
+
+| Scene | Pictures | Her part | Music · room tone |
+|---|---|---|---|
+| 0.1 The library between | 1 still per opening (5), the ledger | Talk: Lucienne and the cat (open) | library · library |
+| L.1 The small door | Approach still, threshold clip, arrival clip | Two eye-holds | library → rain → old-house-day |
+| 1.1 The grounds | 6 stills, 1 clip (the cat on the wall) | 3 choices. **Game, find:** the boarded well in the long grass | rain-day · fog-garden |
+| 1.2 The rainy day | 7 stills, 1 clip (the key, the bricks) | **Game, find:** the fourteenth door (the book's own counting game). 2 choices | rain-day · rain |
+| 1.3 Something in the hall | 5 stills, 1 clip (the shadow) | 3 choices. **Imagine:** the dream | hall-night → rats-dream · night-room |
+| 1.4 The fog | 6 stills | Talk: Mr Bobo, 3 exits | fog · fog-garden |
+| 1.5 Tea leaves | 6 stills, 1 clip (the stone) | Talk: Miss Spink and Miss Forcible, 3 exits. **Game, trace:** the shape in the tea leaves | parlour-waltz · parlour |
+| 2.1 The black key | 6 stills, 1 clip (the bricks gone) | 3 choices | rain-day · store → old-house-day → passage |
+| 2.2 The other mother | 6 stills, 1 clip (she turns: the buttons) | Talk, 2 exits + the Lucifer echo. **Imagine:** at the table. **Game, find:** what is different in this kitchen | other-welcome → beldam · other-kitchen |
+| 2.3 The other bedroom | 6 stills, 1 clip (the rats into the coat) | 2 choices. **Imagine:** the bedroom, then the flat. Cutaway 1 | rats-dream → other-welcome · other-bedroom |
+| 2.4 The cat | 5 stills, 1 clip (the cat speaks) | Talk: the cat, 2 exits, first person and close | cat · other-garden |
+| 2.5 The theatre | 7 stills, 2 clips (the coats open; the knife) | 2 decisions. **Imagine:** on the stage. **Game, duel:** hold still for the knife | theatre · theatre-house |
+| 2.6 Buttons | 6 stills, 2 clips (the plate; the passage home) | Talk, 3 exits (one is the dead end, to Death). Cutaway 2 | buttons → beldam · other-kitchen → passage |
+
+About 72 stills and 13 clips.
+
+---
+
+## 7. Cast, cost, order
+
+**New character sheets (each shown to the owner and approved before use):** the mother, the father, the other
+mother, the other father, the black cat, Miss Spink, Miss Forcible, the young Spink and Forcible, Mr Bobo, the
+other Mr Bobo, the Scottie usher, the rats. Her parents are drawn Asian, as she is. Aurie's own sheet gains the
+blue hooded coat, red scarf and yellow wellingtons. Lucienne, Daniel and Death are already approved.
+
+**Cost, as an estimate before retakes:** stills about ¥35, clips about ¥50 (13 clips, about 6 s, ¥0.6 a second),
+sheets about ¥15, live pictures in play about ¥3 a chapter, sound ¥0. **About ¥100 to ¥130 for Part One.**
+
+**Order, each step with its check:**
+
+1. **Pilot: scenes 2.2 and 2.3 only**, with placeholder pictures and two sheets (the other mother, the other
+   father): the story beat, three ways to move, marks, "Not like that", live sound from the closed lists, the
+   paragraph buttons, and `check-replies`. *Check:* `check-replies` passes; the owner plays it; voice wait measured.
+2. Owner's word on the pilot, then the opening lines of section 3b for sign-off.
+3. Sheets for approval; then stills and clips from the approved sheets; likeness audit on every face.
+4. Sound: 11 beds, 9 room tones, 30 effects; `audit_sound.py` passes.
+5. The link and Episode 1, then Episode 2. *Checks:* `check-story` (every road meets a game, every imagine window
+   has a return beat, every cross-book echo resolves), the sense reads with fresh readers until a round is clean,
+   the one-story audit.
+6. Deploy only on the owner's word; `check-live` must pass.
+
+---
+
+## 8. Still the owner's to decide
+
+1. Is "the third story" Coraline? (Assumed throughout.)
+2. Story beats of 90 to 130 words, on a phone held sideways: right, or shorter?
+3. Her face never in live pictures (from behind, silhouette, hands): acceptable?
+4. The three stopped dreams as the reason to go (◆ not in any of the books): approve, or keep it to the cat alone?
+5. The cutaways to the other mother (◆ not in the novel): approve?
