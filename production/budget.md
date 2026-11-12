@@ -85,3 +85,17 @@ Not built, and worth considering next:
   beat that slips into modern slang or out of character and ask for it again. The build-time check already catches
   this on fixed turns; a live gate would catch it on hers.
 - **Voice the narrator's paragraphs only on tap**, which is the single biggest saving (section 2).
+
+## 5. A second key for the live site (owner, 2026-11-12: "yes")
+
+The meter counts everything the key has spent, so while the live site shares the production key, the owner's own
+picture, clip and sound work counts against her ¥20 a day. The fix is a key of its own for the site; nothing in the
+code changes, because the server reads whichever key Vercel holds.
+
+1. On infistar.ai, make a new API key named for the site (for example `library-of-doors-live`).
+2. In Vercel, project library-of-doors, Settings, Environment Variables: replace the value of `INFISTAR_API_KEY`
+   (Production) with the new key. Never paste it anywhere else.
+3. Redeploy (`npm --prefix app run deploy`); the live check at the end proves the new key answers.
+4. Keep the old key in `app/.env.local` for production work on this computer.
+
+From then on the caps in section 3 measure her play alone.

@@ -81,12 +81,18 @@ Files: `app/src/components/Library.tsx` (new), `app/src/app/page.tsx`, `app/src/
 `app/src/components/Player.tsx`, `app/src/lib/uiSound.ts` (the lantern), `app/src/app/globals.css`;
 `app/src/components/Door.tsx` removed.
 
-## 4. Open
+## 4. Done since (owner, 2026-11-12: "2, 3, 4 yes and fix it")
 
-- The library picture is the Sandman's reading room before the Doors wall has its names carved: it shows
-  NEVERWHERE, CORALINE and THE ALCHEMIST, and the open door is the Sandman's. When a book opens, its door in the
-  picture should open too (a second version of the plate with that door ajar and light spilling).
-- A short clip of the lantern lighting (the flame rising, dust turning in it) would replace the mask animation and
-  make the first touch a filmed moment. About ¥4.
-- Neverwhere is playable but its door is still shut on the wall ("Not yet."), as it was before today; the owner
-  decides when it opens.
+- **Neverwhere's door is open.** The book's `status: planning` is gone: it is a live book, so its door on the wall is lit,
+  named and carries her saved place. The only two things it still lacked, the rat and the cuckoo sound effects, were made.
+- **The plate follows the open doors.** `library-hub-nw.jpg` (an edit of the plate) shows the Neverwhere door ajar on a
+  brick tunnel with a green gaslight; `page.tsx` picks the plate by the set of books that can be read, so the next book
+  to open gets its own plate the same way. Kept in `assets/plates/library/`.
+- **The lantern lighting is filmed.** A 2.8 s clip from the same plate (wan2.7-i2v through the gateway, the new
+  `scripts/clip-from-still.mjs`): the flame rises in the glass and the light widens on the table while the room keeps its
+  cool light. It plays from her touch under the opening mask and stays on its last frame; the still underneath is the
+  same frame, so a phone that cannot play it loses nothing. Three takes were needed (about ¥9): the first was filmed on
+  the old plate, the second let the flame climb out of the glass into a torch and warmed the whole room, the third held
+  the room but the flame still climbed after three seconds, so it is cut at 2.8 s where the flame is still a tip at the
+  chimney.
+- **A second key** for the live site: steps for the owner in production/budget.md section 5 (nothing in the code changes).

@@ -12,7 +12,8 @@ import Ambience from "@/components/Ambience";
 // by nothing. Her first touch lights the lantern on the table: the room comes up out of the dark from the lantern,
 // the theme rises, the dedication is said once. The doors are the doors in the picture. Touching one walks her into it:
 // the camera goes through the door and the book opens on its first frame, with no second title page between
-// (production/entrance-research.md).
+// (production/entrance-research.md). The lighting is filmed: a clip of the lantern's flame rising, made on the same
+// plate, plays from her touch and stays on its last frame; the dark mask opens over it.
 
 export interface LibraryBook {
   id: string;
@@ -23,13 +24,12 @@ export interface LibraryBook {
   episodes?: Record<string, string>; // scene id -> chapter title, for the scenes that open a chapter
 }
 
-const PICTURE = "sandman/stills/library-hub.jpg";
 const LANTERN = { x: 0.502, y: 0.76 };
 const THROUGH_MS = 1400; // the walk through the door, before the book page opens
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
 const read = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 
-export default function Library({ books, version }: { books: LibraryBook[]; version?: string }) {
+export default function Library({ books, picture, clip }: { books: LibraryBook[]; picture: string; clip?: string }) {
   const router = useRouter();
   const [lit, setLit] = useState<"dark" | "lighting" | "lit">("dark");
   const [spots, setSpots] = useState<Record<string, { left: number; top: number }>>({});
@@ -38,6 +38,7 @@ export default function Library({ books, version }: { books: LibraryBook[]; vers
   const [notYet, setNotYet] = useState<string | null>(null);
   const [where, setWhere] = useState<Record<string, string>>({}); // book id -> the chapter her saved place is in
   const img = useRef<HTMLImageElement>(null);
+  const vid = useRef<HTMLVideoElement>(null);
   const going = useRef(false);
 
   // Back from a book, the page has already been touched: the room is lit from the start.
@@ -76,6 +77,8 @@ export default function Library({ books, version }: { books: LibraryBook[]; vers
     if (lit !== "dark") return;
     setLit("lighting");
     uiSound("lantern");
+    const v = vid.current;
+    if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) { v.currentTime = 0; v.play().then(() => v.classList.add("on")).catch(() => { /* the still underneath is the same frame */ }); }
     document.dispatchEvent(new CustomEvent("lod:lantern")); // TitleControls: music, full screen, landscape
     setTimeout(() => setLit("lit"), 2600);
   };
@@ -94,8 +97,8 @@ export default function Library({ books, version }: { books: LibraryBook[]; vers
     const href = `/play/${b.id}`;
     router.prefetch(href);
     // The camera goes through this door: the picture grows from where the door is.
-    const el = img.current, box = pictureBox();
-    if (el && box) {
+    const box = pictureBox();
+    for (const el of [img.current, vid.current]) if (el && box) {
       const r = el.getBoundingClientRect();
       el.style.transformOrigin = `${box.left + b.at.x * box.w - r.left}px ${box.top + b.at.y * box.h - r.top}px`;
     }
@@ -106,13 +109,14 @@ export default function Library({ books, version }: { books: LibraryBook[]; vers
     setTimeout(() => (navigator.onLine ? router.push(href) : window.location.assign(href)), THROUGH_MS);
   };
 
-  const src = `${CLIP_BASE}/${PICTURE}${version ? `?v=${version}` : ""}`;
+  const src = `${CLIP_BASE}/${picture}`;
   const wants = read("dedication", "") !== "seen"; // the dedication is said once per phone
 
   return (
     <div className={`library ${lit} ${through ? "through" : ""}`} onClick={lit === "dark" ? light : undefined} role={lit === "dark" ? "button" : undefined} tabIndex={lit === "dark" ? 0 : undefined} aria-label={lit === "dark" ? "Light the lantern" : undefined} onKeyDown={(e) => { if (lit === "dark" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); light(); } }}>
       <div className="sway">
         <img ref={img} className="film" src={src} alt="" />
+        {clip && <video ref={vid} className="film lantern-film" src={`${CLIP_BASE}/${clip}`} muted playsInline preload="auto" aria-hidden="true" />}
         <Ambience fx="dust" />
         <div className="library-dark" style={lantern ? { ["--lx" as string]: `${lantern.left}px`, ["--ly" as string]: `${lantern.top}px` } : undefined} />
         <div className="vignette" />

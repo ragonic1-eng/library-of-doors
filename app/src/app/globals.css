@@ -1562,6 +1562,9 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .library { position: absolute; inset: 0; cursor: default; }
 .library.dark { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .library .film { transition: transform 1.4s cubic-bezier(0.55, 0, 0.9, 0.4), filter 1.4s ease; }
+/* The lantern lighting, filmed: over the still, shown once it plays, and left on its last frame (the lit room) */
+.lantern-film { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.3s ease; }
+.lantern-film.on { opacity: 1; }
 /* The dark: everything but a breath of the lantern, until it is lit; then it opens from the lantern outward */
 .library-dark { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #000;
   -webkit-mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 75%), transparent 0, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 40px));
