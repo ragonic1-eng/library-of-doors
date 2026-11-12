@@ -25,7 +25,8 @@ try {
 // 2. One real (tiny) call through the gateway with the key Vercel holds: conversations and live voices need it.
 try {
   const j = await (await get("/api/dialogue?warm=1")).json();
-  if (j.warmed) ok(`gateway answers with the live key (${j.ms} ms)`);
+  if (j.warmed && j.main === false) ok(`characters reply through the backup model ${j.model} (${j.ms} ms); NOTE: the main reply model is not answering at the gateway right now`);
+  else if (j.warmed) ok(`gateway answers with the live key (${j.ms} ms)`);
   else fail("gateway refused the live call: conversations and character voices are down. Check INFISTAR_API_KEY in Vercel (Settings > Environment Variables), then redeploy");
 } catch (e) { fail(`dialogue warm-up could not run: ${e}`); }
 

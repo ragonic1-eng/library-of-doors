@@ -91,15 +91,19 @@ export async function GET(req: Request) {
   // `?warm=1`: one tiny real call through the configured gateway, so the model path is open before her first line.
   if (url.searchParams.get("warm") === "1" && !mockMode) {
     const t0 = Date.now();
-    try {
-      await gatewayJson("/chat/completions", { model: models.dialogue, max_tokens: 16, messages: [{ role: "user", content: "Say: ready" }] }, 15_000);
-      reportModel(models.dialogue, true);
-      return NextResponse.json({ ok: true, warmed: true, ms: Date.now() - t0 });
-    } catch {
-      // The main model is down right now: bench it, so her first line goes straight to a fallback.
-      reportModel(models.dialogue, false);
-      return NextResponse.json({ ok: true, warmed: false, ms: Date.now() - t0 });
+    // The models in the order a real line would try them. A main model that is down is benched, so her first line goes
+    // straight to a backup; the answer says which model spoke (2026-11-12: Claude Haiku hung at the gateway for an
+    // evening while both backups answered in two seconds, and the live check called that "characters are down").
+    for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
+      try {
+        await gatewayJson("/chat/completions", { model, max_tokens: 16, messages: [{ role: "user", content: "Say: ready" }] }, model === models.dialogue ? 15_000 : 10_000);
+        reportModel(model, true);
+        return NextResponse.json({ ok: true, warmed: true, model, main: model === models.dialogue, ms: Date.now() - t0 });
+      } catch (e) {
+        reportModel(model, false, e);
+      }
     }
+    return NextResponse.json({ ok: true, warmed: false, ms: Date.now() - t0 });
   }
   // The probe spends a little and names the region, so it answers only to the secret set in PROBE_SECRET.
   const probe = url.searchParams.get("probe"), secret = process.env.PROBE_SECRET;
