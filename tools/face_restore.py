@@ -18,7 +18,10 @@ FF_PY = os.path.join(ROOT, "tools", "venv-ff", "Scripts", "python.exe")
 # Each book keeps its own restored clips; the book is read from the clip's path (assets/clips/<book>/...).
 OUT_OF = lambda book: os.path.join(ROOT, "assets", "clips", book, "_ff")
 PUBLIC_OF = lambda book: os.path.join(ROOT, "app", "public", "clips", book)
-book_of = lambda clip: "neverwhere" if os.sep + "neverwhere" + os.sep in os.path.abspath(clip) else "sandman"
+# Any book that has a folder under app/src/content/books (Coraline joined 2026-11-13: its clips were being filed under
+# the Sandman, where nw-clips never looks for the restored copy); a path naming none of them is the Sandman's, as before.
+BOOKS = [b for b in sorted(os.listdir(os.path.join(ROOT, "app", "src", "content", "books"))) if b != "sandman"]
+book_of = lambda clip: next((b for b in BOOKS if os.sep + b + os.sep in os.path.abspath(clip)), "sandman")
 SOURCES = {
     "aurie": ["characters/dream/photo-4.jpg", "characters/dream/photo-6.jpg", "characters/dream/photo-9.jpg", "characters/dream/photo-11.jpg", "characters/dream/photo-12.jpg", "characters/dream/photo-13.jpg", "characters/dream/photo-14.jpg", "characters/dream/photo-16.jpg", "characters/dream/photo-18.jpg"],
     "alex": ["characters/alex/photo.jpg", "characters/alex/photo-2.jpg", "characters/alex/face.jpg", "characters/alex/photo-7.jpg", "characters/alex/photo-8.jpg", "characters/alex/photo-9.jpg"],
