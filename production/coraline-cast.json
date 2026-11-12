@@ -197,7 +197,7 @@
     }
   },
   "background": {
-    "dogs": "Small dogs, terriers mostly, about 28 cm at the shoulder: the two actresses' own dogs asleep in their parlour, and the audience that fills the theatre's seats. Described in the shot; no sheet.",
+    "dogs": "Small dogs of many kinds, about 28 cm at the shoulder: the audience that fills the theatre's seats. The two actresses' own dog, asleep on their hearthrug, is the little white dog (its sheet). Described in the shot; no sheet.",
     "assistant": "A shop assistant in the department store, seen from behind or at the edge of frame, described in the shot."
   },
   "places": {
@@ -258,15 +258,15 @@
     },
     "study": {
       "name": "Her father's study",
-      "look": "A small study in an old English flat, seen from its doorway: a desk against the far wall with a computer keyboard and a screen, a swivel chair with its back to the door, shelves of files and books, one window on the left. By day: papers, a mug, the screen lit.",
+      "look": "A small study in an old English flat, seen from its doorway: a desk against the far wall with a computer keyboard and a screen, a swivel chair with its back to the door, shelves of files and books, one window on the left. By day: papers, a mug, the screen lit; an ordinary room, nothing strange in it, no buttons and no odd shadows.",
       "scale": "The desk 75 cm high; the doorway an ordinary 2 m door; the room about 3 m across.",
       "plate": "assets/plates/cr-study/plate.png",
       "approved": false
     },
     "drawing-room": {
-      "name": "The drawing room and the carved door",
-      "look": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a carved brown wooden door.",
-      "scale": "The carved door an ordinary 2 m door; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall.",
+      "name": "The drawing room and the pale blue door",
+      "look": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
+      "scale": "The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall.",
       "plate": "assets/plates/cr-drawing-room/plate.png",
       "approved": false
     },
@@ -287,7 +287,7 @@
     },
     "parlour": {
       "name": "Miss Spink and Miss Forcible's parlour",
-      "look": "The basement flat of two actresses: a low-ceilinged parlour crowded with framed theatre programmes and photographs of beautiful women, two armchairs and a small tea table before a fireplace, a mantelpiece with a clock and a glass jar of odds and ends, lamps with fringed shades, and small dogs asleep on the rug.",
+      "look": "The basement flat of two actresses: a low-ceilinged parlour crowded with framed theatre programmes and photographs of beautiful women, two armchairs and a small tea table before a fireplace, a mantelpiece with a clock and a glass jar of odds and ends, lamps with fringed shades, and an empty hearthrug before the fire (no animals in the plate).",
       "scale": "The ceiling about 2.3 m; the mantelpiece shoulder-high; the tea table knee-high; each dog about 28 cm at the shoulder.",
       "plate": "assets/plates/cr-parlour/plate.png",
       "approved": false
@@ -301,14 +301,14 @@
     },
     "car": {
       "name": "Her mother's car",
-      "look": "Inside a small family car on a wet English country road: the driver's seat on the right, rain on the windscreen, the wipers going, grey hedges and fields beyond.",
+      "look": "Inside a small family car on a wet English country road: the driver's seat on the right, rain on the windscreen, the wipers going, grey hedges and fields beyond; nothing else outside: no equipment, no lights, no stands, no chairs, no people.",
       "scale": "A small hatchback: seated heads a hand's breadth below the roof; the windscreen about 1.3 m wide.",
       "plate": "assets/plates/cr-car/plate.png",
       "approved": false
     },
     "passage": {
       "name": "The passage between",
-      "look": "The passage behind the carved door: a narrow dark corridor of old brick and something much older, its far end lost in black, cold air moving in it, and far off the small lit doorway of a room.",
+      "look": "The passage behind the pale blue door: a narrow dark corridor of old brick and something much older, its far end lost in black, cold air moving in it, and far off the small lit doorway of a room.",
       "scale": "About 1 m wide and 2.2 m high: one person nearly fills its width.",
       "plate": "assets/plates/cr-passage/plate.png",
       "approved": false
