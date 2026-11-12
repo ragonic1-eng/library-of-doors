@@ -1,6 +1,6 @@
 """Sound audit: measure every bed, effect and narrated line, then check the mix the player actually makes.
 
-    tools/venv/Scripts/python tools/audit_sound.py [--book sandman|neverwhere] [--lines N]
+    tools/venv/Scripts/python tools/audit_sound.py [--book sandman|neverwhere|coraline] [--lines N]
 
 The player's levels (MUSIC_VOLUME, DUCK_VOLUME, AMB_VOLUME, AMB_DUCK, SFX_VOLUME) are read from Player.tsx, so the
 check follows any change there. Loudness is EBU R128 integrated loudness (LUFS) via pyloudnorm.
@@ -64,8 +64,10 @@ def measure(path, cache):
 
 def db(g): return 20 * math.log10(g)
 
+VOICE_TARGET = -20.4  # LUFS: where level_audio.py puts every narration line (both recorded books measure -20.4)
+
 def main():
-    books = [arg("--book", None)] if "--book" in sys.argv else ["sandman", "neverwhere"]
+    books = [arg("--book", None)] if "--book" in sys.argv else ["sandman", "neverwhere", "coraline"]
     n_lines = int(arg("--lines", "150"))
     lv = player_levels()
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
@@ -78,7 +80,10 @@ def main():
         sample = random.sample(lines, min(n_lines, len(lines)))
         narr = [measure(p, cache)["lufs"] for p in sample]
         narr = [v for v in narr if v > -60]
-        voice = float(np.median(narr))
+        # A book with no recorded narration yet (Coraline, 2026-11-12: unvoiced until its words are signed off) is
+        # measured against the level every narration is made at, so its music and room tones are still checked.
+        unvoiced = not narr
+        voice = VOICE_TARGET if unvoiced else float(np.median(narr))
         kinds = {k: {p.stem: measure(p, cache) for p in sorted((media / k).glob("*.mp3"))} for k in ("music", "ambience", "sfx")}
         CACHE.write_text(json.dumps(cache))
         mus_med = float(np.median([v["lufs"] for v in kinds["music"].values()]))
@@ -114,10 +119,11 @@ def main():
         used = {sc.get("music") for sc in book["scenes"].values()}
         for k in kinds["music"]:
             if k not in used: warns.append(f"{b}: music/{k} is not used by any scene")
-        report["books"][b] = {"narration_lufs": round(voice, 1), "narration_spread": [round(min(narr), 1), round(max(narr), 1)],
+        report["books"][b] = {"narration_lufs": round(voice, 1), "narration_spread": [round(min(narr), 1), round(max(narr), 1)] if narr else None,
                               "music_median": round(mus_med, 1), "ambience_median": round(amb_med, 1), "files": kinds, "checks": rows}
-        print(f"{b}: narration {voice:.1f} LUFS (sampled {len(narr)} lines, {min(narr):.1f} to {max(narr):.1f}); "
-              f"music median {mus_med:.1f}, ambience median {amb_med:.1f}")
+        print((f"{b}: no narration recorded yet, measured against the narration target {voice:.1f} LUFS; " if unvoiced else
+               f"{b}: narration {voice:.1f} LUFS (sampled {len(narr)} lines, {min(narr):.1f} to {max(narr):.1f}); ")
+              + f"music median {mus_med:.1f}, ambience median {amb_med:.1f}")
     (ROOT / "audit/sound-audit.json").write_text(json.dumps(report, indent=1))
     by = {}
     for f in fails: by.setdefault(f.split(" ")[1], []).append(f)
