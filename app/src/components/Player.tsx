@@ -506,7 +506,9 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
     beatsOf(scenes).flatMap((b) => (b.clip ? [posterUrl(b.clip), clipUrl(b.clip)] : b.still ? [stillUrl(b.still)] : []));
   /** Every sound of these scenes: each narrated line, the music and the ambience beds they name. */
   const soundsOf = (scenes: Scene[]) => [
-    ...beatsOf(scenes).filter((b) => b.text).map((b) => lineUrl(b.text!)),
+    // A book whose narration is not recorded yet has no line files: asking for them was about 110 failed requests on
+    // Coraline's loading screen (seen on the live site, 2026-11-13).
+    ...(book.unvoiced ? [] : beatsOf(scenes).filter((b) => b.text).map((b) => lineUrl(b.text!))),
     ...scenes.filter((sc) => sc.music && sc.music !== "none").map((sc) => assetUrl("music", sc.music!)),
     ...[...scenes.map((sc) => sc.ambience), ...beatsOf(scenes).map((b) => b.ambience)].filter((a): a is string => !!a && a !== "none").map((a) => media(`${book.id}/audio/ambience/${a}.mp3`)),
   ];
