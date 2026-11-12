@@ -245,7 +245,8 @@ export interface Profile {
   relations: Record<string, { trust: number; fear: number }>; // each character's feeling toward Aurie, -5..5
   echoes: { text: string; knownBy: string[] }[]; // story facts her choices created, for later characters
   playerModel: PlayerModel;
-  position: { book: string; scene: string } | null;
+  position: { book: string; scene: string } | null; // where she last played: the book she is in now
+  places?: Record<string, string>; // book id -> the scene she is at in that book (each book keeps its own place)
   journal?: { scene: string; recap: string; choice?: string }[]; // what she has lived through, for "Story so far"
   visited?: string[]; // Sandman scene ids reached, latest visit last (chapters, and how other books remember it)
   visitedBy?: Record<string, string[]>; // the same for every later book, kept apart because scene ids repeat between books

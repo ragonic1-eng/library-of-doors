@@ -35,6 +35,21 @@ export function listAllBooks(): Book[] {
   return Object.values(books);
 }
 
+/** The order of the books (owner, 2026-11-12: the wall did not say which comes first): Book One, Book Two... */
+const SHELF = ["sandman", "neverwhere", "coraline", "alchemist"];
+const NUMBERS = ["One", "Two", "Three", "Four"];
+export function partOf(id: string): string {
+  const i = SHELF.indexOf(id);
+  return i < 0 ? "" : `Book ${NUMBERS[i]}`;
+}
+
+/** The book that follows this one, when it can be read: the end of a book leads straight on to it. */
+export function bookAfter(id: string): Book | undefined {
+  const i = SHELF.indexOf(id);
+  const b = i < 0 ? undefined : getBook(SHELF[i + 1] ?? "");
+  return b && !b.status ? b : undefined;
+}
+
 export function getCharacter(bookId: string, key: string): CharacterCard | undefined {
   const cast = Object.hasOwn(casts, bookId) ? casts[bookId] : undefined;
   return cast && Object.hasOwn(cast, key) ? cast[key] : undefined;

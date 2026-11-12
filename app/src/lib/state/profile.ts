@@ -103,6 +103,35 @@ export function markVisited(p: Profile, bookId: string, id: string): Profile {
   return bookId === "sandman" ? { ...p, visited: list } : { ...p, visitedBy: { ...(p.visitedBy ?? {}), [bookId]: list } };
 }
 
+/** Her place in one book. Each book keeps its own (owner, 2026-11-12: "confusing... messy": the save had one place for
+ *  all books, so going into a second book lost her place in the first). A save from before that is read too: the book
+ *  she was last in by `position`, and a book she had left behind by the last scene she reached in it. */
+export function placeIn(p: Profile, bookId: string): string | null {
+  return p.places?.[bookId] ?? (p.position?.book === bookId ? p.position.scene : visitedIn(p, bookId).at(-1) ?? null);
+}
+
+/** She is at this scene of this book now. */
+export function withPlace(p: Profile, bookId: string, scene: string): Profile {
+  return { ...p, position: { book: bookId, scene }, places: { ...(p.places ?? {}), [bookId]: scene } };
+}
+
+/** One book starts again; the other books keep their place, their flags and what was reached in them ("Start over" in
+ *  one book used to wipe every book). What she is (traits, relics, what the world remembers) goes back to how it stood
+ *  when she first opened this book, when that was kept; a save from before that starts those afresh, as it always did. */
+export function restartBook(p: Profile, bookId: string, start: string): Profile {
+  const cp = p.checkpoints?.[`${bookId}:${start}`];
+  const others = <T,>(r: Record<string, T> | undefined): Record<string, T> => Object.fromEntries(Object.entries(r ?? {}).filter(([k]) => k !== bookId));
+  return {
+    ...newProfile(p.name),
+    ...(cp ? { traits: { ...cp.traits }, relics: [...cp.relics], relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal], memory: [...(cp.memory ?? [])] } : {}),
+    playerModel: p.playerModel ?? {}, syncCode: p.syncCode, readings: p.readings, feathers: p.feathers,
+    flags: others(p.flags), vars: others(p.vars),
+    visited: bookId === "sandman" ? [] : p.visited, visitedBy: others(p.visitedBy),
+    places: others(p.places), marks: others(p.marks),
+    checkpoints: Object.fromEntries(Object.entries(p.checkpoints ?? {}).filter(([k]) => !k.startsWith(`${bookId}:`))),
+  };
+}
+
 /** One condition, which may look into another book (how one book remembers another):
  *  "FLAG" this book's flag · "sandman:FLAG" another book's flag · "sandman:@end-A" that scene was reached ·
  *  "sandman:last=end-B|end-A|end-C|end-R" of those scenes, the first listed is the one reached most recently. */

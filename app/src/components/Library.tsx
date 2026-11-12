@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { pictureBox } from "@/components/Gestures";
 import { uiSound } from "@/lib/uiSound";
-import { loadProfile } from "@/lib/state/profile";
+import { loadProfile, placeIn } from "@/lib/state/profile";
 import Ambience from "@/components/Ambience";
 
 // The entrance (owner, 2026-11-12: "it's not a mystical vibe; what is this lamp; the flow is wrong"). The title page is
@@ -18,9 +18,11 @@ import Ambience from "@/components/Ambience";
 export interface LibraryBook {
   id: string;
   title: string;
+  part: string; // "Book One": the order of the books, said on every door
   state: "open" | "building" | "locked";
   box: { x: number; y: number; w: number; h: number }; // its whole door in the picture, 0..1 of width and height
   order?: string[]; // its scene ids in order, so a saved place can be named by its chapter
+  ends?: string[]; // the scenes that close the book: a place there means she has finished it
   episodes?: Record<string, string>; // scene id -> chapter title, for the scenes that open a chapter
 }
 
@@ -38,6 +40,7 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
   const [through, setThrough] = useState<string | null>(null); // the book whose door she is walking through
   const [notYet, setNotYet] = useState<string | null>(null);
   const [where, setWhere] = useState<Record<string, string>>({}); // book id -> the chapter her saved place is in
+  const [here, setHere] = useState<string | null>(null); // the door that is hers now: the book she last played, or Book One
   const img = useRef<HTMLImageElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const going = useRef(false);
@@ -60,16 +63,22 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
   useEffect(() => {
     const t = setTimeout(() => {
     if ((navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive) setLit("lit");
-    // Her saved place in each book, named by its chapter, so the door itself is "Continue".
+    // Her saved place in each book (each book keeps its own), named by its chapter, so the door itself is "Continue".
     const p = loadProfile();
     const w: Record<string, string> = {};
     for (const b of books) {
-      const at = p.position?.book === b.id ? p.position.scene : null;
+      const at = placeIn(p, b.id);
+      if (at && b.ends?.includes(at)) { w[b.id] = "Finished"; continue; }
       if (!at || !b.order || !b.episodes) continue;
       const i = b.order.indexOf(at);
-      for (let k = i; k >= 0; k--) { const t = b.episodes[b.order[k]]; if (t) { w[b.id] = t; break; } }
+      for (let k = i; k >= 0; k--) { const t = b.episodes[b.order[k]]; if (t) { w[b.id] = t.replace(/^Part [^\u00b7]+\u00b7 /, ""); break; } }
     }
     setWhere(w);
+    // One door is hers now and alone breathes: the book she last played (the one after it, once that is finished),
+    // or the first book if she has played none.
+    const opens = books.filter((b) => b.state === "open");
+    const last = Math.max(0, opens.findIndex((b) => b.id === p.position?.book));
+    setHere((w[opens[last]?.id] === "Finished" && opens[last + 1] ? opens[last + 1] : opens[last])?.id ?? null);
     }, 0);
     return () => clearTimeout(t);
   }, [books]);
@@ -149,10 +158,10 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
         const s = spots[b.id];
         if (!s) return null;
         return (
-          <button key={b.id} className={`hot ${b.state} ${notYet === b.id ? "shut" : ""}`} style={s} onClick={() => enter(b)} aria-label={b.state === "open" ? `Enter ${b.title}` : `${b.title}, not yet`}>
+          <button key={b.id} className={`hot ${b.state} ${here === b.id ? "here" : ""} ${notYet === b.id ? "shut" : ""}`} style={s} onClick={() => enter(b)} aria-label={b.state === "open" ? `${b.part}, ${b.title}: ${!where[b.id] ? "begin" : where[b.id] === "Finished" ? "finished" : "continue"}` : `${b.part}, ${b.title}: not yet written`}>
             <i aria-hidden="true" />
-            {b.state === "open" && <span className="hot-plate"><span className="hot-name">{b.title}</span><span className="hot-where">{where[b.id] ?? "Begin"}</span></span>}
-            {b.state !== "open" && notYet === b.id && <span className="hot-plate"><span className="hot-where">Not yet.</span></span>}
+            {b.state === "open" && <span className="hot-plate"><span className="hot-part">{b.part}</span><span className="hot-name">{b.title}</span><span className="hot-where">{!where[b.id] ? "Begin" : where[b.id] === "Finished" ? "Finished" : `Continue \u00b7 ${where[b.id]}`}</span></span>}
+            {b.state !== "open" && notYet === b.id && <span className="hot-plate"><span className="hot-part">{b.part}</span><span className="hot-where">Not yet written</span></span>}
           </button>
         );
       })}

@@ -1,7 +1,7 @@
 import RotatePrompt from "@/components/RotatePrompt";
 import TitleControls from "@/components/TitleControls";
 import Library, { type LibraryBook } from "@/components/Library";
-import { listAllBooks, listBooks } from "@/lib/story/load";
+import { listAllBooks, listBooks, partOf } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 
 // Each book's door in the library picture: the whole door, as a rectangle in 0..1 of the picture's width and height
@@ -28,12 +28,12 @@ export default function Home() {
   const planned = listAllBooks().filter((b) => b.status === "planning");
   const books: LibraryBook[] = [
     ...open.map((b) => ({
-      id: b.id, title: b.title, state: "open" as const, box: DOORS[b.id] ?? NOWHERE,
-      order: Object.keys(b.scenes),
+      id: b.id, title: b.title, part: partOf(b.id), state: "open" as const, box: DOORS[b.id] ?? NOWHERE,
+      order: Object.keys(b.scenes), ends: Object.values(b.scenes).filter((s) => s.report).map((s) => s.id),
       episodes: Object.fromEntries(Object.values(b.scenes).filter((s) => s.episodeTitle).map((s) => [s.id, s.episodeTitle!])),
     })),
-    ...planned.map((b) => ({ id: b.id, title: b.title, state: "building" as const, box: DOORS[b.id] ?? NOWHERE })),
-    ...futureDoors.filter((f) => !open.some((b) => b.id === f.id) && !planned.some((b) => b.id === f.id)).map((f) => ({ ...f, state: "locked" as const, box: DOORS[f.id] })),
+    ...planned.map((b) => ({ id: b.id, title: b.title, part: partOf(b.id), state: "building" as const, box: DOORS[b.id] ?? NOWHERE })),
+    ...futureDoors.filter((f) => !open.some((b) => b.id === f.id) && !planned.some((b) => b.id === f.id)).map((f) => ({ ...f, part: partOf(f.id), state: "locked" as const, box: DOORS[f.id] })),
   ];
   const plate = PLATES[open.map((b) => b.id).sort().join(",")] ?? PLATES.sandman;
   return (

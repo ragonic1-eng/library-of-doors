@@ -2,8 +2,9 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, remember, route, saveProfile, visitedIn } from "@/lib/state/profile";
+import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, remember, restartBook, route, saveProfile, visitedIn, withPlace } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
 import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
@@ -267,7 +268,8 @@ async function reachable(ms = 4000): Promise<boolean> {
   }
 }
 
-export default function Player({ book }: { book: Book }) {
+export default function Player({ book, next: nextBook }: { book: Book; next?: { id: string; title: string; part: string } }) {
+  const router = useRouter();
   const vp = useViewport();
   const fs = useFullscreen();
   const [started, setStarted] = useState(false);
@@ -1151,7 +1153,7 @@ export default function Player({ book }: { book: Book }) {
       const cp = retryTargets.has(id) || sc.episodeTitle
         ? { ...(p.checkpoints ?? {}), [`${book.id}:${id}`]: { traits: { ...p.traits }, relics: [...p.relics], flags: { ...(p.flags[book.id] ?? {}) }, vars: { ...(p.vars[book.id] ?? {}) }, relations: structuredClone(p.relations ?? {}), echoes: [...(p.echoes ?? [])], journal: [...(p.journal ?? [])], memory: [...(p.memory ?? [])] } }
         : p.checkpoints;
-      commit({ ...markVisited(p, book.id, id), position: { book: book.id, scene: id }, lastPlayed: Date.now(), ...(cp ? { checkpoints: cp } : {}) });
+      commit({ ...withPlace(markVisited(p, book.id, id), book.id, id), lastPlayed: Date.now(), ...(cp ? { checkpoints: cp } : {}) });
     }
     // Lines the player may hear next (every possible aftermath, and the opening of every scene that can follow)
     // load while she watches, so no line ever waits on the network.
@@ -1207,7 +1209,7 @@ export default function Player({ book }: { book: Book }) {
       setBeatAmb(undefined);
       setBeatMusic(undefined);
       const p = profileRef.current;
-      if (p) commit({ ...p, position: { book: book.id, scene: next } });
+      if (p) commit(withPlace(p, book.id, next));
       void playScene(next, token);
       setTimeout(() => { if (token === runRef.current) setCurtain(false); }, 350);
     });
@@ -1458,9 +1460,14 @@ export default function Player({ book }: { book: Book }) {
     goTo(to);
   }
   function playAgain() {
-    const p = profileRef.current;
-    commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers });
+    // Only this book starts again: the other books keep their place and what was done in them.
+    commit(restartBook(profileRef.current ?? newProfile(), book.id, book.start));
     jump(book.start);
+  }
+  /** The end of a book leads straight on to the next one, with no walk back through the library. */
+  function onward(id: string) {
+    try { sessionStorage.setItem("lod.enter", id); } catch { /* private mode: the next book shows its own gate */ }
+    router.push(`/play/${id}`);
   }
   /** A dead end: back to an earlier scene with her state as it was when she first arrived there. */
   function retryFrom(to: string) {
@@ -1502,8 +1509,8 @@ export default function Player({ book }: { book: Book }) {
       commit(loaded);
       setSyncNote(null);
       setCodeInput("");
-      const to = loaded.position?.book === book.id && book.scenes[loaded.position.scene] ? loaded.position.scene : book.start;
-      return to;
+      const at = placeIn(loaded, book.id);
+      return at && book.scenes[at] ? at : book.start;
     } catch (e) {
       const msg = (e as Error).message;
       setSyncNote(!navigator.onLine ? "No internet connection. Connect, then try again." : /^[A-Z][^<{]*[.!]?$/.test(msg) && msg.length < 80 ? msg : "No save found for that code. Check it and try again.");
@@ -1518,7 +1525,7 @@ export default function Player({ book }: { book: Book }) {
     // Test-play from the Developer menu (/play/<book>?from=<scene>) starts at that scene, even in a book still being built.
     const from = new URLSearchParams(window.location.search).get("from");
     if (from && book.scenes[from]) setSceneId(from);
-    else if (p.position?.book === book.id && book.scenes[p.position.scene]) setSceneId(p.position.scene);
+    else { const at = placeIn(p, book.id); if (at && book.scenes[at]) setSceneId(at); }
     profileRef.current = p;
     setProfile(p);
   }, [book]);
@@ -2392,6 +2399,7 @@ export default function Player({ book }: { book: Book }) {
       )}
       {phase === "end" && scene.report && profile && (
         <Reading book={book} profile={profile} sceneId={scene.id} onReading={(r) => { const p = profileRef.current; if (p) commit({ ...p, readings: { ...(p.readings ?? {}), [book.id]: r } }); }}>
+          {nextBook && <button className="primary" onClick={() => onward(nextBook.id)}>Go on to {nextBook.part}: {nextBook.title}</button>}
           <button onClick={playAgain}>Play again, choose differently</button>
           <Link href="/">Return to the library</Link>
         </Reading>
@@ -2433,7 +2441,7 @@ export default function Player({ book }: { book: Book }) {
           <div className="endactions">
             {scene.next && book.scenes[scene.next] && <button className="primary" onClick={() => goTo(route(profileRef.current, book.id, scene) ?? scene.next!)}>Continue the story</button>}
             <button onClick={playAgain}>Play again, choose differently</button>
-            <a href="/">Return to the library</a>
+            <Link href="/">Return to the library</Link>
           </div>
         </section>
       )}
@@ -2469,7 +2477,7 @@ export default function Player({ book }: { book: Book }) {
                 <button onClick={() => setMenu("settings")}>Settings · text, sound, vibration</button>
                 <button onClick={() => setMenu("sync")}>Play on another phone</button>
                 <button className="ghost" onClick={() => ask({ title: "Restart this chapter?", text: `${chapterTitleNow} starts again from its first page. What you did in it is undone; earlier chapters are kept.`, yes: "Yes, restart the chapter", onYes: () => restartAt(chapterId) })}>Restart this chapter</button>
-                <button className="ghost" onClick={() => ask({ title: "Start over?", text: "The whole book starts again. Your choices and what the characters remember will be forgotten.", yes: "Yes, start over", onYes: playAgain })}>Start over from the beginning</button>
+                <button className="ghost" onClick={() => ask({ title: "Start over?", text: `${book.title} starts again from its first page. Your choices in it and what its people remember will be forgotten. Your other books are kept.`, yes: "Yes, start over", onYes: playAgain })}>Start over from the beginning</button>
                 <Link href="/" className="menu-link">‹ Back to the Library</Link>
                 {savedBook && savedBook.all > 0 && (
                   <p className="menu-where">

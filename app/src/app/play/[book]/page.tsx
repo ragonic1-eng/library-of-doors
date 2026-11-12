@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Player from "@/components/Player";
-import { getBook, listAllBooks } from "@/lib/story/load";
+import FreshOnReturn from "@/components/FreshOnReturn";
+import { bookAfter, getBook, listAllBooks, partOf } from "@/lib/story/load";
 
 // A full-screen game page: it may block on navigation (the book is loaded before it opens), so it opts out of the
 // instant-navigation check that flagged reading params outside a Suspense boundary.
@@ -14,5 +15,6 @@ export default async function PlayPage({ params }: { params: Promise<{ book: str
   const { book } = await params;
   const data = getBook(book);
   if (!data) notFound();
-  return <Player book={data} />;
+  const after = bookAfter(book);
+  return <FreshOnReturn><Player book={data} next={after ? { id: after.id, title: after.title, part: partOf(after.id) } : undefined} /></FreshOnReturn>;
 }
