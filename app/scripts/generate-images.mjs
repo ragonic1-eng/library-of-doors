@@ -234,7 +234,18 @@ function shotJobs({ key, book, castFile, batchOf, sameLook }) {
         .sort(([, x], [, y]) => cmp(x.scene, y.scene))[0];
       if (earlier) label.set(join(K(earlier[0]), "keyframe.png"), "an approved earlier picture of Aurie in this same outfit: copy her clothes, coat, shoes and hair exactly from it (not the setting)");
     }
-    const refs = [...faces, ...label.keys(), plate];
+    let refs = [...faces, ...label.keys(), plate];
+    if (sh.model) {
+      // A model named on the shot takes three pictures at most on its images route (qwen: "supports 0~3 image content
+      // items. Got 11", 2026-11-13). It gets the sheets it was chosen for first (Miss Forcible, the young doubles), then
+      // the place plate, then another person's sheet. Aurie's photographs are left out: her face is put right afterwards
+      // by the face-restoring pass (tools/refine_shots.py), which uses them.
+      const sheets = [...label.keys()];
+      const first = sheets.filter((f) => people.some((w) => rec.characters[w].model && sheetOf(w) === f));
+      const hers = sheets.filter((f) => people.some((w) => w === "aurie" && sheetOf(w) === f));
+      const rest = sheets.filter((f) => !first.includes(f) && !hers.includes(f));
+      refs = [...new Set([...first, plate, ...rest, ...hers])].slice(0, 3);
+    }
     const guide = refs.map((r, i) => `(${i + 1}) ${faces.includes(r) ? "a real photograph of Aurie (her face)" : r === plate ? "the location plate: match its architecture, light and colours exactly, take no people from it" : label.get(r)}`).join("; ");
     // A character whose look changes in the story (Door washed from 3.3, the marquis after his death from 15.2) gets only
     // the look for this shot: one text naming both made the model blend them (picture review, 2026-10-26).
