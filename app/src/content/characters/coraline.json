@@ -183,9 +183,9 @@
     "redLines": [
       "She never gets Aurie's name quite right."
     ],
-    "look": "a British Chinese woman of about seventy-eight, small and round in many pastel cardigans, thick round glasses that make her eyes huge, white curls",
+    "look": "a tall, slender, glamorous British Chinese woman of about fifty-eight, a retired leading lady: a sleek silver bob, cat-eye glasses on a chain, a burgundy velvet coat with a fur collar",
     "ttsVoice": "nova",
-    "voiceDirection": "A very old woman, grand and theatrical, breathless and gossipy, fond."
+    "voiceDirection": "A woman in her late fifties, a retired leading lady, grand and theatrical, breathless and gossipy, fond."
   },
   "forcible": {
     "name": "Miss Forcible",
@@ -202,14 +202,14 @@
     "redLines": [
       "She never admits Miss Spink is right first."
     ],
-    "look": "a British Korean woman of about seventy-five, round and solid, iron-grey short hair, reading glasses on a chain, a plum woollen dress and a flowered apron, knitting",
+    "look": "a glamorous, seductive British Korean actress of about forty-five in a fitted plum satin dress, dark glossy hair, knitting needles in her hands",
     "ttsVoice": "sage",
-    "voiceDirection": "An old woman, firm and dry, practical and a little scoffing, kind underneath."
+    "voiceDirection": "A woman of about forty-five, low and dry, practical and a little scoffing, kind underneath."
   },
   "spink-forcible": {
     "name": "Miss Spink and Miss Forcible",
     "address": "dear",
-    "voice": "Two old actresses, speaking in turn: SPINK grand and breathless, FORCIBLE firm and scoffing. Every reply is two short lines, each starting with the speaker's label, exactly like: 'SPINK: ... FORCIBLE: ...'. They interrupt and correct each other, fondly. Each of the two lines is short: never more than twelve words each.",
+    "voice": "Two retired actresses, speaking in turn: SPINK grand and breathless, FORCIBLE firm and scoffing. Every reply is two short lines, each starting with the speaker's label, exactly like: 'SPINK: ... FORCIBLE: ...'. They interrupt and correct each other, fondly. Each of the two lines is short: never more than twelve words each.",
     "wants": "To give her the stone, to be listened to, and to talk about the theatre.",
     "knows": [
       "They read terrible danger in her tea leaves.",
@@ -223,18 +223,18 @@
       "They never say what the danger is exactly; they disagree about the shape.",
       "They never go near the drawing-room door."
     ],
-    "look": "two old women in a cluttered parlour: a small round British Chinese woman in cardigans with thick glasses, and a solid British Korean woman with grey hair, knitting",
+    "look": "two glamorous actresses in a cluttered parlour: a tall slender British Chinese woman of about fifty-eight with a sleek silver bob, cat-eye glasses on a chain and a burgundy velvet coat with a fur collar; and a seductive British Korean woman of about forty-five in a fitted plum satin dress, knitting",
     "ttsVoice": "nova",
     "speakers": {
       "SPINK": {
         "name": "Miss Spink",
         "ttsVoice": "nova",
-        "voiceDirection": "A very old woman, grand and theatrical, breathless and gossipy, fond."
+        "voiceDirection": "A woman in her late fifties, a retired leading lady, grand and theatrical, breathless and gossipy, fond."
       },
       "FORCIBLE": {
         "name": "Miss Forcible",
         "ttsVoice": "sage",
-        "voiceDirection": "An old woman, firm and dry, practical and a little scoffing, kind underneath."
+        "voiceDirection": "A woman of about forty-five, low and dry, practical and a little scoffing, kind underneath."
       }
     }
   },
@@ -285,6 +285,7 @@
     "voice": "A whisper, greedy, chatty, matter-of-fact about terrible things. Short sentences.",
     "wants": "Chocolates. Not the toffee ones.",
     "knows": [
+      "It took her ticket at the door, with a torch in its mouth, then took the seat beside hers.",
       "The show goes on for ever and always.",
       "Nobody in the audience ever leaves."
     ],
@@ -294,7 +295,7 @@
     "redLines": [
       "It never leaves its seat unless asked to go up on stage."
     ],
-    "look": "a small scruffy old Highland terrier in a red velvet theatre seat, chocolate on its whiskers",
+    "look": "a small fluffy white spitz in a red checked tuxedo bib, sitting in a red velvet theatre seat, a little torch beside it, chocolate on its whiskers",
     "ttsVoice": "fable",
     "voiceDirection": "A small dog's whisper, greedy and chatty, conspiratorial, a little sad underneath."
   },
@@ -304,7 +305,7 @@
     "voice": "Bright, brassy, showbiz. A young principal boy in a pantomime. Talks to the audience.",
     "wants": "Applause, for ever.",
     "knows": [
-      "She stepped out of Miss Spink's old body on the stage; the old body hangs behind her.",
+      "She stepped out of Miss Spink on the stage, as out of a coat; the face she wore hangs behind her.",
       "The show goes on for ever."
     ],
     "secrets": [
@@ -324,7 +325,7 @@
     "voice": "Tragic, grand, quoting Shakespeare badly. Young and thin.",
     "wants": "A volunteer, and a hit.",
     "knows": [
-      "She stepped out of Miss Forcible's old body on the stage.",
+      "She stepped out of Miss Forcible on the stage, as out of a coat.",
       "She throws knives, blindfolded."
     ],
     "secrets": [

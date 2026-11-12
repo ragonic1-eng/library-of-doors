@@ -224,3 +224,71 @@
 ## Round 6: lines replaced
 
 - 2.5: The little dog beside her goes up instead.
+
+# Round 7 (new looks): new or changed lines
+
+- 1.1: Two actresses live below, long off the stage.
+- 1.1: An old man with a moustache lives at the top.
+- 1.4: Miss Spink comes out of the fog in burgundy velvet and a fur collar, making an entrance.
+- 1.5: Two actresses and a teacup. My hands are cold anyway.
+- 2.5: A small white dog in a checked bow tie, a torch in its mouth, wants her ticket.
+- 2.5: It trots ahead, and takes the seat beside hers.
+- 2.5: They unbutton themselves, like coats.
+- 2.5: The faces they wore hang open behind them, still smiling.
+- 2.5: The little white dog in the next seat watches her go.
+- 2.5: The little white dog in the next seat goes up instead.
+- 2.6: The curtain comes down. The white dog picks up its torch and points her to the door.
+- 2.99: Somewhere, a little white dog is eating her chocolates, slowly.
+
+## Round 7: lines replaced
+
+- 1.1: Two old actresses live below. An old man with a moustache lives at the top.
+- 1.4: Miss Spink comes out of the fog in six cardigans, like a large fluffy egg.
+- 1.5: Two old women and a teacup. My hands are cold anyway.
+- 2.5: An old Scottie usher with a torch in its mouth wants her ticket.
+- 2.5: They unbutton their round old bodies, like coats.
+- 2.5: The old faces hang open behind them, still smiling.
+- 2.5: The little dog in the next seat watches her go.
+- 2.5: The little dog in the next seat goes up instead.
+- 2.6: The curtain comes down. The usher's torch points her to the door.
+- 2.99: Somewhere, a little dog is eating her chocolates, slowly.
+
+# Round 7 (new looks): new or changed lines
+
+- 1.1: Two actresses live below, long off the stage.
+- 1.1: An old man with a moustache lives at the top.
+- 1.4: Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance.
+- 1.5: Two actresses and a teacup. My hands are cold anyway.
+- 2.5: A small white dog in a checked bow tie wants her ticket. Torch in its mouth.
+- 2.5: It trots ahead, and takes the seat beside hers.
+- 2.5: They unbutton themselves, like coats.
+- 2.5: The faces they wore hang open behind them, still smiling.
+- 2.5: The little white dog in the next seat watches her go.
+- 2.5: The little white dog in the next seat goes up instead.
+- 2.6: The curtain comes down. The white dog takes its torch and points her to the door.
+- 2.99: Somewhere, a little white dog is eating her chocolates, slowly.
+
+## Round 7: lines replaced
+
+- 1.1: Two old actresses live below. An old man with a moustache lives at the top.
+- 1.4: Miss Spink comes out of the fog in six cardigans, like a large fluffy egg.
+- 1.5: Two old women and a teacup. My hands are cold anyway.
+- 2.5: An old Scottie usher with a torch in its mouth wants her ticket.
+- 2.5: They unbutton their round old bodies, like coats.
+- 2.5: The old faces hang open behind them, still smiling.
+- 2.5: The little dog in the next seat watches her go.
+- 2.5: The little dog in the next seat goes up instead.
+- 2.6: The curtain comes down. The usher's torch points her to the door.
+- 2.99: Somewhere, a little dog is eating her chocolates, slowly.
+
+## Round 8 (a fresh reader on the new looks, 2026-11-12)
+
+The lines about Miss Spink, Miss Forcible and the white dog read as consistent on every path. Three bridges added:
+
+- 1.4, new: "She pulls them on, and goes out into it."
+- 1.5, new: "She follows the two actresses down to their flat."
+- 1.5, changed: "Come in, dear, come in. Mind the dog." (was "Mind the dogs.")
+- 1.5, changed: "The flat below smells of furniture polish and dog."
+- 1.5, new: "A small white dog looks up from the hearthrug, and goes back to sleep." (the owner's dog lives with the actresses; its double is the usher in the other house)
+
+Not changed: the reader's point that she is suddenly outdoors in 2.4 (2.32 ends with her opening the front door for air; the cutaway sits between), and two conditions that also name a later choice (harmless).

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { markVisited, newProfile, placeIn, restartBook, withPlace } from '../src/lib/state/profile.ts';
+import { eraseProfile, loadProfile, markVisited, newProfile, placeIn, restartBook, withPlace } from '../src/lib/state/profile.ts';
 
 // Two books on one save (owner, 2026-11-12: "confusing to have option to sandman then to neverwhere. Messy").
 
@@ -48,6 +48,20 @@ test('with no connection a door opens the book kept on the phone, never the home
   assert.match(sw, /const media = /, 'the worker keeps the library picture and lantern clip');
   assert.match(lib, /const b = room\(\);\s*setLantern/, 'the doors are laid out even when the picture could not load');
   assert.doesNotMatch(lib, /navigator\.onLine \? router\.push/, 'navigator.onLine alone does not decide how a book is opened');
+});
+
+test('erasing everything removes the save and the first-visit marks, and keeps her settings', () => {
+  const store = (init) => { const m = new Map(Object.entries(init)); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), has: (k) => m.has(k) }; };
+  globalThis.window = { localStorage: store({ 'library-of-doors.profile.v1': '{"name":"Aurie"}', 'lod.dedication': 'seen', 'lod.volVoice': '0.8' }), sessionStorage: store({ 'lod.enter': 'sandman' }) };
+  eraseProfile();
+  assert.equal(window.localStorage.has('library-of-doors.profile.v1'), false);
+  assert.equal(window.localStorage.has('lod.dedication'), false);
+  assert.equal(window.sessionStorage.has('lod.enter'), false);
+  assert.equal(window.localStorage.getItem('lod.volVoice'), '0.8');
+  assert.deepEqual(loadProfile().places ?? {}, {});
+  delete globalThis.window;
+  const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');
+  assert.match(player, /Erase all my progress/, 'the menu offers it');
 });
 
 test('the library is reset every time it is shown again, and every way back to it is a link inside the app', () => {

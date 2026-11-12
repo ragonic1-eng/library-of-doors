@@ -484,7 +484,10 @@
           ]
         },
         {
-          "text": "Two old actresses live below. An old man with a moustache lives at the top."
+          "text": "Two actresses live below, long off the stage."
+        },
+        {
+          "text": "An old man with a moustache lives at the top."
         },
         {
           "text": "Aurie has the middle, with her mother and father."
@@ -954,7 +957,10 @@
           "text": "Blue hooded coat. Red scarf. Yellow wellingtons."
         },
         {
-          "text": "Miss Spink comes out of the fog in six cardigans, like a large fluffy egg.",
+          "text": "She pulls them on, and goes out into it."
+        },
+        {
+          "text": "Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance.",
           "still": "cor-1.4-spink",
           "cast": [
             "aurie",
@@ -1120,11 +1126,10 @@
       "ambience": "parlour",
       "source": "story map 1.5 (chapter 2)",
       "recap": "Over tea, Miss Spink read terrible danger in her cup and gave her a stone with a hole in it.",
-      "summary": "Aurie is having tea in the basement flat with Miss Spink and Miss Forcible, two retired actresses, among photographs, framed theatre programmes and old Scottie dogs. Miss Spink read her tea leaves and saw terrible danger; Miss Forcible agreed. Miss Spink has offered her a stone with a hole in it from a jar on the mantelpiece: they are good for bad things, sometimes.",
+      "summary": "Aurie is having tea in the basement flat with Miss Spink and Miss Forcible, two retired actresses, among photographs, framed theatre programmes and their small dogs. Miss Spink read her tea leaves and saw terrible danger; Miss Forcible agreed. Miss Spink has offered her a stone with a hole in it from a jar on the mantelpiece: they are good for bad things, sometimes.",
       "beats": [
         {
-          "who": "spink",
-          "text": "Come in, dear, come in. Mind the dogs.",
+          "text": "She follows the two actresses down to their flat.",
           "still": "cor-1.5-door",
           "cast": [
             "aurie",
@@ -1133,7 +1138,11 @@
           ]
         },
         {
-          "text": "The flat below smells of furniture polish and dogs.",
+          "who": "spink",
+          "text": "Come in, dear, come in. Mind the dog."
+        },
+        {
+          "text": "The flat below smells of furniture polish and dog.",
           "still": "cor-1.5-parlour",
           "cast": [
             "aurie",
@@ -1141,6 +1150,9 @@
             "forcible",
             "dogs"
           ]
+        },
+        {
+          "text": "A small white dog looks up from the hearthrug, and goes back to sleep."
         },
         {
           "text": "Photographs of pretty women. Framed programmes from old theatres."
@@ -1199,7 +1211,7 @@
         },
         {
           "who": "dream",
-          "text": "Two old women and a teacup. My hands are cold anyway."
+          "text": "Two actresses and a teacup. My hands are cold anyway."
         }
       ],
       "conversation": {
@@ -1214,7 +1226,8 @@
           "They read Aurie's tea leaves: terrible danger. Miss Spink saw a hand; Miss Forcible saw something like a giraffe. They agree only that it is danger.",
           "Miss Spink is offering her a stone with a hole in it, from the jar on the mantelpiece. They are good for bad things, sometimes.",
           "They are retired actresses; Miss Spink played Portia, Miss Forcible played the nurse in Romeo and Juliet and Lady Bracknell.",
-          "They have never been behind the door in the drawing room and think it is bricked up."
+          "They have never been behind the door in the drawing room and think it is bricked up.",
+          "Their small white dog is asleep on the hearthrug."
         ],
         "opening": "SPINK: Take the stone, dear. FORCIBLE: Don't frighten her, April.",
         "exits": {
@@ -1233,7 +1246,7 @@
           "Were you famous?"
         ],
         "senses": [
-          "the smell of furniture polish and old dogs",
+          "the smell of furniture polish and dog",
           "the tick of the mantel clock",
           "the clicking of knitting needles",
           "the warmth of the pink china cup",
@@ -2406,8 +2419,8 @@
       "music": "theatre",
       "ambience": "theatre-house",
       "source": "story map 2.5 (chapter 4)",
-      "recap": "In the theatre below, an audience of dogs watched two young women step out of the old actresses' bodies.",
-      "summary": "Aurie is in the other flat below, which is a small old theatre full of velvet and dust. An old Scottie usher with a torch in its mouth showed her to a seat. The audience is all dogs. On the stage the other Miss Spink and the other Miss Forcible have unbuttoned their round old bodies like coats and stepped out as two thin young women with button eyes; the old bodies hang open behind them, still smiling. A little dog in the next seat whispers to her. The show is about to want a volunteer.",
+      "recap": "In the theatre below, an audience of dogs watched two young women step out of the two actresses, like coats.",
+      "summary": "Aurie is in the other flat below, which is a small old theatre full of velvet and dust. A small fluffy white dog in a red checked bow tie took her ticket at the door with a torch in its mouth, then trotted ahead and took the seat beside hers. The audience is all dogs. On the stage the other Miss Spink and the other Miss Forcible have unbuttoned themselves like coats and stepped out as two thin young women with button eyes; the faces they wore hang open behind them, still smiling. The little white dog in the next seat whispers to her. The show is about to want a volunteer.",
       "beats": [
         {
           "text": "The door ringed with bulbs, downstairs, is the only thing in the house that has changed."
@@ -2432,11 +2445,14 @@
           ]
         },
         {
-          "text": "An old Scottie usher with a torch in its mouth wants her ticket.",
+          "text": "A small white dog in a checked bow tie wants her ticket. Torch in its mouth.",
           "sfx": "torch-click"
         },
         {
           "text": "She has none. It lets her in anyway, grudgingly."
+        },
+        {
+          "text": "It trots ahead, and takes the seat beside hers."
         },
         {
           "text": "The audience is all dogs.",
@@ -2460,7 +2476,7 @@
           "text": "Miss Forcible, or something like her, scatters petals."
         },
         {
-          "text": "They unbutton their round old bodies, like coats.",
+          "text": "They unbutton themselves, like coats.",
           "clip": "cor-2.5-coats-v",
           "cast": [
             "spink",
@@ -2473,7 +2489,7 @@
           "text": "Two young women step out, thin and pale, with button eyes."
         },
         {
-          "text": "The old faces hang open behind them, still smiling."
+          "text": "The faces they wore hang open behind them, still smiling."
         },
         {
           "who": "young-forcible",
@@ -2496,7 +2512,7 @@
       "imagine": {
         "where": "other",
         "prompt": "The show is on, and every dog is watching. What do you do?",
-        "place": "A small old theatre in the other flat below: red velvet seats in rows, every seat filled with an old Scottish terrier or a Highland terrier, a high wooden stage lit by footlights and flashing coloured bulbs, a painted backdrop of a moonlit garden. On the stage two thin pale young women with black button eyes, one in green tights and high brown boots, one in a white dress with flowers in long yellow hair, holding a stage dagger; behind them, hanging open like empty coats, the round bodies of two old women, still smiling. A little dog in the seat beside Aurie.",
+        "place": "A small old theatre in the other flat below: red velvet seats in rows, every seat filled with a small dog, terriers mostly, a high wooden stage lit by footlights and flashing coloured bulbs, a painted backdrop of a moonlit garden. On the stage two thin pale young women with black button eyes, one in green tights and high brown boots, one in a white dress with flowers in long yellow hair, holding a stage dagger; behind them, hanging open like empty coats, the two glamorous women they stepped out of, empty, the faces still smiling. In the seat beside Aurie, a small fluffy white spitz in a red checked tuxedo bib, its little torch on the seat beside it.",
         "cast": [
           "young-spink",
           "young-forcible",
@@ -2518,24 +2534,24 @@
           },
           {
             "id": "shells",
-            "label": "the old bodies",
-            "line": "*I go and touch the empty old bodies hanging behind them.*",
+            "label": "the faces they wore",
+            "line": "*I go and touch the empty shapes hanging behind them.*",
             "x": 0.7,
             "y": 0.4,
             "r": 0.08
           },
           {
             "id": "dog",
-            "label": "the little dog",
-            "line": "*I offer the little dog my hand to sniff.*",
+            "label": "the little white dog",
+            "line": "*I offer the little white dog my hand to sniff.*",
             "x": 0.2,
             "y": 0.8,
             "r": 0.08
           },
           {
-            "id": "usher",
-            "label": "the usher",
-            "line": "*I ask the usher for its torch.*",
+            "id": "torch",
+            "label": "the torch",
+            "line": "*I pick up the little dog's torch and shine it at the stage.*",
             "x": 0.1,
             "y": 0.62,
             "r": 0.07
@@ -2567,7 +2583,7 @@
             "ripple": "It is the best show she has ever seen. That is what worries her."
           },
           "FACED": {
-            "when": "Aurie, though frightened, goes close to the empty bodies or confronts the performers.",
+            "when": "Aurie, though frightened, goes close to the empty shapes hanging on the stage or confronts the performers.",
             "effects": {
               "traits": {
                 "courage": 1
@@ -2588,7 +2604,7 @@
           },
           "aftermath": [
             {
-              "text": "The little dog in the next seat watches her go."
+              "text": "The little white dog in the next seat watches her go."
             },
             {
               "text": "A balloon on her head.",
@@ -2646,7 +2662,7 @@
           },
           "aftermath": [
             {
-              "text": "The little dog in the next seat goes up instead."
+              "text": "The little white dog in the next seat goes up instead."
             },
             {
               "text": "It comes back with chocolates, and does not share."
@@ -2749,7 +2765,7 @@
       "summary": "Aurie is back in the other kitchen. On a china plate the other mother has laid out a reel of black cotton, a long silver needle and two large black buttons. She says it is one little thing, and then Aurie can stay for ever; the other father says it won't hurt. The other mother's hair drifts like weed under the sea. Her long hand is on Aurie's shoulder.",
       "beats": [
         {
-          "text": "The curtain comes down. The usher's torch points her to the door.",
+          "text": "The curtain comes down. The white dog takes its torch and points her to the door.",
           "sfx": "torch-click",
           "still": "cor-2.6-exit",
           "cast": [
@@ -3142,7 +3158,7 @@
           "text": "The flat is very quiet. Nobody has come home."
         },
         {
-          "text": "Somewhere, a little dog is eating her chocolates, slowly.",
+          "text": "Somewhere, a little white dog is eating her chocolates, slowly.",
           "if": [
             "DOG_FRIEND"
           ]

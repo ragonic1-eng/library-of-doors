@@ -37,6 +37,19 @@ export function saveProfile(p: Profile) {
   }
 }
 
+/** Everything she has done, in every book, gone from this phone (owner, 2026-11-12: "there is no full reset or delete
+ *  save data... I wanted to test but I can't delete my progress"). Her settings (sound, text size) and the books saved
+ *  for offline play are kept; the dedication is said again, as on a first visit. */
+export function eraseProfile() {
+  try {
+    window.localStorage.removeItem(KEY);
+    window.localStorage.removeItem("lod.dedication");
+    window.sessionStorage.removeItem("lod.enter");
+  } catch {
+    /* storage unavailable: there was nothing kept */
+  }
+}
+
 export function applyEffect(p: Profile, bookId: string, e: Effect | undefined): Profile {
   if (!e) return p;
   const next: Profile = structuredClone(p);

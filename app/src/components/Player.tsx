@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { adjustRelation, applyConsequence, applyEffect, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, remember, restartBook, route, saveProfile, visitedIn, withPlace } from "@/lib/state/profile";
+import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, remember, restartBook, route, saveProfile, visitedIn, withPlace } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
 import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
@@ -1491,6 +1491,14 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
     commit(restartBook(profileRef.current ?? newProfile(), book.id, book.start));
     jump(book.start);
   }
+  /** Every book forgotten on this phone, then the library as on a first visit (loaded whole, so nothing kept in
+   *  memory can write the old save back). */
+  function eraseAll() {
+    if (syncTimer.current) clearTimeout(syncTimer.current);
+    stopAllVoices();
+    eraseProfile();
+    window.location.assign("/");
+  }
   /** The end of a book leads straight on to the next one, with no walk back through the library. */
   function onward(id: string) {
     try { sessionStorage.setItem("lod.enter", id); } catch { /* private mode: the next book shows its own gate */ }
@@ -2507,6 +2515,7 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
                 <button onClick={() => setMenu("sync")}>Play on another phone</button>
                 <button className="ghost" onClick={() => ask({ title: "Restart this chapter?", text: `${chapterTitleNow} starts again from its first page. What you did in it is undone; earlier chapters are kept.`, yes: "Yes, restart the chapter", onYes: () => restartAt(chapterId) })}>Restart this chapter</button>
                 <button className="ghost" onClick={() => ask({ title: "Start over?", text: `${book.title} starts again from its first page. Your choices in it and what its people remember will be forgotten. Your other books are kept.`, yes: "Yes, start over", onYes: playAgain })}>Start over from the beginning</button>
+                <button className="ghost" onClick={() => ask({ title: "Erase everything?", text: "Every book starts again as if never opened: your place, your choices, your Readings and all the characters remember, on this phone. Your settings and the books saved for offline play are kept. This cannot be undone.", yes: "Yes, erase everything", onYes: eraseAll })}>Erase all my progress · every book</button>
                 <Link href="/" className="menu-link">‹ Back to the Library</Link>
                 {savedBook && savedBook.all > 0 && (
                   <p className="menu-where">

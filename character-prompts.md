@@ -1035,31 +1035,35 @@ SURREAL DETAIL: on the backdrop behind it, its shadow sits a moment later than i
 
 ### C07 Miss Spink, April (tier B)
 
+Redrawn on the owner's word (2026-11-12: the first sheet, a small round white-haired old lady, "looks like my grandma"): no longer old or round.
+
 **Reference sheet:**
 ```
 [Reference sheet frame]
-Miss April Spink, a retired actress of about seventy-eight, British Chinese, small (about 1.50 m) and round, bundled in so many pullovers and cardigans in pastel wools that she looks like a large fluffy egg. An original, unknown person who resembles no real actor, celebrity or public figure. Face: a soft round face, pink-cheeked, deeply lined, a theatrical little smile; thick round glasses that make her eyes look enormous. Hair: white, set in soft old-fashioned curls. Hands: two tartan dog leads wound round one hand; a teacup in the other. Posture: peering forward, short-sighted. Expression: delighted, gossipy, a little grand.
-SURREAL DETAIL: reflected in her thick lenses, instead of the room, a tiny lit stage with a red velvet curtain.
+Miss April Spink, a retired West End leading lady of about fifty-eight who has never stopped dressing for an entrance: a British Japanese woman, tall (about 1.72 m) and slender, with a dancer's posture. An original, unknown person who resembles no real actor, celebrity or public figure. Face: long and fine-boned, high sharp cheekbones, a strong elegant nose, dark dramatic eyes with winged liner, bold crimson lipstick, a knowing half-smile. Hair: sleek silver-white, cut in a sharp chin-length bob with a heavy fringe. Glamorous, striking, nothing grandmotherly about her. Clothing: a long burgundy velvet dressing-gown coat with a black fur collar worn open over a black silk blouse and wide black trousers, a long rope of pearls, black cat-eye glasses on a jewelled chain, heeled ankle boots; two tartan dog leads wound round one gloved hand, a pink china teacup in the other. Posture: one hip out, chin lifted, as if the lights have just come up. Expression: delighted, gossipy, grand.
+SURREAL DETAIL: reflected in the lenses of her cat-eye glasses, instead of the room, a tiny lit stage with a red velvet curtain.
 [Style Bible]
 ```
 
 ### C08 Miss Forcible, Miriam (tier B)
 
+Redrawn on the owner's word (2026-11-12: "can look hotter, sexier instead of this"): no longer an old woman in an apron.
+
 **Reference sheet:**
 ```
 [Reference sheet frame]
-Miss Miriam Forcible, a retired character actress of about seventy-five, British Korean, round and solid, about 1.58 m. An original, unknown person who resembles no real actor, celebrity or public figure. Face: a broad, firm, square face with strong brows, a practical mouth that is about to scoff, reading glasses on a chain. Hair: iron-grey, short and brisk. Clothing: a plum woollen dress to the calf, a flowered cook's apron over it, thick stockings, sensible lace-up shoes; knitting needles and a long piece of knitting in her hands. Posture: planted, like someone who has played Lady Bracknell. Expression: firm, kind, unimpressed.
-SURREAL DETAIL: the knitting on her needles never ends; it runs off the sheet and out of frame.
+Miss Miriam Forcible, a stage actress of about forty-five who still turns every head in a room: a British Korean woman, about 1.66 m, with a full hourglass figure: a full bust, a small waist, round hips, shapely legs. An original, unknown person who resembles no real actor, celebrity or public figure. Very beautiful and very sure of it: a heart-shaped face, high cheekbones, full lips in deep plum lipstick, dark smoky almond eyes with long lashes, one eyebrow slightly raised. Hair: long, glossy black, in loose old-Hollywood waves over one shoulder. Clothing: a fitted plum satin wrap dress to the knee with a deep V neckline and a slit at the thigh, sheer black stockings, black high heels, a thin gold chain at her throat, dark red nails; long steel knitting needles and a length of scarlet knitting held like a weapon she happens to be good with. Seductive, glamorous, a film-noir leading lady at home. Posture: weight on one hip, shoulders back. Expression: firm, amused, unimpressed, a slow smile about to arrive.
+SURREAL DETAIL: the scarlet knitting on her needles never ends; it runs off the sheet and out of frame.
 [Style Bible]
 ```
 
 ### C09 The other Miss Spink and the other Miss Forcible, young (tier C: the theatre)
 
-**Group sheet** (attach the approved sheets of Miss Spink and Miss Forcible: the same two women, fifty years younger):
+**Group sheet** (attach the approved sheets of Miss Spink and Miss Forcible: the same two women, younger):
 ```
 Character reference sheet on a seamless matte charcoal studio backdrop: two young women side by side, each shown full length and in a head-and-shoulders inset above. Same soft octabox key light at 45 degrees upper left. Nothing else in frame.
-The other Miss Spink and the other Miss Forcible, the copies in the other house: the two women of the attached sheets as they were at about twenty-four, thin, pale and quite pretty, the same bone structure and faces, unmistakably those two old women made young. Where their eyes should be, large glossy black four-hole buttons are sewn on with black thread. LEFT, the young Miss Spink, British Chinese: short dark curls, a green fitted top, green tights and high brown boots to the thigh, one hand on her hip like a principal boy in a pantomime. RIGHT, the young Miss Forcible, British Korean: a long white summer dress, long hair dyed straw-yellow with small white flowers woven into it, a dagger held loosely at her side as a stage prop. Both are real living women photographed in a studio, never dolls or puppets. Expression: bright, theatrical, a little hungry.
-SURREAL DETAIL: behind them on the backdrop hang the round old bodies they stepped out of, empty and open like shells, and the empty old faces are still smiling.
+The other Miss Spink and the other Miss Forcible, the copies in the other house: the two women of the attached sheets as they were at about twenty-four, thin, pale and very pretty, the same bone structure and faces, unmistakably those two women made young. Where their eyes should be, large glossy black four-hole buttons are sewn on with black thread. LEFT, the young Miss Spink, British Japanese, tall: a sharp black bob with a heavy fringe, a green fitted top, green tights and high brown boots to the thigh, one hand on her hip like a principal boy in a pantomime. RIGHT, the young Miss Forcible, British Korean, an hourglass figure: a long white summer dress with a low neckline, long hair dyed straw-yellow with small white flowers woven into it, a dagger held loosely at her side as a stage prop. Both are real living women photographed in a studio, never dolls or puppets. Expression: bright, theatrical, a little hungry.
+SURREAL DETAIL: behind them on the backdrop hang the bodies they stepped out of, the older selves of the attached sheets, empty and open like coats, and the empty faces are still smiling.
 [Style Bible]
 ```
 
@@ -1083,13 +1087,15 @@ SURREAL DETAIL: through the moth hole in the hat's brim, two small red eyes look
 [Style Bible]
 ```
 
-### C12 The Scottie usher and the theatre dogs (tier C)
+### C12 The white dog, usher of the theatre (tier B; the owner's own dog)
 
-**Reference sheet** (animals):
+The owner's own dog (photographs in `characters/dogs/photo-1..5.jpg`, sent 2026-11-12: "change the dog to attached dog"), in place of the novel's old Scottie. One dog for the theatre: it takes her ticket at the door with a torch in its mouth, then sits in the next seat and wants her chocolates.
+
+**Reference sheet** (an animal; attach the photographs first):
 ```
 [Reference sheet frame]
-This sheet shows animals, not people: LEFT the head of the usher straight on; CENTRE the usher sitting, three-quarter view; RIGHT three other old Scottish terriers sitting in a row. The usher: a large real black Scottish terrier with a grizzled grey muzzle and bushy grey eyebrows, wiry coat, a small electric torch held in its mouth. The others: real ageing Highland terriers, two black, one wheaten, one with a tartan collar. Real animals photographed in a studio, true dog proportions, never cartoons. Expression: gruff, dignified, a little greedy.
-SURREAL DETAIL: each dog's eyes reflect two tiny button-shaped lights.
+This sheet shows an animal, not a person: three views of the same dog. Use the attached photographs as this exact dog; it must be instantly recognisable to its family: a white spitz-type dog of medium-small size with a thick, soft, pure white fluffy coat, a full ruff at the neck and chest, pricked triangular ears with pale pink insides, a black button nose, dark round almond eyes, black lips that look as if they are smiling, small neat white paws, a plumed tail. Keep its face, proportions and coat exactly as in the photographs. A real dog photographed in a studio, true proportions, never a cartoon. LEFT its head straight on, mouth open in its happy smile; CENTRE sitting, three-quarter view, wearing the red-and-black checked tuxedo bib with a bow tie and two black buttons from the photographs, a small old brass torch held gently in its mouth; RIGHT standing in profile, tail up. Expression: bright, friendly, a little greedy, very pleased with itself.
+SURREAL DETAIL: its dark eyes each reflect two tiny button-shaped lights.
 [Style Bible]
 ```
 

@@ -153,7 +153,7 @@ const CR_CAST = [
   ["other-spink-forcible", "C09", "**Group sheet", () => [CR("spink"), CR("forcible")]],
   ["bobo", "C10", "**Reference sheet", () => []],
   ["other-bobo", "C11", "**Reference sheet", () => [CR("bobo")]],
-  ["dogs", "C12", "**Reference sheet", () => []],
+  ["dogs", "C12", "**Reference sheet", () => [1, 2, 4, 5, 3].map((n) => join(C("dogs"), `photo-${n}.jpg`))], // the owner's own dog
   ["rats", "C13", "**Group sheet", () => []],
 ];
 for (const [id, n, label, refs] of CR_CAST) {

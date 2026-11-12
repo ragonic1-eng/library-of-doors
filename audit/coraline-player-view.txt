@@ -57,7 +57,8 @@
 
 === Chapter 1 · The door that went nowhere :: Exploring
   The house is very old, and split into flats.
-  Two old actresses live below. An old man with a moustache lives at the top.
+  Two actresses live below, long off the stage.
+  An old man with a moustache lives at the top.
   Aurie has the middle, with her mother and father.
   The actresses have warned her about the well. Nobody knows where it is.
   For two weeks she explores.
@@ -128,7 +129,8 @@
 === The fog
   She wakes. The dream is gone, and the window is white with fog.
   Blue hooded coat. Red scarf. Yellow wellingtons.
-  Miss Spink comes out of the fog in six cardigans, like a large fluffy egg.
+  She pulls them on, and goes out into it.
+  Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance.
   Spink: "Men used to send me flowers, dear. Dressing rooms full of them."
   Miss Forcible, the other actress, is close behind with the shopping.
   Forcible: "You'd have to be an explorer to go out in this."
@@ -153,8 +155,10 @@
       He goes back up the steps, very slowly.
 
 === Tea leaves
-  Spink: "Come in, dear, come in. Mind the dogs."
-  The flat below smells of furniture polish and dogs.
+  She follows the two actresses down to their flat.
+  Spink: "Come in, dear, come in. Mind the dog."
+  The flat below smells of furniture polish and dog.
+  A small white dog looks up from the hearthrug, and goes back to sleep.
   Photographs of pretty women. Framed programmes from old theatres.
   Miss Forcible knits. The knitting goes on and on.
   Tea in a pink bone-china cup, and a dry biscuit.
@@ -166,7 +170,7 @@
   Spink: "And never wear green in your dressing room."
   From a jar on the mantelpiece, Miss Spink takes a stone with a hole in it.
   Spink: "A stone with a hole. They're good for bad things, sometimes."
-  Dream: "Two old women and a teacup. My hands are cold anyway."
+  Dream: "Two actresses and a teacup. My hands are cold anyway."
   [TALK with Miss Spink and Miss Forcible: she types anything she likes, or picks a suggestion]
     Miss Spink and Miss Forcible opens: "SPINK: Take the stone, dear. FORCIBLE: Don't frighten her, April."
   > the talk can end with: "*I close my fist round the stone.*"  -> next: The black key
@@ -314,19 +318,20 @@
   Dream: "That lit door downstairs. I want to see what's behind it."
   Dream: "The cat said mind it. That's why I'm going."   <only if you chose "I'm sorry. Will you tell me what to do here?" (The cat)>
   She goes down. The door opens on dust and velvet.
-  An old Scottie usher with a torch in its mouth wants her ticket.
+  A small white dog in a checked bow tie wants her ticket. Torch in its mouth.
   She has none. It lets her in anyway, grudgingly.
+  It trots ahead, and takes the seat beside hers.
   The audience is all dogs.
   On the stage, Miss Spink, or something like her, rides a unicycle.
   Miss Forcible, or something like her, scatters petals.
-  They unbutton their round old bodies, like coats.
+  They unbutton themselves, like coats.
   Two young women step out, thin and pale, with button eyes.
-  The old faces hang open behind them, still smiling.
+  The faces they wore hang open behind them, still smiling.
   Young: "Is this a dagger I see before me?"
   Yes, bark the dogs.
   Young: "And now, ladies and dogs, a volunteer!"
   > CHOICE: "*I go up on stage.*"  -> next: The little dog
-      The little dog in the next seat watches her go.
+      The little white dog in the next seat watches her go.
       A balloon on her head.
       The young Miss Forcible is blindfolded and spun round, three times.
       Aurie holds her breath and squeezes her fists.
@@ -335,7 +340,7 @@
       The dogs go wild.
       Her prize is a box of chocolates.
   > CHOICE: "*I stay in my seat.*"  -> next: Buttons
-      The little dog in the next seat goes up instead.
+      The little white dog in the next seat goes up instead.
       It comes back with chocolates, and does not share.
 
 === The little dog
@@ -352,7 +357,7 @@
       The little dog watches every one go.
 
 === Buttons
-  The curtain comes down. The usher's torch points her to the door.
+  The curtain comes down. The white dog takes its torch and points her to the door.
   Other: "Supper, darling!"
   Back upstairs, the other mother is waiting in the kitchen.
   On a china plate: black cotton, a long silver needle, two black buttons.
@@ -414,7 +419,7 @@
   Dream: "My own flat. It has never looked so plain, or so good."
   She does not open it again to see if the bricks are back.
   The flat is very quiet. Nobody has come home.
-  Somewhere, a little dog is eating her chocolates, slowly.   <only if you chose "*I give the chocolates to the little dog.*" (The little dog)>
+  Somewhere, a little white dog is eating her chocolates, slowly.   <only if you chose "*I give the chocolates to the little dog.*" (The little dog)>
   Dream: "Come back soon, she said. As if I would."   <not if you chose "I'll think about it." (Buttons)>
   The dream has not let her go. Not yet.
   On the windowsill, the black cat washes one paw, and watches the door.
