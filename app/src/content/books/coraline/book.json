@@ -12,7 +12,7 @@
     "PART ONE (2026-11-12, owner: \"build coraline\"): the library, the small door, Episode 1 (1.1 to 1.5, with the dream 1.31) and Episode 2 (2.1 to 2.6, with exploring 2.32, the little dog 2.51, the buttons dead end 2.69, cutaways 2.31 and 2.62). 2.99 closes Part One; Part Two is not written yet.",
     "Part One's words were signed off by the owner on 2026-11-13 (\"2-4 approved\", item 4). They are not recorded yet (unvoiced): lines show for their reading time until a narrator voice is chosen.",
     "Its door stays shut (status planning) until the pictures are made and the owner has seen them. Every character sheet of Part One is approved except the young doubles of the two actresses (drawn, waiting).",
-    "Scene ids follow story-map-coraline.md; 1.31, 2.32, 2.51, 2.62 and 2.69 are scenes the map folds into its numbered ones. Find spots are placed for pictures not drawn yet: move them when the stills are made."
+    "Scene ids follow story-map-coraline.md; 1.31, 2.32, 2.51, 2.62 and 2.69 are scenes the map folds into its numbered ones. Find spots and tappable things were set from the drawn pictures on 2026-11-13 (the theatre's wait for its stills)."
   ],
   "sounds": {
     "music": [
@@ -548,8 +548,8 @@
                 "prompt": "The well is somewhere in the long grass. Find it.",
                 "spot": {
                   "x": 0.62,
-                  "y": 0.7,
-                  "r": 0.09
+                  "y": 0.67,
+                  "r": 0.11
                 },
                 "done": "A ring of old bricks under rotten boards."
               }
@@ -640,8 +640,8 @@
             "kind": "find",
             "prompt": "Thirteen doors open. Find the fourteenth.",
             "spot": {
-              "x": 0.86,
-              "y": 0.5,
+              "x": 0.87,
+              "y": 0.48,
               "r": 0.1
             },
             "done": "A small pale blue door, flaking, in the drawing-room corner. Locked."
@@ -888,24 +888,24 @@
             "id": "moon",
             "label": "the moon",
             "line": "*I reach up and turn the moon round, to see its other side.*",
-            "x": 0.7,
-            "y": 0.18,
+            "x": 0.95,
+            "y": 0.09,
             "r": 0.1
           },
           {
             "id": "rats",
             "label": "the rats",
             "line": "*I kneel down among the rats.*",
-            "x": 0.45,
-            "y": 0.72,
+            "x": 0.54,
+            "y": 0.68,
             "r": 0.12
           },
           {
             "id": "window",
             "label": "the window",
             "line": "*I walk to the lit window and look in.*",
-            "x": 0.3,
-            "y": 0.4,
+            "x": 0.14,
+            "y": 0.34,
             "r": 0.08
           }
         ],
@@ -2079,7 +2079,7 @@
             "id": "picture",
             "label": "the picture",
             "line": "*I take the picture of the boy off the wall and turn it over.*",
-            "x": 0.3,
+            "x": 0.4,
             "y": 0.35,
             "r": 0.08
           },
@@ -2087,7 +2087,7 @@
             "id": "mirror",
             "label": "the mirror",
             "line": "*I look into the hall mirror.*",
-            "x": 0.12,
+            "x": 0.17,
             "y": 0.5,
             "r": 0.08
           },
@@ -2095,7 +2095,7 @@
             "id": "door",
             "label": "the front door",
             "line": "*I open the front door.*",
-            "x": 0.78,
+            "x": 0.8,
             "y": 0.5,
             "r": 0.09
           },
@@ -2103,8 +2103,8 @@
             "id": "parents",
             "label": "her other parents",
             "line": "*I walk right up to them and look into the buttons.*",
-            "x": 0.55,
-            "y": 0.45,
+            "x": 0.59,
+            "y": 0.5,
             "r": 0.1
           }
         ],
@@ -2274,8 +2274,8 @@
             "kind": "find",
             "prompt": "The cat went behind the tree. Find it.",
             "spot": {
-              "x": 0.22,
-              "y": 0.78,
+              "x": 0.09,
+              "y": 0.89,
               "r": 0.09
             },
             "done": "At her feet. It never went round the tree."

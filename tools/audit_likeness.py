@@ -26,6 +26,14 @@ for f in ("ep1-shots.json",) if BOOK == "sandman" else ():
     d = json.load(open(os.path.join(ROOT, "production", f), encoding="utf-8"))
     sh = d["shots"] if isinstance(d, dict) and "shots" in d else d
     for s in (sh if isinstance(sh, list) else sh.values()): shots[s["id"]] = s
+# A later book keeps its shot list beside its story (app/src/content/books/<book>/shots.json, id -> shot): its keyframe
+# and staging say who is in the picture and whether her face is seen. Without it every back view of Aurie was scored on
+# whoever else faced the camera (Coraline, 2026-11-13: five of twelve "failures" were Miss Spink's or the other mother's face).
+BOOK_SHOTS = os.path.join(ROOT, "app", "src", "content", "books", BOOK, "shots.json")
+if BOOK != "sandman" and os.path.exists(BOOK_SHOTS):
+    for sid, sh in json.load(open(BOOK_SHOTS, encoding="utf-8")).get("shots", {}).items():
+        shots[sid] = {**sh, "id": sid, "prompt": f"{sh.get('keyframe') if isinstance(sh.get('keyframe'), str) else ''} {sh.get('staging') or ''}",
+                      "keyframe": None, "identity": ["aurie"] if any(c in ("aurie", "aurie-dream") for c in sh.get("cast") or []) else []}
 
 used = {}  # picture id -> {kind, where, cast}
 def note(x, where):
@@ -39,6 +47,8 @@ for sid, s in book["scenes"].items():
         for x in c.get("aftermath", []) or []: note(x, f"{sid}/{c['id']}")
 
 BACK = r"(seen only from behind|from behind|(her|his) back (is )?(to|towards)|face (is )?(not visible|never seen|hidden)|in silhouette)"
+# The staging lines of a book's own shot list say it more shortly ("Aurie centre foreground, back to camera").
+if BOOK != "sandman": BACK = BACK[:-1] + r"|backs? to (the )?camera|(her )?face (is )?not seen|POV)"
 def people(pid, cast):
     s = shots.get(pid, {})
     ids = set(s.get("identity") or [])

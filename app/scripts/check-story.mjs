@@ -484,7 +484,8 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
 for (const w of warnings) console.log(`  note: ${w}`);
 // Faces (owner, 2026-11-04: "Alex doesn't look Alex"): where the media is on this PC, every picture of Aurie or Alex on a
 // line must have passed tools/audit_likeness.py since it last changed, or the owner must have accepted it there.
-for (const id of ["sandman"]) {
+// Coraline joined on 2026-11-13, when its Part One stills were made (its audit reads its own shot list for back views).
+for (const id of ["sandman", "coraline"]) {
   const media = join(APP, "public", "clips", id);
   if (!existsSync(media)) continue;
   const f = join(ROOT_DIR, "audit", `likeness-${id}.json`);
