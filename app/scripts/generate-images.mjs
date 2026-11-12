@@ -46,6 +46,7 @@ const GEMINI_MODELS = [...new Set([GEMINI_MODEL, ...(process.env.MODEL_IMAGE_FAL
 /** The gateway has no working channel for this model right now: retrying it is pointless, try the next one. */
 const channelDown = (status, body) => status === 404 || /no available channel|model_not_found|不在当前供应目录/i.test(body);
 const OPENAI_MODEL = process.env.MODEL_IMAGE ?? "gemini-nano-banana-2.1";
+const OPENAI_DEFAULT = OPENAI_MODEL;
 
 // ---------- args ----------
 const argv = process.argv.slice(2);
@@ -160,63 +161,75 @@ for (const [id, n, label, refs] of CR_CAST) {
   jobs.push({ id: `${id}-sheet`, group: "cr-sheets", dir: join(C(id), "candidates"), approved: join(C(id), "sheet.png"), prompt: () => assemble(block(`### ${n}`, label)), get refs() { return refs(); } });
 }
 
-// Neverwhere places (owner's rules 15 and 16): one empty reference plate per environment, built from the cast record's
-// locked look and size anchors, so every still and clip set there shows the same place at the same scale.
+// Places (owner's rules 15 and 16): one empty reference plate per environment, built from a book's cast record (its
+// locked look and size anchors), so every still and clip set there shows the same place at the same scale. Neverwhere
+// (`nw-places`) and Coraline (`cr-places`) share this; the jobs are `<key>-place-<id>` in assets/plates/<key>-<id>/.
 const NW_CAST_FILE = join(ROOT, "production", "neverwhere-cast.json");
-if (existsSync(NW_CAST_FILE)) {
-  const places = JSON.parse(readFileSync(NW_CAST_FILE, "utf8")).places ?? {};
+const CR_CAST_FILE = join(ROOT, "production", "coraline-cast.json");
+function placeJobs(key, castFile, title) {
+  if (!existsSync(castFile)) return;
+  const places = JSON.parse(readFileSync(castFile, "utf8")).places ?? {};
   for (const [id, pl] of Object.entries(places)) {
-    if (pl.reuse) continue; // a plate from an earlier book, already approved there
+    if (pl.reuse) continue; // a plate from an earlier book (or a picture already in the game), approved there
+    // `like` (Coraline, story map pillar 3): a room and the other mother's copy of it are one room, so the plate of
+    // one is drawn with the other's plate as its reference; it waits until that plate exists.
+    const like = pl.like && places[pl.like] ? join(ROOT, places[pl.like].plate ?? `assets/plates/${key}-${pl.like}/plate.png`) : null;
     jobs.push({
-      id: `nw-place-${id}`, group: "nw-places", dir: join(P(`nw-${id}`), "candidates"), approved: join(P(`nw-${id}`), "plate.png"),
-      prompt: () => `Location reference plate for an illustrated film of Neverwhere: ${pl.name}. A wide establishing shot of the empty set, no people and no animals, camera at a standing adult's eye level (about 1.6 m), so the set's true size reads at once.
+      id: `${key}-place-${id}`, group: `${key}-places`, dir: join(P(`${key}-${id}`), "candidates"), approved: join(P(`${key}-${id}`), "plate.png"),
+      prompt: () => `${like ? `Reference image: the plate of ${places[pl.like].name}. This is the SAME place: keep its architecture, its furniture and where everything stands exactly, and change only what the description below says is different.\n` : ""}Location reference plate for an illustrated film of ${title}: ${pl.name}. A wide establishing shot of the empty set, no people and no animals, camera at a standing adult's eye level (about 1.6 m), so the set's true size reads at once.
 ${pl.look}
 SCALE (critical): ${pl.scale} Doors, steps, railings and furniture at real-world sizes for adult people.
 One single cinematic photograph in 16:9, never a collage, grid or split screen, no text.
 ${STYLE}`,
-      refs: [],
+      refs: like ? [like] : [],
     });
   }
 }
+placeJobs("nw", NW_CAST_FILE, "Neverwhere");
+placeJobs("cr", CR_CAST_FILE, "Coraline");
 
-// Neverwhere keyframes and stills (Phase 5), one job group per batch (nw-A = Prologue to 3, nw-B = 4 to 6, ...).
-// Every prompt is assembled from the cast record and the shot list: the approved sheet and lock text of each person in
-// frame (Aurie's real face photographs first), her look for that scene, the approved place plate, the shot's
-// composition, the place's locked look and its scale line. A shot whose place or people are not approved yet has a
-// missing reference, so it waits instead of running.
-const NW_SHOTS_FILE = join(ROOT, "app", "src", "content", "books", "neverwhere", "shots.json");
-if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
-  const nw = JSON.parse(readFileSync(NW_CAST_FILE, "utf8"));
-  const shots = JSON.parse(readFileSync(NW_SHOTS_FILE, "utf8")).shots;
-  const K = (id) => join(ROOT, "assets", "keyframes", "neverwhere", id);
-  const ordOf = (s) => s.split(".").map(Number);
-  const cmp = (a, b) => { const [x1, y1] = ordOf(a), [x2, y2] = ordOf(b); return x1 - x2 || y1 - y2; };
-  const batchOf = (s) => "AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(ordOf(s)[0], 23)];
-  const sheetOf = (w) => (w === "aurie" ? join(C("aurie-mayhew"), "sheet.png") : join(ROOT, nw.characters[w].sheet));
+// Keyframes and stills, one job group per batch (Neverwhere: nw-A = Prologue to 3, nw-B = 4 to 6, ...; Coraline: cr-A
+// to cr-D). Every prompt is assembled from the book's cast record and shot list: the approved sheet and lock text of
+// each person in frame (Aurie's real face photographs first), her look for that scene, the approved place plate, the
+// shot's composition, the place's locked look and its scale line. A shot whose place or people are not approved yet has
+// a missing reference, so it waits instead of running. A shot with "model" set is drawn by that model through the
+// images route (Coraline: Miss Forcible, whose gown the usual model refuses); every other shot goes the usual way.
+//   key: the job prefix ("nw", "cr") · book: the book's folder · batchOf: scene id -> batch letter
+//   sameLook: when given, two shots are in the same outfit if this says so (Coraline names each shot's look, because
+//   she is in and out of her coat within one chapter); Neverwhere keeps its scene ranges.
+const ordOf = (s) => s.split(".").map(Number);
+const cmp = (a, b) => { const [x1, y1] = ordOf(a), [x2, y2] = ordOf(b); return x1 - x2 || y1 - y2; };
+function shotJobs({ key, book, castFile, batchOf, sameLook }) {
+  const shotsFile = join(ROOT, "app", "src", "content", "books", book, "shots.json");
+  if (!existsSync(castFile) || !existsSync(shotsFile)) return;
+  const rec = JSON.parse(readFileSync(castFile, "utf8"));
+  const shots = JSON.parse(readFileSync(shotsFile, "utf8")).shots;
+  const K = (id) => join(ROOT, "assets", "keyframes", book, id);
+  const sheetOf = (w) => join(ROOT, rec.characters[w].sheet);
   for (const [id, sh] of Object.entries(shots)) {
     if (sh.reuse || sh.made || !sh.keyframe || !sh.place) continue;
-    const people = sh.cast.filter((w) => nw.characters[w]);
+    const people = sh.cast.filter((w) => rec.characters[w]);
     const aurie = people.includes("aurie"), dream = people.includes("aurie-dream");
     const smiling = aurie && /Aurie[^.;]*\b(smil|grin|laugh)/i.test(sh.keyframe);
     // Her face photos and sheet, but never her head-angle sheet: with it her likeness fell to 0.01-0.07 (batch B, 2026-10-25).
     // A shot may name its look (`lookKey`) when it falls before the change inside its own scene (4.1 morning: the
     // coat is whole until the Tube tears it later in the same scene).
-    const look = aurie ? (nw.characters.aurie.looks ?? []).find((l) => sh.lookKey ? l.key === sh.lookKey : cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
+    const look = aurie ? (rec.characters.aurie.looks ?? []).find((l) => sh.lookKey ? l.key === sh.lookKey : cmp(sh.scene, l.from) >= 0 && cmp(sh.scene, l.to) <= 0) : null;
     const faces = aurie ? [...AURIE_NOW, ...(smiling ? AURIE_SMILE.slice(0, 2) : [])] : dream ? AURIE_FACES : [];
-    const plate = join(ROOT, nw.places[sh.place].plate ?? `assets/plates/nw-${sh.place}/plate.png`);
+    const plate = join(ROOT, rec.places[sh.place].plate ?? `assets/plates/${key}-${sh.place}/plate.png`);
     // Each person's approved sheet, plus their head-angle sheet when it exists (shots of up to three people), so a face
     // seen from any side is copied, not invented.
     const label = new Map();
     for (const w of people) {
-      label.set(sheetOf(w), `the approved sheet for ${nw.characters[w].name}`);
+      label.set(sheetOf(w), `the approved sheet for ${rec.characters[w].name}`);
       const heads = join(dirname(sheetOf(w)), "heads.png");
       // Head angles only in shots without Aurie (up to three people): attached with her, they pulled her face away.
-      if (!(aurie || dream) && people.length <= 3 && existsSync(heads)) label.set(heads, `head angles of ${nw.characters[w].name} (the same face from six sides)`);
+      if (!(aurie || dream) && people.length <= 3 && existsSync(heads)) label.set(heads, `head angles of ${rec.characters[w].name} (the same face from six sides)`);
     }
     // Costume continuity (owner, 2026-10-25: her coat and hair changed between two shots of one night): the earliest
     // approved picture of Aurie in this same look goes in too, so every later shot copies the same clothes and hair.
     if (aurie && look) {
-      const inLook = (s) => s.cast?.includes("aurie") && cmp(s.scene, look.from) >= 0 && cmp(s.scene, look.to) <= 0;
+      const inLook = (s) => s.cast?.includes("aurie") && (sameLook ? sameLook(s, look) : cmp(s.scene, look.from) >= 0 && cmp(s.scene, look.to) <= 0);
       const earlier = Object.entries(shots).filter(([oid, s]) => oid !== id && inLook(s) && !s.reuse && existsSync(join(K(oid), "keyframe.png")))
         .sort(([, x], [, y]) => cmp(x.scene, y.scene))[0];
       if (earlier) label.set(join(K(earlier[0]), "keyframe.png"), "an approved earlier picture of Aurie in this same outfit: copy her clothes, coat, shoes and hair exactly from it (not the setting)");
@@ -225,13 +238,14 @@ if (existsSync(NW_CAST_FILE) && existsSync(NW_SHOTS_FILE)) {
     const guide = refs.map((r, i) => `(${i + 1}) ${faces.includes(r) ? "a real photograph of Aurie (her face)" : r === plate ? "the location plate: match its architecture, light and colours exactly, take no people from it" : label.get(r)}`).join("; ");
     // A character whose look changes in the story (Door washed from 3.3, the marquis after his death from 15.2) gets only
     // the look for this shot: one text naming both made the model blend them (picture review, 2026-10-26).
-    const lockAt = (w) => [...(nw.characters[w].phases ?? [])].filter((p) => cmp(sh.scene, p.from) >= 0).sort((x, y) => cmp(y.from, x.from))[0]?.lock ?? nw.characters[w].lock;
+    const lockAt = (w) => [...(rec.characters[w].phases ?? [])].filter((p) => cmp(sh.scene, p.from) >= 0).sort((x, y) => cmp(y.from, x.from))[0]?.lock ?? rec.characters[w].lock;
     const locks = people.map((w) => lockAt(w) + (w === "aurie" && look ? ` In this scene she wears ${look.look}.` : "")).join("\n");
     // No face check when her face is not in the picture: from behind, POV through her eyes, or her face hidden.
     // The staging counts too: "face out of view" there once let the gate reject three good back views (0.3 train).
     const faceVisible = !/from behind|backs? to (the )?camera|seen from behind|^POV|\bPOV from|faces? (is |are )?hidden|faces? not seen|no faces?\b|face (buried|pressed|turned away|out of view)|back of (her|his) head/i.test(`${sh.keyframe} ${sh.staging ?? ""}`);
     jobs.push({
-      id: `nw-kf-${id}`, group: `nw-${batchOf(sh.scene)}`, dir: join(K(id), "candidates"), approved: join(K(id), "keyframe.png"),
+      id: `${key}-kf-${id}`, group: `${key}-${batchOf(sh.scene)}`, dir: join(K(id), "candidates"), approved: join(K(id), "keyframe.png"),
+      ...(sh.model ? { model: sh.model } : {}),
       who: aurie || dream ? "aurie" : null,
       // A shot that says her face is hidden still gets scored: if a face shows anyway in a shot where she is the only
       // person, it must be hers and pass (0.3 window, 2026-10-28: "seen from behind" yet her profile showed, 0.15).
@@ -249,6 +263,11 @@ ${STYLE}`,
     });
   }
 }
+shotJobs({ key: "nw", book: "neverwhere", castFile: NW_CAST_FILE, batchOf: (s) => "AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(ordOf(s)[0], 23)] });
+// Coraline Part One: cr-A the library, the small door and chapter 1; cr-B chapter 2; cr-C 2.1 to the first cutaway;
+// cr-D the cat, the theatre and the buttons.
+shotJobs({ key: "cr", book: "coraline", castFile: CR_CAST_FILE, sameLook: (s, look) => s.lookKey === look.key,
+  batchOf: (s) => (/^(0\.|L\.)/.test(s) || s === "1.1" || s === "1.2" ? "A" : s.startsWith("1.") ? "B" : ["2.1", "2.2", "2.3", "2.31", "2.32"].includes(s) ? "C" : "D") });
 
 // The ¥15 video test (plan decision 3): two real 21.3 first frames on the approved Westminster plate.
 if (existsSync(NW_CAST_FILE)) {
@@ -562,7 +581,7 @@ async function viaGeminiModel(GEMINI_MODEL, prompt, refs) {
   return { buf: Buffer.from(d.data, "base64"), mime: d.mimeType ?? d.mime_type ?? "image/png" };
 }
 
-async function viaOpenAI(prompt, refs) {
+async function viaOpenAI(prompt, refs, OPENAI_MODEL = OPENAI_DEFAULT) {
   let res;
   if (refs.length) {
     const fd = new FormData();
@@ -636,7 +655,7 @@ async function run(job) {
     return;
   }
   if (dry) {
-    console.log(`   would make ${perJob} candidate(s) in ${rel(job.dir)}`);
+    console.log(`   would make ${perJob} candidate(s) in ${rel(job.dir)}${job.model ? `  (through the images route with ${job.model})` : ""}`);
     console.log(`   prompt: ${prompt.length} chars. First line: ${prompt.split("\n")[0].slice(0, 110)}…`);
     return;
   }
@@ -648,7 +667,8 @@ async function run(job) {
   for (let attempt = 0; attempt < budgetTries && kept < perJob; attempt++) {
     const v = nextVersion(job.dir, job.id);
     try {
-      const { buf, mime } = via === "openai" ? await viaOpenAI(prompt, job.refs) : await viaGemini(prompt, job.refs);
+      // A job that names its model (a Coraline shot with Miss Forcible) is drawn by it through the images route.
+      const { buf, mime } = job.model ? await viaOpenAI(prompt, job.refs, job.model) : via === "openai" ? await viaOpenAI(prompt, job.refs) : await viaGemini(prompt, job.refs);
       const file = join(job.dir, `${job.id}-v${v}${extOf(mime)}`);
       writeFileSync(file, buf);
       // the weakest face decides: a picture of Aurie and Alex passes only when both look like themselves
@@ -711,6 +731,17 @@ async function main() {
       console.log(`${j.group.padEnd(9)} ${j.id.padEnd(20)} ${done}`);
     }
     console.log(`\nApproved files go here, e.g. ${jobs[0].approved.replace(ROOT, "").replace(/^[\\/]/, "")}`);
+    return;
+  }
+  // Every job as one line of JSON (its folders, references and a fingerprint of its prompt): compare two runs of this
+  // to prove a change to this script left the existing jobs exactly as they were. Sends nothing.
+  if (cmd === "dump") {
+    const { createHash } = await import("node:crypto");
+    const short = (f) => String(f).replace(ROOT, "").split("\\").join("/");
+    for (const j of jobs) {
+      let prompt; try { prompt = createHash("sha1").update(j.prompt()).digest("hex").slice(0, 12); } catch (e) { prompt = `error: ${e.message}`; }
+      console.log(JSON.stringify({ id: j.id, group: j.group, dir: short(j.dir), approved: short(j.approved), who: j.who, hidden: j.hidden, solo: j.solo, sphere: j.sphere, model: j.model, refs: j.refs.map(short), prompt }));
+    }
     return;
   }
   if (!KEY && !dry) {

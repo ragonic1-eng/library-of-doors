@@ -1,0 +1,388 @@
+{
+  "_about": "Coraline cast record, Part One: the source of truth for every face, costume and place in Coraline's pictures and videos, in the shape of production/neverwhere-cast.json. The shot builder attaches each character's approved sheet and leads every prompt with their lock text; every cast id in app/src/content/books/coraline/book.json is listed here, as a character or as background (check-story fails otherwise). Built by app/scripts/coraline-shots.mjs: change it there, not here. Sheets approved by the owner 2026-11-12 and 2026-11-13 (\"start the pictures\"); the young doubles' sheet is not approved yet.",
+  "characters": {
+    "aurie": {
+      "name": "Aurie",
+      "approved": true,
+      "identity": "aurie",
+      "sheet": "characters/aurie-coraline/sheet.png",
+      "faceRefs": [
+        "characters/dream/face-4.jpg",
+        "characters/dream/face-6.jpg",
+        "characters/dream/photo-18.jpg",
+        "characters/dream/photo-11.jpg"
+      ],
+      "smileRefs": {
+        "soft": [
+          "characters/dream/photo-23.jpg"
+        ],
+        "smile": [
+          "characters/dream/photo-9.jpg",
+          "characters/dream/photo-13.jpg",
+          "characters/dream/photo-25.jpg",
+          "characters/dream/photo-27.jpg"
+        ],
+        "laugh": [
+          "characters/dream/photo-28.jpg",
+          "characters/dream/photo-20.jpg"
+        ]
+      },
+      "lock": "Aurie is the real woman of the face photographs, exactly as in her approved sheet: a grown woman in her thirties, a full, round, soft face made a little slimmer than in the photographs, almond eyes with subtle single eyelids, straight thick dark brows, a broad soft nose, a small mouth with a fuller lower lip; her own long dark hair, loose and a little untidy; a curvy figure with slightly long legs. Her own real eyes always: she never has buttons for eyes. When she smiles or laughs, copy her own smile from the smile photographs exactly. Always clothed; never reshaped further.",
+      "notes": "Owner: a little slimmer face, slightly longer legs, never over-changed. She is an adult in Coraline's story (story map pillar 6). Likeness gate 0.45.",
+      "height": 1.65,
+      "looks": [
+        {
+          "from": "1.1",
+          "to": "1.1",
+          "key": "coat",
+          "look": "outdoors: her knee-length blue hooded raincoat worn open, a red wool scarf wound twice round her neck, a cream jumper and dark jeans tucked into bright yellow wellington boots"
+        },
+        {
+          "from": "1.2",
+          "to": "1.2",
+          "key": "jumper",
+          "look": "indoors by day: her soft cream jumper and dark jeans, thick socks, her long dark hair loose and a little untidy"
+        },
+        {
+          "from": "1.3",
+          "to": "1.31",
+          "key": "night clothes",
+          "look": "at night: a long grey T-shirt and pyjama bottoms under a blue towelling dressing gown with deep pockets, worn slippers"
+        },
+        {
+          "from": "1.4",
+          "to": "1.5",
+          "key": "coat",
+          "look": "outdoors: her knee-length blue hooded raincoat worn open, a red wool scarf wound twice round her neck, a cream jumper and dark jeans tucked into bright yellow wellington boots"
+        },
+        {
+          "from": "2.1",
+          "to": "2.99",
+          "key": "jumper",
+          "look": "indoors by day, and all through her first visit to the other house: her soft cream jumper and dark jeans, thick socks and plain indoor shoes, her long dark hair loose and a little untidy (the other mother's clothes, the star sweater and orange boots, do not appear until Part Two)"
+        }
+      ]
+    },
+    "aurie-dream": {
+      "name": "Aurie as Dream (the library)",
+      "approved": true,
+      "identity": "aurie",
+      "sheet": "characters/aurie/sheet.png",
+      "lock": "Aurie as Dream of the Endless, exactly as in the Sandman: her real face, raven-black hair, the long black high-collared gown with a faint starry shimmer, the pinpoints of starlight in her eyes. Only in Lucienne's library (Coraline 0.1 and the first two pictures of L.1).",
+      "notes": "Reuses the approved Sandman sheet, as Neverwhere does.",
+      "height": 1.65
+    },
+    "lucienne": {
+      "name": "Lucienne",
+      "approved": true,
+      "sheet": "characters/lucienne/sheet.png",
+      "lock": "Lucienne exactly as in her Sandman sheet.",
+      "notes": "From the Sandman.",
+      "height": 1.8
+    },
+    "daniel-dream": {
+      "name": "Daniel, the new Dream",
+      "approved": true,
+      "sheet": "characters/daniel-dream/sheet.png",
+      "lock": "Daniel exactly as in his Sandman sheet: white hair, white robe, starlight in his eyes.",
+      "notes": "From the Sandman.",
+      "height": 1.78
+    },
+    "death": {
+      "name": "Death",
+      "approved": true,
+      "sheet": "characters/death/sheet.png",
+      "lock": "Death exactly as in her Sandman sheet: Aurie's sister, in black, a silver ankh at her throat.",
+      "notes": "From the Sandman; meets Aurie at every dead end.",
+      "height": 1.65
+    },
+    "cat": {
+      "name": "The black cat",
+      "approved": true,
+      "sheet": "characters/cat/sheet.png",
+      "height": 0.25,
+      "heightNote": "at the shoulder, about 50 cm nose to rump",
+      "lock": "The black cat exactly as in its approved sheet: a large, lean, haughty real black tom, short dense black coat with a blue-black sheen, a small notch out of the left ear, long white whiskers, large green eyes, an astonishingly pink mouth; tail held high and curled at the tip like a question mark. A real cat at true cat size, never a cartoon."
+    },
+    "mother": {
+      "name": "Aurie's mother",
+      "approved": true,
+      "sheet": "characters/mother/sheet.png",
+      "height": 1.6,
+      "lock": "Aurie's mother exactly as in her approved sheet: a Chinese woman of about sixty-two with the narrow oval face the other mother was copied from, warm and ordinary: real dark brown eyes with smile lines, short practical black hair going grey, reading glasses pushed up on her head, a long oatmeal cardigan over a pale blue shirt, grey trousers, flat shoes, car keys in her hand."
+    },
+    "father": {
+      "name": "Aurie's father",
+      "approved": true,
+      "sheet": "characters/father/sheet.png",
+      "height": 1.72,
+      "lock": "Aurie's father exactly as in his approved sheet: a Chinese man of about sixty-four with the round mild face the other father was copied from, alive and kind: grey-brown eyes behind round wire glasses, balding, short grey hair, a soft navy jumper with the sleeves pushed up over a checked shirt, corduroy trousers, slippers."
+    },
+    "other-mother": {
+      "name": "The other mother",
+      "approved": true,
+      "sheet": "characters/other-mother/sheet.jpg",
+      "height": 1.8,
+      "lock": "The other mother exactly as in her approved sheet: a real living Chinese woman who appears about forty-five, tall and thin, very pale, black hair pinned up in a neat old-fashioned roll with a few strands drifting as if underwater, thin dark-red lips in a small fixed smile, long restless fingers with curved dark-red nails, a plain dark grey high-collared wool dress and a cream apron; where her eyes should be, two large glossy black four-hole buttons sewn on with black thread. Never a doll or a puppet."
+    },
+    "other-father": {
+      "name": "The other father",
+      "approved": true,
+      "sheet": "characters/other-father/sheet.jpg",
+      "height": 1.72,
+      "lock": "The other father exactly as in his approved sheet: a real living Chinese man who appears about fifty, a round, mild, slightly doughy pale face, thinning black hair combed flat, slightly stooped, a moss-green knitted cardigan over a cream shirt, brown trousers, carpet slippers; where his eyes should be, two large glossy black four-hole buttons sewn on with black thread. Never a doll or a puppet."
+    },
+    "spink": {
+      "name": "Miss Spink",
+      "approved": true,
+      "sheet": "characters/spink/sheet.png",
+      "height": 1.72,
+      "lock": "Miss Spink exactly as in her approved sheet: a tall, slender, glamorous retired leading lady of about fifty-eight with a dancer's posture, a long fine-boned face, dark dramatic eyes, crimson lipstick, a sleek silver-white chin-length bob with a heavy fringe, black cat-eye glasses on a jewelled chain, a long burgundy velvet coat with a black fur collar worn open over a black silk blouse and wide black trousers, a long rope of pearls."
+    },
+    "forcible": {
+      "name": "Miss Forcible",
+      "approved": true,
+      "sheet": "characters/forcible/sheet.png",
+      "height": 1.68,
+      "model": "qwen-image-2.0-pro",
+      "lock": "Miss Forcible exactly as in her approved sheet: a strikingly beautiful actress with an hourglass figure, a soft oval face, fair skin, calm dark almond eyes, a small full deep-red mouth, long glossy black hair in loose waves over one shoulder, the floor-length ivory silk gown of her sheet with its deep V neckline, a fine gold chain at her throat; long steel knitting needles and scarlet knitting never far from her hands.",
+      "notes": "Her sheet was drawn by qwen-image-2.0-pro; every shot with her in it is marked to use that model."
+    },
+    "bobo": {
+      "name": "Mr Bobo",
+      "approved": true,
+      "sheet": "characters/bobo/sheet.png",
+      "height": 1.7,
+      "lock": "Mr Bobo exactly as in his approved sheet: a very old, thin, stooped man with a long weathered face, twinkling deep-set eyes, a magnificent drooping white moustache waxed at the tips and a bald freckled head, a faded red velvet waistcoat with brass buttons over a collarless shirt, an old brown tweed jacket, baggy trousers, carpet slippers."
+    },
+    "other-bobo": {
+      "name": "The other Mr Bobo",
+      "approved": true,
+      "sheet": "characters/other-bobo/sheet.png",
+      "height": 1.7,
+      "lock": "The other Mr Bobo exactly as in his approved sheet: the same old man with black buttons sewn where his eyes should be, a long dark grey raincoat buttoned to the chin and a tall black hat, lumps shifting under the coat."
+    },
+    "little-dog": {
+      "name": "The little white dog",
+      "approved": true,
+      "sheet": "characters/dogs/sheet.png",
+      "height": 0.3,
+      "heightNote": "at the shoulder",
+      "lock": "The little white dog exactly as in its approved sheet (the owner's own dog): a white spitz with a thick, soft, pure white fluffy coat, a full ruff, pricked triangular ears, a black nose, dark round eyes and smiling black lips, wearing its red-and-black checked tuxedo bib with a bow tie. A real dog at true size, never a cartoon.",
+      "notes": "One dog for the theatre: it takes her ticket with a torch in its mouth, then sits in the next seat and wants her chocolates."
+    },
+    "rats": {
+      "name": "The rats",
+      "approved": true,
+      "sheet": "characters/rats/sheet.png",
+      "height": 0.2,
+      "heightNote": "each, nose to rump",
+      "lock": "The rats exactly as in their approved sheet: real black rats with short soot-black fur, small bright red eyes, pink paws like tiny hands and long pink hairless tails; the largest and blackest has an unpleasant sort of smile. True rat size, never cartoons."
+    },
+    "young-spink": {
+      "name": "Young Miss Spink",
+      "approved": false,
+      "sheet": "characters/other-spink-forcible/sheet.png",
+      "height": 1.72,
+      "model": "qwen-image-2.0-pro",
+      "lock": "Young Miss Spink exactly as on the left of the young doubles' sheet: Miss Spink at about twenty-four, thin and pale, a sharp black bob with a heavy fringe, black buttons sewn where her eyes should be, a green fitted top, green tights and high brown boots to the thigh. A real living woman, never a doll."
+    },
+    "young-forcible": {
+      "name": "Young Miss Forcible",
+      "approved": false,
+      "sheet": "characters/other-spink-forcible/sheet.png",
+      "height": 1.68,
+      "model": "qwen-image-2.0-pro",
+      "lock": "Young Miss Forcible exactly as on the right of the young doubles' sheet: Miss Forcible at about twenty-four, thin and pale, long straw-yellow hair with small white flowers woven in, black buttons sewn where her eyes should be, a long white summer dress, a stage dagger. A real living woman, never a doll."
+    }
+  },
+  "background": {
+    "dogs": "Small dogs, terriers mostly, about 28 cm at the shoulder: the two actresses' own dogs asleep in their parlour, and the audience that fills the theatre's seats. Described in the shot; no sheet.",
+    "assistant": "A shop assistant in the department store, seen from behind or at the edge of frame, described in the shot."
+  },
+  "places": {
+    "library": {
+      "name": "Lucienne's library (from the Sandman)",
+      "look": "Lucienne's library between worlds: tall dark bookshelves of books that were never written, a long wooden reading table with an oil lantern, drifting dust and sand, and in the far wall a row of doors from other stories: a dark plank door marked NEVERWHERE, a pale blue door marked CORALINE, a rough wooden door marked THE ALCHEMIST, a white door standing ajar on mist.",
+      "scale": "Shelves about 5 m tall; each door an ordinary 2.1 m door; the reading table waist-high.",
+      "plate": "assets/plates/library-hub/plate.png",
+      "approved": true,
+      "reuse": "assets/plates/library-hub/plate.png"
+    },
+    "floating-market": {
+      "name": "The Floating Market (from Neverwhere)",
+      "look": "A Floating Market in a lantern-lit underground hall: stalls, smoke, traders, a crowd of London Below.",
+      "scale": "Trestles waist-high; lanterns hung about 3 m up.",
+      "plate": "assets/plates/nw-market-b/plate.png",
+      "approved": true,
+      "approvedFrom": "assets/plates/nw-market-b/candidates/nw-place-market-b-v1.png",
+      "reuse": "assets/plates/nw-market-b/plate.png"
+    },
+    "house-front": {
+      "name": "The old house and its garden",
+      "look": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. A cold grey English summer day.",
+      "scale": "The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the outside steps a metre wide with a waist-high rail; the beech about 20 m tall.",
+      "plate": "assets/plates/cr-house-front/plate.png",
+      "approved": false
+    },
+    "steps": {
+      "name": "The outside steps, in the fog",
+      "look": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In thick white fog: nothing beyond five metres can be seen, and the steps, the rail and the basement area loom out of the white.",
+      "scale": "The front door about 2.1 m high; the outside steps a metre wide with a waist-high rail; the basement door at the foot of four steps, about 2 m high.",
+      "plate": "assets/plates/cr-steps/plate.png",
+      "approved": false,
+      "like": "house-front"
+    },
+    "dream-lawn": {
+      "name": "The lawn, in her dream",
+      "look": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In a dream at night: the lawn silver under a huge white moon, one drawing-room window of the house glowing, everything else black and soft at the edges.",
+      "scale": "The lit window about 1.6 m tall; the beech about 20 m tall; each rat about 20 cm nose to rump, ankle-high to a standing person.",
+      "plate": "assets/plates/cr-dream-lawn/plate.png",
+      "approved": false,
+      "like": "house-front"
+    },
+    "meadow": {
+      "name": "The meadow and the well",
+      "look": "The meadow beyond the garden of the old house: knee-high grass, a line of dark old trees behind it, a tennis court with a rotten net far off to the left. In the long grass near the middle, a low ring of old bricks covered with rotten boards: the well.",
+      "scale": "The grass knee-high; the well's brick ring about 1.2 m across and 30 cm high; the trees about 15 m tall.",
+      "plate": "assets/plates/cr-meadow/plate.png",
+      "approved": false
+    },
+    "kitchen": {
+      "name": "The kitchen",
+      "look": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. By day and ordinary: a microwave on the counter, a kettle, a row of key hooks high beside the doorframe, cardboard moving boxes on the floor.",
+      "scale": "The ceiling about 2.7 m; the table 75 cm high; the key hooks about 2 m up, out of easy reach; the window about 1.6 m tall.",
+      "plate": "assets/plates/cr-kitchen/plate.png",
+      "approved": false,
+      "like": "other-kitchen"
+    },
+    "study": {
+      "name": "Her father's study",
+      "look": "A small study in an old English flat, seen from its doorway: a desk against the far wall with a computer keyboard and a screen, a swivel chair with its back to the door, shelves of files and books, one window on the left. By day: papers, a mug, the screen lit.",
+      "scale": "The desk 75 cm high; the doorway an ordinary 2 m door; the room about 3 m across.",
+      "plate": "assets/plates/cr-study/plate.png",
+      "approved": false
+    },
+    "drawing-room": {
+      "name": "The drawing room and the carved door",
+      "look": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a carved brown wooden door.",
+      "scale": "The carved door an ordinary 2 m door; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall.",
+      "plate": "assets/plates/cr-drawing-room/plate.png",
+      "approved": false
+    },
+    "bedroom": {
+      "name": "Her bedroom",
+      "look": "A bedroom in an old English flat: a single iron bed with a patchwork quilt in the middle, a tall dark wardrobe on the left wall, a painted toybox at the right with a shelf above it, and a window beside the bed. Plain: cream walls, cardboard moving boxes, a bedside lamp.",
+      "scale": "The bed 50 cm high; the wardrobe about 2 m tall; the window about 1.4 m tall.",
+      "plate": "assets/plates/cr-bedroom/plate.png",
+      "approved": false,
+      "like": "other-bedroom"
+    },
+    "hall": {
+      "name": "The hall, at night",
+      "look": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. At night: dark, one doorway lit from inside, cardboard moving boxes against the wall.",
+      "scale": "The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high.",
+      "plate": "assets/plates/cr-hall/plate.png",
+      "approved": false
+    },
+    "parlour": {
+      "name": "Miss Spink and Miss Forcible's parlour",
+      "look": "The basement flat of two actresses: a low-ceilinged parlour crowded with framed theatre programmes and photographs of beautiful women, two armchairs and a small tea table before a fireplace, a mantelpiece with a clock and a glass jar of odds and ends, lamps with fringed shades, and small dogs asleep on the rug.",
+      "scale": "The ceiling about 2.3 m; the mantelpiece shoulder-high; the tea table knee-high; each dog about 28 cm at the shoulder.",
+      "plate": "assets/plates/cr-parlour/plate.png",
+      "approved": false
+    },
+    "store": {
+      "name": "The department store",
+      "look": "A department store's clothing floor: rails of plain grey clothes under flat white light, a rack of gloves with one Day-Glo green pair among the grey, a counter with a till, mirrors on the pillars.",
+      "scale": "The clothes rails shoulder-high, about 1.4 m; the counter 1 m high; the ceiling about 3.5 m.",
+      "plate": "assets/plates/cr-store/plate.png",
+      "approved": false
+    },
+    "car": {
+      "name": "Her mother's car",
+      "look": "Inside a small family car on a wet English country road: the driver's seat on the right, rain on the windscreen, the wipers going, grey hedges and fields beyond.",
+      "scale": "A small hatchback: seated heads a hand's breadth below the roof; the windscreen about 1.3 m wide.",
+      "plate": "assets/plates/cr-car/plate.png",
+      "approved": false
+    },
+    "passage": {
+      "name": "The passage between",
+      "look": "The passage behind the carved door: a narrow dark corridor of old brick and something much older, its far end lost in black, cold air moving in it, and far off the small lit doorway of a room.",
+      "scale": "About 1 m wide and 2.2 m high: one person nearly fills its width.",
+      "plate": "assets/plates/cr-passage/plate.png",
+      "approved": false
+    },
+    "other-kitchen": {
+      "name": "The other kitchen",
+      "look": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. In the other mother's copy of it, at night: too warm and too perfect, a frying pan and a kettle on the stove, the table laid for three with a golden roast chicken, fried potatoes and tiny peas, one chair pulled out, and nothing at all outside the black window.",
+      "scale": "The ceiling about 2.7 m; the table 75 cm high; the window about 1.6 m tall; the china plate 25 cm across.",
+      "plate": "app/public/clips/coraline/stills/cor-other-kitchen.jpg",
+      "approved": false,
+      "reuse": "app/public/clips/coraline/stills/cor-other-kitchen.jpg",
+      "note": "The pilot's room still, already in the game; the real kitchen's plate is drawn from it."
+    },
+    "other-study": {
+      "name": "The other father's study",
+      "look": "A small study in an old English flat, seen from its doorway: a desk against the far wall with a computer keyboard and a screen, a swivel chair with its back to the door, shelves of files and books, one window on the left. In the other mother's copy of it: too tidy, the screen dark, and the keys of the keyboard have no letters on them.",
+      "scale": "The desk 75 cm high; the doorway an ordinary 2 m door; the room about 3 m across.",
+      "plate": "assets/plates/cr-other-study/plate.png",
+      "approved": false,
+      "like": "study"
+    },
+    "other-bedroom": {
+      "name": "The other bedroom",
+      "look": "A bedroom in an old English flat: a single iron bed with a patchwork quilt in the middle, a tall dark wardrobe on the left wall, a painted toybox at the right with a shelf above it, and a window beside the bed. In the other mother's copy of it, at night: walls an odd green and a peculiar pink, small clockwork tin angels fluttering near the ceiling, picture books and a row of little dinosaur skulls on the shelf, the toybox lid ajar with a glow inside, a huge moon in the window, and many small red eyes in the dark under the bed.",
+      "scale": "The bed 50 cm high; the wardrobe about 2 m tall; each tin angel the size of a sparrow; the window about 1.4 m tall.",
+      "plate": "app/public/clips/coraline/stills/cor-other-bedroom.jpg",
+      "approved": false,
+      "reuse": "app/public/clips/coraline/stills/cor-other-bedroom.jpg",
+      "note": "The pilot's room still, already in the game; the real bedroom's plate is drawn from it."
+    },
+    "other-hall": {
+      "name": "The other hall",
+      "look": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. In the other mother's copy of it: warmly lit, no boxes, and the boy in the picture looks as if he means to do something nasty to the bubbles.",
+      "scale": "The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high.",
+      "plate": "assets/plates/cr-other-hall/plate.png",
+      "approved": false,
+      "like": "hall"
+    },
+    "other-garden": {
+      "name": "The other garden and the lit door",
+      "look": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+      "scale": "The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist.",
+      "plate": "assets/plates/cr-other-garden/plate.png",
+      "approved": false,
+      "like": "house-front"
+    },
+    "other-meadow": {
+      "name": "The other meadow, with no well",
+      "look": "The meadow beyond the garden of the old house: knee-high grass, a line of dark old trees behind it, a tennis court with a rotten net far off to the left. In the other mother's copy of it: bright still afternoon light, and where the well should be the grass is smooth and unbroken.",
+      "scale": "The grass knee-high; the trees about 15 m tall.",
+      "plate": "assets/plates/cr-other-meadow/plate.png",
+      "approved": false,
+      "like": "meadow"
+    },
+    "theatre-foyer": {
+      "name": "The theatre's door",
+      "look": "The way into the theatre in the other basement flat: a narrow lobby hung with dusty red velvet and peeling gilt, a little ticket window on the left, a strip of worn red carpet leading in, and behind, the doorway ringed with flashing blue and red bulbs.",
+      "scale": "The lobby about 2 m wide; the ticket window's sill 1 m high; the doorway an ordinary 2 m door.",
+      "plate": "assets/plates/cr-theatre-foyer/plate.png",
+      "approved": false
+    },
+    "theatre-auditorium": {
+      "name": "The theatre, from the seats",
+      "look": "A small old theatre inside the other basement flat: rows of red velvet seats sloping down to a high wooden stage with footlights, every seat filled with a small dog, gilt boxes at the sides, dust hanging in the footlights' glow.",
+      "scale": "Seat backs about 90 cm high; the stage 1.2 m above the floor; the hall about 12 m deep; each dog about 28 cm at the shoulder.",
+      "plate": "assets/plates/cr-theatre-auditorium/plate.png",
+      "approved": false
+    },
+    "theatre-stage": {
+      "name": "The stage",
+      "look": "The stage of the small old theatre: bare boards, footlights along the front edge, a painted backdrop of a moonlit garden, red velvet curtains at each side, and a round wooden knife-thrower's board standing at stage right.",
+      "scale": "The stage 6 m wide; the knife-thrower's board 2 m across; the curtains 4 m tall; the footlights ankle-high.",
+      "plate": "assets/plates/cr-theatre-stage/plate.png",
+      "approved": false
+    }
+  }
+}

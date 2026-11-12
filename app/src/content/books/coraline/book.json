@@ -110,7 +110,7 @@
           ],
           "still": "cor-0.1-rattle",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "lucienne"
           ],
           "fx": "dust"
@@ -140,7 +140,7 @@
           ],
           "still": "cor-0.1-key",
           "cast": [
-            "aurie"
+            "aurie-dream"
           ]
         },
         {
@@ -162,7 +162,7 @@
           ],
           "still": "cor-0.1-opener",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "cat"
           ]
         },
@@ -180,7 +180,6 @@
           ],
           "still": "cor-0.1-market",
           "cast": [
-            "aurie",
             "cat"
           ]
         },
@@ -203,7 +202,7 @@
           ],
           "still": "cor-0.1-shelf",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "lucienne"
           ]
         },
@@ -217,7 +216,7 @@
           "text": "This is the library of the Dreaming. It keeps every book never written.",
           "still": "cor-0.1-library-wide",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "lucienne"
           ]
         },
@@ -266,7 +265,7 @@
           "still": "cor-0.1-daniel",
           "cast": [
             "daniel-dream",
-            "aurie"
+            "aurie-dream"
           ]
         },
         {
@@ -276,7 +275,7 @@
           ],
           "still": "cor-0.1-library",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "lucienne",
             "cat"
           ]
@@ -295,7 +294,7 @@
           "still": "cor-0.1-lucienne",
           "cast": [
             "lucienne",
-            "aurie"
+            "aurie-dream"
           ]
         },
         {
@@ -393,7 +392,7 @@
           "text": "A small door, carved brown wood. Too plain for this wall.",
           "still": "cor-L.1-approach",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "cat",
             "lucienne"
           ]
@@ -409,7 +408,7 @@
           "ambience": "rain",
           "fx": "rain",
           "cast": [
-            "aurie",
+            "aurie-dream",
             "cat"
           ]
         },
@@ -2441,7 +2440,7 @@
           "still": "cor-2.5-foyer",
           "cast": [
             "aurie",
-            "dogs"
+            "little-dog"
           ]
         },
         {
@@ -2497,7 +2496,8 @@
           "still": "cor-2.5-dagger",
           "cast": [
             "young-forcible",
-            "young-spink"
+            "young-spink",
+            "little-dog"
           ]
         },
         {
@@ -2770,7 +2770,7 @@
           "still": "cor-2.6-exit",
           "cast": [
             "aurie",
-            "dogs"
+            "little-dog"
           ]
         },
         {
@@ -2996,7 +2996,8 @@
           "still": "cor-2.6-kitchen",
           "cast": [
             "aurie",
-            "other-mother"
+            "other-mother",
+            "other-father"
           ]
         },
         {

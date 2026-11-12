@@ -22,7 +22,11 @@ if (!bookId) { console.error("usage: audit-shots.mjs <bookId> [--strict]"); proc
 const book = JSON.parse(readFileSync(join(APP, "src", "content", "books", bookId, "book.json"), "utf8"));
 const shotsFile = join(APP, "src", "content", "books", bookId, "shots.json");
 const castFile = join(ROOT, "production", `${bookId}-cast.json`);
-const shots = existsSync(shotsFile) ? JSON.parse(readFileSync(shotsFile, "utf8")).shots ?? {} : {};
+const shotsDoc = existsSync(shotsFile) ? JSON.parse(readFileSync(shotsFile, "utf8")) : {};
+const shots = shotsDoc.shots ?? {};
+// A shot list that says "staged": true (Coraline) holds every shot to the staging rules and to "every picture the story
+// names has a shot", whatever the book's density batches say; Neverwhere's list is held to them batch by batch.
+const staged = shotsDoc.staged === true;
 const cast = existsSync(castFile) ? JSON.parse(readFileSync(castFile, "utf8")) : { characters: {}, background: {} };
 const S = book.scenes;
 
@@ -52,7 +56,7 @@ for (const [who, c] of Object.entries(cast.characters ?? {}))
 // The other way round too: a picture a beat names must be in the shot list, or nothing ever draws it (2026-10-25:
 // three aftermath stills left over from an old script were never made). Sandman reuses and the shared Death clip
 // are listed as reuse shots like any other.
-const builtBatch = (sid) => (book.dense ?? []).includes("AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number(sid.split(".")[0]) || 0, 23)]);
+const builtBatch = (sid) => staged || (book.dense ?? []).includes("AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number(sid.split(".")[0]) || 0, 23)]);
 for (const [pid, at] of [...stillBeats, ...clipBeats]) if (!shots[pid] && builtBatch(at.scene)) fail(pid, `scene ${at.scene} uses this picture but it is not in the shot list`);
 const has = (text, words) => words.some((w) => new RegExp(w, "i").test(text));
 
@@ -79,7 +83,7 @@ for (const [id, sh] of Object.entries(shots)) {
   // so the same scene keeps the same blocking from picture to picture and the builder is not left to guess.
   // Required once a batch is rebuilt to Sandman density (book.dense); older batches get it at their rebuild.
   const st = sh.staging ?? "";
-  const built = (book.dense ?? []).includes("AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number((sh.scene ?? "0").split(".")[0]) || 0, 23)]);
+  const built = staged || (book.dense ?? []).includes("AAAABBBCCCDDEEEFFFGGGHHH"[Math.min(Number((sh.scene ?? "0").split(".")[0]) || 0, 23)]);
   if (built && !/\b(wide|medium|close-up|close shot|two-shot|over[- ]the[- ]shoulder|POV|establishing)\b/i.test(st)) fail(id, "staging must name the camera (wide / medium / close-up / two-shot / over-the-shoulder / POV) and its angle");
   if (built && (sh.cast ?? []).length >= 2 && !/\b(left|right|centre|center|beside|behind|across|facing|between|foreground|background|in front|next to|opposite|side-on|beyond|over)\b/i.test(st)) fail(id, "staging must say where each person is relative to the others (left/right, foreground/background, facing whom)");
   if (sh.source && !/lines?\s*\d+/i.test(sh.source) && !/bridge|added|dead end|ending/i.test(sh.source)) fail(id, "source must name the novel lines it is checked against");
@@ -90,6 +94,8 @@ for (const [id, sh] of Object.entries(shots)) {
     const c = cast.characters?.[w];
     if (!c) { if (!cast.background?.[w]) fail(id, `${w} is not in the cast record`); continue; }
     if (!c.approved) warn(id, `${w}'s sheet is not approved yet`);
+    // Someone whose sheet only one image model will draw (Coraline's Miss Forcible): every shot with them names it.
+    if (c.model && sh.model !== c.model) fail(id, `${c.name} is in the shot: it must say "model": "${c.model}" (the usual image model refuses this character)`);
     const first = c.name.replace(/^The /, "").split(/[ ,]/)[0];
     const named = has(kf, [first, c.name]) || (w.startsWith("aurie") && /Aurie/.test(kf));
     if (!named) fail(id, `${c.name} is in the shot but not named in the keyframe`);
