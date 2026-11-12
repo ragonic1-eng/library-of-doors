@@ -401,6 +401,12 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
   const gestureFail = useRef<(() => void) | null>(null); // a game lost on its own terms (a duel answered wrong)
   // Vibration on key moments (Android), on unless she turns it off.
   const [vibrateOn, setVibrateOn] = useState(true);
+  // The phone's own voice for a line no character voice came for. Off unless she turns it on: it was taken out on
+  // 2026-10-23 because it sounds flat ("no more robot voice"), and came back as a choice on 2026-11-12, when every
+  // voice at the gateway was gone and the characters were silent.
+  const [phoneVoiceOn, setPhoneVoiceOn] = useState(false);
+  const phoneVoiceRef = useRef(false);
+  const voiceMissed = useRef(false); // the note about a missing voice is said once per visit
   const vibrateRef = useRef(true);
   const feel = (k: Parameters<typeof buzz>[0]) => buzz(k, vibrateRef.current);
   // A letter waiting after days away, shown before "Previously".
@@ -733,8 +739,29 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
         el.play().catch(stop);
         return;
       }
-      // No usable take: never swap in the device's flat robot voice (it breaks the character).
-      // The line stays on screen as text for as long as it would take to say it (no talking mouth).
+      // No usable take. Said once, so silence never looks like a fault of her phone.
+      if (!voiceMissed.current && navigator.onLine) {
+        voiceMissed.current = true;
+        softNote(phoneVoiceRef.current ? "The characters' own voices are resting. Your phone reads their lines for now." : "The characters' voices are resting just now. Their words are on screen; the story carries on.", 7000);
+      }
+      // The phone's own voice, only if she switched it on in Settings (flat, but never silent).
+      if (phoneVoiceRef.current && "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function") {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-GB";
+        u.rate = Math.min(1.6, 0.95 * speedRef.current);
+        u.volume = volRef.current.voice;
+        const done = () => { u.onend = u.onerror = null; stop(); };
+        u.onstart = begin;
+        u.onend = u.onerror = done;
+        unwatch = () => { u.onend = u.onerror = null; window.speechSynthesis.cancel(); };
+        window.speechSynthesis.speak(u);
+        // Some phones never report the end: no reading of these words lasts longer than this.
+        let most = (text.split(/\s+/).length / 1.6 + 6) * 1000;
+        while (most > 0 && !stopped) { await sleep(250); if (!pausedRef.current) most -= 250; }
+        stop();
+        return;
+      }
+      // Otherwise the line stays on screen as text for as long as it would take to say it (no talking mouth).
       startRes();
       let left = (text.split(/\s+/).length / 2.6 + 1) * 1000;
       while (left > 0 && !stopped) {
@@ -1563,6 +1590,8 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
     setSpeed(speedRef.current);
     setDrawer(pref("drawer", "open") !== "closed");
     const vib = pref("vibrate", "on") !== "off";
+    phoneVoiceRef.current = pref("phoneVoice", "off") === "on";
+    setPhoneVoiceOn(phoneVoiceRef.current);
     setVibrateOn(vib);
     vibrateRef.current = vib;
     const fx = pref("sfx", "on") !== "off";
@@ -2546,6 +2575,9 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
                     Vibration: {vibrateOn ? "On" : "Off"}
                   </button>
                 )}
+                <button onClick={() => { const on = !phoneVoiceRef.current; phoneVoiceRef.current = on; setPhoneVoiceOn(on); setPref("phoneVoice", on ? "on" : "off"); }}>
+                  When a voice is down, my phone reads the line: {phoneVoiceOn ? "On" : "Off"}
+                </button>
                 {fs.can && <button onClick={() => void (fs.on ? leaveFullscreen() : enterImmersive())}>{fs.on ? "Leave full screen" : "Full screen"}</button>}
                 <button onClick={() => setMenu("main")}>‹ Back</button>
                 <button className="ghost dev-entry" onClick={() => setMenu("dev")}>Developer</button>

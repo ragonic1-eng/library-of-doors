@@ -97,6 +97,45 @@ const reading = (direction: string, script: string) => [
 <<<${script}>>>` },
 ];
 
+/** The StepFun voice for each gpt-audio voice: a man for every man, a woman for every woman. Each preset was heard
+ *  reading an English line on 2026-11-12 (clear English, the right sex, a question asked and not answered). */
+const STEP_VOICE: Record<string, string> = {
+  marin: "linjiajiejie", coral: "wenrounvsheng", nova: "wenrounvsheng", sage: "zhixingjiejie", shimmer: "linjiajiejie", alloy: "zhixingjiejie",
+  ash: "cixingnansheng", onyx: "ruyananshi", cedar: "cixingnansheng", ballad: "ruyananshi", echo: "zhengpaiqingnian", fable: "zhengpaiqingnian", verse: "cixingnansheng",
+};
+
+/**
+ * The voice of last resort: StepFun's audio chat model, read and checked exactly as a gpt-audio take is (the transcript
+ * against the script, the sound measured for dead air). It was the only voice left on the gateway on 2026-11-12.
+ */
+async function stepTake(script: string, voice: string, direction: string, timeoutMs: number): Promise<Buffer | null> {
+  type R = { choices?: { message?: { audio?: { data?: string; transcript?: string } } }[] };
+  try {
+    const data = await gatewayJson<R>("/chat/completions", {
+      model: models.ttsLast, modalities: ["text", "audio"], audio: { voice: STEP_VOICE[voice] ?? "linjiajiejie", format: "mp3" }, temperature: 0.6, messages: reading(direction, script),
+    }, timeoutMs);
+    reportModel(models.ttsLast, true);
+    const audio = data.choices?.[0]?.message?.audio;
+    if (!audio?.data) return null;
+    if (!faithful(script, audio.transcript)) {
+      console.error(`tts: off-script last-resort take for "${script.slice(0, 40)}": "${(audio.transcript ?? "missing transcript").slice(0, 80)}"`);
+      return null;
+    }
+    const buf = Buffer.from(audio.data, "base64");
+    const take = await measure(buf).catch(() => null);
+    const problem = take ? flaw(take, script.split(/\s+/).length) : "could not be decoded";
+    if (problem) {
+      console.error(`tts: last-resort take rejected, ${problem}: "${script.slice(0, 40)}"`);
+      return null;
+    }
+    return buf;
+  } catch (e) {
+    reportModel(models.ttsLast, false, e);
+    console.error(`tts: last-resort take failed on ${models.ttsLast}:`, (e as Error).message.slice(0, 120));
+    return null;
+  }
+}
+
 export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
   const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null; // "…" or a pause: nothing to say aloud
@@ -169,8 +208,15 @@ export async function synthLine(bookId: string, character: string, text: string,
     });
     if (good) return good;
   }
-  // Every gpt-audio take failed or was refused: the other provider's voice, so the line is never silent.
-  return left() > 4_000 ? geminiTake(script, voice, direction, Math.min(20_000, left())) : null;
+  // Every gpt-audio take failed or was refused: the other provider's voice, and then the third provider's (two takes
+  // at most), so the line is silent only when all three are gone.
+  const backup = left() > 4_000 ? await geminiTake(script, voice, direction, Math.min(20_000, left() - 4_000)) : null;
+  if (backup) return backup;
+  for (let n = 0; n < 2 && left() > 3_000; n++) {
+    const last = await stepTake(script, voice, direction, Math.min(12_000, left()));
+    if (last) return last;
+  }
+  return null;
 }
 
 export const STREAM_RATE = 24_000; // the voice model's streamed audio: 16-bit mono PCM at 24 kHz

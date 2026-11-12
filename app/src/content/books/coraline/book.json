@@ -343,6 +343,12 @@
           "Whose dreams are these?",
           "Where did the cat come from?",
           "What is on the other side?"
+        ],
+        "senses": [
+          "the lantern's warmth",
+          "the smell of old paper and dust",
+          "rain beginning to blow through the small door",
+          "the soft weight of the cat landing on the ledger"
         ]
       },
       "choices": [
@@ -1035,6 +1041,13 @@
           "How do you train mice?",
           "What else do the mice say?",
           "Is it safe out here in the fog?"
+        ],
+        "senses": [
+          "the cold wet fog on her face",
+          "water dripping from the trees",
+          "the creak of the old outside steps",
+          "the smell of wet earth and leaves",
+          "the milk bottle clinking in his hand"
         ]
       },
       "choices": [
@@ -1218,6 +1231,13 @@
           "What kind of danger?",
           "What does the stone do?",
           "Were you famous?"
+        ],
+        "senses": [
+          "the smell of furniture polish and old dogs",
+          "the tick of the mantel clock",
+          "the clicking of knitting needles",
+          "the warmth of the pink china cup",
+          "the taste of strong tea"
         ]
       },
       "choices": [
@@ -2315,7 +2335,14 @@
             "trust": 1,
             "ripple": "The cat's tail curls, very slightly, like a question answered."
           }
-        }
+        },
+        "senses": [
+          "the warm evening air",
+          "crickets in the long grass",
+          "the rough, sun-warm stone of the wall",
+          "the faint buzz of the coloured bulbs downstairs",
+          "the smell of cut grass and roses"
+        ]
       },
       "choices": [
         {
@@ -2809,7 +2836,14 @@
             "fear": 1,
             "ripple": "For one moment there are far too many teeth in that smile."
           }
-        }
+        },
+        "senses": [
+          "the smell of the kitchen, warm and sweet",
+          "the cold of the china plate",
+          "the small bright click of buttons on china",
+          "the thin glint of the silver needle",
+          "the long fingers on her shoulder"
+        ]
       },
       "choices": [
         {

@@ -63,7 +63,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `THE PLACE: ${im.place}`,
     `WHO IS HERE (only these may speak; use the quoted key as "who"):\n${people}`,
     `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
-    `FORM. Exactly 4 paragraphs, 90 to 130 words in all (count them: never more than 130), each paragraph at most 40 words. A paragraph is either the narrator's ("who": "narrator": third person, present tense, what the room and the people in it do) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
+    `FORM. Exactly 4 paragraphs, 90 to 130 words in all: aim for about 110 (count them: never more than 130), each paragraph at most 35 words. A paragraph is either the narrator's ("who": "narrator": third person, present tense, what the room and the people in it do) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
     `1. READ HER FIRST. In "read" (private, at most 14 words): what ${p.name} is really feeling and wanting beneath what she did: fear, pride, mischief, testing them, hunger, loneliness. Answer THAT, not only the literal act.`,
     `2. MASKS. In "masks" (private, at most 14 words for each person here): what they feel, and what they let her see. What they say must fit what they let her see; what they feel leaks ONCE, through something physical the narrator notices (a hand that stops, an answer that comes too quickly, a smile held a moment too long). Never state the hidden feeling outright.`,
     `3. IN CHARACTER. Each person speaks only as their voice and wants allow and never crosses a "Never". No modern slang.`,
@@ -111,13 +111,13 @@ function halved(p: Para): Para[] {
 }
 
 /** What the second call may change: only a mark that reads as one, moves the scene still offers, three new lines. */
-function cleanAfter(raw: Record<string, unknown>, left: Record<string, Consequence>): Pick<StoryBeat, "mark" | "moves" | "offers"> {
+function cleanAfter(raw: Record<string, unknown>, left: Record<string, Consequence>, spare: string[] = []): Pick<StoryBeat, "mark" | "moves" | "offers"> {
   const m = (raw.mark && typeof raw.mark === "object" ? raw.mark : null) as Record<string, unknown> | null;
   const seen = new Set<string>();
   return {
     mark: m && s(m.what, 120) && s(m.later, 220) ? { what: s(m.what, 120), later: s(m.later, 220) } : null,
     moves: [...new Set((Array.isArray(raw.moves) ? raw.moves : []).filter((t): t is string => typeof t === "string" && Object.hasOwn(left, t)))].slice(0, 2),
-    offers: (Array.isArray(raw.offers) ? raw.offers : []).map((o) => s(o, 110)).filter((o) => words(o) <= 14).filter((o) => { const k = o.toLowerCase().replace(/[^a-z0-9 ]/g, ""); if (!o || !k || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3),
+    offers: [...(Array.isArray(raw.offers) ? raw.offers : []).map((o) => s(o, 110)).filter((o) => words(o) <= 14), ...spare].filter((o) => { const k = o.toLowerCase().replace(/[^a-z0-9 ]/g, ""); if (!o || !k || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3),
   };
 }
 
@@ -211,7 +211,7 @@ export async function POST(req: Request) {
         after = cleanAfter(await ask(writer, [
           { role: "system", content: afterSystem({ book, scene, im, profile: body.profile }) },
           { role: "user", content: `WHAT SHE DID: ${did || "(nothing; she stayed silent)"}\n\nTHE BEAT:\n${beatText}` },
-        ], 400, AFTER_WAIT_MS, 0.8), movesLeft(im, body.profile, book.id));
+        ], 400, AFTER_WAIT_MS, 0.8), movesLeft(im, body.profile, book.id), im.offers ?? []);
       } catch (e) {
         console.error("imagine: the follow-up failed:", (e as Error).message.slice(0, 160));
       }

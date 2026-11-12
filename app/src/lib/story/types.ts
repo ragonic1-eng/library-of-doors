@@ -127,6 +127,7 @@ export interface Conversation {
   opening?: string; // the character's first line if the player stays silent
   possibilities?: string[]; // likely approaches and how the scene bends to each (keeps improvisation on-story)
   suggestions?: string[]; // extra lines offered under Ideas that keep the talk going (questions, not exits)
+  senses?: string[]; // what can be smelt, touched or heard in this room (second reply rules: one in every reply)
   // Sure-fire exits checked by the server after the model answers: when her line matches `player` (and the
   // character's previous line matches `afterCharacter`, if given), the scene ends on `exit` whatever the model said.
   triggers?: { exit: string; player: string; afterCharacter?: string }[];

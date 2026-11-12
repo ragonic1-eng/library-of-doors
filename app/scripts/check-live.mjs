@@ -29,6 +29,15 @@ try {
   else fail("gateway refused the live call: conversations and character voices are down. Check INFISTAR_API_KEY in Vercel (Settings > Environment Variables), then redeploy");
 } catch (e) { fail(`dialogue warm-up could not run: ${e}`); }
 
+// 2b. One real spoken line (owner, 2026-11-12: "the app is not reading out AI generated reply": every voice model had
+// lost its channel at the gateway, and the deploy that day passed because nothing asked for a voice).
+try {
+  const r = await fetch(`${SITE}/api/tts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: "You called me, sister.", bookId: "sandman", character: "death" }), signal: AbortSignal.timeout(60_000) });
+  const type = r.headers.get("content-type") ?? "";
+  const size = r.ok ? (await r.arrayBuffer()).byteLength : 0;
+  r.ok && /audio/.test(type) && size > 5000 ? ok(`a character speaks (${Math.round(size / 1024)} KB of voice)`) : fail(`no character voice (${r.status}): every voice model refused, so live replies are silent. Run  node --env-file=.env.local scripts/check-voices.mjs  to see which models the gateway still serves`);
+} catch (e) { fail(`voice check could not run: ${e}`); }
+
 // 3. Recorded media come from the media store named in the built page, and play as audio.
 try {
   const html = await (await get("/play/sandman")).text();
