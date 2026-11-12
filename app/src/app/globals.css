@@ -1387,8 +1387,10 @@ img.film.still { background: transparent; }
 .deck-btn:not(:disabled):active { transform: scale(0.9); }
 .deck-btn:disabled { opacity: 0.32; }
 .deck-btn.on { border-color: var(--accent); color: var(--accent); }
+/* The developer's skip-scene button: dashed, so it never reads as part of the player's own controls */
+.deck-btn.dev { border-style: dashed; color: #8fc7a0; border-color: rgba(143, 199, 160, 0.6); }
 .deck-btn svg { position: relative; z-index: 1; }
-.deck-btn.speed b {
+.deck-btn.speed b, .deck-btn.dev b {
   position: absolute;
   bottom: 3px;
   font-size: 0.62rem;

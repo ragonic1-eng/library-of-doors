@@ -407,6 +407,9 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
   const [phoneVoiceOn, setPhoneVoiceOn] = useState(false);
   const phoneVoiceRef = useRef(false);
   const voiceMissed = useRef(false); // the note about a missing voice is said once per visit
+  // Developer only (owner, 2026-11-13: "add a skip scene button as developer... I don't need to answer the NPC"): shown
+  // while the Developer menu is unlocked with the owner's code (DevMenu.tsx, this browser session only).
+  const [devOn, setDevOn] = useState(false);
   const vibrateRef = useRef(true);
   const feel = (k: Parameters<typeof buzz>[0]) => buzz(k, vibrateRef.current);
   // A letter waiting after days away, shown before "Previously".
@@ -1499,6 +1502,15 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
     eraseProfile();
     window.location.assign("/");
   }
+  /** Developer: leave this scene now for the one that follows it, without answering or choosing. Nothing is earned or
+   *  lost on the way: no choice's effects are applied, so a later scene that reads this scene's choice sees none. */
+  function devSkip() {
+    const sc = book.scenes[sceneId], p = profileRef.current;
+    const open = (sc.choices ?? []).find((c) => !c.requires || (p && meets(p, book.id, c.requires)));
+    const to = route(p, book.id, sc) ?? (open ? route(p, book.id, open) : undefined) ?? order[order.indexOf(sceneId) + 1];
+    if (to && book.scenes[to]) jump(to);
+    else softNote("Developer: this is the last scene of the book.");
+  }
   /** The end of a book leads straight on to the next one, with no walk back through the library. */
   function onward(id: string) {
     try { sessionStorage.setItem("lod.enter", id); } catch { /* private mode: the next book shows its own gate */ }
@@ -1564,6 +1576,12 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
     profileRef.current = p;
     setProfile(p);
   }, [book]);
+
+  // The developer's skip button follows the Developer menu's lock: read again each time a menu opens or closes.
+  useEffect(() => {
+    const t = setTimeout(() => { try { setDevOn(sessionStorage.getItem("lod.devUnlocked") === "1"); } catch { setDevOn(false); } }, 0);
+    return () => clearTimeout(t);
+  }, [menu]);
 
   // A reply that takes a while gets a reassuring word, so a wait never looks like a freeze.
   useEffect(() => {
@@ -2169,6 +2187,12 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
             >
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6v12l9-6z" fill="currentColor" /><rect x="15.5" y="6" width="3" height="12" rx="1" fill="currentColor" /></svg>
             </button>
+            {devOn && (
+              <button className="deck-btn dev" tabIndex={deckOpen ? 0 : -1} aria-label="Developer: skip this scene" title="Developer: skip to the next scene" onClick={devSkip}>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6v12l7-6zM10.5 6v12l7-6z" fill="currentColor" /><rect x="18.5" y="6" width="2.5" height="12" rx="1" fill="currentColor" /></svg>
+                <b>DEV</b>
+              </button>
+            )}
           </div>
           <button className="deck-tab" aria-expanded={deckOpen} aria-controls="deck-tray" aria-label={deckOpen ? "Hide the playback controls" : "Show the playback controls"} title={deckOpen ? "Hide controls" : "Show controls"} onClick={phase === "talk" ? () => setPeek((v) => !v) : toggleDrawer}>
             <svg viewBox="0 0 12 24" width="10" height="20" aria-hidden="true"><path d="M3 5l6 7-6 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>

@@ -64,6 +64,13 @@ test('erasing everything removes the save and the first-visit marks, and keeps h
   assert.match(player, /Erase all my progress/, 'the menu offers it');
 });
 
+test('the skip-scene button is the developer\'s alone', () => {
+  const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');
+  assert.match(player, /\{devOn && \(\s*<button className="deck-btn dev"/, 'shown only while the Developer menu is unlocked');
+  assert.match(player, /setDevOn\(sessionStorage\.getItem\("lod\.devUnlocked"\) === "1"\)/, 'the same lock as the Developer menu');
+  assert.doesNotMatch(player, /useState\(true\);\s*\/\/ devOn/, 'never on by default');
+});
+
 test('the library is reset every time it is shown again, and every way back to it is a link inside the app', () => {
   const lib = readFileSync(new URL('../src/components/Library.tsx', import.meta.url), 'utf8');
   assert.match(lib, /const t = setTimeout\(\(\) => \{\s*whole\(\);/, 'reset when the kept-alive page is shown again');
