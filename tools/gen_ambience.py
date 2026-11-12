@@ -68,6 +68,14 @@ BEDS = {
     # Coraline pilot (2026-11-11). BOOK_ID=coraline.
     "other-kitchen": "A cosy kitchen, a kettle simmering gently on a stove, a small fire crackling softly in a hearth, a slow clock ticking, warm and quiet",
     "other-bedroom": "A quiet bedroom full of clockwork toys, many small mechanisms ticking and softly whirring, a faint music box mechanism turning, no melody",
+    # Coraline Part One (plan-coraline.md section 4b, 2026-11-12). BOOK_ID=coraline.
+    "old-house-day": "Inside a big old house on a quiet day, a slow grandfather clock ticking, old water pipes knocking faintly, distant traffic far away, still air",
+    "fog-garden": "A garden in thick fog, water dripping slowly from leaves, everything muffled and close, a faint distant bird, very still",
+    "parlour": "A small cosy sitting room, a mantel clock ticking, old dogs snoring softly, knitting needles clicking steadily, a kettle far off",
+    "store": "Inside a busy department store, shoppers murmuring, footsteps, hangers sliding on rails, a faint public address chime far away",
+    "other-garden": "A garden at night, crickets chirping steadily, a soft warm breeze in leaves, an unnatural stillness under it",
+    "theatre-house": "Inside a small old theatre before the show, many dogs panting softly and shifting in velvet seats, a seat creaking, a hushed audience",
+    "passage": "A long cold dark stone passage, slow heavy air moving like breathing, deep hollow echoes, a faint drip, far too big",
 }
 NEGATIVE = "low quality, music, speech, singing, distortion, noise, clicks"
 TARGET_DB = -26.0  # a bed under the music (about -19) and the voices (-22), never competing with them

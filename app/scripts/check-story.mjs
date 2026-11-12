@@ -128,13 +128,14 @@ for (const dir of readdirSync(BOOKS)) {
   // Sense reads (owner, 2026-11-06: "it kept having gaps"): on this PC, every Sandman chapter's on-screen text must match
 // the fingerprint recorded when it was last read for sense (production/sense-read.md), so a changed chapter cannot go
 // live unread. Vercel has no audit files; the gate runs where the media is, like the likeness gate.
-if (book.id === "sandman" && existsSync(join(APP, "public", "clips", "sandman"))) {
-  execFileSync(process.execPath, [join(APP, "scripts", "player-view.mjs"), "sandman"], { stdio: "ignore" });
-  const now = JSON.parse(readFileSync(join(ROOT_DIR, "audit", "sandman-chapters.json"), "utf8"));
-  const f = join(ROOT_DIR, "audit", "sense-sandman.json");
+// Coraline joined on 2026-11-12, after its Part One was read for sense by fresh readers in six rounds.
+if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", "clips", book.id))) {
+  execFileSync(process.execPath, [join(APP, "scripts", "player-view.mjs"), book.id], { stdio: "ignore" });
+  const now = JSON.parse(readFileSync(join(ROOT_DIR, "audit", `${book.id}-chapters.json`), "utf8"));
+  const f = join(ROOT_DIR, "audit", `sense-${book.id}.json`);
   const read = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).chapters ?? {} : {};
   const unread = Object.entries(now).filter(([ch, c]) => read[ch]?.hash !== c.hash);
-  for (const [ch, c] of unread) err(`sandman ${ch} (${c.title}): its on-screen text changed since its sense read: read it from audit/sandman-player-view.txt (production/sense-read.md), fix what does not make sense, then record it in audit/sense-sandman.json`);
+  for (const [ch, c] of unread) err(`${book.id} ${ch} (${c.title}): its on-screen text changed since its sense read: read it from audit/${book.id}-player-view.txt (production/sense-read.md), fix what does not make sense, then record it in audit/sense-${book.id}.json`);
 }
 // A talk against the clock names one of its own choices as the way out when time runs out (the Oldest Game).
   for (const [sid, sc] of Object.entries(S)) {

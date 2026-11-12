@@ -49,7 +49,10 @@ const beatLines = (beats, pad) => beats.flatMap((x) => {
   if (x.card) out.push(`${pad}[on screen: "${x.card}"${x.credit ? ` / ${x.credit}` : ""}]`);
   // A character's own line reads as dialogue, under the name the player sees on screen.
   const said = x.who ? `${x.who.split("-")[0].replace(/^./, (c) => c.toUpperCase())}: "${x.text}"` : x.text;
-  if (x.text) out.push(`${pad}${said}${w ? `   <${w}>` : ""}`);
+  // A mark line (Coraline) is never shown as written: the game puts in its place the latest thing she did in a stretch
+  // she steered herself, and skips it when she did nothing there.
+  if (x.mark) out.push(`${pad}[replaced by her own deed from the stretch she steered; skipped if none]`);
+  else if (x.text) out.push(`${pad}${said}${w ? `   <${w}>` : ""}`);
   if (x.gesture?.kind === "duel") for (const r of x.gesture.rounds ?? []) out.push(`${pad}[duel] ${x.gesture.by}: "${r.line}"  (she picks: ${r.options.map((o, i) => (i === r.answer ? `*${o}*` : o)).join(" / ")})`);
   if (x.gesture?.kind === "duel") out.push(`${pad}[she must win the duel "${x.gesture.prompt}": each answer within ${(x.gesture.within ?? 10000) / 1000} s; ${x.gesture.fail ? `a wrong one goes to "${S[x.gesture.fail]?.title ?? x.gesture.fail}"` : "a wrong one starts it again"}]${x.gesture.done ? ` -> on screen: "${x.gesture.done}"` : ""}`);
   else if (x.gesture) out.push(`${pad}[she must ${x.gesture.kind} "${x.gesture.prompt}"${x.gesture.within ? ` within ${x.gesture.within / 1000} s, or the story goes to "${S[x.gesture.fail]?.title ?? x.gesture.fail}"` : ""}]${x.gesture.done ? ` -> on screen: "${x.gesture.done}"` : ""}${w && !x.text ? `   <${w}>` : ""}`);

@@ -80,6 +80,14 @@ TRACKS = {
     "beldam": "eerie slow lullaby on a slightly out of tune music box, a single thin high violin note held above it, unsettling and patient, dark fairy tale, very slow, no drums",
     "rats-dream": "small sinister marching tune, toy piano and tiny hand drums, a creeping children's chant rhythm, mischievous and dark, moderate tempo, cinematic",
     "meanwhile": "a lonely music box playing a slow lullaby in an empty room, long silences between phrases, cold and quiet, very slow, no drums",
+    # Coraline Part One (plan-coraline.md section 4a, 2026-11-12). rain-day is the plain tune the other house sweetens.
+    "rain-day": "plain solo upright piano, a simple slow melancholy waltz melody with few notes and a lot of space, a bored rainy afternoon in an old house, intimate, very slow, no drums",
+    "hall-night": "low bowed double bass and cello holding long dark notes, a dry ticking woodblock figure like a clock, something moving in a dark hallway at night, suspense, very slow, no melody",
+    "fog": "muted clarinet playing a slow wandering melody over soft harp harmonics, a garden lost in thick fog, hushed and dreamy, very slow, no drums",
+    "parlour-waltz": "a faded old music-hall waltz on a scratchy gramophone heard from the next room, piano and violin, nostalgic and slightly comic, crackle, moderate tempo",
+    "cat": "dry plucked double bass walking line with soft jazz brushes on a snare, sly and unhurried, a cat strolling on a wall, cool, slow",
+    "theatre": "a small pit orchestra overture slightly out of tune, brass and strings and a bass drum, old music-hall theatre, grand and a little shabby and uncanny, moderate tempo",
+    "buttons": "one long held low cello note and a needle-thin very high violin note above it, almost nothing else, cold dread, a terrible offer at a kitchen table, very slow, no drums, no melody",
 }
 
 def parse():

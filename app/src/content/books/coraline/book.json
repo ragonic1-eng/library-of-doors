@@ -4,32 +4,1483 @@
   "hero": "Aurie",
   "trait": "courage",
   "relic": "button_key",
-  "start": "2.2",
+  "start": "0.1",
   "status": "planning",
   "unvoiced": true,
   "replyRules": 2,
   "_plan": [
-    "PILOT (2026-11-11, owner: \"pilot\"): two scenes of Episode 2 and one cutaway, to try the stretch she steers herself (plan-coraline.md, section 5) before any chapter is built. Not the book: its door stays shut on the Library page.",
-    "The words are pilot words, not signed off and not recorded (unvoiced). The two pictures are placeholder rooms with nobody in them: no character sheet is drawn or approved yet.",
-    "Scene ids follow story-map-coraline.md (2.2, 2.3); 2.31 is the cutaway after 2.3 and 2.99 closes the pilot."
+    "PART ONE (2026-11-12, owner: \"build coraline\"): the library, the small door, Episode 1 (1.1 to 1.5, with the dream 1.31) and Episode 2 (2.1 to 2.6, with exploring 2.32, the little dog 2.51, the buttons dead end 2.69, cutaways 2.31 and 2.62). 2.99 closes Part One; Part Two is not written yet.",
+    "Part One's words await the owner's sign-off. They are not recorded (unvoiced): lines show for their reading time.",
+    "Its door stays shut (status planning) until the owner approves the pictures and the words. Character sheets: the other mother and other father are approved; the rest are drawn and waiting.",
+    "Scene ids follow story-map-coraline.md; 1.31, 2.32, 2.51, 2.62 and 2.69 are scenes the map folds into its numbered ones. Find spots are placed for pictures not drawn yet: move them when the stills are made."
   ],
   "sounds": {
-    "music": ["other-welcome", "beldam", "rats-dream", "meanwhile"],
-    "ambience": ["other-kitchen", "other-bedroom"],
+    "music": [
+      "library",
+      "rain-day",
+      "hall-night",
+      "rats-dream",
+      "fog",
+      "parlour-waltz",
+      "other-welcome",
+      "beldam",
+      "cat",
+      "theatre",
+      "buttons",
+      "meanwhile",
+      "death"
+    ],
+    "ambience": [
+      "dreaming",
+      "rain",
+      "night-room",
+      "old-house-day",
+      "fog-garden",
+      "parlour",
+      "store",
+      "other-kitchen",
+      "other-bedroom",
+      "other-garden",
+      "theatre-house",
+      "passage"
+    ],
     "sfx": {
+      "door-creak-old": "a small old wooden door creaking open",
+      "cat-land": "a cat landing softly on a table or a path",
+      "pebble-plop-well": "a pebble dropped down a deep well, the far plop",
+      "long-grass": "walking through long dry grass",
+      "cat-drop-wall": "a cat dropping from a wall onto earth",
+      "rain-on-pane": "heavy rain on a window",
+      "typing-keys": "fast typing on a keyboard",
+      "key-clink-doorframe": "old keys taken down from a hook",
+      "key-turn-clunk": "a big iron key turning in a stiff lock, clunk",
+      "bricks": "a palm pressed on a rough brick wall",
+      "scuttle-ttt": "something small scuttling in the dark",
+      "long-creak": "one long creak of an old floorboard",
+      "light-switch": "an old light switch clicked on",
+      "boots-wet-steps": "boots on wet stone steps",
+      "mice-feet": "tiny feet pattering overhead",
+      "teacup-china": "a china teacup set on its saucer",
+      "stone-in-palm": "a small stone dropped into a palm",
+      "key-cold-clink": "a heavy iron key clinking against a handle",
+      "cold-air": "a cold draught sighing from far below",
+      "chair-drag": "a heavy chair dragged across a floor",
       "pan-sizzle": "food frying in a pan on the stove",
       "chair-scrape": "a wooden chair dragged or pushed on the floor",
       "buttons-click": "the other mother's button eyes tapping, or buttons on china",
       "windup-angels": "the clockwork tin angels whirring and fluttering",
       "skulls-chatter": "the little dinosaur skulls chattering their teeth",
-      "rats-pour": "many rats running across the floor at once"
+      "rats-pour": "many rats running across the floor at once",
+      "bulbs-buzz": "old coloured bulbs flickering and buzzing",
+      "torch-click": "a small torch switched on",
+      "unicycle": "a unicycle wheel creaking across a stage",
+      "knife-thud-board": "a thrown knife thudding into a wooden board",
+      "dogs-applause": "an audience of dogs barking and yapping",
+      "chocolate-box": "a box of chocolates opened, wrappers rustling",
+      "buttons-on-china": "two buttons dropped on a china plate",
+      "needle-ting": "a steel needle set down on china, one tiny ting",
+      "hand-scuttle": "hard fingertips scuttling across a table",
+      "heartbeat": "a slow heartbeat, close",
+      "armchair-settle": "someone sinking into an old leather armchair"
     }
   },
   "scenes": {
+    "0.1": {
+      "id": "0.1",
+      "title": "The library between",
+      "episodeTitle": "Prologue · The library between",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "library",
+      "ambience": "dreaming",
+      "source": "plan-coraline.md 3a and 3b",
+      "recap": "In the library, a black cat sat on three dreams that had stopped in the middle, and Aurie went to fetch their dreamers home.",
+      "summary": "Aurie is in the library of the Dreaming, which keeps every book never written. Lucienne, its librarian, calls her my lady because Aurie is Dream. A black cat sits on the open ledger, on three children's dreams that stopped in the middle of a sentence long ago. Their dreamers are somewhere no dream can reach. The only way in is to walk into that story as the woman who lives in the house there: new to it, bored, through a small door that opens on bricks.",
+      "beats": [
+        {
+          "card": "The Library of Doors"
+        },
+        {
+          "text": "On the Doors wall, the door to Neverwhere, the story she left half-read, still rattles.",
+          "unless": [
+            "neverwhere:@23.1",
+            "neverwhere:@23.2",
+            "neverwhere:@23.3",
+            "neverwhere:@23.4"
+          ],
+          "still": "cor-0.1-rattle",
+          "cast": [
+            "aurie",
+            "lucienne"
+          ],
+          "fx": "dust"
+        },
+        {
+          "text": "A black cat sits on the reading table, its back to that door.",
+          "unless": [
+            "neverwhere:@23.1",
+            "neverwhere:@23.2",
+            "neverwhere:@23.3",
+            "neverwhere:@23.4"
+          ]
+        },
+        {
+          "text": "That will keep, says its back.",
+          "unless": [
+            "neverwhere:@23.1",
+            "neverwhere:@23.2",
+            "neverwhere:@23.3",
+            "neverwhere:@23.4"
+          ]
+        },
+        {
+          "text": "She wakes in the library with the silver key in her hand.",
+          "if": [
+            "neverwhere:last=23.1|23.2|23.3|23.4"
+          ],
+          "still": "cor-0.1-key",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A black cat watches her the way the marquis de Carabas did.",
+          "if": [
+            "neverwhere:last=23.1|23.2|23.3|23.4"
+          ]
+        },
+        {
+          "text": "As if she owed it something.",
+          "if": [
+            "neverwhere:last=23.1|23.2|23.3|23.4"
+          ]
+        },
+        {
+          "text": "A black cat sits under the picture of Door, her friend who opens doors.",
+          "if": [
+            "neverwhere:last=23.2|23.1|23.3|23.4"
+          ],
+          "still": "cor-0.1-opener",
+          "cast": [
+            "aurie",
+            "cat"
+          ]
+        },
+        {
+          "who": "lucienne",
+          "text": "That door was opened by something that should not be able to open doors, my lady.",
+          "if": [
+            "neverwhere:last=23.2|23.1|23.3|23.4"
+          ]
+        },
+        {
+          "text": "A black cat finds her at the Floating Market, in London Below, between two stalls.",
+          "if": [
+            "neverwhere:last=23.3|23.1|23.2|23.4"
+          ],
+          "still": "cor-0.1-market",
+          "cast": [
+            "aurie",
+            "cat"
+          ]
+        },
+        {
+          "text": "A lady with a barony can still be fetched by a cat.",
+          "if": [
+            "neverwhere:last=23.3|23.1|23.2|23.4"
+          ]
+        },
+        {
+          "text": "She follows it home, through a door that was not there a moment ago.",
+          "if": [
+            "neverwhere:last=23.3|23.1|23.2|23.4"
+          ]
+        },
+        {
+          "text": "Lucienne never shelved Neverwhere, the last story Aurie lived. Now she does.",
+          "if": [
+            "neverwhere:last=23.4|23.1|23.2|23.3"
+          ],
+          "still": "cor-0.1-shelf",
+          "cast": [
+            "aurie",
+            "lucienne"
+          ]
+        },
+        {
+          "text": "A black cat walks across the picture the girl from Computer Services hung.",
+          "if": [
+            "neverwhere:last=23.4|23.1|23.2|23.3"
+          ]
+        },
+        {
+          "text": "This is the library of the Dreaming. It keeps every book never written.",
+          "still": "cor-0.1-library-wide",
+          "cast": [
+            "aurie",
+            "lucienne"
+          ]
+        },
+        {
+          "text": "Lucienne is its librarian. She calls Aurie my lady, because Aurie is Dream.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Lucienne is its librarian. She still calls Aurie my lady. Aurie was Dream once.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Dream is one of the Endless. Death is her elder sister.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "Dream is one of the Endless. Death is still Aurie's elder sister.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "text": "The cat jumps up onto the open ledger.",
+          "still": "cor-0.1-ledger",
+          "cast": [
+            "cat"
+          ]
+        },
+        {
+          "text": "Under its paws, three children's dreams stop in the middle of a sentence."
+        },
+        {
+          "text": "Long ago. Never closed."
+        },
+        {
+          "text": "Daniel, the new Dream, all in white, reads them aloud. He cannot finish them either.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "still": "cor-0.1-daniel",
+          "cast": [
+            "daniel-dream",
+            "aurie"
+          ]
+        },
+        {
+          "text": "Lucienne reads them aloud. She cannot finish them either.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "still": "cor-0.1-library",
+          "cast": [
+            "aurie",
+            "lucienne",
+            "cat"
+          ]
+        },
+        {
+          "who": "lucienne",
+          "text": "Three dreamers, my lady. Somewhere no dream can reach."
+        },
+        {
+          "who": "lucienne",
+          "text": "That place isn't the Dreaming. It was never yours."
+        },
+        {
+          "who": "lucienne",
+          "text": "Three children went through a small door, in an old house in the country.",
+          "still": "cor-0.1-lucienne",
+          "cast": [
+            "lucienne",
+            "aurie"
+          ]
+        },
+        {
+          "who": "lucienne",
+          "text": "The house is split into flats."
+        },
+        {
+          "who": "lucienne",
+          "text": "The door is in the best room, and opens on bricks."
+        },
+        {
+          "who": "lucienne",
+          "text": "The only way in is through a dream of that house, my lady."
+        },
+        {
+          "text": "Aurie will live it as the woman there now: newly moved in, with her parents."
+        },
+        {
+          "who": "lucienne",
+          "text": "The dream will not take a stranger, my lady. It dresses you as someone who belongs."
+        }
+      ],
+      "conversation": {
+        "character": "lucienne",
+        "maxTurns": 0,
+        "canon": [
+          "Three children's dreams in the ledger stopped in the middle of a sentence, long ago, and were never closed.",
+          "Their dreamers are somewhere no dream can reach; it is not the Dreaming and was never Aurie's realm.",
+          "The three dreamers were children who went through a small door in an old house in the country, split into flats; the door is in the best room and opens on bricks. Aurie cannot go there as Dream: the only way in is through a dream of that house, living it as the woman there now, newly moved in with her parents.",
+          "The black cat walks between dreams; it needs no door. It will not say whose cat it is.",
+          "The small brown door on the Doors wall opens on rain and an old house split into flats.",
+          "The dream will not take a stranger: it dresses Aurie as someone who belongs there, the grown woman who has just moved into the house with her parents."
+        ],
+        "opening": "The cat has been waiting since Tuesday, my lady. It will not say which Tuesday.",
+        "exits": {
+          "0.1.A": "Aurie asks to be shown the small door, or says she will go.",
+          "0.1.B": "Aurie makes friends with the cat, or follows it."
+        },
+        "possibilities": [
+          "If she asks whose dreams they are: three children, long ago; the ledger gives no names, only where they stopped.",
+          "If she asks about the cat: it came in through no door at all; cats do that.",
+          "If she asks what is on the other side: a house, an ordinary one, which is the worst kind."
+        ],
+        "suggestions": [
+          "Whose dreams are these?",
+          "Where did the cat come from?",
+          "What is on the other side?"
+        ]
+      },
+      "choices": [
+        {
+          "id": "0.1.A",
+          "text": "Show me the door.",
+          "aftermath": [
+            {
+              "text": "Lucienne raises the lantern toward a small brown door."
+            }
+          ],
+          "next": "L.1"
+        },
+        {
+          "id": "0.1.B",
+          "text": "*I scratch the cat behind its ears.*",
+          "effects": {
+            "vars": {
+              "cat": 1
+            }
+          },
+          "remembered": "The cat will remember that.",
+          "aftermath": [
+            {
+              "text": "The cat permits it. Then it walks to a small brown door and waits."
+            }
+          ],
+          "next": "L.1"
+        }
+      ]
+    },
+    "L.1": {
+      "id": "L.1",
+      "title": "The small door",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "library",
+      "ambience": "dreaming",
+      "source": "plan-coraline.md 3d; story map L.1",
+      "beats": [
+        {
+          "text": "A small door, carved brown wood. Too plain for this wall.",
+          "still": "cor-L.1-approach",
+          "cast": [
+            "aurie",
+            "cat",
+            "lucienne"
+          ]
+        },
+        {
+          "who": "lucienne",
+          "text": "It is a small door, my lady. Most of the important ones are."
+        },
+        {
+          "text": "The door opens on rain.",
+          "clip": "cor-L.1-threshold-v",
+          "sfx": "door-creak-old",
+          "ambience": "rain",
+          "fx": "rain",
+          "cast": [
+            "aurie",
+            "cat"
+          ]
+        },
+        {
+          "text": "Drizzle blows across the reading table. The lantern flame leans."
+        },
+        {
+          "who": "dream",
+          "text": "A door that opens on rain. Of course it does."
+        },
+        {
+          "text": "She sits. She closes her eyes.",
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Close your eyes.",
+            "ms": 3500,
+            "whispers": [
+              "Rain.",
+              "A clock somewhere.",
+              "Somebody else's house."
+            ]
+          }
+        },
+        {
+          "text": "A drawing-room door swings shut behind her.",
+          "clip": "cor-L.1-arrival-v",
+          "ambience": "old-house-day",
+          "cast": [
+            "aurie"
+          ],
+          "gesture": {
+            "kind": "hold",
+            "prompt": "Open your eyes.",
+            "ms": 3500,
+            "reveal": true
+          }
+        },
+        {
+          "text": "She is standing at a rainy window, in a blue hooded coat."
+        },
+        {
+          "text": "She is the woman who lives here now. New to the house, and bored already."
+        },
+        {
+          "text": "Her mother and father are unpacking, and busy, and do not look up.",
+          "still": "cor-L.1-boxes",
+          "cast": [
+            "aurie",
+            "mother",
+            "father"
+          ]
+        }
+      ],
+      "next": "1.1"
+    },
+    "1.1": {
+      "id": "1.1",
+      "title": "Exploring",
+      "episodeTitle": "Chapter 1 · The door that went nowhere",
+      "pov": "3P",
+      "fx": "mist",
+      "music": "rain-day",
+      "ambience": "fog-garden",
+      "source": "story map 1.1 (chapter 1)",
+      "recap": "Aurie spent her first fortnight in the old house exploring the garden.",
+      "beats": [
+        {
+          "text": "The house is very old, and split into flats.",
+          "still": "cor-1.1-house",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Two old actresses live below. An old man with a moustache lives at the top."
+        },
+        {
+          "text": "Aurie has the middle, with her mother and father."
+        },
+        {
+          "text": "The actresses have warned her about the well. Nobody knows where it is."
+        },
+        {
+          "text": "For two weeks she explores.",
+          "still": "cor-1.1-garden",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "long-grass"
+        },
+        {
+          "text": "A hedgehog. A snakeskin with no snake in it."
+        },
+        {
+          "text": "A rock like a frog. A toad like a rock."
+        },
+        {
+          "text": "A haughty black cat watches her from the wall.",
+          "clip": "cor-1.1-cat-v",
+          "cast": [
+            "cat"
+          ]
+        },
+        {
+          "text": "It looks very like the cat from the library table."
+        },
+        {
+          "text": "Then it slips away.",
+          "sfx": "cat-drop-wall"
+        }
+      ],
+      "choices": [
+        {
+          "id": "1.1.A",
+          "text": "*I find the well, so I know where to keep away from.*",
+          "effects": {
+            "flags": {
+              "WELL_FOUND": true
+            }
+          },
+          "aftermath": [
+            {
+              "text": "The meadow grass is up to her knees.",
+              "still": "cor-1.1-meadow",
+              "cast": [
+                "aurie"
+              ],
+              "gesture": {
+                "kind": "find",
+                "prompt": "The well is somewhere in the long grass. Find it.",
+                "spot": {
+                  "x": 0.62,
+                  "y": 0.7,
+                  "r": 0.09
+                },
+                "done": "A ring of old bricks under rotten boards."
+              }
+            },
+            {
+              "text": "She drops a pebble through a knothole and counts.",
+              "still": "cor-1.1-well",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "It takes a long time to land.",
+              "sfx": "pebble-plop-well"
+            }
+          ],
+          "next": "1.2"
+        },
+        {
+          "id": "1.1.B",
+          "text": "*I try to make friends with the cat.*",
+          "effects": {
+            "flags": {
+              "CAT_CHASED": true
+            }
+          },
+          "remembered": "The cat will remember that.",
+          "aftermath": [
+            {
+              "text": "The cat lets her within three steps. Never two."
+            },
+            {
+              "text": "It goes over the wall every time."
+            }
+          ],
+          "next": "1.2"
+        },
+        {
+          "id": "1.1.C",
+          "text": "*I stay where I can see the house.*",
+          "aftermath": [
+            {
+              "text": "She keeps to the lawn. The garden keeps its secrets."
+            }
+          ],
+          "next": "1.2"
+        }
+      ]
+    },
+    "1.2": {
+      "id": "1.2",
+      "title": "The rainy day",
+      "pov": "3P",
+      "fx": "rain",
+      "music": "rain-day",
+      "ambience": "rain",
+      "source": "story map 1.2 (chapter 1)",
+      "recap": "On a rainy day she counted the doors of the flat, and the fourteenth opened on bricks.",
+      "beats": [
+        {
+          "text": "The next day it rains. Rain that means business.",
+          "still": "cor-1.2-window",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "rain-on-pane"
+        },
+        {
+          "text": "Her father types in his study with his back to the door.",
+          "still": "cor-1.2-study",
+          "cast": [
+            "father"
+          ],
+          "sfx": "typing-keys"
+        },
+        {
+          "who": "father",
+          "text": "Go and count things, Aurie. Everything blue. The windows. The doors."
+        },
+        {
+          "text": "He does not turn round."
+        },
+        {
+          "text": "One hundred and fifty-three blue things. Twenty-one windows.",
+          "still": "cor-1.2-drawing-room",
+          "cast": [],
+          "gesture": {
+            "kind": "find",
+            "prompt": "Thirteen doors open. Find the fourteenth.",
+            "spot": {
+              "x": 0.86,
+              "y": 0.5,
+              "r": 0.1
+            },
+            "done": "A carved brown door, in the corner. Locked."
+          }
+        },
+        {
+          "text": "Where does that one go, Aurie asks her mother."
+        },
+        {
+          "text": "Her mother, unpacking, sighs, and takes the oldest, blackest key from the hooks.",
+          "still": "cor-1.2-key",
+          "cast": [
+            "mother",
+            "aurie"
+          ],
+          "sfx": "key-clink-doorframe"
+        },
+        {
+          "who": "mother",
+          "text": "It doesn't go anywhere, Aurie. They bricked it up."
+        },
+        {
+          "text": "The key turns.",
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "The door opens on red bricks.",
+          "clip": "cor-1.2-bricks-v",
+          "cast": [
+            "aurie",
+            "mother"
+          ]
+        },
+        {
+          "text": "Aurie lays her palm on them. They are cold.",
+          "sfx": "bricks"
+        },
+        {
+          "text": "Her mother locks it again, and hangs the key back with the others."
+        },
+        {
+          "who": "father",
+          "text": "I've made a recipe. Leek and potato stew, with tarragon and Gruyère."
+        }
+      ],
+      "choices": [
+        {
+          "id": "1.2.A",
+          "text": "*I put a pizza in the microwave.*",
+          "aftermath": [
+            {
+              "text": "Chips and a mini-pizza. Her father eats his stew alone, happily."
+            }
+          ],
+          "next": "1.3"
+        },
+        {
+          "id": "1.2.B",
+          "text": "*I try the stew.*",
+          "effects": {
+            "traits": {
+              "courage": 1
+            },
+            "flags": {
+              "TRIED_RECIPE": true
+            }
+          },
+          "aftermath": [
+            {
+              "text": "It is green. It is not bad. She will not tell him that."
+            }
+          ],
+          "next": "1.3"
+        }
+      ]
+    },
+    "1.3": {
+      "id": "1.3",
+      "title": "Something in the hall",
+      "episodeTitle": "Chapter 2 · Tea leaves",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "hall-night",
+      "ambience": "night-room",
+      "source": "story map 1.3 (chapter 1)",
+      "recap": "At night something scuttled down the hall into the drawing room, and the door in the corner stood open a crack.",
+      "beats": [
+        {
+          "text": "That night, something in the hall goes t-t-t-t.",
+          "still": "cor-1.3-bed",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "scuttle-ttt"
+        },
+        {
+          "text": "Then a long creak.",
+          "sfx": "long-creak"
+        },
+        {
+          "text": "A shadow scuttles down the dark hall like a patch of night.",
+          "clip": "cor-1.3-shadow-v",
+          "cast": []
+        },
+        {
+          "who": "dream",
+          "text": "Not a spider. Please, not a spider."
+        },
+        {
+          "text": "In the lit doorway, her shadow is a thin giant woman.",
+          "still": "cor-1.3-doorway",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "In the Dreaming I met a thing that kept people's eyes. This is smaller.",
+          "if": [
+            "sandman:@5.2a"
+          ]
+        },
+        {
+          "text": "The shape darts into the drawing room, to the corner with the carved door."
+        }
+      ],
+      "choices": [
+        {
+          "id": "1.3.A",
+          "text": "*I switch on the light and go to the corner.*",
+          "effects": {
+            "traits": {
+              "courage": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "Click.",
+              "sfx": "light-switch"
+            },
+            {
+              "text": "The carved door stands open a crack.",
+              "still": "cor-1.3-door-ajar",
+              "cast": [
+                "aurie"
+              ]
+            },
+            {
+              "text": "Behind it, bricks. She shuts it, hard."
+            },
+            {
+              "text": "In the morning it is locked, as if it never opened."
+            },
+            {
+              "who": "dream",
+              "text": "A rat, maybe. Rats don't open doors."
+            }
+          ],
+          "next": "1.31"
+        },
+        {
+          "id": "1.3.B",
+          "text": "*I watch from the doorway.*",
+          "aftermath": [
+            {
+              "text": "Nothing else moves. In the morning the carved door is locked."
+            },
+            {
+              "who": "dream",
+              "text": "A cat, probably. It didn't move like a cat."
+            }
+          ],
+          "next": "1.31"
+        },
+        {
+          "id": "1.3.C",
+          "text": "*I go back to bed.*",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "She pulls the covers over her head and waits for morning."
+            },
+            {
+              "who": "dream",
+              "text": "A spider. A big one. I won't look."
+            }
+          ],
+          "next": "1.31"
+        }
+      ]
+    },
+    "1.31": {
+      "id": "1.31",
+      "title": "A dream of rats",
+      "pov": "POV",
+      "fx": "glitter",
+      "music": "rats-dream",
+      "ambience": "night-room",
+      "source": "story map 1.3, the dream (chapter 1); plan section 5",
+      "recap": "She dreamed of rats with red eyes and long pink tails, singing under the moon.",
+      "summary": "Aurie is asleep and dreaming. On a moonlit lawn, small black shapes with red eyes and yellow teeth are marching and singing a song she cannot quite catch. She is Dream: a dream is hers to steer, and the rats half know it.",
+      "beats": [
+        {
+          "text": "She dreams of rats. Small and black, with red eyes and yellow teeth.",
+          "still": "cor-1.31-moon",
+          "cast": [
+            "rats"
+          ]
+        },
+        {
+          "text": "They are singing under the moon. The song is not for her. Not yet."
+        },
+        {
+          "text": "They stop, and turn, and look at her.",
+          "still": "cor-1.31-lawn",
+          "cast": [
+            "rats",
+            "aurie"
+          ]
+        }
+      ],
+      "imagine": {
+        "where": "dream",
+        "prompt": "It is your dream. What do you do?",
+        "place": "A dream: a wide moonlit lawn in front of an old English house split into flats, the grass silver, a huge white moon. Dozens of small black rats with red eyes stand in rows like a marching band, mid-song. One drawing-room window of the house glows. The edges of the dream are soft, as dreams are.",
+        "cast": [
+          "rats"
+        ],
+        "offers": [
+          "*I ask them what they are singing about.*",
+          "This is my dream. Stop.",
+          "*I sit down on the grass and listen.*"
+        ],
+        "things": [
+          {
+            "id": "moon",
+            "label": "the moon",
+            "line": "*I reach up and turn the moon round, to see its other side.*",
+            "x": 0.7,
+            "y": 0.18,
+            "r": 0.1
+          },
+          {
+            "id": "rats",
+            "label": "the rats",
+            "line": "*I kneel down among the rats.*",
+            "x": 0.45,
+            "y": 0.72,
+            "r": 0.12
+          },
+          {
+            "id": "window",
+            "label": "the window",
+            "line": "*I walk to the lit window and look in.*",
+            "x": 0.3,
+            "y": 0.4,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "the cold wet grass",
+          "the white moonlight on her hands",
+          "the tiny tramp of many feet",
+          "a thin high singing",
+          "the smell of earth and old cellars"
+        ],
+        "maxBeats": 2,
+        "back": [
+          {
+            "text": "The dream ends the way dreams do, in the middle of something.",
+            "sfx": "mice-feet"
+          }
+        ],
+        "moves": {
+          "COMMANDED": {
+            "when": "Aurie uses her power over dreams to order the rats about, stop them, or change the dream.",
+            "fear": 1,
+            "ripple": "For a moment, the rats remember who owns dreams."
+          },
+          "LISTENED": {
+            "when": "Aurie, though uneasy, stays and listens to them closely.",
+            "effects": {
+              "traits": {
+                "courage": 1
+              }
+            },
+            "ripple": "She was afraid of them, and she listened anyway."
+          }
+        }
+      },
+      "next": "1.4"
+    },
+    "1.4": {
+      "id": "1.4",
+      "title": "The fog",
+      "pov": "3P",
+      "fx": "mist",
+      "music": "fog",
+      "ambience": "fog-garden",
+      "source": "story map 1.4 (chapter 2)",
+      "recap": "In the fog, Mr Bobo from upstairs brought her a message from his mice: do not go through the door.",
+      "summary": "A thick white fog. Aurie is out in her blue hooded coat, red scarf and yellow wellingtons. Miss Spink and Miss Forcible pass her on their way in. Then Mr Bobo, the old man from the top flat, comes slowly down the outside steps and whispers that his mice have a message for her: do not go through the door. He keeps calling her Audrey.",
+      "beats": [
+        {
+          "text": "She wakes. The dream is gone, and the window is white with fog.",
+          "still": "cor-1.4-fog",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Blue hooded coat. Red scarf. Yellow wellingtons."
+        },
+        {
+          "text": "Miss Spink comes out of the fog in six cardigans, like a large fluffy egg.",
+          "still": "cor-1.4-spink",
+          "cast": [
+            "aurie",
+            "spink",
+            "forcible"
+          ]
+        },
+        {
+          "who": "spink",
+          "text": "Men used to send me flowers, dear. Dressing rooms full of them."
+        },
+        {
+          "text": "Miss Forcible, the other actress, is close behind with the shopping."
+        },
+        {
+          "who": "forcible",
+          "text": "You'd have to be an explorer to go out in this.",
+          "still": "cor-1.4-forcible",
+          "cast": [
+            "aurie",
+            "forcible"
+          ]
+        },
+        {
+          "text": "Aurie says she is one."
+        },
+        {
+          "text": "Out of the fog, she counts herself, the way London Below taught her.",
+          "if": [
+            "neverwhere:@6.2"
+          ]
+        },
+        {
+          "text": "Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle.",
+          "still": "cor-1.4-bobo",
+          "cast": [
+            "aurie",
+            "bobo"
+          ],
+          "sfx": "boots-wet-steps"
+        },
+        {
+          "text": "His moustache tickles her ear."
+        },
+        {
+          "who": "bobo",
+          "text": "The mice have a message for you, Audrey.",
+          "still": "cor-1.4-bobo-close",
+          "cast": [
+            "aurie",
+            "bobo"
+          ]
+        },
+        {
+          "who": "bobo",
+          "text": "Do not go through the door. Which door, they do not say."
+        },
+        {
+          "who": "bobo",
+          "text": "Audrey. No. The mice say Aurie. Mice are very particular."
+        }
+      ],
+      "conversation": {
+        "character": "bobo",
+        "maxTurns": 4,
+        "canon": [
+          "Mr Bobo lives in the top flat and is training a mouse circus; it is not ready yet.",
+          "His mice told him to tell her: do not go through the door. He does not know which door, and does not think to ask.",
+          "He calls her Audrey, and thinks the mice have her name wrong when they say Aurie.",
+          "He comes from a fine old circus family, far to the east, and is very proud of it."
+        ],
+        "opening": "The mice are never wrong, Audrey. About doors. About names, perhaps.",
+        "exits": {
+          "1.4.A": "Aurie corrects her name: Aurie, not Audrey.",
+          "1.4.B": "Aurie asks which door the mice mean.",
+          "1.4.C": "Aurie asks him to thank the mice for her."
+        },
+        "possibilities": [
+          "If she asks about the circus: the mice play the tuba and the trombone, and are not ready, and she must not see yet.",
+          "If she laughs at him: he is not offended; everybody laughs at first.",
+          "If she asks about the fog: it is good weather for mice."
+        ],
+        "suggestions": [
+          "How do you train mice?",
+          "What else do the mice say?",
+          "Is it safe out here in the fog?"
+        ]
+      },
+      "choices": [
+        {
+          "id": "1.4.A",
+          "text": "It's Aurie. Not Audrey.",
+          "effects": {
+            "vars": {
+              "name": 1
+            }
+          },
+          "aftermath": [
+            {
+              "who": "bobo",
+              "text": "Yes, yes. Audrey."
+            },
+            {
+              "text": "He goes back up the steps, very slowly."
+            }
+          ],
+          "next": "1.5"
+        },
+        {
+          "id": "1.4.B",
+          "text": "Which door do they mean?",
+          "effects": {
+            "flags": {
+              "MICE_WARNING": true
+            }
+          },
+          "remembered": "She will remember the mice.",
+          "aftermath": [
+            {
+              "who": "bobo",
+              "text": "Mice are not so good with doors. Perhaps the one in your best room?"
+            },
+            {
+              "text": "He goes back up the steps, very slowly."
+            }
+          ],
+          "next": "1.5"
+        },
+        {
+          "id": "1.4.C",
+          "text": "Please thank the mice for me.",
+          "effects": {
+            "flags": {
+              "THANKED_MICE": true
+            }
+          },
+          "aftermath": [
+            {
+              "who": "bobo",
+              "text": "Thank the mice! Nobody thanks the mice. I will tell them."
+            },
+            {
+              "text": "He goes back up the steps, very slowly."
+            }
+          ],
+          "next": "1.5"
+        }
+      ]
+    },
+    "1.5": {
+      "id": "1.5",
+      "title": "Tea leaves",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "parlour-waltz",
+      "ambience": "parlour",
+      "source": "story map 1.5 (chapter 2)",
+      "recap": "Over tea, Miss Spink read terrible danger in her cup and gave her a stone with a hole in it.",
+      "summary": "Aurie is having tea in the basement flat with Miss Spink and Miss Forcible, two retired actresses, among photographs, framed theatre programmes and old Scottie dogs. Miss Spink read her tea leaves and saw terrible danger; Miss Forcible agreed. Miss Spink has offered her a stone with a hole in it from a jar on the mantelpiece: they are good for bad things, sometimes.",
+      "beats": [
+        {
+          "who": "spink",
+          "text": "Come in, dear, come in. Mind the dogs.",
+          "still": "cor-1.5-door",
+          "cast": [
+            "aurie",
+            "spink",
+            "dogs"
+          ]
+        },
+        {
+          "text": "The flat below smells of furniture polish and dogs.",
+          "still": "cor-1.5-parlour",
+          "cast": [
+            "aurie",
+            "spink",
+            "forcible",
+            "dogs"
+          ]
+        },
+        {
+          "text": "Photographs of pretty women. Framed programmes from old theatres."
+        },
+        {
+          "text": "Miss Forcible knits. The knitting goes on and on."
+        },
+        {
+          "text": "Tea in a pink bone-china cup, and a dry biscuit.",
+          "sfx": "teacup-china",
+          "still": "cor-1.5-cup",
+          "cast": [
+            "aurie",
+            "spink"
+          ]
+        },
+        {
+          "who": "spink",
+          "text": "Give me your cup, dear. Let me see."
+        },
+        {
+          "text": "Miss Spink peers into the leaves.",
+          "still": "cor-1.5-leaves",
+          "cast": [],
+          "gesture": {
+            "kind": "trace",
+            "prompt": "The leaves are making a shape. Trace it.",
+            "shape": "door",
+            "done": "A door."
+          }
+        },
+        {
+          "who": "spink",
+          "text": "Oh dear. You are in terrible danger."
+        },
+        {
+          "who": "forcible",
+          "text": "Give it here, April. Oh. Yes. Terrible danger."
+        },
+        {
+          "who": "spink",
+          "text": "And never wear green in your dressing room."
+        },
+        {
+          "text": "From a jar on the mantelpiece, Miss Spink takes a stone with a hole in it.",
+          "clip": "cor-1.5-stone-v",
+          "cast": [
+            "aurie",
+            "spink"
+          ],
+          "sfx": "stone-in-palm"
+        },
+        {
+          "who": "spink",
+          "text": "A stone with a hole. They're good for bad things, sometimes."
+        },
+        {
+          "who": "dream",
+          "text": "Two old women and a teacup. My hands are cold anyway."
+        }
+      ],
+      "conversation": {
+        "character": "spink-forcible",
+        "name": "Miss Spink and Miss Forcible",
+        "speakerNames": {
+          "SPINK": "Miss Spink",
+          "FORCIBLE": "Miss Forcible"
+        },
+        "maxTurns": 4,
+        "canon": [
+          "They read Aurie's tea leaves: terrible danger. Miss Spink saw a hand; Miss Forcible saw something like a giraffe. They agree only that it is danger.",
+          "Miss Spink is offering her a stone with a hole in it, from the jar on the mantelpiece. They are good for bad things, sometimes.",
+          "They are retired actresses; Miss Spink played Portia, Miss Forcible played the nurse in Romeo and Juliet and Lady Bracknell.",
+          "They have never been behind the door in the drawing room and think it is bricked up."
+        ],
+        "opening": "SPINK: Take the stone, dear. FORCIBLE: Don't frighten her, April.",
+        "exits": {
+          "1.5.A": "Aurie takes the stone and keeps it on her, in her fist or her pocket.",
+          "1.5.B": "Aurie takes the stone but says she will keep it somewhere safe at home.",
+          "1.5.C": "Aurie politely refuses the stone."
+        },
+        "possibilities": [
+          "If she asks what the danger is: they disagree about the shape and agree it is terrible.",
+          "If she asks about the theatre: Portia, and the flowers, and the time the scenery fell over.",
+          "If she laughs: Miss Forcible laughs with her; Miss Spink does not."
+        ],
+        "suggestions": [
+          "What kind of danger?",
+          "What does the stone do?",
+          "Were you famous?"
+        ]
+      },
+      "choices": [
+        {
+          "id": "1.5.A",
+          "text": "*I close my fist round the stone.*",
+          "effects": {
+            "flags": {
+              "STONE_HELD": true,
+              "STONE_POCKET": true
+            }
+          },
+          "remembered": "She will have the stone with her.",
+          "aftermath": [
+            {
+              "text": "It goes in her pocket. It stays there."
+            },
+            {
+              "text": "It goes in the pocket with the feather.",
+              "if": [
+                "neverwhere:KEPT_FEATHER"
+              ]
+            },
+            {
+              "who": "spink",
+              "text": "A woman who keeps things. Good.",
+              "if": [
+                "neverwhere:KEPT_FEATHER"
+              ]
+            }
+          ],
+          "next": "2.1"
+        },
+        {
+          "id": "1.5.B",
+          "text": "Thank you. I'll keep it somewhere safe.",
+          "effects": {
+            "flags": {
+              "STONE_HELD": true
+            }
+          },
+          "aftermath": [
+            {
+              "text": "At home she puts the stone on her windowsill, where it will be safe."
+            }
+          ],
+          "next": "2.1"
+        },
+        {
+          "id": "1.5.C",
+          "text": "That's kind, but you keep it.",
+          "aftermath": [
+            {
+              "who": "spink",
+              "text": "Suit yourself, dear. It'll be in the jar."
+            }
+          ],
+          "next": "2.1"
+        }
+      ]
+    },
+    "2.1": {
+      "id": "2.1",
+      "title": "The black key",
+      "episodeTitle": "Chapter 3 · The other mother",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "store",
+      "source": "story map 2.1 (chapter 3)",
+      "recap": "Alone in the flat, Aurie took down the black key and opened the door in the corner. The bricks were gone.",
+      "beats": [
+        {
+          "text": "A few days later, in a department store, she wants the Day-Glo green gloves.",
+          "still": "cor-2.1-store",
+          "cast": [
+            "aurie",
+            "mother"
+          ]
+        },
+        {
+          "text": "Her mother buys grey ones, and talks to the assistant as if Aurie were not there."
+        },
+        {
+          "text": "In the car, she asks what is behind the door in the corner.",
+          "still": "cor-2.1-car",
+          "cast": [
+            "aurie",
+            "mother"
+          ]
+        },
+        {
+          "who": "mother",
+          "text": "Nothing. Unless you can walk through bricks."
+        },
+        {
+          "text": "At home her mother goes straight out again, to the shops.",
+          "ambience": "old-house-day"
+        },
+        {
+          "text": "The flat is empty.",
+          "still": "cor-2.1-kitchen",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "Nothing to do. Nobody to talk to. And that door in the corner."
+        },
+        {
+          "who": "dream",
+          "text": "Unless you can walk through bricks, she said."
+        },
+        {
+          "who": "dream",
+          "text": "The mice didn't know which door. I do.",
+          "if": [
+            "MICE_WARNING"
+          ]
+        },
+        {
+          "text": "The keys hang on hooks, high by the kitchen door."
+        },
+        {
+          "text": "She drags a chair over.",
+          "sfx": "chair-drag"
+        },
+        {
+          "text": "Of the bunch, the black key is colder than the others.",
+          "sfx": "key-cold-clink"
+        },
+        {
+          "who": "dream",
+          "text": "Colder than the silver key from London Below ever was.",
+          "if": [
+            "neverwhere:KEY_TAKEN"
+          ],
+          "unless": [
+            "neverwhere:KEY_RETURNED"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
+        },
+        {
+          "text": "In the drawing room, she unlocks the door in the corner.",
+          "still": "cor-2.1-door",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The key turns. Clunk.",
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "The bricks are gone.",
+          "clip": "cor-2.1-bricks-gone-v",
+          "cast": [
+            "aurie"
+          ],
+          "ambience": "passage",
+          "sfx": "cold-air"
+        },
+        {
+          "text": "A dark hallway, and a cold smell. Very old, and very slow.",
+          "still": "cor-2.1-passage",
+          "cast": [
+            "aurie"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "2.1.A",
+          "text": "*I go through.*",
+          "aftermath": [
+            {
+              "text": "She goes in. Something about the hallway is very familiar."
+            }
+          ],
+          "next": "2.2"
+        },
+        {
+          "id": "2.1.B",
+          "text": "Don't go through the door, Mr Bobo's mice said. *I go anyway.*",
+          "effects": {
+            "traits": {
+              "courage": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "She says it out loud, so it is said. Then she goes in."
+            }
+          ],
+          "next": "2.2"
+        },
+        {
+          "id": "2.1.C",
+          "text": "*I fetch the stone first.*",
+          "requires": {
+            "flags": [
+              "STONE_HELD"
+            ],
+            "notFlags": [
+              "STONE_POCKET"
+            ]
+          },
+          "effects": {
+            "flags": {
+              "STONE_POCKET": true
+            }
+          },
+          "remembered": "She will have the stone with her.",
+          "aftermath": [
+            {
+              "who": "dream",
+              "text": "Good for bad things, Miss Spink said."
+            },
+            {
+              "text": "She runs back for the stone on her windowsill. Then she goes in."
+            }
+          ],
+          "next": "2.2"
+        },
+        {
+          "id": "2.1.D",
+          "text": "*I shut it, and go away.*",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "She shuts it, and goes away."
+            },
+            {
+              "text": "She tells herself she will not go in."
+            },
+            {
+              "text": "She reads. She watches the rain. The afternoon is very long."
+            },
+            {
+              "text": "Nothing in the flat is half as interesting as one door."
+            },
+            {
+              "text": "By four o'clock she is back at it. The bricks are still gone."
+            },
+            {
+              "text": "She goes in."
+            }
+          ],
+          "next": "2.2"
+        }
+      ]
+    },
     "2.2": {
       "id": "2.2",
       "title": "The other mother",
-      "episodeTitle": "Pilot · The other mother",
       "pov": "POV",
       "fx": "dust",
       "music": "other-welcome",
@@ -38,39 +1489,197 @@
       "recap": "Through the door that used to open on bricks, Aurie found her own flat, almost, and a woman with button eyes who has cooked for her.",
       "summary": "Aurie has come through the door in the drawing room, down a dark passage, into a flat that is almost her own. In the kitchen a woman who looks a little like her mother, taller and thinner, with paper-white skin, long restless fingers, dark-red nails and big black buttons for eyes, has cooked a roast chicken. A man with button eyes looks up from a keyboard in the study. The table is laid for three. They say they have been waiting for her a long time.",
       "beats": [
-        { "card": "The other flat" },
-        { "text": "It smells of roast chicken. Her mother never roasts a chicken.", "still": "cor-other-kitchen", "sfx": "pan-sizzle" },
-        { "text": "A woman stands at the stove with her back turned." },
-        { "text": "Taller than her mother. Thinner. Her fingers never stop moving." },
-        { "text": "She turns. Her eyes are big black buttons.", "sfx": "buttons-click", "haptic": "shiver" },
-        { "text": "Aurie. We've been waiting for you such a long time.", "who": "other-mother" },
-        { "text": "In the study, a man looks up from a keyboard. Buttons, too." },
-        { "text": "Hello, Aurie.", "who": "other-father" },
-        { "text": "The table is laid for three. A golden chicken. Fried potatoes. Tiny peas." },
-        { "text": "Everyone has an other mother, darling.", "who": "other-mother" }
+        {
+          "card": "The other flat"
+        },
+        {
+          "text": "In the hall, the picture of a boy blowing bubbles.",
+          "still": "cor-2.2-hall",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "He looks as if he means to do something nasty to them."
+        },
+        {
+          "text": "It smells of roast chicken. Her mother never roasts a chicken.",
+          "still": "cor-other-kitchen",
+          "sfx": "pan-sizzle"
+        },
+        {
+          "who": "dream",
+          "text": "Better than Dad's stew. I tell myself it isn't.",
+          "if": [
+            "TRIED_RECIPE"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "Better than a pizza out of a box. Much better.",
+          "unless": [
+            "TRIED_RECIPE"
+          ]
+        },
+        {
+          "text": "A woman stands at the stove with her back turned."
+        },
+        {
+          "text": "Taller than her mother. Thinner. Her fingers never stop moving."
+        },
+        {
+          "text": "She turns. Her eyes are big black buttons.",
+          "sfx": "buttons-click",
+          "haptic": "shiver",
+          "clip": "cor-2.2-turn-v",
+          "cast": [
+            "other-mother"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "Don't scream. Don't let her see."
+        },
+        {
+          "text": "Aurie. We've been waiting for you such a long time.",
+          "who": "other-mother"
+        },
+        {
+          "who": "other-mother",
+          "text": "I'm your other mother."
+        },
+        {
+          "text": "In the study, a man looks up from a keyboard. Buttons, too.",
+          "still": "cor-2.2-study",
+          "cast": [
+            "other-father"
+          ]
+        },
+        {
+          "text": "Hello, Aurie.",
+          "who": "other-father"
+        },
+        {
+          "text": "The table is laid for three. A golden chicken. Fried potatoes. Tiny peas.",
+          "still": "cor-2.2-table",
+          "cast": [
+            "aurie",
+            "other-mother",
+            "other-father"
+          ]
+        },
+        {
+          "text": "She looks round the kitchen. Almost hers.",
+          "still": "cor-other-kitchen",
+          "gesture": {
+            "kind": "find",
+            "prompt": "Something in this kitchen is not like hers. Find it.",
+            "spot": {
+              "x": 0.72,
+              "y": 0.3,
+              "r": 0.1
+            },
+            "done": "The window. There is nothing outside it."
+          }
+        },
+        {
+          "who": "dream",
+          "text": "No garden out there. No street. Nothing at all."
+        },
+        {
+          "text": "Everyone has an other mother, darling.",
+          "who": "other-mother"
+        }
       ],
       "imagine": {
         "where": "other",
         "prompt": "The table is laid, and they are both watching you. What do you do?",
         "place": "The kitchen of an old English flat at night, almost Aurie's own kitchen but too warm and too perfect. An old gas stove with a frying pan and a kettle. A wooden table with a white cloth laid for three: a golden roast chicken, fried potatoes, tiny peas. One chair pulled out for her. A tall sash window with black night outside and nothing in it. Through an open door, a dim study with a desk and a keyboard. A lamp over the table; deep shadows in the corners.",
-        "cast": ["other-mother", "other-father"],
-        "offers": ["*I sit down, and do not touch the food.*", "Where are my real mother and father?", "*I look closely at the buttons.*"],
-        "things": [
-          { "id": "chicken", "label": "the chicken", "line": "*I tear a piece off the chicken and smell it.*", "x": 0.68, "y": 0.62, "r": 0.08 },
-          { "id": "chair", "label": "the chair", "line": "*I take the chair that was pulled out for me, and turn it round the other way.*", "x": 0.465, "y": 0.73, "r": 0.08 },
-          { "id": "stove", "label": "the stove", "line": "*I go to the stove and look at what she is really cooking.*", "x": 0.18, "y": 0.6, "r": 0.08 },
-          { "id": "window", "label": "the window", "line": "*I go to the window and look out.*", "x": 0.72, "y": 0.3, "r": 0.08 },
-          { "id": "study", "label": "the study", "line": "*I walk past them into the study and read what he has typed.*", "x": 0.42, "y": 0.43, "r": 0.08 }
+        "cast": [
+          "other-mother",
+          "other-father"
         ],
-        "senses": ["the smell of roast chicken and hot fat", "the heat of the stove", "the tick of the kitchen clock", "the cold of the black window glass", "the small click of button eyes when a head turns", "the rough white tablecloth under her fingers"],
+        "offers": [
+          "*I sit down, and do not touch the food.*",
+          "Where are my real mother and father?",
+          "*I look closely at the buttons.*"
+        ],
+        "things": [
+          {
+            "id": "chicken",
+            "label": "the chicken",
+            "line": "*I tear a piece off the chicken and smell it.*",
+            "x": 0.68,
+            "y": 0.62,
+            "r": 0.08
+          },
+          {
+            "id": "chair",
+            "label": "the chair",
+            "line": "*I take the chair that was pulled out for me, and turn it round the other way.*",
+            "x": 0.465,
+            "y": 0.73,
+            "r": 0.08
+          },
+          {
+            "id": "stove",
+            "label": "the stove",
+            "line": "*I go to the stove and look at what she is really cooking.*",
+            "x": 0.18,
+            "y": 0.6,
+            "r": 0.08
+          },
+          {
+            "id": "window",
+            "label": "the window",
+            "line": "*I go to the window and look out.*",
+            "x": 0.72,
+            "y": 0.3,
+            "r": 0.08
+          },
+          {
+            "id": "study",
+            "label": "the study",
+            "line": "*I walk past them into the study and read what he has typed.*",
+            "x": 0.42,
+            "y": 0.43,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "the smell of roast chicken and hot fat",
+          "the heat of the stove",
+          "the tick of the kitchen clock",
+          "the cold of the black window glass",
+          "the small click of button eyes when a head turns",
+          "the rough white tablecloth under her fingers"
+        ],
         "maxBeats": 3,
         "back": [
-          { "text": "The other mother smooths the tablecloth flat with one long hand." },
-          { "text": "Manners, darling. It's getting cold.", "who": "other-mother", "sfx": "chair-scrape" }
+          {
+            "text": "The other mother smooths the tablecloth flat with one long hand."
+          },
+          {
+            "text": "Manners, darling. It's getting cold.",
+            "who": "other-mother",
+            "sfx": "chair-scrape"
+          }
         ],
         "moves": {
-          "ATE": { "when": "Aurie eats or drinks something the other mother made.", "effects": { "vars": { "fog": 1 } }, "ripple": "It is the best thing she has ever eaten. That is the trouble." },
-          "DEFIED": { "when": "Aurie openly refuses, insults or defies the other mother to her face.", "fear": 1, "ripple": "The other mother will remember that. Fondly." }
+          "ATE": {
+            "when": "Aurie eats or drinks something the other mother made.",
+            "effects": {
+              "vars": {
+                "fog": 1
+              }
+            },
+            "ripple": "It is the best thing she has ever eaten. That is the trouble."
+          },
+          "DEFIED": {
+            "when": "Aurie openly refuses, insults or defies the other mother to her face.",
+            "fear": 1,
+            "ripple": "The other mother will remember that. Fondly."
+          }
         }
       },
       "conversation": {
@@ -95,15 +1704,91 @@
           "If she flatters her: the other mother glows, and offers more.",
           "If she refuses: the sweetness does not drop, but the fingers go still."
         ],
-        "suggestions": ["Who are you, really?", "Why do you have buttons?", "Did you make all this for me?"],
+        "suggestions": [
+          "Who are you, really?",
+          "Why do you have buttons?",
+          "Did you make all this for me?"
+        ],
         "consequences": {
-          "ASKED_PARENTS": { "when": "Aurie asks where her real mother and father are.", "effects": { "flags": { "ASKED_PARENTS": true } }, "ripple": "The other mother's fingers stop moving, once." }
+          "ASKED_PARENTS": {
+            "when": "Aurie asks where her real mother and father are.",
+            "effects": {
+              "flags": {
+                "ASKED_PARENTS": true
+              }
+            },
+            "ripple": "The other mother's fingers stop moving, once."
+          }
         }
       },
       "choices": [
-        { "id": "2.2.A", "text": "*I eat. It is the best chicken I have ever had.*", "effects": { "vars": { "fog": 1 } }, "aftermath": [{ "text": "It is the best chicken she has ever eaten." }, { "text": "The other mother watches every mouthful go down." }], "next": "2.3" },
-        { "id": "2.2.B", "text": "No, thank you. I'm not hungry.", "effects": { "traits": { "courage": 1 }, "flags": { "BELDAM_WARY": true } }, "remembered": "The other mother will remember that.", "aftermath": [{ "text": "She is starving. She does not eat." }, { "text": "The other mother's smile stays exactly where it is." }], "next": "2.3" },
-        { "id": "2.2.L", "text": "I have been offered everything before. By better liars.", "requires": { "flags": ["sandman:@2.6"] }, "effects": { "traits": { "courage": 1 }, "flags": { "BELDAM_WARY": true } }, "remembered": "She has sat across a table from Lucifer.", "aftermath": [{ "text": "For one moment, the other mother looks at her as if she were the meal." }], "next": "2.3" }
+        {
+          "id": "2.2.A",
+          "text": "*I eat. It is the best chicken I have ever had.*",
+          "effects": {
+            "vars": {
+              "fog": 1
+            },
+            "flags": {
+              "ATE": true
+            }
+          },
+          "aftermath": [
+            {
+              "text": "It is the best chicken she has ever eaten."
+            },
+            {
+              "text": "The other mother watches every mouthful go down."
+            }
+          ],
+          "next": "2.3"
+        },
+        {
+          "id": "2.2.B",
+          "text": "No, thank you. I'm not hungry.",
+          "effects": {
+            "traits": {
+              "courage": 1
+            },
+            "flags": {
+              "BELDAM_WARY": true
+            }
+          },
+          "remembered": "The other mother will remember that.",
+          "aftermath": [
+            {
+              "text": "She is starving. She does not eat."
+            },
+            {
+              "text": "The other mother's smile stays exactly where it is."
+            }
+          ],
+          "next": "2.3"
+        },
+        {
+          "id": "2.2.L",
+          "text": "I have been offered everything before. By better liars.",
+          "requires": {
+            "flags": [
+              "sandman:@2.6"
+            ]
+          },
+          "effects": {
+            "traits": {
+              "courage": 1
+            },
+            "flags": {
+              "BELDAM_WARY": true
+            }
+          },
+          "remembered": "She has sat across a table from Lucifer, the Devil, in Hell.",
+          "aftermath": [
+            {
+              "text": "For one moment, the other mother looks at her as if she were the meal."
+            }
+          ],
+          "next": "2.3"
+        }
       ]
     },
     "2.3": {
@@ -117,42 +1802,314 @@
       "recap": "Her other bedroom was full of things that wanted to be played with, and rats that sang.",
       "summary": "After dinner the other mother sends Aurie to her other bedroom. It is green and a peculiar pink, full of wonderful things: wind-up tin angels that flutter round the ceiling, picture books whose pictures move, little dinosaur skulls that chatter their teeth, a toybox. Under the bed, fifty small red eyes: rats.",
       "beats": [
-        { "text": "Her other bedroom is green, and a peculiar pink.", "still": "cor-other-bedroom" },
-        { "text": "Tin angels flutter near the ceiling like startled sparrows.", "sfx": "windup-angels" },
-        { "text": "On the shelf, small skulls chatter as she passes.", "sfx": "skulls-chatter" },
-        { "text": "A rat watches her from the top of the wardrobe. It does not blink.", "if": ["BELDAM_WARY"] },
-        { "text": "Something under the bed is looking back.", "still": "cor-other-bedroom", "gesture": { "kind": "find", "prompt": "Something under the bed is looking back. Find it.", "spot": { "x": 0.5, "y": 0.83, "r": 0.09 }, "done": "Fifty small red eyes." } }
+        {
+          "text": "Her other bedroom is green, and a peculiar pink.",
+          "still": "cor-other-bedroom"
+        },
+        {
+          "text": "Tin angels flutter near the ceiling like startled sparrows.",
+          "sfx": "windup-angels",
+          "still": "cor-2.3-angels",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "On the shelf, small skulls chatter as she passes.",
+          "sfx": "skulls-chatter"
+        },
+        {
+          "text": "A rat watches her from the top of the wardrobe. It does not blink."
+        },
+        {
+          "who": "dream",
+          "text": "It isn't watching for itself. I know whose eyes those are."
+        },
+        {
+          "text": "Something under the bed is looking back.",
+          "still": "cor-other-bedroom",
+          "gesture": {
+            "kind": "find",
+            "prompt": "Something under the bed is looking back. Find it.",
+            "spot": {
+              "x": 0.5,
+              "y": 0.83,
+              "r": 0.09
+            },
+            "done": "Fifty small red eyes."
+          }
+        }
       ],
       "imagine": {
         "where": "other",
         "prompt": "The room is yours. Everything in it wants to be played with. What do you do?",
         "place": "A bedroom in an old English flat at night, made for Aurie: walls an odd green and a peculiar pink. A tall dark wardrobe. A single iron bed with a patchwork quilt; under it, darkness and many small red eyes (rats). A painted toybox with its lid a little open and a glow inside. Small clockwork tin angels fluttering near the ceiling. A shelf of picture books whose pictures move, and a row of little dinosaur skulls that chatter. A window with a huge moon. The other mother and the other father are in the doorway behind her, watching, smiling.",
-        "cast": ["other-mother", "other-father"],
-        "offers": ["*I open the toybox.*", "I don't want any of this. Where is my real room?", "*I kneel and look under the bed.*"],
-        "things": [
-          { "id": "toybox", "label": "the toybox", "line": "*I open the toybox.*", "x": 0.85, "y": 0.68, "r": 0.09 },
-          { "id": "wardrobe", "label": "the wardrobe", "line": "*I open the wardrobe.*", "x": 0.18, "y": 0.43, "r": 0.09 },
-          { "id": "bed", "label": "under the bed", "line": "*I kneel and look under the bed.*", "x": 0.5, "y": 0.83, "r": 0.09 },
-          { "id": "angels", "label": "the angels", "line": "*I catch one of the tin angels out of the air.*", "x": 0.41, "y": 0.15, "r": 0.08 },
-          { "id": "skulls", "label": "the skulls", "line": "*I pick up one of the chattering skulls.*", "x": 0.84, "y": 0.385, "r": 0.08 },
-          { "id": "window", "label": "the window", "line": "*I open the window and lean out.*", "x": 0.59, "y": 0.27, "r": 0.08 }
+        "cast": [
+          "other-mother",
+          "other-father"
         ],
-        "senses": ["the tick and whirr of clockwork", "the dusty smell of old toys", "the cold iron of the bedstead", "the dry click of small teeth", "the soft rush of many small feet", "the quilt, too soft, like something breathing"],
+        "offers": [
+          "*I open the toybox.*",
+          "I don't want any of this. Where is my real room?",
+          "*I kneel and look under the bed.*"
+        ],
+        "things": [
+          {
+            "id": "toybox",
+            "label": "the toybox",
+            "line": "*I open the toybox.*",
+            "x": 0.85,
+            "y": 0.68,
+            "r": 0.09
+          },
+          {
+            "id": "wardrobe",
+            "label": "the wardrobe",
+            "line": "*I open the wardrobe.*",
+            "x": 0.18,
+            "y": 0.43,
+            "r": 0.09
+          },
+          {
+            "id": "bed",
+            "label": "under the bed",
+            "line": "*I kneel and look under the bed.*",
+            "x": 0.5,
+            "y": 0.83,
+            "r": 0.09
+          },
+          {
+            "id": "angels",
+            "label": "the angels",
+            "line": "*I catch one of the tin angels out of the air.*",
+            "x": 0.41,
+            "y": 0.15,
+            "r": 0.08
+          },
+          {
+            "id": "skulls",
+            "label": "the skulls",
+            "line": "*I pick up one of the chattering skulls.*",
+            "x": 0.84,
+            "y": 0.385,
+            "r": 0.08
+          },
+          {
+            "id": "window",
+            "label": "the window",
+            "line": "*I open the window and lean out.*",
+            "x": 0.59,
+            "y": 0.27,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "the tick and whirr of clockwork",
+          "the dusty smell of old toys",
+          "the cold iron of the bedstead",
+          "the dry click of small teeth",
+          "the soft rush of many small feet",
+          "the quilt, too soft, like something breathing"
+        ],
         "maxBeats": 3,
         "back": [
-          { "text": "In the doorway now, an old man in a tall black hat." },
-          { "text": "Rats pour up his coat like water running the wrong way.", "sfx": "rats-pour", "haptic": "shiver" },
-          { "text": "Would she like to come up, he asks, and watch them feed?" }
+          {
+            "text": "In the doorway now, an old man in a tall black hat."
+          },
+          {
+            "text": "Rats pour up his coat like water running the wrong way.",
+            "sfx": "rats-pour",
+            "haptic": "shiver"
+          },
+          {
+            "text": "Would she like to come up, he asks, and watch them feed?"
+          },
+          {
+            "who": "other-mother",
+            "text": "Or stay here and play, darling. Everything in this room is yours."
+          }
         ],
         "moves": {
-          "PLAYED": { "when": "Aurie plays with the toys, wears the clothes, or lets the room delight her.", "effects": { "vars": { "fog": 1 } }, "ripple": "It is a wonderful room. She could stay a while." },
-          "LOOKED": { "when": "Aurie, though plainly afraid, makes herself look closely at the rats or at whatever frightens her here.", "effects": { "traits": { "courage": 1 } }, "ripple": "She was afraid, and she looked anyway." }
+          "PLAYED": {
+            "when": "Aurie plays with the toys, wears the clothes, or lets the room delight her.",
+            "effects": {
+              "vars": {
+                "fog": 1
+              }
+            },
+            "ripple": "It is a wonderful room. She could stay a while."
+          },
+          "LOOKED": {
+            "when": "Aurie, though plainly afraid, makes herself look closely at the rats or at whatever frightens her here.",
+            "effects": {
+              "traits": {
+                "courage": 1
+              }
+            },
+            "ripple": "She was afraid, and she looked anyway."
+          }
         }
       },
       "choices": [
-        { "id": "2.3.A", "text": "No, thank you. I'm going exploring.", "aftermath": [{ "text": "She walks past them, down the hall, toward the front door." }], "next": "2.31" },
-        { "id": "2.3.B", "text": "*I stay, and play with the toys.*", "effects": { "vars": { "fog": 1 } }, "aftermath": [{ "text": "Her other parents wave from the doorway." }, { "text": "They smile the whole time." }], "next": "2.31" }
+        {
+          "id": "2.3.A",
+          "text": "No, thank you. I'm going exploring.",
+          "aftermath": [
+            {
+              "text": "She walks past them, down the hall."
+            }
+          ],
+          "next": "2.32"
+        },
+        {
+          "id": "2.3.B",
+          "text": "*I stay, and play with the toys.*",
+          "effects": {
+            "vars": {
+              "fog": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "She plays until the window turns gold."
+            },
+            {
+              "text": "Her other parents watch from the bedroom doorway, smiling the whole time."
+            },
+            {
+              "text": "When they go back to the kitchen, she slips out to explore."
+            }
+          ],
+          "next": "2.32"
+        }
       ]
+    },
+    "2.32": {
+      "id": "2.32",
+      "title": "Exploring the other flat",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "other-welcome",
+      "ambience": "other-kitchen",
+      "source": "plan-coraline.md sections 5 and 6 (2.3A, exploring the flat)",
+      "recap": "She explored the other flat, room by room, while her other parents watched.",
+      "summary": "Aurie is exploring the other flat on her own. Every room is almost hers and not quite: the hall picture of the boy with bubbles, the drawing room with the carved door open on the cold passage, the two studies, the front door. Her other mother and other father watch from the kitchen doorway, smiling, and let her look.",
+      "beats": [
+        {
+          "text": "Every room is almost hers.",
+          "still": "cor-2.32-hall",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The drawing-room door stands open on the cold dark passage."
+        },
+        {
+          "text": "In the other father's study, the keyboard has no letters on its keys.",
+          "still": "cor-2.32-study",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Her other parents watch from the kitchen doorway, smiling.",
+          "still": "cor-2.32-flat",
+          "cast": [
+            "other-mother",
+            "other-father"
+          ]
+        }
+      ],
+      "imagine": {
+        "where": "other",
+        "prompt": "The flat is yours to explore. Where do you go?",
+        "place": "The other flat, almost Aurie's own: a long hall with an old picture of a boy blowing bubbles, a tall mirror that was once a wardrobe door, the drawing room with grandmother's furniture and the carved door in the corner standing open on a cold dark passage, two studies, a front door with a bright afternoon behind its glass. The other mother and the other father stand in the kitchen doorway at the end of the hall, smiling, button eyes catching the light.",
+        "cast": [
+          "other-mother",
+          "other-father"
+        ],
+        "offers": [
+          "*I look for my real parents' bedroom.*",
+          "*I open the father's study and read what is on the screen.*",
+          "Why does everything here look like home?"
+        ],
+        "things": [
+          {
+            "id": "picture",
+            "label": "the picture",
+            "line": "*I take the picture of the boy off the wall and turn it over.*",
+            "x": 0.3,
+            "y": 0.35,
+            "r": 0.08
+          },
+          {
+            "id": "mirror",
+            "label": "the mirror",
+            "line": "*I look into the hall mirror.*",
+            "x": 0.12,
+            "y": 0.5,
+            "r": 0.08
+          },
+          {
+            "id": "door",
+            "label": "the front door",
+            "line": "*I open the front door.*",
+            "x": 0.78,
+            "y": 0.5,
+            "r": 0.09
+          },
+          {
+            "id": "parents",
+            "label": "her other parents",
+            "line": "*I walk right up to them and look into the buttons.*",
+            "x": 0.55,
+            "y": 0.45,
+            "r": 0.1
+          }
+        ],
+        "senses": [
+          "the warm smell of the kitchen",
+          "the cold air from the passage",
+          "the creak of the hall floor",
+          "the soft click of button eyes turning to follow her",
+          "the smooth cold glass of the mirror"
+        ],
+        "maxBeats": 3,
+        "back": [
+          {
+            "who": "other-mother",
+            "text": "Go and play outside, darling. We'll be here when you get back."
+          },
+          {
+            "text": "Outside, a cat cries, once."
+          },
+          {
+            "text": "She opens the front door, for air."
+          }
+        ],
+        "moves": {
+          "PRIED": {
+            "when": "Aurie opens or searches something she was not invited to, looking for the truth about this place.",
+            "effects": {
+              "traits": {
+                "courage": 1
+              }
+            },
+            "ripple": "Behind her, very softly, a door closes."
+          },
+          "CHARMED": {
+            "when": "Aurie lets herself be charmed by the flat or the other parents' kindness.",
+            "effects": {
+              "vars": {
+                "fog": 1
+              }
+            },
+            "ripple": "It would be so easy to stay."
+          }
+        }
+      },
+      "next": "2.31"
     },
     "2.31": {
       "id": "2.31",
@@ -162,24 +2119,1027 @@
       "ambience": "other-kitchen",
       "source": "plan-coraline.md, section 5 (not in the novel)",
       "beats": [
-        { "card": "Meanwhile" },
-        { "text": "In the kitchen, the other father practises a sentence.", "still": "cor-other-kitchen" },
-        { "text": "Did you have a nice time, Aurie. Did you. Have a nice time.", "who": "other-father" },
-        { "mark": true, "text": "Something she did is still being dealt with." },
-        { "text": "She asked about them. They always do, at first.", "who": "other-mother", "if": ["ASKED_PARENTS"] },
-        { "text": "The other mother scrapes one plate into the bin. The plate was not touched.", "if": ["BELDAM_WARY"], "sfx": "buttons-click" },
-        { "text": "She'll come back. They always want to be asked twice.", "who": "other-mother" }
+        {
+          "card": "Meanwhile"
+        },
+        {
+          "text": "In the kitchen, the other father practises what he will say when she comes back.",
+          "still": "cor-other-kitchen"
+        },
+        {
+          "text": "Did you have a nice time, Aurie. Did you. Have a nice time.",
+          "who": "other-father",
+          "still": "cor-2.31-father",
+          "cast": [
+            "other-father"
+          ]
+        },
+        {
+          "mark": true,
+          "text": "Something she did is still being dealt with."
+        },
+        {
+          "text": "She asked where her real mother and father are. They always do, at first.",
+          "who": "other-mother",
+          "if": [
+            "ASKED_PARENTS"
+          ]
+        },
+        {
+          "text": "The other mother scrapes one plate into the bin. The plate was not touched.",
+          "if": [
+            "BELDAM_WARY"
+          ],
+          "sfx": "buttons-click"
+        },
+        {
+          "who": "other-mother",
+          "text": "She ate every bite. Lovely.",
+          "if": [
+            "ATE"
+          ]
+        },
+        {
+          "who": "other-mother",
+          "text": "She looked in every room. Let her. It's all hers."
+        },
+        {
+          "who": "other-mother",
+          "text": "Again. And smile this time."
+        }
+      ],
+      "next": "2.4",
+      "fx": "dust"
+    },
+    "2.4": {
+      "id": "2.4",
+      "title": "The cat",
+      "episodeTitle": "Chapter 4 · Buttons",
+      "pov": "3P",
+      "fx": "flicker",
+      "music": "cat",
+      "ambience": "other-garden",
+      "source": "story map 2.4 (chapter 3)",
+      "recap": "In the other garden she met the black cat, which talked, and was not the other anything.",
+      "summary": "Outside the other flat it is the same house, except the door to the flat below is ringed with flashing blue and red bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!! The black cat from the garden wall at the real house is here. It talks, in a man's dry voice. It is not the other cat; it is itself. It seems to have met Aurie before, somewhere with a great many books.",
+      "beats": [
+        {
+          "text": "Outside the front door, it is the same house.",
+          "still": "cor-2.4-house",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Except the door to the flat below is ringed with blue and red bulbs.",
+          "sfx": "bulbs-buzz"
+        },
+        {
+          "text": "They spell ASTOUNDING! A THEATRICAL TRIUMPH!!!"
+        },
+        {
+          "text": "Where the well should be, the grass is smooth and whole.",
+          "if": [
+            "WELL_FOUND"
+          ],
+          "still": "cor-2.4-meadow",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "No well. Nothing to keep away from, and that is worse.",
+          "if": [
+            "WELL_FOUND"
+          ]
+        },
+        {
+          "text": "On the wall sits the same black cat, from the same wall.",
+          "still": "cor-2.4-wall",
+          "cast": [
+            "cat"
+          ]
+        },
+        {
+          "text": "It walks behind a tree, and does not come out the other side."
+        },
+        {
+          "text": "Where did it go?",
+          "still": "cor-2.4-garden",
+          "cast": [
+            "aurie"
+          ],
+          "gesture": {
+            "kind": "find",
+            "prompt": "The cat went behind the tree. Find it.",
+            "spot": {
+              "x": 0.22,
+              "y": 0.78,
+              "r": 0.09
+            },
+            "done": "At her feet. It never went round the tree."
+          }
+        },
+        {
+          "text": "It lands on the path beside her.",
+          "sfx": "cat-land",
+          "still": "cor-2.4-cat",
+          "cast": [
+            "aurie",
+            "cat"
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Good afternoon. We've met. Somewhere with a great many books.",
+          "still": "cor-2.4-cat-close",
+          "cast": [
+            "cat"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "The cat just talked. I am not going to fall over."
+        },
+        {
+          "who": "cat",
+          "text": "You followed me round a garden for a fortnight. I noticed.",
+          "if": [
+            "CAT_CHASED"
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "You keep a raven. I have decided not to mind.",
+          "if": [
+            "sandman:MATTHEW_RAVEN"
+          ]
+        },
+        {
+          "who": "cat",
+          "text": "Sensible of you to bring protection.",
+          "if": [
+            "STONE_POCKET"
+          ]
+        }
+      ],
+      "conversation": {
+        "character": "cat",
+        "maxTurns": 5,
+        "canon": [
+          "The cat is not the other cat. It is itself, here and at home.",
+          "Cats do not need names; people need names because they do not know who they are.",
+          "The cat comes and goes as it pleases, in this place and others; it walked between dreams to the library.",
+          "The other mother wants something to love that is not her, and something to eat, the cat thinks; it will not say which first.",
+          "It thinks Aurie should not have come, and that she will come anyway."
+        ],
+        "opening": "Well? Say something, or I shall wash.",
+        "exits": {
+          "2.4.A": "Aurie apologises, or speaks to the cat politely and asks its advice.",
+          "2.4.B": "Aurie insists that cats do not talk."
+        },
+        "possibilities": [
+          "If she asks its name: cats don't have names. People do, because they do not know who they are.",
+          "If she asks about the other mother: she wants something to love. And something to eat. Possibly the same thing.",
+          "If she is rude: it yawns, a pink astonishing yawn, and looks elsewhere."
+        ],
+        "suggestions": [
+          "What is your name?",
+          "Are you the other cat?",
+          "What does she want with me?"
+        ],
+        "consequences": {
+          "ASKED_ADVICE": {
+            "when": "Aurie asks the cat for its advice, plainly and politely.",
+            "trust": 1,
+            "ripple": "The cat's tail curls, very slightly, like a question answered."
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "2.4.A",
+          "text": "I'm sorry. Will you tell me what to do here?",
+          "effects": {
+            "vars": {
+              "cat": 1
+            },
+            "flags": {
+              "CAT_ADVICE": true
+            }
+          },
+          "remembered": "The cat will remember that.",
+          "aftermath": [
+            {
+              "who": "cat",
+              "text": "Don't eat anything you didn't bring.",
+              "unless": [
+                "ATE"
+              ]
+            },
+            {
+              "who": "cat",
+              "text": "Too late for that, I see. Don't eat anything else.",
+              "if": [
+                "ATE"
+              ]
+            },
+            {
+              "who": "cat",
+              "text": "And mind that lit door downstairs. The theatre."
+            },
+            {
+              "text": "It walks off, tail up like a question mark."
+            }
+          ],
+          "next": "2.5"
+        },
+        {
+          "id": "2.4.B",
+          "text": "Cats don't talk.",
+          "aftermath": [
+            {
+              "who": "cat",
+              "text": "Quite right. You did not hear me say that."
+            },
+            {
+              "text": "It walks off, and does not look back."
+            }
+          ],
+          "next": "2.5"
+        }
+      ]
+    },
+    "2.5": {
+      "id": "2.5",
+      "title": "The theatre",
+      "pov": "3P",
+      "fx": "flicker",
+      "music": "theatre",
+      "ambience": "theatre-house",
+      "source": "story map 2.5 (chapter 4)",
+      "recap": "In the theatre below, an audience of dogs watched two young women step out of the old actresses' bodies.",
+      "summary": "Aurie is in the other flat below, which is a small old theatre full of velvet and dust. An old Scottie usher with a torch in its mouth showed her to a seat. The audience is all dogs. On the stage the other Miss Spink and the other Miss Forcible have unbuttoned their round old bodies like coats and stepped out as two thin young women with button eyes; the old bodies hang open behind them, still smiling. A little dog in the next seat whispers to her. The show is about to want a volunteer.",
+      "beats": [
+        {
+          "text": "The door ringed with bulbs, downstairs, is the only thing in the house that has changed."
+        },
+        {
+          "who": "dream",
+          "text": "That lit door downstairs. I want to see what's behind it."
+        },
+        {
+          "who": "dream",
+          "text": "The cat said mind it. That's why I'm going.",
+          "if": [
+            "CAT_ADVICE"
+          ]
+        },
+        {
+          "text": "She goes down. The door opens on dust and velvet.",
+          "still": "cor-2.5-foyer",
+          "cast": [
+            "aurie",
+            "dogs"
+          ]
+        },
+        {
+          "text": "An old Scottie usher with a torch in its mouth wants her ticket.",
+          "sfx": "torch-click"
+        },
+        {
+          "text": "She has none. It lets her in anyway, grudgingly."
+        },
+        {
+          "text": "The audience is all dogs.",
+          "still": "cor-2.5-house",
+          "cast": [
+            "aurie",
+            "dogs",
+            "little-dog"
+          ]
+        },
+        {
+          "text": "On the stage, Miss Spink, or something like her, rides a unicycle.",
+          "still": "cor-2.5-stage",
+          "cast": [
+            "spink",
+            "forcible"
+          ],
+          "sfx": "unicycle"
+        },
+        {
+          "text": "Miss Forcible, or something like her, scatters petals."
+        },
+        {
+          "text": "They unbutton their round old bodies, like coats.",
+          "clip": "cor-2.5-coats-v",
+          "cast": [
+            "spink",
+            "forcible",
+            "young-spink",
+            "young-forcible"
+          ]
+        },
+        {
+          "text": "Two young women step out, thin and pale, with button eyes."
+        },
+        {
+          "text": "The old faces hang open behind them, still smiling."
+        },
+        {
+          "who": "young-forcible",
+          "text": "Is this a dagger I see before me?",
+          "still": "cor-2.5-dagger",
+          "cast": [
+            "young-forcible",
+            "young-spink"
+          ]
+        },
+        {
+          "text": "Yes, bark the dogs.",
+          "sfx": "dogs-applause"
+        },
+        {
+          "who": "young-spink",
+          "text": "And now, ladies and dogs, a volunteer!"
+        }
+      ],
+      "imagine": {
+        "where": "other",
+        "prompt": "The show is on, and every dog is watching. What do you do?",
+        "place": "A small old theatre in the other flat below: red velvet seats in rows, every seat filled with an old Scottish terrier or a Highland terrier, a high wooden stage lit by footlights and flashing coloured bulbs, a painted backdrop of a moonlit garden. On the stage two thin pale young women with black button eyes, one in green tights and high brown boots, one in a white dress with flowers in long yellow hair, holding a stage dagger; behind them, hanging open like empty coats, the round bodies of two old women, still smiling. A little dog in the seat beside Aurie.",
+        "cast": [
+          "young-spink",
+          "young-forcible",
+          "little-dog"
+        ],
+        "offers": [
+          "*I whisper to the little dog beside me.*",
+          "*I clap, louder than any of the dogs.*",
+          "Whose bodies are those, hanging up there?"
+        ],
+        "things": [
+          {
+            "id": "stage",
+            "label": "the stage",
+            "line": "*I climb up onto the stage.*",
+            "x": 0.5,
+            "y": 0.45,
+            "r": 0.12
+          },
+          {
+            "id": "shells",
+            "label": "the old bodies",
+            "line": "*I go and touch the empty old bodies hanging behind them.*",
+            "x": 0.7,
+            "y": 0.4,
+            "r": 0.08
+          },
+          {
+            "id": "dog",
+            "label": "the little dog",
+            "line": "*I offer the little dog my hand to sniff.*",
+            "x": 0.2,
+            "y": 0.8,
+            "r": 0.08
+          },
+          {
+            "id": "usher",
+            "label": "the usher",
+            "line": "*I ask the usher for its torch.*",
+            "x": 0.1,
+            "y": 0.62,
+            "r": 0.07
+          }
+        ],
+        "senses": [
+          "dust and old velvet",
+          "the warm doggy smell of the audience",
+          "the hiss of the footlights",
+          "the panting of many dogs",
+          "petals underfoot",
+          "the flash of blue and red bulbs"
+        ],
+        "maxBeats": 3,
+        "back": [
+          {
+            "who": "little-dog",
+            "text": "That's you, that is."
+          }
+        ],
+        "moves": {
+          "APPLAUDED": {
+            "when": "Aurie joins in, enjoys the show, or plays along with the performers.",
+            "effects": {
+              "vars": {
+                "fog": 1
+              }
+            },
+            "ripple": "It is the best show she has ever seen. That is what worries her."
+          },
+          "FACED": {
+            "when": "Aurie, though frightened, goes close to the empty bodies or confronts the performers.",
+            "effects": {
+              "traits": {
+                "courage": 1
+              }
+            },
+            "ripple": "Her knees knocked. She went anyway."
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "2.5.A",
+          "text": "*I go up on stage.*",
+          "effects": {
+            "traits": {
+              "courage": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "The little dog in the next seat watches her go."
+            },
+            {
+              "text": "A balloon on her head.",
+              "still": "cor-2.5-balloon",
+              "cast": [
+                "aurie",
+                "young-forcible",
+                "young-spink"
+              ]
+            },
+            {
+              "text": "The young Miss Forcible is blindfolded and spun round, three times."
+            },
+            {
+              "text": "Aurie holds her breath and squeezes her fists.",
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Hold still.",
+                "ms": 5000,
+                "whispers": [
+                  "She always misses.",
+                  "Duck. Everybody ducks.",
+                  "Just one small step to the left."
+                ]
+              }
+            },
+            {
+              "text": "The knife twangs into the board above her head.",
+              "clip": "cor-2.5-knife-v",
+              "cast": [
+                "aurie",
+                "young-forcible"
+              ],
+              "sfx": "knife-thud-board",
+              "haptic": "jolt"
+            },
+            {
+              "text": "The dogs go wild.",
+              "sfx": "dogs-applause"
+            },
+            {
+              "text": "Her prize is a box of chocolates.",
+              "sfx": "chocolate-box"
+            }
+          ],
+          "next": "2.51"
+        },
+        {
+          "id": "2.5.B",
+          "text": "*I stay in my seat.*",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "The little dog in the next seat goes up instead."
+            },
+            {
+              "text": "It comes back with chocolates, and does not share."
+            }
+          ],
+          "next": "2.6"
+        }
+      ]
+    },
+    "2.51": {
+      "id": "2.51",
+      "title": "The little dog",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "theatre",
+      "ambience": "theatre-house",
+      "source": "story map 2.5, decision 2 (chapter 4)",
+      "recap": "She came down from the stage with a box of chocolates and a little dog at her elbow.",
+      "beats": [
+        {
+          "text": "Back in her seat, the little dog leans over.",
+          "still": "cor-2.51-dog",
+          "cast": [
+            "aurie",
+            "little-dog"
+          ]
+        },
+        {
+          "who": "little-dog",
+          "text": "Got any chocolates? Not the toffee ones. They stick."
+        }
+      ],
+      "choices": [
+        {
+          "id": "2.51.A",
+          "text": "*I give the chocolates to the little dog.*",
+          "effects": {
+            "flags": {
+              "DOG_FRIEND": true
+            }
+          },
+          "remembered": "The little dog will remember that.",
+          "aftermath": [
+            {
+              "who": "little-dog",
+              "text": "Ta. The show goes on for ever and always, you know."
+            },
+            {
+              "text": "It does not say whether that is good."
+            }
+          ],
+          "next": "2.6"
+        },
+        {
+          "id": "2.51.B",
+          "text": "*I eat them.*",
+          "effects": {
+            "vars": {
+              "fog": 1
+            },
+            "flags": {
+              "ATE": true
+            }
+          },
+          "aftermath": [
+            {
+              "who": "dream",
+              "text": "Don't eat anything you didn't bring, the cat said. Too late.",
+              "if": [
+                "CAT_ADVICE"
+              ]
+            },
+            {
+              "who": "dream",
+              "text": "I shouldn't. I do.",
+              "unless": [
+                "CAT_ADVICE"
+              ]
+            },
+            {
+              "text": "They taste of everything she ever wanted."
+            },
+            {
+              "text": "The little dog watches every one go."
+            }
+          ],
+          "next": "2.6"
+        }
+      ]
+    },
+    "2.6": {
+      "id": "2.6",
+      "title": "Buttons",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "buttons",
+      "ambience": "other-kitchen",
+      "source": "story map 2.6 (chapter 4)",
+      "recap": "Back in the kitchen, the other mother laid out a needle, black thread and two buttons, so that Aurie could stay for ever.",
+      "summary": "Aurie is back in the other kitchen. On a china plate the other mother has laid out a reel of black cotton, a long silver needle and two large black buttons. She says it is one little thing, and then Aurie can stay for ever; the other father says it won't hurt. The other mother's hair drifts like weed under the sea. Her long hand is on Aurie's shoulder.",
+      "beats": [
+        {
+          "text": "The curtain comes down. The usher's torch points her to the door.",
+          "sfx": "torch-click",
+          "still": "cor-2.6-exit",
+          "cast": [
+            "aurie",
+            "dogs"
+          ]
+        },
+        {
+          "who": "other-mother",
+          "text": "Supper, darling!"
+        },
+        {
+          "text": "Back upstairs, the other mother is waiting in the kitchen.",
+          "still": "cor-2.6-kitchen",
+          "cast": [
+            "aurie",
+            "other-mother",
+            "other-father"
+          ]
+        },
+        {
+          "text": "On a china plate: black cotton, a long silver needle, two black buttons.",
+          "clip": "cor-2.6-plate-v",
+          "cast": [],
+          "sfx": "buttons-on-china"
+        },
+        {
+          "who": "other-mother",
+          "text": "They're for your eyes, darling."
+        },
+        {
+          "who": "other-mother",
+          "text": "One little thing, and you can stay for ever."
+        },
+        {
+          "who": "other-father",
+          "text": "It won't hurt.",
+          "sfx": "needle-ting"
+        },
+        {
+          "who": "dream",
+          "text": "People always say that when it will."
+        },
+        {
+          "text": "The other mother's hair drifts round her head like weed under the sea.",
+          "still": "cor-2.6-hair",
+          "cast": [
+            "other-mother"
+          ]
+        },
+        {
+          "text": "A long hand settles on Aurie's shoulder.",
+          "haptic": "shiver"
+        }
+      ],
+      "conversation": {
+        "character": "other-mother",
+        "maxTurns": 4,
+        "canon": [
+          "On the china plate: black cotton, a long silver needle, two black buttons. If Aurie lets them be sewn on, she can stay for ever.",
+          "The other mother says it is a little thing and will not hurt; she never says what it would cost.",
+          "She will not keep Aurie by force tonight; tonight she wants to be asked, and she can wait.",
+          "Aurie's real mother and father are not mentioned; the other mother changes the subject."
+        ],
+        "opening": "We only want you to be happy, darling. Stay. Be ours.",
+        "exits": {
+          "2.6.A": "Aurie refuses and says she is going home.",
+          "2.6.B": "Aurie says she will think about it.",
+          "2.6.C": "Aurie agrees to the buttons."
+        },
+        "possibilities": [
+          "If she asks why buttons: so she can see properly, as they do.",
+          "If she asks to go home: of course, darling; the door is always open, and so is the plate.",
+          "If she is rude: the smile stays, and the long fingers tighten, once."
+        ],
+        "suggestions": [
+          "Why buttons?",
+          "What happens to my real eyes?",
+          "What if I say no?"
+        ],
+        "consequences": {
+          "SAW_TEETH": {
+            "when": "Aurie makes the other mother lose her temper, even for a moment.",
+            "fear": 1,
+            "ripple": "For one moment there are far too many teeth in that smile."
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "2.6.A",
+          "text": "No. I'm going home.",
+          "aftermath": [
+            {
+              "text": "Her fingers close on the stone in her pocket.",
+              "if": [
+                "STONE_POCKET"
+              ]
+            },
+            {
+              "text": "The hand lifts off her shoulder like a frightened spider.",
+              "if": [
+                "STONE_POCKET"
+              ],
+              "sfx": "hand-scuttle"
+            },
+            {
+              "text": "She has to twist out from under the hand.",
+              "unless": [
+                "STONE_POCKET"
+              ]
+            },
+            {
+              "text": "A long nail leaves a scratch on her shoulder that stings.",
+              "unless": [
+                "STONE_POCKET"
+              ]
+            },
+            {
+              "text": "Her other parents follow her down the hall, hand in hand."
+            },
+            {
+              "who": "other-mother",
+              "text": "Come back soon, darling."
+            },
+            {
+              "text": "Into the cold passage. She shuts her eyes.",
+              "clip": "cor-2.6-passage-v",
+              "cast": [
+                "aurie"
+              ],
+              "ambience": "passage",
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Keep your eyes shut, and walk.",
+                "ms": 5000,
+                "whispers": [
+                  "Turn round, darling.",
+                  "Just one look back.",
+                  "Stay."
+                ]
+              }
+            },
+            {
+              "text": "Something very old and very slow is behind her.",
+              "sfx": "heartbeat",
+              "haptic": "heartbeat"
+            }
+          ],
+          "next": "2.62"
+        },
+        {
+          "id": "2.6.B",
+          "text": "I'll think about it.",
+          "effects": {
+            "vars": {
+              "fog": 1
+            },
+            "flags": {
+              "BUTTONS_OPEN": true
+            }
+          },
+          "remembered": "The other mother will remember that.",
+          "aftermath": [
+            {
+              "who": "other-mother",
+              "text": "Think as long as you like. We'll keep the plate warm."
+            },
+            {
+              "text": "The hand on her shoulder lets go."
+            },
+            {
+              "text": "She walks to the drawing room. Nobody stops her."
+            },
+            {
+              "text": "Into the cold passage. She shuts her eyes.",
+              "clip": "cor-2.6-passage-v",
+              "cast": [
+                "aurie"
+              ],
+              "ambience": "passage",
+              "gesture": {
+                "kind": "hold",
+                "prompt": "Keep your eyes shut, and walk.",
+                "ms": 5000,
+                "whispers": [
+                  "Turn round, darling.",
+                  "Just one look back.",
+                  "Stay."
+                ]
+              }
+            },
+            {
+              "text": "Something very old and very slow is behind her.",
+              "sfx": "heartbeat",
+              "haptic": "heartbeat"
+            }
+          ],
+          "next": "2.62"
+        },
+        {
+          "id": "2.6.C",
+          "text": "*I say yes.*",
+          "next": "2.69"
+        }
+      ]
+    },
+    "2.69": {
+      "id": "2.69",
+      "title": "Dead end · For ever",
+      "type": "end",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "death",
+      "ambience": "other-kitchen",
+      "retryFrom": "2.6",
+      "source": "plan-coraline.md 3e; story map Ending C",
+      "beats": [
+        {
+          "text": "She says yes.",
+          "still": "cor-2.6-kitchen",
+          "cast": [
+            "aurie",
+            "other-mother"
+          ]
+        },
+        {
+          "text": "The needle is very fine. The thread is very black.",
+          "clip": "cor-2.69-needle-v",
+          "cast": []
+        },
+        {
+          "text": "Her elder sister is waiting: Death, pale, in black, a silver ankh at her throat.",
+          "clip": "nw-shared-death-v",
+          "cast": [
+            "death"
+          ]
+        },
+        {
+          "text": "Death meets everyone at the end. Dream and Death are sister and sister."
+        },
+        {
+          "text": "You don't die in a dream, little sister. You wake, a little way back.",
+          "unless": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "who": "death"
+        },
+        {
+          "text": "You did this properly once. This isn't that.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ],
+          "who": "death"
+        },
+        {
+          "text": "You are not finished. Go back.",
+          "who": "death"
+        },
+        {
+          "text": "The story goes back to the china plate.",
+          "still": "cor-2.6-hair",
+          "cast": [
+            "other-mother"
+          ]
+        }
+      ]
+    },
+    "2.62": {
+      "id": "2.62",
+      "title": "Cutaway · Meanwhile, the china plate",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "meanwhile",
+      "ambience": "other-kitchen",
+      "source": "plan-coraline.md, section 5 (not in the novel)",
+      "beats": [
+        {
+          "card": "Meanwhile"
+        },
+        {
+          "text": "The other mother clears the china plate.",
+          "still": "cor-2.62-plate",
+          "cast": [
+            "other-mother",
+            "rats"
+          ]
+        },
+        {
+          "text": "The buttons go back in their tin. One. Two.",
+          "sfx": "buttons-on-china"
+        },
+        {
+          "text": "The rats from her dream come up from under the table.",
+          "sfx": "rats-pour",
+          "still": "cor-2.62-rats",
+          "cast": [
+            "rats",
+            "other-mother"
+          ]
+        },
+        {
+          "who": "rats",
+          "text": "Will she come back?"
+        },
+        {
+          "mark": true,
+          "text": "Something she did here is still being talked about."
+        },
+        {
+          "who": "other-mother",
+          "text": "She said she'd think about it. That is nearly yes.",
+          "if": [
+            "BUTTONS_OPEN"
+          ]
+        },
+        {
+          "who": "rats",
+          "text": "She thanked the old man's mice. Nobody thanks rats.",
+          "if": [
+            "THANKED_MICE"
+          ]
+        },
+        {
+          "who": "other-mother",
+          "text": "She said no. They always say no, the first time.",
+          "unless": [
+            "BUTTONS_OPEN"
+          ]
+        },
+        {
+          "who": "other-mother",
+          "text": "She will. They always want to be asked twice.",
+          "still": "cor-2.62-mother",
+          "cast": [
+            "other-mother"
+          ]
+        }
       ],
       "next": "2.99"
     },
     "2.99": {
       "id": "2.99",
-      "title": "Pilot · credits",
+      "title": "End of Part One",
       "type": "end",
       "pov": "3P",
-      "music": "meanwhile",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "old-house-day",
+      "source": "plan-coraline.md; Part Two is not written yet",
       "beats": [
-        { "card": "End of the pilot" }
+        {
+          "text": "She reaches the drawing room and shuts the door behind her.",
+          "still": "cor-2.99-door",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "The black key is cold in her hand. She locks it."
+        },
+        {
+          "text": "She opens her eyes in the armchair in her own flat, the real one.",
+          "clip": "cor-2.99-armchair-v",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "armchair-settle"
+        },
+        {
+          "who": "dream",
+          "text": "My own flat. It has never looked so plain, or so good."
+        },
+        {
+          "text": "She does not open it again to see if the bricks are back.",
+          "still": "cor-2.99-bricks",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The flat is very quiet. Nobody has come home."
+        },
+        {
+          "text": "Somewhere, a little dog is eating her chocolates, slowly.",
+          "if": [
+            "DOG_FRIEND"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "Come back soon, she said. As if I would.",
+          "unless": [
+            "BUTTONS_OPEN"
+          ]
+        },
+        {
+          "text": "The dream has not let her go. Not yet."
+        },
+        {
+          "text": "On the windowsill, the black cat washes one paw, and watches the door.",
+          "still": "cor-2.99-cat",
+          "cast": [
+            "cat"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "We'll keep the plate warm, she said. I said I'd think about it.",
+          "if": [
+            "BUTTONS_OPEN"
+          ]
+        },
+        {
+          "card": "Part Two is still being written"
+        }
       ]
     }
   }

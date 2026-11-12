@@ -139,6 +139,27 @@ for (const [id, n] of NW_CAST) {
   jobs.push({ id: `${id}-sheet`, group: "nw-sheets", dir: join(C(id), "candidates"), approved: join(C(id), "sheet.png"), prompt: () => assemble(block(`### ${n}`, id === "nw-props" ? "**Prop sheet" : id === "arch-family" ? "**Group sheet" : "**Reference sheet")), refs });
 }
 
+// Coraline cast (character-prompts.md section 3a-C, C03 on): its own group, cr-sheets. A copy waits for the sheet of
+// the person it copies (the young Spink and Forcible, the other Mr Bobo), and the real parents are drawn from the
+// approved other parents, who were copied from them.
+const CR = (id) => [join(C(id), "sheet.png"), join(C(id), "sheet.jpg")].find((f) => existsSync(f)) ?? join(C(id), "sheet.png");
+const CR_CAST = [
+  ["aurie-coraline", "C03", "**Reference sheet", () => AURIE_NOW],
+  ["mother", "C04", "**Reference sheet", () => [CR("other-mother")]],
+  ["father", "C05", "**Reference sheet", () => [CR("other-father")]],
+  ["cat", "C06", "**Reference sheet", () => []],
+  ["spink", "C07", "**Reference sheet", () => []],
+  ["forcible", "C08", "**Reference sheet", () => []],
+  ["other-spink-forcible", "C09", "**Group sheet", () => [CR("spink"), CR("forcible")]],
+  ["bobo", "C10", "**Reference sheet", () => []],
+  ["other-bobo", "C11", "**Reference sheet", () => [CR("bobo")]],
+  ["dogs", "C12", "**Reference sheet", () => []],
+  ["rats", "C13", "**Group sheet", () => []],
+];
+for (const [id, n, label, refs] of CR_CAST) {
+  jobs.push({ id: `${id}-sheet`, group: "cr-sheets", dir: join(C(id), "candidates"), approved: join(C(id), "sheet.png"), prompt: () => assemble(block(`### ${n}`, label)), get refs() { return refs(); } });
+}
+
 // Neverwhere places (owner's rules 15 and 16): one empty reference plate per environment, built from the cast record's
 // locked look and size anchors, so every still and clip set there shows the same place at the same scale.
 const NW_CAST_FILE = join(ROOT, "production", "neverwhere-cast.json");

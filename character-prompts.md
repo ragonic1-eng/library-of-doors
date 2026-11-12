@@ -987,6 +987,121 @@ SURREAL DETAIL: one cardigan button is the same black button as his eyes.
 [Style Bible]
 ```
 
+
+### Part One cast still to approve (drawn 2026-11-12, owner: "build coraline")
+
+### C03 Aurie in Coraline (tier A; real person)
+
+**Reference sheet** (attach Charmaine's face crops and straight-on photographs first; likeness gate 0.45):
+```
+[Reference sheet frame]
+Use the attached photographs as the exact face of this woman. She must be instantly recognisable to her family: keep her bone structure, the shape and set of her eyes, her brows, nose, lips, chin and the proportions between them exactly as they are: a full, round, soft face, wider than it is long, full cheeks and a soft rounded jaw; straight thick dark brows set fairly low; almond eyes with subtle single eyelids and slightly downturned outer corners; a broad nose with a soft rounded tip; a small mouth with a fuller lower lip. Keep every feature exactly hers; the owner's one refinement: her face a little slimmer than in the photographs (cheeks a touch less full, a softly defined jaw) and her legs slightly long, so she stays instantly recognisable and looks her best. Make her lovely the way a portrait photographer would, with light and calm.
+She is Aurie, a grown woman in her thirties, newly moved into an old house in the English countryside, bored, curious and brave: her own natural skin tone with real texture, her own dark eyes, her own long straight dark brown-black hair worn loose and a little untidy, a few damp strands across her face. BODY: a curvy, full-figured woman of average height; keep her real shape and proportions.
+CLOTHING (her look for the real house, from the novel): a knee-length blue hooded raincoat, worn open, beaded with rain; a red wool scarf wound loosely twice round her neck; under the coat a soft cream jumper and dark jeans tucked into bright yellow wellington boots.
+POSE: standing easy, hands deep in the coat pockets, head tilted as if listening to something behind a wall. EXPRESSION: curious, stubborn, a little afraid and going on anyway.
+SURREAL DETAIL: her shadow on the backdrop is a thin giant woman, far longer than she is.
+[Style Bible]
+```
+
+### C04 Her mother, Mrs Jones (tier B)
+
+**Reference sheet** (attach the approved sheet of the other mother: the same face, as it really is):
+```
+[Reference sheet frame]
+The heroine's real mother, a Chinese woman of about sixty-two, about 1.60 m, a little soft round the middle. An original, unknown person who resembles no real actor, celebrity or public figure. She is the real woman the attached other mother was copied from: the SAME narrow oval face, fine cheekbones and black hair, but twenty years older and ordinary and warm: real dark brown eyes with smile lines, warm natural skin with real texture, no buttons, no red nails, a normal height. Hair: short, practical, black going grey at the temples, cut so she need not think about it; reading glasses pushed up on her head. Clothing: a long oatmeal cardigan over a pale blue work shirt, grey trousers, comfortable flat shoes; a ring of car keys in one hand and a handbag strap slipping off one shoulder, always about to be forgotten. Posture: half turned away, mid-errand. Expression: fond, busy, distracted, half listening.
+SURREAL DETAIL: a fine glitter of snow, the kind in a snow globe, clings to her shoulders and does not melt.
+[Style Bible]
+```
+
+### C05 Her father, Mr Jones (tier B)
+
+**Reference sheet** (attach the approved sheet of the other father: the same face, as it really is):
+```
+[Reference sheet frame]
+The heroine's real father, a Chinese man of about sixty-four, about 1.72 m, soft-bellied. An original, unknown person who resembles no real actor, celebrity or public figure. He is the real man the attached other father was copied from: the SAME round mild face, but older and alive: kind grey-brown eyes behind round wire glasses, laughter lines, a balding head with the remaining hair short and grey, natural skin with real texture, no buttons. Clothing: a soft navy jumper with the sleeves pushed up to the elbows over a checked shirt, corduroy trousers, house slippers; a striped cook's apron tied over it all and a wooden spoon in one hand. Posture: turning from a stove with a recipe nobody asked for. Expression: gentle, absent-minded, pleased with himself.
+SURREAL DETAIL: in the raking light, faint pale marks on his forearms, like old healed stings, thirty-nine of them.
+[Style Bible]
+```
+
+### C06 The black cat (tier A: talks)
+
+**Reference sheet** (an animal: the three views show the same cat):
+```
+[Reference sheet frame]
+This sheet shows an animal, not a person: three views of the same cat, side by side: LEFT its head straight on; CENTRE sitting, three-quarter view; RIGHT walking in profile with its tail up. A large, haughty, real domestic black cat, a little battered and lean, a tom: short dense black coat with a faint blue-black sheen and one small notch out of the left ear, long white whiskers that turn gold where the light catches them, large green eyes, an astonishingly pink mouth and tongue when it yawns. Its tail held high and curling at the tip like a question mark. A real animal photographed in a studio, true cat proportions, never a cartoon. Expression: superior, amused, unimpressed by everyone.
+SURREAL DETAIL: on the backdrop behind it, its shadow sits a moment later than it does, as if it arrived late.
+[Style Bible]
+```
+
+### C07 Miss Spink, April (tier B)
+
+**Reference sheet:**
+```
+[Reference sheet frame]
+Miss April Spink, a retired actress of about seventy-eight, British Chinese, small (about 1.50 m) and round, bundled in so many pullovers and cardigans in pastel wools that she looks like a large fluffy egg. An original, unknown person who resembles no real actor, celebrity or public figure. Face: a soft round face, pink-cheeked, deeply lined, a theatrical little smile; thick round glasses that make her eyes look enormous. Hair: white, set in soft old-fashioned curls. Hands: two tartan dog leads wound round one hand; a teacup in the other. Posture: peering forward, short-sighted. Expression: delighted, gossipy, a little grand.
+SURREAL DETAIL: reflected in her thick lenses, instead of the room, a tiny lit stage with a red velvet curtain.
+[Style Bible]
+```
+
+### C08 Miss Forcible, Miriam (tier B)
+
+**Reference sheet:**
+```
+[Reference sheet frame]
+Miss Miriam Forcible, a retired character actress of about seventy-five, British Korean, round and solid, about 1.58 m. An original, unknown person who resembles no real actor, celebrity or public figure. Face: a broad, firm, square face with strong brows, a practical mouth that is about to scoff, reading glasses on a chain. Hair: iron-grey, short and brisk. Clothing: a plum woollen dress to the calf, a flowered cook's apron over it, thick stockings, sensible lace-up shoes; knitting needles and a long piece of knitting in her hands. Posture: planted, like someone who has played Lady Bracknell. Expression: firm, kind, unimpressed.
+SURREAL DETAIL: the knitting on her needles never ends; it runs off the sheet and out of frame.
+[Style Bible]
+```
+
+### C09 The other Miss Spink and the other Miss Forcible, young (tier C: the theatre)
+
+**Group sheet** (attach the approved sheets of Miss Spink and Miss Forcible: the same two women, fifty years younger):
+```
+Character reference sheet on a seamless matte charcoal studio backdrop: two young women side by side, each shown full length and in a head-and-shoulders inset above. Same soft octabox key light at 45 degrees upper left. Nothing else in frame.
+The other Miss Spink and the other Miss Forcible, the copies in the other house: the two women of the attached sheets as they were at about twenty-four, thin, pale and quite pretty, the same bone structure and faces, unmistakably those two old women made young. Where their eyes should be, large glossy black four-hole buttons are sewn on with black thread. LEFT, the young Miss Spink, British Chinese: short dark curls, a green fitted top, green tights and high brown boots to the thigh, one hand on her hip like a principal boy in a pantomime. RIGHT, the young Miss Forcible, British Korean: a long white summer dress, long hair dyed straw-yellow with small white flowers woven into it, a dagger held loosely at her side as a stage prop. Both are real living women photographed in a studio, never dolls or puppets. Expression: bright, theatrical, a little hungry.
+SURREAL DETAIL: behind them on the backdrop hang the round old bodies they stepped out of, empty and open like shells, and the empty old faces are still smiling.
+[Style Bible]
+```
+
+### C10 Mr Bobo, the crazy old man upstairs (tier B)
+
+**Reference sheet:**
+```
+[Reference sheet frame]
+Mr Bobo, a very old man of about eighty-five, from a fine old Eastern European circus family, about 1.70 m, thin and bent but once strong. An original, unknown person who resembles no real actor, celebrity or public figure. Face: long and weathered, deep-set twinkling eyes, a magnificent drooping white moustache waxed at the tips, a bald freckled head with a wisp of white hair. Clothing: a faded red velvet waistcoat with brass buttons over a collarless shirt, an old brown tweed jacket worn thin at the elbows, baggy trousers, carpet slippers; a pint bottle of milk in one hand. Posture: stooped on a step, mid-sentence. Expression: eager, conspiratorial, cheerfully getting her name wrong.
+SURREAL DETAIL: from his waistcoat pocket peeps a silver tuba the size of a thimble.
+[Style Bible]
+```
+
+### C11 The other Mr Bobo (tier C)
+
+**Reference sheet** (attach the approved sheet of Mr Bobo: the same man):
+```
+[Reference sheet frame]
+The other Mr Bobo, the copy in the other house: the same old man as the attached sheet, the same face and moustache, but where his eyes should be, large glossy black four-hole buttons are sewn on with black thread. A real living man photographed in a studio, never a doll or puppet. Clothing: a long dark grey raincoat buttoned to the chin and a tall black hat with a moth hole in the brim; lumps shift under the coat as if small animals live in it. Posture: standing very still, too still. Expression: a fixed smile, the hunger plain underneath.
+SURREAL DETAIL: through the moth hole in the hat's brim, two small red eyes look out.
+[Style Bible]
+```
+
+### C12 The Scottie usher and the theatre dogs (tier C)
+
+**Reference sheet** (animals):
+```
+[Reference sheet frame]
+This sheet shows animals, not people: LEFT the head of the usher straight on; CENTRE the usher sitting, three-quarter view; RIGHT three other old Scottish terriers sitting in a row. The usher: a large real black Scottish terrier with a grizzled grey muzzle and bushy grey eyebrows, wiry coat, a small electric torch held in its mouth. The others: real ageing Highland terriers, two black, one wheaten, one with a tartan collar. Real animals photographed in a studio, true dog proportions, never cartoons. Expression: gruff, dignified, a little greedy.
+SURREAL DETAIL: each dog's eyes reflect two tiny button-shaped lights.
+[Style Bible]
+```
+
+### C13 The rats (tier C)
+
+**Group sheet** (animals):
+```
+Animal reference sheet on a seamless matte charcoal studio backdrop: LEFT one rat close up, head straight on; CENTRE one rat sitting up in profile, holding something in its forepaws; RIGHT a dozen rats standing on one another's shoulders in a small pyramid. Real black rats photographed in a studio, true proportions, never cartoons: short soot-black fur, small bright red eyes, pink paws like tiny hands, long pink hairless tails. The largest and blackest rat at the top of the pyramid wears an unpleasant sort of smile. Soft octabox key light at 45 degrees upper left. Nothing else in frame.
+SURREAL DETAIL: on the backdrop, the shadow of the rat pyramid is the shadow of one tall thin woman.
+[Style Bible]
+```
+
 ---
 
 ## 3b. Expression and pose sheets (movement library)
