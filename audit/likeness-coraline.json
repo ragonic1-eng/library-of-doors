@@ -387,7 +387,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-L.1-threshold-v.mp4",
-   "stamp": "2771277:1794509223",
+   "stamp": "942625:1794509773",
    "back": true,
    "identity": [
     "aurie"
@@ -404,7 +404,7 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-L.1-threshold-v.mp4",
-   "stamp": "2771277:1794509223",
+   "stamp": "942625:1794509773",
    "back": null,
    "identity": [
     "aurie"
@@ -422,7 +422,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-L.1-arrival-v.mp4",
-   "stamp": "2640913:1794509221",
+   "stamp": "839465:1794509772",
    "back": true,
    "identity": [
     "aurie"
@@ -430,8 +430,8 @@
    "where": [
     "L.1"
    ],
-   "score": 0.03,
-   "worst": -0.003,
+   "score": 0.06,
+   "worst": 0.059,
    "verdict": "seen from behind"
   },
   {
@@ -439,7 +439,7 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-L.1-arrival-v.mp4",
-   "stamp": "2640913:1794509221",
+   "stamp": "839465:1794509772",
    "back": null,
    "identity": [
     "aurie"
@@ -448,8 +448,8 @@
     "L.1"
    ],
    "unlisted": true,
-   "score": -0.013,
-   "worst": -0.084,
+   "score": 0.029,
+   "worst": 0.016,
    "verdict": "not in it"
   },
   {
@@ -797,7 +797,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-1.2-bricks-v.mp4",
-   "stamp": "2884088:1794509300",
+   "stamp": "913461:1794509765",
    "back": true,
    "identity": [
     "aurie"
@@ -805,8 +805,8 @@
    "where": [
     "1.2"
    ],
-   "score": 0.119,
-   "worst": 0.057,
+   "score": 0.114,
+   "worst": 0.071,
    "verdict": "seen from behind"
   },
   {
@@ -814,7 +814,7 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-1.2-bricks-v.mp4",
-   "stamp": "2884088:1794509300",
+   "stamp": "913461:1794509765",
    "back": null,
    "identity": [
     "aurie"
@@ -823,8 +823,8 @@
     "1.2"
    ],
    "unlisted": true,
-   "score": 0.004,
-   "worst": -0.11,
+   "score": 0.002,
+   "worst": -0.063,
    "verdict": "not in it"
   },
   {
@@ -1348,7 +1348,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-1.5-stone-v.mp4",
-   "stamp": "7473180:1794509491",
+   "stamp": "640588:1794509766",
    "back": false,
    "identity": [
     "aurie"
@@ -1356,8 +1356,8 @@
    "where": [
     "1.5"
    ],
-   "score": 0.638,
-   "worst": 0.626,
+   "score": 0.561,
+   "worst": 0.554,
    "verdict": "pass"
   },
   {
@@ -1365,7 +1365,7 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-1.5-stone-v.mp4",
-   "stamp": "7473180:1794509491",
+   "stamp": "640588:1794509766",
    "back": null,
    "identity": [
     "aurie"
@@ -1374,8 +1374,8 @@
     "1.5"
    ],
    "unlisted": true,
-   "score": 0.124,
-   "worst": 0.092,
+   "score": 0.121,
+   "worst": 0.12,
    "verdict": "not in it"
   },
   {
@@ -1523,7 +1523,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.1-bricks-gone-v.mp4",
-   "stamp": "4324635:1794509542",
+   "stamp": "1349585:1794509767",
    "back": true,
    "identity": [
     "aurie"
@@ -1531,8 +1531,8 @@
    "where": [
     "2.1"
    ],
-   "score": -0.002,
-   "worst": -0.04,
+   "score": 0.058,
+   "worst": 0.037,
    "verdict": "seen from behind"
   },
   {
@@ -1540,7 +1540,7 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.1-bricks-gone-v.mp4",
-   "stamp": "4324635:1794509542",
+   "stamp": "1349585:1794509767",
    "back": null,
    "identity": [
     "aurie"
@@ -1549,8 +1549,8 @@
     "2.1"
    ],
    "unlisted": true,
-   "score": 0.064,
-   "worst": -0.003,
+   "score": -0.11,
+   "worst": -0.148,
    "verdict": "not in it"
   },
   {
@@ -1664,15 +1664,15 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.2-turn-v.mp4",
-   "stamp": "2623965:1794509541",
+   "stamp": "890937:1794509768",
    "back": null,
    "identity": [],
    "where": [
     "2.2"
    ],
    "unlisted": true,
-   "score": -0.006,
-   "worst": -0.027,
+   "score": -0.012,
+   "worst": -0.036,
    "verdict": "not in it"
   },
   {
@@ -1680,15 +1680,15 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.2-turn-v.mp4",
-   "stamp": "2623965:1794509541",
+   "stamp": "890937:1794509768",
    "back": null,
    "identity": [],
    "where": [
     "2.2"
    ],
    "unlisted": true,
-   "score": -0.096,
-   "worst": -0.179,
+   "score": -0.119,
+   "worst": -0.158,
    "verdict": "not in it"
   },
   {
@@ -2379,7 +2379,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.6-plate-v.mp4",
-   "stamp": "2896622:1794509588",
+   "stamp": "940238:1794509770",
    "back": null,
    "identity": [],
    "where": [
@@ -2387,7 +2387,7 @@
    ],
    "unlisted": true,
    "score": 0.079,
-   "worst": 0.055,
+   "worst": 0.079,
    "verdict": "not in it"
   },
   {
@@ -2395,15 +2395,15 @@
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.6-plate-v.mp4",
-   "stamp": "2896622:1794509588",
+   "stamp": "940238:1794509770",
    "back": null,
    "identity": [],
    "where": [
     "2.6"
    ],
    "unlisted": true,
-   "score": -0.005,
-   "worst": -0.005,
+   "score": 0.052,
+   "worst": 0.052,
    "verdict": "not in it"
   },
   {
@@ -2445,7 +2445,7 @@
    "who": "aurie",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.6-passage-v.mp4",
-   "stamp": "4809536:1794509610",
+   "stamp": "1617807:1794509769",
    "back": true,
    "identity": [
     "aurie"
@@ -2454,16 +2454,16 @@
     "2.6/2.6.A",
     "2.6/2.6.B"
    ],
-   "score": 0.142,
-   "worst": 0.142,
-   "verdict": "seen from behind"
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
   },
   {
    "id": "cor-2.6-passage-v",
    "who": "alex",
    "kind": "clip",
    "file": "app/public/clips/coraline/cor-2.6-passage-v.mp4",
-   "stamp": "4809536:1794509610",
+   "stamp": "1617807:1794509769",
    "back": null,
    "identity": [
     "aurie"
@@ -2473,8 +2473,8 @@
     "2.6/2.6.B"
    ],
    "unlisted": true,
-   "score": -0.012,
-   "worst": -0.012,
+   "score": null,
+   "worst": null,
    "verdict": "not in it"
   },
   {
