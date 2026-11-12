@@ -37,9 +37,22 @@ test('starting one book again leaves the other book as it was', () => {
   assert.ok(r.readings.sandman);
 });
 
+test('with no connection a door opens the book kept on the phone, never the home page again', () => {
+  const page = readFileSync(new URL('../src/app/page.tsx', import.meta.url), 'utf8');
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  const lib = readFileSync(new URL('../src/components/Library.tsx', import.meta.url), 'utf8');
+  assert.match(page, /data-books=\{open\.map/, 'the home page names the book pages');
+  assert.match(sw, /data-books="\(\[\^"\]\*\)"/, 'the worker reads them and keeps those pages');
+  assert.doesNotMatch(sw, /cache\.match\(path\)\) \|\| \(await cache\.match\("\/"\)\)/, 'the home page is never served under a book address');
+  assert.match(lib, /fetch\("\/api\/version"/, 'the door asks whether the game can be reached');
+  assert.match(sw, /const media = /, 'the worker keeps the library picture and lantern clip');
+  assert.match(lib, /const b = room\(\);\s*setLantern/, 'the doors are laid out even when the picture could not load');
+  assert.doesNotMatch(lib, /navigator\.onLine \? router\.push/, 'navigator.onLine alone does not decide how a book is opened');
+});
+
 test('the library is reset every time it is shown again, and every way back to it is a link inside the app', () => {
   const lib = readFileSync(new URL('../src/components/Library.tsx', import.meta.url), 'utf8');
-  assert.match(lib, /setTimeout\(whole, 0\)/, 'reset when the kept-alive page is shown again');
+  assert.match(lib, /const t = setTimeout\(\(\) => \{\s*whole\(\);/, 'reset when the kept-alive page is shown again');
   assert.match(lib, /addEventListener\("pageshow", whole\)/, 'reset when the browser brings the page back');
   assert.match(lib, /setTimeout\(whole, STUCK_MS\)/, 'the doors come back if a book never opens');
   const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');

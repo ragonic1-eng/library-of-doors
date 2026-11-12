@@ -18,13 +18,24 @@ async function keepShell() {
   if (!home.ok) return;
   const html = await home.clone().text();
   await cache.put("/", home);
-  const pages = [...new Set((html.match(/href="(\/play\/[a-z0-9-]+)"/g) || []).map((m) => m.slice(6, -1)))];
+  // The book pages are named on the home page (data-books). They used to be read from its links, and when the doors
+  // replaced the links (2026-11-12) no book was kept any more: with no connection a door led back to the home page.
+  const named = (html.match(/data-books="([^"]*)"/) || [])[1] || "";
+  const pages = [...new Set(named.split(" ").filter((p) => /^\/play\/[a-z0-9-]+$/.test(p)))];
   const files = new Set([...staticRefs(html), "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]);
   for (const p of pages) {
     const r = await fetch(p, { cache: "no-store" }).catch(() => null);
     if (!r || !r.ok) continue;
     staticRefs(await r.clone().text()).forEach((f) => files.add(f));
     await cache.put(p, r);
+  }
+  // The library's own picture and lantern clip, named in the home page. They were not kept, so with no connection the
+  // room came back black with no doors to touch (owner, 2026-11-12: "the game just jam at home menu").
+  const media = [...new Set((html.match(/src="[^"]+\.(?:jpg|jpeg|png|webp|mp4)(?:\?[^"]*)?"/g) || []).map((m) => new URL(m.slice(5, -1), self.location.origin).href))];
+  for (const m of media) {
+    if (await caches.match(m)) continue;
+    const r = await fetch(m).catch(() => null);
+    if (r && r.ok) await cache.put(m, r);
   }
   for (const f of files) {
     if (await cache.match(f)) continue;
@@ -77,7 +88,16 @@ async function page(req) {
   const late = new Promise((r) => setTimeout(r, PAGE_WAIT_MS, null));
   const first = await Promise.race([net.catch(() => null), late]);
   if (first) return first;
-  return (await cache.match(path)) || (await cache.match("/")) || net;
+  const saved = await cache.match(path);
+  if (saved) return saved;
+  try {
+    return await net;
+  } catch (err) {
+    // A page that was never kept on this phone: back to the library, which says so. Never the library under the book's
+    // address: its doors then led back to itself, and the game sat on the home page (owner, 2026-11-12).
+    if (path !== "/" && (await cache.match("/"))) return Response.redirect("/?unsaved=1", 302);
+    throw err;
+  }
 }
 
 self.addEventListener("fetch", (e) => {

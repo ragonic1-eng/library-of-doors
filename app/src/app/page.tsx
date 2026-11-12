@@ -37,7 +37,7 @@ export default function Home() {
   ];
   const plate = PLATES[open.map((b) => b.id).sort().join(",")] ?? PLATES.sandman;
   return (
-    <main className="title">
+    <main className="title" data-books={open.map((b) => `/play/${b.id}`).join(" ")} /* read by public/sw.js: the pages it keeps for offline play */>
       <RotatePrompt className="by-css" />
       <Library books={books} picture={versioned(plate.picture)} clip={versioned(plate.clip)} />
       <TitleControls />

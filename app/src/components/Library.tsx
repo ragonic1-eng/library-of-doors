@@ -27,6 +27,15 @@ export interface LibraryBook {
 }
 
 const LANTERN = { x: 0.502, y: 0.76 };
+const PLATE = { w: 1376, h: 768 }; // the library picture's size
+/** Where the picture is on screen. If it could not load (no connection, and not kept on this phone), where it would
+ *  be: the doors are laid out all the same, so the room is never left with nothing to touch. */
+const room = () => {
+  const b = pictureBox();
+  if (b) return b;
+  const k = Math.max(window.innerWidth / PLATE.w, window.innerHeight / PLATE.h);
+  return { left: (window.innerWidth - PLATE.w * k) / 2, top: (window.innerHeight - PLATE.h * k) * 0.4, w: PLATE.w * k, h: PLATE.h * k };
+};
 const THROUGH_MS = 1400; // the walk through the door, before the book page opens
 const STUCK_MS = 12000; // a book that has not opened by now is not going to: the doors come back
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
@@ -40,6 +49,7 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
   const [through, setThrough] = useState<string | null>(null); // the book whose door she is walking through
   const [notYet, setNotYet] = useState<string | null>(null);
   const [where, setWhere] = useState<Record<string, string>>({}); // book id -> the chapter her saved place is in
+  const [unsaved, setUnsaved] = useState(false); // sent back by the offline worker: that book is not on this phone yet
   const [here, setHere] = useState<string | null>(null); // the door that is hers now: the book she last played, or Book One
   const img = useRef<HTMLImageElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
@@ -54,7 +64,10 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
     for (const el of [img.current, vid.current]) if (el) el.style.transformOrigin = "";
   };
   useEffect(() => {
-    const t = setTimeout(whole, 0);
+    const t = setTimeout(() => {
+      whole();
+      if (new URLSearchParams(window.location.search).has("unsaved")) { setUnsaved(true); window.history.replaceState(null, "", "/"); }
+    }, 0);
     window.addEventListener("pageshow", whole);
     return () => { clearTimeout(t); window.removeEventListener("pageshow", whole); };
   }, []);
@@ -86,8 +99,7 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
   // Where the doors and the lantern are on screen right now (the picture is fitted to the screen and slowly moves).
   useEffect(() => {
     const place = () => {
-      const b = pictureBox();
-      if (!b) return;
+      const b = room();
       setLantern({ left: b.left + LANTERN.x * b.w, top: b.top + LANTERN.y * b.h });
       setSpots(Object.fromEntries(books.map((bk) => [bk.id, { left: b.left + bk.box.x * b.w, top: b.top + bk.box.y * b.h, width: bk.box.w * b.w, height: bk.box.h * b.h }])));
     };
@@ -121,16 +133,23 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
     const href = `/play/${b.id}`;
     router.prefetch(href);
     // The camera goes through this door: the picture grows from where the door is.
-    const box = pictureBox();
-    for (const el of [img.current, vid.current]) if (el && box) {
+    const box = room();
+    for (const el of [img.current, vid.current]) if (el) {
       const r = el.getBoundingClientRect();
       el.style.transformOrigin = `${box.left + (b.box.x + b.box.w / 2) * box.w - r.left}px ${box.top + (b.box.y + b.box.h / 2) * box.h - r.top}px`;
     }
     setThrough(b.id);
     // Entered from the library on one continuous touch: the book opens at once, with no second gate (Player.tsx).
-    // With no connection the page must load whole, which forgets the touch, so the book keeps its own gate then.
-    if (navigator.onLine) { try { sessionStorage.setItem("lod.enter", b.id); } catch { /* private mode */ } }
-    setTimeout(() => (navigator.onLine ? router.push(href) : window.location.assign(href)), THROUGH_MS);
+    // With no connection the page must load whole from the phone (public/sw.js), which forgets the touch, so the book
+    // keeps its own gate then. The game is asked whether it can be reached, during the walk: a phone that has just lost
+    // its connection, or is on wifi with no internet, still says it is online (owner, 2026-11-12: "jam at home menu").
+    const reached = navigator.onLine
+      ? fetch("/api/version", { cache: "no-store", signal: AbortSignal.timeout(THROUGH_MS - 200) }).then((r) => r.ok, () => false)
+      : Promise.resolve(false);
+    setTimeout(() => void reached.then((ok) => {
+      try { if (ok) sessionStorage.setItem("lod.enter", b.id); else sessionStorage.removeItem("lod.enter"); } catch { /* private mode */ }
+      if (ok) router.push(href); else window.location.assign(href);
+    }), THROUGH_MS);
     setTimeout(whole, STUCK_MS);
   };
 
@@ -153,7 +172,7 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
         <p className="sub">for Aurie</p>
       </div>
       {lit !== "dark" && wants && <p className="dedication library-dedication" onAnimationEnd={() => { try { localStorage.setItem("lod.dedication", "seen"); } catch { /* private mode */ } }}>Specially prepared and programmed for Charmaine Lim</p>}
-      {lit === "lit" && !through && <p className="library-prompt">Choose a door</p>}
+      {lit === "lit" && !through && <p className="library-prompt">{unsaved ? "Connect once to save that book" : "Choose a door"}</p>}
       {lit === "lit" && !through && books.map((b) => {
         const s = spots[b.id];
         if (!s) return null;

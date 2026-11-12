@@ -14,6 +14,14 @@ for (const p of ["/", "/play/sandman"]) {
   r.ok ? ok(`${p} loads`) : fail(`${p} answers ${r.status}`);
 }
 
+// 1b. The start page names every book page, so the offline worker keeps them on the phone (2026-11-12: the doors
+// replaced the links the worker used to read, no book was kept, and with no connection a door led back to the start).
+try {
+  const html = await (await get("/")).text();
+  const named = (html.match(/data-books="([^"]*)"/) ?? [])[1] ?? "";
+  named.split(" ").includes("/play/sandman") ? ok(`offline: the start page names the book pages to keep (${named})`) : fail("offline: the start page names no book pages (data-books): with no connection every door leads back to the start");
+} catch (e) { fail(`offline check could not run: ${e}`); }
+
 // 2. One real (tiny) call through the gateway with the key Vercel holds: conversations and live voices need it.
 try {
   const j = await (await get("/api/dialogue?warm=1")).json();
