@@ -19,20 +19,21 @@ export interface LibraryBook {
   id: string;
   title: string;
   state: "open" | "building" | "locked";
-  at: { x: number; y: number }; // where its door is in the picture, 0..1 of width and height
+  box: { x: number; y: number; w: number; h: number }; // its whole door in the picture, 0..1 of width and height
   order?: string[]; // its scene ids in order, so a saved place can be named by its chapter
   episodes?: Record<string, string>; // scene id -> chapter title, for the scenes that open a chapter
 }
 
 const LANTERN = { x: 0.502, y: 0.76 };
 const THROUGH_MS = 1400; // the walk through the door, before the book page opens
+const STUCK_MS = 12000; // a book that has not opened by now is not going to: the doors come back
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
 const read = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 
 export default function Library({ books, picture, clip }: { books: LibraryBook[]; picture: string; clip?: string }) {
   const router = useRouter();
   const [lit, setLit] = useState<"dark" | "lighting" | "lit">("dark");
-  const [spots, setSpots] = useState<Record<string, { left: number; top: number }>>({});
+  const [spots, setSpots] = useState<Record<string, { left: number; top: number; width: number; height: number }>>({});
   const [lantern, setLantern] = useState<{ left: number; top: number } | null>(null);
   const [through, setThrough] = useState<string | null>(null); // the book whose door she is walking through
   const [notYet, setNotYet] = useState<string | null>(null);
@@ -40,6 +41,20 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
   const img = useRef<HTMLImageElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const going = useRef(false);
+
+  // The library is kept alive while a book is open (cacheComponents), so coming back found it as it was left: in the
+  // middle of the walk through a door, zoomed in, with no doors to touch (owner, 2026-11-12, a frozen blurred door).
+  // Every time it is shown again it stands in the lit room, whole.
+  const whole = () => {
+    going.current = false;
+    setThrough(null);
+    for (const el of [img.current, vid.current]) if (el) el.style.transformOrigin = "";
+  };
+  useEffect(() => {
+    const t = setTimeout(whole, 0);
+    window.addEventListener("pageshow", whole);
+    return () => { clearTimeout(t); window.removeEventListener("pageshow", whole); };
+  }, []);
 
   // Back from a book, the page has already been touched: the room is lit from the start.
   useEffect(() => {
@@ -65,7 +80,7 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
       const b = pictureBox();
       if (!b) return;
       setLantern({ left: b.left + LANTERN.x * b.w, top: b.top + LANTERN.y * b.h });
-      setSpots(Object.fromEntries(books.map((bk) => [bk.id, { left: b.left + bk.at.x * b.w, top: b.top + bk.at.y * b.h }])));
+      setSpots(Object.fromEntries(books.map((bk) => [bk.id, { left: b.left + bk.box.x * b.w, top: b.top + bk.box.y * b.h, width: bk.box.w * b.w, height: bk.box.h * b.h }])));
     };
     const first = setTimeout(place, 0), every = setInterval(place, 500);
     window.addEventListener("resize", place);
@@ -100,13 +115,14 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
     const box = pictureBox();
     for (const el of [img.current, vid.current]) if (el && box) {
       const r = el.getBoundingClientRect();
-      el.style.transformOrigin = `${box.left + b.at.x * box.w - r.left}px ${box.top + b.at.y * box.h - r.top}px`;
+      el.style.transformOrigin = `${box.left + (b.box.x + b.box.w / 2) * box.w - r.left}px ${box.top + (b.box.y + b.box.h / 2) * box.h - r.top}px`;
     }
     setThrough(b.id);
     // Entered from the library on one continuous touch: the book opens at once, with no second gate (Player.tsx).
     // With no connection the page must load whole, which forgets the touch, so the book keeps its own gate then.
     if (navigator.onLine) { try { sessionStorage.setItem("lod.enter", b.id); } catch { /* private mode */ } }
     setTimeout(() => (navigator.onLine ? router.push(href) : window.location.assign(href)), THROUGH_MS);
+    setTimeout(whole, STUCK_MS);
   };
 
   const src = `${CLIP_BASE}/${picture}`;
@@ -122,23 +138,25 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
         <div className="vignette" />
       </div>
       {lantern && lit === "dark" && <span className="lantern-hint" style={{ left: lantern.left, top: lantern.top }} aria-hidden="true" />}
+      {lantern && lit === "dark" && <p className="lantern-word" style={{ left: lantern.left, top: lantern.top }} aria-hidden="true">Touch the lantern</p>}
       <div className="library-title" aria-hidden={lit === "dark" ? undefined : true}>
         <h1>The Library of Doors</h1>
         <p className="sub">for Aurie</p>
       </div>
       {lit !== "dark" && wants && <p className="dedication library-dedication" onAnimationEnd={() => { try { localStorage.setItem("lod.dedication", "seen"); } catch { /* private mode */ } }}>Specially prepared and programmed for Charmaine Lim</p>}
+      {lit === "lit" && !through && <p className="library-prompt">Choose a door</p>}
       {lit === "lit" && !through && books.map((b) => {
         const s = spots[b.id];
         if (!s) return null;
         return (
-          <button key={b.id} className={`hot ${b.state} ${notYet === b.id ? "shut" : ""}`} style={{ left: s.left, top: s.top }} onClick={() => enter(b)} aria-label={b.state === "open" ? `Enter ${b.title}` : `${b.title}, not yet`}>
+          <button key={b.id} className={`hot ${b.state} ${notYet === b.id ? "shut" : ""}`} style={s} onClick={() => enter(b)} aria-label={b.state === "open" ? `Enter ${b.title}` : `${b.title}, not yet`}>
             <i aria-hidden="true" />
-            {b.state === "open" && <span className="hot-name">{b.title}</span>}
-            {b.state === "open" && where[b.id] && <span className="hot-where">{where[b.id]}</span>}
-            {notYet === b.id && <span className="hot-where">Not yet.</span>}
+            {b.state === "open" && <span className="hot-plate"><span className="hot-name">{b.title}</span><span className="hot-where">{where[b.id] ?? "Begin"}</span></span>}
+            {b.state !== "open" && notYet === b.id && <span className="hot-plate"><span className="hot-where">Not yet.</span></span>}
           </button>
         );
       })}
+      {through && <div className="library-veil" aria-hidden="true"><span>{books.find((b) => b.id === through)?.title}</span></div>}
     </div>
   );
 }

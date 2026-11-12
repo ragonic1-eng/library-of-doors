@@ -1569,36 +1569,48 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .library-dark { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #000;
   -webkit-mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 75%), transparent 0, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 40px));
   mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 75%), transparent 0, transparent var(--r, 0px), #000 calc(var(--r, 0px) + 40px)); }
-.library.dark .library-dark { --r: 0px; opacity: 0.94; }
+.library.dark .library-dark { --r: 5vmin; opacity: 0.94; } /* the lantern itself shows, unlit, so there is a thing to touch */
 .library.lighting .library-dark { animation: lantern-open 2.6s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; }
 .library.lit .library-dark { --r: 300vmax; opacity: 0.1; }
-@keyframes lantern-open { from { --r: 0px; opacity: 0.94; } 30% { --r: 9vmax; opacity: 0.8; } to { --r: 300vmax; opacity: 0.1; } }
+@keyframes lantern-open { from { --r: 5vmin; opacity: 0.94; } 30% { --r: 9vmax; opacity: 0.8; } to { --r: 300vmax; opacity: 0.1; } }
 @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .lantern-hint { position: absolute; z-index: 5; width: 26px; height: 26px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
   box-shadow: 0 0 22px 10px rgba(255, 214, 120, 0.55), 0 0 60px 30px rgba(201, 162, 74, 0.22); animation: lantern-breathe 3.2s ease-in-out infinite; }
 @keyframes lantern-breathe { 0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); } 50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); } }
-.library-title { position: absolute; z-index: 6; left: 0; right: 0; top: 11dvh; text-align: center; pointer-events: none; animation: fade-in 2.4s ease 1.4s backwards; transition: opacity 1.2s ease; }
+.library-title { position: absolute; z-index: 6; left: 0; right: 0; top: 11dvh; text-align: center; pointer-events: none; animation: fade-in 1.4s ease 0.3s backwards; transition: opacity 1.2s ease; }
 .library-title h1 { font-size: clamp(1.7rem, 5vw, 3.6rem); font-weight: 400; letter-spacing: 0.14em; margin: 0; color: #e6dcc4; text-shadow: 0 2px 18px #000, 0 0 40px rgba(0, 0, 0, 0.8); }
 .library-title .sub { margin: 0.3rem 0 0; color: var(--accent); letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.78rem; text-shadow: 0 1px 8px #000; }
 .library.through .library-title { opacity: 0; }
 .library-dedication { position: absolute; z-index: 6; left: 0; right: 0; top: 23dvh; margin: 0; pointer-events: none; animation: dedication 7s ease 1.2s both; }
 @keyframes dedication { 0% { opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
-/* The doors, in the picture: a small light where each is, its name carved beside it, her saved place under the open one */
-.hot { position: absolute; z-index: 7; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.6rem 0.8rem; border: 0; background: none; color: #efe4c8; text-shadow: 0 1px 6px #000, 0 0 14px #000; animation: fade-in 1.2s ease both; }
-.hot i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--accent), 0 0 18px 5px var(--gold-glow); animation: thing-glow 2.6s ease-in-out infinite; }
-.hot-name { font-size: clamp(0.72rem, 1.25vw, 0.9rem); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
-.hot-where { font-size: 0.78rem; font-style: italic; color: var(--accent); letter-spacing: 0.03em; }
-.hot.building i, .hot.locked i { box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.35); animation: none; opacity: 0.45; }
-.hot.building, .hot.locked { padding: 1.2rem; } /* a wide, quiet touch target on a carved door */
-.hot.open:hover .hot-name, .hot.open:focus-visible .hot-name { color: var(--accent); }
+/* The doors, in the picture. The whole door is the touch: an open door glows along its frame and carries a nameplate
+   with her place in it; a shut door is dark until it is tried (owner, 2026-11-12: "confusing where to navigate") */
+.hot { position: absolute; z-index: 7; padding: 0; border: 0; background: none; color: #efe4c8; cursor: pointer; -webkit-tap-highlight-color: transparent; animation: fade-in 1.2s ease both; }
+.hot i { position: absolute; inset: 0; border-radius: 3px; pointer-events: none; }
+.hot.open i { border: 1px solid rgba(232, 196, 110, 0.5); box-shadow: 0 0 26px 4px var(--gold-glow), inset 0 0 30px rgba(232, 196, 110, 0.16); animation: door-breathe 3s ease-in-out infinite; }
+@keyframes door-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.hot.open:hover i, .hot.open:focus-visible i, .hot.open:active i { animation: none; opacity: 1; box-shadow: 0 0 40px 10px var(--gold-glow), inset 0 0 44px rgba(232, 196, 110, 0.3); }
+.hot-plate { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.75rem 0.45rem; white-space: nowrap; pointer-events: none;
+  background: rgba(8, 7, 6, 0.72); border: 1px solid rgba(201, 162, 74, 0.45); border-radius: 3px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6); }
+.hot-name { font-size: clamp(0.8rem, 1.5vw, 1rem); letter-spacing: 0.16em; text-transform: uppercase; }
+.hot-where { font-size: clamp(0.72rem, 1.2vw, 0.84rem); font-style: italic; color: var(--accent); letter-spacing: 0.03em; }
 .hot.shut { animation: hot-shut 0.5s ease; }
-@keyframes hot-shut { 25%, 75% { transform: translate(-50%, -50%) translateX(-3px); } 50% { transform: translate(-50%, -50%) translateX(3px); } }
+@keyframes hot-shut { 25%, 75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+/* What to do, said once and small: under the lantern if she waits in the dark, over the doors once the room is lit */
+.lantern-word { position: absolute; z-index: 5; margin: calc(-8dvh - 46px) 0 0; transform: translateX(-50%); pointer-events: none; white-space: nowrap; color: #d9c79a; font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; text-shadow: 0 1px 8px #000; animation: fade-in 1.2s ease 1.6s backwards; }
+.library-prompt { position: absolute; z-index: 6; left: 0; right: 0; top: 9dvh; margin: 0; text-align: center; pointer-events: none; color: #e6dcc4; font-size: clamp(0.85rem, 1.8vw, 1.1rem); letter-spacing: 0.34em; text-transform: uppercase; text-shadow: 0 1px 10px #000, 0 0 26px #000; animation: fade-in 1.4s ease 1.2s backwards; }
+/* Once the room is lit the title steps back, so nothing stands in front of the doors */
+.library.lit .library-title { animation: none; opacity: 0; transition: opacity 1s ease 0.2s; }
 /* Through the door: the picture grows from the door she chose, and the room brightens as she passes into its light */
 .library.through .film { transform: scale(3.4); filter: brightness(1.6) blur(1px); }
 .library.through .library-dark { opacity: 0; transition: opacity 1.2s ease; }
+/* The walk ends in the dark of the doorway with the book's name, and holds there until the book is on screen: never a
+   frozen, blurred close-up of a door while the pages load */
+.library-veil { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: #000; opacity: 0; animation: fade-in 0.55s ease 0.85s forwards; }
+.library-veil span { color: #e6dcc4; font-size: clamp(1.4rem, 4vw, 2.6rem); letter-spacing: 0.2em; text-transform: uppercase; text-align: center; padding: 0 1rem; }
 .title-hud.dim { opacity: 0.35; }
 @media (prefers-reduced-motion: reduce) {
   .library.lighting .library-dark { animation-duration: 0.4s; }
-  .lantern-hint, .hot i { animation: none; }
+  .lantern-hint, .hot i { animation: none; opacity: 1; }
   .library .film { transition-duration: 0.3s; }
 }

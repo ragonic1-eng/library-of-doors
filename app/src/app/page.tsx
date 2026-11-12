@@ -4,14 +4,16 @@ import Library, { type LibraryBook } from "@/components/Library";
 import { listAllBooks, listBooks } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 
-// Where each book's door is in the library picture, 0..1 of its width and height. The Sandman's is the open door at
-// the right; the others are carved with their names and stay shut until their book opens.
-const DOORS: Record<string, { x: number; y: number }> = {
-  sandman: { x: 0.8, y: 0.55 },
-  neverwhere: { x: 0.355, y: 0.53 },
-  coraline: { x: 0.503, y: 0.54 },
-  alchemist: { x: 0.64, y: 0.52 },
+// Each book's door in the library picture: the whole door, as a rectangle in 0..1 of the picture's width and height
+// (owner, 2026-11-12: "confusing where to navigate": the door itself is what she touches, not a dot on it). The
+// Sandman's is the open door at the right; the others are carved with their names and stay shut until their book opens.
+const DOORS: Record<string, { x: number; y: number; w: number; h: number }> = {
+  sandman: { x: 0.762, y: 0.315, w: 0.128, h: 0.47 },
+  neverwhere: { x: 0.31, y: 0.285, w: 0.108, h: 0.43 },
+  coraline: { x: 0.458, y: 0.385, w: 0.085, h: 0.305 },
+  alchemist: { x: 0.584, y: 0.305, w: 0.118, h: 0.365 },
 };
+const NOWHERE = { x: 0.45, y: 0.4, w: 0.1, h: 0.3 };
 const futureDoors = [{ id: "alchemist", title: "The Alchemist" }];
 // The plate for each set of open doors (a door in the picture stands ajar once its book can be read), and the clip of the
 // lantern lighting filmed on that plate (owner, 2026-11-12: the first touch is a filmed moment, not a mask animation).
@@ -26,12 +28,12 @@ export default function Home() {
   const planned = listAllBooks().filter((b) => b.status === "planning");
   const books: LibraryBook[] = [
     ...open.map((b) => ({
-      id: b.id, title: b.title, state: "open" as const, at: DOORS[b.id] ?? { x: 0.5, y: 0.5 },
+      id: b.id, title: b.title, state: "open" as const, box: DOORS[b.id] ?? NOWHERE,
       order: Object.keys(b.scenes),
       episodes: Object.fromEntries(Object.values(b.scenes).filter((s) => s.episodeTitle).map((s) => [s.id, s.episodeTitle!])),
     })),
-    ...planned.map((b) => ({ id: b.id, title: b.title, state: "building" as const, at: DOORS[b.id] ?? { x: 0.5, y: 0.5 } })),
-    ...futureDoors.filter((f) => !open.some((b) => b.id === f.id) && !planned.some((b) => b.id === f.id)).map((f) => ({ ...f, state: "locked" as const, at: DOORS[f.id] })),
+    ...planned.map((b) => ({ id: b.id, title: b.title, state: "building" as const, box: DOORS[b.id] ?? NOWHERE })),
+    ...futureDoors.filter((f) => !open.some((b) => b.id === f.id) && !planned.some((b) => b.id === f.id)).map((f) => ({ ...f, state: "locked" as const, box: DOORS[f.id] })),
   ];
   const plate = PLATES[open.map((b) => b.id).sort().join(",")] ?? PLATES.sandman;
   return (
