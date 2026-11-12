@@ -303,7 +303,7 @@
         },
         {
           "who": "lucienne",
-          "text": "The door is in the best room, and opens on bricks."
+          "text": "The door is in the drawing room, and opens on bricks."
         },
         {
           "who": "lucienne",
@@ -323,9 +323,9 @@
         "canon": [
           "Three children's dreams in the ledger stopped in the middle of a sentence, long ago, and were never closed.",
           "Their dreamers are somewhere no dream can reach; it is not the Dreaming and was never Aurie's realm.",
-          "The three dreamers were children who went through a small door in an old house in the country, split into flats; the door is in the best room and opens on bricks. Aurie cannot go there as Dream: the only way in is through a dream of that house, living it as the woman there now, newly moved in with her parents.",
+          "The three dreamers were children who went through a small door in an old house in the country, split into flats; the door is in the drawing room and opens on bricks. Aurie cannot go there as Dream: the only way in is through a dream of that house, living it as the woman there now, newly moved in with her parents.",
           "The black cat walks between dreams; it needs no door. It will not say whose cat it is.",
-          "The small brown door on the Doors wall opens on rain and an old house split into flats.",
+          "The small pale blue door on the Doors wall opens on rain and an old house split into flats.",
           "The dream will not take a stranger: it dresses Aurie as someone who belongs there, the grown woman who has just moved into the house with her parents."
         ],
         "opening": "The cat has been waiting since Tuesday, my lady. It will not say which Tuesday.",
@@ -356,7 +356,7 @@
           "text": "Show me the door.",
           "aftermath": [
             {
-              "text": "Lucienne raises the lantern toward a small brown door."
+              "text": "Lucienne raises the lantern toward a small pale blue door."
             }
           ],
           "next": "L.1"
@@ -372,7 +372,7 @@
           "remembered": "The cat will remember that.",
           "aftermath": [
             {
-              "text": "The cat permits it. Then it walks to a small brown door and waits."
+              "text": "The cat permits it. Then it walks to a small pale blue door and waits."
             }
           ],
           "next": "L.1"
@@ -389,7 +389,7 @@
       "source": "plan-coraline.md 3d; story map L.1",
       "beats": [
         {
-          "text": "A small door, carved brown wood. Too plain for this wall.",
+          "text": "A small door, pale blue paint, flaking. Too plain for this wall.",
           "still": "cor-L.1-approach",
           "cast": [
             "aurie-dream",
@@ -400,6 +400,10 @@
         {
           "who": "lucienne",
           "text": "It is a small door, my lady. Most of the important ones are."
+        },
+        {
+          "who": "lucienne",
+          "text": "The same door hangs in that house. This is its other side."
         },
         {
           "text": "The door opens on rain.",
@@ -433,7 +437,7 @@
           }
         },
         {
-          "text": "A drawing-room door swings shut behind her.",
+          "text": "The small blue door swings shut behind her. She is in a drawing room.",
           "clip": "cor-L.1-arrival-v",
           "ambience": "old-house-day",
           "cast": [
@@ -640,8 +644,12 @@
               "y": 0.5,
               "r": 0.1
             },
-            "done": "A carved brown door, in the corner. Locked."
+            "done": "A small pale blue door, flaking, in the drawing-room corner. Locked."
           }
+        },
+        {
+          "who": "dream",
+          "text": "The door I came in by. From this side it is locked."
         },
         {
           "text": "Where does that one go, Aurie asks her mother."
@@ -761,7 +769,7 @@
           ]
         },
         {
-          "text": "The shape darts into the drawing room, to the corner with the carved door."
+          "text": "The shape darts into the drawing room, to the corner with the blue door."
         }
       ],
       "choices": [
@@ -779,7 +787,7 @@
               "sfx": "light-switch"
             },
             {
-              "text": "The carved door stands open a crack.",
+              "text": "The blue door stands open a crack.",
               "still": "cor-1.3-door-ajar",
               "cast": [
                 "aurie"
@@ -803,7 +811,7 @@
           "text": "*I watch from the doorway.*",
           "aftermath": [
             {
-              "text": "Nothing else moves. In the morning the carved door is locked."
+              "text": "Nothing else moves. In the morning the blue door is locked."
             },
             {
               "who": "dream",
@@ -1087,7 +1095,7 @@
           "aftermath": [
             {
               "who": "bobo",
-              "text": "Mice are not so good with doors. Perhaps the one in your best room?"
+              "text": "Mice are not so good with doors. Perhaps the one in your drawing room?"
             },
             {
               "text": "He goes back up the steps, very slowly."
@@ -2025,7 +2033,7 @@
       "ambience": "other-kitchen",
       "source": "plan-coraline.md sections 5 and 6 (2.3A, exploring the flat)",
       "recap": "She explored the other flat, room by room, while her other parents watched.",
-      "summary": "Aurie is exploring the other flat on her own. Every room is almost hers and not quite: the hall picture of the boy with bubbles, the drawing room with the carved door open on the cold passage, the two studies, the front door. Her other mother and other father watch from the kitchen doorway, smiling, and let her look.",
+      "summary": "Aurie is exploring the other flat on her own. Every room is almost hers and not quite: the hall picture of the boy with bubbles, the drawing room with the pale blue door open on the cold passage, the two studies, the front door. Her other mother and other father watch from the kitchen doorway, smiling, and let her look.",
       "beats": [
         {
           "text": "Every room is almost hers.",
@@ -2056,7 +2064,7 @@
       "imagine": {
         "where": "other",
         "prompt": "The flat is yours to explore. Where do you go?",
-        "place": "The other flat, almost Aurie's own: a long hall with an old picture of a boy blowing bubbles, a tall mirror that was once a wardrobe door, the drawing room with grandmother's furniture and the carved door in the corner standing open on a cold dark passage, two studies, a front door with a bright afternoon behind its glass. The other mother and the other father stand in the kitchen doorway at the end of the hall, smiling, button eyes catching the light.",
+        "place": "The other flat, almost Aurie's own: a long hall with an old picture of a boy blowing bubbles, a tall mirror that was once a wardrobe door, the drawing room with grandmother's furniture and the pale blue door in the corner standing open on a cold dark passage, two studies, a front door with a bright afternoon behind its glass. The other mother and the other father stand in the kitchen doorway at the end of the hall, smiling, button eyes catching the light.",
         "cast": [
           "other-mother",
           "other-father"

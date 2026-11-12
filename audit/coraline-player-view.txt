@@ -28,27 +28,28 @@
   Lucienne: "That place isn't the Dreaming. It was never yours."
   Lucienne: "Three children went through a small door, in an old house in the country."
   Lucienne: "The house is split into flats."
-  Lucienne: "The door is in the best room, and opens on bricks."
+  Lucienne: "The door is in the drawing room, and opens on bricks."
   Lucienne: "The only way in is through a dream of that house, my lady."
   Aurie will live it as the woman there now: newly moved in, with her parents.
   Lucienne: "The dream will not take a stranger, my lady. It dresses you as someone who belongs."
   [TALK with Lucienne: she types anything she likes, or picks a suggestion]
     Lucienne opens: "The cat has been waiting since Tuesday, my lady. It will not say which Tuesday."
   > the talk can end with: "Show me the door."  -> next: The small door
-      Lucienne raises the lantern toward a small brown door.
+      Lucienne raises the lantern toward a small pale blue door.
   > the talk can end with: "*I scratch the cat behind its ears.*"  -> next: The small door
-      The cat permits it. Then it walks to a small brown door and waits.
+      The cat permits it. Then it walks to a small pale blue door and waits.
       [shown: The cat will remember that.]
 
 === The small door
-  A small door, carved brown wood. Too plain for this wall.
+  A small door, pale blue paint, flaking. Too plain for this wall.
   Lucienne: "It is a small door, my lady. Most of the important ones are."
+  Lucienne: "The same door hangs in that house. This is its other side."
   The door opens on rain.
   Drizzle blows across the reading table. The lantern flame leans.
   Dream: "A door that opens on rain. Of course it does."
   She sits. She closes her eyes.
   [she must hold "Close your eyes."]
-  A drawing-room door swings shut behind her.
+  The small blue door swings shut behind her. She is in a drawing room.
   [she must hold "Open your eyes."]
   She is standing at a rainy window, in a blue hooded coat.
   She is the woman who lives here now. New to the house, and bored already.
@@ -85,7 +86,8 @@
   Father: "Go and count things, Aurie. Everything blue. The windows. The doors."
   He does not turn round.
   One hundred and fifty-three blue things. Twenty-one windows.
-  [she must find "Thirteen doors open. Find the fourteenth."] -> on screen: "A carved brown door, in the corner. Locked."
+  [she must find "Thirteen doors open. Find the fourteenth."] -> on screen: "A small pale blue door, flaking, in the drawing-room corner. Locked."
+  Dream: "The door I came in by. From this side it is locked."
   Where does that one go, Aurie asks her mother.
   Her mother, unpacking, sighs, and takes the oldest, blackest key from the hooks.
   Mother: "It doesn't go anywhere, Aurie. They bricked it up."
@@ -106,15 +108,15 @@
   Dream: "Not a spider. Please, not a spider."
   In the lit doorway, her shadow is a thin giant woman.
   Dream: "In the Dreaming I met a thing that kept people's eyes. This is smaller."   <only if (from an earlier book) sandman:@5.2a>
-  The shape darts into the drawing room, to the corner with the carved door.
+  The shape darts into the drawing room, to the corner with the blue door.
   > CHOICE: "*I switch on the light and go to the corner.*"  -> next: A dream of rats
       Click.
-      The carved door stands open a crack.
+      The blue door stands open a crack.
       Behind it, bricks. She shuts it, hard.
       In the morning it is locked, as if it never opened.
       Dream: "A rat, maybe. Rats don't open doors."
   > CHOICE: "*I watch from the doorway.*"  -> next: A dream of rats
-      Nothing else moves. In the morning the carved door is locked.
+      Nothing else moves. In the morning the blue door is locked.
       Dream: "A cat, probably. It didn't move like a cat."
   > CHOICE: "*I go back to bed.*"  -> next: A dream of rats
       She pulls the covers over her head and waits for morning.
@@ -147,7 +149,7 @@
       Bobo: "Yes, yes. Audrey."
       He goes back up the steps, very slowly.
   > the talk can end with: "Which door do they mean?"  -> next: Tea leaves
-      Bobo: "Mice are not so good with doors. Perhaps the one in your best room?"
+      Bobo: "Mice are not so good with doors. Perhaps the one in your drawing room?"
       He goes back up the steps, very slowly.
       [shown: She will remember the mice.]
   > the talk can end with: "Please thank the mice for me."  -> next: Tea leaves

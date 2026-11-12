@@ -292,3 +292,16 @@ The lines about Miss Spink, Miss Forcible and the white dog read as consistent o
 - 1.5, new: "A small white dog looks up from the hearthrug, and goes back to sleep." (the owner's dog lives with the actresses; its double is the usher in the other house)
 
 Not changed: the reader's point that she is suddenly outdoors in 2.4 (2.32 ends with her opening the front door for air; the cutaway sits between), and two conditions that also name a later choice (harmless).
+
+## Round 9 (the door's colour, 2026-11-13)
+
+The approved library picture shows Coraline's door as small and pale blue; the words said brown and carved. The words now follow the picture, and a fresh reader checked the door through the Prologue and Chapters 1 and 2.
+
+- 0.1, changed twice: "a small pale blue door" (was "a small brown door").
+- 0.1, changed: "The door is in the drawing room, and opens on bricks." (was "best room"); Mr Bobo's guess in 1.4 says "drawing room" too.
+- L.1, changed: "A small door, pale blue paint, flaking. Too plain for this wall."
+- L.1, new: "The same door hangs in that house. This is its other side."
+- L.1, changed: "The small blue door swings shut behind her. She is in a drawing room."
+- 1.2, changed: "A small pale blue door, flaking, in the drawing-room corner. Locked."
+- 1.2, new (her thought): "The door I came in by. From this side it is locked."
+- 1.3, changed three times: "the blue door" (was "the carved door").
