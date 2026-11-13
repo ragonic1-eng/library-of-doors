@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { eraseProfile, loadProfile, markVisited, newProfile, placeIn, restartBook, withPlace } from '../src/lib/state/profile.ts';
+import { bookOpenFor, eraseProfile, finishedBook, loadProfile, markVisited, newProfile, placeIn, restartBook, withPlace } from '../src/lib/state/profile.ts';
 
 // Two books on one save (owner, 2026-11-12: "confusing to have option to sandman then to neverwhere. Messy").
 
@@ -62,6 +62,21 @@ test('erasing everything removes the save and the first-visit marks, and keeps h
   delete globalThis.window;
   const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');
   assert.match(player, /Erase all my progress/, 'the menu offers it');
+});
+
+test('the books open in order: Book Two after Book One is finished, a started book stays open', () => {
+  const before = { id: 'sandman', ends: ['fin-credits', 'end-A', 'end-B'] };
+  let p = newProfile();
+  assert.equal(bookOpenFor(p, 'sandman'), true, 'Book One is always open');
+  assert.equal(bookOpenFor(p, 'neverwhere', before), false, 'a fresh save: Book Two is shut');
+  p = withPlace(markVisited(p, 'sandman', '3.1'), 'sandman', '3.1');
+  assert.equal(bookOpenFor(p, 'neverwhere', before), false, 'Book One half-read: still shut');
+  p = withPlace(markVisited(p, 'sandman', 'end-B'), 'sandman', 'end-B');
+  assert.equal(finishedBook(p, 'sandman', before.ends), true);
+  assert.equal(bookOpenFor(p, 'neverwhere', before), true, 'an ending reached: Book Two opens');
+  const started = withPlace(markVisited(newProfile(), 'neverwhere', '2.1'), 'neverwhere', '2.1');
+  assert.equal(bookOpenFor(started, 'neverwhere', before), true, 'a save already inside Book Two is not locked out');
+  assert.equal(bookOpenFor({ ...newProfile(), readings: { sandman: { key: 'k' } } }, 'neverwhere', before), true, 'a Reading written: finished');
 });
 
 test('the skip-scene button is the developer\'s alone', () => {

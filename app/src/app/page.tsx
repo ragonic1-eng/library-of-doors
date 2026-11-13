@@ -1,7 +1,7 @@
 import RotatePrompt from "@/components/RotatePrompt";
 import TitleControls from "@/components/TitleControls";
 import Library, { type LibraryBook } from "@/components/Library";
-import { listAllBooks, listBooks, partOf } from "@/lib/story/load";
+import { bookBefore, finaleOf, listAllBooks, listBooks, partOf } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 
 // Each book's door in the library picture: the whole door, as a rectangle in 0..1 of the picture's width and height
@@ -29,7 +29,7 @@ export default function Home() {
   const books: LibraryBook[] = [
     ...open.map((b) => ({
       id: b.id, title: b.title, part: partOf(b.id), state: "open" as const, box: DOORS[b.id] ?? NOWHERE,
-      order: Object.keys(b.scenes), ends: Object.values(b.scenes).filter((s) => s.report).map((s) => s.id),
+      order: Object.keys(b.scenes), ends: finaleOf(b), before: bookBefore(b.id),
       episodes: Object.fromEntries(Object.values(b.scenes).filter((s) => s.episodeTitle).map((s) => [s.id, s.episodeTitle!])),
     })),
     ...planned.map((b) => ({ id: b.id, title: b.title, part: partOf(b.id), state: "building" as const, box: DOORS[b.id] ?? NOWHERE })),

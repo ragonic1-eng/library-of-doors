@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, remember, restartBook, route, saveProfile, visitedIn, withPlace } from "@/lib/state/profile";
+import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, bookOpenFor, developerOn, remember, restartBook, route, saveProfile, visitedIn, withPlace } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
 import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
@@ -268,7 +268,7 @@ async function reachable(ms = 4000): Promise<boolean> {
   }
 }
 
-export default function Player({ book, next: nextBook }: { book: Book; next?: { id: string; title: string; part: string } }) {
+export default function Player({ book, next: nextBook, before }: { book: Book; next?: { id: string; title: string; part: string }; before?: { id: string; title: string; part: string; ends: string[] } }) {
   const router = useRouter();
   const vp = useViewport();
   const fs = useFullscreen();
@@ -410,6 +410,7 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
   // Developer only (owner, 2026-11-13: "add a skip scene button as developer... I don't need to answer the NPC"): shown
   // while the Developer menu is unlocked with the owner's code (DevMenu.tsx, this browser session only).
   const [devOn, setDevOn] = useState(false);
+  const [sealedBy, setSealedBy] = useState<{ part: string; title: string } | null>(null); // the book to finish first
   const vibrateRef = useRef(true);
   const feel = (k: Parameters<typeof buzz>[0]) => buzz(k, vibrateRef.current);
   // A letter waiting after days away, shown before "Previously".
@@ -1577,7 +1578,10 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
     else { const at = placeIn(p, book.id); if (at && book.scenes[at]) setSceneId(at); }
     profileRef.current = p;
     setProfile(p);
-  }, [book]);
+    // The books open in order: reached by a bookmark or a typed address before the book before it is finished, the page
+    // says so instead of opening (a test-play from the Developer menu, and the owner's code, always open it).
+    if (!from && !developerOn() && !bookOpenFor(p, book.id, before)) setSealedBy(before ? { part: before.part, title: before.title } : null);
+  }, [book, before]);
 
   // The developer's skip button follows the Developer menu's lock: read again each time a menu opens or closes.
   useEffect(() => {
@@ -1936,6 +1940,18 @@ export default function Player({ book, next: nextBook }: { book: Book; next?: { 
   if (!profile) return <main className="stage" />;
 
   // Before the first tap: a still gate. The tap is what lets a phone browser play sound and go fullscreen.
+  if (sealedBy) {
+    return (
+      <main className="title">
+        <div className="gate">
+          <Link href="/" className="gate-back">‹ The Library</Link>
+          <div className="gate-title">{book.title}</div>
+          <span className="gate-sub">This door opens after {sealedBy.part}</span>
+          <Link href="/" className="gate-cta">Finish {sealedBy.title} first</Link>
+        </div>
+      </main>
+    );
+  }
   if (!started) {
     const resuming = sceneId !== book.start;
     const begin = (from?: string) => {

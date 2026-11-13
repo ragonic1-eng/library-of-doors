@@ -145,6 +145,27 @@ export function restartBook(p: Profile, bookId: string, start: string): Profile 
   };
 }
 
+/** She has finished this book: she reached one of its last scenes (`ends`), or it wrote her Reading. */
+export function finishedBook(p: Profile, bookId: string, ends: string[]): boolean {
+  if (p.readings?.[bookId]) return true;
+  const seen = visitedIn(p, bookId), at = placeIn(p, bookId);
+  return ends.some((e) => e === at || seen.includes(e));
+}
+
+/** The books open in order (owner, 2026-11-13: "lock the book in order": after a reset two stories stood open). A book
+ *  opens once the book before it is finished. A book she has already started stays open, so no save is locked out
+ *  mid-story. `before` is the previous book on the shelf, with its last scenes. */
+export function bookOpenFor(p: Profile, bookId: string, before?: { id: string; ends: string[] }): boolean {
+  if (!before) return true;
+  if (placeIn(p, bookId) || visitedIn(p, bookId).length) return true;
+  return finishedBook(p, before.id, before.ends);
+}
+
+/** The owner's Developer menu is unlocked in this browser session: every door opens for testing. */
+export function developerOn(): boolean {
+  try { return window.sessionStorage.getItem("lod.devUnlocked") === "1"; } catch { return false; }
+}
+
 /** One condition, which may look into another book (how one book remembers another):
  *  "FLAG" this book's flag · "sandman:FLAG" another book's flag · "sandman:@end-A" that scene was reached ·
  *  "sandman:last=end-B|end-A|end-C|end-R" of those scenes, the first listed is the one reached most recently. */

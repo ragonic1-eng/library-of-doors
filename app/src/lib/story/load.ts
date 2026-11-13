@@ -50,6 +50,24 @@ export function bookAfter(id: string): Book | undefined {
   return b && !b.status ? b : undefined;
 }
 
+/** The book before this one on the shelf (whatever its state), with its last scenes: the books open in order. */
+export function bookBefore(id: string): { id: string; title: string; part: string; ends: string[] } | undefined {
+  const i = SHELF.indexOf(id);
+  const b = i > 0 ? getBook(SHELF[i - 1]) : undefined;
+  return b ? { id: b.id, title: b.title, part: partOf(b.id), ends: finaleOf(b) } : undefined;
+}
+
+/** A book's last scenes: the scene that writes her Reading, and every scene that leads to it within two steps (the
+ *  Sandman's endings end-A, end-B, end-C and end-R, and fin-dream), so reaching any ending counts as finishing. */
+export function finaleOf(b: Book): string[] {
+  const report = Object.values(b.scenes).filter((s) => s.report).map((s) => s.id);
+  const ends = new Set(report);
+  for (let step = 0; step < 2; step++) {
+    for (const s of Object.values(b.scenes)) if (s.next && ends.has(s.next)) ends.add(s.id);
+  }
+  return [...ends];
+}
+
 export function getCharacter(bookId: string, key: string): CharacterCard | undefined {
   const cast = Object.hasOwn(casts, bookId) ? casts[bookId] : undefined;
   return cast && Object.hasOwn(cast, key) ? cast[key] : undefined;
