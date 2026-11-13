@@ -181,19 +181,19 @@
     },
     "young-spink": {
       "name": "Young Miss Spink",
-      "approved": false,
+      "approved": true,
       "sheet": "characters/other-spink-forcible/sheet.png",
       "height": 1.72,
       "model": "qwen-image-2.0-pro",
-      "lock": "Young Miss Spink exactly as on the left of the young doubles' sheet: Miss Spink at about twenty-four, thin and pale, a sharp black bob with a heavy fringe, black buttons sewn where her eyes should be, a green fitted top, green tights and high brown boots to the thigh. A real living woman, never a doll."
+      "lock": "Young Miss Spink exactly as on the left of the young doubles' sheet: Miss Spink at about twenty-four, slim, very pretty, crimson lips, a glossy sharp black bob with a heavy fringe, black buttons sewn where her eyes should be, a sleeveless green velvet tunic with a scooped neckline and a brown leather belt, sheer green tights and glossy brown boots to the thigh. A real living woman, never a doll."
     },
     "young-forcible": {
       "name": "Young Miss Forcible",
-      "approved": false,
+      "approved": true,
       "sheet": "characters/other-spink-forcible/sheet.png",
       "height": 1.68,
       "model": "qwen-image-2.0-pro",
-      "lock": "Young Miss Forcible exactly as on the right of the young doubles' sheet: Miss Forcible at about twenty-four, her same Japanese face, long glossy black waves with small white flowers woven in, her same hourglass figure with a full bust, tiny waist and round hips, black buttons sewn where her eyes should be, a fitted white silk stage dress with a deep V neckline and a high slit, a stage dagger."
+      "lock": "Young Miss Forcible exactly as on the right of the young doubles' sheet: Miss Forcible at about twenty-four, her same Japanese face, long glossy black waves with small white flowers woven in, her same hourglass figure with a full bust, tiny waist and round hips, black buttons sewn where her eyes should be, the ivory silk slip gown of her grown self, its bodice thin sheer translucent silk with a deep V and a hairline of lace, its skirt opaque satin, a stage dagger."
     }
   },
   "background": {

@@ -2268,6 +2268,73 @@
    "verdict": "not in it"
   },
   {
+   "id": "cor-2.5-dagger",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-2.5-dagger.jpg",
+   "stamp": "193925:1794553377",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.5"
+   ],
+   "unlisted": true,
+   "score": 0.109,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.5-dagger",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-2.5-dagger.jpg",
+   "stamp": "193925:1794553377",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.5"
+   ],
+   "unlisted": true,
+   "score": 0.063,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.5-balloon",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-2.5-balloon.jpg",
+   "stamp": "177455:1794553377",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.5/2.5.A"
+   ],
+   "score": 0.596,
+   "worst": null,
+   "verdict": "pass"
+  },
+  {
+   "id": "cor-2.5-balloon",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-2.5-balloon.jpg",
+   "stamp": "177455:1794553377",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.5/2.5.A"
+   ],
+   "unlisted": true,
+   "score": 0.154,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
    "id": "cor-2.51-dog",
    "who": "aurie",
    "kind": "still",
