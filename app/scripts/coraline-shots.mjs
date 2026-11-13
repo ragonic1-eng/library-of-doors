@@ -66,7 +66,7 @@ const characters = {
   "young-spink": { name: "Young Miss Spink", approved: false, sheet: "characters/other-spink-forcible/sheet.png", height: 1.72, model: QWEN,
     lock: "Young Miss Spink exactly as on the left of the young doubles' sheet: Miss Spink at about twenty-four, thin and pale, a sharp black bob with a heavy fringe, black buttons sewn where her eyes should be, a green fitted top, green tights and high brown boots to the thigh. A real living woman, never a doll." },
   "young-forcible": { name: "Young Miss Forcible", approved: false, sheet: "characters/other-spink-forcible/sheet.png", height: 1.68, model: QWEN,
-    lock: "Young Miss Forcible exactly as on the right of the young doubles' sheet: Miss Forcible at about twenty-four, thin and pale, long straw-yellow hair with small white flowers woven in, black buttons sewn where her eyes should be, a long white summer dress, a stage dagger. A real living woman, never a doll." },
+    lock: "Young Miss Forcible exactly as on the right of the young doubles' sheet: Miss Forcible at about twenty-four, her same Japanese face, long glossy black waves with small white flowers woven in, her same hourglass figure with a full bust, tiny waist and round hips, black buttons sewn where her eyes should be, a fitted white silk stage dress with a deep V neckline and a high slit, a stage dagger." },
 };
 const background = {
   dogs: "Small dogs of many kinds, about 28 cm at the shoulder: the audience that fills the theatre's seats. The two actresses' own dog, asleep on their hearthrug, is the little white dog (its sheet). Described in the shot; no sheet.",
