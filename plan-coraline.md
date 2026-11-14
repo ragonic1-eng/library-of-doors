@@ -373,3 +373,33 @@ The three new endings reuse the passage and armchair clips and the drawing-room 
 the three ways out, the four endings. The sense read covers what the screen shows (prompt, offers, things, call-backs,
 arrivals); the beats written while she plays are judged by check-replies, which has not been run on the new stretches.
 Pictures: 12 live ones a book (6 before). A written beat costs about 0.023 yuan: a whole play of Part One, under 1 yuan of writing.
+
+---
+
+## 11. A memory for each character (owner, 2026-11-14)
+
+Owner, from his wife: "such games usually don't have much memory: what she answers, later in the game the game doesn't
+remember there is a pre-context. Make sure each character had their own memory." And: replies must answer what she
+said, and scene and character must stay constant in style and looks.
+
+**What was wrong.** The storyteller of the parts she steers was told only her lasting deeds (marks), never what she had
+said. The talks were told one mixed list of her last twelve lines, to anybody, from any book.
+
+**What is kept.** Every line she types or taps, in a stretch, a talk or a plain choice: where (the scene's `where`, the
+place in plain words), who was there (`by`: the cast, the talk's character, and any `watchers`), her words, and the
+first thing said back. 80 a book, in her save (`Profile.recall`); a dead end or a restart takes its memories back.
+
+**Who is told what.** Each person in a stretch gets their own list ("REMEMBERS OF HER") and may speak only of that.
+A talk's character gets "YOUR OWN MEMORY OF HER": if she asks whether they remember, they do, with the thing itself.
+The narrator gets what she did where nobody was. Nobody is handed the whole record: when the storyteller had it, the
+little dog in the theatre repeated what only the other mother had heard.
+`watchers`: the other mother knows what happens in her own house (the dream's rats, the theatre); Miss Spink and Miss
+Forcible, who talk as one at tea, each remember it, and remember there what either was told in the garden.
+
+**Looks.** Each person's card look is given to the storyteller ("Looks, always") and to their own talk ("YOUR LOOK"),
+and the place stays as described unless she changes it. Pictures drawn while she plays already use the room's picture
+and each person's approved sheet; the young doubles' sheet was missing there and is added.
+
+**Checks.** scripts/check-memory.mjs plays a short road with the real writer: the actresses remember the garden at tea;
+the cat, who was not at the table, does not know what was said there; the other mother does, at the china plate;
+nobody in the theatre repeats either. check-story: a scene where she speaks or acts needs `where`. tests/memory.test.mjs.

@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, bookOpenFor, developerOn, remember, restartBook, route, saveProfile, visitedIn, withPlace } from "@/lib/state/profile";
+import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, bookOpenFor, developerOn, remember, restartBook, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
 import { lineFile } from "@/lib/story/lines";
 import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
@@ -1188,7 +1188,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       // everything since (flags, traits, relics, what the world remembers) and not only the last choice.
       // Chapter openings keep one too, so "Restart this chapter" really starts it again (bug audit, 2026-10-28).
       const cp = retryTargets.has(id) || sc.episodeTitle
-        ? { ...(p.checkpoints ?? {}), [`${book.id}:${id}`]: { traits: { ...p.traits }, relics: [...p.relics], flags: { ...(p.flags[book.id] ?? {}) }, vars: { ...(p.vars[book.id] ?? {}) }, relations: structuredClone(p.relations ?? {}), echoes: [...(p.echoes ?? [])], journal: [...(p.journal ?? [])], memory: [...(p.memory ?? [])] } }
+        ? { ...(p.checkpoints ?? {}), [`${book.id}:${id}`]: { traits: { ...p.traits }, relics: [...p.relics], flags: { ...(p.flags[book.id] ?? {}) }, vars: { ...(p.vars[book.id] ?? {}) }, relations: structuredClone(p.relations ?? {}), echoes: [...(p.echoes ?? [])], journal: [...(p.journal ?? [])], memory: [...(p.memory ?? [])], recall: [...(p.recall?.[book.id] ?? [])] } }
         : p.checkpoints;
       commit({ ...withPlace(markVisited(p, book.id, id), book.id, id), lastPlayed: Date.now(), ...(cp ? { checkpoints: cp } : {}) });
     }
@@ -1264,6 +1264,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         showRipple(e.ripple);
       }
     }
+    // A plain choice is remembered by whoever is in the scene (a talk's deciding line was kept when she said it).
+    if (!sc0.conversation) p = witness(p, book.id, sc0, [...(sc0.imagine?.cast ?? []), ...(sc0.imagine?.watchers ?? [])], choice.text);
     commit(p);
     showRipple(choice.remembered);
     logJournal(sceneId, choice.text);
@@ -1353,6 +1355,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       }
       p = adjustRelation(p, who, reply.trust_delta ?? 0, reply.fear_delta ?? 0);
       p = remember(p, reply.memory_note);
+      // Her line and the answer it got, kept for whoever she was talking to (and anyone the talk names as listening).
+      if (line?.trim()) p = witness(p, book.id, sc, [who, ...(sc.conversation.watchers ?? [])], line, `${sc.conversation.name ?? nameOf(who)} answered: ${reply.dialogue}`);
       commit(p);
     }
     // Her words decided the scene: let the character finish speaking, then the story moves on.
@@ -1532,7 +1536,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   function restoreCheckpoint(at: string) {
     const p = profileRef.current;
     const cp = p?.checkpoints?.[`${book.id}:${at}`];
-    if (p && cp) commit({ ...p, traits: { ...cp.traits }, relics: [...cp.relics], flags: { ...p.flags, [book.id]: { ...cp.flags } }, vars: { ...p.vars, [book.id]: { ...cp.vars } }, relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal], ...(cp.memory ? { memory: [...cp.memory] } : {}) });
+    if (p && cp) commit({ ...p, traits: { ...cp.traits }, relics: [...cp.relics], flags: { ...p.flags, [book.id]: { ...cp.flags } }, vars: { ...p.vars, [book.id]: { ...cp.vars } }, relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal], ...(cp.memory ? { memory: [...cp.memory] } : {}), ...(cp.recall ? { recall: { ...(p.recall ?? {}), [book.id]: [...cp.recall] } } : {}) });
   }
   /** Restart a chapter (or go back to an earlier one): what she did since it opened is undone. */
   function restartAt(id: string) {

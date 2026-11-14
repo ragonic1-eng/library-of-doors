@@ -134,6 +134,7 @@ export interface Conversation {
   possibilities?: string[]; // likely approaches and how the scene bends to each (keeps improvisation on-story)
   suggestions?: string[]; // extra lines offered under Ideas that keep the talk going (questions, not exits)
   senses?: string[]; // what can be smelt, touched or heard in this room (second reply rules: one in every reply)
+  watchers?: string[]; // who else remembers this talk: the people a joint character is made of, or someone listening
   // Sure-fire exits checked by the server after the model answers: when her line matches `player` (and the
   // character's previous line matches `afterCharacter`, if given), the scene ends on `exit` whatever the model said.
   triggers?: { exit: string; player: string; afterCharacter?: string }[];
@@ -160,8 +161,11 @@ export interface Imagine {
   goal?: string; // where the story is leading her: the fixed moment this stretch ends at (needed past 3 beats)
   back: Beat[]; // how the story calls her back, in its own voice
   moves?: Record<string, Consequence>; // what her acts here can change in the story (each at most once)
+  watchers?: string[]; // who comes to know what she does here without being in the room (the other mother, in her own house)
 }
 /** A thing in the picture she can tap: where it is (as a find's spot: 0..1 of the picture) and what tapping it does. */
+/** One thing she said or did: where, who saw or heard it, her own words, and what came of it. */
+export interface Recall { id?: string; at: string; by: string[]; her: string; then?: string } // id: the scene; at: the place, in plain words
 export interface ImagineThing { id: string; label: string; line: string; x: number; y: number; r: number }
 
 /** One written beat of an imagined stretch: a few short paragraphs, each the narrator's or one character's spoken words. */
@@ -199,6 +203,7 @@ export interface Scene {
   report?: boolean; // the book's final end card: show her Reading (a personality report from her choices)
   ending?: boolean; // one of the book's endings, named on her Reading (part ends are not)
   source?: string; // where the scene comes from in the planning documents ("story map 4.3")
+  where?: string; // the place in plain words, as a character would name it later ("the garden of the real house"): memories are filed under it
 }
 
 export interface Book {
@@ -252,6 +257,10 @@ export interface Profile {
   flags: Record<string, Record<string, boolean>>;
   vars: Record<string, Record<string, number>>;
   memory: string[]; // episodic notes, newest last
+  // What she said and did, and who was there (book id -> newest last). Each character is told only what they witnessed,
+  // so each has a memory of their own; the storyteller is told all of it. Owner's wife, of games like this: "what she
+  // answers, later in the game the game doesn't remember there is a pre-context" (2026-11-14).
+  recall?: Record<string, Recall[]>;
   relations: Record<string, { trust: number; fear: number }>; // each character's feeling toward Aurie, -5..5
   echoes: { text: string; knownBy: string[] }[]; // story facts her choices created, for later characters
   playerModel: PlayerModel;
@@ -293,6 +302,7 @@ export interface Checkpoint {
   echoes: Profile["echoes"];
   journal: NonNullable<Profile["journal"]>;
   memory?: string[]; // what the characters remember of her (older checkpoints lack it)
+  recall?: Recall[]; // this book's (older checkpoints lack it)
 }
 
 export interface DialogueReply {

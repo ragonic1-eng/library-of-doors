@@ -73,6 +73,24 @@ export function remember(p: Profile, note: string | null | undefined): Profile {
   return { ...p, memory };
 }
 
+const short = (s: string, n: number) => { const t = s.replace(/\*/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t; };
+
+/** She said or did something in front of these people: it is kept, for them and for the storyteller (80 a book). */
+export function witness(p: Profile, bookId: string, sc: { id: string; title: string; where?: string }, by: string[], her: string, then?: string | null): Profile {
+  if (!short(her, 10)) return p;
+  const item = { id: sc.id, at: sc.where ?? sc.title, by: [...new Set(by)], her: short(her, 170), ...(then && short(then, 10) ? { then: short(then, 150) } : {}) };
+  return { ...p, recall: { ...(p.recall ?? {}), [bookId]: [...(p.recall?.[bookId] ?? []), item].slice(-80) } };
+}
+
+/** What is remembered of her in a book: all of it (the storyteller), or only what `who` was there for. */
+export function recallOf(p: Profile, bookId: string, who?: string) {
+  const all = p.recall?.[bookId] ?? [];
+  return who ? all.filter((r) => r.by.includes(who)) : all;
+}
+
+/** A memory as one line for a prompt: where, what she did, what came of it. */
+export const recallLine = (r: { at: string; her: string; then?: string }) => `- In ${r.at}, she said or did: "${r.her}"${r.then ? ` (${r.then})` : ""}`;
+
 export function relationOf(p: Profile, who: string) {
   return p.relations?.[who] ?? { trust: 0, fear: 0 };
 }
@@ -137,6 +155,7 @@ export function restartBook(p: Profile, bookId: string, start: string): Profile 
   return {
     ...newProfile(p.name),
     ...(cp ? { traits: { ...cp.traits }, relics: [...cp.relics], relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal], memory: [...(cp.memory ?? [])] } : {}),
+    recall: others(p.recall),
     playerModel: p.playerModel ?? {}, syncCode: p.syncCode, readings: p.readings, feathers: p.feathers,
     flags: others(p.flags), vars: others(p.vars),
     visited: bookId === "sandman" ? [] : p.visited, visitedBy: others(p.visitedBy),

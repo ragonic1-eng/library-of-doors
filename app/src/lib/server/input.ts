@@ -30,6 +30,9 @@ export function cleanProfile(v: unknown): Profile {
     flags: record(p.flags, {}),
     vars: record(p.vars, {}),
     memory: list<string>(p.memory, LIMITS.memory).filter((m) => typeof m === "string").map((m) => m.slice(0, 300)),
+    recall: Object.fromEntries(Object.entries(record<Record<string, unknown>>(p.recall, {})).slice(0, 8).map(([book, items]) => [book.slice(0, 40), list<Record<string, unknown>>(items, 80)
+      .filter((r) => r && typeof r.her === "string" && typeof r.at === "string" && Array.isArray(r.by))
+      .map((r) => ({ ...(typeof r.id === "string" ? { id: r.id.slice(0, 20) } : {}), at: String(r.at).slice(0, 80), by: (r.by as unknown[]).filter((b): b is string => typeof b === "string").slice(0, 8).map((b) => b.slice(0, 40)), her: String(r.her).slice(0, 200), ...(typeof r.then === "string" ? { then: r.then.slice(0, 200) } : {}) }))])),
     relations: record(p.relations, {}),
     echoes: list<Profile["echoes"][number]>(p.echoes, 40).filter((e) => e && typeof e.text === "string"),
     playerModel: record(p.playerModel, {}),

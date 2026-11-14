@@ -3,7 +3,7 @@ import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { spend } from "@/lib/server/budget";
-import { consequenceFlag, meets, relationOf } from "@/lib/state/profile";
+import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
 // One written beat of a stretch she steers herself (plan-coraline.md, section 5): she says what she does, and the story
@@ -54,8 +54,11 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
   const summary = scene.summary ?? scene.beats.filter((b) => b.text && !b.if).map((b) => b.text).join(" ");
   const people = Object.entries(cast).map(([key, c]) => {
     const rel = relationOf(p, key);
-    return `- "${key}" = ${c.name}. Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).`;
+    // Their own memory: only what she said and did where they were (or where they were watching).
+    const own = recallOf(p, book.id, key).filter((r) => r.id !== scene.id).slice(-5).map(recallLine).join("\n  ");
+    return `- "${key}" = ${c.name}. Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
   }).join("\n");
+  const alone = recallOf(p, book.id).filter((r) => r.id !== scene.id && !r.by.length).slice(-6).map(recallLine).join("\n");
   const marks = (p.marks?.[book.id] ?? []).slice(-8).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
   const sounds = book.sounds ?? { music: [], ambience: [], sfx: {} };
   const last = beatNo >= im.maxBeats;
@@ -66,6 +69,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `THE PLACE: ${im.place}`,
     `WHO IS HERE (only these may speak; use the quoted key as "who"):\n${people}`,
     `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
+    alone ? `WHAT SHE DID WHERE NOBODY SAW (only the narrator knows it; no person here may speak of it):\n${alone}` : "",
     earlier.length ? `EARLIER IN THIS SAME STRETCH, BEFORE THE TURNS BELOW, SHE DID THIS (it happened; do not repeat it or its answers):\n${earlier.map((e) => `- ${e}`).join("\n")}` : "",
     im.where === "real" ? `THIS SIDE OF THE DOOR. This is the real house in ordinary England: damp, plain, a little dull. Nothing here is magic and nothing answers her: animals never speak, doors do not open by themselves, the grown-ups are busy and only half listening. Anything strange stays at the edge of sight and is never explained. Nobody here has button eyes or has heard of an other mother.` : "",
     `FORM. Exactly 4 paragraphs, 90 to 130 words in all: aim for about 110 (count them: never more than 130), each paragraph at most 35 words. A paragraph is either the narrator's ("who": "narrator": third person, present tense, what the room and the people in it do) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
@@ -75,7 +79,8 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `4. HER TURN IS HERS. Begin from what she did, as done: show what it does to the room and to them. You may describe the outcome of her act. NEVER add a further act, word, thought or feeling of ${p.name}'s. If she sent nothing, a full stop or one word, that is silence: nobody may take it as yes. The LAST paragraph ends on something aimed at her and left open: a promise, a threat, a dare, an offer or a question. Never settle it for her.`,
     `5. THE SENSES. Use at least one of these, plainly, where she would meet it: ${im.senses.join("; ")}.`,
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
-    `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above.`,
+    `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
+    `7b. MEMORY. A person here may speak ONLY of what is listed under their own name ("REMEMBERS OF HER"): never of anything she said or did where they were not, however well it would fit. When what she does now touches something a person here remembers, that person says so in passing, in their own voice (at most one such call-back in a beat). Never contradict any of it.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
     `9. FORWARD. This is beat ${beatNo} of at most ${im.maxBeats}.${im.goal ? ` The story is leading her toward this: ${im.goal}` : ""} ${last ? `It is the last: let the beat lean toward what comes next, without writing it: ${back}` : leaning ? "From now on the place itself leans that way (a sound, a person, a door, the light), never by telling her what to do. Open something new each beat; do not circle." : "Follow wherever she goes; open something new each beat; do not circle."}`,
     arrivals ? `10. THRESHOLDS. These moments belong to the story's next scene, which is already filmed. If what she has just done amounts to one of them, do NOT play it out: bring her to its very edge and stop there, the last paragraph still open:\n${arrivals}` : "",

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Book, Imagine as ImagineT, Profile, Scene, StoryBeat } from "@/lib/story/types";
-import { applyConsequence, applyEffect, remember } from "@/lib/state/profile";
+import { applyConsequence, applyEffect, remember, witness } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
 
@@ -100,6 +100,9 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       ripple(c.ripple);
     }
     if (b.mark) p = { ...p, marks: { ...(p.marks ?? {}), [book.id]: [...(p.marks?.[book.id] ?? []), b.mark].slice(-12) }, echoes: [...(p.echoes ?? []), { text: b.mark.what, knownBy: im.cast }] };
+    // What came of it, for the memory: the first thing someone said back, else what the room did.
+    const back = b.paragraphs.find((pg) => pg.who !== NARRATOR) ?? b.paragraphs[0];
+    p = witness(p, book.id, scene, [...im.cast, ...(im.watchers ?? [])], line, back ? `${back.who === NARRATOR ? "" : `${nameOf(back.who)} answered: `}${back.text}` : null);
     return remember(p, `At ${scene.title}: ${line}`);
   };
 
