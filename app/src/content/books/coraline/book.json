@@ -3692,7 +3692,9 @@
         },
         {
           "who": "dream",
-          "text": "We'll keep the plate warm, she said. I said I'd think about it."
+          "text": "We'll keep the plate warm, she said. I said I'd think about it.",
+          "clip": "cor-2.96-plate-v",
+          "cast": []
         },
         {
           "text": "The black key does not go back on its hook. It goes in her pocket."
@@ -3751,7 +3753,12 @@
           ]
         },
         {
-          "text": "Something warm settles across her feet. The black cat, as if it had always lived here."
+          "text": "Something warm settles across her feet. The black cat, as if it had always lived here.",
+          "clip": "cor-2.97-cat-v",
+          "cast": [
+            "aurie",
+            "cat"
+          ]
         },
         {
           "text": "On this side of the door it says nothing. It is only a cat."
@@ -3823,7 +3830,9 @@
           "text": "She never found out what the other mother wanted of her."
         },
         {
-          "text": "It will keep. That house is very good at keeping."
+          "text": "It will keep. That house is very good at keeping.",
+          "clip": "cor-2.98-hall-v",
+          "cast": []
         },
         {
           "text": "The dream has not let her go. Not yet."

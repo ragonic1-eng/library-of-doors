@@ -311,7 +311,7 @@ The approved library picture shows Coraline's door as small and pale blue; the w
 Owner (2026-11-14): "the game can be leading but the player gets to generate its subsequent scene... more endings but fixed ones". Seven stretches she steers (39 beats at most), her own play arriving at the scenes' fixed moments, three ways out of the other flat, four fixed endings.
 Four rounds of fresh readers on the player view (two readers, then one, one, one). Round 10: the grounds and the actresses were not on screen before she was offered them; the lit door was never planted; "before supper" after she had eaten; the theatre-first order assumed the garden. Round 11: two endings alike; the garden remarked on too late. Round 12: a call-back line scolded her for not eating just after she ate (a call-back her own arrival has answered is now left out). Round 13: no serious problems; its polish notes applied. Not changed: findings on lines that earlier rounds passed and the owner signed off (the dream's lawn, Mr Bobo's mice, the cat on the sill in The door locked).
 
-New or changed on-screen lines, for the owner's sign-off (87):
+New or changed on-screen lines (87), signed off by the owner 2026-11-14 19:28 ("1,3,4 approve"):
 
 - 1.1: An old tennis court. A rockery. A meadow where nobody has cut the grass.
 - 1.1: For what is left of the fortnight she keeps to the lawn. The garden keeps the rest of its secrets.

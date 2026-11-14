@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1794632427,
+ "bookStamp": 1794655812,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -2898,6 +2898,105 @@
    "unlisted": true,
    "score": 0.077,
    "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.96-plate-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.96-plate-v.mp4",
+   "stamp": "2430327:1794657043",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.96"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.96-plate-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.96-plate-v.mp4",
+   "stamp": "2430327:1794657043",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.96"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.97-cat-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.97-cat-v.mp4",
+   "stamp": "7055091:1794658631",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.97"
+   ],
+   "score": 0.463,
+   "worst": 0.418,
+   "verdict": "pass"
+  },
+  {
+   "id": "cor-2.97-cat-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.97-cat-v.mp4",
+   "stamp": "7055091:1794658631",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.97"
+   ],
+   "unlisted": true,
+   "score": 0.048,
+   "worst": 0.025,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.98-hall-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.98-hall-v.mp4",
+   "stamp": "1773585:1794657124",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.98"
+   ],
+   "unlisted": true,
+   "score": -0.01,
+   "worst": -0.061,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.98-hall-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.98-hall-v.mp4",
+   "stamp": "1773585:1794657124",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.98"
+   ],
+   "unlisted": true,
+   "score": 0.053,
+   "worst": 0.013,
    "verdict": "not in it"
   },
   {

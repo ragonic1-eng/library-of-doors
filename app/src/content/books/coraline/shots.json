@@ -956,7 +956,8 @@
       "why": "",
       "audited": false,
       "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "out of the theatre into the other garden (theatre first)"
     },
     "cor-2.4-meadow": {
       "kind": "still",
@@ -1359,7 +1360,8 @@
       "why": "",
       "audited": false,
       "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
-      "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "out of the passage, back in her own drawing room"
     },
     "cor-2.99-armchair-v": {
       "kind": "clip",
@@ -1394,6 +1396,57 @@
       "audited": false,
       "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-2.96-plate-v": {
+      "kind": "clip",
+      "scene": "2.96",
+      "cast": [],
+      "place": "other-kitchen",
+      "keyframe": "The other kitchen, lamplit and empty: one place laid at the white tablecloth, a white china plate under a silver dome, a chair pulled out and waiting; a pan simmers on the old stove; the window is black.",
+      "staging": "Medium-wide shot at seated eye level from the doorway: no people; the laid place and the pulled-out chair centre; the stove at the left; the black window at the right.",
+      "motion": "A thin curl of steam slips out from under the silver dome and rises through the lamplight; the pan simmers; the lamp sways very slightly; the empty chair waits; nobody comes.",
+      "seconds": 6,
+      "source": "added (plan-coraline.md section 10: the fixed endings)",
+      "why": "The ending she chose: the other house keeps her place warm, and will go on keeping it.",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. In the other mother's copy of it, at night: too warm and too perfect, a frying pan and a kettle on the stove, the table laid for three with a golden roast chicken, fried potatoes and tiny peas, one chair pulled out, and nothing at all outside the black window.",
+      "scale": "Scale: The ceiling about 2.7 m; the table 75 cm high; the window about 1.6 m tall; the china plate 25 cm across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "in her mind, back in the other kitchen she left"
+    },
+    "cor-2.97-cat-v": {
+      "kind": "clip",
+      "scene": "2.97",
+      "cast": [
+        "aurie",
+        "cat"
+      ],
+      "place": "drawing-room",
+      "lookKey": "jumper",
+      "keyframe": "In the real drawing room by grey window light: Aurie in her cream jumper and dark jeans sits in the leather armchair with her feet on the rug, and the black cat lies heavy across her feet, its green eyes half shut; she leans a little forward, one hand resting on its back; the pale blue door shut across the room.",
+      "staging": "Medium-wide shot at seated eye level from the front-left: Aurie in the armchair, three-quarters to camera, her face clear; the cat across her feet in the lower foreground; the pale blue door small in the background at the right.",
+      "motion": "Her hand strokes the cat's back once, slowly; the cat stretches one front paw and settles again, eyes closing; she keeps her eyes on the cat the whole time, her face toward the camera as in the first frame, and the corner of her mouth lifts a little. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "added (plan-coraline.md section 10: the fixed endings)",
+      "why": "The cat's road: she came home with an ally, and it stays.",
+      "audited": false,
+      "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the black cat 0.25 m (at the shoulder, about 50 cm nose to rump). The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-2.98-hall-v": {
+      "kind": "clip",
+      "scene": "2.98",
+      "cast": [],
+      "place": "other-hall",
+      "keyframe": "The long hall of the other flat, seen down its length, every lamp lit and nobody in it; at the far end the drawing-room door stands open on warm light, waiting.",
+      "staging": "Wide shot down the hall at eye level: no people; the lamps along the wall in a row toward the open door at the far end.",
+      "motion": "Nothing moves; then, one by one from the nearest, the lamps along the hall dim and go out, all but the last one by the open door at the far end, which keeps burning.",
+      "seconds": 6,
+      "source": "added (plan-coraline.md section 10: the fixed endings)",
+      "why": "Home early: she left before they were ready, and the house is very good at keeping.",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. In the other mother's copy of it: warmly lit, no boxes, and the boy in the picture looks as if he means to do something nasty to the bubbles.",
+      "scale": "Scale: The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "in her mind, the other flat she walked out of"
     },
     "cor-2.99-cat": {
       "kind": "still",
