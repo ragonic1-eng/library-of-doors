@@ -331,3 +331,45 @@ the Library page; it opens at `/play/coraline?from=2.2`.
 **Not in the pilot yet:** recorded narration (no voice at the gateway on the day, and the words are not signed off);
 character sheets (so live pictures invent the other mother's face each time: once her sheet is approved it is attached
 to every live picture); the scrapbook on the reading table; the diary pages; going back to a fork; the theatre.
+
+---
+
+## 10. Led open play (owner, 2026-11-14)
+
+Owner, after playing Part One as first built (five windows of two or three beats): "Isn't Coraline an open scripted
+one? ... The game can be leading but the player gets to generate its subsequent scene." Then: "Build it. Pilot it. I
+think we can have more endings but fixed ones." This section replaces "How long" and "Where" in section 5.
+
+**The rule.** The story keeps its fixed moments (each filmed: its pictures, clip, game or talk). Everything between
+them is hers: she says, types or taps what she does and the story writes the next scene. Each stretch has a `goal`
+(the fixed moment it leads to); the writer follows her at first and leans toward the goal from the middle on.
+
+**Arrivals.** Her own play can reach a fixed moment before her turns run out. A move with `takes` names one of the
+scene's choices: the live beat stops at the edge of the act, the story calls her back, and that choice plays as if
+she had picked it. A move with `ends` just ends the stretch (the scene's `branch` reads the flag it set). A call-back
+line her arrival has already answered is left out (`unless: ["C_<MOVE>"]`).
+
+| Scene | Where | Beats | Leads to | Her play can arrive at |
+|---|---|---|---|---|
+| 1.1 Exploring | real garden | 5 | the well, or the cat | finding the well; befriending the cat |
+| 1.2 The rainy day | real kitchen | 4 | supper | the pizza; the stew |
+| 1.31 A dream of rats | dream | 5 | the rats' song | (ends when the dream does) |
+| 2.2 The other mother | other kitchen | 6 | the dinner | eating; refusing |
+| 2.3 The other bedroom | other bedroom | 5 | staying to play, or leaving | going exploring; settling to play |
+| 2.32 Exploring the other flat | other flat | 8 | leaving it | the garden (the cat first); the lit door (the theatre first); the blue door (home early) |
+| 2.5 The theatre | other theatre | 6 | the volunteer | going up; keeping her seat |
+
+39 beats at most (14 before), against about 240 written lines; six typed talks besides. The real house may be
+steered now (`where: "real"`): the writer is told it stays ordinary, nothing there is magic, nobody has button eyes.
+
+**Endings (fixed, each on video).** 2.99 The door locked (she said no). 2.96 The plate kept warm (she said she would
+think about it). 2.97 The cat's road (she said no, and has been kind to the cat twice: the library, the garden, or
+asking its advice). 2.98 Home early (she walked out of the other flat by the blue door: no cat, no theatre, no
+buttons; Part Two must offer the buttons then). Dead end 2.69 For ever (she said yes), unchanged.
+The three new endings reuse the passage and armchair clips and the drawing-room stills; none has a picture of its own yet.
+
+**Checks.** check-story: a stretch of more than 3 beats needs a goal; a long stretch before choices needs an arrival;
+`takes` must name a choice of its scene with no requirement. tests/led.test.mjs: the seven stretches, the arrivals,
+the three ways out, the four endings. The sense read covers what the screen shows (prompt, offers, things, call-backs,
+arrivals); the beats written while she plays are judged by check-replies, which has not been run on the new stretches.
+Pictures: 12 live ones a book (6 before). A written beat costs about 0.023 yuan: a whole play of Part One, under 1 yuan of writing.

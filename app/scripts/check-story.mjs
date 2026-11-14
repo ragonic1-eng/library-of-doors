@@ -58,6 +58,7 @@ for (const dir of readdirSync(BOOKS)) {
   for (const sc of Object.values(b.scenes)) {
     for (const c of sc.choices ?? []) { for (const k of Object.keys(c.effects?.flags ?? {})) set.add(k); for (const e of c.effectsIf ?? []) for (const k of Object.keys(e.effects?.flags ?? {})) set.add(k); }
     for (const c of Object.values(sc.conversation?.consequences ?? {})) for (const k of Object.keys(c.effects?.flags ?? {})) set.add(k);
+    for (const c of Object.values(sc.imagine?.moves ?? {})) for (const k of Object.keys(c.effects?.flags ?? {})) set.add(k); // what her own play sets
   }
   ALL[b.id] = { scenes: b.scenes, flags: set };
 }
@@ -306,7 +307,7 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
     const at = `${book.id} ${sid}`;
     if (!snd?.music?.length || !snd?.ambience?.length) err(`${at}: an imagined stretch needs the book's "sounds" lists (music and ambience), or its beats would be silent`);
     if (!cards.narrator?.ttsVoice) err(`${at}: an imagined stretch needs a "narrator" card with a voice`);
-    if (!["other", "dream"].includes(im.where)) err(`${at}: an imagined stretch must say where it is: "other" (the other side of the door) or "dream"; never the real house`);
+    if (!["other", "dream", "real"].includes(im.where)) err(`${at}: an imagined stretch must say where it is: "other" (the other side of the door), "dream", or "real" (the real house, which stays ordinary)`);
     if (!im.prompt || !im.place) err(`${at}: an imagined stretch needs a prompt and a place`);
     if (!(im.cast?.length >= 1)) err(`${at}: an imagined stretch needs someone in the room (cast)`);
     for (const c of im.cast ?? []) if (!cards[c]?.ttsVoice) err(`${at}: "${c}" may speak in the imagined stretch but has no character card with a voice`);
@@ -315,7 +316,16 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
     for (const t of im.things ?? []) if (!t.label || !t.line || !(t.x > 0 && t.x < 1 && t.y > 0 && t.y < 1)) err(`${at}: thing "${t.id}" needs a label, a line and a place inside the picture`);
     if ((im.things ?? []).length && ![...(sc.beats ?? [])].reverse().find((b) => b.still || b.clip)?.still) err(`${at}: the things to tap need a still as the scene's last picture`);
     if (!((im.senses ?? []).length >= 3)) err(`${at}: an imagined stretch needs three or more senses of the room`);
-    if (!(im.maxBeats >= 2 && im.maxBeats <= 3)) err(`${at}: an imagined stretch runs 2 or 3 beats`);
+    // Led open play (owner, 2026-11-14): a stretch may run up to 8 beats, but then it must say where the story is
+    // leading her, and her own play must be able to arrive at the scene's fixed moments (Consequence.takes / ends).
+    if (!(im.maxBeats >= 2 && im.maxBeats <= 8)) err(`${at}: an imagined stretch runs 2 to 8 beats`);
+    if (im.maxBeats > 3 && !(im.goal ?? "").trim()) err(`${at}: a stretch of more than 3 beats must say where the story is leading her ("goal")`);
+    for (const [tag, m] of Object.entries(im.moves ?? {})) {
+      if (m.takes && !(sc.choices ?? []).some((c) => c.id === m.takes)) err(`${at}: move ${tag} takes "${m.takes}", which is not a choice of this scene`);
+      if (m.takes && (sc.choices ?? []).find((c) => c.id === m.takes)?.requires) err(`${at}: move ${tag} takes "${m.takes}", a choice with a requirement: her play could reach a moment the story has not earned`);
+      if (m.takes && m.ends) err(`${at}: move ${tag} both takes a choice and ends: say one`);
+    }
+    if ((sc.choices ?? []).length && im.maxBeats > 3 && !Object.values(im.moves ?? {}).some((m) => m.takes)) err(`${at}: a long stretch before choices must let her own play arrive at one of them (a move with "takes")`);
     if (!(im.back ?? []).some((b) => b.text)) err(`${at}: an imagined stretch must name the beat that calls her back`);
     for (const b of im.back ?? []) if (b.who && !cards[b.who]?.ttsVoice) err(`${at}: the call back is said by "${b.who}", which has no character card with a voice`);
     if (!sc.conversation && !(sc.choices ?? []).length && !sc.next) err(`${at}: nothing follows the imagined stretch`);
@@ -328,7 +338,8 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
   const noteReq = (r) => { for (const f of [...(r?.flags ?? []), ...(r?.notFlags ?? [])]) readFlags.add(f); };
   for (const sc of Object.values(S)) {
     for (const b of sc.branch ?? []) noteReq(b.requires);
-    for (const b of [...(sc.beats ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) for (const f of [...(b.if ?? []), ...(b.unless ?? [])]) readFlags.add(f);
+    for (const b of [...(sc.beats ?? []), ...(sc.imagine?.back ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) for (const f of [...(b.if ?? []), ...(b.unless ?? [])]) readFlags.add(f);
+    for (const c of Object.values(sc.imagine?.moves ?? {})) { noteReq(c.requires); for (const f of Object.keys(c.effects?.flags ?? {})) setFlags.add(f); }
     for (const c of sc.choices ?? []) {
       noteReq(c.requires);
       for (const b of c.branch ?? []) noteReq(b.requires);

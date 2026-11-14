@@ -63,11 +63,18 @@
   Aurie has the middle, with her mother and father.
   The actresses have warned her about the well. Nobody knows where it is.
   For two weeks she explores.
+  An old tennis court. A rockery. A meadow where nobody has cut the grass.
   A hedgehog. A snakeskin with no snake in it.
   A rock like a frog. A toad like a rock.
   A haughty black cat watches her from the wall.
   It looks very like the cat from the library table.
   Then it slips away.
+  [SHE STEERS, up to 5 turns. On screen: "The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?" She types anything, taps a thing in the picture (the steps, the beech tree, the cellar door, the wall), or taps one of: "*I walk the old tennis court from end to end.*" / "Excuse me. Where is this well I'm to keep away from?" / "*I turn over every stone in the rockery.*". Each turn the story writes what happens next.]
+    [if Aurie goes out into the meadow or the long grass to look for the old well: this part ends, the story calls her back with the lines below, and then plays "*I find the well, so I know where to keep away from.*" as if she had chosen it]
+    [if Aurie sets herself to follow, coax, feed or make friends with the black cat: this part ends, the story calls her back with the lines below, and then plays "*I try to make friends with the cat.*" as if she had chosen it]
+    [if Aurie is kind to the two actresses, or listens properly to one of their stories, shown: The two actresses will remember that.]
+    [when her turns run out, or she walks on, the story calls her back:]
+    The fortnight is nearly gone. Two things in the garden are still not hers.
   > CHOICE: "*I find the well, so I know where to keep away from.*"  -> next: The rainy day
       The meadow grass is up to her knees.
       [she must find "The well is somewhere in the long grass. Find it."] -> on screen: "A ring of old bricks under rotten boards."
@@ -78,7 +85,7 @@
       It goes over the wall every time.
       [shown: The cat will remember that.]
   > CHOICE: "*I stay where I can see the house.*"  -> next: The rainy day
-      She keeps to the lawn. The garden keeps its secrets.
+      For what is left of the fortnight she keeps to the lawn. The garden keeps the rest of its secrets.
 
 === The rainy day
   The next day it rains. Rain that means business.
@@ -96,6 +103,12 @@
   Aurie lays her palm on them. They are cold.
   Her mother locks it again, and hangs the key back with the others.
   Father: "I've made a recipe. Leek and potato stew, with tarragon and Gruyère."
+  [SHE STEERS, up to 4 turns. On screen: "By evening it is still raining. A locked door, and your father's stew. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the window, the microwave), or taps one of: "Why would anyone brick up a door?" / "*I stand under the hooks and look at the black key.*" / "*I lift the lid and look at the stew.*". Each turn the story writes what happens next.]
+    [if Aurie gets herself a pizza or chips from the freezer instead of the stew: this part ends, the story calls her back with the lines below, and then plays "*I put a pizza in the microwave.*" as if she had chosen it]
+    [if Aurie sits down to eat or taste her father's stew: this part ends, the story calls her back with the lines below, and then plays "*I try the stew.*" as if she had chosen it]
+    [if Aurie tries to take, touch or ask for the black key, shown: Her mother hangs the black key one hook higher.]
+    [when her turns run out, or she walks on, the story calls her back:]
+    Father: "Supper! It's stew. It's meant to be that colour."   <not if in the part she steers in The rainy day, Aurie sits down to eat or taste her father's stew.>
   > CHOICE: "*I put a pizza in the microwave.*"  -> next: Something in the hall
       Chips and a mini-pizza. Her father eats his stew alone, happily.
   > CHOICE: "*I try the stew.*"  -> next: Something in the hall
@@ -126,6 +139,11 @@
   She dreams of rats. Small and black, with red eyes and yellow teeth.
   They are singing under the moon. The song is not for her. Not yet.
   They stop, and turn, and look at her.
+  [SHE STEERS, up to 5 turns. On screen: "It is your dream. What do you do?" She types anything, taps a thing in the picture (the moon, the rats, the window), or taps one of: "*I ask them what they are singing about.*" / "This is my dream. Stop." / "*I sit down on the grass and listen.*". Each turn the story writes what happens next.]
+    [if Aurie uses her power over dreams to order the rats about, stop them, or change the dream, shown: For a moment, the rats remember who owns dreams.]
+    [if Aurie, though uneasy, stays and listens to them closely, shown: She was afraid of them, and she listened anyway.]
+    [when her turns run out, or she walks on, the story calls her back:]
+    The dream ends the way dreams do, in the middle of something.
   -> next: The fog
 
 === The fog
@@ -231,22 +249,31 @@
   Taller than her mother. Thinner. Her fingers never stop moving.
   She turns. Her eyes are big black buttons.
   Dream: "Don't scream. Don't let her see."
-  Other: "Aurie. We've been waiting for you such a long time."
-  Other: "I'm your other mother."
+  Other mother: "Aurie. We've been waiting for you such a long time."
+  Other mother: "I'm your other mother."
   In the study, a man looks up from a keyboard. Buttons, too.
-  Other: "Hello, Aurie."
+  Other father: "Hello, Aurie."
   The table is laid for three. A golden chicken. Fried potatoes. Tiny peas.
   She looks round the kitchen. Almost hers.
   [she must find "Something in this kitchen is not like hers. Find it."] -> on screen: "The window. There is nothing outside it."
   Dream: "No garden out there. No street. Nothing at all."
-  Other: "Everyone has an other mother, darling."
-  [TALK with Other: she types anything she likes, or picks a suggestion]
-    Other opens: "Sit and eat, my sweet. Then you may ask me anything you like."
+  Other mother: "Everyone has an other mother, darling."
+  [SHE STEERS, up to 6 turns. On screen: "The table is laid, and they are both watching you. What do you do?" She types anything, taps a thing in the picture (the chicken, the chair, the stove, the window, the study), or taps one of: "*I sit down, and do not touch the food.*" / "Where are my real mother and father?" / "*I look closely at the buttons.*". Each turn the story writes what happens next.]
+    [if Aurie tastes or nibbles something the other mother made, without sitting down to the meal, shown: One taste, and she wants the rest. That is the trouble.]
+    [if Aurie openly refuses, insults or defies the other mother to her face, shown: The other mother will remember that. Fondly.]
+    [if Aurie sits down and eats the dinner as a meal, not just a taste: this part ends, the story calls her back with the lines below, and then plays "*I eat. It is the best chicken I have ever had.*" as if she had chosen it]
+    [if Aurie tells them plainly that she will not eat their dinner at all: this part ends, the story calls her back with the lines below, and then plays "No, thank you. I'm not hungry." as if she had chosen it]
+    [when her turns run out, or she walks on, the story calls her back:]
+    The other mother smooths the tablecloth flat with one long hand.
+    Other mother: "Manners, darling. It's getting cold."   <not if in the part she steers in The other mother, Aurie sits down and eats the dinner as a meal, not just a taste.>
+  [TALK with Other mother: she types anything she likes, or picks a suggestion]
+    Other mother opens: "Sit and eat, my sweet. Then you may ask me anything you like."
   > the talk can end with: "*I eat. It is the best chicken I have ever had.*"  -> next: The other bedroom
       It is the best chicken she has ever eaten.
       The other mother watches every mouthful go down.
   > the talk can end with: "No, thank you. I'm not hungry."  -> next: The other bedroom
-      She is starving. She does not eat.
+      She is starving. She does not eat.   <not if in the part she steers in The other mother, Aurie tastes or nibbles something the other mother made, without sitting down to the meal.>
+      One taste was all. She does not eat another bite.   <only if in the part she steers in The other mother, Aurie tastes or nibbles something the other mother made, without sitting down to the meal.>
       The other mother's smile stays exactly where it is.
       [shown: The other mother will remember that.]
   > the talk can end with: "I have been offered everything before. By better liars."   <only if (from an earlier book) sandman:@2.6>  -> next: The other bedroom
@@ -261,6 +288,16 @@
   Dream: "It isn't watching for itself. I know whose eyes those are."
   Something under the bed is looking back.
   [she must find "Something under the bed is looking back. Find it."] -> on screen: "Fifty small red eyes."
+  [SHE STEERS, up to 5 turns. On screen: "The room is yours. Everything in it wants to be played with. What do you do?" She types anything, taps a thing in the picture (the toybox, the wardrobe, under the bed, the angels, the skulls, the window), or taps one of: "*I open the toybox.*" / "I don't want any of this. Where is my real room?" / "*I kneel and look under the bed.*". Each turn the story writes what happens next.]
+    [if Aurie tries on the clothes, or lets one of the toys delight her for a moment, shown: It is a wonderful room. She could stay a while.]
+    [if Aurie, though plainly afraid, makes herself look closely at the rats or at whatever frightens her here, shown: She was afraid, and she looked anyway.]
+    [if Aurie leaves the bedroom to see the rest of the flat: this part ends, the story calls her back with the lines below, and then plays "No, thank you. I'm going exploring." as if she had chosen it]
+    [if Aurie settles down to play with the toys for a good long while: this part ends, the story calls her back with the lines below, and then plays "*I stay, and play with the toys.*" as if she had chosen it]
+    [when her turns run out, or she walks on, the story calls her back:]
+    In the doorway now, the old man from the top flat, or something like him, in a tall black hat.
+    Rats pour up his coat like water running the wrong way.
+    Would she like to come up, he asks, and watch them feed?
+    Other mother: "Or stay here and play, darling. Everything in this room is yours."
   > CHOICE: "No, thank you. I'm going exploring."  -> next: Exploring the other flat
       She walks past them, down the hall.
   > CHOICE: "*I stay, and play with the toys.*"  -> next: Exploring the other flat
@@ -270,27 +307,48 @@
 
 === Exploring the other flat
   Every room is almost hers.
-  The drawing-room door stands open on the cold dark passage.
+  In the drawing room, the small blue door stands open on the cold dark passage.
   In the other father's study, the keyboard has no letters on its keys.
   Her other parents watch from the kitchen doorway, smiling.
+  Through the glass of the front door: a garden, and below it a door ringed with flashing bulbs.
+  Dream: "A garden. From the kitchen window there was nothing out there at all."
+  [SHE STEERS, up to 8 turns. On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next.]
+    [if Aurie opens or searches something she was not invited to, looking for the truth about this place, shown: Behind her, very softly, a door closes.]
+    [if Aurie lets herself be charmed by the flat or the other parents' kindness, shown: It would be so easy to stay.]
+    [if Aurie goes out of the front door into the garden: this part ends]
+    [if Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs: this part ends]
+    [if Aurie goes back through the pale blue door into the cold passage, meaning to go home: this part ends; shown: Nobody has ever left so soon.]
+    [when her turns run out, or she walks on, the story calls her back:]
+    Other mother: "Go and play outside, darling. We'll be here when you get back."   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.; not if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.; not if in the part she steers in Exploring the other flat, Aurie goes out of the front door into the garden.>
+    Outside, a cat cries, once.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.; not if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.; not if in the part she steers in Exploring the other flat, Aurie goes out of the front door into the garden.>
+    She opens the front door, for air.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.; not if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.; not if in the part she steers in Exploring the other flat, Aurie goes out of the front door into the garden.>
+    Round the door below, the bulbs go on flashing. Blue. Red. Blue.   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+    Other mother: "The show, darling! They have been rehearsing it for you."   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+    Other mother: "Going so soon, darling? You have hardly seen anything."   <only if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.>
+    Nobody stops her. Nobody stops smiling, either.   <only if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.>
   -> next: Cutaway · Meanwhile, in the kitchen
 
 === Cutaway · Meanwhile, in the kitchen
   [on screen: "Meanwhile"]
   In the kitchen, the other father practises what he will say when she comes back.
-  Other: "Did you have a nice time, Aurie. Did you. Have a nice time."
+  Other father: "Did you have a nice time, Aurie. Did you. Have a nice time."
   [replaced by her own deed from the stretch she steered; skipped if none]
-  Other: "She asked where her real mother and father are. They always do, at first."   <only if in the talk in The other mother, Aurie asks where her real mother and father are.>
-  The other mother scrapes one plate into the bin. The plate was not touched.   <only if you chose "No, thank you. I'm not hungry." (The other mother) or you chose "I have been offered everything before. By better liars." (The other mother)>
-  Other: "She ate every bite. Lovely."   <only if you chose "*I eat. It is the best chicken I have ever had.*" (The other mother) or you chose "*I eat them.*" (The little dog)>
-  Other: "She looked in every room. Let her. It's all hers."
-  Other: "Again. And smile this time."
+  Other mother: "She asked where her real mother and father are. They always do, at first."   <only if in the talk in The other mother, Aurie asks where her real mother and father are. or in the part she steers in The other mother, Aurie asks where her real mother and father are.>
+  The other mother scrapes one plate into the bin. The plate was not touched.   <only if you chose "No, thank you. I'm not hungry." (The other mother) or you chose "I have been offered everything before. By better liars." (The other mother); not if in the part she steers in The other mother, Aurie tastes or nibbles something the other mother made, without sitting down to the meal.>
+  Other mother: "She ate every bite. Lovely."   <only if you chose "*I eat. It is the best chicken I have ever had.*" (The other mother) or you chose "*I eat them.*" (The little dog)>
+  Other mother: "She looked wherever she liked. Let her. It's all hers."
+  Other mother: "Gone home already. She will be hungrier next time."   <only if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.>
+  Other mother: "Again. And smile this time."
+  -> after this scene the story goes instead to "End of Part One · Home early", only if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.
+  -> after this scene the story goes instead to "The theatre", only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.
   -> next: The cat
 
 === Chapter 4 · Buttons :: The cat
-  Outside the front door, it is the same house.
-  Except the door to the flat below is ringed with blue and red bulbs.
-  They spell ASTOUNDING! A THEATRICAL TRIUMPH!!!
+  Outside the front door, it is the same house.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  Except the door to the flat below is ringed with blue and red bulbs.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  They spell ASTOUNDING! A THEATRICAL TRIUMPH!!!   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  When the curtain comes down she climbs back up into the garden. It is the same garden.   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  Behind her the bulbs still spell ASTOUNDING! A THEATRICAL TRIUMPH!!!   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
   Where the well should be, the grass is smooth and whole.   <only if you chose "*I find the well, so I know where to keep away from.*" (Exploring)>
   Dream: "No well. Nothing to keep away from, and that is worse."   <only if you chose "*I find the well, so I know where to keep away from.*" (Exploring)>
   On the wall sits the same black cat, from the same wall.
@@ -299,27 +357,31 @@
   [she must find "The cat went behind the tree. Find it."] -> on screen: "At her feet. It never went round the tree."
   It lands on the path beside her.
   Cat: "Good afternoon. We've met. Somewhere with a great many books."
-  Dream: "The cat just talked. I am not going to fall over."
+  Dream: "The cat just talked. I am not going to fall over."   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  Dream: "First a dog, now a cat. I am not going to fall over."   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
   Cat: "You followed me round a garden for a fortnight. I noticed."   <only if you chose "*I try to make friends with the cat.*" (Exploring)>
   Cat: "You keep a raven. I have decided not to mind."   <only if (from an earlier book) sandman:MATTHEW_RAVEN>
   Cat: "Sensible of you to bring protection."   <only if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
   [TALK with Cat: she types anything she likes, or picks a suggestion]
     Cat opens: "Well? Say something, or I shall wash."
-  > the talk can end with: "I'm sorry. Will you tell me what to do here?"  -> next: The theatre
-      Cat: "Don't eat anything you didn't bring."   <not if you chose "*I eat. It is the best chicken I have ever had.*" (The other mother) or you chose "*I eat them.*" (The little dog)>
+  > the talk can end with: "I'm sorry. Will you tell me what to do here?"  -> next: The theatre (instead: Buttons, only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.)
+      Cat: "Don't eat anything you didn't bring."   <not if you chose "*I eat. It is the best chicken I have ever had.*" (The other mother) or you chose "*I eat them.*" (The little dog); not if in the part she steers in The other mother, Aurie tastes or nibbles something the other mother made, without sitting down to the meal.>
+      Cat: "One taste, I hear. Don't eat anything else."   <only if in the part she steers in The other mother, Aurie tastes or nibbles something the other mother made, without sitting down to the meal.; not if you chose "*I eat. It is the best chicken I have ever had.*" (The other mother) or you chose "*I eat them.*" (The little dog)>
       Cat: "Too late for that, I see. Don't eat anything else."   <only if you chose "*I eat. It is the best chicken I have ever had.*" (The other mother) or you chose "*I eat them.*" (The little dog)>
-      Cat: "And mind that lit door downstairs. The theatre."
+      Cat: "And mind that lit door downstairs. The theatre."   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+      Cat: "You have seen the show already, I gather. Once is plenty."   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
       It walks off, tail up like a question mark.
       [shown: The cat will remember that.]
-  > the talk can end with: "Cats don't talk."  -> next: The theatre
+  > the talk can end with: "Cats don't talk."  -> next: The theatre (instead: Buttons, only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.)
       Cat: "Quite right. You did not hear me say that."
       It walks off, and does not look back.
 
 === The theatre
-  The door ringed with bulbs, downstairs, is the only thing in the house that has changed.
-  Dream: "That lit door downstairs. I want to see what's behind it."
+  The door ringed with bulbs, downstairs, is the only thing in the house that has changed.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  Dream: "That lit door downstairs. I want to see what's behind it."   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
   Dream: "The cat said mind it. That's why I'm going."   <only if you chose "I'm sorry. Will you tell me what to do here?" (The cat)>
-  She goes down. The door opens on dust and velvet.
+  She goes down.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  The door opens on dust and velvet.
   A small white dog in a checked bow tie wants her ticket. Torch in its mouth.
   She has none. It lets her in anyway, grudgingly.
   It trots ahead, and takes the seat beside hers.
@@ -329,9 +391,17 @@
   They unbutton themselves, like coats.
   Two young women step out, thin and pale, with button eyes.
   The faces they wore hang open behind them, still smiling.
-  Young: "Is this a dagger I see before me?"
+  Young forcible: "Is this a dagger I see before me?"
   Yes, bark the dogs.
-  Young: "And now, ladies and dogs, a volunteer!"
+  Young spink: "And now, ladies and dogs, a volunteer!"
+  [SHE STEERS, up to 6 turns. On screen: "The show is on, and every dog is watching. What do you do?" She types anything, taps a thing in the picture (the stage, the faces they wore, the little white dog, the torch), or taps one of: "*I whisper to the little dog beside me.*" / "*I clap, louder than any of the dogs.*" / "Whose faces are those, hanging up there?". Each turn the story writes what happens next.]
+    [if Aurie joins in, enjoys the show, or plays along with the performers, shown: It is the best show she has ever seen. That is what worries her.]
+    [if Aurie, though frightened, questions the performers about the empty faces hanging behind them, or stares them down from her seat, shown: Her knees knocked. She asked anyway.]
+    [if Aurie goes up onto the stage, or offers herself as the volunteer: this part ends, the story calls her back with the lines below, and then plays "*I go up on stage.*" as if she had chosen it]
+    [if Aurie refuses outright to go up, and stays in her seat: this part ends, the story calls her back with the lines below, and then plays "*I stay in my seat.*" as if she had chosen it]
+    [when her turns run out, or she walks on, the story calls her back:]
+    Little dog: "That's you, that is."   <not if in the part she steers in The theatre, Aurie refuses outright to go up, and stays in her seat.; not if in the part she steers in The theatre, Aurie goes up onto the stage, or offers herself as the volunteer.>
+    Little dog: "Suit yourself."   <only if in the part she steers in The theatre, Aurie refuses outright to go up, and stays in her seat.>
   > CHOICE: "*I go up on stage.*"  -> next: The little dog
       The little white dog in the next seat watches her go.
       A balloon on her head.
@@ -341,48 +411,49 @@
       The knife twangs into the board above her head.
       The dogs go wild.
       Her prize is a box of chocolates.
-  > CHOICE: "*I stay in my seat.*"  -> next: Buttons
+  > CHOICE: "*I stay in my seat.*"  -> next: Buttons (instead: The cat, only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.)
       The little white dog in the next seat goes up instead.
       It comes back with chocolates, and does not share.
 
 === The little dog
   Back in her seat, the little dog leans over.
-  Little: "Got any chocolates? Not the toffee ones. They stick."
-  > CHOICE: "*I give the chocolates to the little dog.*"  -> next: Buttons
-      Little: "Ta. The show goes on for ever and always, you know."
+  Little dog: "Got any chocolates? Not the toffee ones. They stick."
+  > CHOICE: "*I give the chocolates to the little dog.*"  -> next: Buttons (instead: The cat, only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.)
+      Little dog: "Ta. The show goes on for ever and always, you know."
       It does not say whether that is good.
       [shown: The little dog will remember that.]
-  > CHOICE: "*I eat them.*"  -> next: Buttons
-      Dream: "Don't eat anything you didn't bring, the cat said. Too late."   <only if you chose "I'm sorry. Will you tell me what to do here?" (The cat)>
+  > CHOICE: "*I eat them.*"  -> next: Buttons (instead: The cat, only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.)
+      Dream: "The cat said not to eat anything here. Too late."   <only if you chose "I'm sorry. Will you tell me what to do here?" (The cat)>
       Dream: "I shouldn't. I do."   <not if you chose "I'm sorry. Will you tell me what to do here?" (The cat)>
       They taste of everything she ever wanted.
       The little dog watches every one go.
 
 === Buttons
-  The curtain comes down. The white dog takes its torch and points her to the door.
-  Other: "Supper, darling!"
+  The curtain comes down. The white dog takes its torch and points her to the door.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  The garden is empty. From upstairs, a voice.   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
+  Other mother: "Supper, darling!"
   Back upstairs, the other mother is waiting in the kitchen.
   On a china plate: black cotton, a long silver needle, two black buttons.
-  Other: "They're for your eyes, darling."
-  Other: "One little thing, and you can stay for ever."
-  Other: "It won't hurt."
+  Other mother: "They're for your eyes, darling."
+  Other mother: "One little thing, and you can stay for ever."
+  Other father: "It won't hurt."
   Dream: "People always say that when it will."
   The other mother's hair drifts round her head like weed under the sea.
   A long hand settles on Aurie's shoulder.
-  [TALK with Other: she types anything she likes, or picks a suggestion]
-    Other opens: "We only want you to be happy, darling. Stay. Be ours."
+  [TALK with Other mother: she types anything she likes, or picks a suggestion]
+    Other mother opens: "We only want you to be happy, darling. Stay. Be ours."
   > the talk can end with: "No. I'm going home."  -> next: Cutaway · Meanwhile, the china plate
       Her fingers close on the stone in her pocket.   <only if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
       The hand lifts off her shoulder like a frightened spider.   <only if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
       She has to twist out from under the hand.   <not if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
       A long nail leaves a scratch on her shoulder that stings.   <not if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
       Her other parents follow her down the hall, hand in hand.
-      Other: "Come back soon, darling."
+      Other mother: "Come back soon, darling."
       Into the cold passage. She shuts her eyes.
       [she must hold "Keep your eyes shut, and walk."]
       Something very old and very slow is behind her.
   > the talk can end with: "I'll think about it."  -> next: Cutaway · Meanwhile, the china plate
-      Other: "Think as long as you like. We'll keep the plate warm."
+      Other mother: "Think as long as you like. We'll keep the plate warm."
       The hand on her shoulder lets go.
       She walks to the drawing room. Nobody stops her.
       Into the cold passage. She shuts her eyes.
@@ -408,13 +479,15 @@
   The rats from her dream come up from under the table.
   Rats: "Will she come back?"
   [replaced by her own deed from the stretch she steered; skipped if none]
-  Other: "She said she'd think about it. That is nearly yes."   <only if you chose "I'll think about it." (Buttons)>
+  Other mother: "She said she'd think about it. That is nearly yes."   <only if you chose "I'll think about it." (Buttons)>
   Rats: "She thanked the old man's mice. Nobody thanks rats."   <only if you chose "Please thank the mice for me." (The fog)>
-  Other: "She said no. They always say no, the first time."   <not if you chose "I'll think about it." (Buttons)>
-  Other: "She will. They always want to be asked twice."
-  -> next: End of Part One
+  Other mother: "She said no. They always say no, the first time."   <not if you chose "I'll think about it." (Buttons)>
+  Other mother: "She will. They always want to be asked twice."
+  -> after this scene the story goes instead to "End of Part One · The plate kept warm", only if you chose "I'll think about it." (Buttons)
+  -> after this scene the story goes instead to "End of Part One · The cat's road", only if she has at least 2 cat
+  -> next: End of Part One · The door locked
 
-=== End of Part One  (end of a part)
+=== End of Part One · The plate kept warm  (end of a part)
   She reaches the drawing room and shuts the door behind her.
   The black key is cold in her hand. She locks it.
   She opens her eyes in the armchair in her own flat, the real one.
@@ -422,8 +495,51 @@
   She does not open it again to see if the bricks are back.
   The flat is very quiet. Nobody has come home.
   Somewhere, a little white dog is eating her chocolates, slowly.   <only if you chose "*I give the chocolates to the little dog.*" (The little dog)>
-  Dream: "Come back soon, she said. As if I would."   <not if you chose "I'll think about it." (Buttons)>
+  The dream has not let her go. Not yet.
+  Dream: "We'll keep the plate warm, she said. I said I'd think about it."
+  The black key does not go back on its hook. It goes in her pocket.
+  [on screen: "Ending · The plate kept warm"]
+  [on screen: "Part Two is still being written"]
+
+=== End of Part One · The cat's road  (end of a part)
+  She reaches the drawing room. Something black slips through ahead of her.
+  She shuts the door behind them both.
+  The black key is cold in her hand. She locks it.
+  She opens her eyes in the armchair in her own flat, the real one.
+  Dream: "My own flat. It has never looked so plain, or so good."
+  The flat is very quiet. Nobody has come home.
+  Somewhere, a little white dog is eating her chocolates, slowly.   <only if you chose "*I give the chocolates to the little dog.*" (The little dog)>
+  Something warm settles across her feet. The black cat, as if it had always lived here.
+  On this side of the door it says nothing. It is only a cat.
+  It stays, all the same. It is warm, and heavy, and on her side.
+  The dream has not let her go. Not yet.
+  [on screen: "Ending · The cat's road"]
+  [on screen: "Part Two is still being written"]
+
+=== End of Part One · Home early  (end of a part)
+  The passage is colder going back. She shuts her eyes, and walks.
+  Nobody follows her. That is somehow worse.
+  She comes out into her own drawing room, and shuts the blue door behind her.
+  The black key is cold in her hand. She locks it.
+  She opens her eyes in the armchair in her own flat, the real one.
+  Dream: "I left before they were ready for me. I don't think anyone has done that before."
+  The flat is very quiet. Nobody has come home.
+  She never found out what the other mother wanted of her.
+  It will keep. That house is very good at keeping.
+  The dream has not let her go. Not yet.
+  [on screen: "Ending · Home early"]
+  [on screen: "Part Two is still being written"]
+
+=== End of Part One · The door locked  (end of a part)
+  She reaches the drawing room and shuts the door behind her.
+  The black key is cold in her hand. She locks it.
+  She opens her eyes in the armchair in her own flat, the real one.
+  Dream: "My own flat. It has never looked so plain, or so good."
+  She does not open it again to see if the bricks are back.
+  The flat is very quiet. Nobody has come home.
+  Somewhere, a little white dog is eating her chocolates, slowly.   <only if you chose "*I give the chocolates to the little dog.*" (The little dog)>
+  Dream: "Come back soon, she said. As if I would."
   The dream has not let her go. Not yet.
   On the windowsill, the black cat washes one paw, and watches the door.
-  Dream: "We'll keep the plate warm, she said. I said I'd think about it."   <only if you chose "I'll think about it." (Buttons)>
+  [on screen: "Ending · The door locked"]
   [on screen: "Part Two is still being written"]

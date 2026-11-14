@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1794508632,
+ "bookStamp": 1794630472,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -533,6 +533,7 @@
     "aurie"
    ],
    "where": [
+    "1.1",
     "1.1"
    ],
    "score": 0.472,
@@ -550,6 +551,7 @@
     "aurie"
    ],
    "where": [
+    "1.1",
     "1.1"
    ],
    "unlisted": true,
@@ -768,6 +770,7 @@
     "aurie"
    ],
    "where": [
+    "1.2",
     "1.2"
    ],
    "score": 0.471,
@@ -785,6 +788,7 @@
     "aurie"
    ],
    "where": [
+    "1.2",
     "1.2"
    ],
    "unlisted": true,
@@ -1972,7 +1976,9 @@
     "aurie"
    ],
    "where": [
-    "2.4"
+    "2.4",
+    "2.4",
+    "2.6"
    ],
    "score": null,
    "worst": null,
@@ -1989,7 +1995,9 @@
     "aurie"
    ],
    "where": [
-    "2.4"
+    "2.4",
+    "2.4",
+    "2.6"
    ],
    "unlisted": true,
    "score": null,
@@ -2268,6 +2276,38 @@
    "verdict": "not in it"
   },
   {
+   "id": "cor-2.5-coats-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.5-coats-v.mp4",
+   "stamp": "1838932:1794555129",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.5"
+   ],
+   "unlisted": true,
+   "score": 0.069,
+   "worst": 0.017,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.5-coats-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.5-coats-v.mp4",
+   "stamp": "1838932:1794555129",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.5"
+   ],
+   "unlisted": true,
+   "score": 0.166,
+   "worst": 0.106,
+   "verdict": "not in it"
+  },
+  {
    "id": "cor-2.5-dagger",
    "who": "aurie",
    "kind": "still",
@@ -2332,6 +2372,41 @@
    "unlisted": true,
    "score": 0.154,
    "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.5-knife-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.5-knife-v.mp4",
+   "stamp": "14074149:1794555127",
+   "back": false,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.5/2.5.A"
+   ],
+   "score": 0.503,
+   "worst": 0.403,
+   "verdict": "pass"
+  },
+  {
+   "id": "cor-2.5-knife-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.5-knife-v.mp4",
+   "stamp": "14074149:1794555127",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "2.5/2.5.A"
+   ],
+   "unlisted": true,
+   "score": 0.031,
+   "worst": -0.023,
    "verdict": "not in it"
   },
   {
@@ -2519,7 +2594,8 @@
    ],
    "where": [
     "2.6/2.6.A",
-    "2.6/2.6.B"
+    "2.6/2.6.B",
+    "2.98"
    ],
    "score": null,
    "worst": null,
@@ -2537,7 +2613,8 @@
    ],
    "where": [
     "2.6/2.6.A",
-    "2.6/2.6.B"
+    "2.6/2.6.B",
+    "2.98"
    ],
    "unlisted": true,
    "score": null,
@@ -2715,6 +2792,9 @@
     "aurie"
    ],
    "where": [
+    "2.96",
+    "2.97",
+    "2.98",
     "2.99"
    ],
    "score": null,
@@ -2732,6 +2812,9 @@
     "aurie"
    ],
    "where": [
+    "2.96",
+    "2.97",
+    "2.98",
     "2.99"
    ],
    "unlisted": true,
@@ -2750,6 +2833,9 @@
     "aurie"
    ],
    "where": [
+    "2.96",
+    "2.97",
+    "2.98",
     "2.99"
    ],
    "score": null,
@@ -2767,6 +2853,9 @@
     "aurie"
    ],
    "where": [
+    "2.96",
+    "2.97",
+    "2.98",
     "2.99"
    ],
    "unlisted": true,
@@ -2785,6 +2874,7 @@
     "aurie"
    ],
    "where": [
+    "2.96",
     "2.99"
    ],
    "score": 0.531,
@@ -2802,6 +2892,7 @@
     "aurie"
    ],
    "where": [
+    "2.96",
     "2.99"
    ],
    "unlisted": true,

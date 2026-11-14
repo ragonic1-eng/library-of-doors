@@ -1161,11 +1161,15 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
 
   /** Her imagined stretch is over: the story calls her back in its own voice, then the scene goes on as written. */
   const imagined = useRef(new Set<string>());
-  async function afterImagine() {
+  async function afterImagine(taken?: string) {
     const sc = scene, token = runRef.current;
     if (!sc.imagine) return;
+    // Her own play arrived at one of the scene's fixed moments: it plays as if she had picked that choice.
+    const arrived = taken ? sc.choices?.find((c) => c.id === taken) : undefined;
     setPhase("film");
-    if (await runTimeline(sc.imagine.back, token)) await afterFilm(sc, token);
+    if (!(await runTimeline(sc.imagine.back, token))) return;
+    if (arrived) return void choose(arrived);
+    await afterFilm(sc, token);
   }
 
   const openingVoice = useRef<{ scene: string; blobs: Promise<Blob | PcmFeed | null>[] } | null>(null);
@@ -2323,7 +2327,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           logLine={logLine}
           softNote={softNote}
           ripple={showRipple}
-          onDone={() => void afterImagine()}
+          onDone={(taken) => void afterImagine(taken)}
         />
       )}
 

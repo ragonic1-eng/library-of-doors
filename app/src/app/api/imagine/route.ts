@@ -46,8 +46,11 @@ function movesLeft(im: Imagine, p: Profile, bookId: string): Record<string, Cons
 }
 
 /** The first call: the beat itself. Its rules are the reply qualities of plan-coraline.md, section 2. */
-function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string }) {
-  const { book, scene, im, cast, profile: p, beatNo, steer } = args;
+function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string; earlier?: string[] }) {
+  const { book, scene, im, cast, profile: p, beatNo, steer, earlier = [] } = args;
+  // The story's fixed moments she can reach by her own play (Consequence.takes / ends): the beat stops at their edge.
+  const arrivals = Object.values(movesLeft(im, p, book.id)).filter((c) => c.takes || c.ends).map((c) => `- ${c.when}`).join("\n");
+  const leaning = !!im.goal && beatNo * 2 > im.maxBeats;
   const summary = scene.summary ?? scene.beats.filter((b) => b.text && !b.if).map((b) => b.text).join(" ");
   const people = Object.entries(cast).map(([key, c]) => {
     const rel = relationOf(p, key);
@@ -63,6 +66,8 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `THE PLACE: ${im.place}`,
     `WHO IS HERE (only these may speak; use the quoted key as "who"):\n${people}`,
     `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
+    earlier.length ? `EARLIER IN THIS SAME STRETCH, BEFORE THE TURNS BELOW, SHE DID THIS (it happened; do not repeat it or its answers):\n${earlier.map((e) => `- ${e}`).join("\n")}` : "",
+    im.where === "real" ? `THIS SIDE OF THE DOOR. This is the real house in ordinary England: damp, plain, a little dull. Nothing here is magic and nothing answers her: animals never speak, doors do not open by themselves, the grown-ups are busy and only half listening. Anything strange stays at the edge of sight and is never explained. Nobody here has button eyes or has heard of an other mother.` : "",
     `FORM. Exactly 4 paragraphs, 90 to 130 words in all: aim for about 110 (count them: never more than 130), each paragraph at most 35 words. A paragraph is either the narrator's ("who": "narrator": third person, present tense, what the room and the people in it do) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
     `1. READ HER FIRST. In "read" (private, at most 14 words): what ${p.name} is really feeling and wanting beneath what she did: fear, pride, mischief, testing them, hunger, loneliness. Answer THAT, not only the literal act.`,
     `2. MASKS. In "masks" (private, at most 14 words for each person here): what they feel, and what they let her see. What they say must fit what they let her see; what they feel leaks ONCE, through something physical the narrator notices (a hand that stops, an answer that comes too quickly, a smile held a moment too long). Never state the hidden feeling outright.`,
@@ -72,7 +77,8 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
-    `9. FORWARD. This is beat ${beatNo} of ${im.maxBeats}. ${last ? `It is the last: let the beat lean toward what comes next, without writing it: ${back}` : "Open something new each beat; do not circle."}`,
+    `9. FORWARD. This is beat ${beatNo} of at most ${im.maxBeats}.${im.goal ? ` The story is leading her toward this: ${im.goal}` : ""} ${last ? `It is the last: let the beat lean toward what comes next, without writing it: ${back}` : leaning ? "From now on the place itself leans that way (a sound, a person, a door, the light), never by telling her what to do. Open something new each beat; do not circle." : "Follow wherever she goes; open something new each beat; do not circle."}`,
+    arrivals ? `10. THRESHOLDS. These moments belong to the story's next scene, which is already filmed. If what she has just done amounts to one of them, do NOT play it out: bring her to its very edge and stop there, the last paragraph still open:\n${arrivals}` : "",
     `SOUND. The beat is never silent. "ambience": exactly one of [${sounds.ambience.join(", ")}]. "music": exactly one of [${sounds.music.join(", ")}] (the one that fits how the room feels now). Each paragraph has "sfx": null, or, only if that paragraph really contains the sound, one of these (at most two paragraphs in a beat):\n${Object.entries(sounds.sfx).map(([id, what]) => `- ${id}: ${what}`).join("\n") || "- (none)"}\nUse no name that is not on these lists.`,
     steer ? `SHE DID NOT LIKE YOUR LAST BEAT. Write that same moment again, not a later one, this way: ${steer}. Keep what she did; change how it is told and what the others do.` : "",
     `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room), ambience, music, read, masks, paragraphs (an array of {"who", "text", "sfx"}).`,
@@ -82,7 +88,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
 /** The second call, made while she reads: what the beat leaves behind, what it changes, and what she might do next. */
 function afterSystem(args: { book: Book; scene: Scene; im: Imagine; profile: Profile }) {
   const { book, scene, im, profile: p } = args;
-  const moves = Object.entries(movesLeft(im, p, book.id)).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n") || "- (none left)";
+  const moves = Object.entries(movesLeft(im, p, book.id)).map(([tag, c]) => `- ${tag}: ${c.when}${c.takes || c.ends ? " (ONLY when she has plainly set out to do exactly this, in this very turn)" : ""}`).join("\n") || "- (none left)";
   return [
     `You keep the continuity of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}. Below are what she just did and the beat that answered it (scene: ${scene.title}). Reply with ONLY a JSON object, no code fences: {"mark", "moves", "offers"}.`,
     `"mark": if HER act changed something that would still be so tomorrow (she broke, took, opened, promised, named or frightened something or someone), {"what": the fact in at most 12 words, "later": ONE sentence, at most 22 words, third person, present tense, of someone in this house noticing or dealing with it later when she is not there, dry and a little sinister}. Otherwise null. Looking, asking or refusing leaves no mark.`,
@@ -127,7 +133,7 @@ export async function POST(req: Request) {
   const body: Body = {
     bookId: cleanString(raw.bookId, 40) ?? "",
     sceneId: cleanString(raw.sceneId, 20) ?? "",
-    turns: (Array.isArray(raw.turns) ? raw.turns : []).filter((t) => t && (t.role === "player" || t.role === "story") && typeof t.text === "string" && t.text.trim()).slice(-8).map((t) => ({ role: t.role, text: String(t.text).slice(0, 1200) })),
+    turns: (Array.isArray(raw.turns) ? raw.turns : []).filter((t) => t && (t.role === "player" || t.role === "story") && typeof t.text === "string" && t.text.trim()).slice(-24).map((t) => ({ role: t.role, text: String(t.text).slice(0, 1200) })),
     playerLine: cleanString(raw.playerLine, LIMITS.line) ?? "",
     steer: cleanString(raw.steer, 120),
     profile: cleanProfile(raw.profile),
@@ -143,11 +149,15 @@ export async function POST(req: Request) {
   if (!mockMode) { const budget = await spend(); if (budget.over) { console.log(`imagine: not written, ${budget.reason}`); return NextResponse.json({ error: "capped", reason: budget.reason }, { status: 429 }); } }
 
   // A rewrite answers the same moment again: its beat number is the last one's, not a new one.
+  // A led stretch runs up to 8 beats: the writer is sent the last four exchanges whole, and only her own lines from
+  // before them, so the beat is counted on the whole stretch but the request stays short.
   const toldSoFar = body.turns.filter((t) => t.role === "story").length;
+  const earlier = body.turns.slice(0, -8).filter((t) => t.role === "player").map((t) => t.text.replace(/\s+/g, " ").slice(0, 140));
+  body.turns = body.turns.slice(-8);
   const beatNo = Math.min(im.maxBeats, toldSoFar + (body.steer ? 0 : 1));
   const did = body.steer ? body.turns.filter((t) => t.role === "player").at(-1)?.text ?? "" : body.playerLine.trim();
   const messages = [
-    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer }) },
+    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
     { role: "user", content: body.steer ? `(Not like that. Again, ${body.steer}.)` : did || `(${body.profile.name} does nothing, and says nothing.)` },
   ];

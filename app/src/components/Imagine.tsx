@@ -17,7 +17,7 @@ interface Para { who: string; text: string; sfx?: string | null }
 type Line = { head?: { mood: string; ambience: string | null; music: string | null }; p?: Para; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
-const PICTURES = 6; // pictures she may have drawn in a book for now (about 0.46 yuan each)
+const PICTURES = 12; // pictures she may have drawn in a book (six until the stretches grew to 8 beats, 2026-11-14)
 const REDO_MS = 9000; // how long "Not like that" stays after a beat
 const REDOS = 2; // rewrites in one stretch (each costs a beat)
 // A voice take costs about twenty times the words (production/budget.md): the people's spoken lines are voiced
@@ -44,7 +44,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   logLine: (who: string, text: string) => void;
   softNote: (text: string) => void;
   ripple: (text?: string) => void;
-  onDone: () => void;
+  onDone: (taken?: string) => void; // taken: the choice of the scene her own play arrived at (Consequence.takes)
 }) {
   const [paras, setParas] = useState<Para[]>([]); // the beat on screen, as far as it has been written
   const [shown, setShown] = useState(0); // how many of them she has been shown
@@ -88,7 +88,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     return () => { clearTimeout(first); clearInterval(every); };
   }, [mine, drawn, im.things, paras.length]);
 
-  const finish = () => { token.current++; stopVoices(); onDone(); };
+  const finish = (taken?: string) => { token.current++; stopVoices(); onDone(taken); };
 
   /** What the beat changes in the story: the moves her act earned, and the mark it leaves. */
   const applied = (b: StoryBeat, base: Profile, line: string): Profile => {
@@ -215,7 +215,9 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     save(applied(b, base, said));
     await telling;
     if (t !== token.current) return;
-    if (told.current >= im.maxBeats) { await sleep(1600); if (t === token.current) finish(); return; }
+    // Her own play reached one of the story's fixed moments (an arrival), or the stretch has run its length.
+    const arrived = b.moves.map((tag) => im.moves?.[tag]).find((c) => c && (c.takes || c.ends));
+    if (arrived || told.current >= im.maxBeats) { await sleep(1600); if (t === token.current) finish(arrived?.takes); return; }
     setOffers(b.offers.length === 3 ? b.offers : im.offers);
     setMine(true);
     if (redone.current < REDOS) { setRedo("offer"); setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS); }
@@ -271,7 +273,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         <form className="say" onSubmit={(e) => { e.preventDefault(); if (input.trim()) void act(input.trim()); }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={`Do or say anything, as ${profile.name}…`} enterKeyHint="send" autoComplete="off" autoCapitalize="sentences" maxLength={300} />
           <button type="submit" disabled={!input.trim()}>Do it</button>
-          {told.current > 0 && <button type="button" className="ghost" onClick={finish}>Walk on</button>}
+          {told.current > 0 && <button type="button" className="ghost" onClick={() => finish()}>Walk on</button>}
         </form>
       )}
     </section>

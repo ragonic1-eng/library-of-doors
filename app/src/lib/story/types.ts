@@ -114,6 +114,12 @@ export interface Consequence {
   ripple?: string; // a diegetic line shown when it fires ("Somewhere above, a man begins to weep.")
   echo?: { text: string; knownBy: string[] }; // a story fact later characters may know and mention
   requires?: Requires; // only on the menu when earlier events make it possible
+  // In a stretch she steers herself (Imagine.moves) a move may be an ARRIVAL: her own play has reached one of the
+  // story's fixed moments. `takes` names a choice of the scene: the stretch ends and that choice plays as if she had
+  // picked it (its filmed aftermath, its effects, its next). `ends` ends the stretch with no choice taken: the scene
+  // goes on to its talk, its choices or its next (a `branch` can read the flag this move set).
+  takes?: string;
+  ends?: boolean;
 }
 
 export interface Conversation {
@@ -142,13 +148,16 @@ export interface Conversation {
  *  beat of several voices, two or three times, before the authored story calls her back (plan-coraline.md, section 5). */
 export interface Imagine {
   prompt: string; // what the screen asks her
-  where: "other" | "dream"; // the other side of the door, or a dream: never the real house (check-story enforces it)
+  // The other side of the door, a dream, or (owner, 2026-11-14: "the game can be leading but the player gets to
+  // generate its subsequent scene") the real house, which stays ordinary: nothing there is magic or answers her.
+  where: "other" | "dream" | "real";
   place: string; // the room as it stands, for the writer and for a picture of it: what is here, how it looks
   cast: string[]; // who is here and may speak (character keys); the narrator always may
   offers: string[]; // her first three ways in; after that each beat brings three new ones
   things?: ImagineThing[]; // things in the picture she can tap
   senses: string[]; // what can be smelt, touched or heard here: every beat uses one
-  maxBeats: number; // 2 or 3, then the story calls her back
+  maxBeats: number; // 2 to 8 beats at most, then the story calls her back (she may arrive sooner: see Consequence.takes)
+  goal?: string; // where the story is leading her: the fixed moment this stretch ends at (needed past 3 beats)
   back: Beat[]; // how the story calls her back, in its own voice
   moves?: Record<string, Consequence>; // what her acts here can change in the story (each at most once)
 }

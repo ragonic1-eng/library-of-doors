@@ -12,7 +12,8 @@
     "PART ONE (2026-11-12, owner: \"build coraline\"): the library, the small door, Episode 1 (1.1 to 1.5, with the dream 1.31) and Episode 2 (2.1 to 2.6, with exploring 2.32, the little dog 2.51, the buttons dead end 2.69, cutaways 2.31 and 2.62). 2.99 closes Part One; Part Two is not written yet.",
     "Part One's words were signed off by the owner on 2026-11-13 (\"2-4 approved\", item 4). They are not recorded yet (unvoiced): lines show for their reading time until a narrator voice is chosen.",
     "Its door stays shut (status planning) until the pictures are made and the owner has seen them. Every character sheet of Part One is approved except the young doubles of the two actresses (drawn, waiting).",
-    "Scene ids follow story-map-coraline.md; 1.31, 2.32, 2.51, 2.62 and 2.69 are scenes the map folds into its numbered ones. Find spots and tappable things were set from the drawn pictures on 2026-11-13 (the theatre's wait for its stills)."
+    "Scene ids follow story-map-coraline.md; 1.31, 2.32, 2.51, 2.62 and 2.69 are scenes the map folds into its numbered ones. Find spots and tappable things were set from the drawn pictures on 2026-11-13 (the theatre's wait for its stills).",
+    "LED OPEN PLAY (2026-11-14, owner: \"the game can be leading but the player gets to generate its subsequent scene... more endings but fixed ones\"): seven stretches she steers (1.1 the garden and 1.2 the wet evening in the real house, the dream, 2.2, 2.3, 2.32, 2.5), up to 39 beats in all, each with a goal; her own play can arrive at a scene's choices (a move that takes one) or leave 2.32 three ways (the garden, the theatre first, or home). Part One has four fixed endings (2.99 The door locked, 2.96 The plate kept warm, 2.97 The cat's road, 2.98 Home early) and the dead end 2.69."
   ],
   "sounds": {
     "music": [
@@ -507,6 +508,9 @@
           "sfx": "long-grass"
         },
         {
+          "text": "An old tennis court. A rockery. A meadow where nobody has cut the grass."
+        },
+        {
           "text": "A hedgehog. A snakeskin with no snake in it."
         },
         {
@@ -524,7 +528,11 @@
         },
         {
           "text": "Then it slips away.",
-          "sfx": "cat-drop-wall"
+          "sfx": "cat-drop-wall",
+          "still": "cor-1.1-garden",
+          "cast": [
+            "aurie"
+          ]
         }
       ],
       "choices": [
@@ -574,6 +582,9 @@
           "effects": {
             "flags": {
               "CAT_CHASED": true
+            },
+            "vars": {
+              "cat": 1
             }
           },
           "remembered": "The cat will remember that.",
@@ -592,12 +603,89 @@
           "text": "*I stay where I can see the house.*",
           "aftermath": [
             {
-              "text": "She keeps to the lawn. The garden keeps its secrets."
+              "text": "For what is left of the fortnight she keeps to the lawn. The garden keeps the rest of its secrets."
             }
           ],
           "next": "1.2"
         }
-      ]
+      ],
+      "imagine": {
+        "where": "real",
+        "prompt": "The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?",
+        "place": "The garden of an old English house split into flats, in a damp grey autumn: a wide lawn gone to seed, an old tennis court with a sagging net, a rose garden of stunted, fly-blown bushes, a rockery, a ring of squidgy brown toadstools that smell dreadful if trodden on, a high brick wall, a great beech tree, stone steps up the side of the house to the top flat, a low cellar door, and beyond the lawn a meadow of long grass where, somewhere, an old deep well is boarded over; nobody has shown her where. Miss Spink and Miss Forcible, the two retired actresses from the flat below, are out with their small white dog, in no hurry. A black cat comes and goes along the wall; it is a cat, and says nothing.",
+        "cast": [
+          "spink",
+          "forcible"
+        ],
+        "offers": [
+          "*I walk the old tennis court from end to end.*",
+          "Excuse me. Where is this well I'm to keep away from?",
+          "*I turn over every stone in the rockery.*"
+        ],
+        "things": [
+          {
+            "id": "steps",
+            "label": "the steps",
+            "line": "*I climb the stone steps to the old man's flat, and listen at his door.*",
+            "x": 0.86,
+            "y": 0.47,
+            "r": 0.08
+          },
+          {
+            "id": "tree",
+            "label": "the beech tree",
+            "line": "*I climb the beech tree, as high as it will let me.*",
+            "x": 0.68,
+            "y": 0.27,
+            "r": 0.09
+          },
+          {
+            "id": "cellar",
+            "label": "the cellar door",
+            "line": "*I try the low door under the house.*",
+            "x": 0.12,
+            "y": 0.66,
+            "r": 0.08
+          },
+          {
+            "id": "wall",
+            "label": "the wall",
+            "line": "*I walk along the top of the garden wall, where the cat sits.*",
+            "x": 0.72,
+            "y": 0.6,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "wet grass soaking her jeans to the knee",
+          "the dreadful smell of the toadstools",
+          "cold moss on old brick",
+          "woodsmoke from somebody's chimney",
+          "the dry papery snakeskin in her fingers"
+        ],
+        "maxBeats": 5,
+        "goal": "Her fortnight of exploring ends one of two ways: she goes out into the long meadow to find the old well, or she sets herself to making friends with the haughty black cat. Until then the garden is hers: let her find small real things in it, and let the two actresses talk.",
+        "back": [
+          {
+            "text": "The fortnight is nearly gone. Two things in the garden are still not hers."
+          }
+        ],
+        "moves": {
+          "WELL_HUNT": {
+            "when": "Aurie goes out into the meadow or the long grass to look for the old well.",
+            "takes": "1.1.A"
+          },
+          "CAT_COAXED": {
+            "when": "Aurie sets herself to follow, coax, feed or make friends with the black cat.",
+            "takes": "1.1.B"
+          },
+          "HEARD_THEM_OUT": {
+            "when": "Aurie is kind to the two actresses, or listens properly to one of their stories.",
+            "trust": 1,
+            "ripple": "The two actresses will remember that."
+          }
+        }
+      }
     },
     "1.2": {
       "id": "1.2",
@@ -684,7 +772,12 @@
           "sfx": "bricks"
         },
         {
-          "text": "Her mother locks it again, and hangs the key back with the others."
+          "text": "Her mother locks it again, and hangs the key back with the others.",
+          "still": "cor-1.2-key",
+          "cast": [
+            "aurie",
+            "mother"
+          ]
         },
         {
           "who": "father",
@@ -720,7 +813,87 @@
           ],
           "next": "1.3"
         }
-      ]
+      ],
+      "imagine": {
+        "where": "real",
+        "prompt": "By evening it is still raining. A locked door, and your father's stew. What do you do?",
+        "place": "The kitchen of the real flat on a wet evening: yellow walls, a wooden table with a cloth, packing boxes not yet unpacked, a kettle on the black range, a microwave on the counter, a freezer full of boxes, a row of old keys on hooks high by the door with one big black one among them, rain on the tall window. Her mother is unpacking, and answers half of what is said to her. Her father is at his keyboard in the study through the open door, proud of a leek and potato stew that has come out green.",
+        "cast": [
+          "mother",
+          "father"
+        ],
+        "offers": [
+          "Why would anyone brick up a door?",
+          "*I stand under the hooks and look at the black key.*",
+          "*I lift the lid and look at the stew.*"
+        ],
+        "things": [
+          {
+            "id": "keys",
+            "label": "the keys",
+            "line": "*I reach up for the black key.*",
+            "x": 0.28,
+            "y": 0.25,
+            "r": 0.08
+          },
+          {
+            "id": "kettle",
+            "label": "the kettle",
+            "line": "*I put the kettle on, loudly, and wait to be noticed.*",
+            "x": 0.17,
+            "y": 0.56,
+            "r": 0.07
+          },
+          {
+            "id": "window",
+            "label": "the window",
+            "line": "*I press my nose to the window and watch the rain.*",
+            "x": 0.73,
+            "y": 0.43,
+            "r": 0.09
+          },
+          {
+            "id": "freezer",
+            "label": "the microwave",
+            "line": "*I look in the freezer for something that is not stew.*",
+            "x": 0.25,
+            "y": 0.5,
+            "r": 0.07
+          }
+        ],
+        "senses": [
+          "rain rattling the tall window",
+          "the smell of leeks and tarragon",
+          "cold lino through her socks",
+          "the click of her father's keyboard through the door",
+          "cardboard and packing tape"
+        ],
+        "maxBeats": 4,
+        "goal": "The evening ends at supper: she sits down to her father's green stew, or she finds herself something from the freezer instead. Her parents stay kind, busy and ordinary. The black key stays on its hook tonight; the door in the corner stays locked.",
+        "back": [
+          {
+            "who": "father",
+            "text": "Supper! It's stew. It's meant to be that colour.",
+            "unless": [
+              "C_SAT_TO_STEW"
+            ]
+          }
+        ],
+        "moves": {
+          "OWN_SUPPER": {
+            "when": "Aurie gets herself a pizza or chips from the freezer instead of the stew.",
+            "takes": "1.2.A"
+          },
+          "SAT_TO_STEW": {
+            "when": "Aurie sits down to eat or taste her father's stew.",
+            "takes": "1.2.B"
+          },
+          "KEY_EYED": {
+            "when": "Aurie tries to take, touch or ask for the black key.",
+            "ripple": "Her mother hangs the black key one hook higher."
+          }
+        }
+      }
     },
     "1.3": {
       "id": "1.3",
@@ -916,7 +1089,7 @@
           "a thin high singing",
           "the smell of earth and old cellars"
         ],
-        "maxBeats": 2,
+        "maxBeats": 5,
         "back": [
           {
             "text": "The dream ends the way dreams do, in the middle of something.",
@@ -938,7 +1111,8 @@
             },
             "ripple": "She was afraid of them, and she listened anyway."
           }
-        }
+        },
+        "goal": "The rats' song is about her, and about a door. Before the dream ends they finish it, or she stops them. She is Dream: a dream obeys her a little, and this one remembers that only slowly."
       },
       "next": "1.4"
     },
@@ -1694,7 +1868,7 @@
           "the small click of button eyes when a head turns",
           "the rough white tablecloth under her fingers"
         ],
-        "maxBeats": 3,
+        "maxBeats": 6,
         "back": [
           {
             "text": "The other mother smooths the tablecloth flat with one long hand."
@@ -1702,25 +1876,45 @@
           {
             "text": "Manners, darling. It's getting cold.",
             "who": "other-mother",
-            "sfx": "chair-scrape"
+            "sfx": "chair-scrape",
+            "unless": [
+              "C_SAT_AND_ATE"
+            ]
           }
         ],
         "moves": {
           "ATE": {
-            "when": "Aurie eats or drinks something the other mother made.",
+            "when": "Aurie tastes or nibbles something the other mother made, without sitting down to the meal.",
             "effects": {
               "vars": {
                 "fog": 1
               }
             },
-            "ripple": "It is the best thing she has ever eaten. That is the trouble."
+            "ripple": "One taste, and she wants the rest. That is the trouble."
           },
           "DEFIED": {
             "when": "Aurie openly refuses, insults or defies the other mother to her face.",
             "fear": 1,
             "ripple": "The other mother will remember that. Fondly."
+          },
+          "SAT_AND_ATE": {
+            "when": "Aurie sits down and eats the dinner as a meal, not just a taste.",
+            "takes": "2.2.A"
+          },
+          "WOULD_NOT_EAT": {
+            "when": "Aurie tells them plainly that she will not eat their dinner at all.",
+            "takes": "2.2.B"
+          },
+          "ASKED_AT_TABLE": {
+            "when": "Aurie asks where her real mother and father are.",
+            "effects": {
+              "flags": {
+                "ASKED_PARENTS": true
+              }
+            }
           }
-        }
+        },
+        "goal": "They want one thing tonight: for her to sit down and eat the dinner they made her. Everything in the room leans toward the chair pulled out for her. It ends when she eats the meal, or tells them plainly that she will not."
       },
       "conversation": {
         "character": "other-mother",
@@ -1797,7 +1991,16 @@
           "remembered": "The other mother will remember that.",
           "aftermath": [
             {
-              "text": "She is starving. She does not eat."
+              "text": "She is starving. She does not eat.",
+              "unless": [
+                "C_ATE"
+              ]
+            },
+            {
+              "text": "One taste was all. She does not eat another bite.",
+              "if": [
+                "C_ATE"
+              ]
             },
             {
               "text": "The other mother's smile stays exactly where it is."
@@ -1951,10 +2154,10 @@
           "the soft rush of many small feet",
           "the quilt, too soft, like something breathing"
         ],
-        "maxBeats": 3,
+        "maxBeats": 5,
         "back": [
           {
-            "text": "In the doorway now, an old man in a tall black hat."
+            "text": "In the doorway now, the old man from the top flat, or something like him, in a tall black hat."
           },
           {
             "text": "Rats pour up his coat like water running the wrong way.",
@@ -1971,7 +2174,7 @@
         ],
         "moves": {
           "PLAYED": {
-            "when": "Aurie plays with the toys, wears the clothes, or lets the room delight her.",
+            "when": "Aurie tries on the clothes, or lets one of the toys delight her for a moment.",
             "effects": {
               "vars": {
                 "fog": 1
@@ -1987,8 +2190,17 @@
               }
             },
             "ripple": "She was afraid, and she looked anyway."
+          },
+          "WALKED_OUT": {
+            "when": "Aurie leaves the bedroom to see the rest of the flat.",
+            "takes": "2.3.A"
+          },
+          "SETTLED_IN": {
+            "when": "Aurie settles down to play with the toys for a good long while.",
+            "takes": "2.3.B"
           }
-        }
+        },
+        "goal": "The room wants her to stay and play for ever; the rest of the flat is waiting beyond its door. It ends when she walks out to explore, or settles down to play."
       },
       "choices": [
         {
@@ -2033,7 +2245,7 @@
       "ambience": "other-kitchen",
       "source": "plan-coraline.md sections 5 and 6 (2.3A, exploring the flat)",
       "recap": "She explored the other flat, room by room, while her other parents watched.",
-      "summary": "Aurie is exploring the other flat on her own. Every room is almost hers and not quite: the hall picture of the boy with bubbles, the drawing room with the pale blue door open on the cold passage, the two studies, the front door. Her other mother and other father watch from the kitchen doorway, smiling, and let her look.",
+      "summary": "Aurie is exploring the other flat on her own. Every room is almost hers and not quite: the hall picture of the boy with bubbles, the drawing room with the pale blue door open on the cold passage she came by, the two studies, the front door. Outside the front door are the garden and, down a few steps, the door of the flat below, ringed with flashing coloured bulbs. Her other mother and other father watch from the kitchen doorway, smiling, and let her look.",
       "beats": [
         {
           "text": "Every room is almost hers.",
@@ -2043,7 +2255,7 @@
           ]
         },
         {
-          "text": "The drawing-room door stands open on the cold dark passage."
+          "text": "In the drawing room, the small blue door stands open on the cold dark passage."
         },
         {
           "text": "In the other father's study, the keyboard has no letters on its keys.",
@@ -2059,12 +2271,19 @@
             "other-mother",
             "other-father"
           ]
+        },
+        {
+          "text": "Through the glass of the front door: a garden, and below it a door ringed with flashing bulbs."
+        },
+        {
+          "who": "dream",
+          "text": "A garden. From the kitchen window there was nothing out there at all."
         }
       ],
       "imagine": {
         "where": "other",
         "prompt": "The flat is yours to explore. Where do you go?",
-        "place": "The other flat, almost Aurie's own: a long hall with an old picture of a boy blowing bubbles, a tall mirror that was once a wardrobe door, the drawing room with grandmother's furniture and the pale blue door in the corner standing open on a cold dark passage, two studies, a front door with a bright afternoon behind its glass. The other mother and the other father stand in the kitchen doorway at the end of the hall, smiling, button eyes catching the light.",
+        "place": "The other flat, almost Aurie's own: a long hall with an old picture of a boy blowing bubbles, a tall mirror that was once a wardrobe door, the drawing room with grandmother's furniture and the pale blue door in the corner standing open on the cold dark passage she came by, two studies, bedrooms, a front door with a bright afternoon behind its glass. Outside that door are the garden and, down a few steps, the door of the flat below, ringed with flashing blue and red bulbs. The other mother and the other father stand in the kitchen doorway at the end of the hall, smiling, button eyes catching the light. They let her go wherever she likes.",
         "cast": [
           "other-mother",
           "other-father"
@@ -2072,7 +2291,7 @@
         "offers": [
           "*I look for my real parents' bedroom.*",
           "*I open the father's study and read what is on the screen.*",
-          "Why does everything here look like home?"
+          "*I go out, and down to the door with the flashing bulbs.*"
         ],
         "things": [
           {
@@ -2115,17 +2334,59 @@
           "the soft click of button eyes turning to follow her",
           "the smooth cold glass of the mirror"
         ],
-        "maxBeats": 3,
+        "maxBeats": 8,
         "back": [
           {
             "who": "other-mother",
-            "text": "Go and play outside, darling. We'll be here when you get back."
+            "text": "Go and play outside, darling. We'll be here when you get back.",
+            "unless": [
+              "THEATRE_FIRST",
+              "WENT_HOME",
+              "C_OUT_TO_GARDEN"
+            ]
           },
           {
-            "text": "Outside, a cat cries, once."
+            "text": "Outside, a cat cries, once.",
+            "unless": [
+              "THEATRE_FIRST",
+              "WENT_HOME",
+              "C_OUT_TO_GARDEN"
+            ]
           },
           {
-            "text": "She opens the front door, for air."
+            "text": "She opens the front door, for air.",
+            "unless": [
+              "THEATRE_FIRST",
+              "WENT_HOME",
+              "C_OUT_TO_GARDEN"
+            ]
+          },
+          {
+            "text": "Round the door below, the bulbs go on flashing. Blue. Red. Blue.",
+            "if": [
+              "THEATRE_FIRST"
+            ],
+            "sfx": "bulbs-buzz"
+          },
+          {
+            "who": "other-mother",
+            "text": "The show, darling! They have been rehearsing it for you.",
+            "if": [
+              "THEATRE_FIRST"
+            ]
+          },
+          {
+            "who": "other-mother",
+            "text": "Going so soon, darling? You have hardly seen anything.",
+            "if": [
+              "WENT_HOME"
+            ]
+          },
+          {
+            "text": "Nobody stops her. Nobody stops smiling, either.",
+            "if": [
+              "WENT_HOME"
+            ]
           }
         ],
         "moves": {
@@ -2146,8 +2407,32 @@
               }
             },
             "ripple": "It would be so easy to stay."
+          },
+          "OUT_TO_GARDEN": {
+            "when": "Aurie goes out of the front door into the garden.",
+            "ends": true
+          },
+          "DOWN_TO_LIGHTS": {
+            "when": "Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.",
+            "ends": true,
+            "effects": {
+              "flags": {
+                "THEATRE_FIRST": true
+              }
+            }
+          },
+          "BACK_THROUGH_DOOR": {
+            "when": "Aurie goes back through the pale blue door into the cold passage, meaning to go home.",
+            "ends": true,
+            "effects": {
+              "flags": {
+                "WENT_HOME": true
+              }
+            },
+            "ripple": "Nobody has ever left so soon."
           }
-        }
+        },
+        "goal": "The flat is hers to search for as long as she likes, and it shows her a little more of what is wrong with it each time. Sooner or later she leaves it one of three ways: out of the front door into the garden, where a cat is waiting; down the steps to the door ringed with lights; or back through the pale blue door into the passage, to go home."
       },
       "next": "2.31"
     },
@@ -2190,7 +2475,10 @@
           "if": [
             "BELDAM_WARY"
           ],
-          "sfx": "buttons-click"
+          "sfx": "buttons-click",
+          "unless": [
+            "C_ATE"
+          ]
         },
         {
           "who": "other-mother",
@@ -2201,7 +2489,14 @@
         },
         {
           "who": "other-mother",
-          "text": "She looked in every room. Let her. It's all hers."
+          "text": "She looked wherever she liked. Let her. It's all hers."
+        },
+        {
+          "who": "other-mother",
+          "text": "Gone home already. She will be hungrier next time.",
+          "if": [
+            "WENT_HOME"
+          ]
         },
         {
           "who": "other-mother",
@@ -2209,7 +2504,25 @@
         }
       ],
       "next": "2.4",
-      "fx": "dust"
+      "fx": "dust",
+      "branch": [
+        {
+          "requires": {
+            "flags": [
+              "WENT_HOME"
+            ]
+          },
+          "next": "2.98"
+        },
+        {
+          "requires": {
+            "flags": [
+              "THEATRE_FIRST"
+            ]
+          },
+          "next": "2.5"
+        }
+      ]
     },
     "2.4": {
       "id": "2.4",
@@ -2228,14 +2541,40 @@
           "still": "cor-2.4-house",
           "cast": [
             "aurie"
+          ],
+          "unless": [
+            "THEATRE_FIRST"
           ]
         },
         {
           "text": "Except the door to the flat below is ringed with blue and red bulbs.",
-          "sfx": "bulbs-buzz"
+          "sfx": "bulbs-buzz",
+          "unless": [
+            "THEATRE_FIRST"
+          ]
         },
         {
-          "text": "They spell ASTOUNDING! A THEATRICAL TRIUMPH!!!"
+          "text": "They spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+          "unless": [
+            "THEATRE_FIRST"
+          ]
+        },
+        {
+          "text": "When the curtain comes down she climbs back up into the garden. It is the same garden.",
+          "if": [
+            "THEATRE_FIRST"
+          ],
+          "still": "cor-2.4-house",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Behind her the bulbs still spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+          "if": [
+            "THEATRE_FIRST"
+          ],
+          "sfx": "bulbs-buzz"
         },
         {
           "text": "Where the well should be, the grass is smooth and whole.",
@@ -2300,7 +2639,17 @@
         },
         {
           "who": "dream",
-          "text": "The cat just talked. I am not going to fall over."
+          "text": "The cat just talked. I am not going to fall over.",
+          "unless": [
+            "THEATRE_FIRST"
+          ]
+        },
+        {
+          "who": "dream",
+          "text": "First a dog, now a cat. I am not going to fall over.",
+          "if": [
+            "THEATRE_FIRST"
+          ]
         },
         {
           "who": "cat",
@@ -2382,6 +2731,17 @@
               "who": "cat",
               "text": "Don't eat anything you didn't bring.",
               "unless": [
+                "ATE",
+                "C_ATE"
+              ]
+            },
+            {
+              "who": "cat",
+              "text": "One taste, I hear. Don't eat anything else.",
+              "if": [
+                "C_ATE"
+              ],
+              "unless": [
                 "ATE"
               ]
             },
@@ -2394,13 +2754,33 @@
             },
             {
               "who": "cat",
-              "text": "And mind that lit door downstairs. The theatre."
+              "text": "And mind that lit door downstairs. The theatre.",
+              "unless": [
+                "THEATRE_FIRST"
+              ]
+            },
+            {
+              "who": "cat",
+              "text": "You have seen the show already, I gather. Once is plenty.",
+              "if": [
+                "THEATRE_FIRST"
+              ]
             },
             {
               "text": "It walks off, tail up like a question mark."
             }
           ],
-          "next": "2.5"
+          "next": "2.5",
+          "branch": [
+            {
+              "requires": {
+                "flags": [
+                  "THEATRE_FIRST"
+                ]
+              },
+              "next": "2.6"
+            }
+          ]
         },
         {
           "id": "2.4.B",
@@ -2414,7 +2794,17 @@
               "text": "It walks off, and does not look back."
             }
           ],
-          "next": "2.5"
+          "next": "2.5",
+          "branch": [
+            {
+              "requires": {
+                "flags": [
+                  "THEATRE_FIRST"
+                ]
+              },
+              "next": "2.6"
+            }
+          ]
         }
       ]
     },
@@ -2430,11 +2820,17 @@
       "summary": "Aurie is in the other flat below, which is a small old theatre full of velvet and dust. A small fluffy white dog in a red checked bow tie took her ticket at the door with a torch in its mouth, then trotted ahead and took the seat beside hers. The audience is all dogs. On the stage the other Miss Spink and the other Miss Forcible have unbuttoned themselves like coats and stepped out as two thin young women with button eyes; the faces they wore hang open behind them, still smiling. The little white dog in the next seat whispers to her. The show is about to want a volunteer.",
       "beats": [
         {
-          "text": "The door ringed with bulbs, downstairs, is the only thing in the house that has changed."
+          "text": "The door ringed with bulbs, downstairs, is the only thing in the house that has changed.",
+          "unless": [
+            "THEATRE_FIRST"
+          ]
         },
         {
           "who": "dream",
-          "text": "That lit door downstairs. I want to see what's behind it."
+          "text": "That lit door downstairs. I want to see what's behind it.",
+          "unless": [
+            "THEATRE_FIRST"
+          ]
         },
         {
           "who": "dream",
@@ -2444,7 +2840,13 @@
           ]
         },
         {
-          "text": "She goes down. The door opens on dust and velvet.",
+          "text": "She goes down.",
+          "unless": [
+            "THEATRE_FIRST"
+          ]
+        },
+        {
+          "text": "The door opens on dust and velvet.",
           "still": "cor-2.5-foyer",
           "cast": [
             "aurie",
@@ -2520,7 +2922,7 @@
       "imagine": {
         "where": "other",
         "prompt": "The show is on, and every dog is watching. What do you do?",
-        "place": "A small old theatre in the other flat below: red velvet seats in rows, every seat filled with a small dog, terriers mostly, a high wooden stage lit by footlights and flashing coloured bulbs, a painted backdrop of a moonlit garden. On the stage two thin pale young women with black button eyes, one in green tights and high brown boots, one in a white dress with flowers in long yellow hair, holding a stage dagger; behind them, hanging open like empty coats, the two glamorous women they stepped out of, empty, the faces still smiling. In the seat beside Aurie, a small fluffy white spitz in a red checked tuxedo bib, its little torch on the seat beside it.",
+        "place": "A small old theatre in the other flat below: red velvet seats in rows, every seat filled with a small dog, terriers mostly, a high wooden stage lit by footlights and flashing coloured bulbs, a painted backdrop of a moonlit garden. On the stage two thin pale young women with black button eyes, one with a sharp black bob in a short green velvet tunic, green tights and high brown boots, one in a clinging ivory silk gown with small white flowers in her long black hair, holding a stage dagger; behind them, hanging open like empty coats, the two glamorous women they stepped out of, empty, the faces still smiling. In the seat beside Aurie, a small fluffy white spitz in a red checked tuxedo bib, its little torch on the seat beside it.",
         "cast": [
           "young-spink",
           "young-forcible",
@@ -2529,7 +2931,7 @@
         "offers": [
           "*I whisper to the little dog beside me.*",
           "*I clap, louder than any of the dogs.*",
-          "Whose bodies are those, hanging up there?"
+          "Whose faces are those, hanging up there?"
         ],
         "things": [
           {
@@ -2543,7 +2945,7 @@
           {
             "id": "shells",
             "label": "the faces they wore",
-            "line": "*I go and touch the empty shapes hanging behind them.*",
+            "line": "*I stand up in my seat to see the hanging faces better.*",
             "x": 0.7,
             "y": 0.4,
             "r": 0.08
@@ -2573,11 +2975,22 @@
           "petals underfoot",
           "the flash of blue and red bulbs"
         ],
-        "maxBeats": 3,
+        "maxBeats": 6,
         "back": [
           {
             "who": "little-dog",
-            "text": "That's you, that is."
+            "text": "That's you, that is.",
+            "unless": [
+              "C_KEPT_HER_SEAT",
+              "C_VOLUNTEERED"
+            ]
+          },
+          {
+            "who": "little-dog",
+            "text": "Suit yourself.",
+            "if": [
+              "C_KEPT_HER_SEAT"
+            ]
           }
         ],
         "moves": {
@@ -2591,15 +3004,24 @@
             "ripple": "It is the best show she has ever seen. That is what worries her."
           },
           "FACED": {
-            "when": "Aurie, though frightened, goes close to the empty shapes hanging on the stage or confronts the performers.",
+            "when": "Aurie, though frightened, questions the performers about the empty faces hanging behind them, or stares them down from her seat.",
             "effects": {
               "traits": {
                 "courage": 1
               }
             },
-            "ripple": "Her knees knocked. She went anyway."
+            "ripple": "Her knees knocked. She asked anyway."
+          },
+          "VOLUNTEERED": {
+            "when": "Aurie goes up onto the stage, or offers herself as the volunteer.",
+            "takes": "2.5.A"
+          },
+          "KEPT_HER_SEAT": {
+            "when": "Aurie refuses outright to go up, and stays in her seat.",
+            "takes": "2.5.B"
           }
-        }
+        },
+        "goal": "The show wants a volunteer from the audience, and every dog in the house is looking at her. It ends when she goes up on the stage, or flatly refuses and keeps her seat."
       },
       "choices": [
         {
@@ -2676,7 +3098,17 @@
               "text": "It comes back with chocolates, and does not share."
             }
           ],
-          "next": "2.6"
+          "next": "2.6",
+          "branch": [
+            {
+              "requires": {
+                "flags": [
+                  "THEATRE_FIRST"
+                ]
+              },
+              "next": "2.4"
+            }
+          ]
         }
       ]
     },
@@ -2722,7 +3154,17 @@
               "text": "It does not say whether that is good."
             }
           ],
-          "next": "2.6"
+          "next": "2.6",
+          "branch": [
+            {
+              "requires": {
+                "flags": [
+                  "THEATRE_FIRST"
+                ]
+              },
+              "next": "2.4"
+            }
+          ]
         },
         {
           "id": "2.51.B",
@@ -2738,7 +3180,7 @@
           "aftermath": [
             {
               "who": "dream",
-              "text": "Don't eat anything you didn't bring, the cat said. Too late.",
+              "text": "The cat said not to eat anything here. Too late.",
               "if": [
                 "CAT_ADVICE"
               ]
@@ -2757,7 +3199,17 @@
               "text": "The little dog watches every one go."
             }
           ],
-          "next": "2.6"
+          "next": "2.6",
+          "branch": [
+            {
+              "requires": {
+                "flags": [
+                  "THEATRE_FIRST"
+                ]
+              },
+              "next": "2.4"
+            }
+          ]
         }
       ]
     },
@@ -2779,6 +3231,19 @@
           "cast": [
             "aurie",
             "little-dog"
+          ],
+          "unless": [
+            "THEATRE_FIRST"
+          ]
+        },
+        {
+          "text": "The garden is empty. From upstairs, a voice.",
+          "if": [
+            "THEATRE_FIRST"
+          ],
+          "still": "cor-2.4-house",
+          "cast": [
+            "aurie"
           ]
         },
         {
@@ -3121,11 +3586,227 @@
           ]
         }
       ],
-      "next": "2.99"
+      "next": "2.99",
+      "branch": [
+        {
+          "requires": {
+            "flags": [
+              "BUTTONS_OPEN"
+            ]
+          },
+          "next": "2.96"
+        },
+        {
+          "requires": {
+            "vars": {
+              "cat": 2
+            }
+          },
+          "next": "2.97"
+        }
+      ]
+    },
+    "2.96": {
+      "id": "2.96",
+      "title": "End of Part One · The plate kept warm",
+      "type": "end",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "old-house-day",
+      "source": "plan-coraline.md; owner 2026-11-14 (more endings, fixed ones): she said she would think about it",
+      "beats": [
+        {
+          "text": "She reaches the drawing room and shuts the door behind her.",
+          "still": "cor-2.99-door",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "The black key is cold in her hand. She locks it."
+        },
+        {
+          "text": "She opens her eyes in the armchair in her own flat, the real one.",
+          "clip": "cor-2.99-armchair-v",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "armchair-settle"
+        },
+        {
+          "who": "dream",
+          "text": "My own flat. It has never looked so plain, or so good."
+        },
+        {
+          "text": "She does not open it again to see if the bricks are back.",
+          "still": "cor-2.99-bricks",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The flat is very quiet. Nobody has come home."
+        },
+        {
+          "text": "Somewhere, a little white dog is eating her chocolates, slowly.",
+          "if": [
+            "DOG_FRIEND"
+          ]
+        },
+        {
+          "text": "The dream has not let her go. Not yet."
+        },
+        {
+          "who": "dream",
+          "text": "We'll keep the plate warm, she said. I said I'd think about it."
+        },
+        {
+          "text": "The black key does not go back on its hook. It goes in her pocket."
+        },
+        {
+          "card": "Ending · The plate kept warm"
+        },
+        {
+          "card": "Part Two is still being written"
+        }
+      ]
+    },
+    "2.97": {
+      "id": "2.97",
+      "title": "End of Part One · The cat's road",
+      "type": "end",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "old-house-day",
+      "source": "plan-coraline.md; owner 2026-11-14 (more endings, fixed ones): she said no, and the cat is her friend",
+      "beats": [
+        {
+          "text": "She reaches the drawing room. Something black slips through ahead of her.",
+          "still": "cor-2.99-door",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "She shuts the door behind them both."
+        },
+        {
+          "text": "The black key is cold in her hand. She locks it."
+        },
+        {
+          "text": "She opens her eyes in the armchair in her own flat, the real one.",
+          "clip": "cor-2.99-armchair-v",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "armchair-settle"
+        },
+        {
+          "who": "dream",
+          "text": "My own flat. It has never looked so plain, or so good."
+        },
+        {
+          "text": "The flat is very quiet. Nobody has come home."
+        },
+        {
+          "text": "Somewhere, a little white dog is eating her chocolates, slowly.",
+          "if": [
+            "DOG_FRIEND"
+          ]
+        },
+        {
+          "text": "Something warm settles across her feet. The black cat, as if it had always lived here."
+        },
+        {
+          "text": "On this side of the door it says nothing. It is only a cat."
+        },
+        {
+          "text": "It stays, all the same. It is warm, and heavy, and on her side."
+        },
+        {
+          "text": "The dream has not let her go. Not yet."
+        },
+        {
+          "card": "Ending · The cat's road"
+        },
+        {
+          "card": "Part Two is still being written"
+        }
+      ]
+    },
+    "2.98": {
+      "id": "2.98",
+      "title": "End of Part One · Home early",
+      "type": "end",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "old-house-day",
+      "source": "plan-coraline.md; owner 2026-11-14 (more endings, fixed ones): she walked out of the other flat on her own",
+      "beats": [
+        {
+          "text": "The passage is colder going back. She shuts her eyes, and walks.",
+          "clip": "cor-2.6-passage-v",
+          "cast": [
+            "aurie"
+          ],
+          "ambience": "passage"
+        },
+        {
+          "text": "Nobody follows her. That is somehow worse.",
+          "sfx": "heartbeat",
+          "haptic": "heartbeat"
+        },
+        {
+          "text": "She comes out into her own drawing room, and shuts the blue door behind her.",
+          "still": "cor-2.99-door",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "The black key is cold in her hand. She locks it."
+        },
+        {
+          "text": "She opens her eyes in the armchair in her own flat, the real one.",
+          "clip": "cor-2.99-armchair-v",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "armchair-settle"
+        },
+        {
+          "who": "dream",
+          "text": "I left before they were ready for me. I don't think anyone has done that before."
+        },
+        {
+          "text": "The flat is very quiet. Nobody has come home."
+        },
+        {
+          "text": "She never found out what the other mother wanted of her."
+        },
+        {
+          "text": "It will keep. That house is very good at keeping."
+        },
+        {
+          "text": "The dream has not let her go. Not yet."
+        },
+        {
+          "card": "Ending · Home early"
+        },
+        {
+          "card": "Part Two is still being written"
+        }
+      ]
     },
     "2.99": {
       "id": "2.99",
-      "title": "End of Part One",
+      "title": "End of Part One · The door locked",
       "type": "end",
       "pov": "3P",
       "fx": "dust",
@@ -3174,10 +3855,7 @@
         },
         {
           "who": "dream",
-          "text": "Come back soon, she said. As if I would.",
-          "unless": [
-            "BUTTONS_OPEN"
-          ]
+          "text": "Come back soon, she said. As if I would."
         },
         {
           "text": "The dream has not let her go. Not yet."
@@ -3190,11 +3868,7 @@
           ]
         },
         {
-          "who": "dream",
-          "text": "We'll keep the plate warm, she said. I said I'd think about it.",
-          "if": [
-            "BUTTONS_OPEN"
-          ]
+          "card": "Ending · The door locked"
         },
         {
           "card": "Part Two is still being written"

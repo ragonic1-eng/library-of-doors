@@ -305,3 +305,98 @@ The approved library picture shows Coraline's door as small and pale blue; the w
 - 1.2, changed: "A small pale blue door, flaking, in the drawing-room corner. Locked."
 - 1.2, new (her thought): "The door I came in by. From this side it is locked."
 - 1.3, changed three times: "the blue door" (was "the carved door").
+
+## Round 10 to 13: led open play (2026-11-14)
+
+Owner (2026-11-14): "the game can be leading but the player gets to generate its subsequent scene... more endings but fixed ones". Seven stretches she steers (39 beats at most), her own play arriving at the scenes' fixed moments, three ways out of the other flat, four fixed endings.
+Four rounds of fresh readers on the player view (two readers, then one, one, one). Round 10: the grounds and the actresses were not on screen before she was offered them; the lit door was never planted; "before supper" after she had eaten; the theatre-first order assumed the garden. Round 11: two endings alike; the garden remarked on too late. Round 12: a call-back line scolded her for not eating just after she ate (a call-back her own arrival has answered is now left out). Round 13: no serious problems; its polish notes applied. Not changed: findings on lines that earlier rounds passed and the owner signed off (the dream's lawn, Mr Bobo's mice, the cat on the sill in The door locked).
+
+New or changed on-screen lines, for the owner's sign-off (87):
+
+- 1.1: An old tennis court. A rockery. A meadow where nobody has cut the grass.
+- 1.1: For what is left of the fortnight she keeps to the lawn. The garden keeps the rest of its secrets.
+- 1.1: [asks] The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?
+- 1.1: [offer] *I walk the old tennis court from end to end.*
+- 1.1: [offer] Excuse me. Where is this well I'm to keep away from?
+- 1.1: [offer] *I turn over every stone in the rockery.*
+- 1.1: [thing] the steps: *I climb the stone steps to the old man's flat, and listen at his door.*
+- 1.1: [thing] the beech tree: *I climb the beech tree, as high as it will let me.*
+- 1.1: [thing] the cellar door: *I try the low door under the house.*
+- 1.1: [thing] the wall: *I walk along the top of the garden wall, where the cat sits.*
+- 1.1: The fortnight is nearly gone. Two things in the garden are still not hers.
+- 1.1: [shown] The two actresses will remember that.
+- 1.2: [asks] By evening it is still raining. A locked door, and your father's stew. What do you do?
+- 1.2: [offer] Why would anyone brick up a door?
+- 1.2: [offer] *I stand under the hooks and look at the black key.*
+- 1.2: [offer] *I lift the lid and look at the stew.*
+- 1.2: [thing] the keys: *I reach up for the black key.*
+- 1.2: [thing] the kettle: *I put the kettle on, loudly, and wait to be noticed.*
+- 1.2: [thing] the window: *I press my nose to the window and watch the rain.*
+- 1.2: [thing] the microwave: *I look in the freezer for something that is not stew.*
+- 1.2: Supper! It's stew. It's meant to be that colour.
+- 1.2: [shown] Her mother hangs the black key one hook higher.
+- 2.2: One taste was all. She does not eat another bite.
+- 2.2: [shown] One taste, and she wants the rest. That is the trouble.
+- 2.3: In the doorway now, the old man from the top flat, or something like him, in a tall black hat.
+- 2.32: In the drawing room, the small blue door stands open on the cold dark passage.
+- 2.32: Through the glass of the front door: a garden, and below it a door ringed with flashing bulbs.
+- 2.32: A garden. From the kitchen window there was nothing out there at all.
+- 2.32: [offer] *I go out, and down to the door with the flashing bulbs.*
+- 2.32: Round the door below, the bulbs go on flashing. Blue. Red. Blue.
+- 2.32: The show, darling! They have been rehearsing it for you.
+- 2.32: Going so soon, darling? You have hardly seen anything.
+- 2.32: Nobody stops her. Nobody stops smiling, either.
+- 2.32: [shown] Nobody has ever left so soon.
+- 2.31: She looked wherever she liked. Let her. It's all hers.
+- 2.31: Gone home already. She will be hungrier next time.
+- 2.4: When the curtain comes down she climbs back up into the garden. It is the same garden.
+- 2.4: Behind her the bulbs still spell ASTOUNDING! A THEATRICAL TRIUMPH!!!
+- 2.4: First a dog, now a cat. I am not going to fall over.
+- 2.4: One taste, I hear. Don't eat anything else.
+- 2.4: You have seen the show already, I gather. Once is plenty.
+- 2.5: She goes down.
+- 2.5: The door opens on dust and velvet.
+- 2.5: [offer] Whose faces are those, hanging up there?
+- 2.5: [thing] the faces they wore: *I stand up in my seat to see the hanging faces better.*
+- 2.5: Suit yourself.
+- 2.5: [shown] Her knees knocked. She asked anyway.
+- 2.51: The cat said not to eat anything here. Too late.
+- 2.6: The garden is empty. From upstairs, a voice.
+- 2.96: She reaches the drawing room and shuts the door behind her.
+- 2.96: The black key is cold in her hand. She locks it.
+- 2.96: She opens her eyes in the armchair in her own flat, the real one.
+- 2.96: My own flat. It has never looked so plain, or so good.
+- 2.96: She does not open it again to see if the bricks are back.
+- 2.96: The flat is very quiet. Nobody has come home.
+- 2.96: Somewhere, a little white dog is eating her chocolates, slowly.
+- 2.96: The dream has not let her go. Not yet.
+- 2.96: We'll keep the plate warm, she said. I said I'd think about it.
+- 2.96: The black key does not go back on its hook. It goes in her pocket.
+- 2.96: [card] Ending · The plate kept warm
+- 2.96: [card] Part Two is still being written
+- 2.97: She reaches the drawing room. Something black slips through ahead of her.
+- 2.97: She shuts the door behind them both.
+- 2.97: The black key is cold in her hand. She locks it.
+- 2.97: She opens her eyes in the armchair in her own flat, the real one.
+- 2.97: My own flat. It has never looked so plain, or so good.
+- 2.97: The flat is very quiet. Nobody has come home.
+- 2.97: Somewhere, a little white dog is eating her chocolates, slowly.
+- 2.97: Something warm settles across her feet. The black cat, as if it had always lived here.
+- 2.97: On this side of the door it says nothing. It is only a cat.
+- 2.97: It stays, all the same. It is warm, and heavy, and on her side.
+- 2.97: The dream has not let her go. Not yet.
+- 2.97: [card] Ending · The cat's road
+- 2.97: [card] Part Two is still being written
+- 2.98: The passage is colder going back. She shuts her eyes, and walks.
+- 2.98: Nobody follows her. That is somehow worse.
+- 2.98: She comes out into her own drawing room, and shuts the blue door behind her.
+- 2.98: The black key is cold in her hand. She locks it.
+- 2.98: She opens her eyes in the armchair in her own flat, the real one.
+- 2.98: I left before they were ready for me. I don't think anyone has done that before.
+- 2.98: The flat is very quiet. Nobody has come home.
+- 2.98: She never found out what the other mother wanted of her.
+- 2.98: It will keep. That house is very good at keeping.
+- 2.98: The dream has not let her go. Not yet.
+- 2.98: [card] Ending · Home early
+- 2.98: [card] Part Two is still being written
+- 2.99: [card] Ending · The door locked

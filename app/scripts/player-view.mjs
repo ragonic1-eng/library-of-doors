@@ -27,6 +27,11 @@ for (const sc of Object.values(S)) {
     for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v) origin.set(f, [origin.get(f), said].filter(Boolean).join(" or "));
   }
 }
+// What her own play sets, in a stretch she steers herself (led open play, 2026-11-14).
+for (const sc of Object.values(S)) for (const [tag, c] of Object.entries(sc.imagine?.moves ?? {})) {
+  origin.set(`C_${tag}`, `in the part she steers in ${sc.title}, ${c.when}`);
+  for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v) origin.set(f, [origin.get(f), `in the part she steers in ${sc.title}, ${c.when}`].filter(Boolean).join(" or "));
+}
 // Choices that later undo a flag (lifting a curse): a line that needs the flag does not play after them.
 const undone = new Map();
 for (const sc of Object.values(S)) for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v === false) undone.set(f, [undone.get(f), `"${c.text}" (${sc.title})`].filter(Boolean).join(" or "));
@@ -41,14 +46,14 @@ const req = (r) => !r ? "" : [
   ...Object.entries(r.traits ?? {}).map(([t, n]) => `only if her ${t} is at least ${n}`),
   ...Object.entries(r.vars ?? {}).map(([t, n]) => `only if she has at least ${n} ${t}`),
 ].join("; ");
-const name = (k) => k.split("-")[0].replace(/^./, (c) => c.toUpperCase());
+const name = (k) => (id === "sandman" ? k.split("-")[0] : k.replace(/-/g, " ")).replace(/^./, (c) => c.toUpperCase());
 
 const beatLines = (beats, pad) => beats.flatMap((x) => {
   const out = [];
   const w = when(x);
   if (x.card) out.push(`${pad}[on screen: "${x.card}"${x.credit ? ` / ${x.credit}` : ""}]`);
   // A character's own line reads as dialogue, under the name the player sees on screen.
-  const said = x.who ? `${x.who.split("-")[0].replace(/^./, (c) => c.toUpperCase())}: "${x.text}"` : x.text;
+  const said = x.who ? `${name(x.who)}: "${x.text}"` : x.text;
   // A mark line (Coraline) is never shown as written: the game puts in its place the latest thing she did in a stretch
   // she steered herself, and skips it when she did nothing there.
   if (x.mark) out.push(`${pad}[replaced by her own deed from the stretch she steered; skipped if none]`);
@@ -67,8 +72,21 @@ for (const sid of order) {
   if (s.episodeTitle && sid !== chapter) { flush(); chapter = sid; }
   const block = [];
   block.push(`\n=== ${s.episodeTitle ? `${s.episodeTitle} :: ` : ""}${s.title}${s.type === "end" ? (s.retryFrom ? `  (dead end: goes back to "${S[s.retryFrom]?.title}")` : "  (end of a part)") : ""}`);
-  for (const x of s.branch ?? []) block.push(`  [this scene is skipped to "${S[x.next]?.title}" ${req(x.requires)}]`);
+  if (id === "sandman") for (const x of s.branch ?? []) block.push(`  [this scene is skipped to "${S[x.next]?.title}" ${req(x.requires)}]`);
   block.push(...beatLines(s.beats ?? [], "  "));
+  // A stretch she steers herself: what the screen asks and offers, how her own play can end it, and how the story
+  // calls her back if it does not. The beats in between are written while she plays and are not in this script.
+  if (s.imagine) {
+    const im = s.imagine;
+    block.push(`  [SHE STEERS, up to ${im.maxBeats} turns. On screen: "${im.prompt}" She types anything, taps a thing in the picture (${(im.things ?? []).map((t) => t.label).join(", ")}), or taps one of: ${im.offers.map((o) => `"${o}"`).join(" / ")}. Each turn the story writes what happens next.]`);
+    for (const m of Object.values(im.moves ?? {})) {
+      if (m.takes) block.push(`    [if ${m.when.replace(/\.$/, "")}: this part ends, the story calls her back with the lines below, and then plays "${(s.choices ?? []).find((c) => c.id === m.takes)?.text}" as if she had chosen it]`);
+      else if (m.ends) block.push(`    [if ${m.when.replace(/\.$/, "")}: this part ends${m.ripple ? `; shown: ${m.ripple}` : ""}]`);
+      else if (m.ripple) block.push(`    [if ${m.when.replace(/\.$/, "")}, shown: ${m.ripple}]`);
+    }
+    block.push(`    [when her turns run out, or she walks on, the story calls her back:]`);
+    block.push(...beatLines(im.back ?? [], "    "));
+  }
   if (s.conversation) {
     const c = s.conversation;
     block.push(`  [TALK with ${c.name ?? name(c.character)}: she types anything she likes, or picks a suggestion]`);
@@ -82,6 +100,7 @@ for (const sid of order) {
     block.push(...beatLines(ch.aftermath ?? [], "      "));
     if (ch.remembered) block.push(`      [shown: ${ch.remembered}]`);
   }
+  if (id !== "sandman") for (const x of s.branch ?? []) block.push(`  -> after this scene the story goes instead to "${S[x.next]?.title}", ${req(x.requires)}`);
   if (s.next) block.push(`  -> next: ${S[s.next]?.title ?? s.next}`);
   lines.push(...block);
   buf.push(...block);
