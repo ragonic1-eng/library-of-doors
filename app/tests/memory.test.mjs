@@ -42,8 +42,36 @@ test('the writers are told: a memory per person, their looks, and a dead end tak
   assert.doesNotMatch(steer, /HER STORY SO FAR/, 'the storyteller is not handed everything she said: a person in the room repeated what only someone elsewhere had heard');
   const talk = readFileSync(new URL('../src/app/api/dialogue/route.ts', import.meta.url), 'utf8');
   assert.match(talk, /YOUR OWN MEMORY OF HER\./);
-  assert.match(talk, /r\.by\.some\(\(who\) => mine\.includes\(who\)\)/);
+  assert.match(talk, /mine\.has\(personOf\(body\.bookId, who\)\)/, 'the same person at another age shares the memory');
+  assert.match(talk, /two \|\| kept\.length/, 'every book gets its own memory once she has said something in it');
   const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');
   assert.match(player, /recall: \[\.\.\.\(p\.recall\?\.\[book\.id\] \?\? \[\]\)\]/, 'kept at each checkpoint');
   assert.match(player, /cp\.recall \? \{ recall:/, 'and put back when the story rolls back');
+});
+
+// Books One and Two (owner, 2026-11-14: "Add memory for sandman and neverwhere").
+const cast = (b) => JSON.parse(readFileSync(new URL(`../src/content/characters/${b}.json`, import.meta.url), 'utf8'));
+const other = (b) => JSON.parse(readFileSync(new URL(`../src/content/books/${b}/book.json`, import.meta.url), 'utf8')).scenes;
+
+test('in Sandman and Neverwhere every talk names its place, and its listeners have cards', () => {
+  for (const b of ['sandman', 'neverwhere']) {
+    const sc = other(b), cards = cast(b);
+    for (const s of Object.values(sc)) if (s.conversation) {
+      assert.ok(s.where, `${b} ${s.id} has a place for its memories`);
+      for (const w of s.conversation.watchers ?? []) assert.ok(cards[w], `${b} ${s.id}: ${w} has a card`);
+    }
+  }
+  assert.deepEqual(other('neverwhere')['9.4'].conversation.watchers, ['door', 'marquis', 'hunter'], "the earl's court is heard by the whole party");
+  assert.ok(!other('neverwhere')['16.3'].conversation.watchers, "Lamia's kiss is private: she let the others go ahead");
+});
+
+test('Alex at eight, at thirty-one and at seventy is one man with one memory of her', () => {
+  const cards = cast('sandman');
+  for (const k of ['alex-child', 'alex-1947', 'alex-freer', 'alex-old']) assert.equal(cards[k].person, 'alex');
+  assert.equal(cards['hob-1889'].person, 'hob');
+  assert.equal(cards['death-end'].person, 'death');
+  const p = witness(newProfile(), 'sandman', other('sandman')['1.3a'], ['alex-child'], 'Your father keeps the key in the clock.');
+  const person = (k) => cards[k]?.person ?? k;
+  assert.equal(recallOf(p, 'sandman').filter((r) => r.by.some((w) => person(w) === person('alex-old'))).length, 1);
+  assert.equal(recallLine(recallOf(p, 'sandman')[0]).startsWith('- In the cellar at Fawney Rig'), true);
 });

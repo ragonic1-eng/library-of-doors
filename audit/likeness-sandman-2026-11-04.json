@@ -1,0 +1,1220 @@
+[
+ {
+  "who": "aurie",
+  "id": "0.0-eyes",
+  "kind": "still",
+  "score": 0.494,
+  "worst": null,
+  "where": [
+   "0.a"
+  ],
+  "back": false,
+  "identity": [],
+  "line": "OK      0.494  face  207px  app\\public\\clips\\sandman\\stills\\0.0-eyes.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "0.0a-v2",
+  "kind": "clip",
+  "score": 0.519,
+  "worst": 0.505,
+  "where": [
+   "0.0"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "STRONG  0.519 worst 0.505  face  220px  app\\public\\clips\\sandman\\0.0a-v2.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "0.0e",
+  "kind": "clip",
+  "score": 0.388,
+  "worst": 0.174,
+  "where": [
+   "0.0"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.388 worst 0.174  face   55px  app\\public\\clips\\sandman\\0.0e.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "1.1a-v3",
+  "kind": "clip",
+  "score": 0.408,
+  "worst": 0.391,
+  "where": [
+   "1.1",
+   "1.1"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.408 worst 0.391  face   56px  app\\public\\clips\\sandman\\1.1a-v3.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "still-treasures-taken",
+  "kind": "still",
+  "score": 0.302,
+  "worst": null,
+  "where": [
+   "1.1"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.302  face   42px  app\\public\\clips\\sandman\\stills\\still-treasures-taken.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "still-burgess-alone",
+  "kind": "still",
+  "score": 0.336,
+  "worst": null,
+  "where": [
+   "1.2"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.336  face   50px  app\\public\\clips\\sandman\\stills\\still-burgess-alone.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "1.2b-B",
+  "kind": "clip",
+  "score": 0.462,
+  "worst": 0.398,
+  "where": [
+   "1.2/1.2.B",
+   "1.3"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.462 worst 0.398  face  111px  app\\public\\clips\\sandman\\1.2b-B.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "1.2b-C",
+  "kind": "clip",
+  "score": 0.491,
+  "worst": 0.426,
+  "where": [
+   "1.2/1.2.C"
+  ],
+  "back": false,
+  "identity": [],
+  "line": "OK      0.491 worst 0.426  face   71px  app\\public\\clips\\sandman\\1.2b-C.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-years",
+  "kind": "clip",
+  "score": 0.385,
+  "worst": 0.312,
+  "where": [
+   "1.3",
+   "1.3/1.3.W"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.385 worst 0.312  face   64px  app\\public\\clips\\sandman\\aurie-years.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "1.3-crumble",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "1.3"
+  ],
+  "back": false,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "still-alex-boy-cellar",
+  "kind": "still",
+  "score": 0.401,
+  "worst": null,
+  "where": [
+   "1.3a"
+  ],
+  "back": false,
+  "identity": [],
+  "line": "OK      0.401  face   56px  app\\public\\clips\\sandman\\stills\\still-alex-boy-cellar.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "1.3a-a",
+  "kind": "clip",
+  "score": 0.421,
+  "worst": 0.402,
+  "where": [
+   "1.3a"
+  ],
+  "back": false,
+  "identity": [],
+  "line": "OK      0.421 worst 0.402  face   77px  app\\public\\clips\\sandman\\1.3a-a.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "still-1988-flash",
+  "kind": "still",
+  "score": 0.332,
+  "worst": null,
+  "where": [
+   "1.4x"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.332  face   42px  app\\public\\clips\\sandman\\stills\\still-1988-flash.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "still-boy-silent",
+  "kind": "still",
+  "score": 0.267,
+  "worst": null,
+  "where": [
+   "1.4y",
+   "1.4y/1.4y.NOTHING"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.267  face   42px  app\\public\\clips\\sandman\\stills\\still-boy-silent.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "1.5b",
+  "kind": "clip",
+  "score": 0.505,
+  "worst": 0.436,
+  "where": [
+   "1.5"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.505 worst 0.436  face  294px  app\\public\\clips\\sandman\\1.5b.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "1.5c",
+  "kind": "clip",
+  "score": 0.187,
+  "worst": 0.153,
+  "where": [
+   "1.5"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.187 worst 0.153  face   53px  app\\public\\clips\\sandman\\1.5c.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "1.5d-C",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "1.5/1.5.C"
+  ],
+  "back": true,
+  "identity": [
+   "aurie"
+  ],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "still-alex-frees",
+  "kind": "still",
+  "score": 0.184,
+  "worst": null,
+  "where": [
+   "1.5k"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.184  face   51px  app\\public\\clips\\sandman\\stills\\still-alex-frees.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "1.5k-a",
+  "kind": "clip",
+  "score": 0.197,
+  "worst": 0.041,
+  "where": [
+   "1.5k"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.197 worst 0.041  face   48px  app\\public\\clips\\sandman\\1.5k-a.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "2.1a",
+  "kind": "clip",
+  "score": 0.086,
+  "worst": 0.007,
+  "where": [
+   "2.1"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.086 worst 0.007  face   60px  app\\public\\clips\\sandman\\2.1a.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-ruins",
+  "kind": "clip",
+  "score": 0.544,
+  "worst": 0.514,
+  "where": [
+   "2.1",
+   "4.3"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "STRONG  0.544 worst 0.514  face  197px  app\\public\\clips\\sandman\\aurie-ruins.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "2.2b",
+  "kind": "clip",
+  "score": 0.066,
+  "worst": 0.029,
+  "where": [
+   "2.2"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.066 worst 0.029  face  202px  app\\public\\clips\\sandman\\2.2b.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-nada",
+  "kind": "clip",
+  "score": 0.622,
+  "worst": 0.611,
+  "where": [
+   "2.5/2.5.PROMISE",
+   "3.2",
+   "4.3"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "STRONG  0.622 worst 0.611  face  149px  app\\public\\clips\\sandman\\aurie-nada.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-helm",
+  "kind": "clip",
+  "score": 0.503,
+  "worst": 0.446,
+  "where": [
+   "2.7/2.7.WIN",
+   "end-2b"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.503 worst 0.446  face  289px  app\\public\\clips\\sandman\\aurie-helm.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "still-ruby-call",
+  "kind": "still",
+  "score": null,
+  "worst": null,
+  "where": [
+   "end-2b",
+   "2.9"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "still-ruby-inside",
+  "kind": "still",
+  "score": null,
+  "worst": null,
+  "where": [
+   "2.9/2.9.A",
+   "2.10/2.10.X",
+   "2.9d"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-death-bench",
+  "kind": "clip",
+  "score": 0.661,
+  "worst": 0.634,
+  "where": [
+   "2.12",
+   "2.12/2.12.B"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "STRONG  0.661 worst 0.634  face  239px  app\\public\\clips\\sandman\\aurie-death-bench.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-family-close",
+  "kind": "clip",
+  "score": 0.61,
+  "worst": 0.54,
+  "where": [
+   "3.2"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "STRONG  0.610 worst 0.540  face  188px  app\\public\\clips\\sandman\\aurie-family-close.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-alone",
+  "kind": "clip",
+  "score": 0.505,
+  "worst": 0.476,
+  "where": [
+   "end-ep3",
+   "end-B",
+   "end-R"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.505 worst 0.476  face  105px  app\\public\\clips\\sandman\\aurie-alone.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "still-lucifer-key",
+  "kind": "still",
+  "score": null,
+  "worst": null,
+  "where": [
+   "4.1"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "4.1-walkout",
+  "kind": "clip",
+  "score": 0.379,
+  "worst": 0.199,
+  "where": [
+   "4.1/4.1.KEY",
+   "4.1/4.1.WINGS"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.379 worst 0.199  face   87px  app\\public\\clips\\sandman\\4.1-walkout.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "4.1c",
+  "kind": "clip",
+  "score": 0.099,
+  "worst": 0.03,
+  "where": [
+   "4.1/4.1.WINGS"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.099 worst 0.030  face  146px  app\\public\\clips\\sandman\\4.1c.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-news",
+  "kind": "clip",
+  "score": 0.452,
+  "worst": 0.427,
+  "where": [
+   "4.2",
+   "3.0/3.0.GO",
+   "5.2a"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.452 worst 0.427  face   95px  app\\public\\clips\\sandman\\aurie-news.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "4.3-strike",
+  "kind": "clip",
+  "score": 0.386,
+  "worst": 0.118,
+  "where": [
+   "4.3/4.3.B"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.386 worst 0.118  face  109px  app\\public\\clips\\sandman\\4.3-strike.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-mending",
+  "kind": "clip",
+  "score": 0.539,
+  "worst": 0.499,
+  "where": [
+   "3.0"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.539 worst 0.499  face  322px  app\\public\\clips\\sandman\\aurie-mending.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "1.6-sleep",
+  "kind": "clip",
+  "score": 0.24,
+  "worst": 0.176,
+  "where": [
+   "1.6/1.6.LIFT"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.240 worst 0.176  face   59px  app\\public\\clips\\sandman\\1.6-sleep.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "still-aurie-dawn",
+  "kind": "still",
+  "score": null,
+  "worst": null,
+  "where": [
+   "1.6/1.6.KEEP"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "still-madoc-sees",
+  "kind": "still",
+  "score": 0.125,
+  "worst": null,
+  "where": [
+   "5.1b"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.125  face   91px  app\\public\\clips\\sandman\\stills\\still-madoc-sees.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "still-aurie-raises-hand",
+  "kind": "still",
+  "score": 0.104,
+  "worst": null,
+  "where": [
+   "5.2b/5.2b.KILL",
+   "5.2c/5.2c.LET"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.104  face   55px  app\\public\\clips\\sandman\\stills\\still-aurie-raises-hand.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "5.3a",
+  "kind": "clip",
+  "score": 0.501,
+  "worst": 0.046,
+  "where": [
+   "5.3",
+   "5.3"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.501 worst 0.046  face  163px  app\\public\\clips\\sandman\\5.3a.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-hob",
+  "kind": "clip",
+  "score": 0.429,
+  "worst": 0.387,
+  "where": [
+   "5.3c",
+   "end-ep5",
+   "end-ep5"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.429 worst 0.387  face  146px  app\\public\\clips\\sandman\\aurie-hob.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "6.2-drain",
+  "kind": "clip",
+  "score": 0.375,
+  "worst": 0.305,
+  "where": [
+   "6.2/6.2.SNAP"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.375 worst 0.305  face  126px  app\\public\\clips\\sandman\\6.2-drain.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-stream",
+  "kind": "clip",
+  "score": 0.539,
+  "worst": 0.49,
+  "where": [
+   "6.6"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.539 worst 0.490  face  110px  app\\public\\clips\\sandman\\aurie-stream.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "7.2-hole",
+  "kind": "clip",
+  "score": 0.461,
+  "worst": 0.093,
+  "where": [
+   "7.2"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.461 worst 0.093  face  145px  app\\public\\clips\\sandman\\7.2-hole.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-thessaly",
+  "kind": "clip",
+  "score": 0.526,
+  "worst": 0.456,
+  "where": [
+   "7.2",
+   "7.3"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.526 worst 0.456  face  203px  app\\public\\clips\\sandman\\aurie-thessaly.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "7.2m-b",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "7.2/7.2.FIGHT"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-siege",
+  "kind": "clip",
+  "score": 0.551,
+  "worst": 0.463,
+  "where": [
+   "7.3",
+   "end-B",
+   "end-B"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.551 worst 0.463  face  390px  app\\public\\clips\\sandman\\aurie-siege.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "still-siege-steps",
+  "kind": "still",
+  "score": 0.128,
+  "worst": null,
+  "where": [
+   "7.3",
+   "7.3",
+   "7.3"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.128  face   17px  app\\public\\clips\\sandman\\stills\\still-siege-steps.jpg"
+ },
+ {
+  "who": "aurie",
+  "id": "still-siege-raven",
+  "kind": "still",
+  "score": null,
+  "worst": null,
+  "where": [
+   "7.3"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "7.4b",
+  "kind": "clip",
+  "score": 0.125,
+  "worst": 0.085,
+  "where": [
+   "7.4/7.4.BREAK"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.125 worst 0.085  face   27px  app\\public\\clips\\sandman\\7.4b.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "7.4-dark",
+  "kind": "clip",
+  "score": 0.466,
+  "worst": 0.387,
+  "where": [
+   "7.4/7.4.SHELTER"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.466 worst 0.387  face  141px  app\\public\\clips\\sandman\\7.4-dark.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-death-hand",
+  "kind": "clip",
+  "score": 0.571,
+  "worst": 0.507,
+  "where": [
+   "7.5/7.5.HAND"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "STRONG  0.571 worst 0.507  face  226px  app\\public\\clips\\sandman\\aurie-death-hand.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-door",
+  "kind": "clip",
+  "score": 0.428,
+  "worst": 0.378,
+  "where": [
+   "7.5/7.5.DOOR",
+   "end-C"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.428 worst 0.378  face   86px  app\\public\\clips\\sandman\\aurie-door.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "aurie-listens",
+  "kind": "clip",
+  "score": 0.482,
+  "worst": 0.411,
+  "where": [
+   "end-R"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "OK      0.482 worst 0.411  face  502px  app\\public\\clips\\sandman\\aurie-listens.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "2.8c-walkout",
+  "kind": "clip",
+  "score": 0.107,
+  "worst": 0.064,
+  "where": [
+   "2.8c"
+  ],
+  "back": true,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.107 worst 0.064  face   21px  app\\public\\clips\\sandman\\2.8c-walkout.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "5.2e-wake",
+  "kind": "clip",
+  "score": 0.425,
+  "worst": 0.393,
+  "where": [
+   "5.2e"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.425 worst 0.393  face   68px  app\\public\\clips\\sandman\\5.2e-wake.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "5.3x",
+  "kind": "clip",
+  "score": 0.084,
+  "worst": -0.004,
+  "where": [
+   "5.3w"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.084 worst -0.004  face   89px  app\\public\\clips\\sandman\\5.3x.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "5.3y",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "5.3w"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "6.2r-a",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "6.2r"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "still-seacliff-car",
+  "kind": "still",
+  "score": null,
+  "worst": null,
+  "where": [
+   "6.2r"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "6.2p-hug",
+  "kind": "clip",
+  "score": 0.208,
+  "worst": 0.143,
+  "where": [
+   "6.2p/6.2p.YES"
+  ],
+  "back": false,
+  "identity": [
+   "aurie"
+  ],
+  "line": "REJECT  0.208 worst 0.143  face  105px  app\\public\\clips\\sandman\\6.2p-hug.mp4"
+ },
+ {
+  "who": "aurie",
+  "id": "6.2s-a",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "6.2s"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "6.5r",
+  "kind": "clip",
+  "score": null,
+  "worst": null,
+  "where": [
+   "6.5d"
+  ],
+  "back": true,
+  "identity": [],
+  "note": "no face found"
+ },
+ {
+  "who": "aurie",
+  "id": "still-orphea-river",
+  "kind": "still",
+  "score": 0.176,
+  "worst": null,
+  "where": [
+   "6.5d"
+  ],
+  "back": true,
+  "identity": [],
+  "line": "REJECT  0.176  face   24px  app\\public\\clips\\sandman\\stills\\still-orphea-river.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "1.4b-A",
+  "kind": "clip",
+  "score": 0.41,
+  "worst": 0.344,
+  "where": [
+   "1.3",
+   "1.4m/1.4.A"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "REJECT  0.410 worst 0.344  face  306px  app\\public\\clips\\sandman\\1.4b-A.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "still-alex-1947-glass",
+  "kind": "still",
+  "score": 0.538,
+  "worst": null,
+  "where": [
+   "1.4z"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "STRONG  0.538  face  180px  app\\public\\clips\\sandman\\stills\\still-alex-1947-glass.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "still-alex-paul-1947",
+  "kind": "still",
+  "score": 0.529,
+  "worst": null,
+  "where": [
+   "1.4z"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "STRONG  0.529  face  122px  app\\public\\clips\\sandman\\stills\\still-alex-paul-1947.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "still-alex-stands",
+  "kind": "still",
+  "score": 0.531,
+  "worst": null,
+  "where": [
+   "1.4o"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "STRONG  0.531  face  125px  app\\public\\clips\\sandman\\stills\\still-alex-stands.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "1.4a",
+  "kind": "clip",
+  "score": 0.352,
+  "worst": 0.023,
+  "where": [
+   "1.4m"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "REJECT  0.352 worst 0.023  face  253px  app\\public\\clips\\sandman\\1.4a.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "still-alex-talks",
+  "kind": "still",
+  "score": 0.616,
+  "worst": null,
+  "where": [
+   "1.4m",
+   "1.4m"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "STRONG  0.616  face  172px  app\\public\\clips\\sandman\\stills\\still-alex-talks.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "1.4b-B",
+  "kind": "clip",
+  "score": 0.472,
+  "worst": 0.345,
+  "where": [
+   "1.4m/1.4.B",
+   "1.4m/1.4.D"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s"
+  ],
+  "line": "REJECT  0.472 worst 0.345  face  140px  app\\public\\clips\\sandman\\1.4b-B.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "1.4b-C",
+  "kind": "clip",
+  "score": 0.16,
+  "worst": 0.119,
+  "where": [
+   "1.4m/1.4.C"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1970s",
+   "alex-1988"
+  ],
+  "line": "REJECT  0.160 worst 0.119  face   61px  app\\public\\clips\\sandman\\1.4b-C.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "1.5c",
+  "kind": "clip",
+  "score": 0.144,
+  "worst": 0.084,
+  "where": [
+   "1.5"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.144 worst 0.084  face   54px  app\\public\\clips\\sandman\\1.5c.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "still-alex-pocket",
+  "kind": "still",
+  "score": 0.142,
+  "worst": null,
+  "where": [
+   "1.5"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988"
+  ],
+  "line": "REJECT  0.142  face  246px  app\\public\\clips\\sandman\\stills\\still-alex-pocket.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "1.5d-A",
+  "kind": "clip",
+  "score": 0.554,
+  "worst": 0.514,
+  "where": [
+   "1.5/1.5.A",
+   "end-ep2",
+   "end-ep2"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988"
+  ],
+  "line": "STRONG  0.554 worst 0.514  face  304px  app\\public\\clips\\sandman\\1.5d-A.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "1.5d-B",
+  "kind": "clip",
+  "score": 0.029,
+  "worst": -0.051,
+  "where": [
+   "1.5/1.5.B"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988"
+  ],
+  "line": "REJECT  0.029 worst -0.051  face  151px  app\\public\\clips\\sandman\\1.5d-B.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "still-alex-frees",
+  "kind": "still",
+  "score": 0.029,
+  "worst": null,
+  "where": [
+   "1.5k"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.029  face   51px  app\\public\\clips\\sandman\\stills\\still-alex-frees.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "1.5k-a",
+  "kind": "clip",
+  "score": 0.123,
+  "worst": 0.029,
+  "where": [
+   "1.5k"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.123 worst 0.029  face   64px  app\\public\\clips\\sandman\\1.5k-a.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "still-paul-1988",
+  "kind": "still",
+  "score": 0.304,
+  "worst": null,
+  "where": [
+   "1.6",
+   "1.6/1.6.LIFT"
+  ],
+  "back": false,
+  "identity": [],
+  "line": "REJECT  0.304  face   70px  app\\public\\clips\\sandman\\stills\\still-paul-1988.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "1.6-sleep",
+  "kind": "clip",
+  "score": 0.113,
+  "worst": 0.031,
+  "where": [
+   "1.6/1.6.LIFT"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988",
+   "aurie"
+  ],
+  "line": "REJECT  0.113 worst 0.031  face   74px  app\\public\\clips\\sandman\\1.6-sleep.mp4"
+ },
+ {
+  "who": "alex",
+  "id": "still-paul-sings",
+  "kind": "still",
+  "score": 0.151,
+  "worst": null,
+  "where": [
+   "1.6/1.6.KEEP"
+  ],
+  "back": false,
+  "identity": [],
+  "line": "REJECT  0.151  face   61px  app\\public\\clips\\sandman\\stills\\still-paul-sings.jpg"
+ },
+ {
+  "who": "alex",
+  "id": "still-siege-alex",
+  "kind": "still",
+  "score": 0.166,
+  "worst": null,
+  "where": [
+   "7.3"
+  ],
+  "back": false,
+  "identity": [
+   "alex-1988"
+  ],
+  "line": "REJECT  0.166  face   60px  app\\public\\clips\\sandman\\stills\\still-siege-alex.jpg"
+ }
+]

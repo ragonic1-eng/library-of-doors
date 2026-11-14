@@ -1,5 +1,5 @@
 import { after, NextResponse } from "next/server";
-import { getBook, getCharacter } from "@/lib/story/load";
+import { getBook, getCharacter, personOf } from "@/lib/story/load";
 import { replyKey, savedReply, saveReply } from "@/lib/server/replyCache";
 import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voice";
@@ -370,9 +370,11 @@ function buildSystem(args: {
   const bookFlags = Object.entries(p.flags[body.bookId] ?? {}).filter(([, v]) => v).map(([k]) => k);
   const exitList = Object.entries(exits).map(([id, desc]) => `- ${id}: ${desc}`).join("\n");
   const memory = p.memory.slice(-12).map((m) => `- ${m}`).join("\n") || "- (nothing yet)";
-  // A memory of their own (second rules): what she said and did where this character was, before this talk.
-  const mine = [charKey, ...(scene.conversation?.watchers ?? [])];
-  const own = recallOf(p, body.bookId).filter((r) => r.id !== scene.id && r.by.some((who) => mine.includes(who))).slice(-12).map(recallLine).join("\n");
+  // A memory of their own (every book since 2026-11-14): what she said and did where this person was, before this
+  // talk; the same person at another age is the same memory (Alex at eight and at seventy).
+  const mine = new Set([charKey, ...(scene.conversation?.watchers ?? [])].map((k) => personOf(body.bookId, k)));
+  const kept = recallOf(p, body.bookId);
+  const own = kept.filter((r) => r.id !== scene.id && r.by.some((who) => mine.has(personOf(body.bookId, who)))).slice(-12).map(recallLine).join("\n");
   const rel = relationOf(p, charKey);
   const known = (p.echoes ?? []).filter((e) => e.knownBy.includes(charKey)).map((e) => `- ${e.text}`).join("\n");
   const menu = Object.entries(consequences).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n");
@@ -406,8 +408,8 @@ function buildSystem(args: {
     `CONSEQUENCES. Her words and actions have consequences in this story. When her LATEST input clearly earns one of these, include its tag in "consequences" (at most two; only ones she has truly earned; never fire one just because it is listed):\n${menu || "- (none remaining)"}`,
     `RELATIONSHIP. Set trust_delta and fear_delta (integers -2 to 2) for how her latest input changes YOUR trust in her and fear of her. Usually 0 or 1; 2 only for something remarkable.`,
     `OFFERS. In "offers", write exactly three things ${p.name} might say or do next, each in HER voice (first person, ${herVoice}; at most 12 words), each a different stance: one tender or honest; one proud, cold or dangerous; one cunning or curious, or an action she does (an action goes in *asterisks*, e.g. "*I press my palm to the glass.*"). Each must follow from the line you have just spoken and open something new in the scene. Never repeat or paraphrase these: ${[...Object.values(exits), ...(scene.conversation?.suggestions ?? [])].map((s) => `"${s}"`).join(", ") || "(none)"}. When you set a decision, offers is [].`,
-    two
-      ? `YOUR OWN MEMORY OF HER. You were there for each of these, in order; they happened exactly so, in the place named; you know nothing of what she did where you were not. When what she says now touches one of them, say so in passing, as someone who remembers her would. If she asks whether you remember something on this list, you DO: answer with the thing itself, in your own voice. Never deny or contradict any of them:\n${own || "- (you have not met her before this)"}${card.look ? `\nYOUR LOOK (it never changes; any narration of you keeps to it): ${card.look}` : ""}`
+    two || kept.length
+      ? `YOUR OWN MEMORY OF HER. You were there for each of these, in order; they happened exactly so, in the place named; you know nothing of what she did where you were not. When what she says now touches one of them, say so in passing, as someone who remembers her would. If she asks whether you remember something on this list, you DO: answer with the thing itself, in your own voice. Never deny or contradict any of them:\n${own || "- (you have not met her before this)"}${card.look ? `\nYOUR LOOK (it never changes; any narration of you keeps to it): ${card.look}` : ""}${two ? "" : `\nAURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.`}`
       : `AURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.\nMEMORY OF HER WORDS AND DEEDS:\n${memory}`,
     `STEERING (invisible; never mention options, ideas, buttons, menus or the game): ${steering}`,
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,

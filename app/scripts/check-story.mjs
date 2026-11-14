@@ -330,12 +330,13 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
     for (const b of im.back ?? []) if (b.who && !cards[b.who]?.ttsVoice) err(`${at}: the call back is said by "${b.who}", which has no character card with a voice`);
     if (!sc.conversation && !(sc.choices ?? []).length && !sc.next) err(`${at}: nothing follows the imagined stretch`);
   }
-  // A memory for each character (owner, 2026-11-14): what she says is filed under its place in plain words, so the
-  // people who were there can find it again ("in the garden"); a scene title ("Exploring") told them nothing.
-  if (book.replyRules === 2) for (const [sid, sc] of Object.entries(S)) {
-    if ((sc.imagine || sc.conversation) && !(sc.where ?? "").trim()) err(`${book.id} ${sid}: a scene where she speaks or acts needs "where" (the place in plain words): her memories are filed under it`);
+  // A memory for each character (owner, 2026-11-14, every book): what she says is filed under its place in plain
+  // words, so the people who were there can find it again ("in the garden"); a scene title ("Exploring") told them nothing.
+  for (const [sid, sc] of Object.entries(S)) {
+    if ((sc.conversation || (book.replyRules === 2 && sc.imagine)) && !(sc.where ?? "").trim()) err(`${book.id} ${sid}: a scene where she speaks or acts needs "where" (the place in plain words): her memories are filed under it`);
     for (const w of [...(sc.imagine?.watchers ?? []), ...(sc.conversation?.watchers ?? [])]) if (!cards[w]) err(`${book.id} ${sid}: "${w}" is named as watching but has no character card`);
   }
+  for (const [id, card] of Object.entries(cards)) if (card?.person && !cards[card.person]) err(`${book.id}: card "${id}" is the same person as "${card.person}", which has no card`);
 
   // Flags: everything read (requires, if/unless, effectsIf, branches) must be settable; in a planning skeleton
   // everything set must also be read somewhere, or the choice that sets it changes nothing (56 of the Sandman's

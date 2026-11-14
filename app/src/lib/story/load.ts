@@ -68,6 +68,9 @@ export function finaleOf(b: Book): string[] {
   return [...ends];
 }
 
+/** Who a card is: the same person at eight and at seventy shares one memory of her. */
+export const personOf = (bookId: string, key: string) => getCharacter(bookId, key)?.person ?? key;
+
 export function getCharacter(bookId: string, key: string): CharacterCard | undefined {
   const cast = Object.hasOwn(casts, bookId) ? casts[bookId] : undefined;
   return cast && Object.hasOwn(cast, key) ? cast[key] : undefined;

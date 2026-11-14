@@ -320,6 +320,7 @@
     "0.2": {
       "id": "0.2",
       "title": "The Neverwhere door",
+      "where": "the library between the worlds, among the carved doors",
       "pov": "POV",
       "fx": "dust",
       "beats": [
@@ -467,6 +468,7 @@
     "0.3": {
       "id": "0.3",
       "title": "The umbrella",
+      "where": "the kerb outside the pub, at her leaving party",
       "pov": "3P",
       "fx": "rain",
       "beats": [
@@ -736,6 +738,7 @@
     "1.2": {
       "id": "1.2",
       "title": "Door on the pavement",
+      "where": "a London street, on the way to dinner with Jessica",
       "pov": "3P",
       "fx": "mist",
       "beats": [
@@ -991,6 +994,7 @@
     "2.1": {
       "id": "2.1",
       "title": "Whose barony is this?",
+      "where": "her flat in London, the morning after she found Door",
       "episodeTitle": "Chapter 2 · Two gentlemen at the door",
       "pov": "3P",
       "fx": "dust",
@@ -1104,6 +1108,7 @@
     "2.2": {
       "id": "2.2",
       "title": "Two gentlemen at the door",
+      "where": "the door of her flat",
       "pov": "POV",
       "fx": "dust",
       "beats": [
@@ -1155,7 +1160,10 @@
           "2.2.B": "Aurie threatens them with the police.",
           "2.2.C": "Aurie glances at the bathroom and gives the girl away."
         },
-        "loop": "croup-vandemar-2.2"
+        "loop": "croup-vandemar-2.2",
+        "watchers": [
+          "door"
+        ]
       },
       "choices": [
         {
@@ -1529,6 +1537,7 @@
     "2.3": {
       "id": "2.3",
       "title": "Breadcrumbs",
+      "where": "her flat, with Door",
       "pov": "3P",
       "fx": "dust",
       "beats": [
@@ -1628,6 +1637,7 @@
     "3.1": {
       "id": "3.1",
       "title": "Orme Passage",
+      "where": "Orme Passage, after dark",
       "episodeTitle": "Chapter 3 · The marquis de Carabas",
       "pov": "3P",
       "fx": "mist",
@@ -1921,6 +1931,7 @@
     "3.3": {
       "id": "3.3",
       "title": "Goodbye",
+      "where": "her flat, saying goodbye to Door",
       "pov": "3P",
       "fx": "dust",
       "beats": [
@@ -1957,7 +1968,10 @@
         "exits": {
           "3.3.A": "Aurie asks her to stay.",
           "3.3.B": "Aurie lets her go."
-        }
+        },
+        "watchers": [
+          "marquis"
+        ]
       },
       "choices": [
         {
@@ -2023,6 +2037,7 @@
     "4.1": {
       "id": "4.1",
       "title": "The Monday nobody sees",
+      "where": "her office, on the Monday nobody saw her",
       "episodeTitle": "Chapter 4 · Fallen through the cracks",
       "pov": "3P",
       "fx": "rain",
@@ -2262,6 +2277,7 @@
     "4.2": {
       "id": "4.2",
       "title": "The flat is let",
+      "where": "her bath, on the phone, in the flat that was let",
       "pov": "POV",
       "fx": "dust",
       "beats": [
@@ -2333,7 +2349,10 @@
           "4.2.B": "Aurie offers to help them find Door.",
           "4.2.C": "Aurie says she is calling the police."
         },
-        "loop": "croup-4.2"
+        "loop": "croup-4.2",
+        "watchers": [
+          "croup-vandemar"
+        ]
       },
       "choices": [
         {
@@ -2475,6 +2494,7 @@
     "4.4": {
       "id": "4.4",
       "title": "The cash machine",
+      "where": "a cash machine in London",
       "pov": "3P",
       "fx": "rain",
       "beats": [
@@ -2720,6 +2740,7 @@
     "5.2": {
       "id": "5.2",
       "title": "The Lord Rat-speaker",
+      "where": "the rat-speakers' hall, under London",
       "pov": "POV",
       "fx": "embers",
       "beats": [
@@ -2822,7 +2843,10 @@
           "5.2.B": "Aurie kneels with everyone and waits.",
           "5.2.C": "Aurie grabs for the glass dagger."
         },
-        "loop": "ratspeaker-5.2"
+        "loop": "ratspeaker-5.2",
+        "watchers": [
+          "anaesthesia"
+        ]
       },
       "choices": [
         {
@@ -3141,6 +3165,7 @@
     "6.1": {
       "id": "6.1",
       "title": "Anaesthesia",
+      "where": "the rat-speakers' hall, by the spits",
       "episodeTitle": "Chapter 6 · Night's Bridge",
       "pov": "3P",
       "fx": "mist",
@@ -3474,6 +3499,7 @@
     "6.3": {
       "id": "6.3",
       "title": "The beads",
+      "where": "Night's Bridge, in the dark",
       "pov": "POV",
       "fx": "mist",
       "beats": [
@@ -3697,6 +3723,7 @@
     "7.1": {
       "id": "7.1",
       "title": "Harrods after dark",
+      "where": "the Floating Market in Harrods, at Old Bailey's stall",
       "episodeTitle": "Chapter 7 · The Floating Market",
       "pov": "3P",
       "fx": "flicker",
@@ -3971,6 +3998,7 @@
     "7.3": {
       "id": "7.3",
       "title": "The auditions",
+      "where": "the bodyguard auditions, in the Floating Market",
       "pov": "3P",
       "fx": "flicker",
       "beats": [
@@ -4095,7 +4123,10 @@
           "7.3.B": "Aurie says she came to find her.",
           "7.3.C": "Aurie says Door knew this would happen to her."
         },
-        "loop": "door-7.3"
+        "loop": "door-7.3",
+        "watchers": [
+          "marquis"
+        ]
       },
       "choices": [
         {
@@ -4172,6 +4203,7 @@
     "8.1": {
       "id": "8.1",
       "title": "The bell",
+      "where": "the bodyguard auditions, in the Floating Market",
       "episodeTitle": "Chapter 8 · Are you coming?",
       "pov": "3P",
       "fx": "mist",
@@ -4381,7 +4413,11 @@
         "exits": {
           "8.1.A": "Aurie sits down where she is, alone.",
           "8.1.B": "Aurie follows them at a distance anyway."
-        }
+        },
+        "watchers": [
+          "door",
+          "hunter"
+        ]
       },
       "music": "market",
       "ambience": "crowd",
@@ -4521,6 +4557,7 @@
     "8.4": {
       "id": "8.4",
       "title": "Are you coming?",
+      "where": "a ledge above a storm drain",
       "pov": "POV",
       "fx": "mist",
       "beats": [
@@ -4577,7 +4614,11 @@
           "8.4.B": "Aurie will come only if Door gets her home.",
           "8.4.C": "Aurie says no, and Door sits beside her in silence until she asks again."
         },
-        "loop": "door-8.4"
+        "loop": "door-8.4",
+        "watchers": [
+          "marquis",
+          "hunter"
+        ]
       },
       "choices": [
         {
@@ -4746,6 +4787,7 @@
     "9.1": {
       "id": "9.1",
       "title": "No such things as angels",
+      "where": "under the City, walking to Bank station",
       "episodeTitle": "Chapter 9 · Earl's Court",
       "pov": "3P",
       "fx": "dust",
@@ -4894,7 +4936,11 @@
         "exits": {
           "9.1.A": "Aurie says there are no such things as angels.",
           "9.1.B": "Aurie dares him to show her one."
-        }
+        },
+        "watchers": [
+          "door",
+          "hunter"
+        ]
       },
       "music": "marquis",
       "ambience": "tunnels",
@@ -5058,6 +5104,7 @@
     "9.4": {
       "id": "9.4",
       "title": "The court on the train",
+      "where": "the earl's court, in a carriage of the Underground",
       "pov": "3P",
       "fx": "embers",
       "beats": [
@@ -5172,7 +5219,12 @@
           "9.4.B": "Aurie speaks up for the marquis.",
           "9.4.C": "Aurie agrees the marquis seems dodgy."
         },
-        "loop": "earl-9.4"
+        "loop": "earl-9.4",
+        "watchers": [
+          "door",
+          "marquis",
+          "hunter"
+        ]
       },
       "choices": [
         {
@@ -5725,6 +5777,7 @@
     "10.2": {
       "id": "10.2",
       "title": "Hunter stays Below",
+      "where": "the foot of the stairs up into the British Museum",
       "pov": "3P",
       "fx": "dust",
       "beats": [
@@ -5851,13 +5904,17 @@
           "10.2.A": "Aurie tells her not to be silly.",
           "10.2.B": "Aurie tells her to wait; they will come back for her.",
           "10.2.C": "Aurie asks what happens to her up there."
-        }
+        },
+        "watchers": [
+          "door"
+        ]
       },
       "recap": "Hunter stopped at the foot of the stairs, refusing to go Above; she called it a curse and would wait below."
     },
     "10.3": {
       "id": "10.3",
       "title": "The storeroom",
+      "where": "a storeroom of the British Museum",
       "pov": "3P",
       "fx": "dust",
       "beats": [
@@ -5922,7 +5979,11 @@
           "10.3.A": "Aurie puts herself between them and Door.",
           "10.3.B": "Aurie grabs Door's hand and runs."
         },
-        "loop": "croup-vandemar-10.3"
+        "loop": "croup-vandemar-10.3",
+        "watchers": [
+          "croup",
+          "door"
+        ]
       },
       "choices": [
         {
@@ -6024,6 +6085,7 @@
     "10.4": {
       "id": "10.4",
       "title": "A traitor?",
+      "where": "the steps of the British Museum",
       "pov": "3P",
       "fx": "dust",
       "beats": [
@@ -6219,6 +6281,7 @@
     "10.5": {
       "id": "10.5",
       "title": "Angels over England",
+      "where": "the Angels over England party, in the British Museum",
       "pov": "3P",
       "fx": "glitter",
       "beats": [
@@ -6312,7 +6375,10 @@
           "10.5.B": "Aurie tells her cheekily: her birthday, the song she hums.",
           "10.5.C": "Aurie says nothing and walks away."
         },
-        "loop": "jessica-10.5"
+        "loop": "jessica-10.5",
+        "watchers": [
+          "door"
+        ]
       },
       "choices": [
         {
@@ -6560,6 +6626,7 @@
     "11.1": {
       "id": "11.1",
       "title": "The Angel Islington",
+      "where": "the Angel Islington's hall",
       "episodeTitle": "Chapter 11 · The Angel Islington",
       "pov": "POV",
       "fx": "flicker",
@@ -6637,7 +6704,10 @@
           "11.1.B": "Aurie asks only that Door be helped.",
           "11.1.C": "Aurie asks why an angel lives under London."
         },
-        "loop": "islington-11.1"
+        "loop": "islington-11.1",
+        "watchers": [
+          "door"
+        ]
       },
       "choices": [
         {
@@ -7265,6 +7335,7 @@
     "12.2": {
       "id": "12.2",
       "title": "The river and the fog",
+      "where": "the river bank, on the way to the Black Friars",
       "pov": "3P",
       "fx": "mist",
       "beats": [
@@ -7338,7 +7409,10 @@
           "12.2.B": "Aurie asks what she would give for her chance at it.",
           "12.2.C": "Aurie tells her she dreams about the Beast."
         },
-        "loop": "hunter-12.2"
+        "loop": "hunter-12.2",
+        "watchers": [
+          "door"
+        ]
       },
       "choices": [
         {
@@ -7392,6 +7466,7 @@
     "13.1": {
       "id": "13.1",
       "title": "The bridge of the Black Friars",
+      "where": "the bridge of the Black Friars",
       "episodeTitle": "Chapter 13 · The Black Friars",
       "pov": "3P",
       "fx": "mist",
@@ -7523,7 +7598,11 @@
           "13.1.B": "Aurie asks if he could just hand the key over, then goes.",
           "13.1.C": "Aurie asks Door whether she wants her to."
         },
-        "loop": "abbot-13.1"
+        "loop": "abbot-13.1",
+        "watchers": [
+          "door",
+          "hunter"
+        ]
       },
       "choices": [
         {
@@ -7707,6 +7786,7 @@
     "14.1": {
       "id": "14.1",
       "title": "The Ordeal",
+      "where": "the Ordeal: a Blackfriars platform that was not real",
       "episodeTitle": "Chapter 14 · The Ordeal",
       "pov": "POV",
       "fx": "flicker",
@@ -8559,6 +8639,7 @@
     "15.4": {
       "id": "15.4",
       "title": "Curry and Lamia",
+      "where": "the curry queue at the Floating Market",
       "pov": "3P",
       "fx": "mist",
       "beats": [
@@ -8647,7 +8728,11 @@
           "15.4.A": "Aurie insists on hiring her.",
           "15.4.B": "Aurie says it is Door's call."
         },
-        "loop": "lamia-15.4"
+        "loop": "lamia-15.4",
+        "watchers": [
+          "door",
+          "hunter"
+        ]
       },
       "choices": [
         {
@@ -8989,6 +9074,7 @@
     "16.3": {
       "id": "16.3",
       "title": "The kiss of the Velvet",
+      "where": "the dark caves, on the way to the angel",
       "pov": "3P",
       "fx": "frost",
       "beats": [
@@ -9292,6 +9378,7 @@
     "17.2": {
       "id": "17.2",
       "title": "Hunter's choice",
+      "where": "the way to the angel's hall, where Hunter turned",
       "pov": "3P",
       "fx": "dust",
       "music": "gentlemen",
@@ -9377,7 +9464,12 @@
           "17.2.B": "Aurie says nothing.",
           "17.2.C": "Aurie says Door has it."
         },
-        "loop": "croup-vandemar-17.2"
+        "loop": "croup-vandemar-17.2",
+        "watchers": [
+          "croup",
+          "door",
+          "hunter"
+        ]
       },
       "choices": [
         {
@@ -11552,6 +11644,7 @@
     "21.1": {
       "id": "21.1",
       "title": "The friars' table",
+      "where": "the Black Friars' abbey, at their table",
       "episodeTitle": "Chapter 21 · Lady of the Underside",
       "pov": "3P",
       "fx": "dust",
@@ -11734,7 +11827,11 @@
           "21.1.A": "Aurie offers to owe him a favour of her own.",
           "21.1.B": "Aurie says he went for Door, not for any favour.",
           "21.1.C": "Aurie only wants to know how she gets home."
-        }
+        },
+        "watchers": [
+          "door",
+          "abbot"
+        ]
       },
       "choices": [
         {
@@ -11892,6 +11989,7 @@
     "21.3": {
       "id": "21.3",
       "title": "The island of Westminster",
+      "where": "a frosted hill above the river, London three thousand years ago",
       "pov": "3P",
       "fx": "frost",
       "beats": [
@@ -12471,6 +12569,7 @@
     "22.4": {
       "id": "22.4",
       "title": "The wall",
+      "where": "a London street, by the wall",
       "pov": "3P",
       "fx": "rain",
       "beats": [
@@ -12948,6 +13047,7 @@
     "20.8": {
       "id": "20.8",
       "title": "Key, door and opener",
+      "where": "the Angel Islington's hall",
       "pov": "POV",
       "fx": "flicker",
       "music": "fallen-angel",
@@ -13051,7 +13151,12 @@
           "20.8.B": "Aurie begs Door to open it.",
           "20.8.C": "Aurie accuses it of sinking a city and calling it unfortunate."
         },
-        "loop": "islington-20.8"
+        "loop": "islington-20.8",
+        "watchers": [
+          "door",
+          "croup",
+          "croup-vandemar"
+        ]
       },
       "choices": [
         {
@@ -13142,6 +13247,7 @@
     "21.4": {
       "id": "21.4",
       "title": "The key to all reality",
+      "where": "the Black Friars' abbey",
       "pov": "3P",
       "fx": "dust",
       "music": "friars",
@@ -13225,7 +13331,11 @@
           "21.4.B": "Aurie asks what happens to London Below first.",
           "21.4.C": "Aurie gives the key back and says she is staying."
         },
-        "loop": "abbot-21.4"
+        "loop": "abbot-21.4",
+        "watchers": [
+          "door",
+          "marquis"
+        ]
       },
       "choices": [
         {

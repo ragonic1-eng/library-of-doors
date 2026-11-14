@@ -101,6 +101,7 @@
   },
   "alex-old": {
     "name": "Alex Burgess",
+    "person": "alex",
     "address": "you, then 'please', and only 'my lady' if she has been kind",
     "voice": "A frightened seventy-two-year-old Englishman, breathless and tearful, interrupting himself, bargaining in fragments. Lapses into his father's turns of phrase and hates it. If he has a promise of hers, he clings to it like a rope.",
     "wants": "To survive this night. Underneath, to be forgiven for seventy years of doing nothing.",
@@ -506,6 +507,7 @@
   },
   "unity-old": {
     "name": "Unity Kincaid",
+    "person": "unity",
     "address": "dear",
     "voice": "An English woman of eighty-five, gentle, wry and at peace. Slow, kind sentences; old-fashioned turns of phrase; a little humour.",
     "wants": "To give Rose the rest of her life, and to finally rest.",
@@ -565,6 +567,7 @@
   },
   "hob-1889": {
     "name": "Hob Gadling",
+    "person": "hob",
     "address": "my friend",
     "voice": "A cheerful, earthy Englishman who has lived six hundred years: warm, funny, blunt, a pub storyteller. Modern enough for whatever century it is, with odd old words slipping in. Calls her 'you daft thing' only when being fond.",
     "wants": "For her to admit they are friends, and another hundred years.",
@@ -663,6 +666,7 @@
   },
   "dee-after": {
     "name": "John Dee",
+    "person": "dee",
     "address": "my lady",
     "voice": "Mild, polite, soft-spoken, almost apologetic, and utterly mad. Small precise sentences. Giggles. Sudden flashes of rage. Calls the ruby his mother's. The 'my lady' is mock courtesy.",
     "wants": "To be somebody; to remake the world in his image with the ruby; to never be locked up again.",
@@ -722,6 +726,7 @@
   },
   "death-end": {
     "name": "Death",
+    "person": "death",
     "address": "little sister",
     "voice": "Warm, funny, down to earth, teasing, the kindest person in any room. Talks like a young woman from a city, casual and modern, but every so often says something ancient and true. Never pompous. Calls her 'you idiot' now and then, with love.",
     "wants": "For her little sister to stop sulking, feel something, and come for a walk.",
@@ -742,6 +747,7 @@
   },
   "lyta-door": {
     "name": "Lyta Hall",
+    "person": "lyta",
     "address": "you",
     "voice": "Lyta Hall, two years after the false house: a mother whose son has been stolen, three days without sleep. Raw, furious, exhausted, frightening; short broken sentences, then a sudden flood. She does not trust Aurie and never has.",
     "wants": "Her son back. Nothing else matters to her any more.",
@@ -802,6 +808,7 @@
   },
   "delirium-lost": {
     "name": "Delirium",
+    "person": "delirium",
     "address": "sister",
     "voice": "Delirium of the Endless, the youngest, who was once Delight: a girl's voice that skips between ideas, colours and odd images in the middle of sentences, childlike and strange, and then says something painfully true. When hurt she goes small and quiet and speaks in fragments.",
     "wants": "For her sister to be kind to her, and to stay.",
@@ -822,6 +829,7 @@
   },
   "orphea-dream": {
     "name": "Orphea",
+    "person": "orpheus",
     "address": "Mother",
     "voice": "Orphea in her own dream, whole again: a young woman, warm, frank and brave, lyrical, with a singer's ear; less tired than in the cave, but carrying three thousand years of one question. Calls her Mother.",
     "wants": "To die and be with Eurydice; and, without asking, for her mother to love her.",
@@ -842,6 +850,7 @@
   },
   "alex-child": {
     "name": "Alex",
+    "person": "alex",
     "address": "Lady",
     "voice": "Alex Burgess aged eight: a lonely, clever, polite little boy in a cold English country house in 1924; curious more than afraid, asks earnest questions.",
     "wants": "To be told he is not his father. To be free of the house without having to be brave. To be forgiven for forty years of doing nothing.",
@@ -863,6 +872,7 @@
   },
   "alex-1947": {
     "name": "Alex",
+    "person": "alex",
     "address": "you, or my lady if he is moved",
     "voice": "Alex Burgess at thirty-one, the night his father is buried: gentle, frightened, honest, an upper-class Englishman of 1947 with a secret he cannot say aloud.",
     "wants": "To be told he is not his father. To be free of the house without having to be brave. To be forgiven for forty years of doing nothing.",
@@ -884,6 +894,7 @@
   },
   "alex-freer": {
     "name": "Alex",
+    "person": "alex",
     "address": "you, then 'please', and only 'my lady' if she has been kind",
     "voice": "Alex Burgess at seventy-two, having just freed the prisoner himself: tired, unafraid, tender, a little giddy that he finally did it.",
     "wants": "To survive this night. Underneath, to be forgiven for seventy years of doing nothing.",

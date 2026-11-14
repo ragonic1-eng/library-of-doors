@@ -161,6 +161,7 @@
     "1.2": {
       "id": "1.2",
       "title": "Burgess's bargain",
+      "where": "the cellar at Fawney Rig, by the glass",
       "pov": "POV",
       "music": "cellar-dread",
       "beats": [
@@ -400,6 +401,7 @@
     "1.3": {
       "id": "1.3",
       "title": "The world without dreams",
+      "where": "Unity Kincaid's long sleep, reached from the glass",
       "pov": "3P",
       "episodeTitle": "Chapter 2 · Seventy Years",
       "music": "the-years",
@@ -718,6 +720,7 @@
     "1.3a": {
       "id": "1.3a",
       "title": "The Boy on the Stairs",
+      "where": "the cellar at Fawney Rig, by the glass",
       "pov": "POV",
       "music": "keepers-son",
       "fx": "dust",
@@ -1047,6 +1050,7 @@
     "1.4z": {
       "id": "1.4z",
       "title": "The Inheritance",
+      "where": "the cellar at Fawney Rig, by the glass",
       "pov": "POV",
       "music": "forties",
       "fx": "dust",
@@ -1254,6 +1258,7 @@
     "1.4m": {
       "id": "1.4m",
       "title": "Alex Burgess",
+      "where": "the cellar at Fawney Rig, by the glass",
       "beats": [
         {
           "card": "Fawney Rig · 1970s",
@@ -1435,7 +1440,10 @@
               ]
             }
           }
-        }
+        },
+        "watchers": [
+          "paul"
+        ]
       },
       "choices": [
         {
@@ -1568,6 +1576,7 @@
     "1.5k": {
       "id": "1.5k",
       "title": "The Keeper's Son",
+      "where": "the cellar at Fawney Rig, by the glass",
       "pov": "POV",
       "music": "keepers-son",
       "fx": "glitter",
@@ -1632,7 +1641,10 @@
           "1.5k.CURSE": "Aurie curses him anyway, for seventy years in the glass.",
           "1.5k.WALK": "Aurie walks out without a word."
         },
-        "consequences": {}
+        "consequences": {},
+        "watchers": [
+          "paul"
+        ]
       },
       "choices": [
         {
@@ -1703,6 +1715,7 @@
     "1.5": {
       "id": "1.5",
       "title": "Escape",
+      "where": "the cellar at Fawney Rig, the glass broken",
       "pov": "3P",
       "episodeTitle": "Chapter 4 · Breath on Glass",
       "music": "escape",
@@ -1843,7 +1856,10 @@
             },
             "ripple": "For a moment he is only a frightened old man, and so are you, almost."
           }
-        }
+        },
+        "watchers": [
+          "paul"
+        ]
       },
       "choices": [
         {
@@ -1927,6 +1943,7 @@
     "1.6": {
       "id": "1.6",
       "title": "Paul",
+      "where": "the cellar at Fawney Rig, the glass broken",
       "pov": "POV",
       "music": "escape",
       "fx": "dust",
@@ -1992,7 +2009,10 @@
             },
             "ripple": "In the chair, Alex wakes, and wakes, and says Paul's name."
           }
-        }
+        },
+        "watchers": [
+          "alex-old"
+        ]
       },
       "choices": [
         {
@@ -2070,6 +2090,7 @@
     "2.1": {
       "id": "2.1",
       "title": "The library between",
+      "where": "the library of the Dreaming",
       "type": "hub",
       "pov": "3P",
       "episodeTitle": "Chapter 5 · The Library Between",
@@ -2251,6 +2272,7 @@
     "2.2": {
       "id": "2.2",
       "title": "The Three Who Are One",
+      "where": "where three roads meet, at the edge of the Dreaming",
       "pov": "3P",
       "episodeTitle": "Part Two · Chapter 6 · The Three",
       "music": "the-three",
@@ -2526,6 +2548,7 @@
     "2.3": {
       "id": "2.3",
       "title": "The Sand",
+      "where": "under a porch on a rainy street in north London",
       "pov": "3P",
       "episodeTitle": "Chapter 7 · The Sand",
       "music": "cellar-wait",
@@ -2646,6 +2669,7 @@
     "2.4": {
       "id": "2.4",
       "title": "Rachel",
+      "where": "Rachel's room, in the house gone to sand",
       "pov": "POV",
       "music": "cellar-dread",
       "beats": [
@@ -2858,6 +2882,7 @@
     "2.4b": {
       "id": "2.4b",
       "title": "Johanna's Curse",
+      "where": "the street outside Rachel's house, at dawn",
       "pov": "POV",
       "music": "cellar-wait",
       "fx": "rain",
@@ -2956,6 +2981,7 @@
     "2.5": {
       "id": "2.5",
       "title": "The Gates of Hell",
+      "where": "Nada's cell of black ice, in Hell",
       "pov": "3P",
       "episodeTitle": "Chapter 8 · Hell",
       "music": "hell-v1",
@@ -3095,6 +3121,7 @@
     "2.6": {
       "id": "2.6",
       "title": "Lucifer",
+      "where": "Lucifer's arena, at the heart of Hell",
       "pov": "POV",
       "music": "lucifer",
       "beats": [
@@ -3148,7 +3175,10 @@
             },
             "ripple": "Ten thousand demons laugh at once."
           }
-        }
+        },
+        "watchers": [
+          "choronzon"
+        ]
       },
       "choices": [
         {
@@ -3197,6 +3227,7 @@
     "2.7": {
       "id": "2.7",
       "title": "The Oldest Game",
+      "where": "the ring of Lucifer's arena, in Hell",
       "pov": "POV",
       "music": "the-game",
       "episodeTitle": "Chapter 9 · The Oldest Game",
@@ -3262,7 +3293,10 @@
         "timeout": {
           "within": 25000,
           "exit": "2.7.LOSE"
-        }
+        },
+        "watchers": [
+          "lucifer"
+        ]
       },
       "choices": [
         {
@@ -3322,6 +3356,7 @@
     "2.8": {
       "id": "2.8",
       "title": "Lucifer's Threat",
+      "where": "Lucifer's arena, at the heart of Hell",
       "pov": "POV",
       "music": "lucifer",
       "beats": [
@@ -3585,6 +3620,7 @@
     "2.10": {
       "id": "2.10",
       "title": "Inside the Ruby",
+      "where": "inside the ruby, in Dee's hand, in the diner",
       "pov": "POV",
       "music": "ruby",
       "beats": [
@@ -3710,6 +3746,7 @@
     "2.11": {
       "id": "2.11",
       "title": "Dee's Fate",
+      "where": "the floor of the diner",
       "pov": "POV",
       "music": "ruby",
       "beats": [
@@ -3883,6 +3920,7 @@
     "2.12": {
       "id": "2.12",
       "title": "The Sound of Her Wings",
+      "where": "a park bench, with the pigeons",
       "pov": "3P",
       "episodeTitle": "Chapter 11 · Her Sister",
       "music": "death",
@@ -4064,6 +4102,7 @@
     "3.0": {
       "id": "3.0",
       "title": "The Mending",
+      "where": "the library of the Dreaming",
       "pov": "POV",
       "episodeTitle": "Part Three · Chapter 12 · The Garden",
       "music": "library",
@@ -4198,6 +4237,7 @@
     "3.1": {
       "id": "3.1",
       "title": "Destiny's Garden",
+      "where": "the gate of Destiny's house, in his garden",
       "pov": "3P",
       "music": "throne",
       "fx": "mist",
@@ -4338,6 +4378,7 @@
     "3.2": {
       "id": "3.2",
       "title": "The Family",
+      "where": "the family's table, in Destiny's house",
       "pov": "POV",
       "episodeTitle": "Chapter 13 · The Family",
       "music": "endless",
@@ -4488,7 +4529,13 @@
               ]
             }
           }
-        }
+        },
+        "watchers": [
+          "destiny",
+          "death",
+          "desire",
+          "delirium"
+        ]
       },
       "choices": [
         {
@@ -4635,6 +4682,7 @@
     "4.1": {
       "id": "4.1",
       "title": "Hell, Empty",
+      "where": "empty Hell",
       "pov": "POV",
       "episodeTitle": "Part Four · Chapter 14 · Hell, Empty",
       "music": "lucifer",
@@ -4839,6 +4887,7 @@
     "4.2": {
       "id": "4.2",
       "title": "The Suitors",
+      "where": "the long table in the palace of the Dreaming, among the suitors",
       "pov": "POV",
       "episodeTitle": "Chapter 15 · The Suitors",
       "music": "endless",
@@ -4988,7 +5037,10 @@
             },
             "ripple": "The light in the jar flares, as if it heard its name."
           }
-        }
+        },
+        "watchers": [
+          "lucienne"
+        ]
       },
       "choices": [
         {
@@ -5098,6 +5150,7 @@
     "4.3": {
       "id": "4.3",
       "title": "Nada",
+      "where": "the palace of the Dreaming, after the suitors had gone",
       "pov": "POV",
       "episodeTitle": "Chapter 16 · Nada",
       "music": "the-years",
@@ -5383,6 +5436,7 @@
     "5.1": {
       "id": "5.1",
       "title": "Calliope",
+      "where": "the locked attic room in Madoc's house",
       "pov": "POV",
       "music": "greek-lament",
       "fx": "dust",
@@ -5517,6 +5571,7 @@
     "5.1b": {
       "id": "5.1b",
       "title": "Richard Madoc",
+      "where": "Madoc's study",
       "pov": "POV",
       "music": "cellar-wait",
       "fx": "flicker",
@@ -5722,6 +5777,7 @@
     "5.1c": {
       "id": "5.1c",
       "title": "Dawn",
+      "where": "the roof of Madoc's house, at dawn",
       "pov": "POV",
       "music": "greek-lyre",
       "fx": "dust",
@@ -5828,6 +5884,7 @@
     "5.2a": {
       "id": "5.2a",
       "title": "The Corinthian",
+      "where": "the convention of killers, where the Corinthian was guest of honour",
       "pov": "POV",
       "episodeTitle": "Chapter 18 · The Corinthian",
       "music": "corinthian",
@@ -6082,6 +6139,7 @@
     "5.2b": {
       "id": "5.2b",
       "title": "The Vortex",
+      "where": "the shared dream of the boarding house in Florida",
       "pov": "POV",
       "episodeTitle": "Chapter 19 · The Vortex",
       "music": "escape",
@@ -6226,6 +6284,7 @@
     "5.2c": {
       "id": "5.2c",
       "title": "Unity",
+      "where": "the shared dream of the boarding house in Florida",
       "pov": "POV",
       "music": "wings",
       "fx": "glitter",
@@ -6327,7 +6386,10 @@
               ]
             }
           }
-        }
+        },
+        "watchers": [
+          "rose"
+        ]
       },
       "choices": [
         {
@@ -6409,6 +6471,7 @@
     "5.2e": {
       "id": "5.2e",
       "title": "The Morning After",
+      "where": "Rose's room in the boarding house in Florida, the morning after",
       "pov": "POV",
       "music": "wings",
       "fx": "dust",
@@ -6499,6 +6562,7 @@
     "5.2d": {
       "id": "5.2d",
       "title": "Desire's Threshold",
+      "where": "Desire's red room, in the heart of its statue",
       "pov": "POV",
       "music": "desire",
       "fx": "glitter",
@@ -6746,6 +6810,7 @@
     "5.3b": {
       "id": "5.3b",
       "title": "1889",
+      "where": "the White Horse tavern in London, in 1889",
       "pov": "POV",
       "music": "cellar-wait",
       "fx": "embers",
@@ -6894,6 +6959,7 @@
     "5.3c": {
       "id": "5.3c",
       "title": "1989",
+      "where": "the pub that was the White Horse, in 1989",
       "pov": "POV",
       "music": "tavern",
       "fx": "dust",
@@ -7112,6 +7178,7 @@
     "6.0": {
       "id": "6.0",
       "title": "The Raven",
+      "where": "the library of the Dreaming",
       "pov": "POV",
       "episodeTitle": "Part Six · Chapter 21 · The Raven",
       "music": "library",
@@ -7169,7 +7236,10 @@
             "player": "you can stay|stay with me|welcome|you.re my raven|be my raven|i accept"
           }
         ],
-        "consequences": {}
+        "consequences": {},
+        "watchers": [
+          "lucienne"
+        ]
       },
       "choices": [
         {
@@ -7231,6 +7301,7 @@
     "6.1": {
       "id": "6.1",
       "title": "The False House",
+      "where": "the false house, in a fold of the Dreaming",
       "pov": "POV",
       "episodeTitle": "Chapter 22 · Lyta",
       "music": "cellar-wait",
@@ -7461,6 +7532,7 @@
     "6.2p": {
       "id": "6.2p",
       "title": "The Youngest",
+      "where": "the hall of the Dreaming",
       "pov": "3P",
       "music": "delirium",
       "fx": "glitter",
@@ -7735,6 +7807,7 @@
     "6.2y": {
       "id": "6.2y",
       "title": "The Silent Sister",
+      "where": "inside Delirium's realm",
       "pov": "POV",
       "music": "delirium",
       "fx": "glitter",
@@ -8008,6 +8081,7 @@
     "6.3": {
       "id": "6.3",
       "title": "The Daughter",
+      "where": "Orphea's cave, on the island",
       "pov": "POV",
       "music": "greek-lyre",
       "fx": "flicker",
@@ -8157,6 +8231,7 @@
     "6.4": {
       "id": "6.4",
       "title": "Destruction",
+      "where": "Destruction's house across the strait",
       "pov": "POV",
       "music": "destruction",
       "fx": "embers",
@@ -8238,7 +8313,10 @@
               ]
             }
           }
-        }
+        },
+        "watchers": [
+          "delirium"
+        ]
       },
       "choices": [
         {
@@ -8319,6 +8397,7 @@
     "6.5d": {
       "id": "6.5d",
       "title": "The Only Dream",
+      "where": "inside Orphea's dream",
       "pov": "3P",
       "music": "greek-lament",
       "fx": "mist",
@@ -8450,6 +8529,7 @@
     "6.5": {
       "id": "6.5",
       "title": "The Price",
+      "where": "Orphea's cave, on the island",
       "pov": "POV",
       "music": "greek-lament",
       "fx": "flicker",
@@ -9084,6 +9164,7 @@
     "7.1b": {
       "id": "7.1b",
       "title": "Lyta's Door",
+      "where": "the door of Lyta's apartment",
       "pov": "POV",
       "episodeTitle": "Chapter 26 · Lyta's Door",
       "music": "lullaby",
@@ -9308,6 +9389,7 @@
     "7.2": {
       "id": "7.2",
       "title": "Thessaly",
+      "where": "the last crossroads, where Thessaly waited",
       "pov": "3P",
       "episodeTitle": "Chapter 27 · Thessaly",
       "music": "thessaly",
@@ -9911,6 +9993,7 @@
     "7.4": {
       "id": "7.4",
       "title": "Nuala's Boon",
+      "where": "the steps of the palace, by Lucienne's cold lantern",
       "pov": "POV",
       "episodeTitle": "Chapter 29 · Nuala's Boon",
       "music": "faerie",
@@ -10084,6 +10167,7 @@
     "7.5": {
       "id": "7.5",
       "title": "The Choice",
+      "where": "her throne room in the Dreaming",
       "pov": "POV",
       "episodeTitle": "Chapter 30 · The Sound of Her Wings",
       "music": "death",
@@ -10662,6 +10746,7 @@
     "fin-dream": {
       "id": "fin-dream",
       "title": "The Last Dream",
+      "where": "the throne room of the Dreaming, in the last dream",
       "pov": "POV",
       "music": "wake",
       "fx": "glitter",
