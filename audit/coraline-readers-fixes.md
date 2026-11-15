@@ -400,3 +400,56 @@ New or changed on-screen lines (87), signed off by the owner 2026-11-14 19:28 ("
 - 2.98: [card] Ending · Home early
 - 2.98: [card] Part Two is still being written
 - 2.99: [card] Ending · The door locked
+
+## Round 10, 2026-11-16: after the narrator was put into "you" (two fresh readers)
+
+Owner, 2026-11-16: "You everywhere", then "Get it playable for me now". 166 narrator lines were put into the second
+person by scripts/you-rewrite.mjs (two writers checking each other, 8 doubtful lines decided by hand), then two fresh
+readers read the whole player view, one reporting on the prologue to Chapter 2, one on Chapters 3 and 4 and the endings.
+
+FIXED (all from the change of person, or shown up by it):
+- 2.62 "The rats from her dream come up from under the table." read as the other mother's dream: now "your dream".
+- 2.31 "...what he will say when she comes back." now "when you come back".
+- 2.31 and 2.62, the lines that stand in when she has left no mark: "Something she did..." now "Something you did...".
+- 2.51 "Back in your seat, the little dog leans over." (the dog was the one back in the seat): now "When you are back
+  in your seat, the little dog leans over."
+- 2.97 "You shut the door behind them both." now "behind you both" (found before the read).
+- Her own thought was labelled "Dream:" in the player view and "Aurie, thinking" on screen; a reader took "Dream:" for
+  Daniel on the road where she is no longer Dream. Both now say "Your thought".
+
+CHECKED AND LEFT (false alarms of a reader who cannot see the pictures):
+- Prologue, the road from Neverwhere's ending 23.2: Lucienne's "That door was opened by something that should not be
+  able to open doors" has its door in the picture (cor-0.1-opener: the cat looking up at Coraline's door on the wall).
+
+LEFT FOR THE OWNER (older points on lines signed off on 2026-11-13; none comes from the change of person):
+- All four endings: "You lock it." then "You open your eyes in the armchair in your own flat, the real one." The
+  armchair is not mentioned before, and nothing says she sat down or shut her eyes there. One bridging line would mend it.
+- Three endings say "the drawing room" without saying whose; "Home early" has it right ("your own drawing room").
+- 1.3 into 1.31: "In the morning it is locked" is told before the night's dream, so the dream can read as a second night.
+- 1.4: Mr Bobo says "The mice are never wrong... About doors" and, on another ending, "Mice are not so good with doors".
+- 1.5 with the feather kept: the stone goes into her pocket twice.
+- 2.1: in the car she asks what is behind the door she has already seen bricked up.
+- 2.2: the study is seen from the kitchen with no step between; the move from the table to the other bedroom is not told.
+- 2.4: the cat is "at your feet", then "lands on the path beside you"; "Too late for that, I see" has nothing to point
+  at when the line about eating is not shown.
+- 2.5: the knife and the board arrive unannounced; the balloon's fate is not told.
+- Time of day drifts across Chapters 3 and 4 (four o'clock, a roast dinner, a golden window, "Good afternoon", supper).
+- The errand from the prologue (three children lost through this door) is not recalled in Chapters 3 and 4.
+
+## Round 11, 2026-11-16: the endings, after the bridging line (one fresh reader)
+
+Owner, 2026-11-16: "fix the ending". Added after "You lock it." in all four endings: "Your legs will not hold you. You
+sit down in the armchair, and close your eyes."; 2.96, 2.97 and 2.99 now say "your own drawing room".
+The reader followed every road into each ending and found each one unbroken run of events. Verdict: CLEAN.
+
+FIXED AFTER THE READ (his finding 1, caused by the edit): in 2.96 and 2.99 "You do not open it again to see if the
+bricks are back." now stood three lines from the door it meant; it says "the door".
+
+LEFT FOR THE OWNER (minor, on signed-off lines):
+- Her eyes shut in the passage and again in the armchair, with no opening between.
+- "The black key is cold in your hand. You lock it.": by grammar "it" is the key.
+- On the "No. I'm going home." road the other drawing room is skipped between the hall and the passage.
+- "We'll keep the plate warm" is followed at once by "The other mother clears the china plate."
+- 2.4: "At your feet" then "It lands on the path beside you"; "the same black cat, from the same wall".
+- 2.51 into 2.4: "The show goes on for ever and always" then "When the curtain comes down".
+- 2.6 on the cat-first road: "Supper, darling!" has no "From upstairs, a voice."

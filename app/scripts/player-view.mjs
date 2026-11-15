@@ -46,7 +46,8 @@ const req = (r) => !r ? "" : [
   ...Object.entries(r.traits ?? {}).map(([t, n]) => `only if her ${t} is at least ${n}`),
   ...Object.entries(r.vars ?? {}).map(([t, n]) => `only if she has at least ${n} ${t}`),
 ].join("; ");
-const name = (k) => (id === "sandman" ? k.split("-")[0] : k.replace(/-/g, " ")).replace(/^./, (c) => c.toUpperCase());
+// Her own thought is labelled as the game labels it (a reader took "Dream:" for another person, 2026-11-16).
+const name = (k) => (k === "dream" && id !== "sandman" ? "Your thought" : (id === "sandman" ? k.split("-")[0] : k.replace(/-/g, " ")).replace(/^./, (c) => c.toUpperCase()));
 
 const beatLines = (beats, pad) => beats.flatMap((x) => {
   const out = [];

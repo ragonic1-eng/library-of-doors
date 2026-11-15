@@ -1,0 +1,968 @@
+{
+ "book": "coraline",
+ "scenes": {
+  "0.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "On the Doors wall, the door to Neverwhere, the story she left half-read, still rattles.",
+     "new": "On the Doors wall, the door to Neverwhere, the story you left half-read, still rattles."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She wakes in the library with the silver key in her hand.",
+     "new": "You wake in the library with the silver key in your hand."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "A black cat watches her the way the marquis de Carabas did.",
+     "new": "A black cat watches you the way the marquis de Carabas did."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "As if she owed it something.",
+     "new": "As if you owed it something."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "A black cat sits under the picture of Door, her friend who opens doors.",
+     "new": "A black cat sits under the picture of Door, your friend who opens doors."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "A black cat finds her at the Floating Market, in London Below, between two stalls.",
+     "new": "A black cat finds you at the Floating Market, in London Below, between two stalls."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "A lady with a barony can still be fetched by a cat.",
+     "new": "You can still be fetched by a cat.",
+     "doubt": "other words changed (gone: a a lady with barony; new: none); the second writer has: A lady with a barony can still be fetched by a cat."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "She follows it home, through a door that was not there a moment ago.",
+     "new": "You follow it home, through a door that was not there a moment ago."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Lucienne never shelved Neverwhere, the last story Aurie lived. Now she does.",
+     "new": "Lucienne never shelved Neverwhere, the last story you lived. Now she does."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "Lucienne is its librarian. She calls Aurie my lady, because Aurie is Dream.",
+     "new": "Lucienne is its librarian. She calls you my lady, because you are Dream."
+    },
+    {
+     "path": "beats.16.text",
+     "kind": "N",
+     "old": "Lucienne is its librarian. She still calls Aurie my lady. Aurie was Dream once.",
+     "new": "Lucienne is its librarian. She still calls you my lady. You were Dream once."
+    },
+    {
+     "path": "beats.17.text",
+     "kind": "N",
+     "old": "Dream is one of the Endless. Death is her elder sister.",
+     "new": "You are one of the Endless. Death is your elder sister.",
+     "doubt": "other words changed (gone: dream; new: none); the second writer has: Dream is one of the Endless. Death is your elder sister."
+    },
+    {
+     "path": "beats.18.text",
+     "kind": "N",
+     "old": "Dream is one of the Endless. Death is still Aurie's elder sister.",
+     "new": "You are one of the Endless. Death is still your elder sister.",
+     "doubt": "other words changed (gone: dream; new: none); the second writer has: Dream is one of the Endless. Death is still your elder sister."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the library, a black cat sat on three dreams that had stopped in the middle, and Aurie went to fetch their dreamers home.",
+     "new": "In the library, a black cat sat on three dreams that had stopped in the middle, and you went to fetch their dreamers home."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.10.text",
+     "old": "A lady with a barony can still be fetched by a cat.",
+     "new": "You can still be fetched by a cat.",
+     "doubt": "other words changed (gone: a a lady with barony; new: none); the second writer has: A lady with a barony can still be fetched by a cat."
+    },
+    {
+     "path": "beats.17.text",
+     "old": "Dream is one of the Endless. Death is her elder sister.",
+     "new": "You are one of the Endless. Death is your elder sister.",
+     "doubt": "other words changed (gone: dream; new: none); the second writer has: Dream is one of the Endless. Death is your elder sister."
+    },
+    {
+     "path": "beats.18.text",
+     "old": "Dream is one of the Endless. Death is still Aurie's elder sister.",
+     "new": "You are one of the Endless. Death is still your elder sister.",
+     "doubt": "other words changed (gone: dream; new: none); the second writer has: Dream is one of the Endless. Death is still your elder sister."
+    },
+    {
+     "path": "beats.30.text",
+     "old": "Aurie will live it as the woman there now: newly moved in, with her parents.",
+     "new": null,
+     "doubt": "no answer for this line"
+    }
+   ]
+  },
+  "L.1": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She sits. She closes her eyes.",
+     "new": "You sit. You close your eyes."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The small blue door swings shut behind her. She is in a drawing room.",
+     "new": "The small blue door swings shut behind you. You are in a drawing room."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "She is standing at a rainy window, in a blue hooded coat.",
+     "new": "You are standing at a rainy window, in a blue hooded coat."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "She is the woman who lives here now. New to the house, and bored already.",
+     "new": "You are the woman who lives here now. New to the house, and bored already."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Her mother and father are unpacking, and busy, and do not look up.",
+     "new": "Your mother and father are unpacking, and busy, and do not look up."
+    }
+   ],
+   "doubts": []
+  },
+  "1.1": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie has the middle, with her mother and father.",
+     "new": "You have the middle, with your mother and father."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "The actresses have warned her about the well. Nobody knows where it is.",
+     "new": "The actresses have warned you about the well. Nobody knows where it is."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "For two weeks she explores.",
+     "new": "For two weeks you explore."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "A haughty black cat watches her from the wall.",
+     "new": "A haughty black cat watches you from the wall."
+    },
+    {
+     "path": "imagine.back.0.text",
+     "kind": "N",
+     "old": "The fortnight is nearly gone. Two things in the garden are still not hers.",
+     "new": "The fortnight is nearly gone. Two things in the garden are still not yours."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The meadow grass is up to her knees.",
+     "new": "The meadow grass is up to your knees."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "She drops a pebble through a knothole and counts.",
+     "new": "You drop a pebble through a knothole and count."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "The cat lets her within three steps. Never two.",
+     "new": "The cat lets you within three steps. Never two."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "For what is left of the fortnight she keeps to the lawn. The garden keeps the rest of its secrets.",
+     "new": "For what is left of the fortnight you keep to the lawn. The garden keeps the rest of its secrets."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie spent her first fortnight in the old house exploring the garden.",
+     "new": "You spent your first fortnight in the old house exploring the garden."
+    }
+   ],
+   "doubts": []
+  },
+  "1.2": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Her father types in his study with his back to the door.",
+     "new": "Your father types in his study with his back to the door."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Where does that one go, Aurie asks her mother.",
+     "new": "Where does that one go, you ask your mother."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Her mother, unpacking, sighs, and takes the oldest, blackest key from the hooks.",
+     "new": "Your mother, unpacking, sighs, and takes the oldest, blackest key from the hooks."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Aurie lays her palm on them. They are cold.",
+     "new": "You lay your palm on them. They are cold."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Her mother locks it again, and hangs the key back with the others.",
+     "new": "Your mother locks it again, and hangs the key back with the others."
+    },
+    {
+     "path": "imagine.moves.KEY_EYED.ripple",
+     "kind": "N",
+     "old": "Her mother hangs the black key one hook higher.",
+     "new": "Your mother hangs the black key one hook higher."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Chips and a mini-pizza. Her father eats his stew alone, happily.",
+     "new": "Chips and a mini-pizza. Your father eats his stew alone, happily."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "It is green. It is not bad. She will not tell him that.",
+     "new": "It is green. It is not bad. You will not tell him that."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On a rainy day she counted the doors of the flat, and the fourteenth opened on bricks.",
+     "new": "On a rainy day you counted the doors of the flat, and the fourteenth opened on bricks."
+    }
+   ],
+   "doubts": []
+  },
+  "1.3": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "In the lit doorway, her shadow is a thin giant woman.",
+     "new": "In the lit doorway, your shadow is a thin giant woman."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Behind it, bricks. She shuts it, hard.",
+     "new": "Behind it, bricks. You shut it, hard."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She pulls the covers over her head and waits for morning.",
+     "new": "You pull the covers over your head and wait for morning."
+    }
+   ],
+   "doubts": []
+  },
+  "1.31": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She dreams of rats. Small and black, with red eyes and yellow teeth.",
+     "new": "You dream of rats. Small and black, with red eyes and yellow teeth."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "They are singing under the moon. The song is not for her. Not yet.",
+     "new": "They are singing under the moon. The song is not for you. Not yet."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "They stop, and turn, and look at her.",
+     "new": "They stop, and turn, and look at you."
+    },
+    {
+     "path": "imagine.moves.LISTENED.ripple",
+     "kind": "N",
+     "old": "She was afraid of them, and she listened anyway.",
+     "new": "You were afraid of them, and you listened anyway."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "She dreamed of rats with red eyes and long pink tails, singing under the moon.",
+     "new": "You dreamed of rats with red eyes and long pink tails, singing under the moon."
+    }
+   ],
+   "doubts": []
+  },
+  "1.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She wakes. The dream is gone, and the window is white with fog.",
+     "new": "You wake. The dream is gone, and the window is white with fog."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She pulls them on, and goes out into it.",
+     "new": "You pull them on, and go out into it."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie says she is one.",
+     "new": "You say you are one."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Out of the fog, she counts herself, the way London Below taught her.",
+     "new": "Out of the fog, you count yourself, the way London Below taught you."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "His moustache tickles her ear.",
+     "new": "His moustache tickles your ear."
+    },
+    {
+     "path": "choices.1.remembered",
+     "kind": "N",
+     "old": "She will remember the mice.",
+     "new": "You will remember the mice."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the fog, Mr Bobo from upstairs brought her a message from his mice: do not go through the door.",
+     "new": "In the fog, Mr Bobo from upstairs brought you a message from his mice: do not go through the door."
+    }
+   ],
+   "doubts": []
+  },
+  "1.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She follows the two actresses down to their flat.",
+     "new": "You follow the two actresses down to their flat."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "It goes in her pocket. It stays there.",
+     "new": "It goes in your pocket. It stays there."
+    },
+    {
+     "path": "choices.0.remembered",
+     "kind": "N",
+     "old": "She will have the stone with her.",
+     "new": "You will have the stone with you."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "At home she puts the stone on her windowsill, where it will be safe.",
+     "new": "At home you put the stone on your windowsill, where it will be safe."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Over tea, Miss Spink read terrible danger in her cup and gave her a stone with a hole in it.",
+     "new": "Over tea, Miss Spink read terrible danger in your cup and gave you a stone with a hole in it."
+    }
+   ],
+   "doubts": []
+  },
+  "2.1": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "A few days later, in a department store, she wants the Day-Glo green gloves.",
+     "new": "A few days later, in a department store, you want the Day-Glo green gloves."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Her mother buys grey ones, and talks to the assistant as if Aurie were not there.",
+     "new": "Your mother buys grey ones, and talks to the assistant as if you were not there."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "In the car, she asks what is behind the door in the corner.",
+     "new": "In the car, you ask what is behind the door in the corner."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "At home her mother goes straight out again, to the shops.",
+     "new": "At home your mother goes straight out again, to the shops."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "She drags a chair over.",
+     "new": "You drag a chair over."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "In the drawing room, she unlocks the door in the corner.",
+     "new": "In the drawing room, you unlock the door in the corner."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She goes in. Something about the hallway is very familiar.",
+     "new": "You go in. Something about the hallway is very familiar."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She says it out loud, so it is said. Then she goes in.",
+     "new": "You say it out loud, so it is said. Then you go in."
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "kind": "N",
+     "old": "She runs back for the stone on her windowsill. Then she goes in.",
+     "new": "You run back for the stone on your windowsill. Then you go in."
+    },
+    {
+     "path": "choices.2.remembered",
+     "kind": "N",
+     "old": "She will have the stone with her.",
+     "new": "You will have the stone with you."
+    },
+    {
+     "path": "choices.3.aftermath.0.text",
+     "kind": "N",
+     "old": "She shuts it, and goes away.",
+     "new": "You shut it, and go away."
+    },
+    {
+     "path": "choices.3.aftermath.1.text",
+     "kind": "N",
+     "old": "She tells herself she will not go in.",
+     "new": "You tell yourself you will not go in."
+    },
+    {
+     "path": "choices.3.aftermath.2.text",
+     "kind": "N",
+     "old": "She reads. She watches the rain. The afternoon is very long.",
+     "new": "You read. You watch the rain. The afternoon is very long."
+    },
+    {
+     "path": "choices.3.aftermath.4.text",
+     "kind": "N",
+     "old": "By four o'clock she is back at it. The bricks are still gone.",
+     "new": "By four o'clock you are back at it. The bricks are still gone."
+    },
+    {
+     "path": "choices.3.aftermath.5.text",
+     "kind": "N",
+     "old": "She goes in.",
+     "new": "You go in."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Alone in the flat, Aurie took down the black key and opened the door in the corner. The bricks were gone.",
+     "new": "Alone in the flat, you took down the black key and opened the door in the corner. The bricks were gone."
+    }
+   ],
+   "doubts": []
+  },
+  "2.2": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "It smells of roast chicken. Her mother never roasts a chicken.",
+     "new": "It smells of roast chicken. Your mother never roasts a chicken."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Taller than her mother. Thinner. Her fingers never stop moving.",
+     "new": "Taller than your mother. Thinner. Her fingers never stop moving."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "She looks round the kitchen. Almost hers.",
+     "new": "You look round the kitchen. Almost yours."
+    },
+    {
+     "path": "beats.15.gesture.prompt",
+     "kind": "N",
+     "old": "Something in this kitchen is not like hers. Find it.",
+     "new": "Something in this kitchen is not like yours. Find it."
+    },
+    {
+     "path": "imagine.moves.ATE.ripple",
+     "kind": "N",
+     "old": "One taste, and she wants the rest. That is the trouble.",
+     "new": "One taste, and you want the rest. That is the trouble."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "It is the best chicken she has ever eaten.",
+     "new": "It is the best chicken you have ever eaten."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She is starving. She does not eat.",
+     "new": "You are starving. You do not eat."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "One taste was all. She does not eat another bite.",
+     "new": "One taste was all. You do not eat another bite."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "For one moment, the other mother looks at her as if she were the meal.",
+     "new": "For one moment, the other mother looks at you as if you were the meal."
+    },
+    {
+     "path": "choices.2.remembered",
+     "kind": "N",
+     "old": "She has sat across a table from Lucifer, the Devil, in Hell.",
+     "new": "You have sat across a table from Lucifer, the Devil, in Hell."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Through the door that used to open on bricks, Aurie found her own flat, almost, and a woman with button eyes who has cooked for her.",
+     "new": "Through the door that used to open on bricks, you found your own flat, almost, and a woman with button eyes who has cooked for you."
+    }
+   ],
+   "doubts": []
+  },
+  "2.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Her other bedroom is green, and a peculiar pink.",
+     "new": "Your other bedroom is green, and a peculiar pink."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "On the shelf, small skulls chatter as she passes.",
+     "new": "On the shelf, small skulls chatter as you pass."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "A rat watches her from the top of the wardrobe. It does not blink.",
+     "new": "A rat watches you from the top of the wardrobe. It does not blink."
+    },
+    {
+     "path": "imagine.moves.PLAYED.ripple",
+     "kind": "N",
+     "old": "It is a wonderful room. She could stay a while.",
+     "new": "It is a wonderful room. You could stay a while."
+    },
+    {
+     "path": "imagine.moves.LOOKED.ripple",
+     "kind": "N",
+     "old": "She was afraid, and she looked anyway.",
+     "new": "You were afraid, and you looked anyway."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She walks past them, down the hall.",
+     "new": "You walk past them, down the hall."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She plays until the window turns gold.",
+     "new": "You play until the window turns gold."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Her other parents watch from the bedroom doorway, smiling the whole time.",
+     "new": "Your other parents watch from the bedroom doorway, smiling the whole time."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "When they go back to the kitchen, she slips out to explore.",
+     "new": "When they go back to the kitchen, you slip out to explore."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Her other bedroom was full of things that wanted to be played with, and rats that sang.",
+     "new": "Your other bedroom was full of things that wanted to be played with, and rats that sang."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "imagine.back.2.text",
+     "old": "Would she like to come up, he asks, and watch them feed?",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Would you like to come up, he asks, and watch them feed?"
+    }
+   ]
+  },
+  "2.32": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Every room is almost hers.",
+     "new": "Every room is almost yours."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her other parents watch from the kitchen doorway, smiling.",
+     "new": "Your other parents watch from the kitchen doorway, smiling."
+    },
+    {
+     "path": "imagine.back.2.text",
+     "kind": "N",
+     "old": "She opens the front door, for air.",
+     "new": "You open the front door, for air."
+    },
+    {
+     "path": "imagine.back.6.text",
+     "kind": "N",
+     "old": "Nobody stops her. Nobody stops smiling, either.",
+     "new": "Nobody stops you. Nobody stops smiling, either."
+    },
+    {
+     "path": "imagine.moves.PRIED.ripple",
+     "kind": "N",
+     "old": "Behind her, very softly, a door closes.",
+     "new": "Behind you, very softly, a door closes."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "She explored the other flat, room by room, while her other parents watched.",
+     "new": "You explored the other flat, room by room, while your other parents watched."
+    }
+   ],
+   "doubts": []
+  },
+  "2.31": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.4": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "When the curtain comes down she climbs back up into the garden. It is the same garden.",
+     "new": "When the curtain comes down you climb back up into the garden. It is the same garden."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Behind her the bulbs still spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+     "new": "Behind you the bulbs still spell ASTOUNDING! A THEATRICAL TRIUMPH!!!"
+    },
+    {
+     "path": "beats.9.gesture.done",
+     "kind": "N",
+     "old": "At her feet. It never went round the tree.",
+     "new": "At your feet. It never went round the tree."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "It lands on the path beside her.",
+     "new": "It lands on the path beside you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the other garden she met the black cat, which talked, and was not the other anything.",
+     "new": "In the other garden you met the black cat, which talked, and was not the other anything."
+    }
+   ],
+   "doubts": []
+  },
+  "2.5": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "She goes down.",
+     "new": "You go down."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "A small white dog in a checked bow tie wants her ticket. Torch in its mouth.",
+     "new": "A small white dog in a checked bow tie wants your ticket. Torch in its mouth."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She has none. It lets her in anyway, grudgingly.",
+     "new": "You have none. It lets you in anyway, grudgingly."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "It trots ahead, and takes the seat beside hers.",
+     "new": "It trots ahead, and takes the seat beside yours."
+    },
+    {
+     "path": "imagine.moves.APPLAUDED.ripple",
+     "kind": "N",
+     "old": "It is the best show she has ever seen. That is what worries her.",
+     "new": "It is the best show you have ever seen. That is what worries you."
+    },
+    {
+     "path": "imagine.moves.FACED.ripple",
+     "kind": "N",
+     "old": "Her knees knocked. She asked anyway.",
+     "new": "Your knees knocked. You asked anyway."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The little white dog in the next seat watches her go.",
+     "new": "The little white dog in the next seat watches you go."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "A balloon on her head.",
+     "new": "A balloon on your head."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "Aurie holds her breath and squeezes her fists.",
+     "new": "You hold your breath and squeeze your fists.",
+     "doubt": "other words changed (gone: squeez; new: squeeze)"
+    },
+    {
+     "path": "choices.0.aftermath.4.text",
+     "kind": "N",
+     "old": "The knife twangs into the board above her head.",
+     "new": "The knife twangs into the board above your head."
+    },
+    {
+     "path": "choices.0.aftermath.6.text",
+     "kind": "N",
+     "old": "Her prize is a box of chocolates.",
+     "new": "Your prize is a box of chocolates."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.3.text",
+     "old": "Aurie holds her breath and squeezes her fists.",
+     "new": "You hold your breath and squeeze your fists.",
+     "doubt": "other words changed (gone: squeez; new: squeeze)"
+    }
+   ]
+  },
+  "2.51": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.6": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The curtain comes down. The white dog takes its torch and points her to the door.",
+     "new": "The curtain comes down. The white dog takes its torch and points you to the door."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "A long hand settles on Aurie's shoulder.",
+     "new": "A long hand settles on your shoulder."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Her fingers close on the stone in her pocket.",
+     "new": "Your fingers close on the stone in your pocket."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "The hand lifts off her shoulder like a frightened spider.",
+     "new": "The hand lifts off your shoulder like a frightened spider."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "She has to twist out from under the hand.",
+     "new": "You have to twist out from under the hand."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "A long nail leaves a scratch on her shoulder that stings.",
+     "new": "A long nail leaves a scratch on your shoulder that stings."
+    },
+    {
+     "path": "choices.0.aftermath.4.text",
+     "kind": "N",
+     "old": "Her other parents follow her down the hall, hand in hand.",
+     "new": "Your other parents follow you down the hall, hand in hand."
+    },
+    {
+     "path": "choices.0.aftermath.6.text",
+     "kind": "N",
+     "old": "Into the cold passage. She shuts her eyes.",
+     "new": "Into the cold passage. You shut your eyes."
+    },
+    {
+     "path": "choices.0.aftermath.7.text",
+     "kind": "N",
+     "old": "Something very old and very slow is behind her.",
+     "new": "Something very old and very slow is behind you."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "The hand on her shoulder lets go.",
+     "new": "The hand on your shoulder lets go."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "She walks to the drawing room. Nobody stops her.",
+     "new": "You walk to the drawing room. Nobody stops you."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "Into the cold passage. She shuts her eyes.",
+     "new": "Into the cold passage. You shut your eyes."
+    },
+    {
+     "path": "choices.1.aftermath.4.text",
+     "kind": "N",
+     "old": "Something very old and very slow is behind her.",
+     "new": "Something very old and very slow is behind you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Back in the kitchen, the other mother laid out a needle, black thread and two buttons, so that Aurie could stay for ever.",
+     "new": "Back in the kitchen, the other mother laid out a needle, black thread and two buttons, so that you could stay for ever."
+    }
+   ],
+   "doubts": []
+  },
+  "2.69": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She says yes.",
+     "new": "You say yes."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Her elder sister is waiting: Death, pale, in black, a silver ankh at her throat.",
+     "new": "Your elder sister is waiting: Death, pale, in black, a silver ankh at her throat."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Death meets everyone at the end. Dream and Death are sister and sister.",
+     "new": "Death meets everyone at the end. You and Death are sister and sister.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.3.text",
+     "old": "Death meets everyone at the end. Dream and Death are sister and sister.",
+     "new": "Death meets everyone at the end. You and Death are sister and sister.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    }
+   ]
+  },
+  "2.62": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.96": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.97": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.98": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.99": {
+   "changes": [],
+   "doubts": []
+  }
+ }
+}

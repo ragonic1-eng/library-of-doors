@@ -145,5 +145,7 @@ test('a reply that cannot be read never reaches her as "…"', () => {
 test('every writer the game can fall back on exists at the gateway (checked 2026-11-15)', () => {
   const gateway = src('lib/server/gateway.ts');
   const gone = ['gemini-3-flash"', 'gemini-3-flash,', 'gpt-5.4-mini'];
+  // A stale setting on the site cannot leave the characters without a backup: the tested pair always follows it.
+  assert.ok(gateway.includes('dialogueFallbacks: [...new Set([...(process.env.MODEL_DIALOGUE_FALLBACK ?? "").split(","), "gpt-4.1", "gemini-3.8-flash"]'), 'the tested backups follow whatever MODEL_DIALOGUE_FALLBACK names');
   for (const line of gateway.split('\n').filter((l) => /^\s+\w+: /.test(l))) for (const g of gone) assert.ok(!line.includes(g), `a model that has left the gateway is still named: ${line.trim().slice(0, 90)}`);
 });

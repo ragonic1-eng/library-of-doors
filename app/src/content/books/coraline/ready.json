@@ -1,0 +1,83 @@
+{
+  "_about": "Written by scripts/ready-check.mjs: which scenes have every picture, loop, line and bed. Test-play is offered only for ready scenes.",
+  "scenes": {
+    "0.1": {
+      "ready": false,
+      "missing": [
+        "talking loop lucienne"
+      ]
+    },
+    "L.1": {
+      "ready": true
+    },
+    "1.1": {
+      "ready": true
+    },
+    "1.2": {
+      "ready": true
+    },
+    "1.3": {
+      "ready": true
+    },
+    "1.31": {
+      "ready": true
+    },
+    "1.4": {
+      "ready": false,
+      "missing": [
+        "talking loop bobo"
+      ]
+    },
+    "1.5": {
+      "ready": false,
+      "missing": [
+        "talking loop spink-forcible"
+      ]
+    },
+    "2.1": {
+      "ready": true
+    },
+    "2.2": {
+      "ready": true
+    },
+    "2.3": {
+      "ready": true
+    },
+    "2.32": {
+      "ready": true
+    },
+    "2.31": {
+      "ready": true
+    },
+    "2.4": {
+      "ready": true
+    },
+    "2.5": {
+      "ready": true
+    },
+    "2.51": {
+      "ready": true
+    },
+    "2.6": {
+      "ready": true
+    },
+    "2.69": {
+      "ready": true
+    },
+    "2.62": {
+      "ready": true
+    },
+    "2.96": {
+      "ready": true
+    },
+    "2.97": {
+      "ready": true
+    },
+    "2.98": {
+      "ready": true
+    },
+    "2.99": {
+      "ready": true
+    }
+  }
+}

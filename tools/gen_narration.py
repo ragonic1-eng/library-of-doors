@@ -219,7 +219,8 @@ def _words(t):
     t = t.lower().replace("’", "'").replace("‘", "'")
     t = re.sub(r"[-–—]", " ", t)
     t = re.sub(r"[^a-z0-9' ]+", " ", t)
-    for a, b in (("any more", "anymore"), ("centre", "center"), ("whiskey", "whisky"), ("grey", "gray")):
+    # "for ever": the listener writes one word where British spelling has two (Coraline 2.51, 2026-11-16)
+    for a, b in (("any more", "anymore"), ("for ever", "forever"), ("centre", "center"), ("whiskey", "whisky"), ("grey", "gray")):
         t = t.replace(a, b)
     return t.split()
 

@@ -10,7 +10,10 @@ export const models = {
   // Different providers on purpose, so one provider's outage cannot silence the characters.
   // 2026-11-15: the two named here before (gemini-3-flash, gpt-5.4-mini) had left the gateway, so the characters had no
   // backup at all. These two answer now and pass scripts/check-talks.mjs --model <name>.
-  dialogueFallbacks: (process.env.MODEL_DIALOGUE_FALLBACK ?? "gpt-4.1,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean),
+  // 2026-11-16: the live site and this PC still NAME the two dead ones in MODEL_DIALOGUE_FALLBACK (set 24 days ago), so
+  // yesterday's new default never applied there. The tested pair now always follows whatever the setting names: a
+  // model with no channel is benched for hours after its first refusal, and the next in line answers.
+  dialogueFallbacks: [...new Set([...(process.env.MODEL_DIALOGUE_FALLBACK ?? "").split(","), "gpt-4.1", "gemini-3.8-flash"].map((m) => m.trim()).filter(Boolean))],
   // The second, narrow reading of her line: does it end the scene, and which way (lib/story/ending.ts). Small, quick
   // models from three providers, none of them the main writer's first choice, so a writer that hangs does not take the
   // reading down with it. Measured 2026-11-15 on 32 labelled lines (scripts/check-judge.mjs): gpt-4.1-mini 30 right,

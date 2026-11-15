@@ -46,3 +46,4 @@ __pycache__/
 # Review contact sheets (contain real faces): local only
 /review/
 app/.upload-state.json
+production/you/*.book.json

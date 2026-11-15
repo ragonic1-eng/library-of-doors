@@ -1,0 +1,3902 @@
+{
+ "book": "neverwhere",
+ "scenes": {
+  "0.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The Dreaming is still mending around her, but the library stands.",
+     "new": "The Dreaming is still mending around you, but the library stands."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "At her wake they sang the oldest song for the dead.",
+     "new": "At your wake they sang the oldest song for the dead."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "The Dreaming kept her anyway.",
+     "new": "The Dreaming kept you anyway."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Daniel, the new Dream, all in white, comes to find her.",
+     "new": "Daniel, the new Dream, all in white, comes to find you."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Her realm is ash, and she has forever.",
+     "new": "Your realm is ash, and you have forever."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "The nightmares she can no longer hold drift out into the waking world.",
+     "new": "The nightmares you can no longer hold drift out into the waking world."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "She walked away from the Dreaming years ago, and has a life now.",
+     "new": "You walked away from the Dreaming years ago, and have a life now."
+    },
+    {
+     "path": "beats.17.text",
+     "kind": "N",
+     "old": "Some nights she dreams of a library, and a door.",
+     "new": "Some nights you dream of a library, and a door."
+    },
+    {
+     "path": "beats.18.text",
+     "kind": "N",
+     "old": "She keeps everything, and she will never change.",
+     "new": "You keep everything, and you will never change."
+    },
+    {
+     "path": "beats.19.text",
+     "kind": "N",
+     "old": "So Lucienne brings her the only new thing in the Dreaming.",
+     "new": "So Lucienne brings you the only new thing in the Dreaming."
+    },
+    {
+     "path": "beats.26.text",
+     "kind": "N",
+     "old": "In the dream, a librarian she half remembers reads her a report.",
+     "new": "In the dream, a librarian you half remembers reads you a report.",
+     "doubt": "the second writer has: In the dream, a librarian you half remember reads you a report."
+    },
+    {
+     "path": "beats.31.text",
+     "kind": "N",
+     "old": "It is her nightmare. She will have to go in and fetch it back.",
+     "new": "It is your nightmare. You will have to go in and fetch it back."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.26.text",
+     "old": "In the dream, a librarian she half remembers reads her a report.",
+     "new": "In the dream, a librarian you half remembers reads you a report.",
+     "doubt": "the second writer has: In the dream, a librarian you half remember reads you a report."
+    },
+    {
+     "path": "recap",
+     "old": "The Dreaming mended around its queen. A new door rattled, and a London dream of sewers, a boar and a spear went unfinished.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: The Dreaming mended around you. A new door rattled, and a London dream of sewers, a boar and a spear went unfinished."
+    }
+   ]
+  },
+  "0.2": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "To walk a dream from the inside, the Queen of Dreams must become its dreamer.",
+     "new": "To walk a dream from the inside, you must become its dreamer.",
+     "doubt": "other words changed (gone: dream the queen of; new: none)"
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She will not remember being anything else until the story ends.",
+     "new": "You will not remember being anything else until the story ends."
+    },
+    {
+     "path": "beats.4.gesture.prompt",
+     "kind": "N",
+     "old": "Trace the Dreaming's sigil on the door, so it knows her.",
+     "new": "Trace the Dreaming's sigil on the door, so it knows you."
+    },
+    {
+     "path": "beats.4.gesture.done",
+     "kind": "N",
+     "old": "The door knows its queen.",
+     "new": "The door knows you.",
+     "doubt": "other words changed (gone: its queen; new: none); the second writer has: The door knows its queen."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She does not have to become anyone. She already is Aurie Mayhew.",
+     "new": "You do not have to become anyone. You already are Aurie Mayhew.",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She has only to remember to open the door.",
+     "new": "You have only to remember to open the door."
+    },
+    {
+     "path": "beats.6.gesture.prompt",
+     "kind": "N",
+     "old": "Trace the Dreaming's sigil on the door, so it knows her.",
+     "new": "Trace the Dreaming's sigil on the door, so it knows you."
+    },
+    {
+     "path": "beats.6.gesture.done",
+     "kind": "N",
+     "old": "The door knows its queen.",
+     "new": "The door knows you.",
+     "doubt": "other words changed (gone: its queen; new: none); the second writer has: The door knows its queen."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Lucienne’s raven, Matthew, has flown in ahead of her.",
+     "new": "Lucienne’s raven, Matthew, has flown in ahead of you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Among the carved doors stood a plain London street door. To walk the dream from inside, the Queen of Dreams became Aurie Mayhew.",
+     "new": "Among the carved doors stood a plain London street door. To walk the dream from inside, you became Aurie Mayhew.",
+     "doubt": "other words changed (gone: the dream queen of; new: none); still names Aurie"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "To walk a dream from the inside, the Queen of Dreams must become its dreamer.",
+     "new": "To walk a dream from the inside, you must become its dreamer.",
+     "doubt": "other words changed (gone: dream the queen of; new: none)"
+    },
+    {
+     "path": "beats.4.gesture.done",
+     "old": "The door knows its queen.",
+     "new": "The door knows you.",
+     "doubt": "other words changed (gone: its queen; new: none); the second writer has: The door knows its queen."
+    },
+    {
+     "path": "beats.5.text",
+     "old": "She does not have to become anyone. She already is Aurie Mayhew.",
+     "new": "You do not have to become anyone. You already are Aurie Mayhew.",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "beats.6.gesture.done",
+     "old": "The door knows its queen.",
+     "new": "The door knows you.",
+     "doubt": "other words changed (gone: its queen; new: none); the second writer has: The door knows its queen."
+    },
+    {
+     "path": "recap",
+     "old": "Among the carved doors stood a plain London street door. To walk the dream from inside, the Queen of Dreams became Aurie Mayhew.",
+     "new": "Among the carved doors stood a plain London street door. To walk the dream from inside, you became Aurie Mayhew.",
+     "doubt": "other words changed (gone: the dream queen of; new: none); still names Aurie"
+    }
+   ]
+  },
+  "0.3": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Through the steamed pub window, her leaving party roars on without her.",
+     "new": "Through the steamed pub window, your leaving party roars on without you."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie sits shivering on the kerb outside, sick, a rolled-up white umbrella in her arms.",
+     "new": "You sit shivering on the kerb outside, sick, a rolled-up white umbrella in your arms."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her friends chipped in for it: the whole London Underground, printed on the cloth.",
+     "new": "Your friends chipped in for it: the whole London Underground, printed on the cloth."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "The old woman takes her hand, turns the palm to the light, and blinks.",
+     "new": "The old woman takes your hand, turns the palm to the light, and blinks."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She clicks the umbrella open; it blossoms into the whole Underground, every line a colour.",
+     "new": "You click the umbrella open; it blossoms into the whole Underground, every line a colour."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "In the morning she takes the train south to London, feeling like death.",
+     "new": "In the morning you take the train south to London, feeling like death."
+    },
+    {
+     "path": "choices.0.remembered",
+     "kind": "N",
+     "old": "She will remember that.",
+     "new": "You will remember that.",
+     "doubt": "the second writer has: She will remember that."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie goes back inside to the noise. When she looks out again, the street is empty.",
+     "new": "You go back inside to the noise. When you look out again, the street is empty."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "In the morning she takes the train south to London, feeling like death.",
+     "new": "In the morning you take the train south to London, feeling like death."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Outside her leaving party, sick on the kerb, Aurie held a white umbrella printed with the Underground. An old woman read her palm.",
+     "new": "Outside your leaving party, sick on the kerb, you held a white umbrella printed with the Underground. An old woman read your palm."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.remembered",
+     "old": "She will remember that.",
+     "new": "You will remember that.",
+     "doubt": "the second writer has: She will remember that."
+    }
+   ]
+  },
+  "1.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Under London, a girl has run for four days.",
+     "new": "Under London, you have run for four days.",
+     "doubt": "other words changed (gone: a girl; new: none); the second writer has: Under London, a girl has run for four days."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "At last she sleeps, in a burrow of stone.",
+     "new": "At last you sleep, in a burrow of stone.",
+     "doubt": "the second writer has: At last she sleeps, in a burrow of stone."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Somewhere behind her, two gentlemen in elegant black suits send their canary ahead.",
+     "new": "Somewhere behind you, two gentlemen in elegant black suits send their canary ahead.",
+     "doubt": "the second writer has: Somewhere behind her, two gentlemen in elegant black suits send their canary ahead."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Far ahead, their canary has followed her scent to the burrow where she sleeps.",
+     "new": "Far ahead, their canary has followed your scent to the burrow where you sleep.",
+     "doubt": "the second writer has: Far ahead, their canary has followed her scent to the burrow where she sleeps."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "He pulls the rags off her, and stabs at her heart.",
+     "new": "He pulls the rags off you, and stabs at your heart.",
+     "doubt": "the second writer has: He pulls the rags off her, and stabs at her heart."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "She rolls. The blade catches her arm.",
+     "new": "You roll. The blade catches your arm.",
+     "doubt": "the second writer has: She rolls. The blade catches her arm."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "He hauls her up by the jacket and slams her into the stone.",
+     "new": "He hauls you up by the jacket and slams you into the stone.",
+     "doubt": "the second writer has: He hauls her up by the jacket and slams her into the stone."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "His fist, then the knife again. Her sleeve tears open, and her arm runs red.",
+     "new": "His fist, then the knife again. Your sleeve tears open, and your arm runs red.",
+     "doubt": "the second writer has: His fist, then the knife again. Her sleeve tears open, and her arm runs red."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "She lays her hand on his chest, and opens him.",
+     "new": "You lay your hand on his chest, and open him.",
+     "doubt": "the second writer has: She lays her hand on his chest, and opens him."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "She knees Mr Croup as she passes, and runs, bleeding.",
+     "new": "You knee Mr Croup as you pass, and run, bleeding.",
+     "doubt": "the second writer has: She knees Mr Croup as she passes, and runs, bleeding."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe.",
+     "new": "Cornered at a blank wall, you pray: the Temple, the Arch, anyone. Somewhere safe.",
+     "doubt": "the second writer has: Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe."
+    },
+    {
+     "path": "beats.15.gesture.prompt",
+     "kind": "N",
+     "old": "She needs a way out. Draw her a door in the wall.",
+     "new": "You need a way out. Draw yourself a door in the wall.",
+     "doubt": "the second writer has: She needs a way out. Draw her a door in the wall."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Meanwhile, a girl hiding under London was found by the gentlemen's canary. Stabbed in the arm, she opened his chest and ran.",
+     "new": "Meanwhile, you hiding under London were found by the gentlemen's canary. Stabbed in the arm, you opened his chest and ran.",
+     "doubt": "other words changed (gone: a girl; new: none); the second writer has: Meanwhile, a girl hiding under London was found by the gentlemen's canary. Stabbed in the arm, she opened his chest and ran."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "Under London, a girl has run for four days.",
+     "new": "Under London, you have run for four days.",
+     "doubt": "other words changed (gone: a girl; new: none); the second writer has: Under London, a girl has run for four days."
+    },
+    {
+     "path": "beats.2.text",
+     "old": "At last she sleeps, in a burrow of stone.",
+     "new": "At last you sleep, in a burrow of stone.",
+     "doubt": "the second writer has: At last she sleeps, in a burrow of stone."
+    },
+    {
+     "path": "beats.3.text",
+     "old": "Somewhere behind her, two gentlemen in elegant black suits send their canary ahead.",
+     "new": "Somewhere behind you, two gentlemen in elegant black suits send their canary ahead.",
+     "doubt": "the second writer has: Somewhere behind her, two gentlemen in elegant black suits send their canary ahead."
+    },
+    {
+     "path": "beats.8.text",
+     "old": "Far ahead, their canary has followed her scent to the burrow where she sleeps.",
+     "new": "Far ahead, their canary has followed your scent to the burrow where you sleep.",
+     "doubt": "the second writer has: Far ahead, their canary has followed her scent to the burrow where she sleeps."
+    },
+    {
+     "path": "beats.9.text",
+     "old": "He pulls the rags off her, and stabs at her heart.",
+     "new": "He pulls the rags off you, and stabs at your heart.",
+     "doubt": "the second writer has: He pulls the rags off her, and stabs at her heart."
+    },
+    {
+     "path": "beats.10.text",
+     "old": "She rolls. The blade catches her arm.",
+     "new": "You roll. The blade catches your arm.",
+     "doubt": "the second writer has: She rolls. The blade catches her arm."
+    },
+    {
+     "path": "beats.11.text",
+     "old": "He hauls her up by the jacket and slams her into the stone.",
+     "new": "He hauls you up by the jacket and slams you into the stone.",
+     "doubt": "the second writer has: He hauls her up by the jacket and slams her into the stone."
+    },
+    {
+     "path": "beats.12.text",
+     "old": "His fist, then the knife again. Her sleeve tears open, and her arm runs red.",
+     "new": "His fist, then the knife again. Your sleeve tears open, and your arm runs red.",
+     "doubt": "the second writer has: His fist, then the knife again. Her sleeve tears open, and her arm runs red."
+    },
+    {
+     "path": "beats.13.text",
+     "old": "She lays her hand on his chest, and opens him.",
+     "new": "You lay your hand on his chest, and open him.",
+     "doubt": "the second writer has: She lays her hand on his chest, and opens him."
+    },
+    {
+     "path": "beats.14.text",
+     "old": "She knees Mr Croup as she passes, and runs, bleeding.",
+     "new": "You knee Mr Croup as you pass, and run, bleeding.",
+     "doubt": "the second writer has: She knees Mr Croup as she passes, and runs, bleeding."
+    },
+    {
+     "path": "beats.15.text",
+     "old": "Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe.",
+     "new": "Cornered at a blank wall, you pray: the Temple, the Arch, anyone. Somewhere safe.",
+     "doubt": "the second writer has: Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe."
+    },
+    {
+     "path": "beats.15.gesture.prompt",
+     "old": "She needs a way out. Draw her a door in the wall.",
+     "new": "You need a way out. Draw yourself a door in the wall.",
+     "doubt": "the second writer has: She needs a way out. Draw her a door in the wall."
+    },
+    {
+     "path": "recap",
+     "old": "Meanwhile, a girl hiding under London was found by the gentlemen's canary. Stabbed in the arm, she opened his chest and ran.",
+     "new": "Meanwhile, you hiding under London were found by the gentlemen's canary. Stabbed in the arm, you opened his chest and ran.",
+     "doubt": "other words changed (gone: a girl; new: none); the second writer has: Meanwhile, a girl hiding under London was found by the gentlemen's canary. Stabbed in the arm, she opened his chest and ran."
+    }
+   ]
+  },
+  "1.2": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Gary from the next desk picks up one of her little Eeyore toys.",
+     "new": "Gary from the next desk picks up one of your little Eeyore toys."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Dinner with her boss. Aurie forgot.",
+     "new": "Dinner with her boss. You forgot."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She runs home to change.",
+     "new": "You run home to change."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She drops her keys on the hall table, so as not to forget them.",
+     "new": "You drop your keys on the hall table, so as not to forget them."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "And runs out again.",
+     "new": "And run out again."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "On the way, Aurie drops a coin to an old man in a doorway.",
+     "new": "On the way, you drop a coin to an old man in a doorway."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "Aurie kneels. There is blood on her fingertips.",
+     "new": "You kneel. There is blood on your fingertips."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie lifts her. She is surprisingly light.",
+     "new": "You lift her. She is surprisingly light."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie walks on, and leaves Jessica on the pavement, in tears.",
+     "new": "You walk on, and leave Jessica on the pavement, in tears."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie dials, gives no name, and lets Jessica take her arm.",
+     "new": "You dial, give no name, and let Jessica take your arm."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie forgot dinner with Jessica's boss. On the way, a bleeding girl fell out of a wall where no door had been.",
+     "new": "You forgot dinner with Jessica's boss. On the way, a bleeding girl fell out of a wall where no door had been."
+    }
+   ],
+   "doubts": []
+  },
+  "1.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Dinner with Mr Stockton. Aurie hears none of it.",
+     "new": "Dinner with Mr Stockton. You hear none of it."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie carries her home after all.",
+     "new": "You carry her home after all."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Dinner with Mr Stockton went unheard; the ambulance never came, and at midnight Aurie carried the girl home.",
+     "new": "Dinner with Mr Stockton went unheard; the ambulance never came, and at midnight you carried the girl home."
+    }
+   ],
+   "doubts": []
+  },
+  "2.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The dream from the library. Aurie does not remember the library.",
+     "new": "The dream from the library. You do not remember the library."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "A spear in her hand. A hand furred and clawed.",
+     "new": "A spear in your hand. A hand furred and clawed."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She wakes on the sofa, gasping. The girl is asleep in her bed.",
+     "new": "You wake on the sofa, gasping. The girl is asleep in her bed.",
+     "doubt": "the second writer has: You wake on the sofa, gasping. The girl is asleep in your bed."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie dreamt she was a clawed beast with a spear, charging an ox-sized boar, and woke gasping. The girl stared at London Above.",
+     "new": "You dreamt you were a clawed beast with a spear, charging an ox-sized boar, and woke gasping. The girl stared at London Above."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "She wakes on the sofa, gasping. The girl is asleep in her bed.",
+     "new": "You wake on the sofa, gasping. The girl is asleep in her bed.",
+     "doubt": "the second writer has: You wake on the sofa, gasping. The girl is asleep in your bed."
+    }
+   ]
+  },
+  "2.2": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty.",
+     "new": "Vandemar sniffs, and walks straight past you to the bathroom. It is spotlessly empty."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "They thank her for her time, and leave.",
+     "new": "They thank you for your time, and leave."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "The phone rings once, and dies in her hand.",
+     "new": "The phone rings once, and dies in your hand."
+    },
+    {
+     "path": "choices.0.aftermath.10.text",
+     "kind": "N",
+     "old": "Aurie puts the dead receiver down very carefully.",
+     "new": "You put the dead receiver down very carefully."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty.",
+     "new": "Vandemar sniffs, and walks straight past you to the bathroom. It is spotlessly empty."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "They thank her for her time, smiling, and leave.",
+     "new": "They thank you for your time, smiling, and leave."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "The phone rings once, and dies in her hand.",
+     "new": "The phone rings once, and dies in your hand."
+    },
+    {
+     "path": "choices.1.aftermath.10.text",
+     "kind": "N",
+     "old": "Aurie puts the dead receiver down very carefully.",
+     "new": "You put the dead receiver down very carefully."
+    },
+    {
+     "path": "choices.2.aftermath.3.text",
+     "kind": "N",
+     "old": "The phone rings once, and dies in her hand.",
+     "new": "The phone rings once, and dies in your hand."
+    },
+    {
+     "path": "choices.2.aftermath.10.text",
+     "kind": "N",
+     "old": "Aurie puts the dead receiver down very carefully.",
+     "new": "You put the dead receiver down very carefully."
+    },
+    {
+     "path": "choices.2.aftermath.13.text",
+     "kind": "N",
+     "old": "She does not look at Aurie for a long time.",
+     "new": "She does not look at you for a long time."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Two gentlemen in black suits knocked, holding a poster of the girl, and asked whether Aurie had seen her.",
+     "new": "Two gentlemen in black suits knocked, holding a poster of the girl, and asked whether you had seen her."
+    }
+   ],
+   "doubts": []
+  },
+  "2.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Door ties a note to a pigeon's leg with Aurie's blue rubber band.",
+     "new": "Door ties a note to a pigeon's leg with your blue rubber band."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Something bigger than a mouse darts from the videotapes. Aurie flings the remote.",
+     "new": "Something bigger than a mouse darts from the videotapes. You fling the remote."
+    }
+   ],
+   "doubts": []
+  },
+  "3.1": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie plays the message again and again, waiting for warmth in it.",
+     "new": "You play the message again and again, waiting for warmth in it."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "What is real is the rat's reply, in the girl's hand.",
+     "new": "What is real is the rat's reply, in your hand.",
+     "doubt": "other words changed (gone: the girl'; new: none); the second writer has: What is real is the rat's reply, in the girl's hand."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Orme Passage, after dark. The marquis will meet her there.",
+     "new": "Orme Passage, after dark. The marquis will meet you there."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "She turns three times widdershins, feeling foolish.",
+     "new": "You turn three times widdershins, feeling foolish."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "She tosses the note at a bin.",
+     "new": "You toss the note at a bin."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In Orme Passage, an alley that shouldn't exist, Aurie turned three times and the marquis de Carabas rose out of a pile of rags.",
+     "new": "In Orme Passage, an alley that shouldn't exist, you turned three times and the marquis de Carabas rose out of a pile of rags."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "What is real is the rat's reply, in the girl's hand.",
+     "new": "What is real is the rat's reply, in your hand.",
+     "doubt": "other words changed (gone: the girl'; new: none); the second writer has: What is real is the rat's reply, in the girl's hand."
+    }
+   ]
+  },
+  "3.2": {
+   "changes": [
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Above her, the marquis lets go with both hands, and waggles his fingers.",
+     "new": "Above you, the marquis lets go with both hands, and waggles his fingers."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "A broom cupboard lets them out into Aurie's own stairwell.",
+     "new": "A broom cupboard lets them out into your own stairwell."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "A broom cupboard lets them out into Aurie's own stairwell.",
+     "new": "A broom cupboard lets them out into your own stairwell."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "The marquis would hide Door until the Floating Market. He led Aurie down a manhole by flare and up a ladder outside a tower.",
+     "new": "The marquis would hide Door until the Floating Market. He led you down a manhole by flare and up a ladder outside a tower."
+    }
+   ],
+   "doubts": []
+  },
+  "3.3": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "She kisses Aurie's cheek, as friends do.",
+     "new": "She kisses your cheek, as friends do."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "When Aurie looks up, nobody is there.",
+     "new": "When you look up, nobody is there."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She kisses Aurie's cheek, as friends do.",
+     "new": "She kisses your cheek, as friends do."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "When Aurie looks up, nobody is there.",
+     "new": "When you look up, nobody is there."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Washed and bright-haired, Door said goodbye, kneeling to the marquis's bow. She told Aurie to forget her; her world stuck to people.",
+     "new": "Washed and bright-haired, you said goodbye, kneeling to the marquis's bow. She told you to forget her; her world stuck to people.",
+     "doubt": "other words changed (gone: door; new: none); the second writer has: Washed and bright-haired, Door said goodbye, kneeling to the marquis's bow. She told you to forget her; her world stuck to people."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "recap",
+     "old": "Washed and bright-haired, Door said goodbye, kneeling to the marquis's bow. She told Aurie to forget her; her world stuck to people.",
+     "new": "Washed and bright-haired, you said goodbye, kneeling to the marquis's bow. She told you to forget her; her world stuck to people.",
+     "doubt": "other words changed (gone: door; new: none); the second writer has: Washed and bright-haired, Door said goodbye, kneeling to the marquis's bow. She told you to forget her; her world stuck to people."
+    }
+   ]
+  },
+  "4.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Monday. The flat is quiet, and nobody's but hers.",
+     "new": "Monday. The flat is quiet, and nobody's but yours."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She puts on the suit and goes to work.",
+     "new": "You put on the suit and go to work."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "A taxi slides past her raised hand. Then another.",
+     "new": "A taxi slides past your raised hand. Then another."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "At the station, her coins fall straight through the ticket machine.",
+     "new": "At the station, your coins fall straight through the ticket machine."
+    },
+    {
+     "path": "beats.6.gesture.prompt",
+     "kind": "N",
+     "old": "Nobody makes room for her. Find Aurie in the crowd.",
+     "new": "Nobody makes room for you. Find you in the crowd.",
+     "doubt": "the second writer has: Nobody makes room for you. Find yourself in the crowd."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Her coat sleeve catches in the closing doors.",
+     "new": "Your coat sleeve catches in the closing doors."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "The train drags her along the platform until the cloth tears, and she falls.",
+     "new": "The train drags you along the platform until the cloth tears, and you fall."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "At the office, two men are carrying her desk away.",
+     "new": "At the office, two men are carrying your desk away."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "She slams a hand on his phone.",
+     "new": "You slam a hand on his phone."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "He smiles up at her.",
+     "new": "He smiles up at you."
+    },
+    {
+     "path": "beats.17.text",
+     "kind": "N",
+     "old": "Only one man in London looks straight at her.",
+     "new": "Only one man in London looks straight at you."
+    },
+    {
+     "path": "beats.21.text",
+     "kind": "N",
+     "old": "She runs to Jessica's mirrored tower, under posters for Angels over England.",
+     "new": "You run to Jessica's mirrored tower, under posters for Angels over England."
+    },
+    {
+     "path": "beats.22.text",
+     "kind": "N",
+     "old": "In the mirrored lift she sees herself: coat torn, hand grazed, hair a mess.",
+     "new": "In the mirrored lift you see yourself: coat torn, hand grazed, hair a mess."
+    },
+    {
+     "path": "beats.23.text",
+     "kind": "N",
+     "old": "Jessica looks at her politely, as at a stranger.",
+     "new": "Jessica looks at you politely, as at a stranger."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
+     "new": "As the lift doors close, Jessica calls after you: Aurie... Maybury?",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Mayhew, she says to the closing doors. Whatever this is, it is real.",
+     "new": "Mayhew, you say to the closing doors. Whatever this is, it is real."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
+     "new": "As the lift doors close, Jessica calls after you: Aurie... Maybury?",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Mayhew, she says to the closing doors. Whatever this is, it is real.",
+     "new": "Mayhew, you say to the closing doors. Whatever this is, it is real."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "London stopped seeing Aurie — taxis, Tube, colleagues — and Jessica greeted her as a stranger; only Hob Gadling thought he knew her.",
+     "new": "London stopped seeing you — taxis, Tube, colleagues — and Jessica greeted you as a stranger; only Hob Gadling thought he knew you."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.6.gesture.prompt",
+     "old": "Nobody makes room for her. Find Aurie in the crowd.",
+     "new": "Nobody makes room for you. Find you in the crowd.",
+     "doubt": "the second writer has: Nobody makes room for you. Find yourself in the crowd."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
+     "new": "As the lift doors close, Jessica calls after you: Aurie... Maybury?",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "old": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
+     "new": "As the lift doors close, Jessica calls after you: Aurie... Maybury?",
+     "doubt": "still names Aurie"
+    }
+   ]
+  },
+  "4.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Home. Her key still turns.",
+     "new": "Home. Your key still turns."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Inside, an estate agent is showing a couple round her flat.",
+     "new": "Inside, an estate agent is showing a couple round your flat."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Her books, her mugs, her coat on the hook.",
+     "new": "Your books, your mugs, your coat on the hook."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She hides in the bath, absurdly, and listens.",
+     "new": "You hide in the bath, absurdly, and listen."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Since Sunday, she thinks, in the bath.",
+     "new": "Since Sunday, you think, in the bath."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Since the girl walked out of here, nobody in London has seen me.",
+     "new": "Since you walked out of here, nobody in London has seen you.",
+     "doubt": "other words changed (gone: the girl me; new: none); the second writer has: Since the girl walked out of here, nobody in London has seen me."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "An estate agent let her flat to a couple while Aurie hid in the bath; then Croup phoned his threats.",
+     "new": "An estate agent let your flat to a couple while you hid in the bath; then Croup phoned his threats."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.8.text",
+     "old": "Since the girl walked out of here, nobody in London has seen me.",
+     "new": "Since you walked out of here, nobody in London has seen you.",
+     "doubt": "other words changed (gone: the girl me; new: none); the second writer has: Since the girl walked out of here, nobody in London has seen me."
+    }
+   ]
+  },
+  "4.3": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Giving her away once was weakness.",
+     "new": "Giving you away once was weakness.",
+     "doubt": "the second writer has: Giving her away once was weakness."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.8.text",
+     "old": "Giving her away once was weakness.",
+     "new": "Giving you away once was weakness.",
+     "doubt": "the second writer has: Giving her away once was weakness."
+    }
+   ]
+  },
+  "4.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Jeans, trainers, her thick black sweater.",
+     "new": "Jeans, trainers, your thick black sweater."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Door was the last person who saw her.",
+     "new": "Door was the last person who saw you."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "At the cash machine, her card is rejected.",
+     "new": "At the cash machine, your card is rejected."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She offers the card to a short old homeless man.",
+     "new": "You offer the card to a short old homeless man."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "There's fifteen hundred on it, she says, if you can use it.",
+     "new": "There's fifteen hundred on it, you say, if you can use it."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "He hands it back. He can see her.",
+     "new": "He hands it back. He can see you."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "A yellow-grey beard. She gave him a coin once.",
+     "new": "A yellow-grey beard. You gave him a coin once."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Iliaster leads her down the basement steps.",
+     "new": "Iliaster leads you down the basement steps."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Her card was rejected; a homeless man named Iliaster could see her and remembered the coin she once gave him.",
+     "new": "Your card was rejected; a homeless man named Iliaster could see you and remembered the coin you once gave him."
+    }
+   ],
+   "doubts": []
+  },
+  "4.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie sleeps on a bench, her bag under her head.",
+     "new": "You sleep on a bench, your bag under your head."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Near dawn a rat sits watching her, then leads her to a basement door.",
+     "new": "Near dawn a rat sits watching you, then leads you to a basement door."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Near dawn Iliaster comes back, grumbling, and leads her to the basement door after all.",
+     "new": "Near dawn Iliaster comes back, grumbling, and leads you to the basement door after all."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie slept on a bench with her bag for a pillow; near dawn she was led to a basement door.",
+     "new": "You slept on a bench with your bag for a pillow; near dawn you were led to a basement door."
+    }
+   ],
+   "doubts": []
+  },
+  "5.1": {
+   "changes": [],
+   "doubts": []
+  },
+  "5.2": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "A glass dagger at her throat.",
+     "new": "A glass dagger at your throat."
+    },
+    {
+     "path": "beats.3.gesture.prompt",
+     "kind": "N",
+     "old": "Glass at her throat. Do not show fear.",
+     "new": "Glass at your throat. Do not show fear."
+    },
+    {
+     "path": "beats.3.gesture.done",
+     "kind": "N",
+     "old": "The glass stays at her throat. But the Rat-speaker is listening.",
+     "new": "The glass stays at your throat. But the Rat-speaker is listening."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "A thin girl tips out her bag onto the floor.",
+     "new": "A thin girl tips out your bag onto the floor."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The one she threw the remote at. It seems to wink.",
+     "new": "The one you threw the remote at. It seems to wink."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "A thin girl is told to guide her to the market.",
+     "new": "A thin girl is told to guide you to the market."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "The glass leaves a thin red line under her jaw.",
+     "new": "The glass leaves a thin red line under your jaw."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "A thin girl is told to guide her to the market.",
+     "new": "A thin girl is told to guide you to the market."
+    },
+    {
+     "path": "choices.2.aftermath.2.text",
+     "kind": "N",
+     "old": "A thin girl is told to guide her to the market.",
+     "new": "A thin girl is told to guide you to the market."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the rat-speakers' hall, a dagger at her throat, Aurie's bag was emptied before a huge old rat came out of the wall.",
+     "new": "In the rat-speakers' hall, a dagger at your throat, your bag was emptied before a huge old rat came out of the wall."
+    }
+   ],
+   "doubts": []
+  },
+  "5.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Her hand closes on the glass. The Rat-speaker's closes first.",
+     "new": "Your hand closes on the glass. The Rat-speaker's closes first."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "No one here has ever seen her be polite to a rat.",
+     "new": "No one here has ever seen you be polite to a rat."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": []
+  },
+  "5.4": {
+   "changes": [],
+   "doubts": []
+  },
+  "6.1": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "By the hall's spits, the thin girl finishes Aurie's last banana.",
+     "new": "By the hall's spits, the thin girl finishes your last banana."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Aurie laughs. Knightsbridge is all posh shops.",
+     "new": "You laugh. Knightsbridge is all posh shops."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Anaesthesia led Aurie out onto the Embankment and warned her the way to the market crossed a bad place: Knightsbridge.",
+     "new": "Anaesthesia led you out onto the Embankment and warned you the way to the market crossed a bad place: Knightsbridge."
+    }
+   ],
+   "doubts": []
+  },
+  "6.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "At the bridge, Varney's gang shoves Aurie to the stones.",
+     "new": "At the bridge, Varney's gang shoves you to the stones."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She falls in beside Aurie and the girl, without a word.",
+     "new": "She falls in beside you and the girl, without a word."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Anaesthesia puts the candle-lamp in Aurie's hand, and holds the other.",
+     "new": "Anaesthesia puts the candle-lamp in your hand, and holds the other."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Anaesthesia's hand shakes in hers. The candle flares so bright it hurts.",
+     "new": "Anaesthesia's hand shakes in yours. The candle flares so bright it hurts."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "From somewhere, a song she cannot place.",
+     "new": "From somewhere, a song you cannot place."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "They sang it at her wake. She does not know how she knows that.",
+     "new": "They sang it at your wake. You do not know how you know that."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She grips the small hand until her own hurts.",
+     "new": "You grip the small hand until your own hurts."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She lets go, just for a second, to shield her eyes.",
+     "new": "You let go, just for a second, to shield your eyes."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She calls the girl's name. The dark swallows it.",
+     "new": "You call the girl's name. The dark swallows it."
+    }
+   ],
+   "doubts": []
+  },
+  "6.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The small hand slips out of hers, into the dark.",
+     "new": "The small hand slips out of yours, into the dark."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Nobody is holding her hand.",
+     "new": "Nobody is holding your hand."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She picks up one bead, and keeps it.",
+     "new": "You pick up one bead, and keep it."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "The woman in leather walks her the rest of the way, saying nothing.",
+     "new": "The woman in leather walks you the rest of the way, saying nothing."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "The woman hauls her back by the collar; the beads roll into the dark.",
+     "new": "The woman hauls you back by the collar; the beads roll into the dark."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "The woman in leather walks her the rest of the way, saying nothing.",
+     "new": "The woman in leather walks you the rest of the way, saying nothing."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She walks on, and does not look back.",
+     "new": "You walk on, and do not look back."
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "kind": "N",
+     "old": "The woman in leather walks her the rest of the way, saying nothing.",
+     "new": "The woman in leather walks you the rest of the way, saying nothing."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Anaesthesia's hand slipped from hers into the dark; beads pattered on the stones, and she was gone.",
+     "new": "Anaesthesia's hand slipped from yours into the dark; beads pattered on the stones, and she was gone."
+    }
+   ],
+   "doubts": []
+  },
+  "6.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She let go in the dark, and would not look back for the beads.",
+     "new": "You let go in the dark, and would not look back for the beads."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "The woman in leather walks on alone.",
+     "new": "You walk on alone.",
+     "doubt": "other words changed (gone: the woman in leather; new: none); the second writer has: The woman in leather walks on alone."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "The woman in leather walks on alone.",
+     "new": "You walk on alone.",
+     "doubt": "other words changed (gone: the woman in leather; new: none); the second writer has: The woman in leather walks on alone."
+    }
+   ]
+  },
+  "7.1": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "What is it you do? Aurie asks.",
+     "new": "What is it you do? you ask."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie decides not to ask more.",
+     "new": "You decide not to ask more."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Her watch stopped somewhere on Night's Bridge.",
+     "new": "Your watch stopped somewhere on Night's Bridge."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "She drops it in a bin, and does not look back.",
+     "new": "You drop it in a bin, and do not look back."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Aurie is alone among a thousand strangers.",
+     "new": "You are alone among a thousand strangers."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Nothing for nothing, he says. She finds the way herself, too late for the first bouts.",
+     "new": "Nothing for nothing, he says. You find the way yourself, too late for the first bouts."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "The Floating Market filled Harrods after dark; the woman in leather left Aurie alone, and Old Bailey offered birds and information.",
+     "new": "The Floating Market filled Harrods after dark; the woman in leather left you alone, and Old Bailey offered birds and information."
+    }
+   ],
+   "doubts": []
+  },
+  "7.2": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She smiles at Aurie, as if she has been waiting for her.",
+     "new": "She smiles at you, as if she has been waiting for you."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Something in the smile is cold. Something in Aurie wants it anyway.",
+     "new": "Something in the smile is cold. Something in you wants it anyway."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She smiles back. The pale woman's eyes stay on her until the crowd closes between them.",
+     "new": "You smile back. The pale woman's eyes stay on you until the crowd closes between them."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She looks away. When she looks again, the sisters are gone.",
+     "new": "You look away. When you look again, the sisters are gone."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Five pale sisters in heavy velvet swept past; the last, palest one smiled at Aurie as though she had been waiting.",
+     "new": "Five pale sisters in heavy velvet swept past; the last, palest one smiled at you as though she had been waiting."
+    }
+   ],
+   "doubts": []
+  },
+  "7.3": {
+   "changes": [
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie pushes through the crowd to the ringside.",
+     "new": "You push through the crowd to the ringside."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Late, she pushes into the ring just as a bout ends.",
+     "new": "Late, you push into the ring just as a bout ends."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "A thrown Ruislip comes catapulting over the crowd and lands squarely on top of her.",
+     "new": "A thrown Ruislip comes catapulting over the crowd and lands squarely on top of you."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "She opens her eyes on fire-opal eyes, in a pale, furious face.",
+     "new": "You open your eyes on fire-opal eyes, in a pale, furious face."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+     "new": "You tell Door about Anaesthesia, and the bridge, and the beads."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+     "new": "You tell Door about Anaesthesia, and the bridge, and the beads."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+     "new": "You tell Door about Anaesthesia, and the bridge, and the beads."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the bodyguard auditions, Varney won his bout; a thrown Ruislip landed on Aurie, who woke to the marquis's furious face.",
+     "new": "At the bodyguard auditions, Varney won his bout; a thrown Ruislip landed on you, who woke to the marquis's furious face."
+    }
+   ],
+   "doubts": []
+  },
+  "8.1": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "That's her, Aurie whispers. From the bridge.",
+     "new": "That's her, you whisper. From the bridge."
+    },
+    {
+     "path": "beats.18.text",
+     "kind": "N",
+     "old": "For a moment she thinks she could hail a taxi, and simply go home.",
+     "new": "For a moment you think you could hail a taxi, and simply go home."
+    },
+    {
+     "path": "beats.19.text",
+     "kind": "N",
+     "old": "But no taxi would see her.",
+     "new": "But no taxi would see you."
+    },
+    {
+     "path": "beats.20.text",
+     "kind": "N",
+     "old": "She follows them down a ladder into the sewers.",
+     "new": "You follow them down a ladder into the sewers."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Alone, for the first time since her father died, Aurie cries.",
+     "new": "Alone, for the first time since your father died, you cry."
+    }
+   ],
+   "doubts": []
+  },
+  "8.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She keeps their lamp in sight through two tunnels.",
+     "new": "You keep their lamp in sight through two tunnels."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Then she loses it at a fork, and sits down in the dark.",
+     "new": "Then you lose it at a fork, and sit down in the dark."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie followed their lamp through two tunnels, lost it at a fork, and sat down in the dark.",
+     "new": "You followed their lamp through two tunnels, lost it at a fork, and sat down in the dark."
+    }
+   ],
+   "doubts": []
+  },
+  "8.3": {
+   "changes": [
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Meanwhile, Varney fled down 259 stairs into Croup and Vandemar's hands; Door made the marquis turn back for Aurie.",
+     "new": "Meanwhile, Varney fled down 259 stairs into Croup and Vandemar's hands; Door made the marquis turn back for you."
+    }
+   ],
+   "doubts": []
+  },
+  "8.4": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Door stands over her.",
+     "new": "Door stands over you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She hugs her, and promises to try to get her home.",
+     "new": "She hugs you, and promises to try to get you home."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Her father's last words: go to Islington. Trust Islington.",
+     "new": "Your father's last words: go to Islington. Trust Islington.",
+     "doubt": "the second writer has: Her father's last words: go to Islington. Trust Islington."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "Aurie laughs until it echoes.",
+     "new": "You laugh until it echoes."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Her father's last words: go to Islington. Trust Islington.",
+     "new": "Your father's last words: go to Islington. Trust Islington.",
+     "doubt": "the second writer has: Her father's last words: go to Islington. Trust Islington."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie laughs until it echoes.",
+     "new": "You laugh until it echoes."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Door sits beside her in silence.",
+     "new": "Door sits beside you in silence."
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "kind": "N",
+     "old": "After a while she asks again. This time, Aurie gets up.",
+     "new": "After a while she asks again. This time, you get up."
+    },
+    {
+     "path": "choices.2.aftermath.3.text",
+     "kind": "N",
+     "old": "Her father's last words: go to Islington. Trust Islington.",
+     "new": "Your father's last words: go to Islington. Trust Islington.",
+     "doubt": "the second writer has: Her father's last words: go to Islington. Trust Islington."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Door found Aurie on a ledge above a storm drain and told her she would not be safer with them.",
+     "new": "Door found you on a ledge above a storm drain and told you you would not be safer with them."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.2.text",
+     "old": "Her father's last words: go to Islington. Trust Islington.",
+     "new": "Your father's last words: go to Islington. Trust Islington.",
+     "doubt": "the second writer has: Her father's last words: go to Islington. Trust Islington."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "old": "Her father's last words: go to Islington. Trust Islington.",
+     "new": "Your father's last words: go to Islington. Trust Islington.",
+     "doubt": "the second writer has: Her father's last words: go to Islington. Trust Islington."
+    },
+    {
+     "path": "choices.2.aftermath.3.text",
+     "old": "Her father's last words: go to Islington. Trust Islington.",
+     "new": "Your father's last words: go to Islington. Trust Islington.",
+     "doubt": "the second writer has: Her father's last words: go to Islington. Trust Islington."
+    }
+   ]
+  },
+  "8.5": {
+   "changes": [],
+   "doubts": []
+  },
+  "9.1": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "He taps Angel on the Tube map: Islington. Aurie has heard enough about angels.",
+     "new": "He taps Angel on the Tube map: Islington. You have heard enough about angels."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Walking toward Bank, the marquis tapped Islington on the Tube map; Aurie had heard enough about angels.",
+     "new": "Walking toward Bank, the marquis tapped Islington on the Tube map; you had heard enough about angels."
+    }
+   ],
+   "doubts": []
+  },
+  "9.2": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The smoke snaps at nothing. Door holds her hand while she shakes.",
+     "new": "The smoke snaps at nothing. Door holds your hand while you shake."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "It wraps her ankle. Hunter beats it off.",
+     "new": "It wraps your ankle. Hunter beats it off."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Her jeans bleach where it touched. Purple welts rise.",
+     "new": "Your jeans bleach where it touched. Purple welts rise."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Door holds her hand while she shakes.",
+     "new": "Door holds your hand while you shake."
+    }
+   ],
+   "doubts": []
+  },
+  "9.3": {
+   "changes": [],
+   "doubts": []
+  },
+  "9.4": {
+   "changes": [
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "The earl peers at Aurie, baffled.",
+     "new": "The earl peers at you, baffled."
+    }
+   ],
+   "doubts": []
+  },
+  "9.5": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.5.text",
+     "kind": "N",
+     "old": "There isn't a British Museum station, says Aurie.",
+     "new": "There isn't a British Museum station, you say."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Your Grace, says Aurie. The Angel Islington?",
+     "new": "Your Grace, you say. The Angel Islington?"
+    },
+    {
+     "path": "choices.1.aftermath.6.text",
+     "kind": "N",
+     "old": "There isn't a British Museum station, says Aurie.",
+     "new": "There isn't a British Museum station, you say."
+    }
+   ],
+   "doubts": []
+  },
+  "9.6": {
+   "changes": [
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "It is the beast in Aurie's dreams.",
+     "new": "It is the beast in your dreams."
+    }
+   ],
+   "doubts": []
+  },
+  "10.1": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie wants to ask the rat something.",
+     "new": "You want to ask the rat something."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The rats don't blame her, Miss Whiskers says.",
+     "new": "The rats don't blame you, Miss Whiskers says.",
+     "doubt": "the second writer has: The rats don't blame her, Miss Whiskers says."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie says nothing. Miss Whiskers looks at her for a long moment, then is gone.",
+     "new": "You say nothing. Miss Whiskers looks at you for a long moment, then is gone."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On the sealed platform, Door found Miss Whiskers alive and, smiling, offered to let Aurie question the rat herself.",
+     "new": "On the sealed platform, Door found Miss Whiskers alive and, smiling, offered to let you question the rat yourself."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "The rats don't blame her, Miss Whiskers says.",
+     "new": "The rats don't blame you, Miss Whiskers says.",
+     "doubt": "the second writer has: The rats don't blame her, Miss Whiskers says."
+    }
+   ]
+  },
+  "10.2": {
+   "changes": [],
+   "doubts": []
+  },
+  "10.3": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "When people say nothing to it in films, Aurie says, something awful happens.",
+     "new": "When people say nothing to it in films, you say, something awful happens."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Croup steps down, and thanks Mistress Mayhew most warmly.",
+     "new": "Croup steps down, and thanks you most warmly.",
+     "doubt": "other words changed (gone: mistress mayhew; new: none)"
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "For her earlier help. Right in front of Door.",
+     "new": "For your earlier help. Right in front of Door."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.5.text",
+     "old": "Croup steps down, and thanks Mistress Mayhew most warmly.",
+     "new": "Croup steps down, and thanks you most warmly.",
+     "doubt": "other words changed (gone: mistress mayhew; new: none)"
+    }
+   ]
+  },
+  "10.4": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "The side gate will not open for her.",
+     "new": "The side gate will not open for you.",
+     "doubt": "the second writer has: The side gate will not open for her."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "A traitor, says Aurie, on the steps. What did he mean, a cuckoo in your nest?",
+     "new": "A traitor, you say, on the steps. What did he mean, a cuckoo in your nest?"
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Door looks at Aurie a long moment before she answers.",
+     "new": "Door looks at you a long moment before she answers."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "The side gate will not open for her.",
+     "new": "The side gate will not open for you.",
+     "doubt": "the second writer has: The side gate will not open for her."
+    }
+   ]
+  },
+  "10.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Door leads her through the dark Egyptian rooms, reading the scroll.",
+     "new": "Door leads you through the dark Egyptian rooms, reading the scroll."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "That's her, Aurie says. That's Jessica.",
+     "new": "That's her, you say. That's Jessica."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie walks away.",
+     "new": "You walk away."
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "kind": "N",
+     "old": "Jessica watches her go, and does not know why it hurts.",
+     "new": "Jessica watches you go, and does not know why it hurts."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the Angels Over England party, Jessica ran the night in green silk and found Aurie and Door oddly familiar.",
+     "new": "At the Angels Over England party, Jessica ran the night in green silk and found you and Door oddly familiar."
+    }
+   ],
+   "doubts": []
+  },
+  "10.6": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Guards grip Aurie's arms. Door, on the stage, screams into the microphone like a power drill.",
+     "new": "Guards grip your arms. Door, on the stage, screams into the microphone like a power drill."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Wrong London, says Aurie, and tears free.",
+     "new": "Wrong London, you say, and tear free."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Door will not go without her.",
+     "new": "Door will not go without you."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "The scream has frozen the room. Aurie pulls free, and takes her hand.",
+     "new": "The scream has frozen the room. You pull free, and take her hand."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Guards seized Aurie while Door, screaming into the microphone, laid her hand on the Angelus door and opened it.",
+     "new": "Guards seized you while Door, screaming into the microphone, laid her hand on the Angelus door and opened it."
+    }
+   ],
+   "doubts": []
+  },
+  "11.1": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie looks into eyes as old as stardust, and believes it.",
+     "new": "You look into eyes as old as stardust, and believe it."
+    }
+   ],
+   "doubts": []
+  },
+  "11.2": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "The Black Friars? Aurie asks.",
+     "new": "The Black Friars? You ask.",
+     "doubt": "the second writer has: The Black Friars? you ask."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie soft-shoes down the steps. Door giggles, and joins in.",
+     "new": "You soft-shoe down the steps. Door giggles, and joins in.",
+     "doubt": "other words changed (gone: sho; new: shoe)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "The Black Friars? Aurie asks.",
+     "new": "The Black Friars? You ask.",
+     "doubt": "the second writer has: The Black Friars? you ask."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "Aurie soft-shoes down the steps. Door giggles, and joins in.",
+     "new": "You soft-shoe down the steps. Door giggles, and joins in.",
+     "doubt": "other words changed (gone: sho; new: shoe)"
+    }
+   ]
+  },
+  "11.3": {
+   "changes": [],
+   "doubts": []
+  },
+  "12.1": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Aurie dreams the Beast again. Bigger now, and bristling with old spears.",
+     "new": "You dream the Beast again. Bigger now, and bristling with old spears."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Her head is splitting.",
+     "new": "Your head is splitting."
+    },
+    {
+     "path": "beats.20.text",
+     "kind": "N",
+     "old": "She nods at Aurie. Your hero can't hold her wine.",
+     "new": "She nods at you. Your hero can't hold her wine."
+    },
+    {
+     "path": "beats.21.gesture.prompt",
+     "kind": "N",
+     "old": "Serpentine is testing her. Answer back, and don't flinch.",
+     "new": "Serpentine is testing you. Answer back, and don't flinch."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "What spear? Aurie asks.",
+     "new": "What spear? You ask.",
+     "doubt": "the second writer has: What spear? you ask."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Under the table, Aurie takes Door's hand.",
+     "new": "Under the table, you take Door's hand."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie eats. The herring is very good.",
+     "new": "You eat. The herring is very good."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "What spear? Aurie asks.",
+     "new": "What spear? You ask.",
+     "doubt": "the second writer has: What spear? you ask."
+    }
+   ]
+  },
+  "12.2": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie says nothing. The water laps at the stones.",
+     "new": "You say nothing. The water laps at the stones."
+    }
+   ],
+   "doubts": []
+  },
+  "13.1": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "They stopped years ago, says Aurie. Not here, says Hunter.",
+     "new": "They stopped years ago, you say. Not here, says Hunter."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Aurie Mayhew, says Aurie. Wet.",
+     "new": "Aurie Mayhew, you say. Wet.",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "His staff knocks Aurie into the mud. Hunter takes him on.",
+     "new": "His staff knocks you into the mud. Hunter takes him on."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On the Black Friars' bridge, Door solved the riddle, but the blind abbot said the Ordeal fell to Aurie.",
+     "new": "On the Black Friars' bridge, Door solved the riddle, but the blind abbot said the Ordeal fell to you."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.8.text",
+     "old": "Aurie Mayhew, says Aurie. Wet.",
+     "new": "Aurie Mayhew, you say. Wet.",
+     "doubt": "still names Aurie"
+    }
+   ]
+  },
+  "13.2": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Her picture goes up on a long wall of faces.",
+     "new": "Your picture goes up on a long wall of faces."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Lead on, Macduff, says Aurie, and steps through the door.",
+     "new": "Lead on, Macduff, you say, and step through the door."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "The bolts slam behind her like gunshots.",
+     "new": "The bolts slam behind you like gunshots."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "It's lay on, the abbot says sadly. He hadn't the heart to correct her.",
+     "new": "It's lay on, the abbot says sadly. He hadn't the heart to correct you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Her Polaroid joined a long wall of the failed, so none would be forgotten. Then tea, and the bolts slamming behind her.",
+     "new": "Your Polaroid joined a long wall of the failed, so none would be forgotten. Then tea, and the bolts slamming behind you."
+    }
+   ],
+   "doubts": []
+  },
+  "13.3": {
+   "changes": [],
+   "doubts": []
+  },
+  "14.1": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She cannot remember why she is here.",
+     "new": "You cannot remember why you are here."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Gary sits down beside her. You all right?",
+     "new": "Gary sits down beside you. You all right?"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "His face runs like warm putty, into her own.",
+     "new": "His face runs like warm putty, into your own."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "The Ordeal is using her old life against her.",
+     "new": "The Ordeal is using your old life against you."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "In the train window: a filthy street sleeper with a black eye. Her.",
+     "new": "In the train window: a filthy street sleeper with a black eye. You."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "In the crush, a hand she knows takes hers.",
+     "new": "In the crush, a hand you know takes yours."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "Jessica holds her hand. You had a breakdown, darling.",
+     "new": "Jessica holds your hand. You had a breakdown, darling."
+    },
+    {
+     "path": "beats.19.text",
+     "kind": "N",
+     "old": "Gary tosses her the little Eeyore toy from her old desk.",
+     "new": "Gary tosses you the little Eeyore toy from your old desk."
+    },
+    {
+     "path": "beats.20.text",
+     "kind": "N",
+     "old": "The one thing in this place that is still hers.",
+     "new": "The one thing in this place that is still yours."
+    },
+    {
+     "path": "beats.21.text",
+     "kind": "N",
+     "old": "It falls straight through her hands.",
+     "new": "It falls straight through your hands."
+    },
+    {
+     "path": "beats.22.text",
+     "kind": "N",
+     "old": "She crawls after it through the crowd. Someone stamps on her fingers.",
+     "new": "You crawl after it through the crowd. Someone stamps on your fingers."
+    },
+    {
+     "path": "beats.25.text",
+     "kind": "N",
+     "old": "Aurie takes a step toward the edge.",
+     "new": "You take a step toward the edge."
+    },
+    {
+     "path": "beats.27.text",
+     "kind": "N",
+     "old": "Her hand finds the bead, and she hears Anaesthesia: Aurie. Hold on.",
+     "new": "Your hand finds the bead, and you hear Anaesthesia: Aurie. Hold on.",
+     "doubt": "still names Aurie"
+    },
+    {
+     "path": "beats.28.text",
+     "kind": "N",
+     "old": "In the dark she hears Anaesthesia's voice, small and clear: you let go.",
+     "new": "In the dark you hear Anaesthesia's voice, small and clear: you let go."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She closes her hand on the bead, and steps back from the edge.",
+     "new": "You close your hand on the bead, and step back from the edge."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "She steps back from the edge.",
+     "new": "You step back from the edge."
+    },
+    {
+     "path": "choices.0.aftermath.4.text",
+     "kind": "N",
+     "old": "She steps in, and every light goes out.",
+     "new": "You step in, and every light goes out."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At Blackfriars, Gary became her and Jessica insisted she'd had a breakdown. The toy fell through her hands; Anaesthesia's voice said hold on.",
+     "new": "At Blackfriars, Gary became you and Jessica insisted you'd had a breakdown. The toy fell through your hands; Anaesthesia's voice said hold on."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.27.text",
+     "old": "Her hand finds the bead, and she hears Anaesthesia: Aurie. Hold on.",
+     "new": "Your hand finds the bead, and you hear Anaesthesia: Aurie. Hold on.",
+     "doubt": "still names Aurie"
+    }
+   ]
+  },
+  "14.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "A poor creature is lifted from the shrine floor.",
+     "new": "You are lifted from the shrine floor.",
+     "doubt": "other words changed (gone: a poor creature; new: none); the second writer has: A poor creature is lifted from the shrine floor."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Her Polaroid stays on the wall of those who failed.",
+     "new": "Your Polaroid stays on the wall of those who failed."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.0.text",
+     "old": "A poor creature is lifted from the shrine floor.",
+     "new": "You are lifted from the shrine floor.",
+     "doubt": "other words changed (gone: a poor creature; new: none); the second writer has: A poor creature is lifted from the shrine floor."
+    }
+   ]
+  },
+  "14.3": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie gets to her feet. I am not a poor creature.",
+     "new": "You get to your feet. I am not a poor creature."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Take the key, Fuliginous reminds her. She remembers the riddle.",
+     "new": "Take the key, Fuliginous reminds you. You remember the riddle."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Out of the fog, beside the abbot, she walks back to them.",
+     "new": "Out of the fog, beside the abbot, you walk back to them."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "She stands lower now, and steadier.",
+     "new": "You stand lower now, and steadier."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Hunter sees it at once. She has begun to grow up.",
+     "new": "Hunter sees it at once. You have begun to grow up."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She tosses the key to Door. Door catches it, and flings her arms round her.",
+     "new": "You toss the key to Door. Door catches it, and flings her arms round you."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She keeps it. It's her ticket home.",
+     "new": "You keep it. It's your ticket home."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Taken for dead, she denied it, took the silver key and walked out of the fog steadier. Hunter saw she'd begun to grow up.",
+     "new": "Taken for dead, you denied it, took the silver key and walked out of the fog steadier. Hunter saw you'd begun to grow up."
+    }
+   ],
+   "doubts": []
+  },
+  "15.1": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie ties the key on a string around her neck.",
+     "new": "You tie the key on a string around your neck.",
+     "doubt": "other words changed (gone: ty; new: tie)"
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "That won't be safe, says Aurie. We'll get a chain at the market.",
+     "new": "That won't be safe, you say. We'll get a chain at the market."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "I'll see you there, she says, looking at Aurie.",
+     "new": "I'll see you there, she says, looking at you."
+    },
+    {
+     "path": "beats.13.gesture.prompt",
+     "kind": "N",
+     "old": "Unflattering, but recognisable. Which one is Aurie?",
+     "new": "Unflattering, but recognisable. Which one are you?"
+    },
+    {
+     "path": "beats.13.gesture.done",
+     "kind": "N",
+     "old": "The boy has caught her exactly.",
+     "new": "The boy has caught you exactly."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the painted caves they tied the key on strings round their necks. A velvet sister said the next market was tonight, in Belfast.",
+     "new": "In the painted caves you tied the key on strings round your necks. A velvet sister said the next market was tonight, in Belfast.",
+     "doubt": "other words changed (gone: they their; new: none); the second writer has: In the painted caves they tied the key on strings round their necks. A velvet sister said the next market was tonight, in Belfast."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.3.text",
+     "old": "Aurie ties the key on a string around her neck.",
+     "new": "You tie the key on a string around your neck.",
+     "doubt": "other words changed (gone: ty; new: tie)"
+    },
+    {
+     "path": "recap",
+     "old": "In the painted caves they tied the key on strings round their necks. A velvet sister said the next market was tonight, in Belfast.",
+     "new": "In the painted caves you tied the key on strings round your necks. A velvet sister said the next market was tonight, in Belfast.",
+     "doubt": "other words changed (gone: they their; new: none); the second writer has: In the painted caves they tied the key on strings round their necks. A velvet sister said the next market was tonight, in Belfast."
+    }
+   ]
+  },
+  "15.2": {
+   "changes": [],
+   "doubts": []
+  },
+  "15.3": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Can I have the key? Door asks Aurie.",
+     "new": "Can I have the key? Door asks you."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Door sends Aurie and Hunter off to find food.",
+     "new": "Door sends you and Hunter off to find food."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie hands it over. Door kisses her cheek.",
+     "new": "You hand it over. Door kisses your cheek."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the market on HMS Belfast, Hammersmith hammered a black rose and swung Door onto his booth; she sent Aurie and Hunter for food.",
+     "new": "At the market on HMS Belfast, Hammersmith hammered a black rose and swung Door onto his booth; she sent you and Hunter for food."
+    }
+   ],
+   "doubts": []
+  },
+  "15.4": {
+   "changes": [
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Back at the booth, Door hugs Aurie hard, and pats her bottom.",
+     "new": "Back at the booth, Door hugs you hard, and pats your bottom."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Back at the booth, Door barely looks at Aurie.",
+     "new": "Back at the booth, Door barely looks at you."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "We can't afford a guide, says Door. I'll take payment from her, says Lamia.",
+     "new": "We can't afford a guide, says Door. I'll take payment from you, says Lamia.",
+     "doubt": "the second writer has: We can't afford a guide, says Door. I'll take payment from her, says Lamia."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Over curry, Hunter told of the last man to break Market Truce. Lamia offered to guide them to Down Street, taking payment from Aurie.",
+     "new": "Over curry, Hunter told of the last man to break Market Truce. Lamia offered to guide them to Down Street, taking payment from you."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.11.text",
+     "old": "We can't afford a guide, says Door. I'll take payment from her, says Lamia.",
+     "new": "We can't afford a guide, says Door. I'll take payment from you, says Lamia.",
+     "doubt": "the second writer has: We can't afford a guide, says Door. I'll take payment from her, says Lamia."
+    }
+   ]
+  },
+  "15.5": {
+   "changes": [],
+   "doubts": []
+  },
+  "16.1": {
+   "changes": [
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "The others cross. Behind Aurie, the lift slams shut and rises.",
+     "new": "The others cross. Behind you, the lift slams shut and rises."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "She sinks to her hands and knees on the plank.",
+     "new": "You sink to your hands and knees on the plank."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Hunter strokes her white knuckles, and talks her on, inch by inch.",
+     "new": "Hunter strokes your white knuckles, and talks you on, inch by inch."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "She lifts her onto rock.",
+     "new": "She lifts you onto rock."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie thanks her twice, and laughs until she cries. Safe.",
+     "new": "You thank her twice, and laugh until you cry. Safe."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Eyes shut, cheek to the wood, she inches out alone.",
+     "new": "Eyes shut, cheek to the wood, you inch out alone."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "A few thousand feet of nothing below her.",
+     "new": "A few thousand feet of nothing below you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "They crossed twenty feet of plank over a bottomless well, and the lift slammed shut behind Aurie and rose, leaving her on her knees.",
+     "new": "They crossed twenty feet of plank over a bottomless well, and the lift slammed shut behind you and rose, leaving you on your knees."
+    }
+   ],
+   "doubts": []
+  },
+  "16.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Eyes shut, alone, she puts a hand where the plank is not.",
+     "new": "Eyes shut, alone, you put a hand where the plank is not."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Hunter's shout follows her down a long way.",
+     "new": "Hunter's shout follows you down a long way."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": []
+  },
+  "16.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She crawls the last yards blind. Hunter's hands find her, and set her on rock.",
+     "new": "You crawl the last yards blind. Hunter's hands find you, and set you on rock."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Lamia lets the others go ahead. She runs a cold finger down Aurie's cheek.",
+     "new": "Lamia lets the others go ahead. She runs a cold finger down your cheek."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie's breath steams. Lamia's doesn't.",
+     "new": "Your breath steams. Lamia's doesn't."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Would she give a little of that heat? As payment.",
+     "new": "Would you give a little of that heat? As payment."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The cold kiss. Frost creeps over her skin.",
+     "new": "The cold kiss. Frost creeps over your skin."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Her eyes freeze open.",
+     "new": "Your eyes freeze open."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Lamia tries anyway. Aurie pulls back.",
+     "new": "Lamia tries anyway. You pull back."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "You look like death, says Aurie. They killed me, he says.",
+     "new": "You look like death, you say. They killed me, he says."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Lamia let the others go ahead and ran a cold finger down Aurie's cheek, asking for a little of her warmth as payment promised.",
+     "new": "Lamia let the others go ahead and ran a cold finger down your cheek, asking for a little of your warmth as payment promised."
+    }
+   ],
+   "doubts": []
+  },
+  "16.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The cold kiss. Frost over her skin, her eyes frozen open.",
+     "new": "The cold kiss. Frost over your skin, your eyes frozen open."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": []
+  },
+  "17.1": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "You look like death, says Aurie. They killed me, he says.",
+     "new": "You look like death, you say. They killed me, he says."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "A trap. Aurie runs down the spiral.",
+     "new": "A trap. You run down the spiral."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Hunter! Aurie shouts.",
+     "new": "Hunter! you shout.",
+     "doubt": "the second writer has: Hunter! You shout."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On Down Street, Aurie saw two killers waiting below for Door and Hunter, and ran down the spiral toward them.",
+     "new": "On Down Street, you saw two killers waiting below for Door and Hunter, and ran down the spiral toward them."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "Hunter! Aurie shouts.",
+     "new": "Hunter! you shout.",
+     "doubt": "the second writer has: Hunter! You shout."
+    }
+   ]
+  },
+  "17.2": {
+   "changes": [
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "You were right, Door tells Aurie, very quietly. I didn't listen.",
+     "new": "You were right, Door tells you, very quietly. I didn't listen."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Her old front-door key. Something hard in her back pocket; no time to look.",
+     "new": "Your old front-door key. Something hard in your back pocket; no time to look."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Then he shows her where to kick. Knee, shoulder, ribs.",
+     "new": "Then he shows you where to kick. Knee, shoulder, ribs.",
+     "doubt": "the second writer has: Then he shows her where to kick. Knee, shoulder, ribs."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "Croup tugs the string from her collar: the silver key, the real one.",
+     "new": "Croup tugs the string from your collar: the silver key, the real one."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Door answers for her: I have the key.",
+     "new": "Door answers for you: I have the key."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie is kicked anyway, a little less.",
+     "new": "You are kicked anyway, a little less."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Croup tugs the string from her collar: the silver key, the real one.",
+     "new": "Croup tugs the string from your collar: the silver key, the real one."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.2.text",
+     "old": "Then he shows her where to kick. Knee, shoulder, ribs.",
+     "new": "Then he shows you where to kick. Knee, shoulder, ribs.",
+     "doubt": "the second writer has: Then he shows her where to kick. Knee, shoulder, ribs."
+    }
+   ]
+  },
+  "17.3": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie picks up the spear, and leans on it to stand.",
+     "new": "You pick up the spear, and lean on it to stand."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie picks up the spear, and leans on it to stand.",
+     "new": "You pick up the spear, and lean on it to stand."
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie picks up the spear, and leans on it to stand.",
+     "new": "You pick up the spear, and lean on it to stand."
+    }
+   ],
+   "doubts": []
+  },
+  "17.4": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": []
+  },
+  "18.1": {
+   "changes": [
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Far off, something bellows. The sound goes through her bones.",
+     "new": "Far off, something bellows. The sound goes through your bones."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "She knows that sound. She has dreamed it for weeks.",
+     "new": "You know that sound. You have dreamed it for weeks."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "They've got Door, she says, and steps through the gate first.",
+     "new": "They've got Door, you say, and step through the gate first."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the giants' gate Hunter warned that a fallen angel is worse than anyone, and something bellowed in the labyrinth: the sound from Aurie's dreams.",
+     "new": "At the giants' gate Hunter warned that a fallen angel is worse than anyone, and something bellowed in the labyrinth: the sound from your dreams."
+    }
+   ],
+   "doubts": []
+  },
+  "18.2": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie runs after it, into the labyrinth.",
+     "new": "You run after it, into the labyrinth."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She catches up with the others at the edge of a marsh.",
+     "new": "You catch up with the others at the edge of a marsh."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Alone at the gate, Aurie heard a distant shout echo through the tunnels and ran after it.",
+     "new": "Alone at the gate, you heard a distant shout echo through the tunnels and ran after it."
+    }
+   ],
+   "doubts": []
+  },
+  "18.3": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie leads, with the flare and the spear.",
+     "new": "You lead, with the flare and the spear."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie looks away, at the black water.",
+     "new": "You look away, at the black water."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie kneels in the stink, and lets her eyes drift.",
+     "new": "You kneel in the stink, and let your eyes drift."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie kneels in the stink, and lets her eyes drift.",
+     "new": "You kneel in the stink, and let your eyes drift."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the Fleet Marsh the marquis dropped his stolen token, and the bog swallowed it just as Aurie reached it.",
+     "new": "In the Fleet Marsh the marquis dropped his stolen token, and the bog swallowed it just as you reached it."
+    }
+   ],
+   "doubts": []
+  },
+  "18.4": {
+   "changes": [],
+   "doubts": []
+  },
+  "19.1": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Hunter takes the spear from Aurie. Yes, she breathes, at last.",
+     "new": "Hunter takes the spear from you. Yes, you breathe, at last.",
+     "doubt": "the second writer has: Hunter takes the spear from you. Yes, she breathes, at last."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "It comes so slowly she thinks it sick. Then she sees the ground it covers.",
+     "new": "It comes so slowly you think it sick. Then you see the ground it covers."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Ever used a spear? Hunter asks, and tells her: hold it at the blunt end.",
+     "new": "Ever used a spear? Hunter asks, and tells you: hold it at the blunt end."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "I knew that part, says Aurie. I know, says Hunter.",
+     "new": "I knew that part, you say. I know, says Hunter."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "She puts the spear back in Aurie's hands.",
+     "new": "She puts the spear back in your hands."
+    },
+    {
+     "path": "beats.16.text",
+     "kind": "N",
+     "old": "The framing of her dream. But the hand on the spear is her own.",
+     "new": "The framing of your dream. But the hand on the spear is your own."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She drives the spear under and up, and holds on.",
+     "new": "You drive the spear under and up, and hold on."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "The Beast rears over her, bellowing.",
+     "new": "The Beast rears over you, bellowing."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She drops the spear and drags Hunter clear.",
+     "new": "You drop the spear and drag Hunter clear."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Hunter struck a fraction late and the Beast tore her side; dying, she put the spear back in Aurie's hands and called it back.",
+     "new": "Hunter struck a fraction late and the Beast tore her side; dying, she put the spear back in your hands and called it back."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "Hunter takes the spear from Aurie. Yes, she breathes, at last.",
+     "new": "Hunter takes the spear from you. Yes, you breathe, at last.",
+     "doubt": "the second writer has: Hunter takes the spear from you. Yes, she breathes, at last."
+    }
+   ]
+  },
+  "19.2": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Hunter told her: hold it at the blunt end.",
+     "new": "Hunter told you: hold it at the blunt end."
+    }
+   ],
+   "doubts": []
+  },
+  "19.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She shoulders the dead Beast half off Hunter. Like push-starting a tank.",
+     "new": "You shoulder the dead Beast half off Hunter. Like push-starting a tank."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Hunter lies where Aurie dragged her, against the wall.",
+     "new": "Hunter lies where you dragged her, against the wall."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Hunter asks again. Again, Aurie says no.",
+     "new": "Hunter asks again. Again, you say no."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Blind and dying, Hunter laughed at how the hunt had ended and offered Aurie her knife.",
+     "new": "Blind and dying, Hunter laughed at how the hunt had ended and offered you her knife."
+    }
+   ],
+   "doubts": []
+  },
+  "19.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Hunter's fingers, suddenly small, lie cold in hers.",
+     "new": "Hunter's fingers, suddenly small, lie cold in yours."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She doesn't ask for anything. She never has.",
+     "new": "You don't ask for anything. You never have.",
+     "doubt": "the second writer has: She doesn't ask for anything. She never has."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie holds on. Hunter holds on back, a little.",
+     "new": "You hold on. Hunter holds on back, a little."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Hunter's cold fingers lay in Aurie's; she had sold them for a spear and one more hunt.",
+     "new": "Hunter's cold fingers lay in yours; she had sold them for a spear and one more hunt."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "She doesn't ask for anything. She never has.",
+     "new": "You don't ask for anything. You never have.",
+     "doubt": "the second writer has: She doesn't ask for anything. She never has."
+    }
+   ]
+  },
+  "19.5": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Suddenly she knows every turning of the labyrinth.",
+     "new": "Suddenly you know every turning of the labyrinth."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Fire and fleet and candlelight, an old dirge sings in her head.",
+     "new": "Fire and fleet and candlelight, an old dirge sings in your head."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "She runs straight through the dark, alone.",
+     "new": "You run straight through the dark, alone."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Hunter told Aurie to touch the Beast's blood to her eyes and tongue, and died; the marquis closed her eyes.",
+     "new": "Hunter told you to touch the Beast's blood to your eyes and tongue, and died; the marquis closed her eyes."
+    }
+   ],
+   "doubts": []
+  },
+  "20.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The doors will not open for her. It takes far too long to find the catch.",
+     "new": "The doors will not open for you. It takes far too long to find the catch."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She lays her hand on the oak. The doors open at her touch.",
+     "new": "You lay your hand on the oak. The doors open at your touch."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "A path of burning candles leads her in.",
+     "new": "A path of burning candles leads you in."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Alone, Aurie passed the quicksilver mirror and a path of candles to the hall of iron pillars and the flint door.",
+     "new": "Alone, you passed the quicksilver mirror and a path of candles to the hall of iron pillars and the flint door."
+    }
+   ],
+   "doubts": []
+  },
+  "20.2": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie holds her in the dark until she stops shaking.",
+     "new": "You hold her in the dark until she stops shaking."
+    }
+   ],
+   "doubts": []
+  },
+  "20.3": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She's dead, says Aurie. Door gasps.",
+     "new": "She's dead, you say. Door gasps."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the angel's hall Door hung in chains between the pillars; Croup and Vandemar flanked Aurie, and the angel asked where Hunter was.",
+     "new": "In the angel's hall Door hung in chains between the pillars; Croup and Vandemar flanked you, and the angel asked where Hunter was."
+    }
+   ],
+   "doubts": []
+  },
+  "20.4": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She turns the key. Laser-white light pours out of the lock.",
+     "new": "You turn the key. Laser-white light pours out of the lock."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie says nothing. The light grows.",
+     "new": "You say nothing. The light grows."
+    }
+   ],
+   "doubts": []
+  },
+  "20.5": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "The manacle on her wrist is all that holds her to the pillar.",
+     "new": "The manacle on your wrist is all that holds you to the pillar."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The chain bites her wrist. She holds.",
+     "new": "The chain bites your wrist. You hold."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "The manacle takes her whole weight. Something in her wrist tears.",
+     "new": "The manacle takes your whole weight. Something in your wrist tears."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Door's hand finds her collar, and hauls her back.",
+     "new": "Door's hand finds your collar, and hauls you back."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Door opened the false door onto nowhere; the angel, Croup and Vandemar were pulled into the light while Aurie clung to her chain.",
+     "new": "Door opened the false door onto nowhere; the angel, Croup and Vandemar were pulled into the light while you clung to your chain."
+    }
+   ],
+   "doubts": []
+  },
+  "20.6": {
+   "changes": [],
+   "doubts": []
+  },
+  "20.7": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Behind Aurie, Vandemar draws his knife.",
+     "new": "Behind you, Vandemar draws his knife."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Her sister is waiting, in black, a silver ankh at her throat.",
+     "new": "Your sister is waiting, in black, a silver ankh at her throat."
+    }
+   ],
+   "doubts": []
+  },
+  "20.8": {
+   "changes": [
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Vandemar slides a blade under Aurie's ear, and cuts.",
+     "new": "Vandemar slides a blade under your ear, and cuts."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Door looks at Aurie as if she has been struck.",
+     "new": "Door looks at you as if she has been struck."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Islington needed key, door and opener; it had Portico killed for laughing, and the journal was a lie. Vandemar cut Aurie under the ear.",
+     "new": "Islington needed key, door and opener; it had Portico killed for laughing, and the journal was a lie. Vandemar cut you under the ear."
+    }
+   ],
+   "doubts": []
+  },
+  "20.9": {
+   "changes": [
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie holds her until she stops shaking.",
+     "new": "You hold her until she stops shaking."
+    }
+   ],
+   "doubts": []
+  },
+  "20.10": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Vandemar takes Aurie's little finger, and bends it back until it snaps.",
+     "new": "Vandemar takes your little finger, and bends it back until it snaps."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Then he chains her to the pillar beside Door's.",
+     "new": "Then he chains you to the pillar beside Door's."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "You're an angel, Aurie says. Angels don't do this.",
+     "new": "You're an angel, you say. Angels don't do this."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Vandemar broke Aurie's finger and chained her by Door; Croup dragged in the marquis; the angel owned Atlantis and the telephone, and its mask slipped.",
+     "new": "Vandemar broke your finger and chained you by Door; Croup dragged in the marquis; the angel owned Atlantis and the telephone, and its mask slipped."
+    }
+   ],
+   "doubts": []
+  },
+  "21.1": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie wakes in a narrow bed, in a grey robe.",
+     "new": "You wake in a narrow bed, in a grey robe."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Her whole body aches from the labyrinth.",
+     "new": "Your whole body aches from the labyrinth."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her finger is splinted. Her ear is stitched.",
+     "new": "Your finger is splinted. Your ear is stitched."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Her wrist is bound where the manacle bit.",
+     "new": "Your wrist is bound where the manacle bit."
+    },
+    {
+     "path": "beats.5.gesture.prompt",
+     "kind": "N",
+     "old": "Door is pretending not to watch her. Find what she is hiding behind.",
+     "new": "Door is pretending not to watch you. Find what she is hiding behind."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Hunter? Aurie asks.",
+     "new": "Hunter? You ask.",
+     "doubt": "the second writer has: Hunter? you ask."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "In the dark hall, Door told her all of it.",
+     "new": "In the dark hall, Door told you all of it."
+    },
+    {
+     "path": "beats.16.text",
+     "kind": "N",
+     "old": "Where's the angel? Aurie asks the marquis.",
+     "new": "Where's the angel? You ask the marquis.",
+     "doubt": "the second writer has: Where's the angel? you ask the marquis."
+    },
+    {
+     "path": "beats.19.text",
+     "kind": "N",
+     "old": "You came down here for us, says Aurie. Dead, and you came anyway.",
+     "new": "You came down here for us, you say. Dead, and you came anyway."
+    },
+    {
+     "path": "beats.20.text",
+     "kind": "N",
+     "old": "You went into that hall for us, says Aurie. Dead, and you went anyway.",
+     "new": "You went into that hall for us, you say. Dead, and you went anyway."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Serpentine carried Hunter's body away; Aurie woke among the Black Friars with Door and the marquis beside her, and the marquis swore he had come only for Portico's favour.",
+     "new": "Serpentine carried Hunter's body away; you woke among the Black Friars with Door and the marquis beside you, and the marquis swore he had come only for Portico's favour."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.8.text",
+     "old": "Hunter? Aurie asks.",
+     "new": "Hunter? You ask.",
+     "doubt": "the second writer has: Hunter? you ask."
+    },
+    {
+     "path": "beats.16.text",
+     "old": "Where's the angel? Aurie asks the marquis.",
+     "new": "Where's the angel? You ask the marquis.",
+     "doubt": "the second writer has: Where's the angel? you ask the marquis."
+    }
+   ]
+  },
+  "21.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She has said she is staying. Door sends her to be honoured all the same.",
+     "new": "You have said you are staying. Door sends you to be honoured all the same."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "That night, Brother Fuliginous leads her down to a ghost station.",
+     "new": "That night, Brother Fuliginous leads you down to a ghost station."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "He waves her own handkerchief on a stick. Me little flag!",
+     "new": "He waves your own handkerchief on a stick. Me little flag!"
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "He gives her a black feather, bound with red thread.",
+     "new": "He gives you a black feather, bound with red thread."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the ghost station of Nightingale Lane, Old Bailey gave Aurie a black feather bound with red thread.",
+     "new": "At the ghost station of Nightingale Lane, Old Bailey gave you a black feather bound with red thread."
+    }
+   ],
+   "doubts": []
+  },
+  "21.3": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Lamia blows her a kiss. Then they are gone.",
+     "new": "Lamia blows you a kiss. Then they are gone."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie gives her the key.",
+     "new": "You give her the key."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie looks back. Door's cheeks are wet.",
+     "new": "You look back. Door's cheeks are wet."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie gives her the key.",
+     "new": "You give her the key."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "Aurie looks back. Door is smiling, and her cheeks are wet.",
+     "new": "You look back. Door is smiling, and her cheeks are wet."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Door throws her arms round her, and holds on.",
+     "new": "Door throws her arms round you, and holds on."
+    },
+    {
+     "path": "choices.3.aftermath.0.text",
+     "kind": "N",
+     "old": "Door throws her arms round her, and holds on.",
+     "new": "Door throws her arms round you, and holds on."
+    },
+    {
+     "path": "choices.4.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie turns the key in the air herself.",
+     "new": "You turn the key in the air yourself."
+    },
+    {
+     "path": "choices.4.aftermath.3.text",
+     "kind": "N",
+     "old": "The world goes dark. She does not look back.",
+     "new": "The world goes dark. You do not look back."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On the island of Westminster, three thousand years ago, Door asked Aurie to stay, and promised to send her home if she would not.",
+     "new": "On the island of Westminster, three thousand years ago, Door asked you to stay, and promised to send you home if you would not."
+    }
+   ],
+   "doubts": []
+  },
+  "21.4": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Can I go home now? Aurie asks.",
+     "new": "Can I go home now? you ask."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Door shuts her book, and looks at Aurie for a long time.",
+     "new": "Door shuts her book, and looks at you for a long time."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "The abbot gave Aurie the key to all reality: she was its master until she gave it back, and it could take her home.",
+     "new": "The abbot gave you the key to all reality: you were its master until you gave it back, and it could take you home."
+    }
+   ],
+   "doubts": []
+  },
+  "21.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The earl's train stops for her, to a ragged fanfare.",
+     "new": "The earl's train stops for you, to a ragged fanfare."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The earl peers down at her. Thought you'd be taller.",
+     "new": "The earl peers down at you. Thought you'd be taller."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Kneel, says the earl. She hands him Hunter's knife.",
+     "new": "Kneel, says the earl. You hand him Hunter's knife."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "At a gloaming terminus, the Lord Rat-speaker waits with her bag.",
+     "new": "At a gloaming terminus, the Lord Rat-speaker waits with your bag."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Her wallet is still in it. Every penny.",
+     "new": "Your wallet is still in it. Every penny."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She takes the bag, and walks off without a word.",
+     "new": "You take the bag, and walk off without a word."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On the earl's train Aurie was knighted Lady Aurie of Maybury, and the Lord Rat-speaker gave back her bag.",
+     "new": "On the earl's train you were knighted Lady Aurie of Maybury, and the Lord Rat-speaker gave back your bag.",
+     "doubt": "still names Aurie"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "recap",
+     "old": "On the earl's train Aurie was knighted Lady Aurie of Maybury, and the Lord Rat-speaker gave back her bag.",
+     "new": "On the earl's train you were knighted Lady Aurie of Maybury, and the Lord Rat-speaker gave back your bag.",
+     "doubt": "still names Aurie"
+    }
+   ]
+  },
+  "21.6": {
+   "changes": [],
+   "doubts": []
+  },
+  "22.1": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "The mother glares straight at Aurie. She can see her.",
+     "new": "The mother glares straight at you. She can see you."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Everyone can see her.",
+     "new": "Everyone can see you."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie grins, and runs straight through the pigeons.",
+     "new": "You grin, and run straight through the pigeons."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "They burst up round her into the sun.",
+     "new": "They burst up round you into the sun."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The cash machine gives her money.",
+     "new": "The cash machine gives you money."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "A taxi stops the moment she waves.",
+     "new": "A taxi stops the moment you wave."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "She asks the driver what he thinks of everything. He tells her.",
+     "new": "You ask the driver what he thinks of everything. He tells you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Back in London Above, people could see Aurie again: a child complained, the cash machine paid, and a taxi stopped.",
+     "new": "Back in London Above, people could see you again: a child complained, the cash machine paid, and a taxi stopped."
+    }
+   ],
+   "doubts": []
+  },
+  "22.2": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Across the road, the Buchanans watch from her old window.",
+     "new": "Across the road, the Buchanans watch from your old window."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Good evening, she says. I'm a friend of the Lord Rat-speaker.",
+     "new": "Good evening, you say. I'm a friend of the Lord Rat-speaker."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "The rat considers her. Then it nods, and goes.",
+     "new": "The rat considers you. Then it nods, and goes."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She walks on. The rat watches her go.",
+     "new": "You walk on. The rat watches you go."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie mistook a pale girl on the Tube for Lamia; behind Newton Mansions a rat cleaned its whiskers while the Buchanans watched.",
+     "new": "You mistook a pale girl on the Tube for Lamia; behind Newton Mansions a rat cleaned its whiskers while the Buchanans watched."
+    }
+   ],
+   "doubts": []
+  },
+  "22.3": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The new girl from Computer Services laughs at all her jokes.",
+     "new": "The new girl from Computer Services laughs at all your jokes."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie sees the rest of her life, laid out like a road.",
+     "new": "You see the rest of your life, laid out like a road."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "It isn't a bad life. She walks out of the pub.",
+     "new": "It isn't a bad life. You walk out of the pub."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Gary finds her outside, in the rain.",
+     "new": "Gary finds you outside, in the rain."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "On the bench where she once slept, she tells him everything.",
+     "new": "On the bench where you once slept, you tell him everything."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "On Windmill Street, she finds the black feather in her pocket.",
+     "new": "On Windmill Street, you find the black feather in your pocket."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Rubbish, she tells herself.",
+     "new": "Rubbish, you tell yourself."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She puts it back in her pocket.",
+     "new": "You put it back in your pocket."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "A Friday night out showed Aurie her whole safe future; she told Gary everything, and found Old Bailey's feather in her pocket.",
+     "new": "A Friday night out showed you your whole safe future; you told Gary everything, and found Old Bailey's feather in your pocket."
+    }
+   ],
+   "doubts": []
+  },
+  "22.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Gary flags down a taxi for her.",
+     "new": "Gary flags down a taxi for you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She gets out at the next corner, and walks back.",
+     "new": "You get out at the next corner, and walk back."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "No knife, no door to cut. She gets out, and walks back anyway.",
+     "new": "No knife, no door to cut. You get out, and walk back anyway."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She stays in the taxi, and lets it take her home.",
+     "new": "You stay in the taxi, and let it take you home."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Gary put Aurie in a taxi and told her this was reality; going back to the wall would be her choice alone.",
+     "new": "Gary put you in a taxi and told you this was reality; going back to the wall would be your choice alone."
+    }
+   ],
+   "doubts": []
+  },
+  "22.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Monday. At the office, Mr Figgis says good morning as if she never left.",
+     "new": "Monday. At the office, Mr Figgis says good morning as if you never left."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Her name on a new door: A. MAYHEW, JUNIOR PARTNER.",
+     "new": "Your name on a new door: A. MAYHEW, JUNIOR PARTNER."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her little Eeyore is waiting in her new desk drawer.",
+     "new": "Your little Eeyore is waiting in your new desk drawer."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "At her old flat, a young couple open the door. The Buchanans.",
+     "new": "At your old flat, a young couple open the door. The Buchanans."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "At the letting agents', she does not raise her voice once.",
+     "new": "At the letting agents', you do not raise your voice once."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She leaves with a penthouse, and compensation.",
+     "new": "You leave with a penthouse, and compensation."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The penthouse. Floor-to-ceiling windows, and packing cases she never unpacks.",
+     "new": "The penthouse. Floor-to-ceiling windows, and packing cases you never unpack."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "She stands at the window for hours, looking down at London.",
+     "new": "You stand at the window for hours, looking down at London."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "She barely remembers the quarrel.",
+     "new": "You barely remember the quarrel."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "The ring sits on her finger, cold.",
+     "new": "The ring sits on your finger, cold."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie got her job back and more, took a penthouse she never unpacked, and Jessica came with the ring.",
+     "new": "You got your job back and more, took a penthouse you never unpacked, and Jessica came with the ring."
+    }
+   ],
+   "doubts": []
+  },
+  "22.6": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie tucks a ten-pound note into her hand.",
+     "new": "You tuck a ten-pound note into her hand."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "If this is all there is, she whispers, I don't want to be sane.",
+     "new": "If this is all there is, you whisper, I don't want to be sane."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Off Brewer Street, she sets Hunter's knife to the bricks.",
+     "new": "Off Brewer Street, you set Hunter's knife to the bricks."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Off Brewer Street, she lays her bare hand on the bricks.",
+     "new": "Off Brewer Street, you lay your bare hand on the bricks."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "She hammers on the bricks, calling for Door.",
+     "new": "You hammer on the bricks, calling for Door."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Her knuckles split on the brick. She keeps knocking.",
+     "new": "Your knuckles split on the brick. You keep knocking."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She sits down against the bricks, and waits.",
+     "new": "You sit down against the bricks, and wait."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the wall off Brewer Street Aurie made a door in the brick and knocked on it, calling for Door.",
+     "new": "At the wall off Brewer Street you made a door in the brick and knocked on it, calling for Door."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "Faded Tube lines still show on it. Her own umbrella, once.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Faded Tube lines still show on it. Your own umbrella, once."
+    }
+   ]
+  },
+  "23.1": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The bricks part where her fist was, onto darkness.",
+     "new": "The bricks part where your fist was, onto darkness."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She touches the feather in her pocket, and steps forward.",
+     "new": "You touch the feather in your pocket, and step forward."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "She does not look back at London.",
+     "new": "You do not look back at London."
+    }
+   ],
+   "doubts": []
+  },
+  "23.2": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She touches the feather in her pocket, and takes Door's hand.",
+     "new": "You touch the feather in your pocket, and take Door's hand."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Aurie takes her hand.",
+     "new": "You take her hand."
+    }
+   ],
+   "doubts": []
+  },
+  "23.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She never goes up. At the next Floating Market, she stands at Door's side.",
+     "new": "You never go up. At the next Floating Market, you stand at Door's side."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Old Bailey waves his little flag at her across the market.",
+     "new": "Old Bailey waves his little flag at you across the market."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Lady Aurie of Maybury, they call her down here. She is home.",
+     "new": "Lady Aurie of Maybury, they call you down here. You are home.",
+     "doubt": "still names Aurie"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.5.text",
+     "old": "Lady Aurie of Maybury, they call her down here. She is home.",
+     "new": "Lady Aurie of Maybury, they call you down here. You are home.",
+     "doubt": "still names Aurie"
+    }
+   ]
+  },
+  "23.4": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Nobody comes. Dawn finds her on the pavement, knuckles raw.",
+     "new": "Nobody comes. Dawn finds you on the pavement, knuckles raw."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Saturday. The cases are unpacked at last, and she has help.",
+     "new": "Saturday. The cases are unpacked at last, and you have help."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She closes the book, and does not shelve it yet.",
+     "new": "You close the book, and do not shelve it yet.",
+     "doubt": "the second writer has: She closes the book, and does not shelve it yet."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.6.text",
+     "old": "She closes the book, and does not shelve it yet.",
+     "new": "You close the book, and do not shelve it yet.",
+     "doubt": "the second writer has: She closes the book, and does not shelve it yet."
+    }
+   ]
+  },
+  "23.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie wakes in the reading chair. In her hand, a silver key on a thread.",
+     "new": "You wake in the reading chair. In your hand, a silver key on a thread."
+    }
+   ],
+   "doubts": []
+  }
+ }
+}

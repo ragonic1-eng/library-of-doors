@@ -814,7 +814,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
 
   /** A talking character's name on screen: the scene's own, else (beyond the Sandman, whose short names read well)
    *  the character card's ("The old woman", not "Oldwoman"; bug audit, 2026-10-28). */
-  const nameOf = (character: string) => (book.id !== "sandman" ? getCharacter(book.id, character)?.name : undefined) ?? cap(character.split("-")[0]);
+  // Her own thought is hers: the card for it is named "Aurie, thinking" for the writers, and shown as "Your thought".
+  const nameOf = (character: string) => (book.id !== "sandman" ? getCharacter(book.id, character)?.name?.replace(/^.+, thinking$/, "Your thought") : undefined) ?? cap(character.split("-")[0]);
 
   // ---------- pictures ----------
   // Whether the clip on screen has finished, so a narrated line never cuts a clip off mid-move.
