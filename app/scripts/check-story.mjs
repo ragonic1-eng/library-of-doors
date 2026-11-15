@@ -9,6 +9,7 @@ import { join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { narratorPrint } from "./you-lines.mjs";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BOOKS = join(APP, "src", "content", "books");
@@ -137,6 +138,14 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
   const read = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).chapters ?? {} : {};
   const unread = Object.entries(now).filter(([ch, c]) => read[ch]?.hash !== c.hash);
   for (const [ch, c] of unread) err(`${book.id} ${ch} (${c.title}): its on-screen text changed since its sense read: read it from audit/${book.id}-player-view.txt (production/sense-read.md), fix what does not make sense, then record it in audit/sense-${book.id}.json`);
+}
+// "You" everywhere (owner, 2026-11-16): in a book whose narrator says "you", every scene's narration must be as it was
+// when the scene was last put through the rewrite (scripts/you-rewrite.mjs, then you-apply.mjs), so no line written
+// or edited since can slip back to "she" or "Aurie". Runs on this PC, where production/you/ is.
+if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) {
+  const f = join(ROOT_DIR, "production", "you", `${book.id}.seen.json`);
+  const seen = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+  for (const sid of Object.keys(S)) if (seen[sid] !== narratorPrint(book, sid)) err(`${book.id} ${sid}: its narration changed since it was last put into "you": run node --env-file=.env.local scripts/you-rewrite.mjs ${book.id} --scenes ${sid}, then scripts/you-apply.mjs ${book.id}`);
 }
 // A talk against the clock names one of its own choices as the way out when time runs out (the Oldest Game).
   for (const [sid, sc] of Object.entries(S)) {

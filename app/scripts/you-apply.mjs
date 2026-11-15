@@ -17,6 +17,7 @@
 // After it: the story check asks for a sense read of every chapter whose words changed (production/sense-read.md).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { lineId } from "../src/lib/story/lines.ts";
+import { narratorPrint } from "./you-lines.mjs";
 
 const args = process.argv.slice(2), bookId = args.find((a) => !a.startsWith("--")) ?? "sandman", preview = args.includes("--preview");
 const ROOT = new URL("../../", import.meta.url);
@@ -71,5 +72,10 @@ if (preview) {
 } else {
   if (unrecorded.length) problems.push(`${unrecorded.length} changed lines have no narrator recording yet (for example "${unrecorded[0].slice(0, 60)}…"): record them from the preview first`);
   if (problems.length) { for (const p of problems) console.error(`✗ ${p}`); console.error(`\n${bookId} was not changed.`); process.exitCode = 1; }
-  else { writeFileSync(bookFile, JSON.stringify(book, null, 2) + "\n"); console.log(`${bookId}: ${changed} lines now speak to her as "you". Next: the likeness audit, then the sense reads the story check asks for.`); }
+  else {
+    writeFileSync(bookFile, JSON.stringify(book, null, 2) + "\n");
+    // What each scene's narration reads like now: check-story refuses a scene whose narration has changed since.
+    writeFileSync(new URL(`production/you/${bookId}.seen.json`, ROOT), JSON.stringify(Object.fromEntries(Object.keys(book.scenes).map((id) => [id, narratorPrint(book, id)])), null, 1) + "\n");
+    console.log(`${bookId}: ${changed} lines now speak to her as "you". Next: the likeness audit, then the sense reads the story check asks for.`);
+  }
 }

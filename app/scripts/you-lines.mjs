@@ -25,6 +25,15 @@ export function linesOf(book, sid) {
   return out;
 }
 
+/** A fingerprint of everything the narrator and the screen say in a scene: the story check compares it with the one
+ *  recorded when the scene was last put into "you", so a line written or edited since cannot go live unlooked-at. */
+export function narratorPrint(book, sid) {
+  const text = linesOf(book, sid).filter((l) => l.kind !== "S").map((l) => `${l.path}\u0001${l.text}`).join("\u0002");
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(text)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+
 const HER = new Set(["she", "her", "hers", "herself", "aurie", "aurie's", "she's", "she'd", "she'll"]);
 const YOU = new Set(["you", "your", "yours", "yourself", "you're", "you'd", "you'll", "you've"]);
 const BE = { is: "be", are: "be", am: "be", was: "be", were: "be", "isn't": "ben't", "aren't": "ben't", "wasn't": "ben't", "weren't": "ben't", has: "have", have: "have", "hasn't": "haven't", "haven't": "haven't", does: "do", do: "do", "doesn't": "don't", "don't": "don't" };
@@ -35,7 +44,8 @@ const open = (w) => ({ "she's": ["she", "be"], "you're": ["you", "be"], "she'd":
 
 /** null when the new line is the old one with only the person changed; otherwise what else differs, in words. */
 export function sameButPerson(old, next) {
-  const a = words(old).flatMap(open).filter((w) => !HER.has(w)).map(stem), b = words(next).flatMap(open).filter((w) => !YOU.has(w) && !HER.has(w)).map(stem);
+  // "you" words are dropped on both sides: a "you" somebody says in the old line is still there in the new one
+  const a = words(old).flatMap(open).filter((w) => !HER.has(w) && !YOU.has(w)).map(stem), b = words(next).flatMap(open).filter((w) => !YOU.has(w) && !HER.has(w)).map(stem);
   const punct = (s) => (s.match(/[.,;:!?…—"“”]/g) ?? []).join("");
   const doubts = [];
   if (a.join(" ") !== b.join(" ")) {
