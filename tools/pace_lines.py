@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "assets", "audio", "lines-raw")
 BOOK_ID = os.environ.get("BOOK_ID", "sandman")  # BOOK_ID=neverwhere paces another book's narration
 OUT = os.path.join(ROOT, "app", "public", "clips", BOOK_ID, "audio", "lines")
-BOOK = os.path.join(ROOT, "app", "src", "content", "books", BOOK_ID, "book.json")
+BOOK = os.environ.get("BOOK_FILE") or os.path.join(ROOT, "app", "src", "content", "books", BOOK_ID, "book.json")  # BOOK_FILE: a preview of the book (you-apply.mjs)
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 SR = 24000
 

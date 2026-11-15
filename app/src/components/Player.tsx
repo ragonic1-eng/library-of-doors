@@ -1430,7 +1430,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     stopAllVoices();
     feel("tap");
     setHistory((h) => [...h, { role: "player", text: c.text }]);
-    logLine(profileRef.current?.name ?? "Aurie", c.text);
+    logLine("You", c.text);
     const token = runRef.current;
     setTimeout(() => { if (token === runRef.current) void choose(c); }, 1400);
   }
@@ -1448,7 +1448,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     stopAllVoices();
     const hist: Turn[] = [...history, { role: "player", text: line }];
     setHistory(hist);
-    logLine(profileRef.current?.name ?? "Aurie", line);
+    logLine("You", line);
     const w = prewritten.current;
     prewritten.current = null;
     const pre = !intent && w && w.token === runRef.current && w.size === history.length ? w.map.get(line) : undefined;
@@ -2156,7 +2156,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           {offline && (
             <p className="gate-note gate-offline">
               You are offline. The book plays from this phone, but it is not the full experience: the characters cannot
-              answer in their own words without internet, so in conversations you choose {profile?.name ?? "Aurie"}&apos;s answer from the story&apos;s paths. Free talk comes back when you are online.
+              answer in their own words without internet, so in conversations you choose your answer from the story&apos;s paths. Free talk comes back when you are online.
             </p>
           )}
         </div>
@@ -2329,7 +2329,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       <div className="topnotes">
         {inner && phase === "choose" && (
           <div className="inner" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>
-            <span className="inner-who">{profile.name}, thinking</span>{inner}
+            <span className="inner-who">Your thought</span>{inner}
           </div>
         )}
         {ripple && <div key={ripple} className="ripple">{ripple}</div>}
@@ -2387,7 +2387,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
                 earlier is in the menu's "Lines so far" (owner, 2026-11-06: the whole screen was a wall of text). */}
             {history.slice(Math.max(0, history.map((h) => h.role).lastIndexOf("player"))).slice(vp.h < 520 ? -3 : -4).map((t, i) => (
               <p key={i} className={t.role === "narration" ? "aside" : t.role}>
-                {t.role === "character" ? <span className="who">{t.who ?? speakerName}</span> : t.role === "player" ? <span className="who">{profile.name}</span> : null}
+                {t.role === "character" ? <span className="who">{t.who ?? speakerName}</span> : t.role === "player" ? <span className="who">You</span> : null}
                 {acted(t.text)}
               </p>
             ))}
@@ -2398,7 +2398,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
                 be coming, or the scene is about to move on) there is nothing left to think about (owner, 2026-11-06). */}
             {noTalk && !busy && !picked && options.length > 0 && (
               <p className="aside offline-talk">
-                <strong>Offline.</strong> Without internet, {speakerName} cannot reply freely, so this talk works differently: choose what {profile.name} does, and the story answers. Every choice still changes what happens.
+                <strong>Offline.</strong> Without internet, {speakerName} cannot reply freely, so this talk works differently: choose what you do, and the story answers. Every choice still changes what happens.
               </p>
             )}
             {busy && history[history.length - 1]?.role !== "character" && (
@@ -2419,7 +2419,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           )}
           {!noTalk && !busy && !showOptions && asked && options.length > 0 && (
             <>
-              <p className="ask-line">What does {profile.name} do?</p>
+              <p className="ask-line">What do you do?</p>
               <ul className="offers asked" aria-label="How the scene ends">
                 {options.map((c) => (
                   <li key={c.id}>
@@ -2459,7 +2459,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={tip ? `Type what ${profile.name} says or does… or tap Ideas` : `Say or do anything, as ${profile.name}…`}
+              placeholder={tip ? "Type what you say or do… or tap Ideas" : "Say or do anything…"}
               autoFocus={!vp.touch}
               disabled={busy}
               enterKeyHint="send"

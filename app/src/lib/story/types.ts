@@ -209,6 +209,7 @@ export interface Scene {
 export interface Book {
   id: string;
   title: string;
+  narrator?: "you"; // the narrator speaks to her ("you"), never of her ("she", "Aurie"): set by scripts/you-apply.mjs with the book's words
   hero: string;
   trait: Trait;
   relic: string;

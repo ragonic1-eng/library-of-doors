@@ -143,7 +143,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     setParas([]);
     setShown(0);
     voices.current = [];
-    if (!steer) { setHer(line); logLine(profile.name, line); before.current = latest.current; } else redone.current++;
+    if (!steer) { setHer(line); logLine("You", line); before.current = latest.current; } else redone.current++;
     const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
     const first = !steer && told.current === 0;
 
@@ -241,7 +241,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       })}
       <div className="transcript beat" ref={box}>
         {!her && <p className="aside">{im.prompt}</p>}
-        {her && <p className="player"><span className="who">{profile.name}</span>{her}</p>}
+        {her && <p className="player"><span className="who">You</span>{her}</p>}
         {paras.slice(0, shown).map((pg, i) => (
           <p key={i} className={pg.who === NARRATOR ? "told" : "character"}>
             {pg.who !== NARRATOR && <span className="who">{nameOf(pg.who)}</span>}
@@ -274,7 +274,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       )}
       {mine && !busy && redo !== "pick" && (
         <form className="say" onSubmit={(e) => { e.preventDefault(); if (input.trim()) void act(input.trim()); }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={`Do or say anything, as ${profile.name}…`} enterKeyHint="send" autoComplete="off" autoCapitalize="sentences" maxLength={300} />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Do or say anything…" enterKeyHint="send" autoComplete="off" autoCapitalize="sentences" maxLength={300} />
           <button type="submit" disabled={!input.trim()}>Do it</button>
           {told.current > 0 && <button type="button" className="ghost" onClick={() => finish()}>Walk on</button>}
         </form>
