@@ -2935,7 +2935,7 @@
           },
           {
             "exit": "2.4b.SORRY",
-            "player": "\bsorry\b|i was wrong|forgive me"
+            "player": "\\bsorry\\b|i was wrong|forgive me"
           }
         ]
       },
@@ -3286,7 +3286,7 @@
         "triggers": [
           {
             "exit": "2.7.WIN",
-            "player": "\bhope\b",
+            "player": "\\bhope\\b",
             "afterCharacter": "anti-life|end of all|the end|ending|unmake all"
           }
         ],

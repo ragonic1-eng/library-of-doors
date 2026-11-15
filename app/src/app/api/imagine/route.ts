@@ -1,8 +1,8 @@
-import { NextResponse } from "next/server";
+import { after as afterResponse, NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
-import { spend } from "@/lib/server/budget";
+import { charge, spend } from "@/lib/server/budget";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -198,7 +198,9 @@ export async function POST(req: Request) {
       let told: Para[] = [], head = { mood: "neutral", ambience: null as string | null, music: null as string | null }, writer = "", lastErr: unknown;
       for (const model of order) {
         try {
-          const j = await ask(model, messages, 900, TELL_WAIT_MS, 0.9);
+          // Room to spare: the newer models think before they write, and that thinking is counted against this limit
+          // (2026-11-15: at 900 the backup's beat was cut off mid-sentence and could not be read).
+          const j = await ask(model, messages, 2400, TELL_WAIT_MS, 0.9);
           told = (Array.isArray(j.paragraphs) ? j.paragraphs : []).map((x) => cleanPara(x, book, cast)).filter((x) => x !== null).flatMap(halved).slice(0, 5);
           if (!told.length) throw new Error("no paragraphs");
           // A beat far under its form (a model that wrote two lines) is refused while another model can still be asked.
@@ -217,6 +219,7 @@ export async function POST(req: Request) {
       if (!told.length) { put({ error: String((lastErr as Error)?.message ?? "no reply").slice(0, 120) }); return ctrl.close(); }
       put({ head });
       for (const p of told) put({ p });
+      afterResponse(() => charge("beat")); // counted against the cap: the game made it (lib/server/budget.ts)
       const toldAt = Date.now() - T0;
       // 2. What it changes, and her next three offers, while she reads. If this cannot be had, the beat still stands.
       const paragraphs = told.map(({ who, text }) => ({ who, text }));
@@ -226,7 +229,7 @@ export async function POST(req: Request) {
         after = cleanAfter(await ask(writer, [
           { role: "system", content: afterSystem({ book, scene, im, profile: body.profile }) },
           { role: "user", content: `WHAT SHE DID: ${did || "(nothing; she stayed silent)"}\n\nTHE BEAT:\n${beatText}` },
-        ], 400, AFTER_WAIT_MS, 0.8), movesLeft(im, body.profile, book.id), im.offers ?? []);
+        ], 1200, AFTER_WAIT_MS, 0.8), movesLeft(im, body.profile, book.id), im.offers ?? []);
       } catch (e) {
         console.error("imagine: the follow-up failed:", (e as Error).message.slice(0, 160));
       }

@@ -18,11 +18,12 @@ export function TimeBar({ ms }: { ms: number }) {
 }
 
 /** A fight she must keep pressing at: each tap fills the ring a step; `count` taps get her through. */
-export function TapPad({ prompt, count, within, onTap, onDone }: { prompt: string; count: number; within?: number; onTap?: () => void; onDone: () => void }) {
+export function TapPad({ prompt, count, within, onTap, onStart, onDone }: { prompt: string; count: number; within?: number; onTap?: () => void; /** Her first tap: a timed fight's clock starts here. */ onStart?: () => void; onDone: () => void }) {
   const [taps, setTaps] = useState(0);
-  const finished = useRef(false);
+  const finished = useRef(false), begun = useRef(false);
   const tap = () => {
     if (finished.current) return;
+    if (!begun.current) { begun.current = true; onStart?.(); }
     onTap?.();
     setTaps((n) => {
       const next = n + 1;
@@ -50,11 +51,13 @@ export function TapPad({ prompt, count, within, onTap, onDone }: { prompt: strin
         <span className="hold-flame" aria-hidden="true" />
       </button>
       <p className="gesture-prompt">{taps > 0 ? "Again! Keep going…" : prompt}</p>
+      {/* What her hand must do, said on the screen: the story's words alone ("Hold on.") did not say tap (2026-11-15). */}
+      <p className="swipe-hint" aria-hidden="true">Tap fast, again and again</p>
     </div>
   );
 }
 
-export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse, onProgress, holdingPrompt }: {
+export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse, onProgress, onStart, holdingPrompt }: {
   prompt: string;
   ms: number;
   /** A timed hold: how long she has to finish it (the line above thins away). */
@@ -69,13 +72,15 @@ export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse
   onLetGo?: () => void;
   /** Called about once a second while she holds (a heartbeat in her hand). */
   onPulse?: () => void;
+  /** Her finger first lands: a timed hold's clock starts here. */
+  onStart?: () => void;
 }) {
   const [held, setHeld] = useState(false);
   const [progress, setProgress] = useState(0);
   const [whisper, setWhisper] = useState<string | null>(null);
   const start = useRef(0), raf = useRef(0), pulse = useRef<ReturnType<typeof setInterval> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null), talk = useRef<ReturnType<typeof setInterval> | null>(null);
-  const finished = useRef(false), holding = useRef(false);
+  const finished = useRef(false), holding = useRef(false), begun = useRef(false);
 
   const stopTimers = () => {
     cancelAnimationFrame(raf.current);
@@ -88,6 +93,7 @@ export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse
   const down = () => {
     if (finished.current || holding.current) return;
     holding.current = true;
+    if (!begun.current) { begun.current = true; onStart?.(); }
     setHeld(true);
     start.current = performance.now();
     onPulse?.();
@@ -143,17 +149,19 @@ export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse
         <span className="hold-flame" aria-hidden="true" />
       </button>
       <p className="gesture-prompt">{held ? (holdingPrompt ?? "Don't let go…") : prompt}</p>
+      {!held && <p className="swipe-hint" aria-hidden="true">Press and hold the ring</p>}
     </div>
   );
 }
 
-export function SwipePad({ prompt, onDone, cut, within }: { prompt: string; onDone: () => void; cut?: boolean; within?: number }) {
+export function SwipePad({ prompt, onDone, cut, within, onStart }: { prompt: string; onDone: () => void; cut?: boolean; within?: number; /** Her finger first lands: a timed swipe's clock starts here. */ onStart?: () => void }) {
   const track = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(0); // 0..1 of the way across
   const [dragging, setDragging] = useState(false);
   const [open, setOpen] = useState(false);
   const from = useRef(0);
   const down = useRef(false); // read at once by each move (state would lag behind a fast flick)
+  const begun = useRef(false);
 
   const finish = () => {
     if (open) return;
@@ -186,6 +194,7 @@ export function SwipePad({ prompt, onDone, cut, within }: { prompt: string; onDo
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } }}
         onPointerDown={(e) => {
           from.current = e.clientX;
+          if (!begun.current) { begun.current = true; onStart?.(); }
           down.current = true;
           setDragging(true);
           try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* not a live pointer */ }

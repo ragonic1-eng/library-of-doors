@@ -95,6 +95,7 @@ const RECAP_MS = 7000; // the "Previously" card when she comes back
 const TITLE_HOLD_MS = 2600; // through a door: the book's title over its first frame, at least this long
 const HOLD_SKIP_MS = 900; // holding Skip this long skips the whole narrated stretch
 const LETTER_AFTER_MS = 2 * 86_400_000; // days away before a letter waits for her
+const GESTURE_GRACE_MS = 6000; // a timed hold, tap or swipe she has not touched yet starts its clock after this long
 const OPTION_GUARD_MS = 400; // taps on freshly shown Ideas are ignored (no accidental double-tap choices)
 const pref = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 const setPref = (k: string, v: string) => { try { localStorage.setItem(`lod.${k}`, v); } catch { /* private mode */ } };
@@ -335,6 +336,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // Three ways she might answer the line just spoken, written by the model from that line (owner, 2026-11-05: "I don't
   // know how the reply can be more interesting or open a new branch"). Shown under the reply; free text stays.
   const [offers, setOffers] = useState<string[]>([]);
+  // The talk has to end and her words did not plainly choose how (lib/story/ending.ts): the scene's own choices are
+  // shown for her to tap, so nothing is ever recorded that she did not say or pick (owner, 2026-11-15).
+  const [asked, setAsked] = useState(false);
   // Replies written ahead for the offers on screen, keyed by offer; dropped as soon as she says anything.
   const prewritten = useRef<{ token: number; size: number; map: Map<string, Promise<Ask>> } | null>(null);
   // Reaction loops: while talking, the speaking character's loop for their current mood plays over the scene.
@@ -399,6 +403,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const [eyes, setEyes] = useState<number | null>(null); // a reveal hold: 0 shut (black) to 1 open; null when no such hold is on
   const gestureDone = useRef<(() => void) | null>(null);
   const gestureFail = useRef<(() => void) | null>(null); // a game lost on its own terms (a duel answered wrong)
+  const gestureTouched = useRef<(() => void) | null>(null); // her hand first lands on the pad
+  const [gestureArmed, setGestureArmed] = useState(true); // a timed gesture's clock is running (its line is shown)
   // Vibration on key moments (Android), on unless she turns it off.
   const [vibrateOn, setVibrateOn] = useState(true);
   // The phone's own voice for a line no character voice came for. Off unless she turns it on: it was taken out on
@@ -949,6 +955,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         if (b.gesture && token === runRef.current) {
           const done = new Promise<void>((r) => (gestureDone.current = r));
           const lost = new Promise<void>((r) => (gestureFail.current = r));
+          // Her first touch of the pad (owner, 2026-11-15: the first minute of the game ended in "Too slow").
+          const touched = new Promise<void>((r) => (gestureTouched.current = r));
           // Its own Skip: a tap that cut the line short must not also pass the gesture that follows it.
           let gestureSkip!: () => void;
           const gestureSkipped = new Promise<void>((r) => (gestureSkip = r));
@@ -961,14 +969,23 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           if (timed) feel("jolt");
           // A duel keeps its own time, round by round; every other timed gesture has one clock for the whole of it.
           const clock = timed && b.gesture.kind !== "duel";
+          // The clock on a hold, a tap or a swipe starts when her hand first touches the pad: she is never beaten
+          // before she has understood what to do. If she does nothing at all, it starts by itself after a while, except
+          // the first time she ever meets that kind of gesture, which waits for her however long she takes.
+          const byHand = clock && ["hold", "tap", "swipe"].includes(b.gesture.kind);
+          const seenKey = `gestureSeen:${b.gesture.kind}`, firstEver = byHand && pref(seenKey, "") !== "1";
+          if (byHand) setPref(seenKey, "1");
+          const armed = !byHand ? Promise.resolve() : Promise.race([touched, ...(firstEver ? [] : [pausableSleep(GESTURE_GRACE_MS, () => pausedRef.current)]), done.then(() => undefined), gestureSkipped]);
+          setGestureArmed(!byHand);
           const outcome = await Promise.race([
             done.then(() => "done" as const),
             lost.then(() => "fail" as const),
             gestureSkipped.then(() => (timed ? "fail" : "done") as "done" | "fail"),
-            ...(clock ? [pausableSleep(b.gesture.within!, () => pausedRef.current).then(() => "fail" as const)] : []),
+            ...(clock ? [armed.then(() => { if (token === runRef.current) setGestureArmed(true); return pausableSleep(b.gesture!.within!, () => pausedRef.current); }).then(() => "fail" as const)] : []),
           ]);
           gestureDone.current = null;
           gestureFail.current = null;
+          gestureTouched.current = null;
           setGesture(null);
           if (b.gesture.reveal) setEyes(null);
           if (token !== runRef.current) return false;
@@ -1236,6 +1253,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       setSceneId(next);
       setHistory([]);
       setOffers([]);
+      setAsked(false);
       setPeek(false);
       setMood("neutral");
       setInner(null);
@@ -1305,6 +1323,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       // In a talk, her deciding line is taken back too, so the character does not count it and force a decision.
       const lastMine = before.history.map((t) => t.role).lastIndexOf("player");
       if (backTo === "talk") setHistory(lastMine >= 0 ? before.history.slice(0, lastMine) : before.history);
+      setAsked(false);
       setBusy(false);
       setPhase(backTo);
     };
@@ -1362,6 +1381,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // Her words decided the scene: let the character finish speaking, then the story moves on.
     const c = reply.decision ? sc.choices?.find((x) => x.id === reply.decision) : undefined;
     setOffers(c ? [] : reply.offers ?? []);
+    setAsked(!c && !!reply.ask);
     if (!c && reply.offers?.length) {
       // The talk exactly as it now stands on screen (what deliver showed), so a pre-written reply sees what a live one would.
       const shown: Turn[] = [...hist, ...extra, ...splitSpeakers(reply.dialogue, sc.conversation.speakerNames).map((s) => ({ role: "character" as const, text: s.text, who: s.name }))];
@@ -1396,6 +1416,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     setInput("");
     setShowOptions(false);
     setOffers([]);
+    setAsked(false);
     setTip(false);
     setInner(null);
     inputRef.current?.blur(); // drop the phone keyboard so the reaction loop is visible
@@ -2372,7 +2393,19 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               ))}
             </ul>
           )}
-          {!noTalk && !busy && !showOptions && offers.length > 0 && (
+          {!noTalk && !busy && !showOptions && asked && options.length > 0 && (
+            <>
+              <p className="ask-line">What does {profile.name} do?</p>
+              <ul className="offers asked" aria-label="How the scene ends">
+                {options.map((c) => (
+                  <li key={c.id}>
+                    <button onClick={() => send(c.text, c.id)} disabled={busy}>{c.text}</button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {!noTalk && !busy && !showOptions && !asked && offers.length > 0 && (
             <ul className="offers" aria-label="Ways to answer">
               {offers.map((o) => (
                 <li key={o}>
@@ -2450,16 +2483,16 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       {gesture && (
         <section className={`gesture-layer ${gesture.within && gesture.fail ? "urgent" : ""} ${gesture.kind === "find" ? "finding" : ""}`} key={gesture.key}>
           {gesture.kind === "hold"
-            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail ? gesture.within : undefined} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
+            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
             : gesture.kind === "tap"
-              ? <TapPad prompt={gesture.prompt} count={gesture.count ?? 10} within={gesture.fail ? gesture.within : undefined} onTap={() => feel("tap")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
+              ? <TapPad prompt={gesture.prompt} count={gesture.count ?? 10} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} onTap={() => feel("tap")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
               : gesture.kind === "find" && gesture.spot
                 ? <><FindPad prompt={gesture.prompt} spot={gesture.spot} done={gesture.done} onMiss={() => feel("shiver")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />{gesture.within && gesture.fail && <TimeBar ms={gesture.within} />}</>
                 : gesture.kind === "trace"
                   ? <><TracePad prompt={gesture.prompt} shape={gesture.shape ?? "circle"} done={gesture.done} onBreak={() => feel("shiver")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />{gesture.within && gesture.fail && <TimeBar ms={gesture.within} />}</>
                   : gesture.kind === "duel" && gesture.rounds?.length
                     ? <DuelPad prompt={gesture.prompt} done={gesture.done} foe={gesture.by ? (/\s/.test(gesture.by) ? gesture.by : nameOf(gesture.by)) : "The dark"} rounds={gesture.rounds} within={gesture.within ?? 10000} onWrong={() => feel("jolt")} onFail={gesture.fail && book.scenes[gesture.fail] ? () => gestureFail.current?.() : undefined} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
-                    : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} within={gesture.fail ? gesture.within : undefined} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
+                    : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
         </section>
       )}
 

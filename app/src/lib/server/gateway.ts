@@ -8,13 +8,23 @@ export const models = {
   dialogue: process.env.MODEL_DIALOGUE ?? "claude-haiku-5-5",
   // Tried in order when the main dialogue model fails upstream (a gateway channel can drop out for a while).
   // Different providers on purpose, so one provider's outage cannot silence the characters.
-  dialogueFallbacks: (process.env.MODEL_DIALOGUE_FALLBACK ?? "gemini-3-flash,gpt-5.4-mini").split(",").map((m) => m.trim()).filter(Boolean),
+  // 2026-11-15: the two named here before (gemini-3-flash, gpt-5.4-mini) had left the gateway, so the characters had no
+  // backup at all. These two answer now and pass scripts/check-talks.mjs --model <name>.
+  dialogueFallbacks: (process.env.MODEL_DIALOGUE_FALLBACK ?? "gpt-4.1,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean),
+  // The second, narrow reading of her line: does it end the scene, and which way (lib/story/ending.ts). Small, quick
+  // models from three providers, none of them the main writer's first choice, so a writer that hangs does not take the
+  // reading down with it. Measured 2026-11-15 on 32 labelled lines (scripts/check-judge.mjs): gpt-4.1-mini 30 right,
+  // 1.7 s; Claude Haiku 5.5 28 right, 1.6 s; glm-5.3-flash 30 right, 2.3 s; none ever read the opposite.
+  judge: process.env.MODEL_JUDGE ?? "gpt-4.1-mini",
+  judgeFallbacks: (process.env.MODEL_JUDGE_FALLBACK ?? "claude-haiku-5-5,glm-5.3-flash").split(",").map((m) => m.trim()).filter(Boolean),
   // The written beats of a stretch she steers herself (api/imagine): about 120 words in several voices. Measured
   // 2026-11-11 on the same beats: gpt-5.4 keeps the form (4 paragraphs, 120 words) with words on screen in 6 to 7 s;
   // Claude Haiku 5.5 writes the sharpest lines but took 10 to 17 s and timed out under load; Gemini 3 Flash is quick
   // (3 s) but writes half the length. So gpt-5.4 leads, Haiku backs it up, and a beat that comes back too short is refused.
   imagine: process.env.MODEL_IMAGINE ?? "gpt-5.4",
-  imagineFallbacks: (process.env.MODEL_IMAGINE_FALLBACK ?? "claude-haiku-5-5,gpt-5.4-mini").split(",").map((m) => m.trim()).filter(Boolean),
+  // 2026-11-15: gpt-5.4 was out of supply at the gateway and gpt-5.4-mini had left it; gpt-4.1 keeps the form (4
+  // paragraphs, 127 words, in 7 s) and comes first of the backups.
+  imagineFallbacks: (process.env.MODEL_IMAGINE_FALLBACK ?? "gpt-4.1,claude-haiku-5-5").split(",").map((m) => m.trim()).filter(Boolean),
   tts: process.env.MODEL_TTS ?? "gpt-audio-1.5",
   // Same voices (marin, verse, ...), used when the main voice model's channel is down.
   ttsFallbacks: (process.env.MODEL_TTS_FALLBACK ?? "gpt-audio").split(",").map((m) => m.trim()).filter(Boolean),

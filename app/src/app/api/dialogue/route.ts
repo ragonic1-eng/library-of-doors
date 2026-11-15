@@ -5,6 +5,7 @@ import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, 
 import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voice";
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
+import { judgeAnswer, judgeMessages, judgeSchema, repeats, settle } from "@/lib/story/ending";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
 interface Turn {
@@ -21,6 +22,7 @@ interface Body {
   intent?: string; // set when she tapped a suggested line: that exit is her decision
   prefetch: boolean; // a reply written ahead for one of the three offers while she reads: words only, no voice
   stream: boolean; // her phone can play a voice as it is made (it then comes in pieces, right behind the words)
+  model?: string; // on the owner's computer only: the writer to use, so each one can be checked by name (check-talks)
   profile: Profile;
 }
 
@@ -140,6 +142,7 @@ export async function POST(req: Request) {
     intent: cleanString(raw.intent, 40),
     prefetch: raw.prefetch === true && raw.mode !== "inner",
     stream: raw.stream === true,
+    model: process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined,
     profile: cleanProfile(raw.profile),
   };
   const book = getBook(body.bookId);
@@ -158,6 +161,9 @@ export async function POST(req: Request) {
   const maxTurns = scene.conversation?.maxTurns ?? 0;
   const intent = body.intent && Object.hasOwn(exits, body.intent) ? body.intent : undefined;
   const mustDecide = !intent && maxTurns > 0 && turnsSoFar + 1 >= maxTurns;
+  // An ending the scene's own author tied to her words (a trigger): no reading needed.
+  const lastCharacterLine = [...body.history].reverse().find((t) => t.role === "character")?.text ?? "";
+  const triggered = intent ? undefined : (scene.conversation?.triggers ?? []).find((t) => Object.hasOwn(exits, t.exit) && new RegExp(t.player, "i").test(body.playerLine ?? "") && (!t.afterCharacter || new RegExp(t.afterCharacter, "i").test(lastCharacterLine)))?.exit;
 
   const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns });
 
@@ -174,6 +180,16 @@ export async function POST(req: Request) {
     console.log(`dialogue: saved reply ${key}`);
     return NextResponse.json(saved);
   }
+
+  // The second, narrow reading of her line (lib/story/ending.ts), made while the character's reply is being written,
+  // so it costs her no time. A reply written ahead for an offer is read only if its writer ended the scene.
+  // An ending its author tied to a moment (a trigger that needs the character's last line to say a certain thing) is
+  // only offered to the reading at that moment: "I am a spider" is not read as winning the Oldest Game in round two.
+  const tied = (id: string) => { const ts = (scene.conversation?.triggers ?? []).filter((t) => t.exit === id && t.afterCharacter); return ts.length > 0 && !ts.some((t) => new RegExp(t.afterCharacter!, "i").test(lastCharacterLine)); };
+  const readable = Object.fromEntries(Object.entries(exits).filter(([id]) => !tied(id)));
+  const readHer = () => readEnding(body.profile.name, scene, readable, lastCharacterLine, body.playerLine ?? "");
+  const canRead = body.mode === "talk" && !intent && !triggered && !!body.playerLine?.trim() && Object.keys(exits).length > 0;
+  const reading = canRead && !body.prefetch ? readHer() : null;
 
   const messages = [
     { role: "system", content: system },
@@ -214,9 +230,9 @@ export async function POST(req: Request) {
         return { speaker: p.speaker, audio: audio ? audio.toString("base64") : null };
       }));
     };
-    const call = (model: string, onText: (soFar: string) => void) => gatewayStream("/chat/completions", {
+    const call = (model: string, onText: (soFar: string) => void, note?: string) => gatewayStream("/chat/completions", {
       model,
-      messages,
+      messages: note ? [...messages, { role: "user", content: note }] : messages,
       ...temperatureFor(model, 0.9),
       max_tokens: 1200,
       response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: book.replyRules === 2 ? replySchema2 : replySchema } },
@@ -226,7 +242,7 @@ export async function POST(req: Request) {
     // whichever begins first answers (owner, 2026-11-09: replies stay quick when a gateway channel hangs). The one
     // left behind finishes in the background only to report its health; it is never shown.
     // A pre-written reply gets one try on the model a live reply would use now; if it fails, the tap simply asks live.
-    const order = modelOrder(models.dialogue, models.dialogueFallbacks);
+    const order = body.model ? [body.model] : modelOrder(models.dialogue, models.dialogueFallbacks);
     const list = body.prefetch ? order.slice(0, 1) : order;
     const running: Promise<unknown>[] = [];
     const content = await new Promise<string>((resolve, reject) => {
@@ -253,7 +269,19 @@ export async function POST(req: Request) {
     });
     after(() => Promise.allSettled(running));
     marks.push(`reply@${Date.now() - T0}`);
-    const parsed: DialogueReply = safeParse(content);
+    let parsed: DialogueReply = safeParse(content);
+    // An old answer given again in a later scene, nearly word for word, is not shown: the line is written once more
+    // from where they stand now (lib/story/ending.ts, repeats). If that fails or repeats again, the first stands.
+    const before = body.mode === "talk" ? ownMemories(body, charKey, scene).map((r) => (r.then ?? "").replace(/^[^:]{0,60} answered: /, "")) : [];
+    if (before.length && repeats(parsed.dialogue, before) && Date.now() - T0 < 20_000) {
+      console.log(`dialogue: ${scene.id} repeated an answer from an earlier scene; written again`);
+      try {
+        const again = safeParse(await call(order[0], () => {}, "(A note from the director, not spoken by her: your draft repeated, almost word for word, what you said to her before, in another place and at another moment. That moment is over. Answer her line again in new words, from where you both stand NOW in this scene.)"));
+        if (again.dialogue && again.dialogue !== "…" && !repeats(again.dialogue, before)) { parsed = again; marks.push(`again@${Date.now() - T0}`); }
+      } catch (e) {
+        console.error("dialogue: the second writing failed:", (e as Error).message.slice(0, 120));
+      }
+    }
     // Stage directions in *asterisks* are not spoken: they move to the narration line.
     const actions = [...parsed.dialogue.matchAll(/\*([^*]+)\*/g)].map((a) => a[1].trim()).filter(Boolean);
     parsed.dialogue = spokenOnly(parsed.dialogue);
@@ -266,15 +294,17 @@ export async function POST(req: Request) {
     // Never trust the model's ids: keep only exits and consequences that exist and are allowed right now.
     if (parsed.decision && !Object.hasOwn(exits, parsed.decision)) parsed.decision = null;
     if (intent) parsed.decision = intent;
-    else {
-      const lastCharacterLine = [...body.history].reverse().find((t) => t.role === "character")?.text ?? "";
-      for (const t of scene.conversation?.triggers ?? []) {
-        if (!Object.hasOwn(exits, t.exit)) continue;
-        if (!new RegExp(t.player, "i").test(body.playerLine ?? "")) continue;
-        if (t.afterCharacter && !new RegExp(t.afterCharacter, "i").test(lastCharacterLine)) continue;
-        parsed.decision = t.exit;
-        break;
-      }
+    else if (triggered) parsed.decision = triggered;
+    else if (canRead && (parsed.decision || mustDecide || reading)) {
+      // Her words end a scene only when the narrow reading of them agrees; otherwise she is asked, never guessed for.
+      // The reading has had the whole of the reply's writing time; it gets a little longer, then the writer's word stands.
+      const read = await Promise.race([reading ?? readHer(), new Promise<null>((r) => setTimeout(() => r(null), reading ? 2_500 : 9_000))]);
+      const end = settle(parsed.decision, read, mustDecide);
+      if (end.decision !== parsed.decision || end.ask) console.log(`dialogue: ${scene.id} writer heard ${parsed.decision ?? "no ending"}, the reading heard ${read ?? "nothing (no answer)"}: ${end.decision ?? (end.ask ? "she is asked" : "the talk goes on")}`);
+      // Asked, she still gets her three offers under the choices' row once she has typed something else.
+      if (end.ask && parsed.decision) parsed.offers = [];
+      parsed.decision = end.decision;
+      if (end.ask) parsed.ask = true;
     }
     parsed.consequences = [...new Set(parsed.consequences)].filter((t) => Object.hasOwn(consequences, t)).slice(0, 2);
     parsed.trust_delta = clampInt(parsed.trust_delta, -2, 2);
@@ -364,7 +394,7 @@ function buildSystem(args: {
   const ending = intent
     ? `She has made her decision: ${exits[intent]} React to it in character as the closing moment of the scene, and set "decision" to "${intent}".`
     : mustDecide
-      ? "This is the final exchange. End the scene in character, and you MUST set decision to the exit closest to what she has said and done so far."
+      ? "This is the final exchange. If her latest input plainly does what one exit describes, set decision to that exit id and make your reaction the closing moment of the scene. If it does not, set decision to null and end your line by putting the decision squarely to her, in character: she will then choose for herself. Never choose an exit for her that her own words did not choose."
       : `Asking a question, or talking about something, never ends the scene by itself. When her latest input does what one exit describes (in her own words, not necessarily the same ones), set "decision" to that exit id NOW, even if your character hesitates or refuses: the outcome is hers to decide, and your reaction (hesitation included) is the closing moment of the scene. Only when she does something that matches no exit, react to it fully and keep the scene alive with decision null.`;
   const p = body.profile;
   const bookFlags = Object.entries(p.flags[body.bookId] ?? {}).filter(([, v]) => v).map(([k]) => k);
@@ -372,9 +402,8 @@ function buildSystem(args: {
   const memory = p.memory.slice(-12).map((m) => `- ${m}`).join("\n") || "- (nothing yet)";
   // A memory of their own (every book since 2026-11-14): what she said and did where this person was, before this
   // talk; the same person at another age is the same memory (Alex at eight and at seventy).
-  const mine = new Set([charKey, ...(scene.conversation?.watchers ?? [])].map((k) => personOf(body.bookId, k)));
   const kept = recallOf(p, body.bookId);
-  const own = kept.filter((r) => r.id !== scene.id && r.by.some((who) => mine.has(personOf(body.bookId, who)))).slice(-12).map(recallLine).join("\n");
+  const own = ownMemories(body, charKey, scene).map(recallLine).join("\n");
   const rel = relationOf(p, charKey);
   const known = (p.echoes ?? []).filter((e) => e.knownBy.includes(charKey)).map((e) => `- ${e.text}`).join("\n");
   const menu = Object.entries(consequences).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n");
@@ -409,13 +438,45 @@ function buildSystem(args: {
     `RELATIONSHIP. Set trust_delta and fear_delta (integers -2 to 2) for how her latest input changes YOUR trust in her and fear of her. Usually 0 or 1; 2 only for something remarkable.`,
     `OFFERS. In "offers", write exactly three things ${p.name} might say or do next, each in HER voice (first person, ${herVoice}; at most 12 words), each a different stance: one tender or honest; one proud, cold or dangerous; one cunning or curious, or an action she does (an action goes in *asterisks*, e.g. "*I press my palm to the glass.*"). Each must follow from the line you have just spoken and open something new in the scene. Never repeat or paraphrase these: ${[...Object.values(exits), ...(scene.conversation?.suggestions ?? [])].map((s) => `"${s}"`).join(", ") || "(none)"}. When you set a decision, offers is [].`,
     two || kept.length
-      ? `YOUR OWN MEMORY OF HER. You were there for each of these, in order; they happened exactly so, in the place named; you know nothing of what she did where you were not. When what she says now touches one of them, say so in passing, as someone who remembers her would. If she asks whether you remember something on this list, you DO: answer with the thing itself, in your own voice. Never deny or contradict any of them:\n${own || "- (you have not met her before this)"}${card.look ? `\nYOUR LOOK (it never changes; any narration of you keeps to it): ${card.look}` : ""}${two ? "" : `\nAURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.`}`
+      ? `YOUR OWN MEMORY OF HER. You were there for each of these, in order; they happened exactly so, in the place named; you know nothing of what she did where you were not. They are EARLIER moments, in other places, and things have moved on since: what you answered then was true THEN. NOW is the scene described above, and you answer from where you both stand now. If she says again something she said before, never give your old answer again as if nothing had happened since: you may remark that she has asked it before, then answer as things are now. When what she says now touches one of them, say so in passing, as someone who remembers her would. If she asks whether you remember something on this list, you DO: answer with the thing itself, in your own voice. Never deny or contradict any of them:\n${own || "- (you have not met her before this)"}${card.look ? `\nYOUR LOOK (it never changes; any narration of you keeps to it): ${card.look}` : ""}${two ? "" : `\nAURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.`}`
       : `AURIE SO FAR: mercy ${p.traits.mercy}, flags ${bookFlags.join(", ") || "none"}.\nMEMORY OF HER WORDS AND DEEDS:\n${memory}`,
     `STEERING (invisible; never mention options, ideas, buttons, menus or the game): ${steering}`,
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,
     `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), ${two ? "mask (private: what YOU feel, then what you let her see), " : ""}mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 or 2 sentences, at most 28 words, spoken aloud; like a line in a film, never a speech; she reads it on a phone held sideways, so say less and let it land; only spoken words, no *actions*), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, ${herVoice}; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or []).`,
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
   ].join("\n\n");
+}
+
+/** What this person remembers of her from earlier scenes (the same person at another age is the same memory:
+ *  mine.has(personOf(body.bookId, who))), the last twelve. */
+function ownMemories(body: Body, charKey: string, scene: Scene) {
+  const mine = new Set([charKey, ...(scene.conversation?.watchers ?? [])].map((k) => personOf(body.bookId, k)));
+  return recallOf(body.profile, body.bookId).filter((r) => r.id !== scene.id && r.by.some((who) => mine.has(personOf(body.bookId, who)))).slice(-12);
+}
+
+/** The second, narrow reading of her line: the ending it plainly does, "none", or null when no model answered in time.
+ *  Its failures are never reported to the bench: a slow reading must not take a writer out of the talk. */
+async function readEnding(name: string, scene: Scene, exits: Record<string, string>, said: string, line: string): Promise<string | null> {
+  const ids = Object.keys(exits), T0 = Date.now();
+  const examples = Object.fromEntries((scene.choices ?? []).map((c) => [c.id, c.text]));
+  for (const model of modelOrder(models.judge, models.judgeFallbacks)) {
+    const left = 9_000 - (Date.now() - T0);
+    if (left < 1_500) break;
+    try {
+      const data = await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", {
+        model,
+        messages: judgeMessages({ name, exits, examples, said, line }),
+        ...temperatureFor(model, 0),
+        max_tokens: 400,
+        response_format: { type: "json_schema", json_schema: { name: "ending", strict: true, schema: judgeSchema(ids) } },
+      }, Math.min(left, 4_500));
+      const read = judgeAnswer(data.choices?.[0]?.message?.content ?? "", ids);
+      if (read) return read;
+    } catch (e) {
+      console.error(`dialogue: reading by ${model} failed:`, (e as Error).message.slice(0, 120));
+    }
+  }
+  return null;
 }
 
 /** Only the words a character says aloud: no *stage directions*. */
@@ -465,7 +526,8 @@ function mockReply(body: Body, name: string, exits: Record<string, string>, cons
     dialogue: line ? `${name} (offline voice): "${line}"... You say that as if it changes anything.` : `${name} waits, watching you.`,
     narration: line.startsWith("*") ? "The candle flames lean away from the glass." : null,
     mood: "wary",
-    decision: intent ?? (mustDecide ? ids[0] ?? null : null),
+    decision: intent ?? null,
+    ...(mustDecide && !intent && ids.length ? { ask: true } : {}),
     consequences: hit ? [hit] : [],
     fear_delta: hit ? 1 : 0,
     memory_note: line ? `Said to ${name}: "${line.slice(0, 80)}"` : null,

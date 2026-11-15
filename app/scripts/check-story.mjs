@@ -248,6 +248,8 @@ if (["sandman", "coraline"].includes(book.id) && existsSync(join(APP, "public", 
       for (const t of cv.triggers ?? []) {
         if (!(t.exit in (cv.exits ?? {}))) err(`${at}: trigger points at unknown exit ${t.exit}`);
         try { new RegExp(t.player, "i"); if (t.afterCharacter) new RegExp(t.afterCharacter, "i"); } catch { err(`${at}: trigger has an invalid pattern`); }
+        // "\b" typed once in the book file is a backspace, not a word edge: "I am hope" never won the Oldest Game (2026-11-15).
+        if (/[\x00-\x1f]/.test(t.player + (t.afterCharacter ?? ""))) err(`${at}: trigger pattern holds a control character (write a word edge as \\\\b in the book file)`);
       }
       // Everything offered under Ideas must be distinct, so no line ever appears twice.
       const offered = [...(cv.suggestions ?? []), ...(sc.choices ?? []).map((c) => c.text)];

@@ -1,73 +1,78 @@
-// Server-only: a spending cap on the parts of the game that are made while she plays (written beats, live pictures),
-// read from the gateway's own meter so nothing is counted twice. The owner (2026-11-12): "can we set a reasonable cap?"
+// Server-only: a spending cap on the parts of the game that are made while she plays (written beats, live pictures).
+// The owner (2026-11-12): "can we set a reasonable cap?"
 //
-// The gateway reports the key's lifetime spend in hundredths of a yuan (/v1/dashboard/billing/usage). The meter's
-// reading at the start of today and of this month is kept in one small file in the Blob store; what has been spent
-// since is the difference. When a day's or a month's spending reaches its cap, the extras stop and the authored story
-// carries on (conversations are never stopped: they are the game, not an extra). Caps in yuan, from Vercel's settings:
+// It counts only what the game itself makes. Until 2026-11-15 it read the gateway's meter for the whole key, so a day
+// of production rendering on the same key (36 yuan of clips on 14 November) used up the day's cap and switched her
+// free play off (audit/playthrough-2026-11-15.md, A1). Now every beat and picture the game makes adds its measured
+// price to a small ledger in the Blob store, and nothing else does.
+// When a day's or a month's count reaches its cap, the extras stop and the authored story carries on (conversations
+// are never stopped: they are the game, not an extra). Caps in yuan, from Vercel's settings:
 //   LIVE_CAP_DAY_CNY (default 20)   LIVE_CAP_MONTH_CNY (default 250)
-// The ledger is written at most once a minute per server, so a burst of play never races on it.
 import { put } from "@vercel/blob";
 
-const BASE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, "");
-const KEY = process.env.INFISTAR_API_KEY ?? "";
 const TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
 const ORIGIN = process.env.NEXT_PUBLIC_CLIP_BASE?.replace(/\/clips\/?$/, "");
 const CAP_DAY = Number(process.env.LIVE_CAP_DAY_CNY ?? 20), CAP_MONTH = Number(process.env.LIVE_CAP_MONTH_CNY ?? 250);
-const PATH = "budget/ledger.json";
+const PATH = "budget/own.json";
 const RECHECK_MS = 60_000;
 
-interface Ledger { day: string; dayStart: number; month: string; monthStart: number }
+// What one of each is counted as, in yuan, with room to spare. A beat: two calls to the story writer, measured
+// 2026-11-15 on the gateway's meter at 0.02 with gpt-4.1 writing; counted at four times that, since the first-choice
+// writer costs more. A picture: 0.009 plus 0.003 for its gate (api/picture, measured 2026-11-12).
+export const PRICE = { beat: 0.08, picture: 0.02 } as const;
+
+export interface Ledger { day: string; daySpent: number; month: string; monthSpent: number }
 export interface Spend { day: number; month: number; capDay: number; capMonth: number; over: boolean; reason?: string }
 
-let memo: { at: number; spend: Spend } | null = null;
-
-/** The key's lifetime spend in yuan, from the gateway's meter; null when it cannot be read. */
-export async function meter(): Promise<number | null> {
-  try {
-    const r = await fetch(`${BASE}/dashboard/billing/usage`, { headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(6000), cache: "no-store" });
-    const j = (await r.json()) as { total_usage?: number };
-    return typeof j.total_usage === "number" ? j.total_usage / 100 : null;
-  } catch {
-    return null;
-  }
+/** The ledger as of `today` (YYYY-MM-DD, UTC): a new day or month starts its count again. */
+export function rolled(l: Partial<Ledger> | null, today: string): Ledger {
+  const month = today.slice(0, 7);
+  return { day: today, daySpent: l?.day === today ? Number(l.daySpent) || 0 : 0, month, monthSpent: l?.month === month ? Number(l.monthSpent) || 0 : 0 };
 }
 
-async function readLedger(): Promise<Ledger | null> {
-  if (!ORIGIN) return null;
+/** The ledger after the game has spent `yuan` more. */
+export function added(l: Partial<Ledger> | null, today: string, yuan: number): Ledger {
+  const r = rolled(l, today);
+  return { ...r, daySpent: r.daySpent + yuan, monthSpent: r.monthSpent + yuan };
+}
+
+/** A ledger against the caps. */
+export function against(l: Ledger, capDay = CAP_DAY, capMonth = CAP_MONTH): Spend {
+  const s: Spend = { day: l.daySpent, month: l.monthSpent, capDay, capMonth, over: false };
+  if (s.day >= capDay) { s.over = true; s.reason = `today's cap of ¥${capDay} is reached`; }
+  else if (s.month >= capMonth) { s.over = true; s.reason = `this month's cap of ¥${capMonth} is reached`; }
+  return s;
+}
+
+let memo: { at: number; ledger: Ledger } | null = null;
+const today = () => new Date().toISOString().slice(0, 10);
+
+async function readLedger(): Promise<Partial<Ledger> | null> {
   try {
     const r = await fetch(`${ORIGIN}/${PATH}`, { cache: "no-store", signal: AbortSignal.timeout(2500) });
-    return r.ok ? ((await r.json()) as Ledger) : null;
+    return r.ok ? ((await r.json()) as Partial<Ledger>) : null;
   } catch {
     return null;
   }
 }
 
-async function writeLedger(l: Ledger) {
-  if (!TOKEN) return;
+/** What the game has spent today and this month, against the caps. Without a Blob store (local play) there is no
+ *  ledger and nothing is capped. */
+export async function spend(): Promise<Spend> {
+  if (!ORIGIN) return against(rolled(null, today()));
+  if (!memo || Date.now() - memo.at > RECHECK_MS || memo.ledger.day !== today()) memo = { at: Date.now(), ledger: rolled(await readLedger(), today()) };
+  return against(memo.ledger);
+}
+
+/** Count one thing the game has just made. Read fresh, added to and saved, so several servers keep one count (two
+ *  writing in the same instant may lose one item: the cap is a guard against a runaway, not an invoice). */
+export async function charge(what: keyof typeof PRICE): Promise<void> {
+  if (!ORIGIN || !TOKEN) return;
+  const ledger = added(await readLedger() ?? memo?.ledger ?? null, today(), PRICE[what]);
+  memo = { at: Date.now(), ledger };
   try {
-    await put(PATH, JSON.stringify(l), { access: "public", token: TOKEN, addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 0 });
+    await put(PATH, JSON.stringify(ledger), { access: "public", token: TOKEN, addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 0 });
   } catch (e) {
     console.error("budget: ledger not saved:", (e as Error).message.slice(0, 120));
   }
-}
-
-/** What has been spent today and this month, against the caps. Without a Blob store (local play) there is no ledger
- *  and nothing is capped; without a meter reading the extras are allowed, since a dead meter must not stop the game. */
-export async function spend(): Promise<Spend> {
-  if (memo && Date.now() - memo.at < RECHECK_MS) return memo.spend;
-  const open: Spend = { day: 0, month: 0, capDay: CAP_DAY, capMonth: CAP_MONTH, over: false };
-  const now = await meter();
-  if (now === null || !ORIGIN) return open;
-  const today = new Date().toISOString().slice(0, 10), thisMonth = today.slice(0, 7);
-  let l = await readLedger();
-  if (!l || l.day !== today || l.month !== thisMonth) {
-    l = { day: today, dayStart: l?.day === today ? l.dayStart : now, month: thisMonth, monthStart: l?.month === thisMonth ? l.monthStart : now };
-    await writeLedger(l);
-  }
-  const s: Spend = { day: Math.max(0, now - l.dayStart), month: Math.max(0, now - l.monthStart), capDay: CAP_DAY, capMonth: CAP_MONTH, over: false };
-  if (s.day >= CAP_DAY) { s.over = true; s.reason = `today's cap of ¥${CAP_DAY} is reached`; }
-  else if (s.month >= CAP_MONTH) { s.over = true; s.reason = `this month's cap of ¥${CAP_MONTH} is reached`; }
-  memo = { at: Date.now(), spend: s };
-  return s;
 }

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayNative, mockMode } from "@/lib/server/gateway";
-import { spend } from "@/lib/server/budget";
+import { after } from "next/server";
+import { charge, spend } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from the words of one written
@@ -113,6 +114,7 @@ export async function POST(req: Request) {
       if (!d?.data) throw new Error("no image returned");
       const mime = (d as { mimeType?: string; mime_type?: string }).mimeType ?? (d as { mime_type?: string }).mime_type ?? "image/png";
       const made = Date.now() - T0;
+      after(() => charge("picture")); // counted against the cap whether or not the gate lets it through
       const failed = await gate(room, d.data, mime);
       if (failed?.length) { console.log(`picture: ${model} refused by the gate (${failed.join(", ")}) at ${Date.now() - T0} ms`); continue; }
       console.log(`picture: ${model} in ${made} ms${room ? ", in the scene's room" : ", no room picture"}, ${attached.length} sheet(s), ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);
