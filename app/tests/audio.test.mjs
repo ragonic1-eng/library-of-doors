@@ -46,16 +46,19 @@ function narrator(t) {
   const stoppers = { current: new Set() }, playing = { current: new Set() };
   let shown = 0, ducks = 0;
   const snippet = player.slice(player.indexOf('  const playLine ='), player.indexOf('  /** Fetch a character'));
-  const make = new Function('Audio','lineUrl','lineCache','stoppers','playing','duck','unduck','pausedRef','watchPlayback','readingMs',
+  // Everything the narrator code reaches for in the player, handed in: the recorded line is ready at once.
+  const make = new Function('book','makeLine','remoteAudio','lineUrl','lineCache','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','readingMs','mixer','attach','setLevel','softNote','URL',
     stripTypeScriptTypes(snippet) + '\nreturn playLine;');
-  const playLine = make(function () { return audio; }, ()=>'test.mp3', {current:new Map()}, stoppers, playing,
-    ()=>ducks++, ()=>ducks--, pausedRef, watchPlayback, ()=>2200);
+  const playLine = make({ id: 'sandman' }, () => ({ a: audio, ready: Promise.resolve() }), () => audio, ()=>'test.mp3', {current:new Map()}, stoppers, playing,
+    ()=>ducks++, ()=>ducks--, pausedRef, {current:1}, watchPlayback, ()=>2200, {current:null}, ()=>{}, ()=>{}, ()=>{}, {revokeObjectURL(){}});
   const ended = playLine('Slow dramatic speech.', ()=>shown++);
   return {tick,audio,pausedRef,stoppers,playing,ended,shown:()=>shown,ducks:()=>ducks};
 }
+// The line starts playing one step after it is asked for (its file is fetched first): let that step pass.
+const begun = async () => { for (let i = 0; i < 5; i++) await Promise.resolve(); };
 
 test('real narrator code lets a slow 120-second recording finish, regardless of word count', async t => {
-  const h=narrator(t);
+  const h=narrator(t); await begun();
   h.audio.onplaying();
   for (let i=0;i<240;i++) { h.audio.currentTime+=.5; h.tick(500); }
   assert.equal(h.audio.pauseCount,0);
@@ -67,7 +70,7 @@ test('real narrator code lets a slow 120-second recording finish, regardless of 
 });
 
 test('pause does not expire narration; resume can finish normally', async t => {
-  const h=narrator(t);
+  const h=narrator(t); await begun();
   h.pausedRef.current=true; h.tick(120000);
   assert.equal(h.audio.pauseCount,0);
   h.pausedRef.current=false; h.audio.currentTime=1; h.tick(500);
@@ -76,7 +79,7 @@ test('pause does not expire narration; resume can finish normally', async t => {
 });
 
 test('a stalled file falls back to reading time and cleans up once', async t => {
-  const h=narrator(t);
+  const h=narrator(t); await begun();
   h.tick(34000); await h.ended;
   assert.equal(h.shown(),1);
   assert.equal(h.ducks(),0);
@@ -86,7 +89,7 @@ test('a stalled file falls back to reading time and cleans up once', async t => 
 });
 
 test('Skip cancels narration timers and restores music exactly once', async t => {
-  const h=narrator(t);
+  const h=narrator(t); await begun();
   [...h.stoppers.current][0](); await h.ended;
   h.tick(120000);
   assert.equal(h.ducks(),0);
@@ -114,8 +117,9 @@ function character(t, text = 'A long and slow character reply.') {
   let ducks=0, revoked=0;
   const stoppers={current:new Set()},playing={current:new Set()},pausedRef={current:false};
   const snippet=player.slice(player.indexOf('  const playVoice ='),player.indexOf('  /** A whole reply'));
-  const make=new Function('useCallback','Audio','URL','setTalking','stoppers','playing','duck','unduck','pausedRef','watchPlayback','speechChunks','waitUnpaused','mixer','levelVoice',stripTypeScriptTypes(snippet)+'\nreturn playVoice;');
-  const playVoice=make(f=>f,function(){return a;},{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>revoked++},()=>{},stoppers,playing,()=>ducks++,()=>ducks--,pausedRef,watchPlayback,speechChunks,async()=>{},{current:null},async()=>false);
+  // A voice here is a whole take (a file), not one played as it arrives: PcmFeed is a class nothing here is made from.
+  const make=new Function('useCallback','Audio','URL','setTalking','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','speechChunks','waitUnpaused','mixer','levelVoice','PcmFeed','playFeed','voiceMissed','phoneVoiceRef','softNote','sleep',stripTypeScriptTypes(snippet)+'\nreturn playVoice;');
+  const playVoice=make(f=>f,function(){return a;},{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>revoked++},()=>{},stoppers,playing,()=>ducks++,()=>ducks--,pausedRef,{current:1},watchPlayback,speechChunks,async()=>{},{current:null},async()=>false,class PcmFeed{},()=>{throw new Error('not a streamed voice')},{current:false},{current:false},()=>{},async()=>{});
   const voice=playVoice(Promise.resolve(new Blob(['audio'])),text);
   return {a,tick,stoppers,playing,voice,ducks:()=>ducks,revoked:()=>revoked};
 }
@@ -181,11 +185,11 @@ test('a beat sound effect plays once, can be switched off, and fades out when th
   const made = [], faded = [];
   class FakeAudio { constructor(src) { this.src = src; this.paused = false; made.push(this); } play() { return Promise.resolve(); } pause() { this.paused = true; } }
   const snippet = player.slice(player.indexOf('  const playSfx ='), player.indexOf('  const assetUrl ='));
-  const make = new Function('Audio','media','book','SFX_VOLUME','sfxOnRef','sfxPlaying','fadeTo',
+  const make = new Function('remoteAudio','media','book','SFX_VOLUME','sfxOnRef','sfxPlaying','fadeTo','mixer','attach','setLevel',
     stripTypeScriptTypes(snippet) + '\nreturn { playSfx, fadeOutSfx };');
   const sfxOnRef = { current: true }, sfxPlaying = { current: new Set() };
-  const { playSfx, fadeOutSfx } = make(FakeAudio, (p) => `/clips/${p}`, { id: 'sandman' }, 0.7, sfxOnRef, sfxPlaying,
-    (a, v) => { faded.push([a, v]); return Promise.resolve(); });
+  const { playSfx, fadeOutSfx } = make((src) => new FakeAudio(src), (p) => `/clips/${p}`, { id: 'sandman' }, 0.7, sfxOnRef, sfxPlaying,
+    (a, v) => { faded.push([a, v]); return Promise.resolve(); }, { current: null }, () => {}, (a, v) => { a.volume = v; });
   playSfx('glass-break');
   assert.equal(made.length, 1);
   assert.equal(made[0].src, '/clips/sandman/audio/sfx/glass-break.mp3');
@@ -205,7 +209,8 @@ test('a beat sound effect plays once, can be switched off, and fades out when th
 test('every scene has an ambience bed, Hell burns, Nada\'s cell is ice, and the player loops it under the music', () => {
   const book = JSON.parse(readFileSync(new URL('../src/content/books/sandman/book.json', import.meta.url), 'utf8'));
   for (const [id, s] of Object.entries(book.scenes)) assert.ok(s.ambience || s.beats.some((b) => b.ambience), `${id} has no ambience`);
-  for (const id of ['2.5', '2.6', '2.7', '2.8', '4.1']) assert.equal(book.scenes[id].ambience, 'hell', id);
+  for (const id of ['2.5', '2.6', '2.7', '2.8']) assert.equal(book.scenes[id].ambience, 'hell', id);
+  assert.equal(book.scenes['4.1'].ambience, 'hell-empty', 'Hell after Lucifer emptied it has its own, quieter bed');
   assert.equal(book.scenes['2.5'].beats.find((b) => b.text?.startsWith('In a cell of black ice')).ambience, 'ice');
   assert.ok(player.includes('audio/ambience/') && /a\.loop = true;[\s\S]*ambTarget/.test(player), 'player loops the bed');
   const dir = new URL('../public/clips/sandman/audio/ambience/', import.meta.url);

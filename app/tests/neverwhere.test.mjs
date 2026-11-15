@@ -65,12 +65,21 @@ test('the bridge opens one way for each Sandman ending, and remembers the latest
     const p = { ...newProfile(), visited };
     return S['0.1'].beats.filter((b) => (b.still || (b.clip && b.clip !== 'nw-2.1-beast-dream-v')) && passes(p, b)).map((b) => b.still ?? b.clip);
   };
-  assert.deepEqual(variant([]), ['nw-0.1-library'], 'Sandman not finished');
-  assert.deepEqual(variant(['7.5', 'end-A', 'fin-dream']), ['nw-0.1-wake', 'nw-0.1-daniel'], 'the Wake');
-  assert.deepEqual(variant(['end-B']), ['nw-0.1-ash-v'], "the Sandman's own clip of Aurie alone");
-  assert.deepEqual(variant(['end-C']), ['nw-0.1-flat']);
-  assert.deepEqual(variant(['end-R']), ['nw-0.1-throne']);
-  assert.deepEqual(variant(['end-A', 'fin-dream', 'end-C']), ['nw-0.1-flat'], 'played the Sandman twice: the latest ending counts');
+  // Each way in opens on its own picture and shows no other ending's; every one of them reaches the sleeper and the new door.
+  const own = { 'nw-0.1-wake': 'end-A', 'nw-0.1-daniel': 'end-A', 'nw-0.1-ash-v': 'end-B', 'nw-0.1-flat': 'end-C', 'nw-1.2-office': 'end-C', 'nw-1.3-dinner': 'end-C', 'nw-0.1-throne': 'end-R' };
+  const opens = (visited, first, ending, why) => {
+    const v = variant(visited);
+    assert.equal(v[0], first, why);
+    assert.deepEqual(v.filter((pic) => own[pic] && own[pic] !== ending), [], `${why}: no other ending's pictures`);
+    assert.ok(v.indexOf('nw-0.1-sleeper') >= 0 && v.lastIndexOf('nw-0.1-newdoor') > v.lastIndexOf('nw-0.1-sleeper'), `${why}: the sleeper, then the door`);
+    return v;
+  };
+  opens([], 'nw-0.1-library', null, 'Sandman not finished');
+  assert.ok(opens(['7.5', 'end-A', 'fin-dream'], 'nw-0.1-wake', 'end-A', 'the Wake').includes('nw-0.1-daniel'), 'Daniel comes to find her');
+  opens(['end-B'], 'nw-0.1-ash-v', 'end-B', "the Sandman's own clip of Aurie alone");
+  opens(['end-C'], 'nw-0.1-flat', 'end-C', 'she walked away');
+  opens(['end-R'], 'nw-0.1-throne', 'end-R', 'she kept everything');
+  assert.deepEqual(variant(['end-A', 'fin-dream', 'end-C']), variant(['end-C']), 'played the Sandman twice: the latest ending counts');
 });
 
 test('one book remembers another: Lucifer, Hob, Alex, and Death at every dead end', async () => {
