@@ -1628,3 +1628,26 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
   .lantern-hint, .hot i { animation: none; opacity: 1; }
   .library .film { transition-duration: 0.3s; }
 }
+
+/* ===================== Playthrough section B (2026-11-16): the phone screen ===================== */
+/* Ideas: two columns on a phone held sideways, so four to six are in view at once (one showed at a time in a small
+   scrolling box). An odd last idea takes the whole row. */
+@media (max-height: 520px) and (min-width: 640px) {
+  .talk .options { grid-template-columns: 1fr 1fr; max-height: 48dvh; }
+  .talk .options li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* The three ways to answer are all in view: they share the row, each wrapping inside its own pill (only the first
+   could be seen, the rest slid off the right edge). On a narrow upright phone they stack. */
+.offers { flex-wrap: wrap; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+.offers li { flex: 1 1 13rem; min-width: 0; max-width: 100%; }
+.offers button { width: 100%; height: 100%; white-space: normal; border-radius: 14px; }
+.offers.asked button { width: auto; }
+/* Something she does, not says: italics, no asterisks */
+.offers em, .options em, .transcript em { font-style: italic; color: #d9c8a0; }
+/* Sideways phone: once the answer is on screen her own line steps back (it is in "Lines so far"), so the words cover
+   less of the picture. */
+@media (max-height: 520px) { .transcript .player:has(~ .character) { display: none; } }
+/* A notice during a talk or a choice sits in the picture's top left corner, never behind the box she types in. */
+.toast.up { bottom: auto; top: calc(2.5% + env(safe-area-inset-top)); max-width: min(24rem, 56vw); }
+/* The end-of-part lists: a thin gold scroll line, not the phone's grey bar */
+.endcard .threads, .endcard .echoes { scrollbar-width: thin; scrollbar-color: rgba(201, 162, 74, 0.45) transparent; }

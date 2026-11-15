@@ -545,6 +545,6 @@ function mockReply(body: Body, name: string, exits: Record<string, string>, cons
     consequences: hit ? [hit] : [],
     fear_delta: hit ? 1 : 0,
     memory_note: line ? `Said to ${name}: "${line.slice(0, 80)}"` : null,
-    offers: intent || mustDecide ? [] : ["I am not what you think I am.", "You will regret keeping me here.", "*I lay my palm against the glass.*"],
+    offers: intent || mustDecide ? [] : ["I am not what you think I am, and I never was.", "You will regret keeping me here one hour longer than you must.", "*I lay my palm flat against the glass and wait.*"],
   };
 }

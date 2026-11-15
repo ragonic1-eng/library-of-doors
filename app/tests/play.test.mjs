@@ -113,6 +113,28 @@ test('A5: an old answer is not given again in a later scene', () => {
   assert.match(route, /memoryLines\(ownMemories\(body, charKey, scene\), body\.mode === "talk" \? body\.playerLine : undefined, recallLine, args\.bare\)/);
 });
 
+test('section B: the phone screen (playthrough points 8 to 12 and 16)', () => {
+  const player = src('components/Player.tsx'), css = src('app/globals.css');
+  // 8: ideas in two columns on a phone held sideways
+  assert.match(css, /@media \(max-height: 520px\) and \(min-width: 640px\) \{\s*\.talk \.options \{ grid-template-columns: 1fr 1fr;/);
+  // 9: the three offers wrap into view, and an action shows in italics without its asterisks
+  assert.match(css, /\.offers \{ flex-wrap: wrap; overflow: visible;/);
+  assert.match(player, /<button onClick=\{\(\) => send\(o\)\} disabled=\{busy\}>\{acted\(o\)\}<\/button>/);
+  assert.match(player, /text\.split\(\/\\\*\(\[\^\*\]\+\)\\\*\/\)/);
+  // 10: her own line steps back once the answer is up; a notice is never behind the box she types in
+  assert.match(css, /\.transcript \.player:has\(~ \.character\) \{ display: none; \}/);
+  assert.match(css, /\.toast\.up \{ bottom: auto;/);
+  // 11: no notice about the phone over a scene's lines; a payoff names her choice, not a scene's working title
+  assert.doesNotMatch(player, /softNote\("The whole book is on this phone now/);
+  assert.match(player, /heldNote\.current = "The whole book is on this phone now/);
+  assert.doesNotMatch(player, /Because of what you chose at/);
+  // 16: after a dead end, the scene's lead-in is not played again line by line
+  assert.match(player, /const tail = retried\.current === id \? RETRY_TAIL : 0;/);
+  assert.match(player, /if \(skipAllRef\.current \|\| i < quiet\) \{/);
+  // "Previously" speaks of this book only
+  assert.match(player, /\(s\.recap \?\? s\.title\) === j\.recap; \}\)\.slice\(-3\)/);
+});
+
 test('a reply that cannot be read never reaches her as "…"', () => {
   const route = src('app/api/dialogue/route.ts');
   assert.match(route, /if \(!d \|\| d === "…"\) throw new SyntaxError\("the reply could not be read"\)/, 'it counts as that writer failing, so the next one answers');

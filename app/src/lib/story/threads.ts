@@ -15,11 +15,18 @@ export interface Threads {
   standing: string[]; // how the people she met this part feel about her now, in words
 }
 
-/** Every decision since the last part ended (the journal is in story order), and who changed toward her. */
-export function threadsOf(book: Book, profile: Profile, endId: string, nameOf: (character: string) => string): Threads {
+/**
+ * Every decision since the last part ended, and who changed toward her. Where the part began is read from the scenes
+ * she has been to, in the order she reached them: everything after the last end-of-part card. (It used to be read
+ * from the journal, which never holds those cards, so every card listed every road from the start of the book, and
+ * a dead end, which the journal does hold, cut the list short: playthrough, 2026-11-15.)
+ */
+export function threadsOf(book: Book, profile: Profile, endId: string, nameOf: (character: string) => string, visited: string[]): Threads {
   const journal = (profile.journal ?? []).filter((j) => book.scenes[j.scene] && j.scene !== endId);
-  const lastEnd = journal.map((j) => book.scenes[j.scene].type === "end").lastIndexOf(true);
-  const part = journal.slice(lastEnd + 1);
+  const been = visited.filter((id) => id !== endId); // visitedIn(profile, book.id): in the order she reached them
+  const lastEnd = been.map((id) => book.scenes[id]?.type === "end" && !book.scenes[id].retryFrom).lastIndexOf(true);
+  const since = new Set(been.slice(lastEnd + 1));
+  const part = journal.filter((j) => since.has(j.scene));
   const threads: Thread[] = [];
   const met = new Set<string>();
   for (const j of part) {
@@ -29,14 +36,15 @@ export function threadsOf(book: Book, profile: Profile, endId: string, nameOf: (
     const others = (sc.choices ?? []).map((c) => c.text).filter((t) => t !== j.choice);
     threads.push({ scene: j.scene, title: sc.title, chose: j.choice, others });
   }
-  const standing: string[] = [];
+  // One line a person: Alex at six, at thirty and at seventy is one Alex (the card said "Alex trusts you" four times).
+  const standing = new Map<string, string>();
   for (const who of met) {
     const r = profile.relations?.[who];
-    if (!r) continue;
     const name = nameOf(who);
-    if (r.fear >= 2) standing.push(`${name} fears you.`);
-    else if (r.trust >= 2) standing.push(`${name} trusts you.`);
-    else if (r.trust <= -2) standing.push(`${name} does not trust you.`);
+    if (!r || standing.has(name)) continue;
+    if (r.fear >= 2) standing.set(name, `${name} fears you.`);
+    else if (r.trust >= 2) standing.set(name, `${name} trusts you.`);
+    else if (r.trust <= -2) standing.set(name, `${name} does not trust you.`);
   }
-  return { threads, standing };
+  return { threads, standing: [...standing.values()] };
 }

@@ -91,11 +91,17 @@ const AMB_VOLUME = 0.55; // looping ambience bed (made at about -26 dBFS, so it 
 const AMB_DUCK = 0.25; // ambience while someone speaks
 const LINES_VERSION = "2"; // raise when narration files are re-made under the same names
 const CURTAIN_MS = 700; // dip to black between scenes; the music starts to cross-fade with it
+const RETRY_TAIL = 3; // lines of a scene's lead-in played again after a dead end (owner's rule: back a few scenes, not twelve lines again)
 const RECAP_MS = 7000; // the "Previously" card when she comes back
 const TITLE_HOLD_MS = 2600; // through a door: the book's title over its first frame, at least this long
 const HOLD_SKIP_MS = 900; // holding Skip this long skips the whole narrated stretch
 const LETTER_AFTER_MS = 2 * 86_400_000; // days away before a letter waits for her
 const GESTURE_GRACE_MS = 6000; // a timed hold, tap or swipe she has not touched yet starts its clock after this long
+/** Words written as an action (*I lay my palm against the glass*) are shown in italics, without the asterisks. */
+function acted(text: string) {
+  const parts = text.split(/\*([^*]+)\*/);
+  return parts.length < 3 ? text : parts.map((s, i) => (i % 2 ? <em key={i}>{s}</em> : s));
+}
 const OPTION_GUARD_MS = 400; // taps on freshly shown Ideas are ignored (no accidental double-tap choices)
 const pref = (k: string, d: string) => { try { return localStorage.getItem(`lod.${k}`) ?? d; } catch { return d; } };
 const setPref = (k: string, v: string) => { try { localStorage.setItem(`lod.${k}`, v); } catch { /* private mode */ } };
@@ -888,17 +894,29 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const skipRef = useRef<(() => void) | null>(null);
   const [skippable, setSkippable] = useState(false);
 
-  // Where each flag came from, in words: the scene she chose it in, or who she said it to.
+  // Where each flag came from, in words: what she chose (her own words, not the scene's working title, which read
+  // "at Alex Burgess"), or who she said it to.
+  const brief = (t: string) => { const s = t.replace(/\*/g, "").trim(); return s.length > 72 ? `${s.slice(0, 70).replace(/\s+\S*$/, "")}\u2026` : s; };
   const origins = useMemo(() => {
     const m = new Map<string, string>();
     for (const sc of Object.values(book.scenes)) {
-      for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !m.has(f)) m.set(f, `Because of what you chose at ${sc.title}.`);
+      for (const c of sc.choices ?? []) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !m.has(f)) m.set(f, `Because you chose: \u201c${brief(c.text)}\u201d`);
       for (const c of Object.values(sc.conversation?.consequences ?? {})) for (const [f, v] of Object.entries(c.effects?.flags ?? {})) if (v && !m.has(f)) m.set(f, `Because of what you said to ${sc.conversation!.name ?? nameOf(sc.conversation!.character)}.`);
     }
     return m;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [book]);
   const paidOff = useRef(new Set<string>()); // deeds already pointed out this sitting
+  // A notice that is not about the scene in front of her waits here for a quiet moment (a chapter card, an end card).
+  const heldNote = useRef<string | null>(null);
+  const tellHeld = () => {
+    if (!heldNote.current) return;
+    softNote(heldNote.current, 7000);
+    heldNote.current = null;
+    setPref(`offline.${book.id}`, "1");
+  };
+  // A dead end sent her back to this scene: its lead-in is not played again line by line, only its last few lines.
+  const retried = useRef<string | null>(null);
 
   const passes = (b: Beat, p: Profile | null) => {
     const on = (f: string) => !!p && flagOn(p, book.id, f);
@@ -908,11 +926,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   };
 
   /** Plays beats in order. Resolves true when finished, false when cancelled by a newer timeline. */
-  const runTimeline = async (beats: Beat[], token: number): Promise<boolean> => {
+  const runTimeline = async (beats: Beat[], token: number, tail = 0): Promise<boolean> => {
     // A "mark" beat speaks of the latest lasting thing she did in an imagined stretch; with none, it is not played.
     const mark = profileRef.current?.marks?.[book.id]?.at(-1);
     const list = beats.filter((b) => passes(b, profileRef.current) && (!b.mark || !!mark)).map((b) => (b.mark ? { ...b, text: mark!.later } : b));
     preloadLines(list.filter((b) => b.text).map((b) => b.text!));
+    // `tail`: only the last few beats are played; the ones before pass at once, leaving their picture and sound.
+    const quiet = tail ? Math.max(0, list.length - tail) : 0;
     setSkippable(true);
     try {
       for (let i = 0; i < list.length; i++) {
@@ -921,7 +941,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         const b = list[i];
         const next = list[i + 1];
         // Held Skip: run straight through to the end of this stretch, keeping the last picture.
-        if (skipAllRef.current) {
+        if (skipAllRef.current || i < quiet) {
           show(b);
           if (b.text) logLine("Narrator", b.text);
           continue;
@@ -933,7 +953,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         // lands, not only stored (Detroit's players replay for exactly this; production/immersion-research.md).
         for (const f of b.if ?? []) {
           const o = origins.get(f);
-          if (o && !paidOff.current.has(f)) { paidOff.current.add(f); showRipple(o); break; }
+          // Two deeds from the same choice are one payoff: the same words are not shown twice.
+          if (o && !paidOff.current.has(f) && !paidOff.current.has(o)) { paidOff.current.add(f).add(o); showRipple(o); break; }
+          if (o) paidOff.current.add(f);
         }
         // A tap skips the rest of this beat.
         let skipRes!: () => void;
@@ -1135,7 +1157,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   async function afterFilm(sc: Scene, token: number) {
     if (token !== runRef.current) return;
     if (!sc.choices?.length) logJournal(sc.id);
-    if (sc.type === "end") return setPhase("end");
+    if (sc.type === "end") { tellHeld(); return setPhase("end"); }
     // A stretch she steers herself comes first, once, and only with a connection (offline, the canon beats carry on).
     if (sc.imagine && !imagined.current.has(sc.id)) {
       imagined.current.add(sc.id);
@@ -1228,7 +1250,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       const scs = chapterScenes(coming);
       void saveFiles([...mediaOf(scs), ...soundsOf(scs)], undefined, 2);
     }
-    if (await runTimeline(sc.beats, token)) await afterFilm(sc, token);
+    if (sc.episodeTitle) tellHeld();
+    const tail = retried.current === id ? RETRY_TAIL : 0;
+    retried.current = null;
+    if (await runTimeline(sc.beats, token, tail)) await afterFilm(sc, token);
   }
 
   function goTo(next: string) {
@@ -1550,6 +1575,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   }
   /** A dead end: back to an earlier scene with her state as it was when she first arrived there. */
   function retryFrom(to: string) {
+    retried.current = to;
     restoreCheckpoint(to);
     jump(to);
   }
@@ -1717,7 +1743,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         setLetter(null);
         if (token !== runRef.current) return;
       }
-      const lines = (profileRef.current?.journal ?? []).slice(-3).map((j) => j.recap);
+      const lines = (profileRef.current?.journal ?? []).filter((j) => { const s = book.scenes[j.scene]; return !!s && (s.recap ?? s.title) === j.recap; }).slice(-3).map((j) => j.recap);
       if (id !== book.start && lines.length) {
         setRecap(lines);
         let skipRes!: () => void;
@@ -2038,10 +2064,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           }, (d) => setSavedBook((s) => (s ? { done: s.all - lines.length + d, all: s.all } : s)));
           setSavedBook((s) => (s ? { ...s, done: s.all, missing: lost, mute } : s));
           // Said once on this phone, the first time the whole book is really on it: she knows it is ready for a flight.
-          if (lost + mute === 0 && pref(`offline.${book.id}`, "") !== "1") {
-            setPref(`offline.${book.id}`, "1");
-            softNote("The whole book is on this phone now. It will play without internet.");
-          }
+          // It waits for the next chapter card or end card: it used to land over a scene's first lines (2026-11-15).
+          if (lost + mute === 0 && pref(`offline.${book.id}`, "") !== "1") heldNote.current = "The whole book is on this phone now. It will play without internet.";
         });
       }
     };
@@ -2325,7 +2349,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </div>
       )}
 
-      {note && <div className="toast" role="status" key={note}>{note}</div>}
+      {note && <div className={`toast ${phase === "talk" || phase === "choose" || phase === "imagine" ? "up" : ""}`} role="status" key={note}>{note}</div>}
 
       {(netError || (offline && !bookOnPhone && phase !== "talk")) && (
         <div className="netbar" role="alert">
@@ -2364,7 +2388,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             {history.slice(Math.max(0, history.map((h) => h.role).lastIndexOf("player"))).slice(vp.h < 520 ? -3 : -4).map((t, i) => (
               <p key={i} className={t.role === "narration" ? "aside" : t.role}>
                 {t.role === "character" ? <span className="who">{t.who ?? speakerName}</span> : t.role === "player" ? <span className="who">{profile.name}</span> : null}
-                {t.text}
+                {acted(t.text)}
               </p>
             ))}
             {inner && !busy && (
@@ -2399,7 +2423,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               <ul className="offers asked" aria-label="How the scene ends">
                 {options.map((c) => (
                   <li key={c.id}>
-                    <button onClick={() => send(c.text, c.id)} disabled={busy}>{c.text}</button>
+                    <button onClick={() => send(c.text, c.id)} disabled={busy}>{acted(c.text)}</button>
                   </li>
                 ))}
               </ul>
@@ -2409,7 +2433,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             <ul className="offers" aria-label="Ways to answer">
               {offers.map((o) => (
                 <li key={o}>
-                  <button onClick={() => send(o)} disabled={busy}>{o}</button>
+                  <button onClick={() => send(o)} disabled={busy}>{acted(o)}</button>
                 </li>
               ))}
             </ul>
@@ -2418,7 +2442,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             <ul className="options">
               {ideas.map((o) => (
                 <li key={o.intent ?? o.text}>
-                  <button onClick={() => { if (performance.now() - optionsOpenedAt.current > OPTION_GUARD_MS) send(o.text, o.intent); }} disabled={busy}>{o.text}</button>
+                  <button onClick={() => { if (performance.now() - optionsOpenedAt.current > OPTION_GUARD_MS) send(o.text, o.intent); }} disabled={busy}>{acted(o.text)}</button>
                 </li>
               ))}
             </ul>
@@ -2529,7 +2553,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           <h2>{scene.title}</h2>
           {(() => {
             // The roads she took this part, the ones she did not, and how the people she met now stand toward her.
-            const { threads, standing } = threadsOf(book, profile, scene.id, nameOf);
+            const { threads, standing } = threadsOf(book, profile, scene.id, nameOf, visitedIn(profile, book.id));
             return (
               <div className="endcols">
                 {threads.length > 0 && (
@@ -2550,14 +2574,14 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
                   <p className="meta">What the world remembers about you</p>
                   <ul className="echoes">
                     {(profile.echoes ?? []).length
-                      ? profile.echoes.map((e, i) => <li key={i}>{e.text}</li>)
+                      ? profile.echoes.slice(-4).reverse().map((e) => <li key={e.text}>{e.text}</li>)
                       : <li>You passed through quietly. No one remembers you yet.</li>}
                   </ul>
                 </div>
               </div>
             );
           })()}
-          <p className="meta">{profile.traits.mercy > 0 ? "The Dreaming remembers your mercy." : profile.traits.mercy < 0 ? "The Dreaming remembers how hard you have been." : "The Dreaming is watching what you become."}</p>
+          <p className="meta">{profile.traits.mercy > 0 ? "So far, the Dreaming has counted more mercy in you than hardness." : profile.traits.mercy < 0 ? "So far, the Dreaming has counted more hardness in you than mercy." : "The Dreaming is watching what you become."}</p>
           <div className="endactions">
             {scene.next && book.scenes[scene.next] && <button className="primary" onClick={() => goTo(route(profileRef.current, book.id, scene) ?? scene.next!)}>Continue the story</button>}
             <button onClick={playAgain}>Play again, choose differently</button>
