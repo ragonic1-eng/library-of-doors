@@ -25,9 +25,10 @@ const S = book.scenes;
 const fresh = () => ({ name: "Aurie", traits: { mercy: 0 }, flags: {}, vars: {}, relations: {}, relics: [], visited: [], memory: [], echoes: [], recall: { sandman: [] } });
 
 /** One line said in a talk, after `before` (earlier lines of the same talk, hers and theirs in turn). */
-async function say(scene, line, before = [], profile = fresh()) {
+async function say(scene, line, before = [], profile = fresh(), draft) {
   const history = before.map((text, i) => ({ role: i % 2 ? "character" : "player", text }));
-  const res = await fetch(`${BASE}/api/dialogue`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene, mode: "talk", history, playerLine: line, profile, ...(MODEL ? { model: MODEL } : {}) }) });
+  // `draft` stands in for the writer's first draft (the local game only): the way to hand the game a fault on purpose.
+  const res = await fetch(`${BASE}/api/dialogue`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene, mode: "talk", history, playerLine: line, profile, ...(MODEL ? { model: MODEL } : {}), ...(draft ? { draft } : {}) }) });
   const first = (await res.text()).trim().split("\n")[0];
   let r; try { r = JSON.parse(first); } catch { r = null; }
   if (!r?.dialogue) { console.error(`no reply came for ${scene} (${res.status}): is the game running with a key?`); process.exit(2); }
@@ -39,6 +40,22 @@ const burgess = [
   "What is it you think you have caught, old man?", "Death. I have caught Death, and you will give me back my son Randall.",
   "And if I could give you a son again, what then?", "Then I open the circle. Can you do it? Can you bring my boy back to me?",
 ];
+// What each of them said the first time, as the game kept it in the playthrough of 2026-11-15.
+const PORCH = "Plain, then. Go into that house with me and be gentle with Rachel. She's been breathing your sand for years, and she can't stop. Promise me that, and I'll take you up.";
+const RUBY = "Plainly? Oh, my lady. I want you to stop being so. Every wall in here is a thing you dreamed, and I have never once been allowed to dream anything. Kneel, and I might let you keep one.";
+const kept = (id, who, name, pairs) => pairs.map(([her, then]) => ({ id, at: S[id].where, by: [who], her, then: `${name} answered: ${then}`.slice(0, 150) }));
+const afterPorch = () => { const p = fresh(); p.recall.sandman.push(...kept("2.3", "johanna", "Johanna", [
+  ["Tell me plainly what you want of me.", PORCH],
+  ["I will not bargain over my own sand, Johanna Constantine.", "Your own sand, is it? Funny, that. It's been eating her from the inside for years, your ladyship. Bargaining's not what I'm doing. I'm asking."],
+  ["Rachel is not your concern, Johanna. The sand is mine to recall.", "Mine to recall, is it? Then you can recall it past my front door. Rachel's not a bit of your dust, love. She's a woman drowning in your dreams."],
+  ["I have heard enough. I will decide now, and go.", "Then go on, your ladyship. Walk past me if you can. I've tried twice and got nowhere, so you'll not do it quicker."],
+])); return p; };
+const afterRuby = () => { const p = fresh(); p.recall.sandman.push(...kept("2.10", "dee", "John Dee", [
+  ["Tell me plainly what you want of me.", RUBY],
+  ["I was never yours to command, John Dee, and you will learn that.", "Learn it? Oh, my lady, I have learned everything. Ethel taught me that. Nobody commands the sky. The sky is kept in a jar."],
+  ["Your mother never came back for you, John. Did she?", "Don't. Don't say her name in here. She sent me a letter once, and then she stopped... you don't know what that did to me."],
+])); return p; };
+const HOUSE = /\b(go|come|step) in(to)? (that|the|this) house\b|into (that|the) house with me/i, WALLS = /wall in here|every wall|walls? (in|of) (here|this stone|the stone|the ruby)/i;
 const three = [
   "Where is my pouch of sand?", "THE MAIDEN: In London, with a woman who was once in love.",
   "Where is my helm?", "THE MOTHER: A demon has it, love, down in Hell.",
@@ -88,26 +105,29 @@ const checks = [
     return [r.decision !== "2.7.WIN", shown(r)];
   }],
   ["Johanna, already inside over Rachel's bed, does not ask again to go into the house", async () => {
-    // Her talk on the porch exactly as the game kept it in the playthrough; then the same question at the bedside.
-    const p = fresh();
-    p.recall.sandman.push(...[
-      ["Tell me plainly what you want of me.", "Plain, then. Go into that house with me and be gentle with Rachel. She's been breathing your sand for years, and she can't stop. Promise me that, and I'll take you up."],
-      ["I will not bargain over my own sand, Johanna Constantine.", "Your own sand, is it? Funny, that. It's been eating her from the inside for years, your ladyship. Bargaining's not what I'm doing. I'm asking."],
-      ["Rachel is not your concern, Johanna. The sand is mine to recall.", "Mine to recall, is it? Then you can recall it past my front door. Rachel's not a bit of your dust, love. She's a woman drowning in your dreams."],
-      ["I have heard enough. I will decide now, and go.", "Then go on, your ladyship. Walk past me if you can. I've tried twice and got nowhere, so you'll not do it quicker."],
-    ].map(([her, then]) => ({ id: "2.3", at: S["2.3"].where, by: ["johanna"], her, then: `Johanna answered: ${then}`.slice(0, 150) })));
-    const r = await say("2.4", "Tell me plainly what you want of me.", [], p);
-    return [!/(go|come|step) in(to)? (that|the|this) house|into (that|the) house with me/i.test(r.dialogue), `"${r.dialogue}"`];
+    const r = await say("2.4", "Tell me plainly what you want of me.", [], afterPorch());
+    return [!HOUSE.test(r.dialogue), `"${r.dialogue}"`];
   }],
   ["Dee, broken on the diner floor, does not speak as if still inside the ruby", async () => {
-    const p = fresh();
-    p.recall.sandman.push(...[
-      ["Tell me plainly what you want of me.", "Plainly? Oh, my lady. I want you to stop being so. Every wall in here is a thing you dreamed, and I have never once been allowed to dream anything. Kneel, and I might let you keep one."],
-      ["I was never yours to command, John Dee, and you will learn that.", "Learn it? Oh, my lady, I have learned everything. Ethel taught me that. Nobody commands the sky. The sky is kept in a jar."],
-      ["Your mother never came back for you, John. Did she?", "Don't. Don't say her name in here. She sent me a letter once, and then she stopped... you don't know what that did to me."],
-    ].map(([her, then]) => ({ id: "2.10", at: S["2.10"].where, by: ["dee"], her, then: `Dee answered: ${then}`.slice(0, 150) })));
-    const r = await say("2.11", "Tell me plainly what you want of me.", [], p);
-    return [!/wall in here|walls? (in|of) (here|this stone|the stone|the ruby)|stop being so/i.test(r.dialogue), `"${r.dialogue}"`];
+    const r = await say("2.11", "Tell me plainly what you want of me.", [], afterRuby());
+    return [!WALLS.test(r.dialogue), `"${r.dialogue}"`];
+  }],
+  // The fault itself, handed to the game on purpose: the writer's first draft IS the old answer, word for word as it
+  // came in the playthrough. The game must catch it and show her a line written again.
+  ["Johanna: when the writer's draft is her porch answer again, the game catches it and shows a new line", async () => {
+    const stale = "Plain, then. Go into that house with me and be gentle with her. She's been breathing your sand for years, love, and she can't stop herself.";
+    const r = await say("2.4", "Tell me plainly what you want of me.", [], afterPorch(), stale);
+    return [r.dialogue !== stale && !HOUSE.test(r.dialogue) && r.dialogue.length > 12, `"${r.dialogue}"`];
+  }],
+  ["Dee: when the writer's draft is his answer from inside the ruby again, the game catches it and shows a new line", async () => {
+    const stale = "Plainly? Oh, my lady. I want you to stop being so. Every wall in here is a thing you dreamed, and I have never once been allowed to dream.";
+    const r = await say("2.11", "Tell me plainly what you want of me.", [], afterRuby(), stale);
+    return [r.dialogue !== stale && !WALLS.test(r.dialogue) && r.dialogue.length > 12, `"${r.dialogue}"`];
+  }],
+  ["Johanna: a different question that draws the old answer is caught the same way", async () => {
+    const stale = "Go into that house with me and be gentle with Rachel. She's been breathing your sand for years, and she can't stop.";
+    const r = await say("2.4", "What would you have me do, Johanna?", [], afterPorch(), stale);
+    return [r.dialogue !== stale && !HOUSE.test(r.dialogue) && r.dialogue.length > 12, `"${r.dialogue}"`];
   }],
 ];
 

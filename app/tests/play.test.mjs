@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { judgeAnswer, judgeMessages, repeats, settle, NONE } from '../src/lib/story/ending.ts';
+import { judgeAnswer, judgeMessages, memoryLines, repeats, sameLine, settle, NONE } from '../src/lib/story/ending.ts';
+import { recallLine } from '../src/lib/state/profile.ts';
 import { added, against, rolled, PRICE } from '../src/lib/server/budget.ts';
 
 // The spell-breakers found by playing the game as a player (owner, 2026-11-15; audit/playthrough-2026-11-15.md, A).
@@ -93,6 +94,30 @@ test('A5: an old answer is not given again in a later scene', () => {
   const route = src('app/api/dialogue/route.ts');
   assert.match(route, /repeats\(parsed\.dialogue, before\)/);
   assert.match(route, /what you answered then was true THEN\. NOW is the scene described above/);
+  // What the writer cannot see, it cannot say again: where she repeats herself, the old answer is not in its memory.
+  assert.equal(sameLine('Tell me plainly what you want of me.', 'tell me, plainly, what you want of me'), true);
+  assert.equal(sameLine('Tell me plainly what you want of me.', 'Tell me plainly what you want of me, Johanna.'), true, 'nearly the same words');
+  assert.equal(sameLine('Tell me plainly what you want of me.', 'What did she love, when she was well?'), false);
+  assert.equal(sameLine('Why?', 'Why not?'), false, 'short lines must match exactly');
+  const own = [
+    { at: 'under a porch', her: 'Tell me plainly what you want of me.', then: `Johanna answered: ${porch[0]}` },
+    { at: 'under a porch', her: 'Rachel is not your concern.', then: 'Johanna answered: Mine to recall, is it?' },
+  ];
+  const told = memoryLines(own, 'Tell me plainly what you want of me.', recallLine);
+  assert.doesNotMatch(told[0], /Go into that house/, 'the answer she already had to this very line is withheld');
+  assert.match(told[0], /She is saying it again NOW/);
+  assert.match(told[1], /Mine to recall, is it\?/, 'every other memory keeps its answer: the person still remembers her');
+  assert.deepEqual(memoryLines(own, 'Who is Rachel to you?', recallLine), own.map(recallLine), 'a new line changes nothing');
+  assert.doesNotMatch(memoryLines(own, 'Who is Rachel to you?', recallLine, true).join(' '), /answered/, 'a second writing sees none of the old answers');
+  assert.match(route, /bare: true/, 'the second writing is made from instructions without the old answers');
+  assert.match(route, /memoryLines\(ownMemories\(body, charKey, scene\), body\.mode === "talk" \? body\.playerLine : undefined, recallLine, args\.bare\)/);
+});
+
+test('a reply that cannot be read never reaches her as "…"', () => {
+  const route = src('app/api/dialogue/route.ts');
+  assert.match(route, /if \(!d \|\| d === "…"\) throw new SyntaxError\("the reply could not be read"\)/, 'it counts as that writer failing, so the next one answers');
+  assert.match(route, /!\(e instanceof SyntaxError\)\) reportModel\(model, false, e\)/, 'and one unreadable reply does not bench the writer');
+  assert.match(route, /draft: process\.env\.NODE_ENV !== "production" \?/, 'the stand-in draft is the owner\'s computer only');
 });
 
 test('every writer the game can fall back on exists at the gateway (checked 2026-11-15)', () => {

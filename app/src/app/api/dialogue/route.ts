@@ -5,7 +5,7 @@ import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, 
 import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voice";
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
-import { judgeAnswer, judgeMessages, judgeSchema, repeats, settle } from "@/lib/story/ending";
+import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
 interface Turn {
@@ -23,6 +23,7 @@ interface Body {
   prefetch: boolean; // a reply written ahead for one of the three offers while she reads: words only, no voice
   stream: boolean; // her phone can play a voice as it is made (it then comes in pieces, right behind the words)
   model?: string; // on the owner's computer only: the writer to use, so each one can be checked by name (check-talks)
+  draft?: string; // on the owner's computer only: stands in for the writer's first draft, to prove the repeat guard (check-talks)
   profile: Profile;
 }
 
@@ -143,6 +144,7 @@ export async function POST(req: Request) {
     prefetch: raw.prefetch === true && raw.mode !== "inner",
     stream: raw.stream === true,
     model: process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined,
+    draft: process.env.NODE_ENV !== "production" ? cleanString(raw.draft, 600) : undefined,
     profile: cleanProfile(raw.profile),
   };
   const book = getBook(body.bookId);
@@ -230,13 +232,16 @@ export async function POST(req: Request) {
         return { speaker: p.speaker, audio: audio ? audio.toString("base64") : null };
       }));
     };
-    const call = (model: string, onText: (soFar: string) => void, note?: string) => gatewayStream("/chat/completions", {
+    // `again`: a second writing, from instructions that hold none of this person's earlier answers, with a note.
+    // A reply that cannot be read (cut off, or not the form asked for) counts as that writer failing, so the next one
+    // answers: it used to reach her as a line reading only "…" (2026-11-15).
+    const call = (model: string, onText: (soFar: string) => void, again?: { system: string; note: string }) => gatewayStream("/chat/completions", {
       model,
-      messages: note ? [...messages, { role: "user", content: note }] : messages,
+      messages: again ? [{ role: "system", content: again.system }, ...messages.slice(1), { role: "user", content: again.note }] : messages,
       ...temperatureFor(model, 0.9),
-      max_tokens: 1200,
+      max_tokens: 2000, // room for a writer that thinks first: the thinking is counted against this
       response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: book.replyRules === 2 ? replySchema2 : replySchema } },
-    }, 15_000, onText);
+    }, 15_000, onText).then((text) => { const d = safeParse(text).dialogue; if (!d || d === "…") throw new SyntaxError("the reply could not be read"); return text; });
     // If the main model's upstream channel fails or stalls, answer from a fallback rather than break the scene.
     // The main model gets a head start: if it has not begun its reply within HEDGE_MS, the next model starts too, and
     // whichever begins first answers (owner, 2026-11-09: replies stay quick when a gateway channel hangs). The one
@@ -245,7 +250,7 @@ export async function POST(req: Request) {
     const order = body.model ? [body.model] : modelOrder(models.dialogue, models.dialogueFallbacks);
     const list = body.prefetch ? order.slice(0, 1) : order;
     const running: Promise<unknown>[] = [];
-    const content = await new Promise<string>((resolve, reject) => {
+    const content = body.draft ? JSON.stringify({ dialogue: body.draft }) : await new Promise<string>((resolve, reject) => {
       let leader: string | null = null, live = 0, next = 0, done = false, lastErr: unknown;
       const start = () => {
         if (done) return;
@@ -258,7 +263,8 @@ export async function POST(req: Request) {
           (e) => {
             live--; clearTimeout(hedge); lastErr = e;
             // Three pre-writes at once may be refused as a burst; that must never bench the model for her live replies.
-            if (!body.prefetch) reportModel(model, false, e);
+            // Nor does one unreadable reply say anything about the channel.
+            if (!body.prefetch && !(e instanceof SyntaxError)) reportModel(model, false, e);
             console.error(`dialogue: ${model} failed:`, (e as Error).message.slice(0, 160));
             if (leader === model) leader = null;
             if (!live) start();
@@ -271,15 +277,21 @@ export async function POST(req: Request) {
     marks.push(`reply@${Date.now() - T0}`);
     let parsed: DialogueReply = safeParse(content);
     // An old answer given again in a later scene, nearly word for word, is not shown: the line is written once more
-    // from where they stand now (lib/story/ending.ts, repeats). If that fails or repeats again, the first stands.
+    // from instructions that hold none of this person's earlier answers, so the second writing has nothing to copy
+    // (lib/story/ending.ts, repeats and memoryLines). Only if no writer can be reached does the first stand.
     const before = body.mode === "talk" ? ownMemories(body, charKey, scene).map((r) => (r.then ?? "").replace(/^[^:]{0,60} answered: /, "")) : [];
     if (before.length && repeats(parsed.dialogue, before) && Date.now() - T0 < 20_000) {
       console.log(`dialogue: ${scene.id} repeated an answer from an earlier scene; written again`);
-      try {
-        const again = safeParse(await call(order[0], () => {}, "(A note from the director, not spoken by her: your draft repeated, almost word for word, what you said to her before, in another place and at another moment. That moment is over. Answer her line again in new words, from where you both stand NOW in this scene.)"));
-        if (again.dialogue && again.dialogue !== "…" && !repeats(again.dialogue, before)) { parsed = again; marks.push(`again@${Date.now() - T0}`); }
-      } catch (e) {
-        console.error("dialogue: the second writing failed:", (e as Error).message.slice(0, 120));
+      const again = { system: buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, bare: true }), note: "(A note from the director, not spoken by her: she has asked you something like this before, in another place and at another moment. That moment is over. Answer her line in new words, from where you both stand NOW in this scene.)" };
+      for (const model of order.slice(0, 2)) {
+        try {
+          const second = safeParse(await call(model, () => {}, again));
+          if (repeats(second.dialogue, before)) continue;
+          parsed = second; marks.push(`again@${Date.now() - T0}`);
+          break;
+        } catch (e) {
+          console.error(`dialogue: the second writing by ${model} failed:`, (e as Error).message.slice(0, 120));
+        }
       }
     }
     // Stage directions in *asterisks* are not spoken: they move to the narration line.
@@ -379,6 +391,7 @@ function buildSystem(args: {
   intent?: string;
   turnsSoFar: number;
   maxTurns: number;
+  bare?: boolean; // a second writing: this person's earlier answers are left out of their memory
 }) {
   const { body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns } = args;
   // The second rule set: she is not known here as the Queen of Dreams, and the reply follows the rules below.
@@ -403,7 +416,8 @@ function buildSystem(args: {
   // A memory of their own (every book since 2026-11-14): what she said and did where this person was, before this
   // talk; the same person at another age is the same memory (Alex at eight and at seventy).
   const kept = recallOf(p, body.bookId);
-  const own = ownMemories(body, charKey, scene).map(recallLine).join("\n");
+  // An answer already given is left out where she is saying the same thing again: it cannot then be given twice.
+  const own = memoryLines(ownMemories(body, charKey, scene), body.mode === "talk" ? body.playerLine : undefined, recallLine, args.bare).join("\n");
   const rel = relationOf(p, charKey);
   const known = (p.echoes ?? []).filter((e) => e.knownBy.includes(charKey)).map((e) => `- ${e.text}`).join("\n");
   const menu = Object.entries(consequences).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n");

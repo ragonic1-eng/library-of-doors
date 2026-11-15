@@ -56,6 +56,30 @@ export function repeats(line: string, earlier: string[], run = 8): boolean {
   return false;
 }
 
+/** She is saying the same thing again: the same words, or nearly all of them (three in four, for lines of four words or more). */
+export function sameLine(a: string, b: string): boolean {
+  const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+  const x = words(a), y = words(b);
+  if (!x.length || !y.length) return false;
+  if (x.join(" ") === y.join(" ")) return true;
+  if (x.length < 4 || y.length < 4) return false;
+  const set = new Set(x), shared = new Set(y.filter((w) => set.has(w))).size;
+  return shared / new Set([...x, ...y]).size >= 0.75;
+}
+
+/**
+ * Her record with one person, as lines for that person's writer. What they answered at the time is left out wherever
+ * she is now saying the same thing again, and everywhere when a reply is being written a second time (`bare`): what a
+ * writer cannot see, it cannot say again. `line` formats one memory (recallLine).
+ */
+export function memoryLines<R extends { her: string; then?: string }>(own: R[], now: string | undefined, line: (r: R) => string, bare = false): string[] {
+  return own.map((r) => {
+    const again = !!now && sameLine(r.her, now);
+    const said = line(bare || again ? { ...r, then: undefined } : r);
+    return again ? `${said} (you answered her then, as things stood THEN. She is saying it again NOW, in another place and moment: answer as things stand now, in new words)` : said;
+  });
+}
+
 /**
  * How this turn of a talk ends. `theirs`: the ending the character's writer set, if any. `read`: the narrow reading of
  * her line (an ending, "none", or null when it could not be had). `last`: this is the talk's last exchange.
