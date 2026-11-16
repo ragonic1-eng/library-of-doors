@@ -34,8 +34,10 @@ export function narratorPrint(book, sid) {
   return h.toString(16).padStart(8, "0");
 }
 
-const HER = new Set(["she", "her", "hers", "herself", "aurie", "aurie's", "she's", "she'd", "she'll"]);
-const YOU = new Set(["you", "your", "yours", "yourself", "you're", "you'd", "you'll", "you've"]);
+// "they" and "them" are person words too: where the group includes her they become "you" (a reader found 10 such lines
+// left behind in three parts of the Sandman, 2026-11-16). Whether a "they" includes her is for the two writers.
+const HER = new Set(["she", "her", "hers", "herself", "aurie", "aurie's", "she's", "she'd", "she'll", "they", "them", "their", "theirs", "themselves"]);
+const YOU = new Set(["you", "your", "yours", "yourself", "yourselves", "you're", "you'd", "you'll", "you've"]);
 const BE = { is: "be", are: "be", am: "be", was: "be", were: "be", "isn't": "ben't", "aren't": "ben't", "wasn't": "ben't", "weren't": "ben't", has: "have", have: "have", "hasn't": "haven't", "haven't": "haven't", does: "do", do: "do", "doesn't": "don't", "don't": "don't" };
 const stem = (w) => BE[w] ?? (w.length > 3 && w.endsWith("ies") ? `${w.slice(0, -3)}y` : w.length > 3 && /(ch|sh|ss|x|z|o)es$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
 const words = (s) => s.toLowerCase().replace(/[‘’]/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? [];

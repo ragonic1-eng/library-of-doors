@@ -44,14 +44,14 @@
       "music": "throne",
       "beats": [
         {
-          "text": "This is the Dreaming, where every dream begins. Aurie is its queen: Dream, one of the Endless, a family older than the gods.",
+          "text": "This is the Dreaming, where every dream begins. You are its queen: Dream, one of the Endless, a family older than the gods.",
           "clip": "0.0a-v2"
         },
         {
-          "text": "Her librarian, Lucienne, reads her the day's report. A nightmare has tried to slip out into the waking world."
+          "text": "Your librarian, Lucienne, reads you the day's report. A nightmare has tried to slip out into the waking world."
         },
         {
-          "text": "It is not slipping out. It is coming for her, as if something far away is loosening her hold.",
+          "text": "It is not slipping out. It is coming for you, as if something far away is loosening your hold.",
           "clip": "0.0-nightmare",
           "haptic": "jolt"
         },
@@ -65,7 +65,7 @@
           }
         },
         {
-          "text": "Aurie closes her hand, and the nightmare is unmade.",
+          "text": "You close your hand, and the nightmare is unmade.",
           "clip": "0.0b",
           "sfx": "sand-magic"
         },
@@ -74,13 +74,13 @@
           "clip": "0.0d"
         },
         {
-          "text": "A circle of chalk reaches up through her floor, and pulls her down.",
+          "text": "A circle of chalk reaches up through your floor, and pulls you down.",
           "haptic": "jolt",
           "clip": "0.0e"
         }
       ],
       "next": "1.1",
-      "recap": "Aurie, Queen of Dreams, ruled the Dreaming, until a spell pulled her out of it.",
+      "recap": "You, Queen of Dreams, ruled the Dreaming, until a spell pulled you out of it.",
       "fx": "glitter",
       "ambience": "dreaming"
     },
@@ -96,12 +96,12 @@
       "recap": "The nightmare reached you before you could close your hand.",
       "beats": [
         {
-          "text": "It reaches her.",
+          "text": "It reaches you.",
           "clip": "0.0-fail",
           "haptic": "jolt"
         },
         {
-          "text": "Dream does not die. But for a moment, she forgets who she is.",
+          "text": "Dream does not die. But for a moment, you forget who you are.",
           "style": "hook"
         }
       ]
@@ -128,12 +128,12 @@
           "text": "But Death has a sister. Tonight his spell caught the wrong one."
         },
         {
-          "text": "Aurie wakes inside a sphere of glass, ringed by a circle she cannot cross.",
+          "text": "You wake inside a sphere of glass, ringed by a circle you cannot cross.",
           "clip": "1.1a-v3",
           "haptic": "shiver"
         },
         {
-          "text": "His men take her three treasures from her: her helm, her pouch of sand, and her ruby.",
+          "text": "His men take your three treasures from you: your helm, your pouch of sand, and your ruby.",
           "still": "still-treasures-taken",
           "gesture": {
             "kind": "find",
@@ -142,19 +142,19 @@
               "y": 0.37,
               "r": 0.05
             },
-            "prompt": "Her ruby holds her power. Find it in their hands before it is locked away."
+            "prompt": "Your ruby holds your power. Find it in their hands before it is locked away."
           }
         },
         {
-          "text": "Her helm is her crown, and her rule over nightmares. Her sand carries sleep. Her ruby holds every dream she has poured into it, and much of her power."
+          "text": "Your helm is your crown, and your rule over nightmares. Your sand carries sleep. Your ruby holds every dream you have poured into it, and much of your power."
         },
         {
-          "text": "The brothers of his magical order lock them in a strongbox in the cellar, where she can see them and never reach them. Without them, she is only a prisoner.",
+          "text": "The brothers of his magical order lock them in a strongbox in the cellar, where you can see them and never reach them. Without them, you are only a prisoner.",
           "style": "hook"
         }
       ],
       "next": "1.2",
-      "recap": "1916. Roderick Burgess meant to catch Death and caught Aurie instead. He took her helm, her sand and her ruby.",
+      "recap": "1916. Roderick Burgess meant to catch Death and caught you instead. He took your helm, your sand and your ruby.",
       "fx": "dust",
       "ambience": "cellar"
     },
@@ -181,7 +181,7 @@
           "who": "burgess"
         },
         {
-          "text": "He leans close to the glass, closer than he would dare if he knew what she was.",
+          "text": "He leans close to the glass, closer than he would dare if he knew what you were.",
           "still": "still-burgess-close"
         },
         {
@@ -373,7 +373,7 @@
       "music": "cellar-dread",
       "fx": "dust",
       "ambience": "cellar",
-      "recap": "Aurie told Burgess what she was. He went upstairs white as chalk, and never came down alone again.",
+      "recap": "You told Burgess what you were. He went upstairs white as chalk, and never came down alone again.",
       "beats": [
         {
           "text": "Burgess climbs the cellar stairs very slowly, and locks the door behind him, twice.",
@@ -411,7 +411,7 @@
           "still": "sphere-pov"
         },
         {
-          "text": "Season after season, Aurie sits in the glass and does not move. Only her eyes follow the years.",
+          "text": "Season after season, you sit in the glass and do not move. Only your eyes follow the years.",
           "clip": "aurie-years"
         },
         {
@@ -435,7 +435,7 @@
           ]
         },
         {
-          "text": "Without its queen, the Dreaming begins to fall apart. Her palace crumbles into sand.",
+          "text": "Without its queen, the Dreaming begins to fall apart. Your palace crumbles into sand.",
           "clip": "1.3-crumble"
         },
         {
@@ -447,16 +447,16 @@
           "clip": "1.3b"
         },
         {
-          "text": "One of them is a girl in Kent named Unity Kincaid. Beyond the walls of this house, hers is the only dream Aurie can still reach: her sleep never closes, like a door left open, and Aurie, alone in the glass, reaches for company."
+          "text": "One of them is a girl in Kent named Unity Kincaid. Beyond the walls of this house, hers is the only dream you can still reach: her sleep never closes, like a door left open, and you, alone in the glass, reach for company."
         },
         {
-          "text": "From the glass she can still visit the dreams of the house above her. But she can only walk out through a grown dreamer asleep against the glass, and only once the wards wear thin. A child's dream is too small a door."
+          "text": "From the glass you can still visit the dreams of the house above you. But you can only walk out through a grown dreamer asleep against the glass, and only once the wards wear thin. A child's dream is too small a door."
         },
         {
-          "text": "She can reach their sleep. But nothing she sends them can make the chalk let her go."
+          "text": "You can reach their sleep. But nothing you send them can make the chalk let you go."
         },
         {
-          "text": "Aurie reaches into the girl's sleep, and finds her waiting in a dream of the sea.",
+          "text": "You reach into the girl's sleep, and find her waiting in a dream of the sea.",
           "clip": "1.3d"
         }
       ],
@@ -713,7 +713,7 @@
         }
       ],
       "innerVoice": false,
-      "recap": "Without her the Dreaming crumbled, and sleep went wrong in the world. She reached one sleeping girl, Unity.",
+      "recap": "Without you the Dreaming crumbled, and sleep went wrong in the world. You reached one sleeping girl, Unity.",
       "fx": "dust",
       "ambience": "cellar"
     },
@@ -749,12 +749,12 @@
           "text": "A sleeping mind is a door, and you are the queen of dreams. Even from in here, you can reach a child's."
         },
         {
-          "text": "She can visit his dream. She cannot leave by it.",
+          "text": "You can visit his dream. You cannot leave by it.",
           "gesture": {
             "kind": "trace",
             "shape": "spiral",
             "prompt": "Trace a way in, through the fog of his breath.",
-            "done": "His dream opens to her."
+            "done": "His dream opens to you."
           }
         }
       ],
@@ -874,10 +874,10 @@
           "text": "He does not know what she will take. She told him she only wanted to say goodbye to the lady in the glass."
         },
         {
-          "text": "That night Aurie watches Ethel open the strongbox beside the glass. Bound in the circle, she can only watch."
+          "text": "That night you watch Ethel open the strongbox beside the glass. Bound in the circle, you can only watch."
         },
         {
-          "text": "Aurie beats once on the glass. Ethel does not even look up."
+          "text": "You beat once on the glass. Ethel does not even look up."
         },
         {
           "text": "In the morning, Ethel is gone. So are your helm, your sand and your ruby.",
@@ -1749,15 +1749,15 @@
           }
         },
         {
-          "text": "She steps through his dream, and out of the glass, and it shatters behind her. The circle crumbles to dust.",
+          "text": "You step through his dream, and out of the glass, and it shatters behind you. The circle crumbles to dust.",
           "clip": "1.5b",
           "haptic": "jolt"
         },
         {
-          "text": "The young guard wakes, sees her, and runs."
+          "text": "The young guard wakes, sees you, and runs."
         },
         {
-          "text": "Alex hears the glass break. Paul wheels him down, and there she is.",
+          "text": "Alex hears the glass break. Paul wheels him down, and there you are.",
           "clip": "1.5c",
           "sfx": "glass-break"
         },
@@ -1769,7 +1769,7 @@
           "still": "still-alex-pocket"
         },
         {
-          "text": "Whatever he once was to her, he is the son of the man who caged her, and he kept her seventy years."
+          "text": "Whatever he once was to you, he is the son of the man who caged you, and he kept you seventy years."
         }
       ],
       "conversation": {
@@ -1936,7 +1936,7 @@
         }
       ],
       "innerVoice": false,
-      "recap": "1988. Aurie escaped through a sleeping guard's dream, and faced old Alex.",
+      "recap": "1988. You escaped through a sleeping guard's dream, and faced old Alex.",
       "fx": "dust",
       "ambience": "cellar"
     },
@@ -1947,10 +1947,10 @@
       "pov": "POV",
       "music": "escape",
       "fx": "dust",
-      "recap": "Paul McGuire begged Aurie to lift the curse from Alex.",
+      "recap": "Paul McGuire begged you to lift the curse from Alex.",
       "beats": [
         {
-          "text": "Aurie turns to leave. Paul McGuire is on his knees in the dust, beside the chair.",
+          "text": "You turn to leave. Paul McGuire is on his knees in the dust, beside the chair.",
           "still": "still-paul-1988"
         },
         {
@@ -2030,7 +2030,7 @@
           "next": "2.1",
           "aftermath": [
             {
-              "text": "Aurie opens her hand. Alex falls into the first real sleep he has had since he was a boy.",
+              "text": "You open your hand. Alex falls into the first real sleep he has had since he was a boy.",
               "clip": "1.6-sleep"
             },
             {
@@ -2053,11 +2053,11 @@
           "next": "2.1",
           "aftermath": [
             {
-              "text": "Aurie walks out into the dawn.",
+              "text": "You walk out into the dawn.",
               "still": "still-aurie-dawn"
             },
             {
-              "text": "Behind her, Paul begins to sing, very softly, to keep Alex company in the waking.",
+              "text": "Behind you, Paul begins to sing, very softly, to keep Alex company in the waking.",
               "still": "still-paul-sings"
             }
           ]
@@ -2097,11 +2097,11 @@
       "music": "library",
       "beats": [
         {
-          "text": "Free, but weak. No helm, no sand, no ruby. Aurie goes home.",
+          "text": "Free, but weak. No helm, no sand, no ruby. You go home.",
           "clip": "2.1a"
         },
         {
-          "text": "The great gates of her realm are cracked. One lantern still burns."
+          "text": "The great gates of your realm are cracked. One lantern still burns."
         },
         {
           "gesture": {
@@ -2112,7 +2112,7 @@
           }
         },
         {
-          "text": "She kneels in what is left of her throne room, and lets the grey sand run through her fingers.",
+          "text": "You kneel in what is left of your throne room, and let the grey sand run through your fingers.",
           "clip": "aurie-ruins"
         },
         {
@@ -2120,13 +2120,13 @@
           "clip": "2.1b"
         },
         {
-          "text": "On its far wall are three doors she has never seen before."
+          "text": "On its far wall are three doors you have never seen before."
         },
         {
-          "text": "She does not know whose doors they are. She leaves them shut. Not yet."
+          "text": "You do not know whose doors they are. You leave them shut. Not yet."
         },
         {
-          "text": "And Alex has told her the rest: Ethel ran to London, and was never caught.",
+          "text": "And Alex has told you the rest: Ethel ran to London, and was never caught.",
           "if": [
             "KNOWS_ETHEL"
           ],
@@ -2233,7 +2233,7 @@
           ]
         }
       ],
-      "recap": "She came home to a ruined realm. Only Lucienne and the library were left.",
+      "recap": "You came home to a ruined realm. Only Lucienne and the library were left.",
       "fx": "dust",
       "ambience": "dreaming"
     },
@@ -2293,7 +2293,7 @@
           "still": "crossroads"
         },
         {
-          "text": "Aurie calls them, and they come.",
+          "text": "You call them, and they come.",
           "clip": "2.2b"
         },
         {
@@ -2447,18 +2447,18 @@
               "clip": "2.2a"
             },
             {
-              "text": "And one answer she did not ask for, which the Crone gives her anyway: even the Endless end.",
+              "text": "And one answer you did not ask for, which the Crone gives you anyway: even the Endless end.",
               "if": [
                 "ASKED_OWN_FATE"
               ],
               "still": "crossroads"
             },
             {
-              "text": "Hell and a madman can wait. Someone in London is dying of her sand.",
+              "text": "Hell and a madman can wait. Someone in London is dying of your sand.",
               "clip": "2.3b"
             },
             {
-              "text": "She will start with the sand.",
+              "text": "You will start with the sand.",
               "style": "hook",
               "still": "crossroads"
             }
@@ -2480,18 +2480,18 @@
               "clip": "2.2a"
             },
             {
-              "text": "And one answer she did not ask for, which the Crone gives her anyway: even the Endless end.",
+              "text": "And one answer you did not ask for, which the Crone gives you anyway: even the Endless end.",
               "if": [
                 "ASKED_OWN_FATE"
               ],
               "still": "crossroads"
             },
             {
-              "text": "Hell and a madman can wait. Someone in London is dying of her sand.",
+              "text": "Hell and a madman can wait. Someone in London is dying of your sand.",
               "clip": "2.3b"
             },
             {
-              "text": "She will start with the sand.",
+              "text": "You will start with the sand.",
               "style": "hook",
               "still": "crossroads"
             }
@@ -2522,18 +2522,18 @@
               "clip": "2.2a"
             },
             {
-              "text": "And one answer she did not ask for, which the Crone gives her anyway: even the Endless end.",
+              "text": "And one answer you did not ask for, which the Crone gives you anyway: even the Endless end.",
               "if": [
                 "ASKED_OWN_FATE"
               ],
               "still": "crossroads"
             },
             {
-              "text": "Hell and a madman can wait. Someone in London is dying of her sand.",
+              "text": "Hell and a madman can wait. Someone in London is dying of your sand.",
               "clip": "2.3b"
             },
             {
-              "text": "She will start with the sand.",
+              "text": "You will start with the sand.",
               "style": "hook",
               "still": "crossroads"
             }
@@ -2541,7 +2541,7 @@
           "remembered": "The Three will remember that."
         }
       ],
-      "recap": "The Fates told her where her treasures went: the sand to London, the helm to Hell, the ruby to Ethel's son.",
+      "recap": "The Fates told you where your treasures went: the sand to London, the helm to Hell, the ruby to Ethel's son.",
       "fx": "mist",
       "ambience": "night-forest"
     },
@@ -2558,11 +2558,11 @@
           "still": "london-rain"
         },
         {
-          "text": "Aurie steps out of her realm into the waking world, following the faint glitter of her own sand.",
+          "text": "You step out of your realm into the waking world, following the faint glitter of your own sand.",
           "still": "still-aurie-fog"
         },
         {
-          "text": "It leads her to a rainy street in north London.",
+          "text": "It leads you to a rainy street in north London.",
           "sfx": "thunder",
           "still": "london-rain"
         },
@@ -2643,7 +2643,7 @@
           "next": "2.4",
           "aftermath": [
             {
-              "text": "Johanna looks at her a long moment. Then she nods, and leads the way.",
+              "text": "Johanna looks at you a long moment. Then she nods, and leads the way.",
               "clip": "2.3a"
             }
           ],
@@ -2662,7 +2662,7 @@
           ]
         }
       ],
-      "recap": "In London she met Johanna Constantine, the last person to hold the pouch of sand.",
+      "recap": "In London you met Johanna Constantine, the last person to hold the pouch of sand.",
       "fx": "rain",
       "ambience": "rain"
     },
@@ -2806,7 +2806,7 @@
               "text": "She dies before morning, in pain."
             },
             {
-              "text": "You gave her your word on the doorstep. Johanna does not forget a broken one.",
+              "text": "You gave Johanna your word on the doorstep. She does not forget a broken one.",
               "if": [
                 "JOHANNA_WORD"
               ],
@@ -2829,7 +2829,7 @@
           ]
         }
       ],
-      "recap": "Rachel had breathed the sand for years. Aurie decided how her suffering ended, and took the pouch back.",
+      "recap": "Rachel had breathed the sand for years. You decided how her suffering ended, and took the pouch back.",
       "fx": "glitter",
       "ambience": "night-room"
     },
@@ -2841,11 +2841,11 @@
       "music": "library",
       "beats": [
         {
-          "text": "The pouch of sand is hers again. One of three.",
+          "text": "The pouch of sand is yours again. One of three.",
           "still": "library-hub"
         },
         {
-          "text": "She feels the Dreaming stir, a little stronger."
+          "text": "You feel the Dreaming stir, a little stronger."
         },
         {
           "text": "Next, the helm. A demon has it, in Hell.",
@@ -2886,10 +2886,10 @@
       "pov": "POV",
       "music": "cellar-wait",
       "fx": "rain",
-      "recap": "Johanna Constantine cursed Aurie for leaving Rachel to die in pain.",
+      "recap": "Johanna Constantine cursed you for leaving Rachel to die in pain.",
       "beats": [
         {
-          "text": "At dawn, as Aurie leaves the street, Johanna comes out of the house behind her.",
+          "text": "At dawn, as you leave the street, Johanna comes out of the house behind you.",
           "still": "still-johanna",
           "sfx": "thunder"
         },
@@ -2901,7 +2901,7 @@
           "still": "still-johanna-porch"
         },
         {
-          "text": "She has buried a lot of people. She has never hated anyone the way she hates Aurie now."
+          "text": "She has buried a lot of people. She has never hated anyone the way she hates you now."
         },
         {
           "text": "Don't. Don't you walk past me like I'm the weather.",
@@ -2954,7 +2954,7 @@
           "next": "end-2a",
           "aftermath": [
             {
-              "text": "Johanna does not forgive her. But she hears it, and for a moment they stand in the rain together.",
+              "text": "Johanna does not forgive you. But she hears it, and for a moment you stand in the rain together.",
               "clip": "2.3a"
             }
           ]
@@ -2970,7 +2970,7 @@
           "next": "end-2a",
           "aftermath": [
             {
-              "text": "Johanna spits at her feet. Her curse follows Aurie out of London: every time Aurie opens the pouch, she hears Rachel scream.",
+              "text": "Johanna spits at your feet. Her curse follows you out of London: every time you open the pouch, you hear Rachel scream.",
               "still": "london-rain"
             }
           ]
@@ -2991,34 +2991,34 @@
           "still": "hell-gates"
         },
         {
-          "text": "Aurie walks down through the darkest corners of her own realm, to the place where the Dreaming touches Hell."
+          "text": "You walk down through the darkest corners of your own realm, to the place where the Dreaming touches Hell."
         },
         {
-          "text": "The Fates said a demon holds her helm. So Aurie goes where no dreamer is welcome."
+          "text": "The Fates said a demon holds your helm. So you go where no dreamer is welcome."
         },
         {
-          "text": "The gates of Hell open for her. Even here, they know her name.",
+          "text": "The gates of Hell open for you. Even here, they know your name.",
           "clip": "2.5a",
           "sfx": "hell-gates"
         },
         {
-          "text": "The damned reach out as she passes, begging for a single dream."
+          "text": "The damned reach out as you pass, begging for a single dream."
         },
         {
-          "text": "In a cell of black ice, someone calls to her.",
+          "text": "In a cell of black ice, someone calls to you.",
           "still": "still-nada",
           "fx": "frost",
           "sfx": "ice-creak",
           "ambience": "ice"
         },
         {
-          "text": "Nada. A queen Aurie loved ten thousand years ago, and sent here when Nada refused her."
+          "text": "Nada. A queen you loved ten thousand years ago, and sent here when Nada refused you."
         },
         {
-          "text": "Aurie's pride could not bear the refusal. She condemned Nada in anger, and has not let herself think of it since."
+          "text": "Your pride could not bear the refusal. You condemned Nada in anger, and have not let yourself think of it since."
         },
         {
-          "text": "Without her helm she is too weak to break the ice of Lucifer, who rules Hell."
+          "text": "Without your helm you are too weak to break the ice of Lucifer, who rules Hell."
         }
       ],
       "conversation": {
@@ -3075,7 +3075,7 @@
               }
             },
             {
-              "text": "Aurie walks on. Behind her, Nada does not call out again.",
+              "text": "You walk on. Behind you, Nada does not call out again.",
               "still": "hell-arena",
               "fx": "sparks",
               "ambience": "hell"
@@ -3103,7 +3103,7 @@
               }
             },
             {
-              "text": "Nada presses her hand to the ice. Aurie presses hers to the other side.",
+              "text": "Nada presses her hand to the ice. You press yours to the other side.",
               "clip": "aurie-nada",
               "haptic": "heartbeat"
             },
@@ -3114,7 +3114,7 @@
           ]
         }
       ],
-      "recap": "In Hell she passed Nada, a queen she once condemned.",
+      "recap": "In Hell you passed Nada, a queen you once condemned.",
       "fx": "sparks",
       "ambience": "hell"
     },
@@ -3130,16 +3130,16 @@
           "clip": "2.5c"
         },
         {
-          "text": "Demons fill the stands in their thousands, come to watch the Queen of Dreams ask."
+          "text": "Demons fill the stands in their thousands, come to watch you ask."
         },
         {
           "text": "Only Lucifer, who rules here, can make a demon give back what it holds."
         },
         {
-          "text": "Lucifer Morningstar, first of the fallen. He has been expecting her."
+          "text": "Lucifer Morningstar, first of the fallen. He has been expecting you."
         },
         {
-          "text": "Lucifer could order his demon Choronzon to give the helm back. He enjoys this too much. But he will let her play Choronzon for it, in the Oldest Game."
+          "text": "Lucifer could order his demon Choronzon to give the helm back. He enjoys this too much. But he will let you play Choronzon for it, in the Oldest Game."
         }
       ],
       "conversation": {
@@ -3220,7 +3220,7 @@
           "remembered": "Lucifer will remember that."
         }
       ],
-      "recap": "Lucifer told her a demon, Choronzon, held her helm.",
+      "recap": "Lucifer told you a demon, Choronzon, held your helm.",
       "fx": "sparks",
       "ambience": "hell"
     },
@@ -3233,14 +3233,14 @@
       "episodeTitle": "Chapter 9 · The Oldest Game",
       "beats": [
         {
-          "text": "Choronzon steps into the ring, with her helm in his hand.",
+          "text": "Choronzon steps into the ring, with your helm in his hand.",
           "clip": "2.6a"
         },
         {
           "text": "The Oldest Game. Each names a form that defeats the other's last. The first who cannot answer, loses."
         },
         {
-          "text": "If she loses, the helm stays in Hell, and she plays again only if Lucifer is amused."
+          "text": "If you lose, the helm stays in Hell, and you play again only if Lucifer is amused."
         },
         {
           "text": "Lucifer will judge. Type your answer: every form must beat his.",
@@ -3318,10 +3318,10 @@
               "text": "I am hope. And the dark has nothing left to say."
             },
             {
-              "text": "Choronzon drops the helm at her feet. Two of three."
+              "text": "Choronzon drops the helm at your feet. Two of three."
             },
             {
-              "text": "Aurie lifts her helm from the stone. With the helm on her brow, the nightmares answer to her again. She feels like a queen.",
+              "text": "You lift your helm from the stone. With the helm on your brow, the nightmares answer to you again. You feel like a queen.",
               "clip": "aurie-helm"
             }
           ]
@@ -3337,7 +3337,7 @@
           "next": "2.7",
           "aftermath": [
             {
-              "text": "Choronzon's form swallows hers. The arena howls with delight.",
+              "text": "Choronzon's form swallows yours. The arena howls with delight.",
               "sfx": "arena-roar",
               "clip": "2.7c"
             },
@@ -3349,7 +3349,7 @@
           ]
         }
       ],
-      "recap": "She played the Oldest Game against Choronzon for her helm.",
+      "recap": "You played the Oldest Game against Choronzon for your helm.",
       "fx": "sparks",
       "ambience": "hell"
     },
@@ -3361,14 +3361,14 @@
       "music": "lucifer",
       "beats": [
         {
-          "text": "The helm is hers. But the legions of Hell now block the only way out.",
+          "text": "The helm is yours. But the legions of Hell now block the only way out.",
           "still": "still-legions"
         },
         {
           "text": "Choronzon is dragged from the ring, howling. Hell will never let him forget it."
         },
         {
-          "text": "Lucifer's champion has been beaten in his own arena, in front of all Hell. He will not let her simply walk away."
+          "text": "Lucifer's champion has been beaten in his own arena, in front of all Hell. He will not let you simply walk away."
         },
         {
           "text": "Lucifer rises from his throne, and the whole arena falls silent at once.",
@@ -3418,7 +3418,7 @@
               "still": "hell-gates"
             },
             {
-              "text": "Lucifer lets her go. He will never forget being bested in his own house."
+              "text": "Lucifer lets you go. He will never forget being bested in his own house."
             }
           ]
         },
@@ -3433,7 +3433,7 @@
           "next": "end-2b",
           "aftermath": [
             {
-              "text": "The Queen of Dreams bows to him in front of all Hell. It is enough for his pride. He waves her away.",
+              "text": "You bow to him in front of all Hell. It is enough for his pride. He waves you away.",
               "still": "hell-gates"
             }
           ]
@@ -3450,7 +3450,7 @@
           "aftermath": []
         }
       ],
-      "recap": "Lucifer's legions blocked her way out of Hell.",
+      "recap": "Lucifer's legions blocked your way out of Hell.",
       "fx": "sparks",
       "ambience": "hell"
     },
@@ -3463,11 +3463,11 @@
       "next": "2.9",
       "beats": [
         {
-          "text": "The helm is hers again. Two of three.",
+          "text": "The helm is yours again. Two of three.",
           "clip": "aurie-helm"
         },
         {
-          "text": "Even with her helm, Lucifer's ice answers only to Lucifer. She will need more than a helm to keep her promise to Nada.",
+          "text": "Even with your helm, Lucifer's ice answers only to Lucifer. You will need more than a helm to keep your promise to Nada.",
           "if": [
             "NADA_PROMISE"
           ]
@@ -3492,10 +3492,10 @@
       "music": "lucifer",
       "fx": "sparks",
       "ambience": "hell",
-      "recap": "Aurie promised Lucifer a favour. He wrote her name in his book.",
+      "recap": "You promised Lucifer a favour. He wrote your name in his book.",
       "beats": [
         {
-          "text": "Lucifer opens a book bound in something that is not leather, and writes her name in it, in black ink that smokes.",
+          "text": "Lucifer opens a book bound in something that is not leather, and writes your name in it, in black ink that smokes.",
           "still": "still-lucifer-book",
           "haptic": "shiver"
         },
@@ -3508,7 +3508,7 @@
           "still": "still-legions"
         },
         {
-          "text": "Every demon in Hell watches the Queen of Dreams walk out owing their master.",
+          "text": "Every demon in Hell watches you walk out owing their master.",
           "clip": "2.8c-walkout"
         }
       ],
@@ -3526,7 +3526,7 @@
           "card": "America · 1988"
         },
         {
-          "text": "The ruby calls to her across an ocean, like her own voice heard from another room.",
+          "text": "The ruby calls to you across an ocean, like your own voice heard from another room.",
           "still": "still-ruby-call"
         },
         {
@@ -3544,7 +3544,7 @@
           "text": "His mother left him when he was a boy, with the ruby and nothing else, and never came back."
         },
         {
-          "text": "The ruby wakes the night its mistress takes back her helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
+          "text": "The ruby wakes the night you take back your helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
           "clip": "2.9b"
         },
         {
@@ -3558,10 +3558,10 @@
           "text": "His mother lied to him, and left. Now he wants the whole world to stop lying, and to hurt the way he hurts."
         },
         {
-          "text": "Hell's walls muffled the ruby's waking. By the time Aurie feels it, he has been at it for hours."
+          "text": "Hell's walls muffled the ruby's waking. By the time you feel it, he has been at it for hours."
         },
         {
-          "text": "The ruby holds everything she ever poured into it. In Dee's hands it can be turned against her. And because it is hers, she can go inside it."
+          "text": "The ruby holds everything you ever poured into it. In Dee's hands it can be turned against you. And because it is yours, you can go inside it."
         }
       ],
       "choices": [
@@ -3579,7 +3579,7 @@
           "next": "2.10",
           "aftermath": [
             {
-              "text": "Dee sees her coming. The ruby turns on her, and she is nearly unmade.",
+              "text": "Dee sees you coming. The ruby turns on you, and you are nearly unmade.",
               "clip": "2.9c",
               "haptic": "jolt"
             },
@@ -3593,7 +3593,7 @@
               }
             },
             {
-              "text": "She crawls into the stone itself, wounded, to finish it there.",
+              "text": "You crawl into the stone itself, wounded, to finish it there.",
               "still": "still-ruby-inside"
             }
           ]
@@ -3625,28 +3625,28 @@
       "music": "ruby",
       "beats": [
         {
-          "text": "She comes up inside the stone unhurt. Dee only feels her when it is too late to stop her.",
+          "text": "You come up inside the stone unhurt. Dee only feels you when it is too late to stop you.",
           "if": [
             "BETTE_HIDDEN"
           ],
           "still": "still-dee-through-ruby"
         },
         {
-          "text": "Dee feels her inside his stone. He laughs, and stands, and lifts it high.",
+          "text": "Dee feels you inside his stone. He laughs, and stands, and lifts it high.",
           "still": "still-dee-through-ruby",
           "unless": [
             "BETTE_HIDDEN"
           ]
         },
         {
-          "text": "Inside, the ruby is a cathedral of red light. Every wall is a dream she once made.",
+          "text": "Inside, the ruby is a cathedral of red light. Every wall is a dream you once made.",
           "still": "still-ruby-inside"
         },
         {
-          "text": "Her own power is all around her, held in someone else's hand."
+          "text": "Your own power is all around you, held in someone else's hand."
         },
         {
-          "text": "If the stone breaks, everything in it comes home to her. Only whole, in Dee's hand, can it hurt her. She cannot break her own stone from inside. Dee must do it for her."
+          "text": "If the stone breaks, everything in it comes home to you. Only whole, in Dee's hand, can it hurt you. You cannot break your own stone from inside. Dee must do it for you."
         },
         {
           "text": "You came in. Nobody comes in.",
@@ -3701,12 +3701,12 @@
           "next": "2.11",
           "aftermath": [
             {
-              "text": "He smashes the ruby. He thinks it will kill her.",
+              "text": "He smashes the ruby. He thinks it will kill you.",
               "clip": "2.9a",
               "sfx": "ruby-shatter"
             },
             {
-              "text": "It does not. Everything she ever poured into that stone comes home to her.",
+              "text": "It does not. Everything you ever poured into that stone comes home to you.",
               "still": "still-ruby-inside"
             },
             {
@@ -3724,12 +3724,12 @@
           "next": "2.11",
           "aftermath": [
             {
-              "text": "He smashes the ruby. He thinks it will kill her.",
+              "text": "He smashes the ruby. He thinks it will kill you.",
               "clip": "2.9a",
               "sfx": "ruby-shatter"
             },
             {
-              "text": "It does not. Everything she ever poured into that stone comes home to her.",
+              "text": "It does not. Everything you ever poured into that stone comes home to you.",
               "still": "still-ruby-inside"
             },
             {
@@ -3739,7 +3739,7 @@
           ]
         }
       ],
-      "recap": "Dee smashed the ruby, and all her power came home to her.",
+      "recap": "Dee smashed the ruby, and all your power came home to you.",
       "fx": "flicker",
       "ambience": "diner"
     },
@@ -3761,7 +3761,7 @@
           "text": "Twenty-four hours of nightmares, and the coffee in the pot has gone cold."
         },
         {
-          "text": "He remembers that she saw him, and what was done to him. No one else has, in forty years.",
+          "text": "He remembers that you saw him, and what was done to him. No one else has, in forty years.",
           "if": [
             "PITIED_DEE"
           ],
@@ -3845,13 +3845,13 @@
           "next": "2.12",
           "aftermath": [
             {
-              "text": "She leaves him on the diner floor, awake and sane, remembering everything.",
+              "text": "You leave him on the diner floor, awake and sane, remembering everything.",
               "still": "still-dee-floor"
             }
           ]
         }
       ],
-      "recap": "She decided what became of John Dee.",
+      "recap": "You decided what became of John Dee.",
       "fx": "flicker",
       "ambience": "diner"
     },
@@ -3867,12 +3867,12 @@
       "recap": "The ruby burned you out before you could reach him.",
       "beats": [
         {
-          "text": "The ruby burns her out. Everything she ever poured into it, gone in a breath.",
+          "text": "The ruby burns you out. Everything you ever poured into it, gone in a breath.",
           "clip": "2.9-fail",
           "haptic": "jolt"
         },
         {
-          "text": "The Queen of Dreams, undone by her own stone.",
+          "text": "You, the Queen of Dreams, undone by your own stone.",
           "style": "hook"
         }
       ]
@@ -3884,10 +3884,10 @@
       "music": "ruby",
       "fx": "glitter",
       "ambience": "diner",
-      "recap": "Aurie came in through the diner's dreams, and hid Bette the waitress inside her own dream where Dee could not find her.",
+      "recap": "You came in through the diner's dreams, and hid Bette the waitress inside her own dream where Dee could not find her.",
       "beats": [
         {
-          "text": "Aurie does not come in through the door. She comes in through the dreams.",
+          "text": "You do not come in through the door. You come in through the dreams.",
           "still": "still-diner-dreams"
         },
         {
@@ -3903,15 +3903,15 @@
           }
         },
         {
-          "text": "Aurie folds Bette's dream around her like a blanket, and hides Bette inside it, where Dee cannot find her.",
+          "text": "You fold Bette's dream around her like a blanket, and hide Bette inside it, where Dee cannot find her.",
           "fx": "glitter",
           "still": "still-diner-dreams"
         },
         {
-          "text": "Bette is the only one still dreaming of something good. The others Aurie will mend, once the ruby is hers."
+          "text": "Bette is the only one still dreaming of something good. The others you will mend, once the ruby is yours."
         },
         {
-          "text": "And she steps inside the ruby itself, where he cannot see her coming.",
+          "text": "And you step inside the ruby itself, where he cannot see you coming.",
           "still": "still-ruby-inside"
         }
       ],
@@ -3930,18 +3930,18 @@
           "still": "park"
         },
         {
-          "text": "Helm, sand, and the power from the ruby. All three are hers again. She should feel whole. She feels nothing at all."
+          "text": "Helm, sand, and the power from the ruby. All three are yours again. You should feel whole. You feel nothing at all."
         },
         {
-          "text": "On a park bench, someone is feeding the pigeons, and waiting for her.",
+          "text": "On a park bench, someone is feeding the pigeons, and waiting for you.",
           "clip": "2.10a",
           "sfx": "pigeons"
         },
         {
-          "text": "Her older sister, Death. She meets every living thing at the end, and she is the one sibling Aurie has always loved."
+          "text": "Your older sister, Death. She meets every living thing at the end, and she is the one sibling you have always loved."
         },
         {
-          "text": "Aurie sits down beside her. Death leans her head on her sister's shoulder, and laughs.",
+          "text": "You sit down beside her. Death leans her head on your shoulder, and laughs.",
           "clip": "aurie-death-bench"
         }
       ],
@@ -4012,13 +4012,13 @@
           "next": "end-ep2",
           "aftermath": [
             {
-              "text": "Death shrugs, kisses her cheek, and goes about her work alone.",
+              "text": "Death shrugs, kisses your cheek, and goes about her work alone.",
               "clip": "aurie-death-bench"
             }
           ]
         }
       ],
-      "recap": "Her sister Death found her on a park bench.",
+      "recap": "Your sister Death found you on a park bench.",
       "fx": "dust",
       "ambience": "park"
     },
@@ -4029,10 +4029,10 @@
       "music": "death",
       "fx": "dust",
       "ambience": "park",
-      "recap": "Aurie spent a day on her sister's rounds, and came home changed.",
+      "recap": "You spent a day on your sister's rounds, and came home changed.",
       "beats": [
         {
-          "text": "Aurie spends the day at her sister's side, and nobody but the dying can see them.",
+          "text": "You spend the day at your sister's side, and nobody but the dying can see you.",
           "still": "still-death-rounds",
           "gesture": {
             "kind": "find",
@@ -4041,7 +4041,7 @@
               "y": 0.586,
               "r": 0.05
             },
-            "prompt": "Only the dying can see her. Find the silver ankh at Death's throat.",
+            "prompt": "Only the dying can see Death. Find the silver ankh at her throat.",
             "done": "Found. Someone in this room is ready to go with her."
           }
         },
@@ -4049,14 +4049,14 @@
           "text": "An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece."
         },
         {
-          "text": "Death lets Aurie rest a hand on his shoulder while he plays the last bar."
+          "text": "Death lets you rest a hand on his shoulder while he plays the last bar."
         },
         {
           "text": "A young man on a bridge, who did not mean to fall. Death holds his hand all the way down, and he is not afraid.",
           "clip": "2.12c"
         },
         {
-          "text": "Aurie goes home knowing something she did not know before: her sister is kind to every one of them, every time."
+          "text": "You go home knowing something you did not know before: your sister is kind to every one of them, every time."
         }
       ],
       "next": "end-ep2"
@@ -4073,7 +4073,7 @@
           "still": "library-hub"
         },
         {
-          "text": "But the Dreaming remembers everything she did to get them."
+          "text": "But the Dreaming remembers everything you did to get them."
         },
         {
           "text": "Somewhere, an old man is still waking up, again and again.",
@@ -4107,21 +4107,21 @@
       "episodeTitle": "Part Three · Chapter 12 · The Garden",
       "music": "library",
       "fx": "dust",
-      "recap": "Aurie rebuilt the Dreaming. Then Lucienne brought her a letter from Destiny.",
+      "recap": "You rebuilt the Dreaming. Then Lucienne brought you a letter from Destiny.",
       "beats": [
         {
           "card": "The Dreaming · weeks later",
           "still": "throne-room"
         },
         {
-          "text": "With her helm, her sand, and the power that came home from the ruby, Aurie begins to rebuild her realm.",
+          "text": "With your helm, your sand, and the power that came home from the ruby, you begin to rebuild your realm.",
           "clip": "aurie-mending"
         },
         {
           "gesture": {
             "kind": "trace",
             "shape": "star",
-            "prompt": "Trace the sign of the Dreaming again, and let her palace rise.",
+            "prompt": "Trace the sign of the Dreaming again, and let your palace rise.",
             "done": "The sand begins to rise."
           }
         },
@@ -4130,7 +4130,7 @@
           "clip": "3.0-rise"
         },
         {
-          "text": "Aurie walked her sister's rounds. Something of that walk has stayed with her.",
+          "text": "You walked your sister's rounds. Something of that walk has stayed with you.",
           "if": [
             "DEATH_ROUNDS"
           ],
@@ -4140,14 +4140,14 @@
           "text": "Lucienne has not rested in seventy years. Neither has Fiddler's Green, the gentlest place in the Dreaming, who is also, when he likes, a person."
         },
         {
-          "text": "Then one evening Lucienne comes to her with a letter, sealed with the sign of a book.",
+          "text": "Then one evening Lucienne comes to you with a letter, sealed with the sign of a book.",
           "still": "still-letter"
         },
         {
-          "text": "Only one member of her family seals his letters that way."
+          "text": "Only one member of your family seals his letters that way."
         },
         {
-          "text": "Destiny has called the family together, the first time in eight hundred years, because their sibling Desire asked him to."
+          "text": "Destiny has called the family together, the first time in eight hundred years, because your sibling Desire asked him to."
         },
         {
           "text": "Desire said the family should welcome Dream home. Desire has never welcomed anyone."
@@ -4248,21 +4248,21 @@
           "still": "destiny-garden"
         },
         {
-          "text": "Destiny's garden lies at the edge of everything. Aurie walks it alone.",
+          "text": "Destiny's garden lies at the edge of everything. You walk it alone.",
           "clip": "3.1a"
         },
         {
-          "text": "Every path in it is a choice someone once made. The paths behind her rearrange themselves as she passes."
+          "text": "Every path in it is a choice someone once made. The paths behind you rearrange themselves as you pass."
         },
         {
-          "text": "At the gate of his house, she stops, and does not know why."
+          "text": "At the gate of his house, you stop, and do not know why."
         },
         {
           "text": "Destiny is blind. He is chained to a book that holds everything that was, and everything that will be.",
           "still": "still-destiny"
         },
         {
-          "text": "He does not look up. He turns a page, and her footsteps are written on it."
+          "text": "He does not look up. He turns a page, and your footsteps are written on it."
         },
         {
           "text": "It is written that you would stop at the gate, and hesitate. You did.",
@@ -4320,7 +4320,7 @@
           "next": "3.2",
           "aftermath": [
             {
-              "text": "Destiny reads. The page says only: she went in.",
+              "text": "Destiny reads. The page says only: you went in.",
               "still": "still-destiny",
               "sfx": "page-turn"
             },
@@ -4354,7 +4354,7 @@
       "music": "faerie",
       "fx": "glitter",
       "ambience": "meadow",
-      "recap": "Before facing her family, Aurie walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend.",
+      "recap": "Before facing your family, you walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend.",
       "beats": [
         {
           "card": "Fiddler's Green",
@@ -4364,13 +4364,13 @@
           "text": "Fiddler's Green is a place in the Dreaming: a green country of soft hills and slow streams, where sailors dream of going when they die."
         },
         {
-          "text": "It is also, sometimes, a person, and it has missed her very much."
+          "text": "It is also, sometimes, a person, and it has missed you very much."
         },
         {
-          "text": "The grass leans toward Aurie as she walks. The wildflowers turn their faces to her, the way a cat turns toward a warm hand."
+          "text": "The grass leans toward you as you walk. The wildflowers turn their faces to you, the way a cat turns toward a warm hand."
         },
         {
-          "text": "For an hour before the gathering, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it."
+          "text": "For an hour before the gathering, nobody asks you for anything. Lucienne laughs at something, and does not apologise for it."
         }
       ],
       "next": "3.1"
@@ -4383,21 +4383,21 @@
       "episodeTitle": "Chapter 13 · The Family",
       "music": "endless",
       "fx": "dust",
-      "recap": "At the family table, Desire taunted Aurie about Nada, the queen she left in Hell.",
+      "recap": "At the family table, Desire taunted you about Nada, the queen you left in Hell.",
       "beats": [
         {
           "text": "The Endless. Older than the gods, each the shape of something every living thing must face.",
           "clip": "3.2a"
         },
         {
-          "text": "Seven of them: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. Aurie is Dream."
+          "text": "Seven of you: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. You are Dream."
         },
         {
-          "text": "Aurie takes the chair that has always been hers, at her sister's right hand. They have not all sat at one table in a very long time.",
+          "text": "You take the chair that has always been yours, at your sister's right hand. You have not all sat at one table in a very long time.",
           "clip": "aurie-family-close"
         },
         {
-          "text": "Death, her elder sister.",
+          "text": "Death, your elder sister.",
           "still": "still-death-table"
         },
         {
@@ -4435,29 +4435,29 @@
           "text": "Delirium asks if anyone has heard from him. Nobody answers her."
         },
         {
-          "text": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle her: the first push of many.",
+          "text": "Desire has hated you for as long as either of you can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what they are. Tonight Desire only means to unsettle you: the first push of many.",
           "still": "still-desire"
         },
         {
-          "text": "If Desire can make her change once, it can push her all the way to the law."
+          "text": "If Desire can make you change once, it can push you all the way to the law."
         },
         {
           "text": "Desire knows exactly where to cut.",
           "still": "still-desire"
         },
         {
-          "text": "Ten thousand years ago, Aurie loved a mortal queen named Nada. Nada refused her, and Aurie sent her to Hell for it.",
+          "text": "Ten thousand years ago, you loved a mortal queen named Nada. Nada refused you, and you sent her to Hell for it.",
           "clip": "aurie-nada"
         },
         {
-          "text": "Aurie passed her in the ice, on the way to her helm.",
+          "text": "You passed her in the ice, on the way to your helm.",
           "still": "still-nada",
           "unless": [
             "NADA_PROMISE"
           ]
         },
         {
-          "text": "Aurie knelt at her ice, and swore to come back. She has not, yet.",
+          "text": "You knelt at her ice, and swore to come back. You have not, yet.",
           "if": [
             "NADA_PROMISE"
           ]
@@ -4511,7 +4511,7 @@
                 "ASKED_DEATH": true
               }
             },
-            "ripple": "Death reaches across the table and touches her hand."
+            "ripple": "Death reaches across the table and touches your hand."
           },
           "ACCUSED_DESIRE": {
             "when": "She accuses Desire of meddling in Unity Kincaid's dream, or of plotting against her.",
@@ -4552,18 +4552,18 @@
           "next": "end-ep3",
           "aftermath": [
             {
-              "text": "The table goes quiet. Death squeezes her hand.",
+              "text": "The table goes quiet. Death squeezes your hand.",
               "still": "still-death-table"
             },
             {
-              "text": "She means to keep her promise.",
+              "text": "You mean to keep your promise.",
               "if": [
                 "NADA_PROMISE"
               ],
               "still": "aurie-hell"
             },
             {
-              "text": "Desire smiles. Aurie is changing, and a queen who changes can be pushed.",
+              "text": "Desire smiles. You are changing, and a queen who changes can be pushed.",
               "still": "still-desire"
             },
             {
@@ -4587,11 +4587,11 @@
           "next": "end-ep3",
           "aftermath": [
             {
-              "text": "Aurie leaves the table. Behind her, Desire laughs softly.",
+              "text": "You leave the table. Behind you, Desire laughs softly.",
               "still": "convocation"
             },
             {
-              "text": "Death watches her go, and says nothing.",
+              "text": "Death watches you go, and says nothing.",
               "still": "still-death-table"
             },
             {
@@ -4645,21 +4645,21 @@
           "still": "convocation"
         },
         {
-          "text": "Aurie goes home to prepare. She is going back into Hell, for Nada.",
+          "text": "You go home to prepare. You are going back into Hell, for Nada.",
           "if": [
             "NADA_QUEST"
           ],
           "still": "aurie-hell"
         },
         {
-          "text": "Aurie tells herself she does not care what Desire thinks. She is lying.",
+          "text": "You tell yourself you do not care what Desire thinks. You are lying.",
           "if": [
             "STORMED_OUT"
           ],
           "still": "still-aurie-desire"
         },
         {
-          "text": "Aurie goes home certain she was right. Death does not call on her for a long time.",
+          "text": "You go home certain you were right. Death does not call on you for a long time.",
           "if": [
             "PRIDE_LOCK"
           ],
@@ -4687,40 +4687,40 @@
       "episodeTitle": "Part Four · Chapter 14 · Hell, Empty",
       "music": "lucifer",
       "fx": "sparks",
-      "recap": "Aurie went back to Hell and found it empty. Lucifer had quit, and gave her the key.",
+      "recap": "You went back to Hell and found it empty. Lucifer had quit, and gave you the key.",
       "beats": [
         {
           "card": "Hell",
           "still": "hell-gates"
         },
         {
-          "text": "Aurie returns to Hell to free Nada, as she told her family she would.",
+          "text": "You return to Hell to free Nada, as you told your family you would.",
           "if": [
             "NADA_QUEST"
           ]
         },
         {
-          "text": "Desire's words would not leave her. Within a week she is standing at the gates of Hell anyway.",
+          "text": "Desire's words would not leave you. Within a week you are standing at the gates of Hell anyway.",
           "if": [
             "STORMED_OUT"
           ]
         },
         {
-          "text": "A letter arrives, sealed in black wax. Lucifer wishes to see her, and Lucifer does not ask twice. She goes.",
+          "text": "A letter arrives, sealed in black wax. Lucifer wishes to see you, and Lucifer does not ask twice. You go.",
           "if": [
             "PRIDE_LOCK"
           ],
           "still": "still-letter"
         },
         {
-          "text": "The last time she came here, she walked past Nada in the ice.",
+          "text": "The last time you came here, you walked past Nada in the ice.",
           "still": "hell-gates",
           "unless": [
             "NADA_PROMISE"
           ]
         },
         {
-          "text": "The last time she came here, she knelt at Nada's ice and promised to come back.",
+          "text": "The last time you came here, you knelt at Nada's ice and promised to come back.",
           "if": [
             "NADA_PROMISE"
           ]
@@ -4731,32 +4731,32 @@
           "fx": "ash"
         },
         {
-          "text": "Aurie walks the silent cells alone. Her footsteps are the only sound left in Hell.",
+          "text": "You walk the silent cells alone. Your footsteps are the only sound left in Hell.",
           "still": "aurie-hell"
         },
         {
           "text": "Every cell stands open. Every chain lies slack. The damned, and the demons, are gone."
         },
         {
-          "text": "Nada's cell is empty too. Aurie stands before it a long time."
+          "text": "Nada's cell is empty too. You stand before it a long time."
         },
         {
-          "text": "Only Lucifer remains, alone on his throne, as if he has been waiting for her.",
+          "text": "Only Lucifer remains, alone on his throne, as if he has been waiting for you.",
           "fx": "sparks",
           "still": "still-lucifer-alone"
         },
         {
-          "text": "Lucifer has not forgotten that she once threatened to take Hell apart, stone by stone.",
+          "text": "Lucifer has not forgotten that you once threatened to take Hell apart, stone by stone.",
           "if": [
             "LUCIFER_AMUSED"
           ]
         },
         {
-          "text": "He tells her plainly. For ten billion years he has kept Hell, because someone had to. He is tired of being everyone's excuse. He has resigned.",
+          "text": "He tells you plainly. For ten billion years he has kept Hell, because someone had to. He is tired of being everyone's excuse. He has resigned.",
           "still": "hell-arena"
         },
         {
-          "text": "He has sent every demon and every damned soul out into the dark. All that is left is the key, and he is giving it to her.",
+          "text": "He has sent every demon and every damned soul out into the dark. All that is left is the key, and he is giving it to you.",
           "still": "still-lucifer-key"
         },
         {
@@ -4764,17 +4764,17 @@
           "who": "lucifer"
         },
         {
-          "text": "He gives it to her because he knows what it will cost her: every power in creation will come to her door for it."
+          "text": "He gives it to you because he knows what it will cost you: every power in creation will come to your door for it."
         },
         {
-          "text": "And he wants one last thing from her: his wings cut off, so he can walk the waking world as an ordinary man.",
+          "text": "And he wants one last thing from you: his wings cut off, so he can walk the waking world as an ordinary man.",
           "still": "hell-arena"
         },
         {
           "text": "He wants it done by the one creature in creation who will not enjoy it."
         },
         {
-          "text": "He has not forgotten the favour she owes him. This is it, he says: cut off his wings.",
+          "text": "He has not forgotten the favour you owe him. This is it, he says: cut off his wings.",
           "if": [
             "LUCIFER_FAVOUR"
           ],
@@ -4830,13 +4830,13 @@
               "clip": "4.1-knife"
             },
             {
-              "text": "He waves the favour away. Watching her refuse, he says, was payment enough.",
+              "text": "He waves the favour away. Watching you refuse, he says, was payment enough.",
               "if": [
                 "LUCIFER_FAVOUR"
               ]
             },
             {
-              "text": "He walks out into the waking world, a free man, and leaves her holding the key to Hell.",
+              "text": "He walks out into the waking world, a free man, and leaves you holding the key to Hell.",
               "clip": "4.1-walkout"
             },
             {
@@ -4867,12 +4867,12 @@
               }
             },
             {
-              "text": "Aurie cuts. The wings fall away into a storm of feathers.",
+              "text": "You cut. The wings fall away into a storm of feathers.",
               "clip": "4.1c",
               "haptic": "jolt"
             },
             {
-              "text": "Lucifer thanks her, which he has never done before, and walks out into the waking world.",
+              "text": "Lucifer thanks you, which he has never done before, and walks out into the waking world.",
               "clip": "4.1-walkout"
             },
             {
@@ -4895,7 +4895,7 @@
       "recap": "Gods, demons, Faerie and Heaven came to the Dreaming to bid for the key to Hell. Azazel held Nada's soul in a jar.",
       "beats": [
         {
-          "text": "By the time Aurie is home, every realm has heard: the Lady of Dreams holds the key to Hell.",
+          "text": "By the time you are home, every realm has heard: the Lady of Dreams holds the key to Hell.",
           "still": "suitors-hall"
         },
         {
@@ -4903,14 +4903,14 @@
           "clip": "aurie-news"
         },
         {
-          "text": "Aurie cannot keep it. An empty Hell draws every power to whoever holds its key, and they will not stop coming."
+          "text": "You cannot keep it. An empty Hell draws every power to whoever holds its key, and they will not stop coming."
         },
         {
-          "text": "So Aurie does what the old laws allow. She invites them all as guests, under her roof, where no guest may harm another.",
+          "text": "So you do what the old laws allow. You invite them all as guests, under your roof, where no guest may harm another.",
           "still": "suitors-hall"
         },
         {
-          "text": "Aurie takes her throne at the head of the long table, and watches them arrive.",
+          "text": "You take your throne at the head of the long table, and watch them arrive.",
           "still": "aurie-host"
         },
         {
@@ -4922,7 +4922,7 @@
           "still": "still-norse"
         },
         {
-          "text": "Aurie looks at Loki once, and sees the mischief in him. He knows she has seen it."
+          "text": "You look at Loki once, and see the mischief in him. He knows you have seen it."
         },
         {
           "text": "Azazel, a lord of Hell, who wants his home back. In a jar at his elbow, a captured soul.",
@@ -4940,19 +4940,19 @@
           "still": "still-angels"
         },
         {
-          "text": "Aurie once told her family that Nada deserved Hell. Looking at the jar, she cannot say it again.",
+          "text": "You once told your family that Nada deserved Hell. Looking at the jar, you cannot say it again.",
           "if": [
             "PRIDE_LOCK"
           ]
         },
         {
-          "text": "And Nada's soul is in that jar. Whatever else happens tonight, Aurie means to leave with it."
+          "text": "And Nada's soul is in that jar. Whatever else happens tonight, you mean to leave with it."
         },
         {
           "gesture": {
             "kind": "duel",
             "by": "azazel",
-            "prompt": "Under her roof no guest may harm another. Azazel tries to make her break that law first.",
+            "prompt": "Under your roof no guest may harm another. Azazel tries to make you break that law first.",
             "within": 12000,
             "rounds": [
               {
@@ -4986,7 +4986,7 @@
           }
         },
         {
-          "text": "Before the night is over, Aurie must choose."
+          "text": "Before the night is over, you must choose."
         }
       ],
       "conversation": {
@@ -5062,7 +5062,7 @@
               "still": "still-angels"
             },
             {
-              "text": "Heaven's light fills the hall. Azazel shrieks. The jar cracks, and Nada's soul spills free into Aurie's hands.",
+              "text": "Heaven's light fills the hall. Azazel shrieks. The jar cracks, and Nada's soul spills free into your hands.",
               "clip": "4.2c"
             }
           ]
@@ -5087,7 +5087,7 @@
               "still": "still-norse"
             },
             {
-              "text": "Aurie must buy Nada's soul from Azazel herself. It costs her a dream she loved.",
+              "text": "You must buy Nada's soul from Azazel yourself. It costs you a dream you loved.",
               "still": "still-azazel"
             }
           ]
@@ -5111,7 +5111,7 @@
               "clip": "4.2-jar"
             },
             {
-              "text": "Hell will be worse than it ever was. That is on Aurie now.",
+              "text": "Hell will be worse than it ever was. That is on you now.",
               "still": "still-azazel"
             }
           ]
@@ -5138,7 +5138,7 @@
               "still": "still-faerie"
             },
             {
-              "text": "Outside her doors, where guest-law ends, Aurie takes Nada's soul from Azazel by force, and Faerie stands beside her.",
+              "text": "Outside your doors, where guest-law ends, you take Nada's soul from Azazel by force, and Faerie stands beside you.",
               "clip": "4.2c"
             }
           ],
@@ -5155,10 +5155,10 @@
       "episodeTitle": "Chapter 16 · Nada",
       "music": "the-years",
       "fx": "glitter",
-      "recap": "Free at last, Nada faced the queen who condemned her.",
+      "recap": "Free at last, Nada faced you, the queen who condemned her.",
       "beats": [
         {
-          "text": "Later, alone, Aurie opens her hand. The small light inside it grows, and becomes a woman.",
+          "text": "Later, alone, you open your hand. The small light inside it grows, and becomes a woman.",
           "ambience": "dreaming",
           "clip": "aurie-ruins",
           "gesture": {
@@ -5172,13 +5172,13 @@
           "still": "still-nada-free"
         },
         {
-          "text": "She was a queen. She loved Aurie, and refused her, because a mortal who loves one of the Endless brings ruin on her people."
+          "text": "She was a queen. She loved you, and refused you, because a mortal who loves one of the Endless brings ruin on her people."
         },
         {
           "text": "In the ice she begged. Free, she can finally say what ten thousand years have taught her."
         },
         {
-          "text": "Now they stand face to face, and neither of them looks away.",
+          "text": "Now you stand face to face, and neither of you looks away.",
           "clip": "aurie-nada"
         },
         {
@@ -5241,14 +5241,14 @@
           "next": "end-ep4",
           "aftermath": [
             {
-              "text": "Nada weeps, and forgives her.",
+              "text": "Nada weeps, and forgives you.",
               "clip": "4.3a"
             },
             {
               "text": "She chooses to be born again, far away, into a brand new life."
             },
             {
-              "text": "And Aurie, for the first time in ten thousand years, feels lighter."
+              "text": "And you, for the first time in ten thousand years, feel lighter."
             }
           ]
         },
@@ -5263,7 +5263,7 @@
           "next": "end-ep4",
           "aftermath": [
             {
-              "text": "Nada strikes her across the face, and walks into the light alone.",
+              "text": "Nada strikes you across the face, and walks into the light alone.",
               "clip": "4.3-strike"
             }
           ]
@@ -5328,7 +5328,7 @@
           "clip": "end4-faerie"
         },
         {
-          "text": "Somewhere in the waking world, a man with no wings plays piano in a bar, and thinks of her kindly.",
+          "text": "Somewhere in the waking world, a man with no wings plays piano in a bar, and thinks of you kindly.",
           "if": [
             "LUCIFER_FREED"
           ],
@@ -5349,24 +5349,24 @@
           "still": "still-nada"
         },
         {
-          "text": "And Nuala of Faerie stays behind in the Dreaming, Faerie's gift to its queen, whoever got the key.",
+          "text": "And Nuala of Faerie stays behind in the Dreaming, Faerie's gift to you, whoever got the key.",
           "still": "still-nuala-glade"
         },
         {
-          "text": "Aurie will not own a person. She makes Nuala a guest, free to go, and gives her a favour to call on whenever she likes."
+          "text": "You will not own a person. You make Nuala a guest, free to go, and give her a favour to call on whenever she likes."
         },
         {
-          "text": "Nuala watches Aurie when she thinks no one can see."
+          "text": "Nuala watches you when she thinks no one can see."
         },
         {
-          "text": "When the last guest has gone, Aurie stands alone at the window of her palace. Ten thousand years, and one woman's face she cannot stop seeing.",
+          "text": "When the last guest has gone, you stand alone at the window of your palace. Ten thousand years, and one woman's face you cannot stop seeing.",
           "still": "still-aurie-window",
           "unless": [
             "NADA_FORGIVEN"
           ]
         },
         {
-          "text": "When the last guest has gone, Aurie stands alone at the window of her palace. For the first time in ten thousand years, the night is quiet.",
+          "text": "When the last guest has gone, you stand alone at the window of your palace. For the first time in ten thousand years, the night is quiet.",
           "if": [
             "NADA_FORGIVEN"
           ],
@@ -5387,27 +5387,27 @@
       "episodeTitle": "Part Five · Chapter 17 · The Muse",
       "music": "library",
       "fx": "dust",
-      "recap": "Lucienne found a prayer that reached the Dreaming while Aurie was imprisoned: Calliope, held captive by a writer.",
+      "recap": "Lucienne found a prayer that reached the Dreaming while you were imprisoned: Calliope, held captive by a writer.",
       "beats": [
         {
           "card": "The Dreaming",
           "still": "library-hub"
         },
         {
-          "text": "The realm is mended. But some prayers came to the Dreaming while Aurie was in the glass, and waited."
+          "text": "The realm is mended. But some prayers came to the Dreaming while you were in the glass, and waited."
         },
         {
           "text": "Lucienne has kept every one. Tonight she brings the oldest still unanswered.",
           "still": "still-aurie-prayers"
         },
         {
-          "text": "It is from Calliope, the eldest of the nine Muses. Once, long ago, Aurie's lover."
+          "text": "It is from Calliope, the eldest of the nine Muses. Once, long ago, your lover."
         },
         {
           "text": "A Muse breathes ideas into whoever holds her. Whoever keeps a Muse writes like a genius."
         },
         {
-          "text": "Nada was not the only woman Aurie once loved, and failed.",
+          "text": "Nada was not the only woman you once loved, and failed.",
           "clip": "aurie-nada"
         },
         {
@@ -5440,16 +5440,16 @@
       "pov": "POV",
       "music": "greek-lament",
       "fx": "dust",
-      "recap": "Aurie found Calliope locked in Richard Madoc's attic.",
+      "recap": "You found Calliope locked in Richard Madoc's attic.",
       "beats": [
         {
-          "text": "The lock turns to sand in Aurie's hand. The door swings open.",
+          "text": "The lock turns to sand in your hand. The door swings open.",
           "sfx": "door-creak",
           "ambience": "night-room",
           "clip": "5.1d"
         },
         {
-          "text": "Aurie stands in the doorway, and for a moment she cannot speak.",
+          "text": "You stand in the doorway, and for a moment you cannot speak.",
           "still": "still-aurie-calliope"
         },
         {
@@ -5505,7 +5505,7 @@
                 "TOLD_CALLIOPE_GLASS": true
               }
             },
-            "ripple": "For the first time, Calliope looks up at her.",
+            "ripple": "For the first time, Calliope looks up at you.",
             "echo": {
               "text": "Dream told Calliope that she too had been a prisoner, and could not hear her prayers.",
               "knownBy": [
@@ -5531,16 +5531,16 @@
           "next": "5.1b",
           "aftermath": [
             {
-              "text": "Aurie touches the cords at her wrists. They pour away as sand.",
+              "text": "You touch the cords at her wrists. They pour away as sand.",
               "clip": "5.1a",
               "sfx": "sand-magic"
             },
             {
-              "text": "Calliope stands, for the first time in sixty years, and does not thank her. She does not need to.",
+              "text": "Calliope stands, for the first time in sixty years, and does not thank you. She does not need to.",
               "still": "still-calliope-free"
             },
             {
-              "text": "Then Aurie goes downstairs to find Richard Madoc.",
+              "text": "Then you go downstairs to find Richard Madoc.",
               "still": "still-madoc"
             }
           ]
@@ -5556,7 +5556,7 @@
           "next": "5.1b",
           "aftermath": [
             {
-              "text": "Calliope stays bound on the bed while Aurie goes down the stairs.",
+              "text": "Calliope stays bound on the bed while you go down the stairs.",
               "still": "still-calliope"
             },
             {
@@ -5575,7 +5575,7 @@
       "pov": "POV",
       "music": "cellar-wait",
       "fx": "flicker",
-      "recap": "Aurie confronted Richard Madoc, the writer who held Calliope captive.",
+      "recap": "You confronted Richard Madoc, the writer who held Calliope captive.",
       "beats": [
         {
           "text": "Madoc is at his desk with a glass of whisky, his latest prize on the shelf behind him.",
@@ -5587,11 +5587,11 @@
           "still": "still-madoc-desk"
         },
         {
-          "text": "He sees a pale woman in black standing in his study, the sand of the attic lock still on her fingers. He understands at once who she has come for.",
+          "text": "He sees you, a pale woman in black, standing in his study, the sand of the attic lock still on your fingers. He understands at once who you have come for.",
           "still": "still-madoc-sees"
         },
         {
-          "text": "His eyes go up to the ceiling, toward the attic room, and back to her."
+          "text": "His eyes go up to the ceiling, toward the attic room, and back to you."
         },
         {
           "text": "That attic door was locked. I locked it myself. I have the only key.",
@@ -5693,7 +5693,7 @@
               "still": "still-calliope-free"
             },
             {
-              "text": "Later, Calliope will ask Aurie to let him go. Aurie will. Not one idea will remain to him, ever again."
+              "text": "Later, Calliope will ask you to let him go. You will. Not one idea will remain to him, ever again."
             }
           ]
         },
@@ -5730,13 +5730,13 @@
               "text": "He writes it on the first page of his new book: none of this was mine."
             },
             {
-              "text": "Then Aurie leaves him to whatever the world decides."
+              "text": "Then you leave him to whatever the world decides."
             },
             {
-              "text": "Calliope looks at Aurie for a long moment. You have changed, she says."
+              "text": "Calliope looks at you for a long moment. You have changed, she says."
             },
             {
-              "text": "Once, Aurie would have burned him without asking her."
+              "text": "Once, you would have burned him without asking her."
             }
           ]
         },
@@ -5755,7 +5755,7 @@
           "next": "5.1c",
           "aftermath": [
             {
-              "text": "Aurie takes every idea he ever had. Madoc sits at his desk and cannot remember what a story is.",
+              "text": "You take every idea he ever had. Madoc sits at his desk and cannot remember what a story is.",
               "still": "still-madoc-ideas"
             },
             {
@@ -5767,7 +5767,7 @@
               "still": "still-calliope-free"
             },
             {
-              "text": "Calliope watches it done, and does not look away. But she does not thank Aurie, either."
+              "text": "Calliope watches it done, and does not look away. But she does not thank you, either."
             }
           ]
         }
@@ -5782,17 +5782,17 @@
       "music": "greek-lyre",
       "fx": "dust",
       "ambience": "park",
-      "recap": "At dawn on Madoc's roof, Calliope spoke to Aurie of their daughter.",
+      "recap": "At dawn on Madoc's roof, Calliope spoke to you of your daughter.",
       "beats": [
         {
-          "text": "At dawn, Calliope finds Aurie on the roof of the house that was her prison, watching London wake.",
+          "text": "At dawn, Calliope finds you on the roof of the house that was her prison, watching London wake.",
           "still": "still-aurie-calliope-dawn"
         },
         {
-          "text": "Three thousand years ago they loved each other. The Endless wear whatever shape they choose. They had a daughter."
+          "text": "Three thousand years ago you loved each other. The Endless wear whatever shape they choose. You had a daughter."
         },
         {
-          "text": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied Aurie, and Aurie's pride turned its back on her. Aurie has never gone back."
+          "text": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago your daughter defied you, and your pride turned its back on her. You have never gone back."
         },
         {
           "text": "Calliope has not said her name to anyone in a very long time. She says it now."
@@ -5835,7 +5835,7 @@
                 "NAMED_ORPHEUS": true
               }
             },
-            "ripple": "Calliope closes her eyes. Something three thousand years old shifts between them."
+            "ripple": "Calliope closes her eyes. Something three thousand years old shifts between you."
           }
         }
       },
@@ -5874,7 +5874,7 @@
           "next": "5.2a",
           "aftermath": [
             {
-              "text": "Calliope says nothing at all. She walks down into the waking city, and Aurie watches her go.",
+              "text": "Calliope says nothing at all. She walks down into the waking city, and you watch her go.",
               "still": "still-calliope-free"
             }
           ]
@@ -5889,22 +5889,22 @@
       "episodeTitle": "Chapter 18 · The Corinthian",
       "music": "corinthian",
       "fx": "flicker",
-      "recap": "Aurie hunted the Corinthian, her runaway nightmare, to a gathering of killers in Georgia.",
+      "recap": "You hunted the Corinthian, your runaway nightmare, to a gathering of killers in Georgia.",
       "beats": [
         {
           "card": "The Dreaming",
           "still": "library-hub"
         },
         {
-          "text": "Aurie goes home to the Dreaming. Calliope is free. But Lucienne's list of what went wrong while Aurie was in the glass is not finished.",
+          "text": "You go home to the Dreaming. Calliope is free. But Lucienne's list of what went wrong while you were in the glass is not finished.",
           "clip": "aurie-news"
         },
         {
-          "text": "Most of the dreams and nightmares that fled while she was gone have come home.",
+          "text": "Most of the dreams and nightmares that fled while you were gone have come home.",
           "still": "still-letter"
         },
         {
-          "text": "Not the Corinthian. Aurie made him herself: a nightmare in the shape of a man, with small mouths where his eyes should be, hidden behind dark glasses.",
+          "text": "Not the Corinthian. You made him yourself: a nightmare in the shape of a man, with small mouths where his eyes should be, hidden behind dark glasses.",
           "still": "still-corinthian"
         },
         {
@@ -5927,7 +5927,7 @@
           "still": "desert-road"
         },
         {
-          "text": "Aurie follows his trail of stolen eyes to a hotel in Georgia. Rose is still on the road, miles away.",
+          "text": "You follow his trail of stolen eyes to a hotel in Georgia. Rose is still on the road, miles away.",
           "still": "desert-road"
         },
         {
@@ -5940,11 +5940,11 @@
           "still": "still-convention"
         },
         {
-          "text": "He is their hero. And Aurie is standing at the back of the hall.",
+          "text": "He is their hero. And you are standing at the back of the hall.",
           "still": "still-aurie-convention"
         },
         {
-          "text": "He sees her. He takes off his dark glasses, and comes for her eyes.",
+          "text": "He sees you. He takes off his dark glasses, and comes for your eyes.",
           "clip": "5.2a-lunge",
           "haptic": "jolt"
         },
@@ -5958,7 +5958,7 @@
           }
         },
         {
-          "text": "Her hand closes on his collar. He stops, an inch from her face, and smiles.",
+          "text": "Your hand closes on his collar. He stops, an inch from your face, and smiles.",
           "still": "still-aurie-convention"
         }
       ],
@@ -5996,7 +5996,7 @@
                 "SAW_CORINTHIAN": true
               }
             },
-            "ripple": "Behind the dark lenses, two small mouths smile at her."
+            "ripple": "Behind the dark lenses, two small mouths smile at you."
           }
         }
       },
@@ -6015,7 +6015,7 @@
           "next": "5.2b",
           "aftermath": [
             {
-              "text": "Aurie raises her hand. The Corinthian comes apart into sand, and is gone.",
+              "text": "You raise your hand. The Corinthian comes apart into sand, and is gone.",
               "clip": "5.2aa",
               "sfx": "sand-magic"
             },
@@ -6024,7 +6024,7 @@
               "still": "still-corinthian-skull"
             },
             {
-              "text": "Then Aurie turns to the killers in their chairs, and makes every one of them see exactly what they are.",
+              "text": "Then you turn to the killers in their chairs, and make every one of them see exactly what they are.",
               "still": "still-aurie-convention"
             }
           ]
@@ -6047,10 +6047,10 @@
               "clip": "5.2aa"
             },
             {
-              "text": "Lucienne will lock that sand away until Aurie is ready to shape him again."
+              "text": "Lucienne will lock that sand away until you are ready to shape him again."
             },
             {
-              "text": "Then Aurie turns to the killers in their chairs, and makes every one of them see exactly what they are."
+              "text": "Then you turn to the killers in their chairs, and make every one of them see exactly what they are."
             }
           ]
         },
@@ -6086,7 +6086,7 @@
       "pov": "3P",
       "music": "corinthian",
       "fx": "dust",
-      "recap": "Aurie let the Corinthian go. He took the long road south, and came within one night of Rose's brother.",
+      "recap": "You let the Corinthian go. He took the long road south, and came within one night of Rose's brother.",
       "beats": [
         {
           "card": "Somewhere in America",
@@ -6107,7 +6107,7 @@
           "still": "still-rose-jed"
         },
         {
-          "text": "Aurie feels every dream he walks through. She chose this.",
+          "text": "You feel every dream he walks through. You chose this.",
           "still": "still-jed-sleeps"
         }
       ],
@@ -6126,12 +6126,12 @@
       "recap": "The Corinthian reached you before you could catch him.",
       "beats": [
         {
-          "text": "He takes her eyes, the way he has taken a thousand others.",
+          "text": "He takes your eyes, the way he has taken a thousand others.",
           "clip": "5.2a-fail",
           "haptic": "jolt"
         },
         {
-          "text": "She made him. She should have known what he would do with her.",
+          "text": "You made him. You should have known what he would do with you.",
           "style": "hook"
         }
       ]
@@ -6168,7 +6168,7 @@
           "text": "Lucienne's library is coming apart, page by page. Rose Walker is a vortex."
         },
         {
-          "text": "Aurie walks into the heart of the storm, and every torn page in the air turns to look at her.",
+          "text": "You walk into the heart of the storm, and every torn page in the air turns to look at you.",
           "still": "still-aurie-vortex"
         },
         {
@@ -6181,10 +6181,10 @@
           }
         },
         {
-          "text": "Dream knows only one way to end a vortex: unmake the dreamer."
+          "text": "You know only one way to end a vortex: unmake the dreamer."
         },
         {
-          "text": "Aurie finds her at the centre of it, small and terrified.",
+          "text": "You find her at the centre of it, small and terrified.",
           "still": "still-rose-vortex"
         }
       ],
@@ -6240,11 +6240,11 @@
           "next": "5.2c",
           "aftermath": [
             {
-              "text": "Aurie raises her hand. Rose does not run. She only closes her eyes.",
+              "text": "You raise your hand. Rose does not run. She only closes her eyes.",
               "still": "still-aurie-raises-hand"
             },
             {
-              "text": "And a voice behind them says: wait.",
+              "text": "And a voice behind you says: wait.",
               "still": "still-unity"
             }
           ]
@@ -6268,11 +6268,11 @@
           "next": "5.2c",
           "aftermath": [
             {
-              "text": "Aurie lowers her hand. Around them, the library tears, shelf by shelf.",
+              "text": "You lower your hand. Around you, the library tears, shelf by shelf.",
               "clip": "5.2ba"
             },
             {
-              "text": "And a voice behind them says: there is.",
+              "text": "And a voice behind you says: there is.",
               "clip": "5.2ca"
             }
           ],
@@ -6296,10 +6296,10 @@
           "ambience": "dreaming"
         },
         {
-          "text": "Unity Kincaid. The girl who fell asleep in 1916, while Aurie was in the glass, and slept for seventy years."
+          "text": "Unity Kincaid. The girl who fell asleep in 1916, while you were in the glass, and slept for seventy years."
         },
         {
-          "text": "She woke the night Aurie broke free, an old woman."
+          "text": "She woke the night you broke free, an old woman."
         },
         {
           "text": "She has walked a long way through the shared dream, from a nursing home in England."
@@ -6311,16 +6311,16 @@
           "text": "Years later, a grown woman still asleep, Unity bore a child, and never knew the father. In her dream, the stranger smelled of roses. It was Desire, wearing a man's shape."
         },
         {
-          "text": "That makes Rose of Desire's blood, and so of Aurie's own family. And one of the Endless who spills family blood answers to the Kindly Ones, the old avengers of family blood."
+          "text": "That makes Rose of Desire's blood, and so of your own family. And one of the Endless who spills family blood answers to the Kindly Ones, the old avengers of family blood."
         },
         {
-          "text": "Aurie spoke with her once, in her dream, long ago.",
+          "text": "You spoke with her once, in her dream, long ago.",
           "unless": [
             "UNITY_PROMISE"
           ]
         },
         {
-          "text": "Long ago, in that dream, Aurie promised to come back for her. She is very late. Unity forgives her.",
+          "text": "Long ago, in that dream, you promised to come back for her. You are very late. Unity forgives you.",
           "if": [
             "UNITY_PROMISE"
           ]
@@ -6418,7 +6418,7 @@
               "still": "still-rose-morning"
             },
             {
-              "text": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+              "text": "Rose will never forget that you raised a hand to kill her.",
               "if": [
                 "ROSE_THREATENED"
               ],
@@ -6456,7 +6456,7 @@
               "still": "still-rose-morning"
             },
             {
-              "text": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+              "text": "Rose will never forget that you raised a hand to kill her.",
               "if": [
                 "ROSE_THREATENED"
               ],
@@ -6476,10 +6476,10 @@
       "music": "wings",
       "fx": "dust",
       "ambience": "night-room",
-      "recap": "Rose woke in Florida and spoke to Aurie one last time.",
+      "recap": "Rose woke in Florida and spoke to you one last time.",
       "beats": [
         {
-          "text": "Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.",
+          "text": "Morning, in a boarding house in Florida. Rose Walker wakes, and you, the lady from her dreams, are sitting in the chair by the window.",
           "clip": "5.2e-wake"
         },
         {
@@ -6541,7 +6541,7 @@
           "next": "5.2d",
           "aftermath": [
             {
-              "text": "Rose does not thank her. But that night, and every night after, she dreams of her brother laughing in the sun.",
+              "text": "Rose does not thank you. But that night, and every night after, she dreams of her brother laughing in the sun.",
               "still": "still-jed-sun"
             }
           ]
@@ -6553,7 +6553,7 @@
           "next": "5.2d",
           "aftermath": [
             {
-              "text": "Aurie leaves the way she came. Rose sits in the sunlight for a long time, and then goes to wake her brother."
+              "text": "You leave the way you came. Rose sits in the sunlight for a long time, and then goes to wake her brother."
             }
           ]
         }
@@ -6566,25 +6566,25 @@
       "pov": "POV",
       "music": "desire",
       "fx": "glitter",
-      "recap": "Aurie confronted Desire, who had planned the vortex to make her kill her own kin.",
+      "recap": "You confronted Desire, who had planned the vortex to make you kill your own kin.",
       "beats": [
         {
-          "text": "Aurie does not go home. There is one visit she owes first.",
+          "text": "You do not go home. There is one visit you owe first.",
           "still": "desert-road"
         },
         {
-          "text": "Desire lives inside a vast statue of itself. Its rooms are in the statue's heart. Aurie walks straight in.",
+          "text": "Desire lives inside a vast statue of itself. Its rooms are in the statue's heart. You walk straight in.",
           "still": "still-desire",
           "ambience": "dreaming"
         },
         {
-          "text": "Desire fathered Unity's child on purpose, so the vortex would pass to Aurie's own kin. It hoped Aurie would kill a child of her own family, and be destroyed for it."
+          "text": "Desire fathered Unity's child on purpose, so the vortex would pass to your own kin. It hoped you would kill a child of your own family, and be destroyed for it."
         },
         {
           "text": "Desire is lounging on a velvet couch, and does not pretend to be surprised."
         },
         {
-          "text": "Aurie stands in the doorway of its red room and does not sit.",
+          "text": "You stand in the doorway of its red room and do not sit.",
           "still": "still-aurie-desire"
         }
       ],
@@ -6646,7 +6646,7 @@
           "next": "5.3",
           "aftermath": [
             {
-              "text": "Aurie leaves. Behind her, Desire laughs, and the laugh goes on a little too long.",
+              "text": "You leave. Behind you, Desire laughs, and the laugh goes on a little too long.",
               "still": "still-desire"
             }
           ]
@@ -6661,7 +6661,7 @@
       "music": "despair",
       "fx": "mist",
       "ambience": "despair",
-      "recap": "On the way home from Desire, Aurie passed through Despair's grey realm, and her sister warned her.",
+      "recap": "On the way home from Desire, you passed through Despair's grey realm, and your sister warned you.",
       "beats": [
         {
           "text": "The way home from Desire's heart runs through the realm of its twin.",
@@ -6679,11 +6679,11 @@
           "text": "You frightened our sibling, she says. Desire does not forgive being frightened. It will not stop now. It never does."
         },
         {
-          "text": "Aurie sees her own face in the mirror beside Despair, and for a moment does not know which of them is reflected.",
+          "text": "You see your own face in the mirror beside Despair, and for a moment do not know which of you is reflected.",
           "still": "still-aurie-mirror"
         },
         {
-          "text": "Then she walks on, and the grey closes behind her."
+          "text": "Then you walk on, and the grey closes behind you."
         }
       ],
       "next": "5.3"
@@ -6695,10 +6695,10 @@
       "episodeTitle": "Chapter 20 · Men of Good Fortune",
       "music": "tavern",
       "fx": "embers",
-      "recap": "In 1389 Death granted Hob Gadling his wish never to die, and Aurie agreed to meet him once every hundred years.",
+      "recap": "In 1389 Death granted Hob Gadling his wish never to die, and you agreed to meet him once every hundred years.",
       "beats": [
         {
-          "text": "There is one more appointment Aurie keeps. She has kept it every hundred years for six centuries.",
+          "text": "There is one more appointment you keep. You have kept it every hundred years for six centuries.",
           "still": "tavern-1989"
         },
         {
@@ -6706,7 +6706,7 @@
           "still": "tavern-1389"
         },
         {
-          "text": "Aurie and her sister Death sit in the corner of a smoky London tavern, watching the living.",
+          "text": "You and your sister Death sit in the corner of a smoky London tavern, watching the living.",
           "clip": "5.3a"
         },
         {
@@ -6715,11 +6715,11 @@
           "sfx": "tavern-laughter"
         },
         {
-          "text": "Curious what a man who refuses death would make of forever, Aurie asks her sister a favour: let this one live until he asks to die. Death laughs, and agrees.",
+          "text": "Curious what a man who refuses death would make of forever, you ask your sister a favour: let this one live until he asks to die. Death laughs, and agrees.",
           "clip": "5.3a"
         },
         {
-          "text": "Aurie walks over to his table. Meet me here in a hundred years, she tells him, and tell me if you still think so.",
+          "text": "You walk over to his table, and tell him to meet you here in a hundred years, and to tell you then if he still thinks so.",
           "still": "still-hob-1389"
         },
         {
@@ -6746,7 +6746,7 @@
           }
         },
         {
-          "text": "A young writer in the corner, Will Shaxberd, begs Aurie for the gift of telling stories. She makes him a bargain: the gift of stories, in return for two plays, one day."
+          "text": "A young writer in the corner, Will Shaxberd, begs you for the gift of telling stories. You make him a bargain: the gift of stories, in return for two plays, one day."
         },
         {
           "card": "1689",
@@ -6799,7 +6799,7 @@
           "next": "5.3b",
           "aftermath": [
             {
-              "text": "Aurie says nothing. Hob laughs and pours the wine, and the ships keep sailing."
+              "text": "You say nothing. Hob laughs and pours the wine, and the ships keep sailing."
             }
           ]
         }
@@ -6814,7 +6814,7 @@
       "pov": "POV",
       "music": "cellar-wait",
       "fx": "embers",
-      "recap": "In 1889 Hob told Aurie she kept coming back because she was lonely, and that he was her friend.",
+      "recap": "In 1889 Hob told you you kept coming back because you were lonely, and that he was your friend.",
       "beats": [
         {
           "card": "1889",
@@ -6875,7 +6875,7 @@
                 "ASKED_HOB_LIFE": true
               }
             },
-            "ripple": "Hob talks until the candle burns down, and Aurie does not stop him."
+            "ripple": "Hob talks until the candle burns down, and you do not stop him."
           }
         }
       },
@@ -6894,11 +6894,11 @@
           "next": "5.3w",
           "aftermath": [
             {
-              "text": "Aurie turns, and walks out into the London fog.",
+              "text": "You turn, and walk out into the London fog.",
               "still": "still-aurie-fog"
             },
             {
-              "text": "Behind her, Hob calls out: I'll be here in a hundred years. I'll wait for you."
+              "text": "Behind you, Hob calls out: I'll be here in a hundred years. I'll wait for you."
             }
           ]
         },
@@ -6918,7 +6918,7 @@
           "next": "5.3c",
           "aftermath": [
             {
-              "text": "Hob grins like a boy, and orders another round, and Aurie lets him."
+              "text": "Hob grins like a boy, and orders another round, and you let him."
             }
           ]
         }
@@ -6932,25 +6932,25 @@
       "music": "cellar-wait",
       "fx": "mist",
       "ambience": "rain",
-      "recap": "Aurie walked out on Hob in 1889, and spent the night alone in the London fog.",
+      "recap": "You walked out on Hob in 1889, and spent the night alone in the London fog.",
       "beats": [
         {
-          "text": "The fog of 1889 is thick enough to lose a city in. Aurie walks into it, and lets it close behind her.",
+          "text": "The fog of 1889 is thick enough to lose a city in. You walk into it, and let it close behind you.",
           "still": "still-aurie-fog"
         },
         {
-          "text": "She walks past the sleeping poor on the steps of churches, and gives each of them one warm dream. It costs her nothing. She does it anyway.",
+          "text": "You walk past the sleeping poor on the steps of churches, and give each of them one warm dream. It costs you nothing. You do it anyway.",
           "clip": "5.3x"
         },
         {
-          "text": "At the river she stops, and stands until the lamps go out.",
+          "text": "At the river you stop, and stand until the lamps go out.",
           "clip": "5.3y"
         },
         {
-          "text": "A man who cannot die has just called her his friend, and she walked away from him, and she does not entirely know why."
+          "text": "A man who cannot die has just called you his friend, and you walked away from him, and you do not entirely know why."
         },
         {
-          "text": "Behind her, in the fog, a drunk man is still sitting in a tavern with two glasses, refusing to go home.",
+          "text": "Behind you, in the fog, a drunk man is still sitting in a tavern with two glasses, refusing to go home.",
           "still": "still-hob-two-glasses"
         }
       ],
@@ -6963,7 +6963,7 @@
       "pov": "POV",
       "music": "tavern",
       "fx": "dust",
-      "recap": "In 1989, a year late in her own life, Aurie kept the appointment with Hob Gadling.",
+      "recap": "In 1989, a year late in your own life, you kept the appointment with Hob Gadling.",
       "beats": [
         {
           "card": "The White Horse · 1989",
@@ -6974,14 +6974,14 @@
           "clip": "5.3ca"
         },
         {
-          "text": "For seventy years the world had slept badly. He had been afraid she would not come."
+          "text": "For seventy years the world had slept badly. He had been afraid you would not come."
         },
         {
-          "text": "Aurie sits down across from him, and lifts the flat pint, and almost smiles.",
+          "text": "You sit down across from him, and lift the flat pint, and almost smile.",
           "clip": "aurie-hob"
         },
         {
-          "text": "A hundred years ago she walked out on him. He has bought her a drink anyway.",
+          "text": "A hundred years ago you walked out on him. He has bought you a drink anyway.",
           "if": [
             "HOB_WALKED"
           ]
@@ -7060,7 +7060,7 @@
           "next": "end-ep5",
           "aftermath": [
             {
-              "text": "Hob raises his glass. To friends, he says. Aurie raises hers.",
+              "text": "Hob raises his glass. To friends, he says. You raise yours.",
               "still": "still-hob-1989"
             }
           ],
@@ -7077,11 +7077,11 @@
           "next": "end-ep5",
           "aftermath": [
             {
-              "text": "They drink. Hob talks, and Aurie listens, and the afternoon goes by.",
+              "text": "You drink. Hob talks, and you listen, and the afternoon goes by.",
               "still": "still-hob-1989"
             },
             {
-              "text": "He doesn't need her to say it. But he would have liked to hear it."
+              "text": "He doesn't need you to say it. But he would have liked to hear it."
             }
           ]
         }
@@ -7128,7 +7128,7 @@
           "still": "still-skull-shelf"
         },
         {
-          "text": "A heap of dark sand waits in a locked box for Aurie to shape it again.",
+          "text": "A heap of dark sand waits in a locked box for you to shape it again.",
           "if": [
             "CORINTHIAN_REMADE"
           ],
@@ -7193,7 +7193,7 @@
           "text": "The Dreaming is whole again. Lucienne has counted every dream that came home, and every one that did not."
         },
         {
-          "text": "Aurie walks her realm differently now. She stops. She listens. Lucienne has noticed, and says nothing."
+          "text": "You walk your realm differently now. You stop. You listen. Lucienne has noticed, and says nothing."
         },
         {
           "text": "Then a raven lands on the reading table, scattering Lucienne's papers.",
@@ -7201,7 +7201,7 @@
           "clip": "6.0a"
         },
         {
-          "text": "Long ago, Aurie always kept a raven: a dreamer who died, and chose to stay and serve. There has not been one since she was taken."
+          "text": "Long ago, you always kept a raven: a dreamer who died, and chose to stay and serve. There has not been one since you were taken."
         },
         {
           "text": "This one was a man named Matthew, until last night. He died alone, and in his last dream he asked not to be sent on.",
@@ -7267,7 +7267,7 @@
               }
             },
             {
-              "text": "Matthew hops onto her shoulder, very carefully. Lucienne pretends not to smile.",
+              "text": "Matthew hops onto your shoulder, very carefully. Lucienne pretends not to smile.",
               "still": "still-aurie-raven"
             }
           ],
@@ -7337,7 +7337,7 @@
           "text": "They wanted a little Dreaming of their own, with a king and queen to rule it. The ghost was Hector Hall, and they drew his grieving wife into sleep beside him."
         },
         {
-          "text": "Nothing is built in the Dreaming that its queen did not dream. The little house is stolen, room by room, from her realm.",
+          "text": "Nothing is built in the Dreaming that you did not dream. The little house is stolen, room by room, from your realm.",
           "still": "false-house"
         },
         {
@@ -7349,18 +7349,18 @@
           "still": "still-lyta"
         },
         {
-          "text": "A child carried two years inside the Dreaming is of the Dreaming. Aurie can feel him, like a pulse in her own realm. One day, perhaps, the Dreaming will want him for its own."
+          "text": "A child carried two years inside the Dreaming is of the Dreaming. You can feel him, like a pulse in your own realm. One day, perhaps, the Dreaming will want him for its own."
         },
         {
           "text": "Her husband Hector is a ghost who doesn't know he is dead.",
           "still": "still-lyta"
         },
         {
-          "text": "The dead belong to Aurie's sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.",
+          "text": "The dead belong to your sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.",
           "still": "still-lyta"
         },
         {
-          "text": "Aurie walks into the little house as if she owns it. She does.",
+          "text": "You walk into the little house as if you own it. You do.",
           "still": "still-aurie-false-house",
           "gesture": {
             "kind": "find",
@@ -7373,21 +7373,21 @@
           }
         },
         {
-          "text": "Hector looks up from his armchair, puzzled and polite, as if she were a neighbour."
+          "text": "Hector looks up from his armchair, puzzled and polite, as if you were a neighbour."
         },
         {
-          "text": "Brute and Glob see her face, and run. There is only one way to end this, and it will break Lyta's heart.",
+          "text": "Brute and Glob see your face, and run. There is only one way to end this, and it will break Lyta's heart.",
           "still": "still-aurie-false-house"
         },
         {
           "text": "Lucienne will find Brute and Glob. They will come home in chains."
         },
         {
-          "text": "Aurie unmakes the false house. As it comes apart into glittering sand, so does Hector.",
+          "text": "You unmake the false house. As it comes apart into glittering sand, so does Hector.",
           "clip": "6.1a"
         },
         {
-          "text": "Lyta screams his name. Then she turns on Aurie."
+          "text": "Lyta screams his name. Then she turns on you."
         }
       ],
       "conversation": {
@@ -7444,7 +7444,7 @@
           "next": "6.1b",
           "aftermath": [
             {
-              "text": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
+              "text": "You send Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
               "still": "still-lyta-wakes"
             },
             {
@@ -7466,7 +7466,7 @@
           "next": "6.2p",
           "aftermath": [
             {
-              "text": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
+              "text": "You send Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
               "still": "still-lyta-wakes"
             },
             {
@@ -7488,7 +7488,7 @@
           "next": "6.2p",
           "aftermath": [
             {
-              "text": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
+              "text": "You send Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
               "still": "still-lyta-wakes"
             },
             {
@@ -7506,7 +7506,7 @@
       "pov": "3P",
       "music": "lullaby",
       "fx": "rain",
-      "recap": "Lyta swore that no one would ever take her son. She meant Aurie.",
+      "recap": "Lyta swore that no one would ever take her son. She meant you.",
       "beats": [
         {
           "text": "Lyta does not sleep that night, or the next.",
@@ -7538,7 +7538,7 @@
       "fx": "glitter",
       "ambience": "dreaming",
       "episodeTitle": "Chapter 23 · The Prodigal",
-      "recap": "Delirium, the youngest of the Endless, asked her family to help her find their lost brother. Only Aurie listened.",
+      "recap": "Delirium, the youngest of the Endless, asked her family to help her find their lost brother. Only you listened.",
       "beats": [
         {
           "card": "Some weeks later",
@@ -7569,7 +7569,7 @@
           "text": "Lucienne opens the palace door, and is very polite to the fish."
         },
         {
-          "text": "Aurie looks up from her throne, and her youngest sister runs to her across the hall.",
+          "text": "You look up from your throne, and your youngest sister runs to you across the hall.",
           "still": "still-aurie-delirium"
         }
       ],
@@ -7612,7 +7612,7 @@
           "next": "6.2",
           "aftermath": [
             {
-              "text": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once.",
+              "text": "Delirium throws her arms around you. Every fish in the hall turns gold at once.",
               "clip": "6.2p-hug"
             }
           ]
@@ -7643,7 +7643,7 @@
       "pov": "POV",
       "music": "delirium",
       "fx": "glitter",
-      "recap": "Delirium begged Aurie to help find their lost brother Destruction. The search through the waking world failed.",
+      "recap": "Delirium begged you to help find your lost brother Destruction. The search through the waking world failed.",
       "beats": [
         {
           "card": "The waking world",
@@ -7651,7 +7651,7 @@
           "ambience": "desert"
         },
         {
-          "text": "They set out the next morning, two of the Endless in a borrowed car, as mortals do. Destruction left no trail in any realm. He can only be found the way mortals find each other, one name at a time.",
+          "text": "You set out the next morning, two of the Endless in a borrowed car, as mortals do. Destruction left no trail in any realm. He can only be found the way mortals find each other, one name at a time.",
           "still": "still-aurie-roadtrip"
         },
         {
@@ -7669,7 +7669,7 @@
           "who": "delirium"
         },
         {
-          "text": "Aurie pulls over, somewhere in the middle of nowhere.",
+          "text": "You pull over, somewhere in the middle of nowhere.",
           "still": "still-delirium-frog",
           "sfx": "frog",
           "gesture": {
@@ -7703,7 +7703,7 @@
           "next": "6.2r",
           "aftermath": [
             {
-              "text": "Delirium whispers to the frog for a long time. When she climbs back into the car, her little fish have turned gold, and she holds Aurie's hand all the way to the next town."
+              "text": "Delirium whispers to the frog for a long time. When she climbs back into the car, her little fish have turned gold, and she holds your hand all the way to the next town."
             }
           ],
           "remembered": "Delirium will remember that."
@@ -7737,46 +7737,46 @@
       "pov": "3P",
       "music": "escape",
       "fx": "dust",
-      "recap": "Everyone who knew where Destruction went is dying before Aurie and Delirium can reach them. Only one person left knows, and cannot die: Aurie's daughter.",
+      "recap": "Everyone who knew where Destruction went is dying before you and Delirium can reach them. Only one person left knows, and cannot die: your daughter.",
       "beats": [
         {
           "card": "The waking world · the search",
           "still": "still-delirium-list"
         },
         {
-          "text": "Delirium has a list, written in purple crayon: everyone who ever knew where their brother went."
+          "text": "Delirium has a list, written in purple crayon: everyone who ever knew where your brother went."
         },
         {
           "text": "The first name is an old lawyer in a little desert town in Spain, who has kept Destruction's papers for sixty years."
         },
         {
-          "text": "As they cross the street toward his office, the whole old building simply falls down, in a roar of brick and dust.",
+          "text": "As you cross the street toward his office, the whole old building simply falls down, in a roar of brick and dust.",
           "clip": "6.2r-a",
           "sfx": "collapse"
         },
         {
-          "text": "Delirium holds Aurie's sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found."
+          "text": "Delirium holds your sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found."
         },
         {
-          "text": "Aurie does not answer. There are two more names on the list. By the time they reach them, both are dead, one in a fire, one in a flood.",
+          "text": "You do not answer. There are two more names on the list. By the time you reach them, both are dead, one in a fire, one in a flood.",
           "still": "still-delirium-list"
         },
         {
           "text": "Delirium crosses them out, very slowly. The crayon breaks."
         },
         {
-          "text": "Aurie has already decided. She drives south and east, across borders, until the road runs out at the top of a cliff above a dark blue sea, and stops the car.",
+          "text": "You have already decided. You drive south and east, across borders, until the road runs out at the top of a cliff above a dark blue sea, and stop the car.",
           "still": "still-seacliff-car",
           "ambience": "sea"
         },
         {
-          "text": "There is one person left who knew him, she says. Someone who cannot die. Destruction loved his niece. He visited her long after the rest of the family forgot her. The Dreaming heard her dream of him."
+          "text": "There is one person left who knew him, you say. Someone who cannot die. Destruction loved his niece. He visited her long after the rest of the family forgot her. The Dreaming heard her dream of him."
         },
         {
           "text": "Who? Delirium asks."
         },
         {
-          "text": "My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
+          "text": "My daughter, you say. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
         },
         {
           "text": "Delirium claps her hands. A boat! she says. We have to go in a boat. Please.",
@@ -7812,14 +7812,14 @@
       "music": "delirium",
       "fx": "glitter",
       "ambience": "dreaming",
-      "recap": "Aurie hurt Delirium on the road, and went into her realm to find her and say sorry.",
+      "recap": "You hurt Delirium on the road, and went into her realm to find her and say sorry.",
       "beats": [
         {
           "text": "Delirium has gone somewhere inside herself, and her body sits in the car like an empty coat.",
           "still": "still-delirium-empty"
         },
         {
-          "text": "So Aurie follows her in: into Delirium's realm, where the colours have no names and the ground changes its mind.",
+          "text": "So you follow her in: into Delirium's realm, where the colours have no names and the ground changes its mind.",
           "still": "still-aurie-delirium-realm"
         },
         {
@@ -7827,10 +7827,10 @@
           "still": "still-delirium-realm"
         },
         {
-          "text": "Every few steps the ground forgets it is ground, and Aurie has to remind it."
+          "text": "Every few steps the ground forgets it is ground, and you have to remind it."
         },
         {
-          "text": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister."
+          "text": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at you."
         },
         {
           "text": "Her little fish lie on the ground around her, grey, and not swimming."
@@ -7882,7 +7882,7 @@
           "next": "6.2r",
           "aftermath": [
             {
-              "text": "Delirium takes her hand. When Aurie opens her eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
+              "text": "Delirium takes your hand. When you open your eyes in the car, your sister's colours are coming back, slowly, like a sunrise.",
               "still": "still-roadtrip"
             }
           ],
@@ -7913,7 +7913,7 @@
       "music": "delirium",
       "fx": "dust",
       "ambience": "dreaming",
-      "recap": "Aurie refused Delirium, then changed her mind and went after her.",
+      "recap": "You refused Delirium, then changed your mind and went after her.",
       "beats": [
         {
           "text": "The hall is very quiet after she has gone. One grey fish is still circling the throne, lost.",
@@ -7932,11 +7932,11 @@
           ]
         },
         {
-          "text": "Aurie sits with it for a long time. Then she stands, and goes after her sister.",
+          "text": "You sit with it for a long time. Then you stand, and go after your sister.",
           "still": "still-aurie-delirium"
         },
         {
-          "text": "She finds Delirium on the palace steps, drawing sad faces in the sand. I'm sorry, Aurie says. I'll come."
+          "text": "You find Delirium on the palace steps, drawing sad faces in the sand. I'm sorry, you say. I'll come."
         }
       ],
       "next": "6.2"
@@ -7948,14 +7948,14 @@
       "music": "greek-lyre",
       "fx": "glitter",
       "ambience": "sea",
-      "recap": "Aurie and Delirium crossed the Aegean in a fisherman's boat, and Aurie told her sister about the daughter she had abandoned.",
+      "recap": "You and Delirium crossed the Aegean in a fisherman's boat, and you told your sister about the daughter you had abandoned.",
       "beats": [
         {
           "card": "The Aegean Sea · sunset",
           "clip": "6.2s-a"
         },
         {
-          "text": "They leave the car on the cliff and take a fisherman's boat, because Delirium wants to, and because Aurie is in no hurry to arrive."
+          "text": "You leave the car on the cliff and take a fisherman's boat, because Delirium wants to, and because you are in no hurry to arrive."
         },
         {
           "text": "Delirium trails her hand in the water. Little coloured fish follow it, and after a while, some real ones too."
@@ -7965,10 +7965,10 @@
           "still": "still-aurie-boat"
         },
         {
-          "text": "No, says Aurie. I didn't."
+          "text": "No, you say. I didn't."
         },
         {
-          "text": "And then, because the sea is very wide and her sister is still waiting, she tells her."
+          "text": "And then, because the sea is very wide and your sister is still waiting, you tell her."
         }
       ],
       "next": "6.2o",
@@ -7981,31 +7981,31 @@
       "music": "greek-lyre",
       "fx": "dust",
       "ambience": "greek-grove",
-      "recap": "Aurie's daughter Orphea lost her bride Eurydice, went down to the dead to bring her back, and looked back. Aurie refused to help her, and told her she was dead to her.",
+      "recap": "Your daughter Orphea lost her bride Eurydice, went down to the dead to bring her back, and looked back. You refused to help her, and told her she was dead to you.",
       "beats": [
         {
           "card": "Thrace · three thousand years ago",
           "clip": "6.2o-a"
         },
         {
-          "text": "Once, Aurie and the Muse Calliope had a daughter. Orphea, whose songs could make the stones weep."
+          "text": "Once, you and the Muse Calliope had a daughter. Orphea, whose songs could make the stones weep."
         },
         {
-          "text": "She loved a dancer called Eurydice. On their wedding day, in an olive grove full of music, Aurie came, and even smiled."
+          "text": "She loved a dancer called Eurydice. On their wedding day, in an olive grove full of music, you came, and even smiled."
         },
         {
           "text": "That same afternoon, Eurydice ran laughing into the long grass, and stepped on a snake, and died.",
           "still": "still-eurydice-snake"
         },
         {
-          "text": "Orphea came to her mother's throne, and knelt, and begged her to bring her bride back.",
+          "text": "Orphea came to your throne, and knelt, and begged you to bring her bride back.",
           "still": "still-aurie-refusal"
         },
         {
-          "text": "Aurie told her the dead belong to her sister, and refused. She was not cruel. She was correct. To her, that was the same thing."
+          "text": "You told her the dead belong to your sister, and refused. You were not cruel. You were correct. To you, that was the same thing."
         },
         {
-          "text": "So Orphea went down alone, into the land of the dead, and stood before the old king and queen of the Greek dead, who keep that land for Aurie's sister, and sang.",
+          "text": "So Orphea went down alone, into the land of the dead, and stood before the old king and queen of the Greek dead, who keep that land for your sister, and sang.",
           "clip": "6.2o-b",
           "ambience": "underworld"
         },
@@ -8065,7 +8065,7 @@
           "ambience": "stream"
         },
         {
-          "text": "Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against her mother's word, and Aurie's pride never forgave it. She told her she was dead to her, and never went to see her again."
+          "text": "Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against your word, and your pride never forgave it. You told her she was dead to you, and never went to see her again."
         },
         {
           "card": "The Aegean Sea · now",
@@ -8073,7 +8073,7 @@
           "ambience": "sea"
         },
         {
-          "text": "In the boat, Delirium is quiet for a long time. Then she takes her sister's hand, and does not let go."
+          "text": "In the boat, Delirium is quiet for a long time. Then she takes your hand, and does not let go."
         }
       ],
       "next": "6.3"
@@ -8085,7 +8085,7 @@
       "pov": "POV",
       "music": "greek-lyre",
       "fx": "flicker",
-      "recap": "Aurie went to her daughter Orphea, a living head kept in a sea cave on Lesbos, to ask where Destruction is.",
+      "recap": "You went to your daughter Orphea, a living head kept in a sea cave on Lesbos, to ask where Destruction is.",
       "beats": [
         {
           "card": "Lesbos · a sea cave",
@@ -8096,10 +8096,10 @@
           "still": "still-aurie-shrine"
         },
         {
-          "text": "Aurie climbs the steps to the cave alone, and stops at the door."
+          "text": "You climb the steps to the cave alone, and stop at the door."
         },
         {
-          "text": "Calliope sent word to Orphea that Aurie had promised to come, one day. She has listened for her footsteps ever since.",
+          "text": "Calliope sent word to Orphea that you had promised to come, one day. She has listened for your footsteps ever since.",
           "if": [
             "CALLIOPE_ASKED_ORPHEUS"
           ]
@@ -8115,7 +8115,7 @@
           "text": "Across the water, a small island is catching the last of the sun. Orphea keeps glancing toward it."
         },
         {
-          "text": "Once, to Calliope, Aurie spoke her name with sorrow. Calliope must have told her that her mother grieves.",
+          "text": "Once, to Calliope, you spoke her name with sorrow. Calliope must have told her that you grieve.",
           "if": [
             "NAMED_ORPHEUS"
           ],
@@ -8127,7 +8127,7 @@
           "text": "Destruction once told her that his family might come looking for him one day."
         },
         {
-          "text": "Death will not take a child of the Endless. Only her parent can let her go, and to do it is to spill her own family's blood."
+          "text": "Death will not take a child of the Endless. Only you can let her go, and to do it is to spill your own family's blood."
         }
       ],
       "conversation": {
@@ -8198,7 +8198,7 @@
           "next": "6.4",
           "aftermath": [
             {
-              "text": "She tells her: the little island across the water, the one with the sun on it. Their brother has been painting."
+              "text": "She tells you: the little island across the water, the one with the sun on it. Your brother has been painting."
             },
             {
               "text": "Come back, Mother, Orphea says. You promised."
@@ -8219,7 +8219,7 @@
           "next": "6.4",
           "aftermath": [
             {
-              "text": "She tells her anyway. Three thousand years, and still she cannot refuse her mother.",
+              "text": "She tells you anyway. Three thousand years, and still she cannot refuse you.",
               "still": "still-orpheus"
             }
           ],
@@ -8235,14 +8235,14 @@
       "pov": "POV",
       "music": "destruction",
       "fx": "embers",
-      "recap": "Aurie and Delirium found their brother Destruction on the island across the water from Orphea's cave.",
+      "recap": "You and Delirium found your brother Destruction on the island across the water from Orphea's cave.",
       "beats": [
         {
           "card": "The island across the water",
           "still": "destruction-island"
         },
         {
-          "text": "In the morning, the fisherman rows them across the strait. Their brother is exactly where Orphea said he would be."
+          "text": "In the morning, the fisherman rows you across the strait. Your brother is exactly where Orphea said he would be."
         },
         {
           "text": "Destruction of the Endless, who left his realm three hundred years ago. He paints, very badly, and cooks, and writes terrible poetry.",
@@ -8304,7 +8304,7 @@
                 "ADMITTED_CHANGE": true
               }
             },
-            "ripple": "Destruction puts down his brush, and looks at her properly for the first time.",
+            "ripple": "Destruction puts down his brush, and looks at you properly for the first time.",
             "echo": {
               "text": "Dream admitted to Destruction that she was changing.",
               "knownBy": [
@@ -8334,7 +8334,7 @@
           "next": "6.4b",
           "aftermath": [
             {
-              "text": "They eat his stew on the terrace while the sun goes down. Destruction reads one poem. It is dreadful. Aurie laughs."
+              "text": "You eat his stew on the terrace while the sun goes down. Destruction reads one poem. It is dreadful. You laugh."
             }
           ]
         },
@@ -8369,14 +8369,14 @@
       "pov": "3P",
       "music": "destruction",
       "fx": "glitter",
-      "recap": "Aurie stayed one more night with Destruction and Delirium, and for an evening nobody needed her to be anything.",
+      "recap": "You stayed one more night with Destruction and Delirium, and for an evening nobody needed you to be anything.",
       "beats": [
         {
-          "text": "Aurie stays one more night. Destruction says she needs it, and for once she does not argue.",
+          "text": "You stay one more night. Destruction says you need it, and for once you do not argue.",
           "still": "still-painted-sea"
         },
         {
-          "text": "He paints her portrait. It is a very bad painting. She keeps it.",
+          "text": "He paints your portrait. It is a very bad painting. You keep it.",
           "still": "still-bad-portrait"
         },
         {
@@ -8384,7 +8384,7 @@
           "still": "still-painted-sea"
         },
         {
-          "text": "For one evening, nobody needs Aurie to be anything at all. She had forgotten what that was like."
+          "text": "For one evening, nobody needs you to be anything at all. You had forgotten what that was like."
         },
         {
           "text": "In the morning, the cottage is empty. Destruction and Barnabas have gone on, to wherever is next.",
@@ -8402,24 +8402,24 @@
       "music": "greek-lament",
       "fx": "mist",
       "ambience": "sea",
-      "recap": "Before paying her price, Orphea asked her mother to walk into her dream. Aurie saw her daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
+      "recap": "Before paying her price, Orphea asked you to walk into her dream. You saw your daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
       "beats": [
         {
-          "text": "At dusk, Aurie rows back across the strait alone, as she promised.",
+          "text": "At dusk, you row back across the strait alone, as you promised.",
           "clip": "6.5r",
           "unless": [
             "ORPHEUS_NO_PROMISE"
           ]
         },
         {
-          "text": "At dusk, Aurie rows back across the strait alone. She promised nothing. She goes anyway.",
+          "text": "At dusk, you row back across the strait alone. You promised nothing. You go anyway.",
           "if": [
             "ORPHEUS_NO_PROMISE"
           ],
           "clip": "6.5r"
         },
         {
-          "text": "Delirium waits on the island, with her brother's empty house. In the morning, Aurie will take her home."
+          "text": "Delirium waits on the island, with her brother's empty house. In the morning, you will take her home."
         },
         {
           "text": "Orphea is waiting. The old priestess has gone outside. She knows what is coming.",
@@ -8430,7 +8430,7 @@
           "text": "Before you do it, Orphea says, come into my dream. Just once. I want you to see what you are giving me."
         },
         {
-          "text": "Aurie has walked into more dreams than there are stars. She has never once walked into her daughter's.",
+          "text": "You have walked into more dreams than there are stars. You have never once walked into your daughter's.",
           "still": "still-aurie-son"
         },
         {
@@ -8461,7 +8461,7 @@
           "text": "Every night for three thousand years, Orphea has dreamed her way to this river. Every night, she wakes before she can cross."
         },
         {
-          "text": "She is standing beside her mother now, on the near bank, looking at the light.",
+          "text": "She is standing beside you now, on the near bank, looking at the light.",
           "still": "still-orphea-river"
         }
       ],
@@ -8509,7 +8509,7 @@
           "next": "6.5",
           "aftermath": [
             {
-              "text": "For the first time in three thousand years, the Queen of Dreams holds her daughter. On the far bank, the lamp burns a little brighter."
+              "text": "For the first time in three thousand years, you hold your daughter. On the far bank, the lamp burns a little brighter."
             }
           ]
         },
@@ -8533,7 +8533,7 @@
       "pov": "POV",
       "music": "greek-lament",
       "fx": "flicker",
-      "recap": "Aurie went back to the cave to pay Orphea's price.",
+      "recap": "You went back to the cave to pay Orphea's price.",
       "beats": [
         {
           "card": "The cave · night",
@@ -8554,23 +8554,23 @@
           "still": "still-orpheus"
         },
         {
-          "text": "Aurie opens her eyes in the cave. The lamps have burned low. Her daughter is watching her."
+          "text": "You open your eyes in the cave. The lamps have burned low. Your daughter is watching you."
         },
         {
-          "text": "There are tears on Orphea's face. There are tears on Aurie's too, though the Queen of Dreams does not weep.",
+          "text": "There are tears on Orphea's face. There are tears on yours too, though the Queen of Dreams does not weep.",
           "if": [
             "HELD_ORPHEA"
           ]
         },
         {
-          "text": "Her daughter told her the truth: Destruction was there. Now it is Aurie's turn.",
+          "text": "Your daughter told you the truth: Destruction was there. Now it is your turn.",
           "still": "still-aurie-son"
         },
         {
-          "text": "If she gives her daughter death, she spills the blood of her own family, and the Kindly Ones will come for her."
+          "text": "If you give your daughter death, you spill the blood of your own family, and the Kindly Ones will come for you."
         },
         {
-          "text": "To refuse is to keep the law, and stay exactly what she is."
+          "text": "To refuse is to keep the law, and stay exactly what you are."
         }
       ],
       "conversation": {
@@ -8643,7 +8643,7 @@
           "next": "6.6",
           "aftermath": [
             {
-              "text": "Aurie touches her daughter's face, and gives her what she asked for.",
+              "text": "You touch your daughter's face, and give her what she asked for.",
               "clip": "6.5a"
             },
             {
@@ -8651,7 +8651,7 @@
               "clip": "6.5e"
             },
             {
-              "text": "Aurie has spilled the blood of her own family. Far away, the Three, in their other face, the Kindly Ones, look up from their weaving."
+              "text": "You have spilled the blood of your own family. Far away, the Three, in their other face, the Kindly Ones, look up from their weaving."
             }
           ]
         },
@@ -8669,17 +8669,17 @@
           "next": "6.6b",
           "aftermath": [
             {
-              "text": "Aurie turns away. Behind her, Orphea begins to sing, very softly, the same song she has sung for three thousand years.",
+              "text": "You turn away. Behind you, Orphea begins to sing, very softly, the same song she has sung for three thousand years.",
               "still": "still-orpheus"
             },
             {
-              "text": "The law has nothing to say about a broken promise. Her daughter has a great deal to say about it, forever.",
+              "text": "The law has nothing to say about a broken promise. Your daughter has a great deal to say about it, forever.",
               "unless": [
                 "ORPHEUS_NO_PROMISE"
               ]
             },
             {
-              "text": "She never promised. Her daughter sings anyway, forever.",
+              "text": "You never promised. Your daughter sings anyway, forever.",
               "if": [
                 "ORPHEUS_NO_PROMISE"
               ]
@@ -8695,35 +8695,35 @@
       "pov": "POV",
       "music": "greek-lament",
       "fx": "mist",
-      "recap": "Aurie came home to the Dreaming, changed.",
+      "recap": "You came home to the Dreaming, changed.",
       "beats": [
         {
-          "text": "That morning Aurie took Delirium home, and Delirium held her hand the whole way."
+          "text": "That morning you took Delirium home, and Delirium held your hand the whole way."
         },
         {
           "card": "The Dreaming · dusk",
           "still": "dream-stream"
         },
         {
-          "text": "Aurie kneels by a stream at the edge of her realm and washes her hands. The blood will not come off.",
+          "text": "You kneel by a stream at the edge of your realm and wash your hands. The blood will not come off.",
           "still": "still-stream",
           "if": [
             "ORPHEUS_RELEASED"
           ]
         },
         {
-          "text": "Aurie kneels by a stream at the edge of her realm. Her hands are clean. It does not help.",
+          "text": "You kneel by a stream at the edge of your realm. Your hands are clean. It does not help.",
           "unless": [
             "ORPHEUS_RELEASED"
           ],
           "still": "still-stream-clean"
         },
         {
-          "text": "She stays there until the first stars come out.",
+          "text": "You stay there until the first stars come out.",
           "clip": "aurie-stream"
         },
         {
-          "text": "A raven lands on a stone beside her. Boss? Matthew asks. Are you all right?",
+          "text": "A raven lands on a stone beside you. Boss? Matthew asks. Are you all right?",
           "if": [
             "MATTHEW_RAVEN"
           ],
@@ -8731,21 +8731,21 @@
           "still": "still-raven-stream"
         },
         {
-          "text": "Lucienne comes down from the library with a lantern, and waits beside her. My lady, she says at last. Are you all right?",
+          "text": "Lucienne comes down from the library with a lantern, and waits beside you. My lady, she says at last. Are you all right?",
           "unless": [
             "MATTHEW_RAVEN"
           ],
           "still": "still-lucienne-stream"
         },
         {
-          "text": "No, Aurie says. But I think I will be.",
+          "text": "No, you say. But I think I will be.",
           "if": [
             "ORPHEUS_RELEASED"
           ],
           "still": "still-raven-stream"
         },
         {
-          "text": "I broke my word to my own daughter, Aurie says. I will hear her singing for the rest of my life.",
+          "text": "I broke my word to my own daughter, you say. I will hear her singing for the rest of my life.",
           "unless": [
             "ORPHEUS_RELEASED"
           ]
@@ -8763,7 +8763,7 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "A raven sleeps on the back of Aurie's throne.",
+          "text": "A raven sleeps on the back of your throne.",
           "if": [
             "MATTHEW_RAVEN"
           ],
@@ -8795,7 +8795,7 @@
           "still": "still-destruction-painting"
         },
         {
-          "text": "Orphea is at peace. And three old women have begun to whisper Aurie's name.",
+          "text": "Orphea is at peace. And three old women have begun to whisper your name.",
           "if": [
             "ORPHEUS_RELEASED"
           ],
@@ -8822,25 +8822,25 @@
       "pov": "3P",
       "music": "the-years",
       "fx": "dust",
-      "recap": "Aurie refused her daughter and went home. Under every dream, she could hear her singing.",
+      "recap": "You refused your daughter and went home. Under every dream, you could hear her singing.",
       "beats": [
         {
-          "text": "That morning Aurie took Delirium home, and Delirium held her hand the whole way."
+          "text": "That morning you took Delirium home, and Delirium held your hand the whole way."
         },
         {
           "card": "The Dreaming · night",
           "still": "throne-room"
         },
         {
-          "text": "Aurie goes home to her throne. She has no blood on her hands. Only a song in her ears.",
+          "text": "You go home to your throne. You have no blood on your hands. Only a song in your ears.",
           "clip": "aurie-alone"
         },
         {
-          "text": "Lucienne brings her the day's dreams. Aurie listens to none of them.",
+          "text": "Lucienne brings you the day's dreams. You listen to none of them.",
           "clip": "aurie-news"
         },
         {
-          "text": "Because under every dream, very faintly, she can hear her daughter singing.",
+          "text": "Because under every dream, very faintly, you can hear your daughter singing.",
           "still": "still-orpheus"
         },
         {
@@ -8851,7 +8851,7 @@
           "still": "still-raven-throne"
         },
         {
-          "text": "She tells herself she kept the law. The law does not answer.",
+          "text": "You tell yourself you kept the law. The law does not answer.",
           "still": "throne-room"
         }
       ],
@@ -8865,7 +8865,7 @@
       "episodeTitle": "Part Seven · Chapter 25 · The Kindly Ones",
       "music": "lullaby",
       "fx": "dust",
-      "recap": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame Aurie.",
+      "recap": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame you.",
       "beats": [
         {
           "card": "The waking world · two years later",
@@ -8885,29 +8885,29 @@
           }
         },
         {
-          "text": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw the same sand once, the night the pale woman unmade her husband."
+          "text": "On the burnt pillow lies a scatter of fine, glittering sand: your sign. Lyta saw the same sand once, the night you unmade her husband."
         },
         {
           "text": "It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.",
           "clip": "7.0-loki"
         },
         {
-          "text": "Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw the mischief in him, and he knew she had seen it. A god of lies cannot rest while someone knows him that well.",
+          "text": "Loki is afraid of you. When the gods came to you for Hell's key, you looked at him once and saw the mischief in him, and he knew you had seen it. A god of lies cannot rest while someone knows him that well.",
           "still": "still-loki-daniel"
         },
         {
-          "text": "He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the rest.",
+          "text": "He cannot touch you himself. So he leaves a mother a burnt child, and lets her believe you did it. Grief will do the rest.",
           "still": "still-empty-crib"
         },
         {
-          "text": "Odin has Hell's key from Aurie's own hand, and in the bustle of moving house, Loki slipped his leash.",
+          "text": "Odin has Hell's key from your own hand, and in the bustle of moving house, Loki slipped his leash.",
           "if": [
             "LOKI_DEBT"
           ],
           "still": "still-norse"
         },
         {
-          "text": "The Corinthian walks beside him, smiling. Aurie let him go, once.",
+          "text": "The Corinthian walks beside him, smiling. You let him go, once.",
           "if": [
             "CORINTHIAN_FREE"
           ],
@@ -8928,7 +8928,7 @@
           "still": "still-loki-daniel"
         },
         {
-          "text": "In the Dreaming, Lucienne brings Aurie the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames the Queen of Dreams, and her grief is looking for a way to hurt her. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. Aurie rises from her throne.",
+          "text": "In the Dreaming, Lucienne brings you the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames you, and her grief is looking for a way to hurt you. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. You rise from your throne.",
           "clip": "aurie-news",
           "ambience": "dreaming"
         },
@@ -8948,7 +8948,7 @@
           "next": "7.1a",
           "aftermath": [
             {
-              "text": "Aurie sends her people out into the waking world, into every dream in every city."
+              "text": "You send your people out into the waking world, into every dream in every city."
             }
           ]
         },
@@ -8971,7 +8971,7 @@
           "next": "7.1b",
           "aftermath": [
             {
-              "text": "Aurie steps out of her realm, alone, into the waking world.",
+              "text": "You step out of your realm, alone, into the waking world.",
               "still": "still-aurie-fog"
             }
           ]
@@ -8991,7 +8991,7 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "Aurie sits down again. Lucienne does not argue. She has learned which silences to keep."
+              "text": "You sit down again. Lucienne does not argue. She has learned which silences to keep."
             },
             {
               "text": "But that night, without asking, Lucienne takes her lantern and goes looking for the child."
@@ -9013,7 +9013,7 @@
       "episodeTitle": "Chapter 26 · The Search",
       "music": "escape",
       "fx": "embers",
-      "recap": "Aurie's people found Loki trying to burn the mortality out of Daniel, and saved the child.",
+      "recap": "Your people found Loki trying to burn the mortality out of Daniel, and saved the child.",
       "beats": [
         {
           "text": "A raven flies over a thousand sleeping streets, listening to every dream.",
@@ -9044,7 +9044,7 @@
           "ambience": "sea"
         },
         {
-          "text": "A child of the Dreaming made a god would be a weapon against its queen, and Loki would own him."
+          "text": "A child of the Dreaming made a god would be a weapon against you, and Loki would own him."
         },
         {
           "text": "The fire would make him a god, and empty him of everything that is Lyta's."
@@ -9130,7 +9130,7 @@
           "next": "7.2",
           "aftermath": [
             {
-              "text": "Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, until a neighbour, sent a dream, comes in to sit with him. Then she hurries home to her queen.",
+              "text": "Daniel sleeps in his own crib again. Lucienne sits by it, lantern low, until a neighbour, sent a dream, comes in to sit with him. Then she hurries home to you.",
               "still": "lyta-nursery"
             }
           ]
@@ -9169,10 +9169,10 @@
       "episodeTitle": "Chapter 26 · Lyta's Door",
       "music": "lullaby",
       "fx": "rain",
-      "recap": "Aurie went to Lyta herself, to tell her she had not taken Daniel.",
+      "recap": "You went to Lyta yourself, to tell her you had not taken Daniel.",
       "beats": [
         {
-          "text": "Aurie knocks on the door of a small apartment. It opens before she has finished.",
+          "text": "You knock on the door of a small apartment. It opens before you have finished.",
           "still": "still-lyta-door",
           "sfx": "knock"
         },
@@ -9238,7 +9238,7 @@
           "next": "7.1c",
           "aftermath": [
             {
-              "text": "Aurie tells her: Loki took him, and he is alive. Something in the way she says it makes Lyta lower the knife."
+              "text": "You tell her: Loki took him, and he is alive. Something in the way you say it makes Lyta lower the knife."
             },
             {
               "text": "Lyta puts the knife down on the table, very carefully, and picks up her coat."
@@ -9262,10 +9262,10 @@
               "sfx": "door-slam"
             },
             {
-              "text": "Whatever Aurie says, Lyta does not hear it, and Aurie's pride will not beg."
+              "text": "Whatever you say, Lyta does not hear it, and your pride will not beg."
             },
             {
-              "text": "So Aurie sends Lucienne after the boy. She finds him in Loki's hands, says Odin's name, and that the All-Father is coming, and carries the child to the Dreaming's library.",
+              "text": "So you send Lucienne after the boy. She finds him in Loki's hands, says Odin's name, and that the All-Father is coming, and carries the child to the Dreaming's library.",
               "still": "still-daniel-library"
             }
           ]
@@ -9279,13 +9279,13 @@
       "pov": "3P",
       "music": "lullaby",
       "fx": "glitter",
-      "recap": "Aurie and Lyta found Daniel together, and Lyta never called on the Kindly Ones.",
+      "recap": "You and Lyta found Daniel together, and Lyta never called on the Kindly Ones.",
       "beats": [
         {
           "text": "Lucienne has read it in a hundred dreams: Loki took him, to a cold house by the sea."
         },
         {
-          "text": "They find Loki in a cold house by the sea, holding the boy above a strange silver fire.",
+          "text": "You find Loki in a cold house by the sea, holding the boy above a strange silver fire.",
           "still": "still-loki-fire",
           "fx": "frost",
           "ambience": "sea"
@@ -9328,11 +9328,11 @@
           }
         },
         {
-          "text": "Lyta does not wait for Aurie. She walks straight into the fire's light, and takes her son out of a god's hands.",
+          "text": "Lyta does not wait for you. She walks straight into the fire's light, and takes her son out of a god's hands.",
           "clip": "7.1e"
         },
         {
-          "text": "Loki looks at the two of them, and decides he has somewhere else to be.",
+          "text": "Loki looks at the two of you, and decides he has somewhere else to be.",
           "still": "still-loki-leaves"
         },
         {
@@ -9347,7 +9347,7 @@
           ]
         },
         {
-          "text": "And the Kindly Ones, who were never called, and have no claim on her, do not come.",
+          "text": "And the Kindly Ones, who were never called, and have no claim on you, do not come.",
           "unless": [
             "ORPHEUS_RELEASED"
           ]
@@ -9366,7 +9366,7 @@
           "next": "7.5",
           "aftermath": [
             {
-              "text": "Aurie goes home to wait for them. She did what she did. She will not run from it."
+              "text": "You go home to wait for them. You did what you did. You will not run from it."
             }
           ]
         },
@@ -9394,7 +9394,7 @@
       "episodeTitle": "Chapter 27 · Thessaly",
       "music": "thessaly",
       "fx": "mist",
-      "recap": "Lyta walked into the night. Thessaly, the moon witch who was once Aurie's lover, hid her and showed her the road to the Kindly Ones, the Furies who punish the spilling of family blood. Aurie met them at the crossroads.",
+      "recap": "Lyta walked into the night. Thessaly, the moon witch who was once your lover, hid her and showed her the road to the Kindly Ones, the Furies who punish the spilling of family blood. You met them at the crossroads.",
       "beats": [
         {
           "text": "Lyta walks barefoot out of her city and into older places, where the streets turn into roads and the roads into stories.",
@@ -9418,11 +9418,11 @@
           "still": "still-thessaly"
         },
         {
-          "text": "Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.",
+          "text": "Once, for a few years, she and you were lovers. It ended the way things with you end: badly, and in silence. Thessaly has not forgotten.",
           "still": "still-thessaly"
         },
         {
-          "text": "When she heard a mother crying that the Queen of Dreams had killed her son, she believed it. It sounded like Aurie. Since Lyta walked out into the night, Thessaly has hidden her from every dream that came looking. Tonight she will show her the way.",
+          "text": "When she heard a mother crying that you had killed her son, she believed it. It sounded like you. Since Lyta walked out into the night, Thessaly has hidden her from every dream that came looking. Tonight she will show her the way.",
           "still": "witch-crossroads"
         },
         {
@@ -9435,7 +9435,7 @@
           ]
         },
         {
-          "text": "Thessaly does not know whether Aurie has ever spilled her family's blood. She believes the worst of her.",
+          "text": "Thessaly does not know whether you have ever spilled your family's blood. She believes the worst of you.",
           "unless": [
             "ORPHEUS_RELEASED"
           ]
@@ -9445,24 +9445,24 @@
           "clip": "7.2-loom"
         },
         {
-          "text": "They are the same Three who answered Aurie's questions at the crossroads, a few years ago. This is their other face."
+          "text": "They are the same Three who answered your questions at the crossroads, a few years ago. This is their other face."
         },
         {
-          "text": "They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.",
+          "text": "They punish one crime above all: spilling the blood of your own family. On a Greek island, you ended your own daughter's life. A mercy. But blood is blood, and it gives them a claim on you.",
           "still": "orpheus-shrine",
           "if": [
             "ORPHEUS_RELEASED"
           ]
         },
         {
-          "text": "They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet.",
+          "text": "They punish one crime above all: spilling the blood of your own family. You never spilled your daughter's blood. They have no claim on you. Lyta does not know that yet.",
           "still": "still-kindly-ones",
           "unless": [
             "ORPHEUS_RELEASED"
           ]
         },
         {
-          "text": "Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.",
+          "text": "You feel it: one mother has gone dark in every dream at once. Someone has hidden her. You follow the dark place in the dreams to its edge.",
           "clip": "7.2-hole",
           "gesture": {
             "kind": "trace",
@@ -9471,23 +9471,23 @@
           }
         },
         {
-          "text": "She told Lucienne a mortal could not harm the Dreaming. She is no longer sure.",
+          "text": "You told Lucienne a mortal could not harm the Dreaming. You are no longer sure.",
           "if": [
             "IGNORED_LYTA"
           ]
         },
         {
-          "text": "Aurie steps out of the mist onto the road.",
+          "text": "You step out of the mist onto the road.",
           "clip": "aurie-thessaly"
         },
         {
-          "text": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.",
+          "text": "You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.",
           "if": [
             "DANIEL_IN_DREAMING"
           ]
         },
         {
-          "text": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.",
+          "text": "You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.",
           "if": [
             "DANIEL_HOME"
           ]
@@ -9535,7 +9535,7 @@
                 "THREATENED_THESSALY": true
               }
             },
-            "ripple": "The moon comes down a little closer, and the shadows of the trees stretch toward Aurie."
+            "ripple": "The moon comes down a little closer, and the shadows of the trees stretch toward you."
           }
         }
       },
@@ -9556,14 +9556,14 @@
           "next": "7.3",
           "aftermath": [
             {
-              "text": "Orphea's blood is on her hands. She will not hide from what it costs."
+              "text": "Orphea's blood is on your hands. You will not hide from what it costs."
             },
             {
-              "text": "Aurie steps off the road. Lyta walks past her without looking, toward three old women at a loom.",
+              "text": "You step off the road. Lyta walks past you without looking, toward three old women at a loom.",
               "still": "still-kindly-ones"
             },
             {
-              "text": "Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.",
+              "text": "Lyta asks them for vengeance on you. The Crone puts down her thread, and the three of them stand.",
               "clip": "7.2-stand"
             }
           ]
@@ -9597,7 +9597,7 @@
               "clip": "7.2m-b"
             },
             {
-              "text": "Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.",
+              "text": "You are lost on the moon's white road. When it lets you go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.",
               "still": "witch-crossroads"
             },
             {
@@ -9625,11 +9625,11 @@
           "next": "7.3",
           "aftermath": [
             {
-              "text": "Thessaly looks at her for a long moment. She does not believe a word of it, but she will tell Lyta. Whether Lyta listens is another matter.",
+              "text": "Thessaly looks at you for a long moment. She does not believe a word of it, but she will tell Lyta. Whether Lyta listens is another matter.",
               "still": "still-kindly-ones"
             },
             {
-              "text": "But while they talked, Lyta walked on to the loom. By the time Thessaly reaches her, Lyta has already asked, and the Kindly Ones do not give back what they are given."
+              "text": "But while you talked, Lyta walked on to the loom. By the time Thessaly reaches her, Lyta has already asked, and the Kindly Ones do not give back what they are given."
             }
           ]
         },
@@ -9662,11 +9662,11 @@
       "fx": "dust",
       "beats": [
         {
-          "text": "The Kindly Ones have no claim on Aurie. She never spilled her daughter's blood.",
+          "text": "The Kindly Ones have no claim on you. You never spilled your daughter's blood.",
           "still": "still-kindly-ones"
         },
         {
-          "text": "She only broke her word to her, and that is a debt no court collects.",
+          "text": "You only broke your word to her, and that is a debt no court collects.",
           "if": [
             "ORPHEUS_PROMISE"
           ]
@@ -9692,23 +9692,23 @@
           "still": "still-lyta-son-kitchen"
         },
         {
-          "text": "Aurie keeps her realm. She keeps her throne. She keeps everything.",
+          "text": "You keep your realm. You keep your throne. You keep everything.",
           "clip": "aurie-listens"
         },
         {
-          "text": "And on a Greek island, a head that cannot die is still singing, and on still nights she can hear it from her throne.",
+          "text": "And on a Greek island, a head that cannot die is still singing, and on still nights you can hear it from your throne.",
           "still": "still-orpheus",
           "haptic": "heartbeat"
         },
         {
-          "text": "She would not give her daughter death. So she will be queen of the Dreaming forever, and never change. That was her choice.",
+          "text": "You would not give your daughter death. So you will be queen of the Dreaming forever, and never change. That was your choice.",
           "clip": "aurie-alone",
           "unless": [
             "LYTA_LISTENED"
           ]
         },
         {
-          "text": "She changed in every way but one. She would not give her daughter death, and so she will be queen of the Dreaming forever.",
+          "text": "You changed in every way but one. You would not give your daughter death, and so you will be queen of the Dreaming forever.",
           "if": [
             "LYTA_LISTENED"
           ]
@@ -9740,18 +9740,18 @@
           "haptic": "shiver"
         },
         {
-          "text": "Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.",
+          "text": "Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until you come out to them.",
           "still": "dreaming-siege"
         },
         {
-          "text": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams was kind to them. They let every dream leave the library before they touch it.",
+          "text": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, you were kind to them. They let every dream leave the library before they touch it.",
           "still": "still-kindly-ones",
           "if": [
             "THANKED_THREE"
           ]
         },
         {
-          "text": "The Crone remembers a queen who was rude to her at a crossroads, a few years ago. They begin with the library.",
+          "text": "The Crone remembers that you were rude to her at a crossroads, a few years ago. They begin with the library.",
           "still": "still-kindly-ones",
           "if": [
             "RUDE_TO_THREE"
@@ -9779,18 +9779,18 @@
           ]
         },
         {
-          "text": "Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library.",
+          "text": "You lost a night to Thessaly's moon. The Kindly Ones are already at the library.",
           "if": [
             "FOUGHT_THESSALY"
           ],
           "clip": "aurie-thessaly"
         },
         {
-          "text": "Aurie stands on the palace steps and watches her realm burn.",
+          "text": "You stand on the palace steps and watch your realm burn.",
           "clip": "aurie-siege"
         },
         {
-          "text": "Lucienne is beside her, lantern in hand. Behind them, every dream that lives here is waiting to be told what to do.",
+          "text": "Lucienne is beside you, lantern in hand. Behind you, every dream that lives here is waiting to be told what to do.",
           "still": "still-siege-steps"
         },
         {
@@ -9800,14 +9800,14 @@
           ]
         },
         {
-          "text": "Matthew lands on her shoulder. Boss. Tell us what to do.",
+          "text": "Matthew lands on your shoulder. Boss. Tell us what to do.",
           "if": [
             "MATTHEW_RAVEN"
           ],
           "still": "still-siege-raven"
         },
         {
-          "text": "And then, one by one, the friends she made come to her door.",
+          "text": "And then, one by one, the friends you made come to your door.",
           "still": "still-siege-steps",
           "haptic": "heartbeat",
           "if": [
@@ -9864,7 +9864,7 @@
           ]
         },
         {
-          "text": "And Delirium arrives in a storm of coloured fish, because her sister once came into her realm to say sorry.",
+          "text": "And Delirium arrives in a storm of coloured fish, because you once came into her realm to say sorry.",
           "still": "still-siege-delirium",
           "if": [
             "DELIRIUM_FORGAVE"
@@ -9874,14 +9874,14 @@
           ]
         },
         {
-          "text": "Aurie looks at who has come for her, and for the first time in her long life, she is not alone.",
+          "text": "You look at who has come for you, and for the first time in your long life, you are not alone.",
           "still": "still-siege-steps",
           "if": [
             "ANY_ALLY"
           ]
         },
         {
-          "text": "Aurie looks at the empty steps. No one has come. She has never let anyone close enough to come.",
+          "text": "You look at the empty steps. No one has come. You have never let anyone close enough to come.",
           "unless": [
             "ANY_ALLY"
           ],
@@ -9909,7 +9909,7 @@
           "remembered": "The Dreaming will remember this night.",
           "aftermath": [
             {
-              "text": "They hold. All night the Kindly Ones walk up the steps, and all night her friends turn them back.",
+              "text": "They hold. All night the Kindly Ones walk up the steps, and all night your friends turn them back.",
               "still": "still-siege-steps"
             },
             {
@@ -9935,13 +9935,13 @@
               "still": "still-lucienne-flee"
             },
             {
-              "text": "Her friends go with Lucienne, to guard the dreams on the road.",
+              "text": "Your friends go with Lucienne, to guard the dreams on the road.",
               "if": [
                 "ANY_GUEST"
               ]
             },
             {
-              "text": "She looks back once. Aurie does not let her see her face."
+              "text": "She looks back once. You do not let her see your face."
             }
           ]
         },
@@ -9960,13 +9960,13 @@
           "next": "7.4",
           "aftermath": [
             {
-              "text": "She sends her friends home. This is hers to hold.",
+              "text": "You send your friends home. This is yours to hold.",
               "if": [
                 "ANY_GUEST"
               ]
             },
             {
-              "text": "They stand. Lucienne stands at the front, with her lantern, as the three old women come up the steps.",
+              "text": "You stand. Lucienne stands at the front, with her lantern, as the three old women come up the steps.",
               "still": "still-lucienne-stand"
             },
             {
@@ -9998,23 +9998,23 @@
       "episodeTitle": "Chapter 29 · Nuala's Boon",
       "music": "faerie",
       "fx": "glitter",
-      "recap": "In the middle of the siege, Nuala of Faerie called in the favour Aurie owed her.",
+      "recap": "In the middle of the siege, Nuala of Faerie called in the favour you owed her.",
       "beats": [
         {
-          "text": "Aurie kneels by Lucienne's cold lantern on the steps, and cannot make herself stand.",
+          "text": "You kneel by Lucienne's cold lantern on the steps, and cannot make yourself stand.",
           "if": [
             "LUCIENNE_FELL"
           ]
         },
         {
-          "text": "For a year after the night of the suitors, Nuala kept the Dreaming's gardens, and never asked Aurie for anything."
+          "text": "For a year after the night of the suitors, Nuala kept the Dreaming's gardens, and never asked you for anything."
         },
         {
           "text": "Months ago, her brother called Nuala home to Faerie. She went, and never stopped wishing she had stayed.",
           "still": "faerie-glade"
         },
         {
-          "text": "In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
+          "text": "In the middle of it all, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon.",
           "still": "faerie-glade",
           "unless": [
             "DREAMING_DEFENDED"
@@ -10026,7 +10026,7 @@
           }
         },
         {
-          "text": "At dawn, with the gates held, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
+          "text": "At dawn, with the gates held, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon.",
           "if": [
             "DREAMING_DEFENDED"
           ],
@@ -10038,14 +10038,14 @@
           }
         },
         {
-          "text": "And the old laws pull Aurie out of her burning realm, into a quiet glade in Faerie.",
+          "text": "And the old laws pull you out of your burning realm, into a quiet glade in Faerie.",
           "still": "still-nuala-glade",
           "unless": [
             "DREAMING_DEFENDED"
           ]
         },
         {
-          "text": "And the old laws pull Aurie away from her gates, into a quiet glade in Faerie.",
+          "text": "And the old laws pull you away from your gates, into a quiet glade in Faerie.",
           "if": [
             "DREAMING_DEFENDED"
           ],
@@ -10106,11 +10106,11 @@
           "next": "7.5",
           "aftermath": [
             {
-              "text": "Aurie stays. Nuala sits beside her by the pool, and for an hour no one dies in Faerie.",
+              "text": "You stay. Nuala sits beside you by the pool, and for an hour no one dies in Faerie.",
               "still": "still-nuala-glade"
             },
             {
-              "text": "Then Nuala lets her go, and kisses her cheek, and does not cry until she has gone."
+              "text": "Then Nuala lets you go, and kisses your cheek, and does not cry until you have gone."
             }
           ]
         },
@@ -10128,11 +10128,11 @@
           "next": "7.5",
           "aftermath": [
             {
-              "text": "Aurie breaks the old law, and every faerie in the glade turns away from her.",
+              "text": "You break the old law, and every faerie in the glade turns away from you.",
               "clip": "7.4b"
             },
             {
-              "text": "Nuala's face is the last thing she sees before the Dreaming.",
+              "text": "Nuala's face is the last thing you see before the Dreaming.",
               "still": "faerie-glade"
             }
           ]
@@ -10156,7 +10156,7 @@
           "next": "end-C",
           "aftermath": [
             {
-              "text": "Aurie stays in Faerie. Behind her, very far away, her realm goes dark.",
+              "text": "You stay in Faerie. Behind you, very far away, your realm goes dark.",
               "clip": "7.4-dark"
             }
           ]
@@ -10172,10 +10172,10 @@
       "episodeTitle": "Chapter 30 · The Sound of Her Wings",
       "music": "death",
       "fx": "dust",
-      "recap": "At the end, with the Kindly Ones at her door, Aurie found her sister waiting on the throne-room steps.",
+      "recap": "At the end, with the Kindly Ones at your door, you found your sister waiting on the throne-room steps.",
       "beats": [
         {
-          "text": "Aurie comes home to what is left of her throne room. The Kindly Ones are at the door, patient as winter.",
+          "text": "You come home to what is left of your throne room. The Kindly Ones are at the door, patient as winter.",
           "still": "throne-room",
           "unless": [
             "LYTA_LISTENED",
@@ -10183,7 +10183,7 @@
           ]
         },
         {
-          "text": "Aurie comes home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter.",
+          "text": "You come home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter.",
           "still": "throne-room",
           "if": [
             "LYTA_LISTENED"
@@ -10193,14 +10193,14 @@
           ]
         },
         {
-          "text": "Aurie comes home to a realm still standing, her friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.",
+          "text": "You come home to a realm still standing, your friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.",
           "still": "throne-room",
           "if": [
             "DREAMING_DEFENDED"
           ]
         },
         {
-          "text": "On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.",
+          "text": "On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.",
           "still": "still-family-sigils",
           "unless": [
             "DESIRE_THREATENED"
@@ -10216,7 +10216,7 @@
           }
         },
         {
-          "text": "On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.",
+          "text": "On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.",
           "still": "still-family-sigils",
           "if": [
             "DESIRE_THREATENED"
@@ -10232,21 +10232,21 @@
           }
         },
         {
-          "text": "Lucienne's lantern lies cold on the palace steps. Aurie carries it in with her.",
+          "text": "Lucienne's lantern lies cold on the palace steps. You carry it in with you.",
           "if": [
             "LUCIENNE_FELL"
           ]
         },
         {
-          "text": "And on the steps of her throne, someone is sitting, feeding crumbs to a pigeon that should not be there.",
+          "text": "And on the steps of your throne, someone is sitting, feeding crumbs to a pigeon that should not be there.",
           "still": "still-death-steps",
           "sfx": "pigeons"
         },
         {
-          "text": "Her sister has come to her, at the end, as she comes to everyone."
+          "text": "Your sister has come to you, at the end, as she comes to everyone."
         },
         {
-          "text": "Death tells her plainly what the Kindly Ones' claim means."
+          "text": "Death tells you plainly what the Kindly Ones' claim means."
         },
         {
           "text": "I can't take one of us unless she comes willingly.",
@@ -10307,7 +10307,7 @@
           "next": "end-A",
           "aftermath": [
             {
-              "text": "Aurie takes her sister's hand.",
+              "text": "You take your sister's hand.",
               "clip": "aurie-death-hand"
             },
             {
@@ -10348,7 +10348,7 @@
           "next": "end-B",
           "aftermath": [
             {
-              "text": "Aurie stands. Death looks at her for a long time, and then she is gone. Aurie walks out through the doors, onto the steps, where the Kindly Ones can reach her.",
+              "text": "You stand. Death looks at you for a long time, and then she is gone. You walk out through the doors, onto the steps, where the Kindly Ones can reach you.",
               "still": "dreaming-siege"
             }
           ]
@@ -10365,7 +10365,7 @@
           "next": "end-C",
           "aftermath": [
             {
-              "text": "Aurie stands, and crosses the room, and steps through the open door her brother left behind.",
+              "text": "You stand, and cross the room, and step through the open door your brother left behind.",
               "clip": "aurie-door"
             }
           ]
@@ -10388,24 +10388,24 @@
           "ambience": "crowd"
         },
         {
-          "text": "The Dreaming has a new lord. Daniel, grown in a night, robed in white where Aurie wore black.",
+          "text": "The Dreaming has a new lord. Daniel, grown in a night, robed in white where you wore black.",
           "still": "still-daniel-dream"
         },
         {
-          "text": "Because her friends held the gates, Daniel inherits a Dreaming that is whole: every dream, every door, every book.",
+          "text": "Because your friends held the gates, Daniel inherits a Dreaming that is whole: every dream, every door, every book.",
           "if": [
             "DREAMING_DEFENDED"
           ]
         },
         {
-          "text": "He is not her. He is kinder, and he will make his own mistakes. But he remembers her, and he always will."
+          "text": "He is not you. He is kinder, and he will make his own mistakes. But he remembers you, and he always will."
         },
         {
-          "text": "Everyone comes to her wake.",
+          "text": "Everyone comes to your wake.",
           "still": "still-wake"
         },
         {
-          "text": "Hob Gadling, who calls her his friend out loud, to everyone, and dares them to argue.",
+          "text": "Hob Gadling, who calls you his friend out loud, to everyone, and dares them to argue.",
           "if": [
             "HOB_FRIEND"
           ]
@@ -10417,13 +10417,13 @@
           ]
         },
         {
-          "text": "She still has the dream Aurie gave her. She has never told anyone.",
+          "text": "She still has the dream you gave her. She has never told anyone.",
           "if": [
             "ROSE_GIFT"
           ]
         },
         {
-          "text": "Calliope, who came to forgive her for their daughter, and did.",
+          "text": "Calliope, who came to forgive you for your daughter, and did.",
           "if": [
             "CALLIOPE_FREED"
           ],
@@ -10451,7 +10451,7 @@
           "still": "still-johanna"
         },
         {
-          "text": "Lucienne, who held the gates beside her friends, lantern high.",
+          "text": "Lucienne, who held the gates beside your friends, lantern high.",
           "if": [
             "DREAMING_DEFENDED"
           ],
@@ -10509,7 +10509,7 @@
           "still": "still-lyta-daniel"
         },
         {
-          "text": "Lyta Hall does not come. Someone has told her that her son lived, and what he has become. She cannot forgive herself. She cannot quite forgive Aurie, either.",
+          "text": "Lyta Hall does not come. Someone has told her that her son lived, and what he has become. She cannot forgive herself. She cannot quite forgive you, either.",
           "unless": [
             "LYTA_LISTENED"
           ]
@@ -10550,7 +10550,7 @@
           "still": "still-delirium-realm"
         },
         {
-          "text": "Delirium, who remembers that her sister came to find her once, on a desert road, and said sorry.",
+          "text": "Delirium, who remembers that you came to find her once, on a desert road, and said sorry.",
           "if": [
             "DELIRIUM_FORGAVE"
           ],
@@ -10581,7 +10581,7 @@
       "fx": "ash",
       "beats": [
         {
-          "text": "Aurie fights. She burns half the Dreaming to do it, and because she is Dream of the Endless, she wins.",
+          "text": "You fight. You burn half the Dreaming to do it, and because you are Dream of the Endless, you win.",
           "sfx": "thunder",
           "clip": "aurie-siege",
           "unless": [
@@ -10589,21 +10589,21 @@
           ]
         },
         {
-          "text": "Aurie fights, with her friends at her side. It costs them dearly, but because she is Dream of the Endless, she wins.",
+          "text": "You fight, with your friends at your side. It costs them dearly, but because you are Dream of the Endless, you win.",
           "clip": "aurie-siege",
           "if": [
             "DREAMING_DEFENDED"
           ]
         },
         {
-          "text": "Half her people are sand, and the Dreaming is grey for a hundred years.",
+          "text": "Half your people are sand, and the Dreaming is grey for a hundred years.",
           "unless": [
             "DREAMING_DEFENDED",
             "SAVED_PEOPLE"
           ]
         },
         {
-          "text": "The realm is laid waste. But her people come home from hiding, one by one, to rebuild it.",
+          "text": "The realm is laid waste. But your people come home from hiding, one by one, to rebuild it.",
           "if": [
             "SAVED_PEOPLE"
           ]
@@ -10634,14 +10634,14 @@
           ]
         },
         {
-          "text": "The Kindly Ones are gone. The Dreaming is scarred, but it stands, and her friends are still in it.",
+          "text": "The Kindly Ones are gone. The Dreaming is scarred, but it stands, and your friends are still in it.",
           "still": "dreaming-siege",
           "if": [
             "DREAMING_DEFENDED"
           ]
         },
         {
-          "text": "She stands before her cracked throne in a realm of ash, and the nightmares she can no longer hold drift out into the waking world.",
+          "text": "You stand before your cracked throne in a realm of ash, and the nightmares you can no longer hold drift out into the waking world.",
           "clip": "aurie-alone",
           "haptic": "shiver",
           "unless": [
@@ -10649,23 +10649,23 @@
           ]
         },
         {
-          "text": "She stands before her scarred throne, and some of the nightmares she can no longer hold drift out into the waking world.",
+          "text": "You stand before your scarred throne, and some of the nightmares you can no longer hold drift out into the waking world.",
           "if": [
             "DREAMING_DEFENDED"
           ],
           "clip": "aurie-alone"
         },
         {
-          "text": "Lucienne's lantern stands beside the throne. Aurie never lights it.",
+          "text": "Lucienne's lantern stands beside the throne. You never light it.",
           "if": [
             "LUCIENNE_FELL"
           ]
         },
         {
-          "text": "Once, only once, her sister visits. You won, Death says. Was it worth it?"
+          "text": "Once, only once, your sister visits. You won, Death says. Was it worth it?"
         },
         {
-          "text": "Aurie does not answer. She has forever to think about it."
+          "text": "You do not answer. You have forever to think about it."
         }
       ],
       "ambience": "siege",
@@ -10680,32 +10680,32 @@
       "fx": "mist",
       "beats": [
         {
-          "text": "Aurie walks away from the Dreaming, as her brother once walked away from his realm.",
+          "text": "You walk away from the Dreaming, as your brother once walked away from his realm.",
           "clip": "aurie-door",
           "unless": [
             "STAYED_IN_FAERIE"
           ]
         },
         {
-          "text": "Aurie stays in Faerie with Nuala, and lets the Dreaming go.",
+          "text": "You stay in Faerie with Nuala, and let the Dreaming go.",
           "if": [
             "STAYED_IN_FAERIE"
           ],
           "still": "still-nuala-glade"
         },
         {
-          "text": "Without her, the Dreaming fades, slowly, like a dream does after waking.",
+          "text": "Without you, the Dreaming fades, slowly, like a dream does after waking.",
           "still": "still-dreaming-fading"
         },
         {
-          "text": "Delirium comes looking for her, years later, and finds only ruins and a door that will not open.",
+          "text": "Delirium comes looking for you, years later, and finds only ruins and a door that will not open.",
           "still": "still-delirium-ruins",
           "unless": [
             "LISTENED_DESTRUCTION"
           ]
         },
         {
-          "text": "In Destiny's book, her chapter stops in the middle of a sentence.",
+          "text": "In Destiny's book, your chapter stops in the middle of a sentence.",
           "still": "still-destiny"
         },
         {
@@ -10719,7 +10719,7 @@
           ]
         },
         {
-          "text": "The Kindly Ones' claim was on Dream of the Endless. When she stops being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son."
+          "text": "The Kindly Ones' claim was on Dream of the Endless. When you stop being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son."
         },
         {
           "text": "Lucienne leads the last dreams to Daniel, who will build a smaller Dreaming of his own.",
@@ -10734,7 +10734,7 @@
           ]
         },
         {
-          "text": "In Faerie, Nuala never asks her for anything again. It is enough.",
+          "text": "In Faerie, Nuala never asks you for anything again. It is enough.",
           "if": [
             "STAYED_IN_FAERIE"
           ]
@@ -10752,21 +10752,21 @@
       "fx": "glitter",
       "ambience": "wake",
       "episodeTitle": "Chapter 31 · The Last Dream",
-      "recap": "On the night of the wake, everyone who loved Aurie dreamed the same dream, and in it she spoke to the new Dream one last time.",
+      "recap": "On the night of the wake, everyone who loved you dreamed the same dream, and in it you spoke to the new Dream one last time.",
       "beats": [
         {
           "text": "That night, everyone at the wake falls asleep at the same moment, and dreams the same dream.",
           "clip": "fin-sleep"
         },
         {
-          "text": "In it, the throne room of the Dreaming is full of light. And Aurie is there, one last time, as a memory the Dreaming is not ready to let go of.",
+          "text": "In it, the throne room of the Dreaming is full of light. And you are there, one last time, as a memory the Dreaming is not ready to let go of.",
           "still": "still-aurie-daniel"
         },
         {
-          "text": "Everyone from the wake is there in the light, and none of them is surprised to see her."
+          "text": "Everyone from the wake is there in the light, and none of them is surprised to see you."
         },
         {
-          "text": "Daniel, the new Dream, is waiting for her. He is not her."
+          "text": "Daniel, the new Dream, is waiting for you. He is not you."
         },
         {
           "text": "He stands beside the throne in white. He does not sit in it yet."
@@ -10844,7 +10844,7 @@
           "next": "fin-hob",
           "aftermath": [
             {
-              "text": "Daniel smiles, and it is not her smile, but it is close. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad.",
+              "text": "Daniel smiles, and it is not your smile, but it is close. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad.",
               "clip": "fin-wake"
             }
           ]
@@ -10876,7 +10876,7 @@
           "still": "still-hob-1989"
         },
         {
-          "text": "He never did hear her say the word. He knows anyway.",
+          "text": "He never did hear you say the word. He knows anyway.",
           "unless": [
             "HOB_AT_WAKE"
           ],
@@ -10905,14 +10905,14 @@
       "music": "finale",
       "fx": "dust",
       "ambience": "night-room",
-      "recap": "Will Shaxberd wrote his last play for the Queen of Dreams: a magician who gives up his power.",
+      "recap": "Will Shaxberd wrote his last play for you: a magician who gives up his power.",
       "beats": [
         {
           "card": "Stratford · 1610",
           "still": "still-tempest"
         },
         {
-          "text": "Long ago, Will Shaxberd made a bargain with the Queen of Dreams: the gift of telling stories, in return for two plays."
+          "text": "Long ago, Will Shaxberd made a bargain with you: the gift of telling stories, in return for two plays."
         },
         {
           "text": "The first was about kings and fairies. The second is the last play he will ever write."
@@ -10922,11 +10922,11 @@
           "clip": "fin-prospero"
         },
         {
-          "text": "Why that story? he asked her. Because I will never be able to do it, she said. Someone should.",
+          "text": "Why that story? he asked you. Because I will never be able to do it, you said. Someone should.",
           "still": "still-hob-1589"
         },
         {
-          "text": "She was wrong. In the end, she did.",
+          "text": "You were wrong. In the end, you did.",
           "still": "still-aurie-daniel"
         }
       ],
@@ -10953,24 +10953,24 @@
           }
         },
         {
-          "text": "One of them, the queen who wore black, has finally stopped being afraid of change."
+          "text": "You, the queen who wore black, have finally stopped being afraid of change."
         },
         {
-          "text": "Behind them, in the Dreaming, a new lord in white is being kind to a frightened dream.",
+          "text": "Behind you, in the Dreaming, a new lord in white is being kind to a frightened dream.",
           "if": [
             "GIFT_KIND"
           ],
           "still": "still-daniel-kind"
         },
         {
-          "text": "Behind them, in the Dreaming, a new lord in white keeps a promise that costs him something.",
+          "text": "Behind you, in the Dreaming, a new lord in white keeps a promise that costs him something.",
           "if": [
             "GIFT_WORD"
           ],
           "still": "still-daniel-promise"
         },
         {
-          "text": "Behind them, in the Dreaming, a new lord in white lets a raven fall asleep on his shoulder.",
+          "text": "Behind you, in the Dreaming, a new lord in white lets a raven fall asleep on his shoulder.",
           "if": [
             "GIFT_LOVE",
             "MATTHEW_RAVEN"
@@ -10978,7 +10978,7 @@
           "still": "still-daniel-raven"
         },
         {
-          "text": "Behind them, in the Dreaming, a new lord in white lets a frightened dream fall asleep in his arms.",
+          "text": "Behind you, in the Dreaming, a new lord in white lets a frightened dream fall asleep in his arms.",
           "if": [
             "GIFT_LOVE"
           ],
@@ -11022,5 +11022,6 @@
       ]
     }
   },
-  "storyfix": "storyfix-2026-10-30"
+  "storyfix": "storyfix-2026-10-30",
+  "narrator": "you"
 }

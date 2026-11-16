@@ -215,7 +215,7 @@ def _num(n):
     return _num(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _num(n % 1000))
 
 def _words(t):
-    t = re.sub(r"\d[\d,]*", lambda m: _num(int(m.group().replace(",", ""))) if int(m.group().replace(",", "") or 0) < 10000 else m.group(), t)
+    t = re.sub(r"\d[\d,]*", lambda m: _num(int(m.group().replace(",", ""))) if int(m.group().replace(",", "") or 0) < 1000000 else m.group(), t)  # was under 10000: "10,000" for "ten thousand" failed a line 4 takes running (2026-11-16)
     t = t.lower().replace("’", "'").replace("‘", "'")
     t = re.sub(r"[-–—]", " ", t)
     t = re.sub(r"[^a-z0-9' ]+", " ", t)

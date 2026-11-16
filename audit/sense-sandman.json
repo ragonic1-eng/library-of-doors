@@ -1,204 +1,364 @@
 {
-  "book": "sandman",
-  "method": "production/sense-read.md",
-  "chapters": {
-    "0.a": {
-      "hash": "f11c7241a8f8c28b",
-      "title": "Prologue · The Queen of Dreams",
-      "read": "2026-11-06",
-      "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
-    },
-    "1.1": {
-      "hash": "e38c593d6bc26281",
-      "title": "Chapter 1 · The Wrong Sister",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "1.3": {
-      "hash": "ff78b978f9f0ecb7",
-      "title": "Chapter 2 · Seventy Years",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "1.4": {
-      "hash": "b62b0062920018ac",
-      "title": "Chapter 3 · The Son",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "1.5": {
-      "hash": "d4fa59bee3364a74",
-      "title": "Chapter 4 · Breath on Glass",
-      "read": "2026-11-06",
-      "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
-    },
-    "2.1": {
-      "hash": "4cdecc9df7ee6d8f",
-      "title": "Chapter 5 · The Library Between",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "2.2": {
-      "hash": "b7bdd4d5a3de582f",
-      "title": "Part Two · Chapter 6 · The Three",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "2.3": {
-      "hash": "660ab9ae13326993",
-      "title": "Chapter 7 · The Sand",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "2.5": {
-      "hash": "4d9a9309a1ab4d24",
-      "title": "Chapter 8 · Hell",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "2.7": {
-      "hash": "c0b1f7e1e5bb7364",
-      "title": "Chapter 9 · The Oldest Game",
-      "read": "2026-11-06",
-      "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
-    },
-    "2.9": {
-      "hash": "d90b27051b9ccaaa",
-      "title": "Chapter 10 · The Ruby",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "2.12": {
-      "hash": "fe4be5183d86151c",
-      "title": "Chapter 11 · Her Sister",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "3.0": {
-      "hash": "2bce540e2ca3917d",
-      "title": "Part Three · Chapter 12 · The Garden",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "3.2": {
-      "hash": "d5f0c8fbeaf461b5",
-      "title": "Chapter 13 · The Family",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "4.1": {
-      "hash": "43ecf3b3966d0b2f",
-      "title": "Part Four · Chapter 14 · Hell, Empty",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "4.2": {
-      "hash": "52499ef76f3243c2",
-      "title": "Chapter 15 · The Suitors",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "4.3": {
-      "hash": "2920d46340eb8213",
-      "title": "Chapter 16 · Nada",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "5.0": {
-      "hash": "594ca153c0ca897f",
-      "title": "Part Five · Chapter 17 · The Muse",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "5.2a": {
-      "hash": "c7252fa253a5a928",
-      "title": "Chapter 18 · The Corinthian",
-      "read": "2026-11-06",
-      "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
-    },
-    "5.2b": {
-      "hash": "f61607e06ce56886",
-      "title": "Chapter 19 · The Vortex",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "5.3": {
-      "hash": "bb2c125a01edb3f5",
-      "title": "Chapter 20 · Men of Good Fortune",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "6.0": {
-      "hash": "0a912d15e03ed4c5",
-      "title": "Part Six · Chapter 21 · The Raven",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "6.1": {
-      "hash": "c5800a1a743be94b",
-      "title": "Chapter 22 · Lyta",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "6.2p": {
-      "hash": "db517a42290eb46c",
-      "title": "Chapter 23 · The Prodigal",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "6.2s": {
-      "hash": "c903bae3dc1928b5",
-      "title": "Chapter 24 · Orphea",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "7.0": {
-      "hash": "145dca34fb94b591",
-      "title": "Part Seven · Chapter 25 · The Kindly Ones",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "7.1a": {
-      "hash": "332d75d5c56de0f4",
-      "title": "Chapter 26 · The Search",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "7.1b": {
-      "hash": "113d803e9b8f59f0",
-      "title": "Chapter 26 · Lyta's Door",
-      "read": "2026-11-08",
-      "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-    },
-    "7.2": {
-      "hash": "3d6bfb718d9e8edc",
-      "title": "Chapter 27 · Thessaly",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "7.3": {
-      "hash": "e6d9b5236dece8d9",
-      "title": "Chapter 28 · The Siege",
-      "read": "2026-11-06",
-      "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
-    },
-    "7.4": {
-      "hash": "6de29ecc8949d496",
-      "title": "Chapter 29 · Nuala's Boon",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "7.5": {
-      "hash": "b6203a9562c7b67f",
-      "title": "Chapter 30 · The Sound of Her Wings",
-      "read": "2026-11-07",
-      "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-    },
-    "fin-dream": {
-      "hash": "0bde24302f74eed4",
-      "title": "Chapter 31 · The Last Dream",
-      "read": "2026-11-06",
-      "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
-    }
+ "book": "sandman",
+ "method": "production/sense-read.md",
+ "chapters": {
+  "0.a": {
+   "hash": "79973083492764b9",
+   "title": "Prologue · The Queen of Dreams",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-06",
+    "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
+   }
+  },
+  "1.1": {
+   "hash": "6d24a73711857e35",
+   "title": "Chapter 1 · The Wrong Sister",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "1.3": {
+   "hash": "be8ac3ad910b161c",
+   "title": "Chapter 2 · Seventy Years",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-08",
+    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+   }
+  },
+  "1.4": {
+   "hash": "b62b0062920018ac",
+   "title": "Chapter 3 · The Son",
+   "read": "2026-11-08",
+   "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+  },
+  "1.5": {
+   "hash": "da4abcd4112474ba",
+   "title": "Chapter 4 · Breath on Glass",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-06",
+    "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
+   }
+  },
+  "2.1": {
+   "hash": "f57e35246faed831",
+   "title": "Chapter 5 · The Library Between",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "2.2": {
+   "hash": "4fc6993434fd0d37",
+   "title": "Part Two · Chapter 6 · The Three",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "2.3": {
+   "hash": "c08ef031b2049868",
+   "title": "Chapter 7 · The Sand",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "2.5": {
+   "hash": "3de2f4ce12c413a8",
+   "title": "Chapter 8 · Hell",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-08",
+    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+   }
+  },
+  "2.7": {
+   "hash": "643e89fb226b572a",
+   "title": "Chapter 9 · The Oldest Game",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-06",
+    "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
+   }
+  },
+  "2.9": {
+   "hash": "db8afa66ad46ac33",
+   "title": "Chapter 10 · The Ruby",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-08",
+    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+   }
+  },
+  "2.12": {
+   "hash": "d82f359634ab421b",
+   "title": "Chapter 11 · Her Sister",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "3.0": {
+   "hash": "a4ae458a4d1b5813",
+   "title": "Part Three · Chapter 12 · The Garden",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "3.2": {
+   "hash": "461528b96756b8fd",
+   "title": "Chapter 13 · The Family",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "4.1": {
+   "hash": "a594ce085ef176c4",
+   "title": "Part Four · Chapter 14 · Hell, Empty",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-08",
+    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+   }
+  },
+  "4.2": {
+   "hash": "c82756cdda9cfb96",
+   "title": "Chapter 15 · The Suitors",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "4.3": {
+   "hash": "04d5d492093f8120",
+   "title": "Chapter 16 · Nada",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "5.0": {
+   "hash": "016e7966efc178e4",
+   "title": "Part Five · Chapter 17 · The Muse",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "5.2a": {
+   "hash": "398e4bbe2caa4352",
+   "title": "Chapter 18 · The Corinthian",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-06",
+    "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
+   }
+  },
+  "5.2b": {
+   "hash": "230acd5896725cc0",
+   "title": "Chapter 19 · The Vortex",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "5.3": {
+   "hash": "9eaffbc7fc9de579",
+   "title": "Chapter 20 · Men of Good Fortune",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "6.0": {
+   "hash": "3f42229b64a142a7",
+   "title": "Part Six · Chapter 21 · The Raven",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "6.1": {
+   "hash": "c1c6cee63e645bc7",
+   "title": "Chapter 22 · Lyta",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "6.2p": {
+   "hash": "833b512bd2e69663",
+   "title": "Chapter 23 · The Prodigal",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "6.2s": {
+   "hash": "b2827a220795801a",
+   "title": "Chapter 24 · Orphea",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "7.0": {
+   "hash": "921960be3a900bce",
+   "title": "Part Seven · Chapter 25 · The Kindly Ones",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "7.1a": {
+   "hash": "2ed60083b4f4ab43",
+   "title": "Chapter 26 · The Search",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-08",
+    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+   }
+  },
+  "7.1b": {
+   "hash": "88f0b643c3189de5",
+   "title": "Chapter 26 · Lyta's Door",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-08",
+    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
+   }
+  },
+  "7.2": {
+   "hash": "be3b4dd4d72d787c",
+   "title": "Chapter 27 · Thessaly",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "7.3": {
+   "hash": "dacf1d01334469f9",
+   "title": "Chapter 28 · The Siege",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-06",
+    "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
+   }
+  },
+  "7.4": {
+   "hash": "7793c72b8b30421c",
+   "title": "Chapter 29 · Nuala's Boon",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "7.5": {
+   "hash": "f5ef4d7d62e86bcd",
+   "title": "Chapter 30 · The Sound of Her Wings",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-07",
+    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
+   }
+  },
+  "fin-dream": {
+   "hash": "dc0d9be6ceae4ae4",
+   "title": "Chapter 31 · The Last Dream",
+   "read": "2026-11-16",
+   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
+   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
+   "before": {
+    "read": "2026-11-06",
+    "by": "enriched scenes (character lines), then fresh readers who never met the Sandman: three rounds of three plus a final whole-book check; every finding checked by Claude on every path"
+   }
   }
+ }
 }

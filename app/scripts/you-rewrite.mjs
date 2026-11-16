@@ -34,6 +34,8 @@ For each numbered line marked N (narrator) or R (a recap, in the past tense), re
 - Aurie / she / her / hers / herself, WHEN THEY MEAN AURIE, become you / your / yours / yourself, and the verb agrees ("She opens" -> "You open", "Aurie has" -> "You have", "she is" -> "you are", "she was" -> "you were", "Aurie's" -> "your").
 - A name or title used simply to name her as the one acting ("Dream does not die", "the Queen of Dreams walks on") also becomes "you". A title that says WHAT she is stays ("Aurie is its queen" -> "You are its queen"; "Aurie, Queen of Dreams, ruled" -> "You, Queen of Dreams, ruled").
 - Every OTHER woman or girl stays "she" and "her" (work out who each "she" is from the lines around it and from the scene notes). When a line has two women, change only Aurie.
+- "They", "them", "their", "theirs", "themselves", "either", "neither of them", "both of them", "each other", WHEN THE GROUP INCLUDES AURIE (Aurie and whoever is with her), become "you", "your", "yours", "yourselves", "either of you", "neither of you", "both of you": "Behind them, a door opens" -> "Behind you, a door opens"; "They drink." -> "You drink."; "neither of them looks away" -> "neither of you looks away"; "their daughter" (Aurie's and Calliope's) -> "your daughter"; "which of them is reflected" -> "which of you is reflected". When Aurie is NOT one of them (other people, creatures, things, the dead, her family spoken of without her), the words stay exactly as they are.
+- A line that already says "you" for Aurie and also describes her from outside in the same sentence ("He sees a pale woman in black standing in his study, the sand still on your fingers") is made one person throughout ("He sees you, a pale woman in black, standing in his study, the sand still on your fingers").
 - Change NOTHING else: not the tense, not the word order, not the punctuation, not one other word. Add nothing ("you feel", "you see"). Cut nothing.
 - Words that somebody SAYS stay exactly as they are: anything in quotation marks, and any line that is plainly a person speaking (a question or remark with no narrator in it, or reported with "he says"). Inside such speech "you", "she" and "Aurie" are the speaker's own words and are not touched; only the narrator's part of the line changes ("she says" where she is Aurie -> "you say").
 - A line that does not speak of Aurie at all is returned exactly as it is, character for character.
@@ -62,7 +64,7 @@ async function ask(MODEL, messages, tries = 3) {
 async function scene(sid) {
   const sc = book.scenes[sid], all = linesOf(book, sid);
   const mine = all.filter((l) => l.kind !== "S");
-  if (!mine.some((l) => /\b(she|her|hers|herself|Aurie|Dream|queen)\b/i.test(l.text))) return { changes: [], doubts: [] };
+  if (!mine.some((l) => /\b(she|her|hers|herself|Aurie|Dream|queen|they|them|their|theirs|themselves|either|neither)\b/i.test(l.text))) return { changes: [], doubts: [] };
   const notes = [`SCENE "${sc.title}"`, sc.where ? `Place: ${sc.where}` : "", sc.summary ? `Notes: ${sc.summary}` : "", (sc.conversation?.canon ?? []).length ? `Facts: ${sc.conversation.canon.slice(0, 6).join(" ")}` : "",
     `People in the pictures: ${[...new Set(all.flatMap((l) => l.cast ?? []))].join(", ") || "not listed"}`].filter(Boolean).join("\n");
   const listing = all.map((l, i) => `${i + 1} ${l.kind}${l.who ? ` (${l.who})` : ""}${l.part ? ` [${l.part}]` : ""}: ${l.text}`).join("\n");

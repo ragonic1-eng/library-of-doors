@@ -17,7 +17,9 @@ test('a rewritten line passes only when nothing but the person changed', () => {
   assert.match(sameButPerson('Aurie kneels beside the girl.', 'You kneel down beside the girl.'), /other words changed .*new: down/);
   assert.match(sameButPerson('She runs home to change.', 'You run home, to change.'), /punctuation/);
   assert.match(sameButPerson('Aurie forgot. Aurie ran.', 'You forgot. Aurie ran.'), /still names Aurie/);
-  assert.match(sameButPerson('Ahead of them, a door opens.', 'Ahead of you, a door opens.'), /gone: them/, 'a "they" turned to "you" is for a person to decide');
+  assert.equal(sameButPerson('Ahead of them, a door opens.', 'Ahead of you, a door opens.'), null, 'a "them" that includes her becomes "you"');
+  assert.equal(sameButPerson('They drink. Hob talks, and you listen.', 'You drink. Hob talks, and you listen.'), null);
+  assert.match(sameButPerson('Now they stand face to face, and neither of them looks away.', 'Now you stand face to face, and neither looks away.'), /other words changed/);
   assert.match(sameButPerson('The Dreaming kept her anyway.', 'She kept you anyway.'), /other words changed/);
 });
 

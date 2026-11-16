@@ -1,0 +1,4217 @@
+{
+ "book": "sandman",
+ "scenes": {
+  "0.a": {
+   "changes": [],
+   "doubts": []
+  },
+  "0.0": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "This is the Dreaming, where every dream begins. Aurie is its queen: Dream, one of the Endless, a family older than the gods.",
+     "new": "This is the Dreaming, where every dream begins. You are its queen: Dream, one of the Endless, a family older than the gods."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Her librarian, Lucienne, reads her the day's report. A nightmare has tried to slip out into the waking world.",
+     "new": "Your librarian, Lucienne, reads you the day's report. A nightmare has tried to slip out into the waking world."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "It is not slipping out. It is coming for her, as if something far away is loosening her hold.",
+     "new": "It is not slipping out. It is coming for you, as if something far away is loosening your hold."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie closes her hand, and the nightmare is unmade.",
+     "new": "You close your hand, and the nightmare is unmade."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "A circle of chalk reaches up through her floor, and pulls her down.",
+     "new": "A circle of chalk reaches up through your floor, and pulls you down."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie, Queen of Dreams, ruled the Dreaming, until a spell pulled her out of it.",
+     "new": "You, Queen of Dreams, ruled the Dreaming, until a spell pulled you out of it."
+    }
+   ],
+   "doubts": []
+  },
+  "end-0.0-fail": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "It reaches her.",
+     "new": "It reaches you."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Dream does not die. But for a moment, she forgets who she is.",
+     "new": "You do not die. But for a moment, you forget who you are.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "Dream does not die. But for a moment, she forgets who she is.",
+     "new": "You do not die. But for a moment, you forget who you are.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    }
+   ]
+  },
+  "1.1": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie wakes inside a sphere of glass, ringed by a circle she cannot cross.",
+     "new": "You wake inside a sphere of glass, ringed by a circle you cannot cross."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "His men take her three treasures from her: her helm, her pouch of sand, and her ruby.",
+     "new": "His men take your three treasures from you: your helm, your pouch of sand, and your ruby."
+    },
+    {
+     "path": "beats.5.gesture.prompt",
+     "kind": "N",
+     "old": "Her ruby holds her power. Find it in their hands before it is locked away.",
+     "new": "Your ruby holds your power. Find it in their hands before it is locked away."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Her helm is her crown, and her rule over nightmares. Her sand carries sleep. Her ruby holds every dream she has poured into it, and much of her power.",
+     "new": "Your helm is your crown, and your rule over nightmares. Your sand carries sleep. Your ruby holds every dream you have poured into it, and much of your power."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The brothers of his magical order lock them in a strongbox in the cellar, where she can see them and never reach them. Without them, she is only a prisoner.",
+     "new": "The brothers of his magical order lock them in a strongbox in the cellar, where you can see them and never reach them. Without them, you are only a prisoner."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "1916. Roderick Burgess meant to catch Death and caught Aurie instead. He took her helm, her sand and her ruby.",
+     "new": "1916. Roderick Burgess meant to catch Death and caught you instead. He took your helm, your sand and your ruby."
+    }
+   ],
+   "doubts": []
+  },
+  "1.2": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "He leans close to the glass, closer than he would dare if he knew what she was.",
+     "new": "He leans close to the glass, closer than he would dare if he knew what you were."
+    }
+   ],
+   "doubts": []
+  },
+  "1.2d": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a queen of dreams can walk through them.",
+     "new": "Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid you can walk through them.",
+     "doubt": "other words changed (gone: a queen of dream; new: none); the second writer has: Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a queen of dreams can walk through them."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie told Burgess what she was. He went upstairs white as chalk, and never came down alone again.",
+     "new": "You told Burgess what you were. He went upstairs white as chalk, and never came down alone again."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.3.text",
+     "old": "Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a queen of dreams can walk through them.",
+     "new": "Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid you can walk through them.",
+     "doubt": "other words changed (gone: a queen of dream; new: none); the second writer has: Burgess stands over the cot until dawn. Then he takes down every mirror in the house, afraid a queen of dreams can walk through them."
+    }
+   ]
+  },
+  "1.3": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Season after season, Aurie sits in the glass and does not move. Only her eyes follow the years.",
+     "new": "Season after season, you sit in the glass and do not move. Only your eyes follow the years."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Without its queen, the Dreaming begins to fall apart. Her palace crumbles into sand.",
+     "new": "Without its queen, the Dreaming begins to fall apart. Your palace crumbles into sand."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "One of them is a girl in Kent named Unity Kincaid. Beyond the walls of this house, hers is the only dream Aurie can still reach: her sleep never closes, like a door left open, and Aurie, alone in the glass, reaches for company.",
+     "new": "One of them is a girl in Kent named Unity Kincaid. Beyond the walls of this house, hers is the only dream you can still reach: her sleep never closes, like a door left open, and you, alone in the glass, reach for company."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "From the glass she can still visit the dreams of the house above her. But she can only walk out through a grown dreamer asleep against the glass, and only once the wards wear thin. A child's dream is too small a door.",
+     "new": "From the glass you can still visit the dreams of the house above you. But you can only walk out through a grown dreamer asleep against the glass, and only once the wards wear thin. A child's dream is too small a door."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "She can reach their sleep. But nothing she sends them can make the chalk let her go.",
+     "new": "You can reach their sleep. But nothing you send them can make the chalk let you go."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Aurie reaches into the girl's sleep, and finds her waiting in a dream of the sea.",
+     "new": "You reach into the girl's sleep, and find her waiting in a dream of the sea."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Without her the Dreaming crumbled, and sleep went wrong in the world. She reached one sleeping girl, Unity.",
+     "new": "Without you the Dreaming crumbled, and sleep went wrong in the world. You reached one sleeping girl, Unity."
+    }
+   ],
+   "doubts": []
+  },
+  "1.3a": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She can visit his dream. She cannot leave by it.",
+     "new": "You can visit his dream. You cannot leave by it."
+    },
+    {
+     "path": "beats.6.gesture.done",
+     "kind": "N",
+     "old": "His dream opens to her.",
+     "new": "His dream opens to you."
+    }
+   ],
+   "doubts": []
+  },
+  "1.4x": {
+   "changes": [
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "That night Aurie watches Ethel open the strongbox beside the glass. Bound in the circle, she can only watch.",
+     "new": "That night you watch Ethel open the strongbox beside the glass. Bound in the circle, you can only watch."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Aurie beats once on the glass. Ethel does not even look up.",
+     "new": "You beat once on the glass. Ethel does not even look up."
+    }
+   ],
+   "doubts": []
+  },
+  "1.4y": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Burgess drags the boy down to the cellar, to the glass, and demands to know who helped her.",
+     "new": "Burgess drags the boy down to the cellar, to the glass, and demands to know who helped you."
+    }
+   ],
+   "doubts": []
+  },
+  "1.4": {
+   "changes": [],
+   "doubts": []
+  },
+  "1.4z": {
+   "changes": [],
+   "doubts": []
+  },
+  "1.4o": {
+   "changes": [],
+   "doubts": []
+  },
+  "1.4m": {
+   "changes": [],
+   "doubts": []
+  },
+  "1.5k": {
+   "changes": [],
+   "doubts": []
+  },
+  "1.5": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She steps through his dream, and out of the glass, and it shatters behind her. The circle crumbles to dust.",
+     "new": "You step through his dream, and out of the glass, and it shatters behind you. The circle crumbles to dust."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The young guard wakes, sees her, and runs.",
+     "new": "The young guard wakes, sees you, and runs."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Alex hears the glass break. Paul wheels him down, and there she is.",
+     "new": "Alex hears the glass break. Paul wheels him down, and there you are."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Whatever he once was to her, he is the son of the man who caged her, and he kept her seventy years.",
+     "new": "Whatever he once was to you, he is the son of the man who caged you, and he kept you seventy years."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "1988. Aurie escaped through a sleeping guard's dream, and faced old Alex.",
+     "new": "1988. You escaped through a sleeping guard's dream, and faced old Alex."
+    }
+   ],
+   "doubts": []
+  },
+  "1.6": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie turns to leave. Paul McGuire is on his knees in the dust, beside the chair.",
+     "new": "You turn to leave. Paul McGuire is on his knees in the dust, beside the chair."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie opens her hand. Alex falls into the first real sleep he has had since he was a boy.",
+     "new": "You open your hand. Alex falls into the first real sleep he has had since he was a boy."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie walks out into the dawn.",
+     "new": "You walk out into the dawn."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Behind her, Paul begins to sing, very softly, to keep Alex company in the waking.",
+     "new": "Behind you, Paul begins to sing, very softly, to keep Alex company in the waking."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Paul McGuire begged Aurie to lift the curse from Alex.",
+     "new": "Paul McGuire begged you to lift the curse from Alex."
+    }
+   ],
+   "doubts": []
+  },
+  "end-1.5-fail": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.1": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Free, but weak. No helm, no sand, no ruby. Aurie goes home.",
+     "new": "Free, but weak. No helm, no sand, no ruby. You go home."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The great gates of her realm are cracked. One lantern still burns.",
+     "new": "The great gates of your realm are cracked. One lantern still burns."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "She kneels in what is left of her throne room, and lets the grey sand run through her fingers.",
+     "new": "You kneel in what is left of your throne room, and let the grey sand run through your fingers."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "On its far wall are three doors she has never seen before.",
+     "new": "On its far wall are three doors you have never seen before."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She does not know whose doors they are. She leaves them shut. Not yet.",
+     "new": "You do not know whose doors they are. You leave them shut. Not yet."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "And Alex has told her the rest: Ethel ran to London, and was never caught.",
+     "new": "And Alex has told you the rest: Ethel ran to London, and was never caught."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "She came home to a ruined realm. Only Lucienne and the library were left.",
+     "new": "You came home to a ruined realm. Only Lucienne and the library were left."
+    }
+   ],
+   "doubts": []
+  },
+  "end-ep1": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.2": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie calls them, and they come.",
+     "new": "You call them, and they come."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "And one answer she did not ask for, which the Crone gives her anyway: even the Endless end.",
+     "new": "And one answer you did not ask for, which the Crone gives you anyway: even the Endless end."
+    },
+    {
+     "path": "choices.0.aftermath.4.text",
+     "kind": "N",
+     "old": "Hell and a madman can wait. Someone in London is dying of her sand.",
+     "new": "Hell and a madman can wait. Someone in London is dying of your sand."
+    },
+    {
+     "path": "choices.0.aftermath.5.text",
+     "kind": "N",
+     "old": "She will start with the sand.",
+     "new": "You will start with the sand."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "And one answer she did not ask for, which the Crone gives her anyway: even the Endless end.",
+     "new": "And one answer you did not ask for, which the Crone gives you anyway: even the Endless end."
+    },
+    {
+     "path": "choices.1.aftermath.3.text",
+     "kind": "N",
+     "old": "Hell and a madman can wait. Someone in London is dying of her sand.",
+     "new": "Hell and a madman can wait. Someone in London is dying of your sand."
+    },
+    {
+     "path": "choices.1.aftermath.4.text",
+     "kind": "N",
+     "old": "She will start with the sand.",
+     "new": "You will start with the sand."
+    },
+    {
+     "path": "choices.2.aftermath.3.text",
+     "kind": "N",
+     "old": "And one answer she did not ask for, which the Crone gives her anyway: even the Endless end.",
+     "new": "And one answer you did not ask for, which the Crone gives you anyway: even the Endless end."
+    },
+    {
+     "path": "choices.2.aftermath.4.text",
+     "kind": "N",
+     "old": "Hell and a madman can wait. Someone in London is dying of her sand.",
+     "new": "Hell and a madman can wait. Someone in London is dying of your sand."
+    },
+    {
+     "path": "choices.2.aftermath.5.text",
+     "kind": "N",
+     "old": "She will start with the sand.",
+     "new": "You will start with the sand."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "The Fates told her where her treasures went: the sand to London, the helm to Hell, the ruby to Ethel's son.",
+     "new": "The Fates told you where your treasures went: the sand to London, the helm to Hell, the ruby to Ethel's son."
+    }
+   ],
+   "doubts": []
+  },
+  "2.3": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie steps out of her realm into the waking world, following the faint glitter of her own sand.",
+     "new": "You step out of your realm into the waking world, following the faint glitter of your own sand."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "It leads her to a rainy street in north London.",
+     "new": "It leads you to a rainy street in north London."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Johanna looks at her a long moment. Then she nods, and leads the way.",
+     "new": "Johanna looks at you a long moment. Then she nods, and leads the way."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In London she met Johanna Constantine, the last person to hold the pouch of sand.",
+     "new": "In London you met Johanna Constantine, the last person to hold the pouch of sand."
+    }
+   ],
+   "doubts": []
+  },
+  "2.4": {
+   "changes": [
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Rachel had breathed the sand for years. Aurie decided how her suffering ended, and took the pouch back.",
+     "new": "Rachel had breathed the sand for years. You decided how her suffering ended, and took the pouch back."
+    }
+   ],
+   "doubts": []
+  },
+  "end-2a": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The pouch of sand is hers again. One of three.",
+     "new": "The pouch of sand is yours again. One of three."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "She feels the Dreaming stir, a little stronger.",
+     "new": "You feel the Dreaming stir, a little stronger."
+    }
+   ],
+   "doubts": []
+  },
+  "end-2.4-fail": {
+   "changes": [],
+   "doubts": []
+  },
+  "2.4b": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "At dawn, as Aurie leaves the street, Johanna comes out of the house behind her.",
+     "new": "At dawn, as you leave the street, Johanna comes out of the house behind you."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "She has buried a lot of people. She has never hated anyone the way she hates Aurie now.",
+     "new": "She has buried a lot of people. She has never hated anyone the way she hates you now."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Johanna does not forgive her. But she hears it, and for a moment they stand in the rain together.",
+     "new": "Johanna does not forgive you. But she hears it, and for a moment they stand in the rain together."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Johanna spits at her feet. Her curse follows Aurie out of London: every time Aurie opens the pouch, she hears Rachel scream.",
+     "new": "Johanna spits at your feet. Her curse follows you out of London: every time you open the pouch, you hear Rachel scream."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Johanna Constantine cursed Aurie for leaving Rachel to die in pain.",
+     "new": "Johanna Constantine cursed you for leaving Rachel to die in pain."
+    }
+   ],
+   "doubts": []
+  },
+  "2.5": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie walks down through the darkest corners of her own realm, to the place where the Dreaming touches Hell.",
+     "new": "You walk down through the darkest corners of your own realm, to the place where the Dreaming touches Hell."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "The Fates said a demon holds her helm. So Aurie goes where no dreamer is welcome.",
+     "new": "The Fates said a demon holds your helm. So you go where no dreamer is welcome."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "The gates of Hell open for her. Even here, they know her name.",
+     "new": "The gates of Hell open for you. Even here, they know your name."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "The damned reach out as she passes, begging for a single dream.",
+     "new": "The damned reach out as you pass, begging for a single dream."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "In a cell of black ice, someone calls to her.",
+     "new": "In a cell of black ice, someone calls to you."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Nada. A queen Aurie loved ten thousand years ago, and sent here when Nada refused her.",
+     "new": "Nada. A queen you loved ten thousand years ago, and sent here when Nada refused you."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie's pride could not bear the refusal. She condemned Nada in anger, and has not let herself think of it since.",
+     "new": "Your pride could not bear the refusal. You condemned Nada in anger, and have not let yourself think of it since."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Without her helm she is too weak to break the ice of Lucifer, who rules Hell.",
+     "new": "Without your helm you are too weak to break the ice of Lucifer, who rules Hell."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie walks on. Behind her, Nada does not call out again.",
+     "new": "You walk on. Behind you, Nada does not call out again."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Nada presses her hand to the ice. Aurie presses hers to the other side.",
+     "new": "Nada presses her hand to the ice. You press yours to the other side."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In Hell she passed Nada, a queen she once condemned.",
+     "new": "In Hell you passed Nada, a queen you once condemned."
+    }
+   ],
+   "doubts": []
+  },
+  "2.6": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Demons fill the stands in their thousands, come to watch the Queen of Dreams ask.",
+     "new": "Demons fill the stands in their thousands, come to watch you ask.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Lucifer Morningstar, first of the fallen. He has been expecting her.",
+     "new": "Lucifer Morningstar, first of the fallen. He has been expecting you."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Lucifer could order his demon Choronzon to give the helm back. He enjoys this too much. But he will let her play Choronzon for it, in the Oldest Game.",
+     "new": "Lucifer could order his demon Choronzon to give the helm back. He enjoys this too much. But he will let you play Choronzon for it, in the Oldest Game."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Lucifer told her a demon, Choronzon, held her helm.",
+     "new": "Lucifer told you a demon, Choronzon, held your helm."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "Demons fill the stands in their thousands, come to watch the Queen of Dreams ask.",
+     "new": "Demons fill the stands in their thousands, come to watch you ask.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "2.7": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Choronzon steps into the ring, with her helm in his hand.",
+     "new": "Choronzon steps into the ring, with your helm in his hand."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "If she loses, the helm stays in Hell, and she plays again only if Lucifer is amused.",
+     "new": "If you lose, the helm stays in Hell, and you play again only if Lucifer is amused."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Choronzon drops the helm at her feet. Two of three.",
+     "new": "Choronzon drops the helm at your feet. Two of three."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "Aurie lifts her helm from the stone. With the helm on her brow, the nightmares answer to her again. She feels like a queen.",
+     "new": "You lift your helm from the stone. With the helm on your brow, the nightmares answer to you again. You feel like a queen."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Choronzon's form swallows hers. The arena howls with delight.",
+     "new": "Choronzon's form swallows yours. The arena howls with delight."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "She played the Oldest Game against Choronzon for her helm.",
+     "new": "You played the Oldest Game against Choronzon for your helm."
+    }
+   ],
+   "doubts": []
+  },
+  "2.8": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The helm is hers. But the legions of Hell now block the only way out.",
+     "new": "The helm is yours. But the legions of Hell now block the only way out."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Lucifer's champion has been beaten in his own arena, in front of all Hell. He will not let her simply walk away.",
+     "new": "Lucifer's champion has been beaten in his own arena, in front of all Hell. He will not let you simply walk away."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Lucifer lets her go. He will never forget being bested in his own house.",
+     "new": "Lucifer lets you go. He will never forget being bested in his own house."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "The Queen of Dreams bows to him in front of all Hell. It is enough for his pride. He waves her away.",
+     "new": "You bow to him in front of all Hell. It is enough for his pride. He waves you away.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Lucifer's legions blocked her way out of Hell.",
+     "new": "Lucifer's legions blocked your way out of Hell."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.1.aftermath.0.text",
+     "old": "The Queen of Dreams bows to him in front of all Hell. It is enough for his pride. He waves her away.",
+     "new": "You bow to him in front of all Hell. It is enough for his pride. He waves you away.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "end-2b": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The helm is hers again. Two of three.",
+     "new": "The helm is yours again. Two of three."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Even with her helm, Lucifer's ice answers only to Lucifer. She will need more than a helm to keep her promise to Nada.",
+     "new": "Even with your helm, Lucifer's ice answers only to Lucifer. You will need more than a helm to keep your promise to Nada."
+    }
+   ],
+   "doubts": []
+  },
+  "2.8c": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Lucifer opens a book bound in something that is not leather, and writes her name in it, in black ink that smokes.",
+     "new": "Lucifer opens a book bound in something that is not leather, and writes your name in it, in black ink that smokes."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Every demon in Hell watches the Queen of Dreams walk out owing their master.",
+     "new": "Every demon in Hell watches you walk out owing their master.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie promised Lucifer a favour. He wrote her name in his book.",
+     "new": "You promised Lucifer a favour. He wrote your name in his book."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.3.text",
+     "old": "Every demon in Hell watches the Queen of Dreams walk out owing their master.",
+     "new": "Every demon in Hell watches you walk out owing their master.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "2.9": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The ruby calls to her across an ocean, like her own voice heard from another room.",
+     "new": "The ruby calls to you across an ocean, like your own voice heard from another room."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "The ruby wakes the night its mistress takes back her helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
+     "new": "The ruby wakes the night you take back your helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
+     "doubt": "other words changed (gone: its mistress; new: none)"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Hell's walls muffled the ruby's waking. By the time Aurie feels it, he has been at it for hours.",
+     "new": "Hell's walls muffled the ruby's waking. By the time you feel it, he has been at it for hours."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "The ruby holds everything she ever poured into it. In Dee's hands it can be turned against her. And because it is hers, she can go inside it.",
+     "new": "The ruby holds everything you ever poured into it. In Dee's hands it can be turned against you. And because it is yours, you can go inside it."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Dee sees her coming. The ruby turns on her, and she is nearly unmade.",
+     "new": "Dee sees you coming. The ruby turns on you, and you are nearly unmade."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "She crawls into the stone itself, wounded, to finish it there.",
+     "new": "You crawl into the stone itself, wounded, to finish it there."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.5.text",
+     "old": "The ruby wakes the night its mistress takes back her helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
+     "new": "The ruby wakes the night you take back your helm. So does he. The asylum doors open for him, and the stone calls him to the vault where it lies. Tonight he walks out, and takes his mother's ruby back.",
+     "doubt": "other words changed (gone: its mistress; new: none)"
+    }
+   ]
+  },
+  "2.10": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "She comes up inside the stone unhurt. Dee only feels her when it is too late to stop her.",
+     "new": "You come up inside the stone unhurt. Dee only feels you when it is too late to stop you."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Dee feels her inside his stone. He laughs, and stands, and lifts it high.",
+     "new": "Dee feels you inside his stone. He laughs, and stands, and lifts it high."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Inside, the ruby is a cathedral of red light. Every wall is a dream she once made.",
+     "new": "Inside, the ruby is a cathedral of red light. Every wall is a dream you once made."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her own power is all around her, held in someone else's hand.",
+     "new": "Your own power is all around you, held in someone else's hand."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "If the stone breaks, everything in it comes home to her. Only whole, in Dee's hand, can it hurt her. She cannot break her own stone from inside. Dee must do it for her.",
+     "new": "If the stone breaks, everything in it comes home to you. Only whole, in Dee's hand, can it hurt you. You cannot break your own stone from inside. Dee must do it for you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "He smashes the ruby. He thinks it will kill her.",
+     "new": "He smashes the ruby. He thinks it will kill you."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "It does not. Everything she ever poured into that stone comes home to her.",
+     "new": "It does not. Everything you ever poured into that stone comes home to you."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "He smashes the ruby. He thinks it will kill her.",
+     "new": "He smashes the ruby. He thinks it will kill you."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "It does not. Everything she ever poured into that stone comes home to her.",
+     "new": "It does not. Everything you ever poured into that stone comes home to you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Dee smashed the ruby, and all her power came home to her.",
+     "new": "Dee smashed the ruby, and all your power came home to you."
+    }
+   ],
+   "doubts": []
+  },
+  "2.11": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "He remembers that she saw him, and what was done to him. No one else has, in forty years.",
+     "new": "He remembers that you saw him, and what was done to him. No one else has, in forty years."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She leaves him on the diner floor, awake and sane, remembering everything.",
+     "new": "You leave him on the diner floor, awake and sane, remembering everything."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "She decided what became of John Dee.",
+     "new": "You decided what became of John Dee."
+    }
+   ],
+   "doubts": []
+  },
+  "end-2.9-fail": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The ruby burns her out. Everything she ever poured into it, gone in a breath.",
+     "new": "The ruby burns you out. Everything you ever poured into it, gone in a breath."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The Queen of Dreams, undone by her own stone.",
+     "new": "You, undone by your own stone.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "The Queen of Dreams, undone by her own stone.",
+     "new": "You, undone by your own stone.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "2.9d": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie does not come in through the door. She comes in through the dreams.",
+     "new": "You do not come in through the door. You come in through the dreams."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie folds Bette's dream around her like a blanket, and hides Bette inside it, where Dee cannot find her.",
+     "new": "You fold Bette's dream around her like a blanket, and hide Bette inside it, where Dee cannot find her."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Bette is the only one still dreaming of something good. The others Aurie will mend, once the ruby is hers.",
+     "new": "Bette is the only one still dreaming of something good. The others you will mend, once the ruby is yours."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "And she steps inside the ruby itself, where he cannot see her coming.",
+     "new": "And you step inside the ruby itself, where he cannot see you coming."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie came in through the diner's dreams, and hid Bette the waitress inside her own dream where Dee could not find her.",
+     "new": "You came in through the diner's dreams, and hid Bette the waitress inside her own dream where Dee could not find her."
+    }
+   ],
+   "doubts": []
+  },
+  "2.12": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Helm, sand, and the power from the ruby. All three are hers again. She should feel whole. She feels nothing at all.",
+     "new": "Helm, sand, and the power from the ruby. All three are yours again. You should feel whole. You feel nothing at all."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "On a park bench, someone is feeding the pigeons, and waiting for her.",
+     "new": "On a park bench, someone is feeding the pigeons, and waiting for you."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Her older sister, Death. She meets every living thing at the end, and she is the one sibling Aurie has always loved.",
+     "new": "Your older sister, Death. She meets every living thing at the end, and she is the one sibling you have always loved."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie sits down beside her. Death leans her head on her sister's shoulder, and laughs.",
+     "new": "You sit down beside her. Death leans her head on your shoulder, and laughs.",
+     "doubt": "other words changed (gone: sister'; new: none)"
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Death shrugs, kisses her cheek, and goes about her work alone.",
+     "new": "Death shrugs, kisses your cheek, and goes about her work alone."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Her sister Death found her on a park bench.",
+     "new": "Your sister Death found you on a park bench."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "Aurie sits down beside her. Death leans her head on her sister's shoulder, and laughs.",
+     "new": "You sit down beside her. Death leans her head on your shoulder, and laughs.",
+     "doubt": "other words changed (gone: sister'; new: none)"
+    }
+   ]
+  },
+  "2.12b": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie spends the day at her sister's side, and nobody but the dying can see them.",
+     "new": "You spend the day at your sister's side, and nobody but the dying can see them."
+    },
+    {
+     "path": "beats.0.gesture.prompt",
+     "kind": "N",
+     "old": "Only the dying can see her. Find the silver ankh at Death's throat.",
+     "new": "Only the dying can see you. Find the silver ankh at Death's throat.",
+     "doubt": "the second writer has: Only the dying can see her. Find the silver ankh at Death's throat."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Death lets Aurie rest a hand on his shoulder while he plays the last bar.",
+     "new": "Death lets you rest a hand on his shoulder while he plays the last bar."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie goes home knowing something she did not know before: her sister is kind to every one of them, every time.",
+     "new": "You go home knowing something you did not know before: your sister is kind to every one of them, every time."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie spent a day on her sister's rounds, and came home changed.",
+     "new": "You spent a day on your sister's rounds, and came home changed."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.0.gesture.prompt",
+     "old": "Only the dying can see her. Find the silver ankh at Death's throat.",
+     "new": "Only the dying can see you. Find the silver ankh at Death's throat.",
+     "doubt": "the second writer has: Only the dying can see her. Find the silver ankh at Death's throat."
+    }
+   ]
+  },
+  "end-ep2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Helm, sand, and the ruby's power. The Queen of Dreams is whole again.",
+     "new": "Helm, sand, and the ruby's power. You are whole again.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "But the Dreaming remembers everything she did to get them.",
+     "new": "But the Dreaming remembers everything you did to get them."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.0.text",
+     "old": "Helm, sand, and the ruby's power. The Queen of Dreams is whole again.",
+     "new": "Helm, sand, and the ruby's power. You are whole again.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "3.0": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "With her helm, her sand, and the power that came home from the ruby, Aurie begins to rebuild her realm.",
+     "new": "With your helm, your sand, and the power that came home from the ruby, you begin to rebuild your realm."
+    },
+    {
+     "path": "beats.2.gesture.prompt",
+     "kind": "N",
+     "old": "Trace the sign of the Dreaming again, and let her palace rise.",
+     "new": "Trace the sign of the Dreaming again, and let your palace rise."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie walked her sister's rounds. Something of that walk has stayed with her.",
+     "new": "You walked your sister's rounds. Something of that walk has stayed with you."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Then one evening Lucienne comes to her with a letter, sealed with the sign of a book.",
+     "new": "Then one evening Lucienne comes to you with a letter, sealed with the sign of a book."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Only one member of her family seals his letters that way.",
+     "new": "Only one member of your family seals his letters that way."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Desire said the family should welcome Dream home. Desire has never welcomed anyone.",
+     "new": "Desire said the family should welcome you home. Desire has never welcomed anyone.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie rebuilt the Dreaming. Then Lucienne brought her a letter from Destiny.",
+     "new": "You rebuilt the Dreaming. Then Lucienne brought you a letter from Destiny."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.9.text",
+     "old": "Desire said the family should welcome Dream home. Desire has never welcomed anyone.",
+     "new": "Desire said the family should welcome you home. Desire has never welcomed anyone.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    }
+   ]
+  },
+  "3.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Destiny's garden lies at the edge of everything. Aurie walks it alone.",
+     "new": "Destiny's garden lies at the edge of everything. You walk it alone."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Every path in it is a choice someone once made. The paths behind her rearrange themselves as she passes.",
+     "new": "Every path in it is a choice someone once made. The paths behind you rearrange themselves as you pass."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "At the gate of his house, she stops, and does not know why.",
+     "new": "At the gate of his house, you stop, and do not know why."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "He does not look up. He turns a page, and her footsteps are written on it.",
+     "new": "He does not look up. He turns a page, and your footsteps are written on it."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Destiny reads. The page says only: she went in.",
+     "new": "Destiny reads. The page says only: you went in."
+    }
+   ],
+   "doubts": []
+  },
+  "3.0g": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "It is also, sometimes, a person, and it has missed her very much.",
+     "new": "It is also, sometimes, a person, and it has missed you very much."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "The grass leans toward Aurie as she walks. The wildflowers turn their faces to her, the way a cat turns toward a warm hand.",
+     "new": "The grass leans toward you as you walk. The wildflowers turn their faces to you, the way a cat turns toward a warm hand."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "For an hour before the gathering, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it.",
+     "new": "For an hour before the gathering, nobody asks you for anything. Lucienne laughs at something, and does not apologise for it.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Before facing her family, Aurie walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend.",
+     "new": "Before facing your family, you walked with Lucienne in Fiddler's Green, a place in the Dreaming that is also a friend."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "For an hour before the gathering, nobody asks the Queen of Dreams for anything. Lucienne laughs at something, and does not apologise for it.",
+     "new": "For an hour before the gathering, nobody asks you for anything. Lucienne laughs at something, and does not apologise for it.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "3.2": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Seven of them: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. Aurie is Dream.",
+     "new": "Seven of them: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. You are Dream."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie takes the chair that has always been hers, at her sister's right hand. They have not all sat at one table in a very long time.",
+     "new": "You take the chair that has always been yours, at your sister's right hand. They have not all sat at one table in a very long time."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Death, her elder sister.",
+     "new": "Death, your elder sister."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle her: the first push of many.",
+     "new": "Desire has hated you for as long as either can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what you are. Tonight Desire only means to unsettle you: the first push of many.",
+     "doubt": "the second writer has: Desire has hated you for as long as either can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle you: the first push of many."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "If Desire can make her change once, it can push her all the way to the law.",
+     "new": "If Desire can make you change once, it can push you all the way to the law."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "Ten thousand years ago, Aurie loved a mortal queen named Nada. Nada refused her, and Aurie sent her to Hell for it.",
+     "new": "Ten thousand years ago, you loved a mortal queen named Nada. Nada refused you, and you sent her to Hell for it."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "Aurie passed her in the ice, on the way to her helm.",
+     "new": "You passed her in the ice, on the way to your helm."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "Aurie knelt at her ice, and swore to come back. She has not, yet.",
+     "new": "You knelt at her ice, and swore to come back. You have not, yet."
+    },
+    {
+     "path": "conversation.consequences.ASKED_DEATH.ripple",
+     "kind": "N",
+     "old": "Death reaches across the table and touches her hand.",
+     "new": "Death reaches across the table and touches your hand."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "The table goes quiet. Death squeezes her hand.",
+     "new": "The table goes quiet. Death squeezes your hand."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "She means to keep her promise.",
+     "new": "You mean to keep your promise."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Desire smiles. Aurie is changing, and a queen who changes can be pushed.",
+     "new": "Desire smiles. You are changing, and a queen who changes can be pushed."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie leaves the table. Behind her, Desire laughs softly.",
+     "new": "You leave the table. Behind you, Desire laughs softly."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Death watches her go, and says nothing.",
+     "new": "Death watches you go, and says nothing."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the family table, Desire taunted Aurie about Nada, the queen she left in Hell.",
+     "new": "At the family table, Desire taunted you about Nada, the queen you left in Hell."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.10.text",
+     "old": "Desire has hated Aurie for as long as either can remember, and wants to see her break the oldest law of the Endless, never to spill her own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle her: the first push of many.",
+     "new": "Desire has hated you for as long as either can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what you are. Tonight Desire only means to unsettle you: the first push of many.",
+     "doubt": "the second writer has: Desire has hated you for as long as either can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle you: the first push of many."
+    }
+   ]
+  },
+  "end-ep3": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie goes home to prepare. She is going back into Hell, for Nada.",
+     "new": "You go home to prepare. You are going back into Hell, for Nada."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie tells herself she does not care what Desire thinks. She is lying.",
+     "new": "You tell yourself you do not care what Desire thinks. You are lying."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie goes home certain she was right. Death does not call on her for a long time.",
+     "new": "You go home certain you were right. Death does not call on you for a long time."
+    }
+   ],
+   "doubts": []
+  },
+  "4.1": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie returns to Hell to free Nada, as she told her family she would.",
+     "new": "You return to Hell to free Nada, as you told your family you would."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Desire's words would not leave her. Within a week she is standing at the gates of Hell anyway.",
+     "new": "Desire's words would not leave you. Within a week you are standing at the gates of Hell anyway."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "A letter arrives, sealed in black wax. Lucifer wishes to see her, and Lucifer does not ask twice. She goes.",
+     "new": "A letter arrives, sealed in black wax. Lucifer wishes to see you, and Lucifer does not ask twice. You go."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "The last time she came here, she walked past Nada in the ice.",
+     "new": "The last time you came here, you walked past Nada in the ice."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "The last time she came here, she knelt at Nada's ice and promised to come back.",
+     "new": "The last time you came here, you knelt at Nada's ice and promised to come back."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie walks the silent cells alone. Her footsteps are the only sound left in Hell.",
+     "new": "You walk the silent cells alone. Your footsteps are the only sound left in Hell."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Nada's cell is empty too. Aurie stands before it a long time.",
+     "new": "Nada's cell is empty too. You stand before it a long time."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Only Lucifer remains, alone on his throne, as if he has been waiting for her.",
+     "new": "Only Lucifer remains, alone on his throne, as if he has been waiting for you."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Lucifer has not forgotten that she once threatened to take Hell apart, stone by stone.",
+     "new": "Lucifer has not forgotten that you once threatened to take Hell apart, stone by stone."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "He tells her plainly. For ten billion years he has kept Hell, because someone had to. He is tired of being everyone's excuse. He has resigned.",
+     "new": "He tells you plainly. For ten billion years he has kept Hell, because someone had to. He is tired of being everyone's excuse. He has resigned."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "He has sent every demon and every damned soul out into the dark. All that is left is the key, and he is giving it to her.",
+     "new": "He has sent every demon and every damned soul out into the dark. All that is left is the key, and he is giving it to you."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "He gives it to her because he knows what it will cost her: every power in creation will come to her door for it.",
+     "new": "He gives it to you because he knows what it will cost you: every power in creation will come to your door for it."
+    },
+    {
+     "path": "beats.16.text",
+     "kind": "N",
+     "old": "And he wants one last thing from her: his wings cut off, so he can walk the waking world as an ordinary man.",
+     "new": "And he wants one last thing from you: his wings cut off, so he can walk the waking world as an ordinary man."
+    },
+    {
+     "path": "beats.18.text",
+     "kind": "N",
+     "old": "He has not forgotten the favour she owes him. This is it, he says: cut off his wings.",
+     "new": "He has not forgotten the favour you owe him. This is it, he says: cut off his wings."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "He waves the favour away. Watching her refuse, he says, was payment enough.",
+     "new": "He waves the favour away. Watching you refuse, he says, was payment enough."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "He walks out into the waking world, a free man, and leaves her holding the key to Hell.",
+     "new": "He walks out into the waking world, a free man, and leaves you holding the key to Hell."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie cuts. The wings fall away into a storm of feathers.",
+     "new": "You cut. The wings fall away into a storm of feathers."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Lucifer thanks her, which he has never done before, and walks out into the waking world.",
+     "new": "Lucifer thanks you, which he has never done before, and walks out into the waking world."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie went back to Hell and found it empty. Lucifer had quit, and gave her the key.",
+     "new": "You went back to Hell and found it empty. Lucifer had quit, and gave you the key."
+    }
+   ],
+   "doubts": []
+  },
+  "4.2": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "By the time Aurie is home, every realm has heard: the Lady of Dreams holds the key to Hell.",
+     "new": "By the time you are home, every realm has heard: you hold the key to Hell.",
+     "doubt": "other words changed (gone: the lady of dream; new: none)"
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie cannot keep it. An empty Hell draws every power to whoever holds its key, and they will not stop coming.",
+     "new": "You cannot keep it. An empty Hell draws every power to whoever holds its key, and they will not stop coming."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "So Aurie does what the old laws allow. She invites them all as guests, under her roof, where no guest may harm another.",
+     "new": "So you do what the old laws allow. You invite them all as guests, under your roof, where no guest may harm another."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie takes her throne at the head of the long table, and watches them arrive.",
+     "new": "You take your throne at the head of the long table, and watch them arrive."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie looks at Loki once, and sees the mischief in him. He knows she has seen it.",
+     "new": "You look at Loki once, and see the mischief in him. He knows you have seen it."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Aurie once told her family that Nada deserved Hell. Looking at the jar, she cannot say it again.",
+     "new": "You once told your family that Nada deserved Hell. Looking at the jar, you cannot say it again."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "And Nada's soul is in that jar. Whatever else happens tonight, Aurie means to leave with it.",
+     "new": "And Nada's soul is in that jar. Whatever else happens tonight, you mean to leave with it."
+    },
+    {
+     "path": "beats.14.gesture.prompt",
+     "kind": "N",
+     "old": "Under her roof no guest may harm another. Azazel tries to make her break that law first.",
+     "new": "Under your roof no guest may harm another. Azazel tries to make you break that law first."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "Before the night is over, Aurie must choose.",
+     "new": "Before the night is over, you must choose."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Heaven's light fills the hall. Azazel shrieks. The jar cracks, and Nada's soul spills free into Aurie's hands.",
+     "new": "Heaven's light fills the hall. Azazel shrieks. The jar cracks, and Nada's soul spills free into your hands."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie must buy Nada's soul from Azazel herself. It costs her a dream she loved.",
+     "new": "You must buy Nada's soul from Azazel yourself. It costs you a dream you loved."
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "kind": "N",
+     "old": "Hell will be worse than it ever was. That is on Aurie now.",
+     "new": "Hell will be worse than it ever was. That is on you now."
+    },
+    {
+     "path": "choices.3.aftermath.1.text",
+     "kind": "N",
+     "old": "Outside her doors, where guest-law ends, Aurie takes Nada's soul from Azazel by force, and Faerie stands beside her.",
+     "new": "Outside your doors, where guest-law ends, you take Nada's soul from Azazel by force, and Faerie stands beside you."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.0.text",
+     "old": "By the time Aurie is home, every realm has heard: the Lady of Dreams holds the key to Hell.",
+     "new": "By the time you are home, every realm has heard: you hold the key to Hell.",
+     "doubt": "other words changed (gone: the lady of dream; new: none)"
+    }
+   ]
+  },
+  "4.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Later, alone, Aurie opens her hand. The small light inside it grows, and becomes a woman.",
+     "new": "Later, alone, you open your hand. The small light inside it grows, and becomes a woman."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She was a queen. She loved Aurie, and refused her, because a mortal who loves one of the Endless brings ruin on her people.",
+     "new": "She was a queen. She loved you, and refused you, because a mortal who loves one of the Endless brings ruin on her people."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Nada weeps, and forgives her.",
+     "new": "Nada weeps, and forgives you."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "And Aurie, for the first time in ten thousand years, feels lighter.",
+     "new": "And you, for the first time in ten thousand years, feel lighter."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Nada strikes her across the face, and walks into the light alone.",
+     "new": "Nada strikes you across the face, and walks into the light alone."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "recap",
+     "old": "Free at last, Nada faced the queen who condemned her.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Free at last, Nada faced you who condemned her."
+    }
+   ]
+  },
+  "end-ep4": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Somewhere in the waking world, a man with no wings plays piano in a bar, and thinks of her kindly.",
+     "new": "Somewhere in the waking world, a man with no wings plays piano in a bar, and thinks of you kindly."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Aurie will not own a person. She makes Nuala a guest, free to go, and gives her a favour to call on whenever she likes.",
+     "new": "You will not own a person. You make Nuala a guest, free to go, and give her a favour to call on whenever she likes."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Nuala watches Aurie when she thinks no one can see.",
+     "new": "Nuala watches you when she thinks no one can see."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "When the last guest has gone, Aurie stands alone at the window of her palace. Ten thousand years, and one woman's face she cannot stop seeing.",
+     "new": "When the last guest has gone, you stand alone at the window of your palace. Ten thousand years, and one woman's face you cannot stop seeing."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "When the last guest has gone, Aurie stands alone at the window of her palace. For the first time in ten thousand years, the night is quiet.",
+     "new": "When the last guest has gone, you stand alone at the window of your palace. For the first time in ten thousand years, the night is quiet."
+    }
+   ],
+   "doubts": []
+  },
+  "5.0": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The realm is mended. But some prayers came to the Dreaming while Aurie was in the glass, and waited.",
+     "new": "The realm is mended. But some prayers came to the Dreaming while you were in the glass, and waited."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "It is from Calliope, the eldest of the nine Muses. Once, long ago, Aurie's lover.",
+     "new": "It is from Calliope, the eldest of the nine Muses. Once, long ago, your lover."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Nada was not the only woman Aurie once loved, and failed.",
+     "new": "Nada was not the only woman you once loved, and failed."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Lucienne found a prayer that reached the Dreaming while Aurie was imprisoned: Calliope, held captive by a writer.",
+     "new": "Lucienne found a prayer that reached the Dreaming while you were imprisoned: Calliope, held captive by a writer."
+    }
+   ],
+   "doubts": []
+  },
+  "5.1": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The lock turns to sand in Aurie's hand. The door swings open.",
+     "new": "The lock turns to sand in your hand. The door swings open."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie stands in the doorway, and for a moment she cannot speak.",
+     "new": "You stand in the doorway, and for a moment you cannot speak."
+    },
+    {
+     "path": "conversation.consequences.TOLD_CALLIOPE_GLASS.ripple",
+     "kind": "N",
+     "old": "For the first time, Calliope looks up at her.",
+     "new": "For the first time, Calliope looks up at you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie touches the cords at her wrists. They pour away as sand.",
+     "new": "You touch the cords at her wrists. They pour away as sand."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Calliope stands, for the first time in sixty years, and does not thank her. She does not need to.",
+     "new": "Calliope stands, for the first time in sixty years, and does not thank you. She does not need to."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Then Aurie goes downstairs to find Richard Madoc.",
+     "new": "Then you go downstairs to find Richard Madoc."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Calliope stays bound on the bed while Aurie goes down the stairs.",
+     "new": "Calliope stays bound on the bed while you go down the stairs."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie found Calliope locked in Richard Madoc's attic.",
+     "new": "You found Calliope locked in Richard Madoc's attic."
+    }
+   ],
+   "doubts": []
+  },
+  "5.1b": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "He sees a pale woman in black standing in his study, the sand of the attic lock still on her fingers. He understands at once who she has come for.",
+     "new": "He sees a pale woman in black standing in his study, the sand of the attic lock still on your fingers. He understands at once who you have come for."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "His eyes go up to the ceiling, toward the attic room, and back to her.",
+     "new": "His eyes go up to the ceiling, toward the attic room, and back to you."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "Later, Calliope will ask Aurie to let him go. Aurie will. Not one idea will remain to him, ever again.",
+     "new": "Later, Calliope will ask you to let him go. You will. Not one idea will remain to him, ever again."
+    },
+    {
+     "path": "choices.1.aftermath.4.text",
+     "kind": "N",
+     "old": "Then Aurie leaves him to whatever the world decides.",
+     "new": "Then you leave him to whatever the world decides."
+    },
+    {
+     "path": "choices.1.aftermath.5.text",
+     "kind": "N",
+     "old": "Calliope looks at Aurie for a long moment. You have changed, she says.",
+     "new": "Calliope looks at you for a long moment. You have changed, she says.",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "choices.1.aftermath.6.text",
+     "kind": "N",
+     "old": "Once, Aurie would have burned him without asking her.",
+     "new": "Once, you would have burned him without asking her."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie takes every idea he ever had. Madoc sits at his desk and cannot remember what a story is.",
+     "new": "You take every idea he ever had. Madoc sits at his desk and cannot remember what a story is."
+    },
+    {
+     "path": "choices.2.aftermath.2.text",
+     "kind": "N",
+     "old": "Calliope watches it done, and does not look away. But she does not thank Aurie, either.",
+     "new": "Calliope watches it done, and does not look away. But she does not thank you, either."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie confronted Richard Madoc, the writer who held Calliope captive.",
+     "new": "You confronted Richard Madoc, the writer who held Calliope captive."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.1.aftermath.5.text",
+     "old": "Calliope looks at Aurie for a long moment. You have changed, she says.",
+     "new": "Calliope looks at you for a long moment. You have changed, she says.",
+     "doubt": "other words changed (gone: you; new: none)"
+    }
+   ]
+  },
+  "5.1c": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "At dawn, Calliope finds Aurie on the roof of the house that was her prison, watching London wake.",
+     "new": "At dawn, Calliope finds you on the roof of the house that was her prison, watching London wake."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied Aurie, and Aurie's pride turned its back on her. Aurie has never gone back.",
+     "new": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied you, and your pride turned its back on you. You have never gone back.",
+     "doubt": "the second writer has: She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied you, and your pride turned its back on her. You have never gone back."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Calliope says nothing at all. She walks down into the waking city, and Aurie watches her go.",
+     "new": "Calliope says nothing at all. She walks down into the waking city, and you watch her go."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At dawn on Madoc's roof, Calliope spoke to Aurie of their daughter.",
+     "new": "At dawn on Madoc's roof, Calliope spoke to you of their daughter."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied Aurie, and Aurie's pride turned its back on her. Aurie has never gone back.",
+     "new": "She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied you, and your pride turned its back on you. You have never gone back.",
+     "doubt": "the second writer has: She still lives, after a fashion, on an island in the sea. She cannot die. Long ago their daughter defied you, and your pride turned its back on her. You have never gone back."
+    }
+   ]
+  },
+  "5.2a": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie goes home to the Dreaming. Calliope is free. But Lucienne's list of what went wrong while Aurie was in the glass is not finished.",
+     "new": "You go home to the Dreaming. Calliope is free. But Lucienne's list of what went wrong while you were in the glass is not finished."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Most of the dreams and nightmares that fled while she was gone have come home.",
+     "new": "Most of the dreams and nightmares that fled while you were gone have come home."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Not the Corinthian. Aurie made him herself: a nightmare in the shape of a man, with small mouths where his eyes should be, hidden behind dark glasses.",
+     "new": "Not the Corinthian. You made him yourself: a nightmare in the shape of a man, with small mouths where his eyes should be, hidden behind dark glasses."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Aurie follows his trail of stolen eyes to a hotel in Georgia. Rose is still on the road, miles away.",
+     "new": "You follow his trail of stolen eyes to a hotel in Georgia. Rose is still on the road, miles away."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "He is their hero. And Aurie is standing at the back of the hall.",
+     "new": "He is their hero. And you are standing at the back of the hall."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "He sees her. He takes off his dark glasses, and comes for her eyes.",
+     "new": "He sees you. He takes off his dark glasses, and comes for your eyes."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "Her hand closes on his collar. He stops, an inch from her face, and smiles.",
+     "new": "Your hand closes on his collar. He stops, an inch from your face, and smiles."
+    },
+    {
+     "path": "conversation.consequences.GLASSES.ripple",
+     "kind": "N",
+     "old": "Behind the dark lenses, two small mouths smile at her.",
+     "new": "Behind the dark lenses, two small mouths smile at you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie raises her hand. The Corinthian comes apart into sand, and is gone.",
+     "new": "You raise your hand. The Corinthian comes apart into sand, and is gone."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Then Aurie turns to the killers in their chairs, and makes every one of them see exactly what they are.",
+     "new": "Then you turn to the killers in their chairs, and make every one of them see exactly what they are."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Lucienne will lock that sand away until Aurie is ready to shape him again.",
+     "new": "Lucienne will lock that sand away until you are ready to shape him again."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Then Aurie turns to the killers in their chairs, and makes every one of them see exactly what they are.",
+     "new": "Then you turn to the killers in their chairs, and make every one of them see exactly what they are."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie hunted the Corinthian, her runaway nightmare, to a gathering of killers in Georgia.",
+     "new": "You hunted the Corinthian, your runaway nightmare, to a gathering of killers in Georgia."
+    }
+   ],
+   "doubts": []
+  },
+  "5.2f": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie feels every dream he walks through. She chose this.",
+     "new": "You feel every dream he walks through. You chose this."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie let the Corinthian go. He took the long road south, and came within one night of Rose's brother.",
+     "new": "You let the Corinthian go. He took the long road south, and came within one night of Rose's brother."
+    }
+   ],
+   "doubts": []
+  },
+  "end-5.2a-fail": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "He takes her eyes, the way he has taken a thousand others.",
+     "new": "He takes your eyes, the way he has taken a thousand others."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "She made him. She should have known what he would do with her.",
+     "new": "You made him. You should have known what he would do with you."
+    }
+   ],
+   "doubts": []
+  },
+  "5.2b": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie walks into the heart of the storm, and every torn page in the air turns to look at her.",
+     "new": "You walk into the heart of the storm, and every torn page in the air turns to look at you."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Dream knows only one way to end a vortex: unmake the dreamer.",
+     "new": "You know only one way to end a vortex: unmake the dreamer.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Aurie finds her at the centre of it, small and terrified.",
+     "new": "You find her at the centre of it, small and terrified."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie raises her hand. Rose does not run. She only closes her eyes.",
+     "new": "You raise your hand. Rose does not run. She only closes her eyes."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie lowers her hand. Around them, the library tears, shelf by shelf.",
+     "new": "You lower your hand. Around them, the library tears, shelf by shelf."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.7.text",
+     "old": "Dream knows only one way to end a vortex: unmake the dreamer.",
+     "new": "You know only one way to end a vortex: unmake the dreamer.",
+     "doubt": "other words changed (gone: dream; new: none)"
+    }
+   ]
+  },
+  "5.2c": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Unity Kincaid. The girl who fell asleep in 1916, while Aurie was in the glass, and slept for seventy years.",
+     "new": "Unity Kincaid. The girl who fell asleep in 1916, while you were in the glass, and slept for seventy years."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She woke the night Aurie broke free, an old woman.",
+     "new": "She woke the night you broke free, an old woman."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no Dream to tend it, it passed down her line to Rose.",
+     "new": "Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no you to tend it, it passed down her line to Rose.",
+     "doubt": "other words changed (gone: dream; new: none); the second writer has: Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no Dream to tend it, it passed down her line to Rose."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "That makes Rose of Desire's blood, and so of Aurie's own family. And one of the Endless who spills family blood answers to the Kindly Ones, the old avengers of family blood.",
+     "new": "That makes Rose of Desire's blood, and so of your own family. And one of the Endless who spills family blood answers to the Kindly Ones, the old avengers of family blood."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie spoke with her once, in her dream, long ago.",
+     "new": "You spoke with her once, in her dream, long ago."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Long ago, in that dream, Aurie promised to come back for her. She is very late. Unity forgives her.",
+     "new": "Long ago, in that dream, you promised to come back for her. You are very late. Unity forgives you."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "kind": "N",
+     "old": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+     "new": "Rose will never forget that you raised a hand to kill her.",
+     "doubt": "other words changed (gone: the lady from dream; new: none)"
+    },
+    {
+     "path": "choices.1.aftermath.4.text",
+     "kind": "N",
+     "old": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+     "new": "Rose will never forget that you raised a hand to kill her.",
+     "doubt": "other words changed (gone: the lady from dream; new: none)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no Dream to tend it, it passed down her line to Rose.",
+     "new": "Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no you to tend it, it passed down her line to Rose.",
+     "doubt": "other words changed (gone: dream; new: none); the second writer has: Unity is Rose's great-grandmother. The vortex was born in Unity, seventy years ago, while she slept. With no Dream to tend it, it passed down her line to Rose."
+    },
+    {
+     "path": "choices.0.aftermath.3.text",
+     "old": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+     "new": "Rose will never forget that you raised a hand to kill her.",
+     "doubt": "other words changed (gone: the lady from dream; new: none)"
+    },
+    {
+     "path": "choices.1.aftermath.4.text",
+     "old": "Rose will never forget that the lady from her dreams raised a hand to kill her.",
+     "new": "Rose will never forget that you raised a hand to kill her.",
+     "doubt": "other words changed (gone: the lady from dream; new: none)"
+    }
+   ]
+  },
+  "5.2e": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.",
+     "new": "Morning, in a boarding house in Florida. Rose Walker wakes, and you are sitting in the chair by the window.",
+     "doubt": "other words changed (gone: the lady from dream; new: none)"
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Rose does not thank her. But that night, and every night after, she dreams of her brother laughing in the sun.",
+     "new": "Rose does not thank you. But that night, and every night after, she dreams of her brother laughing in the sun."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie leaves the way she came. Rose sits in the sunlight for a long time, and then goes to wake her brother.",
+     "new": "You leave the way you came. Rose sits in the sunlight for a long time, and then goes to wake her brother."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Rose woke in Florida and spoke to Aurie one last time.",
+     "new": "Rose woke in Florida and spoke to you one last time."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.0.text",
+     "old": "Morning, in a boarding house in Florida. Rose Walker wakes, and the lady from her dreams is sitting in the chair by the window.",
+     "new": "Morning, in a boarding house in Florida. Rose Walker wakes, and you are sitting in the chair by the window.",
+     "doubt": "other words changed (gone: the lady from dream; new: none)"
+    }
+   ]
+  },
+  "5.2d": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie does not go home. There is one visit she owes first.",
+     "new": "You do not go home. There is one visit you owe first."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Desire lives inside a vast statue of itself. Its rooms are in the statue's heart. Aurie walks straight in.",
+     "new": "Desire lives inside a vast statue of itself. Its rooms are in the statue's heart. You walk straight in."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Desire fathered Unity's child on purpose, so the vortex would pass to Aurie's own kin. It hoped Aurie would kill a child of her own family, and be destroyed for it.",
+     "new": "Desire fathered Unity's child on purpose, so the vortex would pass to your own kin. It hoped you would kill a child of your own family, and be destroyed for it."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie stands in the doorway of its red room and does not sit.",
+     "new": "You stand in the doorway of its red room and do not sit."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie leaves. Behind her, Desire laughs, and the laugh goes on a little too long.",
+     "new": "You leave. Behind you, Desire laughs, and the laugh goes on a little too long."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie confronted Desire, who had planned the vortex to make her kill her own kin.",
+     "new": "You confronted Desire, who had planned the vortex to make you kill your own kin."
+    }
+   ],
+   "doubts": []
+  },
+  "5.2g": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Aurie sees her own face in the mirror beside Despair, and for a moment does not know which of them is reflected.",
+     "new": "You see your own face in the mirror beside Despair, and for a moment do not know which of them is reflected."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Then she walks on, and the grey closes behind her.",
+     "new": "Then you walk on, and the grey closes behind you."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On the way home from Desire, Aurie passed through Despair's grey realm, and her sister warned her.",
+     "new": "On the way home from Desire, you passed through Despair's grey realm, and your sister warned you."
+    }
+   ],
+   "doubts": []
+  },
+  "5.3": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "There is one more appointment Aurie keeps. She has kept it every hundred years for six centuries.",
+     "new": "There is one more appointment you keep. You have kept it every hundred years for six centuries."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie and her sister Death sit in the corner of a smoky London tavern, watching the living.",
+     "new": "You and your sister Death sit in the corner of a smoky London tavern, watching the living."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Curious what a man who refuses death would make of forever, Aurie asks her sister a favour: let this one live until he asks to die. Death laughs, and agrees.",
+     "new": "Curious what a man who refuses death would make of forever, you ask your sister a favour: let this one live until he asks to die. Death laughs, and agrees."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie walks over to his table. Meet me here in a hundred years, she tells him, and tell me if you still think so.",
+     "new": "You walk over to his table. Meet me here in a hundred years, you tell him, and tell me if you still think so.",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "A young writer in the corner, Will Shaxberd, begs Aurie for the gift of telling stories. She makes him a bargain: the gift of stories, in return for two plays, one day.",
+     "new": "A young writer in the corner, Will Shaxberd, begs you for the gift of telling stories. You make him a bargain: the gift of stories, in return for two plays, one day."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie says nothing. Hob laughs and pours the wine, and the ships keep sailing.",
+     "new": "You say nothing. Hob laughs and pours the wine, and the ships keep sailing."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In 1389 Death granted Hob Gadling his wish never to die, and Aurie agreed to meet him once every hundred years.",
+     "new": "In 1389 Death granted Hob Gadling his wish never to die, and you agreed to meet him once every hundred years."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.5.text",
+     "old": "Aurie walks over to his table. Meet me here in a hundred years, she tells him, and tell me if you still think so.",
+     "new": "You walk over to his table. Meet me here in a hundred years, you tell him, and tell me if you still think so.",
+     "doubt": "other words changed (gone: you; new: none)"
+    }
+   ]
+  },
+  "5.3b": {
+   "changes": [
+    {
+     "path": "conversation.consequences.ASKED_HOB_LIFE.ripple",
+     "kind": "N",
+     "old": "Hob talks until the candle burns down, and Aurie does not stop him.",
+     "new": "Hob talks until the candle burns down, and you do not stop him."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie turns, and walks out into the London fog.",
+     "new": "You turn, and walk out into the London fog."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Behind her, Hob calls out: I'll be here in a hundred years. I'll wait for you.",
+     "new": "Behind you, Hob calls out: I'll be here in a hundred years. I'll wait for you.",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Hob grins like a boy, and orders another round, and Aurie lets him.",
+     "new": "Hob grins like a boy, and orders another round, and you let him."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In 1889 Hob told Aurie she kept coming back because she was lonely, and that he was her friend.",
+     "new": "In 1889 Hob told you you kept coming back because you were lonely, and that he was your friend."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "choices.0.aftermath.1.text",
+     "old": "Behind her, Hob calls out: I'll be here in a hundred years. I'll wait for you.",
+     "new": "Behind you, Hob calls out: I'll be here in a hundred years. I'll wait for you.",
+     "doubt": "other words changed (gone: you; new: none)"
+    }
+   ]
+  },
+  "5.3w": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The fog of 1889 is thick enough to lose a city in. Aurie walks into it, and lets it close behind her.",
+     "new": "The fog of 1889 is thick enough to lose a city in. You walk into it, and let it close behind you."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "She walks past the sleeping poor on the steps of churches, and gives each of them one warm dream. It costs her nothing. She does it anyway.",
+     "new": "You walk past the sleeping poor on the steps of churches, and give each of them one warm dream. It costs you nothing. You do it anyway."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "At the river she stops, and stands until the lamps go out.",
+     "new": "At the river you stop, and stand until the lamps go out."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "A man who cannot die has just called her his friend, and she walked away from him, and she does not entirely know why.",
+     "new": "A man who cannot die has just called you his friend, and you walked away from him, and you do not entirely know why."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie walked out on Hob in 1889, and spent the night alone in the London fog.",
+     "new": "You walked out on Hob in 1889, and spent the night alone in the London fog."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "Behind her, in the fog, a drunk man is still sitting in a tavern with two glasses, refusing to go home.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Behind you, in the fog, a drunk man is still sitting in a tavern with two glasses, refusing to go home."
+    }
+   ]
+  },
+  "5.3c": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "For seventy years the world had slept badly. He had been afraid she would not come.",
+     "new": "For seventy years the world had slept badly. He had been afraid you would not come."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie sits down across from him, and lifts the flat pint, and almost smiles.",
+     "new": "You sit down across from him, and lift the flat pint, and almost smile."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "A hundred years ago she walked out on him. He has bought her a drink anyway.",
+     "new": "A hundred years ago you walked out on him. He has bought you a drink anyway."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Hob raises his glass. To friends, he says. Aurie raises hers.",
+     "new": "Hob raises his glass. To friends, he says. You raise yours."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "They drink. Hob talks, and Aurie listens, and the afternoon goes by.",
+     "new": "They drink. Hob talks, and you listen, and the afternoon goes by."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "He doesn't need her to say it. But he would have liked to hear it.",
+     "new": "He doesn't need you to say it. But he would have liked to hear it."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In 1989, a year late in her own life, Aurie kept the appointment with Hob Gadling.",
+     "new": "In 1989, a year late in your own life, you kept the appointment with Hob Gadling."
+    }
+   ],
+   "doubts": []
+  },
+  "end-ep5": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "A heap of dark sand waits in a locked box for Aurie to shape it again.",
+     "new": "A heap of dark sand waits in a locked box for you to shape it again."
+    }
+   ],
+   "doubts": []
+  },
+  "6.0": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie walks her realm differently now. She stops. She listens. Lucienne has noticed, and says nothing.",
+     "new": "You walk your realm differently now. You stop. You listen. Lucienne has noticed, and says nothing."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Long ago, Aurie always kept a raven: a dreamer who died, and chose to stay and serve. There has not been one since she was taken.",
+     "new": "Long ago, you always kept a raven: a dreamer who died, and chose to stay and serve. There has not been one since you were taken."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Matthew hops onto her shoulder, very carefully. Lucienne pretends not to smile.",
+     "new": "Matthew hops onto your shoulder, very carefully. Lucienne pretends not to smile."
+    }
+   ],
+   "doubts": []
+  },
+  "6.1": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Nothing is built in the Dreaming that its queen did not dream. The little house is stolen, room by room, from her realm.",
+     "new": "Nothing is built in the Dreaming that you did not dream. The little house is stolen, room by room, from your realm.",
+     "doubt": "other words changed (gone: its queen; new: none)"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "A child carried two years inside the Dreaming is of the Dreaming. Aurie can feel him, like a pulse in her own realm. One day, perhaps, the Dreaming will want him for its own.",
+     "new": "A child carried two years inside the Dreaming is of the Dreaming. You can feel him, like a pulse in your own realm. One day, perhaps, the Dreaming will want him for its own."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "The dead belong to Aurie's sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.",
+     "new": "The dead belong to your sister. Every night he stays, Lyta gives a little more of her own life to keep him warm."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Aurie walks into the little house as if she owns it. She does.",
+     "new": "You walk into the little house as if you own it. You do."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "Hector looks up from his armchair, puzzled and polite, as if she were a neighbour.",
+     "new": "Hector looks up from his armchair, puzzled and polite, as if you were a neighbour."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "Brute and Glob see her face, and run. There is only one way to end this, and it will break Lyta's heart.",
+     "new": "Brute and Glob see your face, and run. There is only one way to end this, and it will break Lyta's heart."
+    },
+    {
+     "path": "beats.16.text",
+     "kind": "N",
+     "old": "Aurie unmakes the false house. As it comes apart into glittering sand, so does Hector.",
+     "new": "You unmake the false house. As it comes apart into glittering sand, so does Hector."
+    },
+    {
+     "path": "beats.17.text",
+     "kind": "N",
+     "old": "Lyta screams his name. Then she turns on Aurie.",
+     "new": "Lyta screams his name. Then she turns on you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
+     "new": "You send Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
+     "new": "You send Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie sends Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly.",
+     "new": "You send Lyta home through her own sleep. She wakes in her own bed in the waking world, two years gone, alone, her hands over her belly."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.6.text",
+     "old": "Nothing is built in the Dreaming that its queen did not dream. The little house is stolen, room by room, from her realm.",
+     "new": "Nothing is built in the Dreaming that you did not dream. The little house is stolen, room by room, from your realm.",
+     "doubt": "other words changed (gone: its queen; new: none)"
+    }
+   ]
+  },
+  "6.1b": {
+   "changes": [],
+   "doubts": [
+    {
+     "path": "recap",
+     "old": "Lyta swore that no one would ever take her son. She meant Aurie.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Lyta swore that no one would ever take her son. She meant you."
+    }
+   ]
+  },
+  "6.2p": {
+   "changes": [
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Aurie looks up from her throne, and her youngest sister runs to her across the hall.",
+     "new": "You look up from your throne, and her youngest sister runs to you across the hall.",
+     "doubt": "the second writer has: You look up from your throne, and your youngest sister runs to you across the hall."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once.",
+     "new": "Delirium throws her arms around you. Every fish in the hall turns gold at once.",
+     "doubt": "other words changed (gone: sister; new: none)"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Delirium, the youngest of the Endless, asked her family to help her find their lost brother. Only Aurie listened.",
+     "new": "Delirium, the youngest of the Endless, asked her family to help her find their lost brother. Only you listened."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.8.text",
+     "old": "Aurie looks up from her throne, and her youngest sister runs to her across the hall.",
+     "new": "You look up from your throne, and her youngest sister runs to you across the hall.",
+     "doubt": "the second writer has: You look up from your throne, and your youngest sister runs to you across the hall."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "Delirium throws her arms around her sister. Every fish in the hall turns gold at once.",
+     "new": "Delirium throws her arms around you. Every fish in the hall turns gold at once.",
+     "doubt": "other words changed (gone: sister; new: none)"
+    }
+   ]
+  },
+  "6.2": {
+   "changes": [
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Aurie pulls over, somewhere in the middle of nowhere.",
+     "new": "You pull over, somewhere in the middle of nowhere."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Delirium whispers to the frog for a long time. When she climbs back into the car, her little fish have turned gold, and she holds Aurie's hand all the way to the next town.",
+     "new": "Delirium whispers to the frog for a long time. When she climbs back into the car, her little fish have turned gold, and she holds your hand all the way to the next town."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Delirium begged Aurie to help find their lost brother Destruction. The search through the waking world failed.",
+     "new": "Delirium begged you to help find their lost brother Destruction. The search through the waking world failed."
+    }
+   ],
+   "doubts": []
+  },
+  "6.2r": {
+   "changes": [
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Delirium holds Aurie's sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found.",
+     "new": "Delirium holds your sleeve very tightly. It's him, isn't it, she whispers. He doesn't want to be found."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie does not answer. There are two more names on the list. By the time they reach them, both are dead, one in a fire, one in a flood.",
+     "new": "You do not answer. There are two more names on the list. By the time they reach them, both are dead, one in a fire, one in a flood."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Aurie has already decided. She drives south and east, across borders, until the road runs out at the top of a cliff above a dark blue sea, and stops the car.",
+     "new": "You have already decided. You drive south and east, across borders, until the road runs out at the top of a cliff above a dark blue sea, and stop the car."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "There is one person left who knew him, she says. Someone who cannot die. Destruction loved his niece. He visited her long after the rest of the family forgot her. The Dreaming heard her dream of him.",
+     "new": "There is one person left who knew him, you say. Someone who cannot die. Destruction loved his niece. He visited her long after the rest of the family forgot her. The Dreaming heard her dream of him."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "My daughter, says Aurie. She lives in a cave on a Greek island. I have not spoken to her in three thousand years.",
+     "new": "My daughter, you say. She lives in a cave on a Greek island. I have not spoken to her in three thousand years."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Everyone who knew where Destruction went is dying before Aurie and Delirium can reach them. Only one person left knows, and cannot die: Aurie's daughter.",
+     "new": "Everyone who knew where Destruction went is dying before you and Delirium can reach them. Only one person left knows, and cannot die: your daughter."
+    }
+   ],
+   "doubts": []
+  },
+  "6.2y": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "So Aurie follows her in: into Delirium's realm, where the colours have no names and the ground changes its mind.",
+     "new": "So you follow her in: into Delirium's realm, where the colours have no names and the ground changes its mind."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Every few steps the ground forgets it is ground, and Aurie has to remind it.",
+     "new": "Every few steps the ground forgets it is ground, and you have to remind it."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister.",
+     "new": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at you.",
+     "doubt": "other words changed (gone: sister; new: none); the second writer has: At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Delirium takes her hand. When Aurie opens her eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
+     "new": "Delirium takes your hand. When you open your eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
+     "doubt": "the second writer has: Delirium takes your hand. When you open your eyes in the car, your sister's colours are coming back, slowly, like a sunrise."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie hurt Delirium on the road, and went into her realm to find her and say sorry.",
+     "new": "You hurt Delirium on the road, and went into her realm to find her and say sorry."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister.",
+     "new": "At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at you.",
+     "doubt": "other words changed (gone: sister; new: none); the second writer has: At the very centre, small as a child, Delirium is sitting with her knees pulled up, and she will not look at her sister."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "Delirium takes her hand. When Aurie opens her eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
+     "new": "Delirium takes your hand. When you open your eyes in the car, her sister's colours are coming back, slowly, like a sunrise.",
+     "doubt": "the second writer has: Delirium takes your hand. When you open your eyes in the car, your sister's colours are coming back, slowly, like a sunrise."
+    }
+   ]
+  },
+  "6.2q": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie sits with it for a long time. Then she stands, and goes after her sister.",
+     "new": "You sit with it for a long time. Then you stand, and go after your sister."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She finds Delirium on the palace steps, drawing sad faces in the sand. I'm sorry, Aurie says. I'll come.",
+     "new": "You find Delirium on the palace steps, drawing sad faces in the sand. I'm sorry, you say. I'll come."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie refused Delirium, then changed her mind and went after her.",
+     "new": "You refused Delirium, then changed your mind and went after her."
+    }
+   ],
+   "doubts": []
+  },
+  "6.2s": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "They leave the car on the cliff and take a fisherman's boat, because Delirium wants to, and because Aurie is in no hurry to arrive.",
+     "new": "They leave the car on the cliff and take a fisherman's boat, because Delirium wants to, and because you are in no hurry to arrive."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "No, says Aurie. I didn't.",
+     "new": "No, you say. I didn't."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "And then, because the sea is very wide and her sister is still waiting, she tells her.",
+     "new": "And then, because the sea is very wide and your sister is still waiting, you tell her."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie and Delirium crossed the Aegean in a fisherman's boat, and Aurie told her sister about the daughter she had abandoned.",
+     "new": "You and Delirium crossed the Aegean in a fisherman's boat, and you told your sister about the daughter you had abandoned."
+    }
+   ],
+   "doubts": []
+  },
+  "6.2o": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Once, Aurie and the Muse Calliope had a daughter. Orphea, whose songs could make the stones weep.",
+     "new": "Once, you and the Muse Calliope had a daughter. Orphea, whose songs could make the stones weep."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "She loved a dancer called Eurydice. On their wedding day, in an olive grove full of music, Aurie came, and even smiled.",
+     "new": "She loved a dancer called Eurydice. On their wedding day, in an olive grove full of music, you came, and even smiled."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie told her the dead belong to her sister, and refused. She was not cruel. She was correct. To her, that was the same thing.",
+     "new": "You told her the dead belong to her sister, and refused. You were not cruel. You were correct. To you, that was the same thing.",
+     "doubt": "the second writer has: You told her the dead belong to your sister, and refused. You were not cruel. You were correct. To you, that was the same thing."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "So Orphea went down alone, into the land of the dead, and stood before the old king and queen of the Greek dead, who keep that land for Aurie's sister, and sang.",
+     "new": "So Orphea went down alone, into the land of the dead, and stood before the old king and queen of the Greek dead, who keep that land for your sister, and sang."
+    },
+    {
+     "path": "beats.18.text",
+     "kind": "N",
+     "old": "Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against her mother's word, and Aurie's pride never forgave it. She told her she was dead to her, and never went to see her again.",
+     "new": "Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against her mother's word, and your pride never forgave it. You told her she was dead to you, and never went to see her again.",
+     "doubt": "the second writer has: Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against your word, and your pride never forgave it. You told her she was dead to you, and never went to see her again."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie's daughter Orphea lost her bride Eurydice, went down to the dead to bring her back, and looked back. Aurie refused to help her, and told her she was dead to her.",
+     "new": "Your daughter Orphea lost her bride Eurydice, went down to the dead to bring her back, and looked back. You refused to help her, and told her she was dead to you."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "Orphea came to her mother's throne, and knelt, and begged her to bring her bride back.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Orphea came to your throne, and knelt, and begged you to bring her bride back."
+    },
+    {
+     "path": "beats.5.text",
+     "old": "Aurie told her the dead belong to her sister, and refused. She was not cruel. She was correct. To her, that was the same thing.",
+     "new": "You told her the dead belong to her sister, and refused. You were not cruel. You were correct. To you, that was the same thing.",
+     "doubt": "the second writer has: You told her the dead belong to your sister, and refused. You were not cruel. You were correct. To you, that was the same thing."
+    },
+    {
+     "path": "beats.18.text",
+     "old": "Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against her mother's word, and Aurie's pride never forgave it. She told her she was dead to her, and never went to see her again.",
+     "new": "Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against her mother's word, and your pride never forgave it. You told her she was dead to you, and never went to see her again.",
+     "doubt": "the second writer has: Only her head survived. A child of the Endless does not die easily, and she could not. Orphea had gone against your word, and your pride never forgave it. You told her she was dead to you, and never went to see her again."
+    },
+    {
+     "path": "beats.20.text",
+     "old": "In the boat, Delirium is quiet for a long time. Then she takes her sister's hand, and does not let go.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: In the boat, Delirium is quiet for a long time. Then she takes your hand, and does not let go."
+    }
+   ]
+  },
+  "6.3": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie climbs the steps to the cave alone, and stops at the door.",
+     "new": "You climb the steps to the cave alone, and stop at the door."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Calliope sent word to Orphea that Aurie had promised to come, one day. She has listened for her footsteps ever since.",
+     "new": "Calliope sent word to Orphea that you had promised to come, one day. She has listened for your footsteps ever since."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Once, to Calliope, Aurie spoke her name with sorrow. Calliope must have told her that her mother grieves.",
+     "new": "Once, to Calliope, you spoke her name with sorrow. Calliope must have told her that you grieve.",
+     "doubt": "other words changed (gone: mother; new: none); the second writer has: Once, to Calliope, you spoke her name with sorrow. Calliope must have told her that her mother grieves."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Death will not take a child of the Endless. Only her parent can let her go, and to do it is to spill her own family's blood.",
+     "new": "Death will not take a child of the Endless. Only you can let her go, and to do it is to spill your own family's blood.",
+     "doubt": "other words changed (gone: parent; new: none); the second writer has: Death will not take a child of the Endless. Only her parent can let her go, and to do it is to spill her own family's blood."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "She tells her: the little island across the water, the one with the sun on it. Their brother has been painting.",
+     "new": "She tells you: the little island across the water, the one with the sun on it. Their brother has been painting."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "She tells her anyway. Three thousand years, and still she cannot refuse her mother.",
+     "new": "She tells you anyway. Three thousand years, and still she cannot refuse you.",
+     "doubt": "other words changed (gone: mother; new: none); the second writer has: She tells you anyway. Three thousand years, and still she cannot refuse her mother."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie went to her daughter Orphea, a living head kept in a sea cave on Lesbos, to ask where Destruction is.",
+     "new": "You went to your daughter Orphea, a living head kept in a sea cave on Lesbos, to ask where Destruction is."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.7.text",
+     "old": "Once, to Calliope, Aurie spoke her name with sorrow. Calliope must have told her that her mother grieves.",
+     "new": "Once, to Calliope, you spoke her name with sorrow. Calliope must have told her that you grieve.",
+     "doubt": "other words changed (gone: mother; new: none); the second writer has: Once, to Calliope, you spoke her name with sorrow. Calliope must have told her that her mother grieves."
+    },
+    {
+     "path": "beats.9.text",
+     "old": "Death will not take a child of the Endless. Only her parent can let her go, and to do it is to spill her own family's blood.",
+     "new": "Death will not take a child of the Endless. Only you can let her go, and to do it is to spill your own family's blood.",
+     "doubt": "other words changed (gone: parent; new: none); the second writer has: Death will not take a child of the Endless. Only her parent can let her go, and to do it is to spill her own family's blood."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "old": "She tells her anyway. Three thousand years, and still she cannot refuse her mother.",
+     "new": "She tells you anyway. Three thousand years, and still she cannot refuse you.",
+     "doubt": "other words changed (gone: mother; new: none); the second writer has: She tells you anyway. Three thousand years, and still she cannot refuse her mother."
+    }
+   ]
+  },
+  "6.4": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "In the morning, the fisherman rows them across the strait. Their brother is exactly where Orphea said he would be.",
+     "new": "In the morning, the fisherman rows you across the strait. Your brother is exactly where Orphea said he would be.",
+     "doubt": "other words changed (gone: them their; new: none); the second writer has: In the morning, the fisherman rows them across the strait. Their brother is exactly where Orphea said he would be."
+    },
+    {
+     "path": "conversation.consequences.ADMITTED_CHANGE.ripple",
+     "kind": "N",
+     "old": "Destruction puts down his brush, and looks at her properly for the first time.",
+     "new": "Destruction puts down his brush, and looks at you properly for the first time."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "They eat his stew on the terrace while the sun goes down. Destruction reads one poem. It is dreadful. Aurie laughs.",
+     "new": "They eat his stew on the terrace while the sun goes down. Destruction reads one poem. It is dreadful. You laugh."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie and Delirium found their brother Destruction on the island across the water from Orphea's cave.",
+     "new": "You and Delirium found your brother Destruction on the island across the water from Orphea's cave.",
+     "doubt": "other words changed (gone: their; new: none); the second writer has: You and Delirium found their brother Destruction on the island across the water from Orphea's cave."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "In the morning, the fisherman rows them across the strait. Their brother is exactly where Orphea said he would be.",
+     "new": "In the morning, the fisherman rows you across the strait. Your brother is exactly where Orphea said he would be.",
+     "doubt": "other words changed (gone: them their; new: none); the second writer has: In the morning, the fisherman rows them across the strait. Their brother is exactly where Orphea said he would be."
+    },
+    {
+     "path": "recap",
+     "old": "Aurie and Delirium found their brother Destruction on the island across the water from Orphea's cave.",
+     "new": "You and Delirium found your brother Destruction on the island across the water from Orphea's cave.",
+     "doubt": "other words changed (gone: their; new: none); the second writer has: You and Delirium found their brother Destruction on the island across the water from Orphea's cave."
+    }
+   ]
+  },
+  "6.4b": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie stays one more night. Destruction says she needs it, and for once she does not argue.",
+     "new": "You stay one more night. Destruction says you need it, and for once you do not argue."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "He paints her portrait. It is a very bad painting. She keeps it.",
+     "new": "He paints your portrait. It is a very bad painting. You keep it."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "For one evening, nobody needs Aurie to be anything at all. She had forgotten what that was like.",
+     "new": "For one evening, nobody needs you to be anything at all. You had forgotten what that was like."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie stayed one more night with Destruction and Delirium, and for an evening nobody needed her to be anything.",
+     "new": "You stayed one more night with Destruction and Delirium, and for an evening nobody needed you to be anything."
+    }
+   ],
+   "doubts": []
+  },
+  "6.5d": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "At dusk, Aurie rows back across the strait alone, as she promised.",
+     "new": "At dusk, you row back across the strait alone, as you promised."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "At dusk, Aurie rows back across the strait alone. She promised nothing. She goes anyway.",
+     "new": "At dusk, you row back across the strait alone. You promised nothing. You go anyway."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Delirium waits on the island, with her brother's empty house. In the morning, Aurie will take her home.",
+     "new": "Delirium waits on the island, with her brother's empty house. In the morning, you will take her home."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie has walked into more dreams than there are stars. She has never once walked into her daughter's.",
+     "new": "You have walked into more dreams than there are stars. You have never once walked into your daughter's."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "She is standing beside her mother now, on the near bank, looking at the light.",
+     "new": "She is standing beside you now, on the near bank, looking at the light.",
+     "doubt": "other words changed (gone: mother; new: none)"
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "For the first time in three thousand years, the Queen of Dreams holds her daughter. On the far bank, the lamp burns a little brighter.",
+     "new": "For the first time in three thousand years, you hold your daughter. On the far bank, the lamp burns a little brighter.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Before paying her price, Orphea asked her mother to walk into her dream. Aurie saw her daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
+     "new": "Before paying her price, Orphea asked you to walk into her dream. You saw your daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
+     "doubt": "other words changed (gone: mother; new: none)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.13.text",
+     "old": "She is standing beside her mother now, on the near bank, looking at the light.",
+     "new": "She is standing beside you now, on the near bank, looking at the light.",
+     "doubt": "other words changed (gone: mother; new: none)"
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "For the first time in three thousand years, the Queen of Dreams holds her daughter. On the far bank, the lamp burns a little brighter.",
+     "new": "For the first time in three thousand years, you hold your daughter. On the far bank, the lamp burns a little brighter.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "old": "Before paying her price, Orphea asked her mother to walk into her dream. Aurie saw her daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
+     "new": "Before paying her price, Orphea asked you to walk into her dream. You saw your daughter whole again, the wild women's torches, and Eurydice waiting across a dark river.",
+     "doubt": "other words changed (gone: mother; new: none)"
+    }
+   ]
+  },
+  "6.5": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie opens her eyes in the cave. The lamps have burned low. Her daughter is watching her.",
+     "new": "You open your eyes in the cave. The lamps have burned low. Your daughter is watching you."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "There are tears on Orphea's face. There are tears on Aurie's too, though the Queen of Dreams does not weep.",
+     "new": "There are tears on Orphea's face. There are tears on yours too, though you do not weep.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Her daughter told her the truth: Destruction was there. Now it is Aurie's turn.",
+     "new": "Your daughter told you the truth: Destruction was there. Now it is your turn."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "If she gives her daughter death, she spills the blood of her own family, and the Kindly Ones will come for her.",
+     "new": "If you give your daughter death, you spill the blood of your own family, and the Kindly Ones will come for you."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "To refuse is to keep the law, and stay exactly what she is.",
+     "new": "To refuse is to keep the law, and stay exactly what you are."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie touches her daughter's face, and gives her what she asked for.",
+     "new": "You touch your daughter's face, and give her what she asked for."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie has spilled the blood of her own family. Far away, the Three, in their other face, the Kindly Ones, look up from their weaving.",
+     "new": "You have spilled the blood of your own family. Far away, the Three, in their other face, the Kindly Ones, look up from their weaving."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie turns away. Behind her, Orphea begins to sing, very softly, the same song she has sung for three thousand years.",
+     "new": "You turn away. Behind you, Orphea begins to sing, very softly, the same song she has sung for three thousand years."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "The law has nothing to say about a broken promise. Her daughter has a great deal to say about it, forever.",
+     "new": "The law has nothing to say about a broken promise. Your daughter has a great deal to say about it, forever."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "She never promised. Her daughter sings anyway, forever.",
+     "new": "You never promised. Your daughter sings anyway, forever."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie went back to the cave to pay Orphea's price.",
+     "new": "You went back to the cave to pay Orphea's price."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.4.text",
+     "old": "There are tears on Orphea's face. There are tears on Aurie's too, though the Queen of Dreams does not weep.",
+     "new": "There are tears on Orphea's face. There are tears on yours too, though you do not weep.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "6.6": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "That morning Aurie took Delirium home, and Delirium held her hand the whole way.",
+     "new": "That morning you took Delirium home, and Delirium held your hand the whole way."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie kneels by a stream at the edge of her realm and washes her hands. The blood will not come off.",
+     "new": "You kneel by a stream at the edge of your realm and wash your hands. The blood will not come off."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Aurie kneels by a stream at the edge of her realm. Her hands are clean. It does not help.",
+     "new": "You kneel by a stream at the edge of your realm. Your hands are clean. It does not help."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "She stays there until the first stars come out.",
+     "new": "You stay there until the first stars come out."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "A raven lands on a stone beside her. Boss? Matthew asks. Are you all right?",
+     "new": "A raven lands on a stone beside you. Boss? Matthew asks. Are you all right?",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Lucienne comes down from the library with a lantern, and waits beside her. My lady, she says at last. Are you all right?",
+     "new": "Lucienne comes down from the library with a lantern, and waits beside you. My lady, she says at last. Are you all right?",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "No, Aurie says. But I think I will be.",
+     "new": "No, you say. But I think I will be."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "I broke my word to my own daughter, Aurie says. I will hear her singing for the rest of my life.",
+     "new": "I broke my word to my own daughter, you say. I will hear her singing for the rest of my life."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie came home to the Dreaming, changed.",
+     "new": "You came home to the Dreaming, changed."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.5.text",
+     "old": "A raven lands on a stone beside her. Boss? Matthew asks. Are you all right?",
+     "new": "A raven lands on a stone beside you. Boss? Matthew asks. Are you all right?",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "beats.6.text",
+     "old": "Lucienne comes down from the library with a lantern, and waits beside her. My lady, she says at last. Are you all right?",
+     "new": "Lucienne comes down from the library with a lantern, and waits beside you. My lady, she says at last. Are you all right?",
+     "doubt": "other words changed (gone: you; new: none)"
+    }
+   ]
+  },
+  "end-ep6": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "A raven sleeps on the back of Aurie's throne.",
+     "new": "A raven sleeps on the back of your throne."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Orphea is at peace. And three old women have begun to whisper Aurie's name.",
+     "new": "Orphea is at peace. And three old women have begun to whisper your name."
+    }
+   ],
+   "doubts": []
+  },
+  "6.6b": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "That morning Aurie took Delirium home, and Delirium held her hand the whole way.",
+     "new": "That morning you took Delirium home, and Delirium held your hand the whole way."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie goes home to her throne. She has no blood on her hands. Only a song in her ears.",
+     "new": "You go home to your throne. You have no blood on your hands. Only a song in your ears."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Lucienne brings her the day's dreams. Aurie listens to none of them.",
+     "new": "Lucienne brings you the day's dreams. You listen to none of them."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Because under every dream, very faintly, she can hear her daughter singing.",
+     "new": "Because under every dream, very faintly, you can hear your daughter singing."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "She tells herself she kept the law. The law does not answer.",
+     "new": "You tell yourself you kept the law. The law does not answer."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie refused her daughter and went home. Under every dream, she could hear her singing.",
+     "new": "You refused your daughter and went home. Under every dream, you could hear her singing."
+    }
+   ],
+   "doubts": []
+  },
+  "7.0": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw the same sand once, the night the pale woman unmade her husband.",
+     "new": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of you. Lyta saw the same sand once, the night the pale woman unmade her husband.",
+     "doubt": "other words changed (gone: the of queen dream; new: none); the second writer gave no answer"
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw the mischief in him, and he knew she had seen it. A god of lies cannot rest while someone knows him that well.",
+     "new": "Loki is afraid of you. When the gods came to you for Hell's key, you looked at him once and saw the mischief in him, and he knew you had seen it. A god of lies cannot rest while someone knows him that well.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the rest.",
+     "new": "He cannot touch you yourself. So he leaves a mother a burnt child, and lets her believe you did it. Grief will do the rest.",
+     "doubt": "other words changed (gone: the the queen queen of of dream dream himself; new: none); the second writer gave no answer"
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "Odin has Hell's key from Aurie's own hand, and in the bustle of moving house, Loki slipped his leash.",
+     "new": "Odin has Hell's key from your own hand, and in the bustle of moving house, Loki slipped his leash.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "The Corinthian walks beside him, smiling. Aurie let him go, once.",
+     "new": "The Corinthian walks beside him, smiling. You let him go, once.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "In the Dreaming, Lucienne brings Aurie the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames the Queen of Dreams, and her grief is looking for a way to hurt her. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. Aurie rises from her throne.",
+     "new": "In the Dreaming, Lucienne brings you the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames you, and her grief is looking for a way to hurt you. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. You rise from your throne.",
+     "doubt": "other words changed (gone: the queen of dream; new: none); the second writer gave no answer"
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie sends her people out into the waking world, into every dream in every city.",
+     "new": "You send your people out into the waking world, into every dream in every city.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie steps out of her realm, alone, into the waking world.",
+     "new": "You step out of your realm, alone, into the waking world.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie sits down again. Lucienne does not argue. She has learned which silences to keep.",
+     "new": "You sit down again. Lucienne does not argue. She has learned which silences to keep.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame Aurie.",
+     "new": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame you.",
+     "doubt": "the second writer gave no answer"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "beats.1.gesture.prompt",
+     "old": "Lift the blanket. Find what Lyta found.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "beats.2.text",
+     "old": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of the Queen of Dreams. Lyta saw the same sand once, the night the pale woman unmade her husband.",
+     "new": "On the burnt pillow lies a scatter of fine, glittering sand: the sign of you. Lyta saw the same sand once, the night the pale woman unmade her husband.",
+     "doubt": "other words changed (gone: the of queen dream; new: none); the second writer gave no answer"
+    },
+    {
+     "path": "beats.3.text",
+     "old": "It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "beats.4.text",
+     "old": "Loki is afraid of Aurie. When the gods came to her for Hell's key, she looked at him once and saw the mischief in him, and he knew she had seen it. A god of lies cannot rest while someone knows him that well.",
+     "new": "Loki is afraid of you. When the gods came to you for Hell's key, you looked at him once and saw the mischief in him, and he knew you had seen it. A god of lies cannot rest while someone knows him that well.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "beats.5.text",
+     "old": "He cannot touch the Queen of Dreams himself. So he leaves a mother a burnt child, and lets her believe the Queen of Dreams did it. Grief will do the rest.",
+     "new": "He cannot touch you yourself. So he leaves a mother a burnt child, and lets her believe you did it. Grief will do the rest.",
+     "doubt": "other words changed (gone: the the queen queen of of dream dream himself; new: none); the second writer gave no answer"
+    },
+    {
+     "path": "beats.6.text",
+     "old": "Odin has Hell's key from Aurie's own hand, and in the bustle of moving house, Loki slipped his leash.",
+     "new": "Odin has Hell's key from your own hand, and in the bustle of moving house, Loki slipped his leash.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "beats.7.text",
+     "old": "The Corinthian walks beside him, smiling. Aurie let him go, once.",
+     "new": "The Corinthian walks beside him, smiling. You let him go, once.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "beats.8.text",
+     "old": "Lyta does not know any of that. She remembers only the pale woman who looked at her son and said: mine.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "beats.9.text",
+     "old": "Lyta does not know any of that. She knows only that the pale woman who unmade her husband once looked at her son, and did not look away.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "beats.10.text",
+     "old": "In the Dreaming, Lucienne brings Aurie the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames the Queen of Dreams, and her grief is looking for a way to hurt her. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. Aurie rises from her throne.",
+     "new": "In the Dreaming, Lucienne brings you the news: Lyta Hall's son is gone, there is a burnt doll in his crib, and Lyta blames you, and her grief is looking for a way to hurt you. The dreams of the house remember a red-haired stranger: Loki. And the boy's own dream can still be felt. He is alive. You rise from your throne.",
+     "doubt": "other words changed (gone: the queen of dream; new: none); the second writer gave no answer"
+    },
+    {
+     "path": "beats.11.text",
+     "old": "Far away, Desire, who whispered Lyta's name to Loki, watches, and smiles.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "old": "Aurie sends her people out into the waking world, into every dream in every city.",
+     "new": "You send your people out into the waking world, into every dream in every city.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "old": "Aurie steps out of her realm, alone, into the waking world.",
+     "new": "You step out of your realm, alone, into the waking world.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "old": "Aurie sits down again. Lucienne does not argue. She has learned which silences to keep.",
+     "new": "You sit down again. Lucienne does not argue. She has learned which silences to keep.",
+     "doubt": "the second writer gave no answer"
+    },
+    {
+     "path": "choices.2.aftermath.1.text",
+     "old": "But that night, without asking, Lucienne takes her lantern and goes looking for the child.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "choices.2.aftermath.2.text",
+     "old": "She finds him in Loki's hands, and says Odin's name, and that the All-Father is already on his way. Loki does not wait to find out. Lucienne carries him to the Dreaming's library.",
+     "new": null,
+     "doubt": "left as it is; the second writer gave no answer"
+    },
+    {
+     "path": "recap",
+     "old": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame Aurie.",
+     "new": "Loki stole Lyta Hall's son Daniel and left a burnt changeling in his crib, so that Lyta would blame you.",
+     "doubt": "the second writer gave no answer"
+    }
+   ]
+  },
+  "7.1a": {
+   "changes": [
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie's people found Loki trying to burn the mortality out of Daniel, and saved the child.",
+     "new": "Your people found Loki trying to burn the mortality out of Daniel, and saved the child."
+    }
+   ],
+   "doubts": []
+  },
+  "end-7.1a-fail": {
+   "changes": [],
+   "doubts": []
+  },
+  "7.1b": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie knocks on the door of a small apartment. It opens before she has finished.",
+     "new": "You knock on the door of a small apartment. It opens before you have finished."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie tells her: Loki took him, and he is alive. Something in the way she says it makes Lyta lower the knife.",
+     "new": "You tell her: Loki took him, and he is alive. Something in the way you say it makes Lyta lower the knife."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Whatever Aurie says, Lyta does not hear it, and Aurie's pride will not beg.",
+     "new": "Whatever you say, Lyta does not hear it, and your pride will not beg."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "So Aurie sends Lucienne after the boy. She finds him in Loki's hands, says Odin's name, and that the All-Father is coming, and carries the child to the Dreaming's library.",
+     "new": "So you send Lucienne after the boy. She finds him in Loki's hands, says Odin's name, and that the All-Father is coming, and carries the child to the Dreaming's library."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie went to Lyta herself, to tell her she had not taken Daniel.",
+     "new": "You went to Lyta yourself, to tell her you had not taken Daniel."
+    }
+   ],
+   "doubts": []
+  },
+  "7.1c": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Lyta does not wait for Aurie. She walks straight into the fire's light, and takes her son out of a god's hands.",
+     "new": "Lyta does not wait for you. She walks straight into the fire's light, and takes her son out of a god's hands."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie goes home to wait for them. She did what she did. She will not run from it.",
+     "new": "You go home to wait for them. You did what you did. You will not run from it."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Aurie and Lyta found Daniel together, and Lyta never called on the Kindly Ones.",
+     "new": "You and Lyta found Daniel together, and Lyta never called on the Kindly Ones."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.7.text",
+     "old": "And the Kindly Ones, who were never called, and have no claim on her, do not come.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: And the Kindly Ones, who were never called, and have no claim on you, do not come."
+    }
+   ]
+  },
+  "7.2": {
+   "changes": [
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Once, for a few years, she and Aurie were lovers. It ended the way things with Aurie end: badly, and in silence. Thessaly has not forgotten.",
+     "new": "Once, for a few years, she and you were lovers. It ended the way things with you end: badly, and in silence. Thessaly has not forgotten."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "When she heard a mother crying that the Queen of Dreams had killed her son, she believed it. It sounded like Aurie. Since Lyta walked out into the night, Thessaly has hidden her from every dream that came looking. Tonight she will show her the way.",
+     "new": "When she heard a mother crying that you had killed her son, she believed it. It sounded like you. Since Lyta walked out into the night, Thessaly has hidden her from every dream that came looking. Tonight she will show her the way.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Thessaly does not know whether Aurie has ever spilled her family's blood. She believes the worst of her.",
+     "new": "Thessaly does not know whether you have ever spilled your family's blood. She believes the worst of you."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "They are the same Three who answered Aurie's questions at the crossroads, a few years ago. This is their other face.",
+     "new": "They are the same Three who answered your questions at the crossroads, a few years ago. This is their other face."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.",
+     "new": "They punish one crime above all: spilling the blood of your own family. On a Greek island, you ended your own daughter's life. A mercy. But blood is blood, and it gives them a claim on you.",
+     "doubt": "other words changed (gone: your; new: none)"
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet.",
+     "new": "They punish one crime above all: spilling the blood of your own family. You never spilled your daughter's blood. They have no claim on you. Lyta does not know that yet.",
+     "doubt": "other words changed (gone: your; new: none)"
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "Aurie feels it: one mother has gone dark in every dream at once. Someone has hidden her. Aurie follows the dark place in the dreams to its edge.",
+     "new": "You feel it: one mother has gone dark in every dream at once. Someone has hidden her. You follow the dark place in the dreams to its edge."
+    },
+    {
+     "path": "beats.15.text",
+     "kind": "N",
+     "old": "She told Lucienne a mortal could not harm the Dreaming. She is no longer sure.",
+     "new": "You told Lucienne a mortal could not harm the Dreaming. You are no longer sure."
+    },
+    {
+     "path": "beats.16.text",
+     "kind": "N",
+     "old": "Aurie steps out of the mist onto the road.",
+     "new": "You step out of the mist onto the road."
+    },
+    {
+     "path": "beats.17.text",
+     "kind": "N",
+     "old": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.",
+     "new": "You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.18.text",
+     "kind": "N",
+     "old": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.",
+     "new": "You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "conversation.consequences.MOON.ripple",
+     "kind": "N",
+     "old": "The moon comes down a little closer, and the shadows of the trees stretch toward Aurie.",
+     "new": "The moon comes down a little closer, and the shadows of the trees stretch toward you."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Orphea's blood is on her hands. She will not hide from what it costs.",
+     "new": "Orphea's blood is on your hands. You will not hide from what it costs."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Aurie steps off the road. Lyta walks past her without looking, toward three old women at a loom.",
+     "new": "You step off the road. Lyta walks past you without looking, toward three old women at a loom."
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "kind": "N",
+     "old": "Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.",
+     "new": "Lyta asks them for vengeance on you. The Crone puts down her thread, and the three of them stand.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "Aurie is lost on the moon's white road. When it lets her go, the moon is back in the sky, the crossroads is empty, and a whole night has passed.",
+     "new": "You are lost on the moon's white road. When it lets you go, the moon is back in the sky, the crossroads is empty, and a whole night has passed."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Thessaly looks at her for a long moment. She does not believe a word of it, but she will tell Lyta. Whether Lyta listens is another matter.",
+     "new": "Thessaly looks at you for a long moment. She does not believe a word of it, but she will tell Lyta. Whether Lyta listens is another matter."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Lyta walked into the night. Thessaly, the moon witch who was once Aurie's lover, hid her and showed her the road to the Kindly Ones, the Furies who punish the spilling of family blood. Aurie met them at the crossroads.",
+     "new": "Lyta walked into the night. Thessaly, the moon witch who was once your lover, hid her and showed her the road to the Kindly Ones, the Furies who punish the spilling of family blood. You met them at the crossroads."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.6.text",
+     "old": "When she heard a mother crying that the Queen of Dreams had killed her son, she believed it. It sounded like Aurie. Since Lyta walked out into the night, Thessaly has hidden her from every dream that came looking. Tonight she will show her the way.",
+     "new": "When she heard a mother crying that you had killed her son, she believed it. It sounded like you. Since Lyta walked out into the night, Thessaly has hidden her from every dream that came looking. Tonight she will show her the way.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.12.text",
+     "old": "They punish one crime above all: spilling the blood of your own family. On a Greek island, Aurie ended her own daughter's life. A mercy. But blood is blood, and it gives them a claim on her.",
+     "new": "They punish one crime above all: spilling the blood of your own family. On a Greek island, you ended your own daughter's life. A mercy. But blood is blood, and it gives them a claim on you.",
+     "doubt": "other words changed (gone: your; new: none)"
+    },
+    {
+     "path": "beats.13.text",
+     "old": "They punish one crime above all: spilling the blood of your own family. Aurie never spilled her daughter's blood. They have no claim on her. Lyta does not know that yet.",
+     "new": "They punish one crime above all: spilling the blood of your own family. You never spilled your daughter's blood. They have no claim on you. Lyta does not know that yet.",
+     "doubt": "other words changed (gone: your; new: none)"
+    },
+    {
+     "path": "beats.17.text",
+     "old": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.",
+     "new": "You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.18.text",
+     "old": "Aurie could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear the Queen of Dreams, or anything she sends, even a living child. Thessaly could hear her. But Thessaly stopped believing her a long time ago.",
+     "new": "You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "choices.0.aftermath.2.text",
+     "old": "Lyta asks them for vengeance on the Queen of Dreams. The Crone puts down her thread, and the three of them stand.",
+     "new": "Lyta asks them for vengeance on you. The Crone puts down her thread, and the three of them stand.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "end-R": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "The Kindly Ones have no claim on Aurie. She never spilled her daughter's blood.",
+     "new": "The Kindly Ones have no claim on you. You never spilled your daughter's blood."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "She only broke her word to her, and that is a debt no court collects.",
+     "new": "You only broke your word to her, and that is a debt no court collects."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Aurie keeps her realm. She keeps her throne. She keeps everything.",
+     "new": "You keep your realm. You keep your throne. You keep everything."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "And on a Greek island, a head that cannot die is still singing, and on still nights she can hear it from her throne.",
+     "new": "And on a Greek island, a head that cannot die is still singing, and on still nights you can hear it from your throne."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "She would not give her daughter death. So she will be queen of the Dreaming forever, and never change. That was her choice.",
+     "new": "You would not give your daughter death. So you will be queen of the Dreaming forever, and never change. That was your choice."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "She changed in every way but one. She would not give her daughter death, and so she will be queen of the Dreaming forever.",
+     "new": "You changed in every way but one. You would not give your daughter death, and so you will be queen of the Dreaming forever."
+    }
+   ],
+   "doubts": []
+  },
+  "7.3": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.",
+     "new": "Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside your own house. So they unmake the house instead, dream by dream, until you come out to them.",
+     "doubt": "the second writer has: Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until you come out to them."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams was kind to them. They let every dream leave the library before they touch it.",
+     "new": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, you were kind to them. They let every dream leave the library before they touch it.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "Aurie lost a night to Thessaly's moon. The Kindly Ones are already at the library.",
+     "new": "You lost a night to Thessaly's moon. The Kindly Ones are already at the library."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "Aurie stands on the palace steps and watches her realm burn.",
+     "new": "You stand on the palace steps and watch your realm burn."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Lucienne is beside her, lantern in hand. Behind them, every dream that lives here is waiting to be told what to do.",
+     "new": "Lucienne is beside you, lantern in hand. Behind them, every dream that lives here is waiting to be told what to do."
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "Matthew lands on her shoulder. Boss. Tell us what to do.",
+     "new": "Matthew lands on your shoulder. Boss. Tell us what to do."
+    },
+    {
+     "path": "beats.14.text",
+     "kind": "N",
+     "old": "And then, one by one, the friends she made come to her door.",
+     "new": "And then, one by one, the friends you made come to your door."
+    },
+    {
+     "path": "beats.23.text",
+     "kind": "N",
+     "old": "Aurie looks at who has come for her, and for the first time in her long life, she is not alone.",
+     "new": "You look at who has come for you, and for the first time in your long life, you are not alone."
+    },
+    {
+     "path": "beats.24.text",
+     "kind": "N",
+     "old": "Aurie looks at the empty steps. No one has come. She has never let anyone close enough to come.",
+     "new": "You look at the empty steps. No one has come. You have never let anyone close enough to come."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "They hold. All night the Kindly Ones walk up the steps, and all night her friends turn them back.",
+     "new": "They hold. All night the Kindly Ones walk up the steps, and all night your friends turn them back."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Her friends go with Lucienne, to guard the dreams on the road.",
+     "new": "Your friends go with Lucienne, to guard the dreams on the road."
+    },
+    {
+     "path": "choices.1.aftermath.2.text",
+     "kind": "N",
+     "old": "She looks back once. Aurie does not let her see her face.",
+     "new": "She looks back once. You do not let her see your face."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "She sends her friends home. This is hers to hold.",
+     "new": "You send your friends home. This is yours to hold."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.3.text",
+     "old": "Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until she comes out to them.",
+     "new": "Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside your own house. So they unmake the house instead, dream by dream, until you come out to them.",
+     "doubt": "the second writer has: Orphea's blood gave them their claim. Lyta's grief set them walking. They cannot strike a queen inside her own house. So they unmake the house instead, dream by dream, until you come out to them."
+    },
+    {
+     "path": "beats.4.text",
+     "old": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, the Queen of Dreams was kind to them. They let every dream leave the library before they touch it.",
+     "new": "The Crone looks up at the palace, and something like an old courtesy crosses her face. Once, at a crossroads, you were kind to them. They let every dream leave the library before they touch it.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.22.text",
+     "old": "And Delirium arrives in a storm of coloured fish, because her sister once came into her realm to say sorry.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: And Delirium arrives in a storm of coloured fish, because you once came into her realm to say sorry."
+    }
+   ]
+  },
+  "7.4": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie kneels by Lucienne's cold lantern on the steps, and cannot make herself stand.",
+     "new": "You kneel by Lucienne's cold lantern on the steps, and cannot make yourself stand."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "For a year after the night of the suitors, Nuala kept the Dreaming's gardens, and never asked Aurie for anything.",
+     "new": "For a year after the night of the suitors, Nuala kept the Dreaming's gardens, and never asked you for anything."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "In the middle of it all, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
+     "new": "In the middle of it all, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "At dawn, with the gates held, Aurie hears a voice she owes a favour to. Nuala of Faerie, calling her boon.",
+     "new": "At dawn, with the gates held, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "And the old laws pull Aurie out of her burning realm, into a quiet glade in Faerie.",
+     "new": "And the old laws pull you out of your burning realm, into a quiet glade in Faerie."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "And the old laws pull Aurie away from her gates, into a quiet glade in Faerie.",
+     "new": "And the old laws pull you away from your gates, into a quiet glade in Faerie."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie stays. Nuala sits beside her by the pool, and for an hour no one dies in Faerie.",
+     "new": "You stay. Nuala sits beside you by the pool, and for an hour no one dies in Faerie."
+    },
+    {
+     "path": "choices.0.aftermath.1.text",
+     "kind": "N",
+     "old": "Then Nuala lets her go, and kisses her cheek, and does not cry until she has gone.",
+     "new": "Then Nuala lets you go, and kisses your cheek, and does not cry until you have gone."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie breaks the old law, and every faerie in the glade turns away from her.",
+     "new": "You break the old law, and every faerie in the glade turns away from you."
+    },
+    {
+     "path": "choices.1.aftermath.1.text",
+     "kind": "N",
+     "old": "Nuala's face is the last thing she sees before the Dreaming.",
+     "new": "Nuala's face is the last thing you see before the Dreaming."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie stays in Faerie. Behind her, very far away, her realm goes dark.",
+     "new": "You stay in Faerie. Behind you, very far away, your realm goes dark."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "In the middle of the siege, Nuala of Faerie called in the favour Aurie owed her.",
+     "new": "In the middle of the siege, Nuala of Faerie called in the favour you owed her."
+    }
+   ],
+   "doubts": []
+  },
+  "7.5": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie comes home to what is left of her throne room. The Kindly Ones are at the door, patient as winter.",
+     "new": "You come home to what is left of your throne room. The Kindly Ones are at the door, patient as winter."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie comes home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter.",
+     "new": "You come home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Aurie comes home to a realm still standing, her friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.",
+     "new": "You come home to a realm still standing, your friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.",
+     "new": "On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "On the walls, the sigils of her family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.",
+     "new": "On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Lucienne's lantern lies cold on the palace steps. Aurie carries it in with her.",
+     "new": "Lucienne's lantern lies cold on the palace steps. You carry it in with you."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "And on the steps of her throne, someone is sitting, feeding crumbs to a pigeon that should not be there.",
+     "new": "And on the steps of your throne, someone is sitting, feeding crumbs to a pigeon that should not be there."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Her sister has come to her, at the end, as she comes to everyone.",
+     "new": "Your sister has come to you, at the end, as she comes to everyone."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Death tells her plainly what the Kindly Ones' claim means.",
+     "new": "Death tells you plainly what the Kindly Ones' claim means."
+    },
+    {
+     "path": "choices.0.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie takes her sister's hand.",
+     "new": "You take your sister's hand."
+    },
+    {
+     "path": "choices.1.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie stands. Death looks at her for a long time, and then she is gone. Aurie walks out through the doors, onto the steps, where the Kindly Ones can reach her.",
+     "new": "You stand. Death looks at you for a long time, and then she is gone. You walk out through the doors, onto the steps, where the Kindly Ones can reach you."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Aurie stands, and crosses the room, and steps through the open door her brother left behind.",
+     "new": "You stand, and cross the room, and step through the open door your brother left behind."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "At the end, with the Kindly Ones at her door, Aurie found her sister waiting on the throne-room steps.",
+     "new": "At the end, with the Kindly Ones at your door, you found your sister waiting on the throne-room steps."
+    }
+   ],
+   "doubts": []
+  },
+  "end-A": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "The Dreaming has a new lord. Daniel, grown in a night, robed in white where Aurie wore black.",
+     "new": "The Dreaming has a new lord. Daniel, grown in a night, robed in white where you wore black."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Because her friends held the gates, Daniel inherits a Dreaming that is whole: every dream, every door, every book.",
+     "new": "Because your friends held the gates, Daniel inherits a Dreaming that is whole: every dream, every door, every book."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "He is not her. He is kinder, and he will make his own mistakes. But he remembers her, and he always will.",
+     "new": "He is not you. He is kinder, and he will make his own mistakes. But he remembers you, and he always will."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Everyone comes to her wake.",
+     "new": "Everyone comes to your wake."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "Hob Gadling, who calls her his friend out loud, to everyone, and dares them to argue.",
+     "new": "Hob Gadling, who calls you his friend out loud, to everyone, and dares them to argue."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "She still has the dream Aurie gave her. She has never told anyone.",
+     "new": "She still has the dream you gave her. She has never told anyone."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "Calliope, who came to forgive her for their daughter, and did.",
+     "new": "Calliope, who came to forgive you for their daughter, and did."
+    },
+    {
+     "path": "beats.20.text",
+     "kind": "N",
+     "old": "Lyta Hall does not come. Someone has told her that her son lived, and what he has become. She cannot forgive herself. She cannot quite forgive Aurie, either.",
+     "new": "Lyta Hall does not come. Someone has told her that her son lived, and what he has become. She cannot forgive herself. She cannot quite forgive you, either."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.28.text",
+     "old": "Delirium, who remembers that her sister came to find her once, on a desert road, and said sorry.",
+     "new": null,
+     "doubt": "left as it is; the second writer has: Delirium, who remembers that you came to find her once, on a desert road, and said sorry."
+    }
+   ]
+  },
+  "end-B": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie fights. She burns half the Dreaming to do it, and because she is Dream of the Endless, she wins.",
+     "new": "You fight. You burn half the Dreaming to do it, and because you are Dream of the Endless, you win."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie fights, with her friends at her side. It costs them dearly, but because she is Dream of the Endless, she wins.",
+     "new": "You fight, with your friends at your side. It costs them dearly, but because you are Dream of the Endless, you win."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Half her people are sand, and the Dreaming is grey for a hundred years.",
+     "new": "Half your people are sand, and the Dreaming is grey for a hundred years."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "The realm is laid waste. But her people come home from hiding, one by one, to rebuild it.",
+     "new": "The realm is laid waste. But your people come home from hiding, one by one, to rebuild it."
+    },
+    {
+     "path": "beats.8.text",
+     "kind": "N",
+     "old": "The Kindly Ones are gone. The Dreaming is scarred, but it stands, and her friends are still in it.",
+     "new": "The Kindly Ones are gone. The Dreaming is scarred, but it stands, and your friends are still in it."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "She stands before her cracked throne in a realm of ash, and the nightmares she can no longer hold drift out into the waking world.",
+     "new": "You stand before your cracked throne in a realm of ash, and the nightmares you can no longer hold drift out into the waking world."
+    },
+    {
+     "path": "beats.10.text",
+     "kind": "N",
+     "old": "She stands before her scarred throne, and some of the nightmares she can no longer hold drift out into the waking world.",
+     "new": "You stand before your scarred throne, and some of the nightmares you can no longer hold drift out into the waking world."
+    },
+    {
+     "path": "beats.11.text",
+     "kind": "N",
+     "old": "Lucienne's lantern stands beside the throne. Aurie never lights it.",
+     "new": "Lucienne's lantern stands beside the throne. You never light it."
+    },
+    {
+     "path": "beats.12.text",
+     "kind": "N",
+     "old": "Once, only once, her sister visits. You won, Death says. Was it worth it?",
+     "new": "Once, only once, your sister visits. You won, Death says. Was it worth it?",
+     "doubt": "other words changed (gone: you; new: none)"
+    },
+    {
+     "path": "beats.13.text",
+     "kind": "N",
+     "old": "Aurie does not answer. She has forever to think about it.",
+     "new": "You do not answer. You have forever to think about it."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.12.text",
+     "old": "Once, only once, her sister visits. You won, Death says. Was it worth it?",
+     "new": "Once, only once, your sister visits. You won, Death says. Was it worth it?",
+     "doubt": "other words changed (gone: you; new: none)"
+    }
+   ]
+  },
+  "end-C": {
+   "changes": [
+    {
+     "path": "beats.0.text",
+     "kind": "N",
+     "old": "Aurie walks away from the Dreaming, as her brother once walked away from his realm.",
+     "new": "You walk away from the Dreaming, as your brother once walked away from his realm."
+    },
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Aurie stays in Faerie with Nuala, and lets the Dreaming go.",
+     "new": "You stay in Faerie with Nuala, and let the Dreaming go."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Without her, the Dreaming fades, slowly, like a dream does after waking.",
+     "new": "Without you, the Dreaming fades, slowly, like a dream does after waking."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Delirium comes looking for her, years later, and finds only ruins and a door that will not open.",
+     "new": "Delirium comes looking for you, years later, and finds only ruins and a door that will not open."
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "In Destiny's book, her chapter stops in the middle of a sentence.",
+     "new": "In Destiny's book, your chapter stops in the middle of a sentence."
+    },
+    {
+     "path": "beats.6.text",
+     "kind": "N",
+     "old": "The Kindly Ones' claim was on Dream of the Endless. When she stops being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son.",
+     "new": "The Kindly Ones' claim was on you. When you stop being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son.",
+     "doubt": "other words changed (gone: the dream of endless; new: none); the second writer has: The Kindly Ones' claim was on Dream of the Endless. When you stop being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son."
+    },
+    {
+     "path": "beats.9.text",
+     "kind": "N",
+     "old": "In Faerie, Nuala never asks her for anything again. It is enough.",
+     "new": "In Faerie, Nuala never asks you for anything again. It is enough."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.6.text",
+     "old": "The Kindly Ones' claim was on Dream of the Endless. When she stops being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son.",
+     "new": "The Kindly Ones' claim was on you. When you stop being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son.",
+     "doubt": "other words changed (gone: the dream of endless; new: none); the second writer has: The Kindly Ones' claim was on Dream of the Endless. When you stop being Dream, there is no one left for them to punish. The Dreaming had already chosen its next lord: Lyta's son."
+    }
+   ]
+  },
+  "fin-dream": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "In it, the throne room of the Dreaming is full of light. And Aurie is there, one last time, as a memory the Dreaming is not ready to let go of.",
+     "new": "In it, the throne room of the Dreaming is full of light. And you are there, one last time, as a memory the Dreaming is not ready to let go of."
+    },
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "Everyone from the wake is there in the light, and none of them is surprised to see her.",
+     "new": "Everyone from the wake is there in the light, and none of them is surprised to see you."
+    },
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "Daniel, the new Dream, is waiting for her. He is not her.",
+     "new": "Daniel, the new Dream, is waiting for you. He is not you."
+    },
+    {
+     "path": "choices.2.aftermath.0.text",
+     "kind": "N",
+     "old": "Daniel smiles, and it is not her smile, but it is close. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad.",
+     "new": "Daniel smiles, and it is not your smile, but it is close. Then the dream ends, and everyone at the wake wakes at once, and every one of them is crying, and none of them is sad."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "On the night of the wake, everyone who loved Aurie dreamed the same dream, and in it she spoke to the new Dream one last time.",
+     "new": "On the night of the wake, everyone who loved you dreamed the same dream, and in it you spoke to the new Dream one last time."
+    }
+   ],
+   "doubts": []
+  },
+  "fin-hob": {
+   "changes": [
+    {
+     "path": "beats.3.text",
+     "kind": "N",
+     "old": "He never did hear her say the word. He knows anyway.",
+     "new": "He never did hear you say the word. He knows anyway."
+    },
+    {
+     "path": "beats.7.text",
+     "kind": "N",
+     "old": "Death laughs. She would have liked that, she says. She would have liked that very much.",
+     "new": "Death laughs. You would have liked that, she says. You would have liked that very much.",
+     "doubt": "the second writer has: Death laughs. She would have liked that, she says. She would have liked that very much."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.7.text",
+     "old": "Death laughs. She would have liked that, she says. She would have liked that very much.",
+     "new": "Death laughs. You would have liked that, she says. You would have liked that very much.",
+     "doubt": "the second writer has: Death laughs. She would have liked that, she says. She would have liked that very much."
+    }
+   ]
+  },
+  "fin-tempest": {
+   "changes": [
+    {
+     "path": "beats.1.text",
+     "kind": "N",
+     "old": "Long ago, Will Shaxberd made a bargain with the Queen of Dreams: the gift of telling stories, in return for two plays.",
+     "new": "Long ago, Will Shaxberd made a bargain with you: the gift of telling stories, in return for two plays.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "beats.4.text",
+     "kind": "N",
+     "old": "Why that story? he asked her. Because I will never be able to do it, she said. Someone should.",
+     "new": "Why that story? he asked you. Because I will never be able to do it, you said. Someone should."
+    },
+    {
+     "path": "beats.5.text",
+     "kind": "N",
+     "old": "She was wrong. In the end, she did.",
+     "new": "You were wrong. In the end, you did."
+    },
+    {
+     "path": "recap",
+     "kind": "R",
+     "old": "Will Shaxberd wrote his last play for the Queen of Dreams: a magician who gives up his power.",
+     "new": "Will Shaxberd wrote his last play for you: a magician who gives up his power.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.1.text",
+     "old": "Long ago, Will Shaxberd made a bargain with the Queen of Dreams: the gift of telling stories, in return for two plays.",
+     "new": "Long ago, Will Shaxberd made a bargain with you: the gift of telling stories, in return for two plays.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    },
+    {
+     "path": "recap",
+     "old": "Will Shaxberd wrote his last play for the Queen of Dreams: a magician who gives up his power.",
+     "new": "Will Shaxberd wrote his last play for you: a magician who gives up his power.",
+     "doubt": "other words changed (gone: the queen of dream; new: none)"
+    }
+   ]
+  },
+  "fin-walk": {
+   "changes": [
+    {
+     "path": "beats.2.text",
+     "kind": "N",
+     "old": "One of them, the queen who wore black, has finally stopped being afraid of change.",
+     "new": "You, the queen who wore black, have finally stopped being afraid of change.",
+     "doubt": "other words changed (gone: one of them; new: none); the second writer has: One of them, the queen who wore black, has finally stopped being afraid of change."
+    }
+   ],
+   "doubts": [
+    {
+     "path": "beats.2.text",
+     "old": "One of them, the queen who wore black, has finally stopped being afraid of change.",
+     "new": "You, the queen who wore black, have finally stopped being afraid of change.",
+     "doubt": "other words changed (gone: one of them; new: none); the second writer has: One of them, the queen who wore black, has finally stopped being afraid of change."
+    }
+   ]
+  },
+  "fin-credits": {
+   "changes": [],
+   "doubts": []
+  }
+ }
+}
