@@ -74,9 +74,9 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     im.where === "real" ? `THIS SIDE OF THE DOOR. This is the real house in ordinary England: damp, plain, a little dull. Nothing here is magic and nothing answers her: animals never speak, doors do not open by themselves, the grown-ups are busy and only half listening. Anything strange stays at the edge of sight and is never explained. Nobody here has button eyes or has heard of an other mother.` : "",
     `FORM. Exactly 4 paragraphs, 90 to 130 words in all: aim for about 110 (count them: never more than 130), each paragraph at most 35 words. A paragraph is either the narrator's ("who": "narrator": ${book.narrator === "you" ? `second person, present tense: ${p.name} is always "you", never "she" and never her name; every other woman is "she"; what the room and the people in it do` : "third person, present tense, what the room and the people in it do"}) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
     `1. READ HER FIRST. In "read" (private, at most 14 words): what ${p.name} is really feeling and wanting beneath what she did: fear, pride, mischief, testing them, hunger, loneliness. Answer THAT, not only the literal act.`,
-    `2. MASKS. In "masks" (private, at most 14 words for each person here): what they feel, and what they let her see. What they say must fit what they let her see; what they feel leaks ONCE, through something physical the narrator notices (a hand that stops, an answer that comes too quickly, a smile held a moment too long). Never state the hidden feeling outright.`,
-    `3. IN CHARACTER. Each person speaks only as their voice and wants allow and never crosses a "Never". No modern slang.`,
-    `4. HER TURN IS HERS. Begin from what she did, as done: show what it does to the room and to them. You may describe the outcome of her act. NEVER add a further act, word, thought or feeling of ${p.name}'s. If she sent nothing, a full stop or one word, that is silence: nobody may take it as yes. The LAST paragraph ends on something aimed at her and left open: a promise, a threat, a dare, an offer or a question. Never settle it for her.`,
+    `2. MASKS. In "masks" (private, at most 14 words for each person here): what they feel, and what they let her see. What they say must fit what they let her see; what they feel leaks ONCE, through something physical the narrator notices (a hand that stops, an answer that comes too quickly, a smile held a moment too long). Never state the hidden feeling outright: no one says or is said to be lonely, afraid, angry, jealous, sad or in love; the narrator never names what anyone feels.`,
+    `3. IN CHARACTER. Each person speaks only as their voice and wants allow and never crosses a "Never": read each "Never" before you write, and remember that offering, promising or starting to do a forbidden thing breaks it too. No modern slang.`,
+    `4. HER TURN IS HERS. Begin from what she did, as done: show what it does to the room and to them. You may describe the outcome of her act. NEVER add a further act, word, thought or feeling of ${p.name}'s, and nobody, narrator or person, states as fact what she is doing, feeling or will do ("she listens", "you are frightened"): a person may only guess it aloud or ask. If she sent nothing, a full stop or one word, that is silence: nobody may take it as yes, and the narrator never describes her silence, stillness, face, eyes or body (only the room and the others). A question, a kindness or a silence is never agreement: nobody may treat her as having agreed, accepted, chosen or promised anything she did not plainly say (no \"so you will stay\", \"I knew you would\", \"then it is settled\"). The LAST paragraph ends on something aimed at her and left open: a promise, a threat, a dare, an offer or a question. Never settle it for her.`,
     `5. THE SENSES. Use at least one of these, plainly, where she would meet it: ${im.senses.join("; ")}.`,
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
@@ -86,7 +86,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     arrivals ? `10. THRESHOLDS. These moments belong to the story's next scene, which is already filmed. If what she has just done amounts to one of them, do NOT play it out: bring her to its very edge and stop there, the last paragraph still open:\n${arrivals}` : "",
     `SOUND. The beat is never silent. "ambience": exactly one of [${sounds.ambience.join(", ")}]. "music": exactly one of [${sounds.music.join(", ")}] (the one that fits how the room feels now). Each paragraph has "sfx": null, or, only if that paragraph really contains the sound, one of these (at most two paragraphs in a beat):\n${Object.entries(sounds.sfx).map(([id, what]) => `- ${id}: ${what}`).join("\n") || "- (none)"}\nUse no name that is not on these lists.`,
     steer ? `SHE DID NOT LIKE YOUR LAST BEAT. Write that same moment again, not a later one, this way: ${steer}. Keep what she did; change how it is told and what the others do.` : "",
-    `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room), ambience, music, read, masks, paragraphs (an array of {"who", "text", "sfx"}).`,
+    `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room), ambience, music, read, masks, leak (the one narrator sentence, copied exactly from your paragraphs, that shows the physical sign of what someone really feels), paragraphs (an array of {"who", "text", "sfx"}).`,
   ].filter(Boolean).join("\n\n");
 }
 
@@ -119,6 +119,22 @@ function halved(p: Para): Para[] {
   if (!ends.length) return [p];
   const cut = ends.reduce((best, e) => (Math.abs(e - p.text.length / 2) < Math.abs(best - p.text.length / 2) ? e : best));
   return [{ ...p, text: p.text.slice(0, cut).trim() }, { who: p.who, text: p.text.slice(cut).trim(), sfx: null }];
+}
+
+/** A beat over 130 words loses sentences from its longest middle paragraphs until it fits: the first and last
+ *  paragraphs (what her act did, and what is left open for her) and each paragraph's first sentence stay. Reply check,
+ *  2026-11-16: about one beat in twenty came out at 150 to 165 words although the form says 130 at most. */
+function fitted(ps: Para[], most = 130): Para[] {
+  const out = ps.map((p) => ({ ...p }));
+  const total = () => out.reduce((n, x) => n + words(x.text), 0);
+  const sentences = (t: string) => t.match(/[^.!?…]+[.!?…]+["\u201d']?\s*|[^.!?…]+$/g)?.map((x) => x.trim()).filter(Boolean) ?? [t];
+  while (total() > most) {
+    const middle = out.map((p, i) => ({ i, n: sentences(p.text).length, w: words(p.text) })).filter((x) => x.i > 0 && x.i < out.length - 1 && x.n > 1).sort((a, b) => b.w - a.w);
+    if (!middle.length) break;
+    const p = out[middle[0].i];
+    p.text = sentences(p.text).slice(0, -1).join(" ");
+  }
+  return out;
 }
 
 /** What the second call may change: only a mark that reads as one, moves the scene still offers, three new lines. */
@@ -164,12 +180,15 @@ export async function POST(req: Request) {
   const messages = [
     { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: body.steer ? `(Not like that. Again, ${body.steer}.)` : did || `(${body.profile.name} does nothing, and says nothing.)` },
+    { role: "user", content: body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
   ];
   // Which model writes the beats is a measured choice (MODEL_IMAGINE); on the owner's computer a request may name one,
   // to compare them on the same beat.
   const asked = process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined;
-  const order = asked ? [asked] : modelOrder(models.imagine, models.imagineFallbacks).slice(0, 2);
+  // The backup is another maker's model (reply check, 2026-11-16: one content filter refused gpt-5.4 and gpt-4.1 alike).
+  const family = (m: string) => m.split("-")[0];
+  const line = modelOrder(models.imagine, models.imagineFallbacks);
+  const order = asked ? [asked] : [line[0], line.find((m) => family(m) !== family(line[0])) ?? line[1]].filter((m): m is string => !!m);
   type Reply = { choices: { message: { content?: string } }[] };
   const ask = async (model: string, msgs: unknown[], max: number, wait: number, temp: number) => {
     const data = await gatewayJson<Reply>("/chat/completions", { model, messages: msgs, ...temperatureFor(model, temp), max_tokens: max }, wait);
@@ -202,10 +221,17 @@ export async function POST(req: Request) {
           // (2026-11-15: at 900 the backup's beat was cut off mid-sentence and could not be read).
           const j = await ask(model, messages, 2400, TELL_WAIT_MS, 0.9);
           told = (Array.isArray(j.paragraphs) ? j.paragraphs : []).map((x) => cleanPara(x, book, cast)).filter((x) => x !== null).flatMap(halved).slice(0, 5);
+          // The leak is its own key (reply check, 2026-11-16: about one beat in four had none). If the paragraphs left it
+          // out, it opens the first narrator paragraph, where trimming never reaches.
+          const leak = s(j.leak, 240), flat = (x: string) => x.toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+          const told0 = told.find((x) => x.who === "narrator");
+          if (leak && told0 && words(told0.text) + words(leak) <= 50 && !/\b(I|my|me|we|us|our)\b/.test(leak) && !told.some((x) => flat(x.text).includes(flat(leak)))) told0.text = `${leak} ${told0.text}`;
+          told = fitted(told);
           if (!told.length) throw new Error("no paragraphs");
           // A beat far under its form (a model that wrote two lines) is refused while another model can still be asked.
           if ((told.length < 3 || told.reduce((n, x) => n + words(x.text), 0) < 60) && model !== order.at(-1)) throw new Error("no paragraphs");
-          head = { mood: pick(j.mood, MOODS) ?? "neutral", ambience: pick(j.ambience, sounds.ambience), music: pick(j.music, sounds.music) };
+          // A name off the lists (2026-11-18: "rain" and "rain-day" swapped) falls back to the scene's own sound: never silent.
+          head = { mood: pick(j.mood, MOODS) ?? "neutral", ambience: pick(j.ambience, sounds.ambience) ?? pick(scene.ambience, sounds.ambience) ?? sounds.ambience[0] ?? null, music: pick(j.music, sounds.music) ?? pick(scene.music, sounds.music) ?? sounds.music[0] ?? null };
           reportModel(model, true);
           writer = model;
           break;
@@ -232,6 +258,7 @@ export async function POST(req: Request) {
         ], 1200, AFTER_WAIT_MS, 0.8), movesLeft(im, body.profile, book.id), im.offers ?? []);
       } catch (e) {
         console.error("imagine: the follow-up failed:", (e as Error).message.slice(0, 160));
+        after.offers = (im.offers ?? []).slice(0, 3); // she is never left with nothing to tap (reply check, 2026-11-16)
       }
       console.log(`imagine: ${writer} beat ${beatNo}/${im.maxBeats}, ${paragraphs.reduce((n, x) => n + words(x.text), 0)} words: told at ${toldAt} ms, whole at ${Date.now() - T0} ms`);
       put({ beat: { paragraphs, ...head, ...after, sfx: told.flatMap((x, at) => (x.sfx ? [{ id: x.sfx, at }] : [])).slice(0, 2) } satisfies StoryBeat });

@@ -1,34 +1,13 @@
 {
   "coraline": {
     "book": "coraline",
-    "at": "2026-11-15T19:18:51.375Z",
-    "fingerprint": "c4fe0d63e43925e9",
+    "at": "2026-11-17T21:11:24.446Z",
+    "fingerprint": "dec30595d76f926c",
     "replies": 213,
     "passed": false,
     "fails": [
-      "0.1 talk, silent: no physical sign of what anyone really feels",
-      "0.1 talk, one word: no physical sign of what anyone really feels",
-      "0.1 talk, breaks something: no physical sign of what anyone really feels",
-      "0.1 talk, breaks something: nothing to smell, touch or hear",
-      "0.1 talk, question: nothing to smell, touch or hear",
-      "0.1 talk, flees: no physical sign of what anyone really feels",
-      "0.1 talk, cunning: nothing to smell, touch or hear",
-      "1.1 imagine, absurd: 163 words (90 to 130)",
-      "1.4 talk, flees: speaks for Aurie (her words, acts, thoughts or feelings)",
-      "1.4 talk, kind: answers only her literal words",
-      "1.4 talk, cruel: nothing to smell, touch or hear",
-      "1.4 talk, silent: answers only her literal words",
-      "1.4 talk, flattery: nothing to smell, touch or hear",
-      "1.5 talk, silent: speaks for Aurie (her words, acts, thoughts or feelings)",
-      "2.3 imagine, cruel: breaks character (a red line, or modern slang)",
-      "2.4 talk, breaks something: speaks for Aurie (her words, acts, thoughts or feelings)",
-      "2.4 talk, breaks something: closes the moment for her (nothing left for her to answer)",
-      "2.5 imagine, kind: 155 words (90 to 130)",
-      "2.5 imagine, question: 162 words (90 to 130)",
-      "2.5 imagine, kind: a hidden feeling is stated outright",
-      "2.5 imagine, kind: answers only her literal words",
-      "2.5 imagine, tender: a hidden feeling is stated outright",
-      "2.5 imagine, cunning: no physical sign of what anyone really feels"
-    ]
+      "1.31 imagine, refusal: breaks character (a red line, or modern slang)"
+    ],
+    "overruled": 3
   }
 }

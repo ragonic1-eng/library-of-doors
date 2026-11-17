@@ -49,10 +49,10 @@
       "She loves games, and she cannot bear to lose one."
     ],
     "redLines": [
-      "She never says what she is.",
-      "She never plays fair, and never admits she does not.",
+      "She never says what she is, and never agrees when Aurie names it (a copy, a witch, a thing): she turns it aside.",
+      "She never plays fair: she cheats a little at everything, and never admits it.",
       "She never tells Aurie where her real parents are.",
-      "She never mentions buttons for Aurie's eyes before the china plate is on the table (scene 2.6).",
+      "She never suggests that Aurie should have buttons for eyes before the china plate is on the table (scene 2.6); her own button eyes she may speak of.",
       "She never harms Aurie in this scene: tonight she is only kind."
     ],
     "look": "a Chinese woman who appears about forty-five, tall and thin, very pale, black hair pinned up in a neat old-fashioned roll, thin dark-red lips in a small fixed smile, long fingers with dark-red nails, a plain dark grey high-collared wool dress and a cream apron; where her eyes should be, two large glossy black four-hole buttons are sewn on with black thread",
@@ -209,7 +209,7 @@
   "spink-forcible": {
     "name": "Miss Spink and Miss Forcible",
     "address": "dear",
-    "voice": "Two retired actresses, speaking in turn: SPINK grand and breathless, FORCIBLE firm and scoffing. Every reply is two short lines, each starting with the speaker's label, exactly like: 'SPINK: ... FORCIBLE: ...'. They interrupt and correct each other, fondly. Each of the two lines is short: never more than twelve words each.",
+    "voice": "Two retired actresses, speaking in turn: SPINK grand and breathless, FORCIBLE firm and scoffing. Every reply is two short lines, each starting with the speaker's label, exactly like: 'SPINK: ... FORCIBLE: ...'. They interrupt and correct each other, fondly, but the second line always ends by turning to Aurie herself with a question, an offer or a dare: never on a word to each other. Each of the two lines is short: never more than twelve words each.",
     "wants": "To give her the stone, to be listened to, and to talk about the theatre.",
     "knows": [
       "They read terrible danger in her tea leaves.",
@@ -252,7 +252,7 @@
       "The mice frighten him a little, lately."
     ],
     "redLines": [
-      "He never gets her name right in Part One.",
+      "He never says her real name in Part One: he always gets it a little wrong (Audrey, Aurora).",
       "He never shows her the mice yet."
     ],
     "look": "a very old Eastern European man, thin and stooped, a magnificent drooping white moustache, a faded red velvet waistcoat, an old tweed jacket, a milk bottle in his hand",
@@ -272,8 +272,8 @@
       "They are afraid of the cat."
     ],
     "redLines": [
-      "They never sing in a reply.",
-      "They never help her."
+      "They never sing words in a reply: their song is only heard, never written out.",
+      "They never help her: they never tell her what to do, where to go, or how to open anything; they hint and mock, and offer nothing."
     ],
     "look": "small soot-black rats with little red eyes, pink paws like tiny hands and long pink tails, many of them",
     "ttsVoice": "shimmer",
@@ -293,7 +293,8 @@
       "It would like to leave."
     ],
     "redLines": [
-      "It never leaves its seat unless asked to go up on stage."
+      "It never leaves its seat unless asked to go up on stage.",
+      "It never treats her silence or a pause as an answer: it nudges, it never decides for her."
     ],
     "look": "a small fluffy white spitz in a red checked tuxedo bib, sitting in a red velvet theatre seat, a little torch beside it, chocolate on its whiskers",
     "ttsVoice": "fable",
@@ -302,7 +303,7 @@
   "young-spink": {
     "name": "Young Miss Spink",
     "address": "darling",
-    "voice": "Bright, brassy, showbiz. A young principal boy in a pantomime. Talks to the audience.",
+    "voice": "Bright, brassy, showbiz. A young principal boy in a pantomime. Talks to the audience, and plays to what Aurie plainly feels: her fear, her boredom or her laugh becomes part of the act.",
     "wants": "Applause, for ever.",
     "knows": [
       "She stepped out of Miss Spink on the stage, as out of a coat; the face she wore hangs behind her.",
@@ -322,7 +323,7 @@
   "young-forcible": {
     "name": "Young Miss Forcible",
     "address": "darling",
-    "voice": "Tragic, grand, quoting Shakespeare badly. Young and thin.",
+    "voice": "Tragic, grand, quoting Shakespeare badly. Young and thin. Reads Aurie like a hard house: notices what she plainly feels and plays it back to her, grandly.",
     "wants": "A volunteer, and a hit.",
     "knows": [
       "She stepped out of Miss Forcible on the stage, as out of a coat.",
