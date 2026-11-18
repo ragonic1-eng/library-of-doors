@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1795019144,
+ "bookStamp": 1795032830,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -1071,6 +1071,38 @@
    "verdict": "not in it"
   },
   {
+   "id": "cor-1.4-spink-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-1.4-spink-v.mp4",
+   "stamp": "968518:1795019450",
+   "back": null,
+   "identity": [],
+   "where": [
+    "1.4"
+   ],
+   "unlisted": true,
+   "score": 0.115,
+   "worst": 0.086,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-1.4-spink-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-1.4-spink-v.mp4",
+   "stamp": "968518:1795019450",
+   "back": null,
+   "identity": [],
+   "where": [
+    "1.4"
+   ],
+   "unlisted": true,
+   "score": 0.107,
+   "worst": 0.073,
+   "verdict": "not in it"
+  },
+  {
    "id": "cor-1.4-spink",
    "who": "aurie",
    "kind": "still",
@@ -1103,6 +1135,38 @@
    "unlisted": true,
    "score": 0.142,
    "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-1.4-forcible-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-1.4-forcible-v.mp4",
+   "stamp": "641821:1795019451",
+   "back": null,
+   "identity": [],
+   "where": [
+    "1.4"
+   ],
+   "unlisted": true,
+   "score": 0.073,
+   "worst": 0.027,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-1.4-forcible-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-1.4-forcible-v.mp4",
+   "stamp": "641821:1795019451",
+   "back": null,
+   "identity": [],
+   "where": [
+    "1.4"
+   ],
+   "unlisted": true,
+   "score": 0.017,
+   "worst": -0.013,
    "verdict": "not in it"
   },
   {
@@ -1275,6 +1339,38 @@
    "unlisted": true,
    "score": null,
    "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-1.5-leaves-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-1.5-leaves-v.mp4",
+   "stamp": "596123:1795019452",
+   "back": null,
+   "identity": [],
+   "where": [
+    "1.5"
+   ],
+   "unlisted": true,
+   "score": 0.079,
+   "worst": 0.038,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-1.5-leaves-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-1.5-leaves-v.mp4",
+   "stamp": "596123:1795019452",
+   "back": null,
+   "identity": [],
+   "where": [
+    "1.5"
+   ],
+   "unlisted": true,
+   "score": 0.035,
+   "worst": -0.008,
    "verdict": "not in it"
   },
   {
@@ -2095,6 +2191,38 @@
    "unlisted": true,
    "score": 0.166,
    "worst": 0.106,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.5-dagger-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.5-dagger-v.mp4",
+   "stamp": "476478:1795019452",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.5"
+   ],
+   "unlisted": true,
+   "score": 0.083,
+   "worst": 0.018,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-2.5-dagger-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-2.5-dagger-v.mp4",
+   "stamp": "476478:1795019452",
+   "back": null,
+   "identity": [],
+   "where": [
+    "2.5"
+   ],
+   "unlisted": true,
+   "score": 0.115,
+   "worst": 0.034,
    "verdict": "not in it"
   },
   {
