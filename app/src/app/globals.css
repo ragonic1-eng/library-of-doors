@@ -1471,6 +1471,7 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .gate-more summary { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--dim); }
 /* Her eyes: black over the picture, opening as she holds (gesture reveal) */
 .eyelids { position: absolute; inset: 0; z-index: 11; background: #000; pointer-events: none; transition: opacity 0.1s linear; }
+.eyelids.slow { transition: opacity 1.3s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .gate.art .gate-art { animation-duration: 0.3s; }

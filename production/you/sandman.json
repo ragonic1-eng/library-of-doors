@@ -250,21 +250,7 @@
    "doubts": []
   },
   "2.12b": {
-   "changes": [
-    {
-     "path": "beats.0.text",
-     "kind": "N",
-     "old": "You spend the day at your sister's side, and nobody but the dying can see them.",
-     "new": "You spend the day at your sister's side, and nobody but the dying can see you."
-    },
-    {
-     "path": "beats.0.gesture.prompt",
-     "kind": "N",
-     "old": "Only the dying can see her. Find the silver ankh at Death's throat.",
-     "new": "Only the dying can see Death. Find the silver ankh at her throat.",
-     "doubt": "decided by hand after the confirming readers"
-    }
-   ],
+   "changes": [],
    "doubts": []
   },
   "end-ep2": {
@@ -320,42 +306,8 @@
    "doubts": []
   },
   "3.2": {
-   "changes": [
-    {
-     "path": "beats.1.text",
-     "kind": "N",
-     "old": "Seven of them: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. You are Dream.",
-     "new": "Seven of you: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. You are Dream.",
-     "doubt": "the second writer has: Seven of them: Destiny, Death, you, Destruction, Desire, Despair and Delirium. You are Dream."
-    },
-    {
-     "path": "beats.2.text",
-     "kind": "N",
-     "old": "You take the chair that has always been yours, at your sister's right hand. They have not all sat at one table in a very long time.",
-     "new": "You take the chair that has always been yours, at your sister's right hand. You have not all sat at one table in a very long time."
-    },
-    {
-     "path": "beats.10.text",
-     "kind": "N",
-     "old": "Desire has hated you for as long as either of you can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what you are. Tonight Desire only means to unsettle you: the first push of many.",
-     "new": "Desire has hated you for as long as either of you can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what they are. Tonight Desire only means to unsettle you: the first push of many.",
-     "doubt": "decided by hand after the confirming readers"
-    }
-   ],
-   "doubts": [
-    {
-     "path": "beats.1.text",
-     "old": "Seven of them: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. You are Dream.",
-     "new": "Seven of you: Destiny, Death, Dream, Destruction, Desire, Despair and Delirium. You are Dream.",
-     "doubt": "the second writer has: Seven of them: Destiny, Death, you, Destruction, Desire, Despair and Delirium. You are Dream."
-    },
-    {
-     "path": "beats.10.text",
-     "old": "Desire has hated you for as long as either can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what she is. Tonight Desire only means to unsettle you: the first push of many.",
-     "new": "Desire has hated you for as long as either of you can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what you are. Tonight Desire only means to unsettle you: the first push of many.",
-     "doubt": "other words changed (gone: none; new: of); the second writer has: Desire has hated you for as long as either can remember, and wants to see you break the oldest law of the Endless, never to spill your own family's blood, and fall. One of the Endless who breaks it cannot stay what you are. Tonight Desire only means to unsettle you: the first push of many."
-    }
-   ]
+   "changes": [],
+   "doubts": []
   },
   "end-ep3": {
    "changes": [
@@ -400,14 +352,7 @@
    ]
   },
   "4.3": {
-   "changes": [
-    {
-     "path": "beats.4.text",
-     "kind": "N",
-     "old": "Now they stand face to face, and neither of them looks away.",
-     "new": "Now you stand face to face, and neither of you looks away."
-    }
-   ],
+   "changes": [],
    "doubts": []
   },
   "end-ep4": {
@@ -498,26 +443,7 @@
    "doubts": []
   },
   "5.2b": {
-   "changes": [
-    {
-     "path": "choices.0.aftermath.1.text",
-     "kind": "N",
-     "old": "And a voice behind them says: wait.",
-     "new": "And a voice behind you says: wait."
-    },
-    {
-     "path": "choices.1.aftermath.0.text",
-     "kind": "N",
-     "old": "You lower your hand. Around them, the library tears, shelf by shelf.",
-     "new": "You lower your hand. Around you, the library tears, shelf by shelf."
-    },
-    {
-     "path": "choices.1.aftermath.1.text",
-     "kind": "N",
-     "old": "And a voice behind them says: there is.",
-     "new": "And a voice behind you says: there is."
-    }
-   ],
+   "changes": [],
    "doubts": []
   },
   "5.2c": {
@@ -559,15 +485,7 @@
    "doubts": []
   },
   "5.3": {
-   "changes": [
-    {
-     "path": "beats.5.text",
-     "kind": "N",
-     "old": "You walk over to his table. Meet me here in a hundred years, you tell him, and tell me if you still think so.",
-     "new": "You walk over to his table, and tell him to meet you here in a hundred years, and to tell you then if he still thinks so.",
-     "doubt": "decided by hand after the confirming readers"
-    }
-   ],
+   "changes": [],
    "doubts": []
   },
   "5.3b": {
@@ -881,29 +799,8 @@
    ]
   },
   "7.2": {
-   "changes": [
-    {
-     "path": "beats.7.text",
-     "kind": "N",
-     "old": "At the crossroads, Thessaly tells her the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood.",
-     "new": "At the crossroads, Thessaly tells her the one thing that can touch you: the Kindly Ones, who punish the spilling of family blood.",
-     "doubt": "other words changed (gone: the endless; new: none); the second writer has: At the crossroads, Thessaly tells her the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood."
-    }
-   ],
-   "doubts": [
-    {
-     "path": "beats.7.text",
-     "old": "At the crossroads, Thessaly tells her the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood.",
-     "new": "At the crossroads, Thessaly tells her the one thing that can touch you: the Kindly Ones, who punish the spilling of family blood.",
-     "doubt": "other words changed (gone: the endless; new: none); the second writer has: At the crossroads, Thessaly tells her the one thing that can touch the Endless: the Kindly Ones, who punish the spilling of family blood."
-    },
-    {
-     "path": "choices.2.aftermath.1.text",
-     "old": "But while they talked, Lyta walked on to the loom. By the time Thessaly reaches her, Lyta has already asked, and the Kindly Ones do not give back what they are given.",
-     "new": null,
-     "doubt": "left as it is; the second writer has: But while you talked, Lyta walked on to the loom. By the time Thessaly reaches her, Lyta has already asked, and the Kindly Ones do not give back what they are given."
-    }
-   ]
+   "changes": [],
+   "doubts": []
   },
   "end-R": {
    "changes": [],

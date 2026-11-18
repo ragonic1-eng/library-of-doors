@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1795005876,
+ "bookStamp": 1795010323,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -1928,41 +1928,6 @@
    ],
    "unlisted": true,
    "score": 0.058,
-   "worst": null,
-   "verdict": "not in it"
-  },
-  {
-   "id": "cor-2.4-cat",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-2.4-cat.jpg",
-   "stamp": "222720:1794508641",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.4"
-   ],
-   "score": 0.455,
-   "worst": null,
-   "verdict": "pass"
-  },
-  {
-   "id": "cor-2.4-cat",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-2.4-cat.jpg",
-   "stamp": "222720:1794508641",
-   "back": null,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.4"
-   ],
-   "unlisted": true,
-   "score": null,
    "worst": null,
    "verdict": "not in it"
   },

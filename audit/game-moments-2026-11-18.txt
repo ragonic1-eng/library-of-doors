@@ -1,0 +1,537 @@
+== sandman 0.a "Aurie" beats
+    Aurie
+    Dream of the Endless
+  >> GAME on this line: (no words)  [picture]
+     kind: hold (eyes open as she holds: the screen is black until then) | asks: "Open your eyes."
+== sandman 0.0 "The Queen of Dreams" beats
+    Your librarian, Lucienne, reads you the day's report. A nightmare has tried to slip out into the waking world.
+    It is not slipping out. It is coming for you, as if something far away is loosening your hold.  [video]
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Close your hand." | if she fails: goes to end-0.0-fail
+    You close your hand, and the nightmare is unmade.  [video]
+    Then, far away in the waking world, a man begins a spell meant to catch Death herself.  [video]
+== sandman 1.1 "The ritual at Fawney Rig" beats
+    But Death has a sister. Tonight his spell caught the wrong one.
+    You wake inside a sphere of glass, ringed by a circle you cannot cross.  [video]
+  >> GAME on this line: His men take your three treasures from you: your helm, your pouch of sand, and your ruby.  [picture]
+     kind: find | asks: "Your ruby holds your power. Find it in their hands before it is locked away."
+    Your helm is your crown, and your rule over nightmares. Your sand carries sleep. Your ruby holds every dream you have poured into it, and much of your power.
+    The brothers of his magical order lock them in a strongbox in the cellar, where you can see them and never reach them. Without them, you are only a prisoner.
+== sandman 1.3a "The Boy on the Stairs" beats
+    Near dawn, he falls asleep against the glass. His breath fogs it.  [video]
+    A sleeping mind is a door, and you are the queen of dreams. Even from in here, you can reach a child's.
+  >> GAME on this line: You can visit his dream. You cannot leave by it.
+     kind: trace | asks: "Trace a way in, through the fog of his breath." | on success shows: "His dream opens to you."
+== sandman 1.4x "The Unlocked Door" beats
+    In the morning, Ethel is gone. So are your helm, your sand and your ruby.  [picture]
+    Roderick Burgess tears the house apart looking for the traitor.  [video]
+  >> GAME on this line: On the cellar key, in the dust, there is one small fingerprint.  [picture]
+     kind: find | asks: "Find the small fingerprint on the key." | on success shows: "A child's fingerprint. Burgess will know whose."
+== sandman 1.4o "The Order" beats
+    The last old men of his father's Order come to the house in their black robes. They come down to the cellar to look at the prisoner. They want what Roderick never got.
+    They sneer at Alex, the soft son, and at the man he lives with. One of them says the ugly word for men like Alex and Paul out loud.
+  >> GAME on this line: (no words)
+     kind: duel | asks: "They talk about you as if you were furniture. Answer them, in your head at least."
+    Alex stands up. For the first time in his life, he is not afraid of a room full of his father's friends.  [picture]
+    Paul is in the doorway behind them, very still, his hands at his sides.
+== sandman 1.4m "Alex Burgess" beats
+    His father is dead, the Order is gone, and he is tired of keeping his father's prisoner.  {not if ALEX_CHILD_KIND}
+    Tonight he comes down again, as he has since he was eight. But tonight he has something to ask you.  [picture]  {only if ALEX_CHILD_KIND}
+  >> GAME on this line: Behind him, Paul, the man who loves him, pretends not to listen.  [picture]
+     kind: find | asks: "Find Paul, waiting behind Alex."
+== sandman 1.5 "Escape" beats
+    Tonight, the young guard falls asleep against the glass. His breath fogs it.  [video]
+    A sleeping mind is a door, and a grown man asleep against the glass is wide enough to walk through. After seventy years, the wards have worn thin.
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Step through the glass." | if she fails: goes to end-1.5-fail
+    You step through his dream, and out of the glass, and it shatters behind you. The circle crumbles to dust.  [video]
+    The young guard wakes, sees you, and runs.
+== sandman 2.1 "The library between" beats
+    Free, but weak. No helm, no sand, no ruby. You go home.  [video]
+    The great gates of your realm are cracked. One lantern still burns.
+  >> GAME on this line: (no words)
+     kind: trace | asks: "Trace the sign of the Dreaming, so the gates know their queen." | on success shows: "The gates know their queen, and open."
+    You kneel in what is left of your throne room, and let the grey sand run through your fingers.  [video]
+    Most of the Dreaming is gone. Only the library still stands.  [video]
+== sandman 2.2 "The Three Who Are One" beats
+    You call them, and they come.  [video]
+    They share one shawl, and one cooking pot. Something in it smells of every kitchen there ever was.
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Before they answer, they ask." | on success shows: "The Crone cackles. Well answered, dearie."
+== sandman 2.4 "Rachel" after 2.4.A ("Give her one last good dream, and let her go in peace.")
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Draw the sand out of her. Hold steady, and don't let go." | if she fails: goes to end-2.4-fail
+    You give Rachel a dream: a summer garden, and Johanna young beside her.  [video]
+    It is the garden Johanna told you about.  {only if HEARD_RACHEL}
+== sandman 2.5 "The Gates of Hell" after 2.5.ON ("Walk on. Not yet.")
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Keep walking. Do not look back."
+    You walk on. Behind you, Nada does not call out again.  [picture]
+== sandman 2.5 "The Gates of Hell" after 2.5.PROMISE ("I will come back for you. I swear it.")
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Press your hand to the ice."
+    Nada presses her hand to the ice. You press yours to the other side.  [video]
+    A promise, made in Hell. Hell will remember it.  [picture]
+== sandman 2.9 "Twenty-Four Hours" after 2.9.A ("Walk into the diner and face him.")
+    Dee sees you coming. The ruby turns on you, and you are nearly unmade.  [video]
+  >> GAME on this line: (no words)
+     kind: tap | asks: "Hold on." | if she fails: goes to end-2.9-fail
+    You crawl into the stone itself, wounded, to finish it there.  [picture]
+== sandman 2.9d "Through the Dreams" beats
+    You do not come in through the door. You come in through the dreams.  [picture]
+    The trucker dreams of an empty road. The cook dreams of his mother's kitchen. They are already half lost to the ruby.
+  >> GAME on this line: Bette the waitress dreams she is writing stories, and every one of them has a happy ending.  [picture]
+     kind: hold | asks: "Dee must not find Bette. Fold her good dream around her, and hold it close."
+    You fold Bette's dream around her like a blanket, and hide Bette inside it, where Dee cannot find her.  [picture]
+    Bette is the only one still dreaming of something good. The others you will mend, once the ruby is yours.
+== sandman 2.12b "Her Sister's Rounds" beats
+  >> GAME on this line: You spend the day at your sister's side, and nobody but the dying can see you.  [picture]
+     kind: find | asks: "Only the dying can see Death. Find the silver ankh at her throat." | on success shows: "Found. Someone in this room is ready to go with her."
+    An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece.
+    Death lets you rest a hand on his shoulder while he plays the last bar.
+== sandman 3.0 "The Mending" beats
+    The Dreaming · weeks later  [picture]
+    With your helm, your sand, and the power that came home from the ruby, you begin to rebuild your realm.  [video]
+  >> GAME on this line: (no words)
+     kind: trace | asks: "Trace the sign of the Dreaming again, and let your palace rise." | on success shows: "The sand begins to rise."
+    The palace rises out of the sand. Its great gates, one for true dreams and one for false, close again. Dreams that fled come creeping home.  [video]
+    You walked your sister's rounds. Something of that walk has stayed with you.  [picture]  {only if DEATH_ROUNDS}
+== sandman 3.2 "The Family" beats
+    You take the chair that has always been yours, at your sister's right hand. You have not all sat at one table in a very long time.  [video]
+    Death, your elder sister.  [picture]
+  >> GAME on this line: Desire, beautiful and cruel, who smells of roses: neither man nor woman, and so the family calls Desire it.  [picture]
+     kind: find | asks: "Desire smells of roses. Find the rose it wears."
+    You have smelled those roses before, in a sleeping girl's dream.  {only if SENSED_DESIRE}
+    Despair, Desire's twin, quiet and grey.  [picture]
+== sandman 4.1 "Hell, Empty" after 4.1.KEY ("Give me the key. I will not cut you.")
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Hold out your hand for the key, and nothing else."
+    Lucifer takes the knife to his own wings. He does not ask twice.  [video]
+    He waves the favour away. Watching you refuse, he says, was payment enough.  {only if LUCIFER_FAVOUR}
+== sandman 4.1 "Hell, Empty" after 4.1.WINGS ("Give me the key. And the knife. I will help you.")
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Cut his wings."
+    You cut. The wings fall away into a storm of feathers.  [video]
+    Lucifer thanks you, which he has never done before, and walks out into the waking world.  [video]
+== sandman 4.2 "The Suitors" beats
+    You once told your family that Nada deserved Hell. Looking at the jar, you cannot say it again.  {only if PRIDE_LOCK}
+    And Nada's soul is in that jar. Whatever else happens tonight, you mean to leave with it.
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Under your roof no guest may harm another. Azazel tries to make you break that law first."
+    Before the night is over, you must choose.
+== sandman 4.3 "Nada" beats
+  >> GAME on this line: Later, alone, you open your hand. The small light inside it grows, and becomes a woman.  [video]
+     kind: trace | asks: "Draw the light out into Nada's shape."
+    Nada stands free for the first time in ten thousand years.  [picture]
+    She was a queen. She loved you, and refused you, because a mortal who loves one of the Endless brings ruin on her people.
+== sandman 5.1b "Richard Madoc" beats
+    His eyes go up to the ceiling, toward the attic room, and back to you.
+    madoc: That attic door was locked. I locked it myself. I have the only key.
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Madoc defends himself. Answer him."
+== sandman 5.2a "The Corinthian" beats
+    He is their hero. And you are standing at the back of the hall.  [picture]
+    He sees you. He takes off his dark glasses, and comes for your eyes.  [video]
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Catch him." | if she fails: goes to end-5.2a-fail
+    Your hand closes on his collar. He stops, an inch from your face, and smiles.  [picture]
+== sandman 5.2b "The Vortex" beats
+    Lucienne's library is coming apart, page by page. Rose Walker is a vortex.
+    You walk into the heart of the storm, and every torn page in the air turns to look at you.  [picture]
+  >> GAME on this line: Once in a great many ages, a vortex is born. If she is not stopped, every dreaming mind will be torn apart.  [video]
+     kind: trace | asks: "Hold the storm still long enough to reach her."
+    You know only one way to end a vortex: unmake the dreamer.
+    You find her at the centre of it, small and terrified.  [picture]
+== sandman 5.3 "Men of Good Fortune" beats
+    1489  [picture]
+    Hob is waiting. He is rich now, and he still loves every day of it.
+  >> GAME on this line: (no words)  [picture]
+     kind: find | asks: "A hundred years on. Find Hob in the crowd." | on success shows: "There he is, at the back: a little older-looking, still raising a pot."
+    A young writer in the corner, Will Shaxberd, begs you for the gift of telling stories. You make him a bargain: the gift of stories, in return for two plays, one day.
+    1689  [picture]
+== sandman 6.0 "The Raven" after 6.0.ACCEPT ("Stay, Matthew. Be my raven.")
+  >> GAME on this line: (no words)
+     kind: trace | asks: "Draw the sign that binds a raven to the Dreaming."
+    Matthew hops onto your shoulder, very carefully. Lucienne pretends not to smile.  [picture]
+== sandman 6.0 "The Raven" after 6.0.REFUSE ("I need no company. Go on, to wherever the dead go.")
+  >> GAME on this line: (no words)
+     kind: trace | asks: "Draw the sign that sends a dreamer on."
+    The raven bows his head and flies out of the window. Lucienne quietly picks up her papers.
+== sandman 6.1 "The False House" beats
+    Her husband Hector is a ghost who doesn't know he is dead.  [picture]
+    The dead belong to your sister. Every night he stays, Lyta gives a little more of her own life to keep him warm.  [picture]
+  >> GAME on this line: You walk into the little house as if you own it. You do.  [picture]
+     kind: find | asks: "Find where this house was cut from your realm. The seam still shows."
+    Hector looks up from his armchair, puzzled and polite, as if you were a neighbour.
+    Brute and Glob see your face, and run. There is only one way to end this, and it will break Lyta's heart.  [picture]
+== sandman 6.2 "Delirium" beats
+    For three hundred miles she sings along to the radio, which is not on.
+    delirium: Stop! Stop the car! There's a frog, and I have to tell him something!
+  >> GAME on this line: You pull over, somewhere in the middle of nowhere.  [picture]
+     kind: find | asks: "Delirium has something to tell a frog. Find him."
+== sandman 6.2o "The Song of Orphea" beats
+    With every step the silence grew louder. What if the king had lied? What if she was climbing out alone, and Eurydice was still down there in the dark?  [video]
+    She reached the daylight first. Eurydice was one step behind her, still in the shadow. One step. Orphea could not bear not knowing.  [video]
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Hold the silence with her."
+    At the very last step, with the daylight on her face, she looked back. And Eurydice faded like breath on a mirror.  [video]
+    She had never stopped loving her. She had only stopped trusting the silence.
+== sandman 7.0 "The Empty Crib" beats
+    The waking world · two years later  [picture]
+  >> GAME on this line: Lyta Hall's son Daniel is two years old. Tonight there is something small and burnt in his crib, under his blanket, the size of a two-year-old boy.  [picture]
+     kind: find | asks: "Lift the blanket. Find what Lyta found."
+    On the burnt pillow lies a scatter of fine, glittering sand: your sign. Lyta saw the same sand once, the night you unmade her husband.
+    It is not Daniel. It is a changeling: a doll of sticks and glamour, burnt to look like him. Loki of Asgard left it there, and carried the real boy away into the night.  [video]
+== sandman 7.1a "The Search" beats
+    A raven flies over a thousand sleeping streets, listening to every dream.  [video]  {only if MATTHEW_RAVEN}
+  >> GAME on this line: Lucienne walks a thousand sleeping minds, lantern raised, listening.  [picture]
+     kind: hold | asks: "Listen for the child's dream."
+    In a cold house by the sea, Loki holds the boy above a strange silver fire, to burn away everything mortal in him.  [picture]
+    A child of the Dreaming made a god would be a weapon against you, and Loki would own him.
+== sandman 7.1a "The Search" beats
+    The fire would make him a god, and empty him of everything that is Lyta's.
+    Matthew dives, screaming, straight at Loki's eyes.  [video]  {only if MATTHEW_RAVEN}
+  >> GAME on this line: (no words)
+     kind: tap | asks: "Help Matthew: strike at Loki's hand." | if she fails: goes to end-7.1a-fail
+    Lucienne steps out of the dark, and says Odin's name, and that the All-Father is already on his way.  [video]  {not if MATTHEW_RAVEN}
+    Loki drops the child and is gone. Daniel is safe.  [picture]
+== sandman 7.1b "Lyta's Door" beats
+    Lyta has not slept since she found the crib. She is holding a kitchen knife, and she knows exactly who is standing on her step.
+    Behind her, every light in the flat is on. She has not turned one off since that night.
+  >> GAME on this line: The knife does not shake. Her voice does.
+     kind: hold | asks: "Stay still. Let her see you."
+== sandman 7.1c "Together" beats
+    Lucienne has read it in a hundred dreams: Loki took him, to a cold house by the sea.
+    You find Loki in a cold house by the sea, holding the boy above a strange silver fire.  [picture]
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Lyta is edging toward the fire. Keep Loki's eyes on you."
+    Lyta does not wait for you. She walks straight into the fire's light, and takes her son out of a god's hands.  [video]
+    Loki looks at the two of you, and decides he has somewhere else to be.  [picture]
+== sandman 7.2 "Thessaly" beats
+    They punish one crime above all: spilling the blood of your own family. On a Greek island, you ended your own daughter's life. A mercy. But blood is blood, and it gives them a claim on you.  [picture]  {only if ORPHEUS_RELEASED}
+    They punish one crime above all: spilling the blood of your own family. You never spilled your daughter's blood. They have no claim on you. Lyta does not know that yet.  [picture]  {not if ORPHEUS_RELEASED}
+  >> GAME on this line: You feel it: one mother has gone dark in every dream at once. Someone has hidden her. You follow the dark place in the dreams to its edge.  [video]
+     kind: trace | asks: "Trace the edge of the dark place in the dreams."
+    You told Lucienne a mortal could not harm the Dreaming. You are no longer sure.  {only if IGNORED_LYTA}
+    You step out of the mist onto the road.  [video]
+== sandman 7.4 "Nuala's Boon" beats
+    For a year after the night of the suitors, Nuala kept the Dreaming's gardens, and never asked you for anything.
+    Months ago, her brother called Nuala home to Faerie. She went, and never stopped wishing she had stayed.  [picture]
+  >> GAME on this line: In the middle of it all, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon.  [picture]
+     kind: trace | asks: "Answer Nuala's call: draw the sign of the favour you owe her."
+    At dawn, with the gates held, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon.  [picture]  {only if DREAMING_DEFENDED}
+    And the old laws pull you out of your burning realm, into a quiet glade in Faerie.  [picture]  {not if DREAMING_DEFENDED}
+== sandman 7.4 "Nuala's Boon" beats
+    Months ago, her brother called Nuala home to Faerie. She went, and never stopped wishing she had stayed.  [picture]
+    In the middle of it all, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon.  [picture]  {not if DREAMING_DEFENDED}
+  >> GAME on this line: At dawn, with the gates held, you hear a voice you owe a favour to. Nuala of Faerie, calling her boon.  [picture]
+     kind: trace | asks: "Answer Nuala's call: draw the sign of the favour you owe her."
+    And the old laws pull you out of your burning realm, into a quiet glade in Faerie.  [picture]  {not if DREAMING_DEFENDED}
+    And the old laws pull you away from your gates, into a quiet glade in Faerie.  [picture]  {only if DREAMING_DEFENDED}
+== sandman 7.5 "The Choice" beats
+    You come home to a throne room still whole. The Kindly Ones are already waiting at its door, patient as winter.  [picture]  {only if LYTA_LISTENED}  {not if DREAMING_DEFENDED}
+    You come home to a realm still standing, your friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.  [picture]  {only if DREAMING_DEFENDED}
+  >> GAME on this line: On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.  [picture]
+     kind: find | asks: "Find the door that stands open."
+    On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.  [picture]  {only if DESIRE_THREATENED}
+    Lucienne's lantern lies cold on the palace steps. You carry it in with you.  {only if LUCIENNE_FELL}
+== sandman 7.5 "The Choice" beats
+    You come home to a realm still standing, your friends asleep on the palace steps. The Kindly Ones are at the door, patient as winter.  [picture]  {only if DREAMING_DEFENDED}
+    On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is laughing. Delirium's is weeping. Destruction's is open.  [picture]  {not if DESIRE_THREATENED}
+  >> GAME on this line: On the walls, the sigils of your family glow like doors, each one opening onto a sibling's realm. Desire's is turned to the wall. Delirium's is weeping. Destruction's is open.  [picture]
+     kind: find | asks: "Find the door that stands open."
+    Lucienne's lantern lies cold on the palace steps. You carry it in with you.  {only if LUCIENNE_FELL}
+    And on the steps of your throne, someone is sitting, feeding crumbs to a pigeon that should not be there.  [picture]
+== sandman fin-walk "Hand in Hand" beats
+    And somewhere past the end of every story, two sisters walk together down a long road of light.  [video]
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Take her hand."
+    You, the queen who wore black, have finally stopped being afraid of change.
+    Behind you, in the Dreaming, a new lord in white is being kind to a frightened dream.  [picture]  {only if GIFT_KIND}
+== neverwhere 0.2 "The Neverwhere door" beats
+    To walk a dream from the inside, you must become its dreamer.  [picture]  {not if sandman:last=end-C|end-A|end-B|end-R}
+    One woman, one life, an office off the Strand, and a name: Aurie Mayhew.  [picture]  {not if sandman:last=end-C|end-A|end-B|end-R}
+  >> GAME on this line: You will not remember being anything else until the story ends.
+     kind: trace | asks: "Trace the Dreaming's sigil on the door, so it knows you." | on success shows: "The door knows you."
+    You do not have to become anyone. You already are Aurie Mayhew.  [picture]  {only if sandman:last=end-C|end-A|end-B|end-R}
+    You have only to remember to open the door.  [picture]  {only if sandman:last=end-C|end-A|end-B|end-R}
+== neverwhere 0.2 "The Neverwhere door" beats
+    You will not remember being anything else until the story ends.  {not if sandman:last=end-C|end-A|end-B|end-R}
+    You do not have to become anyone. You already are Aurie Mayhew.  [picture]  {only if sandman:last=end-C|end-A|end-B|end-R}
+  >> GAME on this line: You have only to remember to open the door.  [picture]
+     kind: trace | asks: "Trace the Dreaming's sigil on the door, so it knows you." | on success shows: "The door knows you."
+    Lucienne’s raven, Matthew, has flown in ahead of you.  [picture]
+    He hides in the pictures. Find him, and keep his feather.
+== neverwhere 1.1 "Cutaway · The canary" beats
+    She lays her hand on his chest, and opens him.  [video]
+    She knees Mr Croup as she passes, and runs, bleeding.  [picture]
+  >> GAME on this line: Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe.  [video]
+     kind: trace | asks: "She needs a way out. Draw her a door in the wall." | on success shows: "The wall opens."
+== neverwhere 2.2 "Two gentlemen at the door" after 2.2.A ("I haven't seen her.")
+    Friday's dinner. The girl on the pavement.  [picture]
+    You put the dead receiver down very carefully.  [picture]
+  >> GAME on this line: (no words)  [picture]
+     kind: find | asks: "The bathroom was empty. So where is the girl?"
+    The girl is in the kitchen, making tea. I'm Door, she says.  [picture]
+    Where were you? Here all along, says Door.
+== neverwhere 2.2 "Two gentlemen at the door" after 2.2.B ("I'm calling the police.")
+    Friday's dinner. The girl on the pavement.  [picture]
+    You put the dead receiver down very carefully.  [picture]
+  >> GAME on this line: (no words)  [picture]
+     kind: find | asks: "The bathroom was empty. So where is the girl?"
+    The girl is in the kitchen, making tea. I'm Door, she says.  [picture]
+    Where were you? Here all along, says Door.
+== neverwhere 2.2 "Two gentlemen at the door" after 2.2.C ("She was here. In the bathroom.")
+    Friday's dinner. The girl on the pavement.  [picture]
+    You put the dead receiver down very carefully.  [picture]
+  >> GAME on this line: (no words)  [picture]
+     kind: find | asks: "The bathroom was empty. So where is the girl?"
+    The girl is simply there in the kitchen, making tea.  [picture]
+    She does not look at you for a long time.  [picture]
+== neverwhere 3.1 "Orme Passage" beats
+    Orme Passage, after dark. The marquis will meet you there.  [picture]
+    Turn three times.  [picture]
+  >> GAME on this line: Orme Passage: an alley that should not exist, under one gas jet.  [picture]
+     kind: trace | asks: "Turn three times, widdershins, the wrong way round. Trace the circle."
+    You turn three times widdershins, feeling foolish.  [video]
+    You toss the note at a bin.  [picture]
+== neverwhere 4.1 "The Monday nobody sees" beats
+    A taxi slides past your raised hand. Then another.  [picture]
+    At the station, your coins fall straight through the ticket machine.  [picture]
+  >> GAME on this line: The Tube is packed.  [picture]
+     kind: find | asks: "Nobody makes room for you. Find yourself in the crowd."
+    Your coat sleeve catches in the closing doors.  [picture]
+    The train drags you along the platform until the cloth tears, and you fall.  [video]
+== neverwhere 5.2 "The Lord Rat-speaker" beats
+    A glass dagger at your throat.  [picture]
+    An Upworlder, in the rat-speakers' hall. Nobody comes here uninvited.
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Glass at your throat. Do not show fear." | on success shows: "The glass stays at your throat. But the Rat-speaker is listening."
+    A thin girl tips out your bag onto the floor.  [picture]
+    Across the hall, people drop flat.  [picture]
+== neverwhere 7.2 "The Velvets" beats
+  >> GAME on this line: Five pale sisters sweep past in heavy velvet.  [picture]
+     kind: find | asks: "Five sisters sweep past. One is not dressed like the others. Find her."
+    Dark green, chocolate, royal blue, blood.
+    They make no sound but a sigh of cloth.
+== neverwhere 8.4 "Are you coming?" beats
+    A ledge above a storm drain. The water roars toward East London.  [picture]
+  >> GAME on this line: A lamp comes round the corner.  [picture]
+     kind: find | asks: "Someone has come back. Find them."
+    Door stands over you.  [picture]
+    You wouldn't be in this mess if it weren't for me.
+== neverwhere 9.5 "The library of lost things" beats
+    Behind the throne, a stone library of everything London ever lost.  [picture]
+  >> GAME on this line: Umbrellas, dentures, a wooden leg, four garden gnomes.  [picture]
+     kind: find | asks: "Four garden gnomes, somewhere in all this. Find one."
+    Portico asked me about change, the earl mumbles. Things getting better.  [picture]
+    I told him: Islington.
+== neverwhere 10.2 "Hunter stays Below" beats
+    A rusted iron door. Door lays her hand on it.  [picture]
+  >> GAME on this line: My family are openers. It's our Talent.
+     kind: swipe | asks: "Open it."
+    It crashes open, on stairs going up.  [picture]
+    At the foot of the stairs, Hunter stops.  [picture]
+== neverwhere 10.6 "The Angelus" beats
+    That's it! says Door.  [picture]
+    Guards grip your arms. Door, on the stage, screams into the microphone like a power drill.  [picture]  {only if SECURITY}
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Open the Angelus."
+    Nobody stops you. Door lays her hand on the carved door.  [video]  {not if SECURITY}
+    It swings in, and light pours out like fireworks.  {not if SECURITY}
+== neverwhere 11.2 "The steps" beats
+  >> GAME on this line: Dawn. You wake beneath the Angelus, the party long over.  [picture]
+     kind: find | asks: "The angel gave Door a black statuette, to bring her safely back. Find it."
+    Door turns the black statuette over. My father had one of these.
+    The Black Friars? you ask.
+== neverwhere 12.1 "Serpentine's house" beats
+    He wanted London Below united. A fool's dream.
+    She nods at you. Your hero can't hold her wine.  [picture]
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Serpentine is testing you. Answer back, and don't flinch." | on success shows: "Serpentine's mouth twitches. It might be a smile."
+    She's not my hero, says Door. I'm afraid she is.  [picture]
+    Then, to Hunter, over the herrings: you'll need the spear, of course.  [picture]
+== neverwhere 13.2 "The wall of those who failed" beats
+    Do you take sugar?
+    The second part is in here, the abbot says, and taps his temple.
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Step through."
+    Lead on, Macduff, you say, and step through the door.  [picture]
+    The bolts slam behind you like gunshots.
+== neverwhere 14.1 "The Ordeal" beats
+    The posters across the tracks change. END IT ALL.  [picture]
+    You take a step toward the edge.  [picture]
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Hold on."
+    Your hand finds the bead, and you hear Anaesthesia: Aurie. Hold on.  [picture]  {only if BEAD_KEPT}
+    In the dark you hear Anaesthesia's voice, small and clear: you let go.  [picture]  {only if LET_GO}  {not if BEAD_KEPT}
+== neverwhere 15.1 "The painted caves" beats
+    I'll see you there, she says, looking at you.  {only if LAMIA_NOTICED}
+    I'll see you there, she says, looking at Door.  {not if LAMIA_NOTICED}
+  >> GAME on this line: On the wall, still wet: a fresh, unflattering painting of the three of you.  [picture]
+     kind: find | asks: "Unflattering, but recognisable. Which one are you?" | on success shows: "The boy has caught you exactly."
+    And still no sign of the marquis.  [picture]
+== neverwhere 16.1 "Down Street" beats
+    Each flight shabbier than the last. At the bottom, a lift: OUT OF ORDER.  [picture]
+    The lift opens over nothing: an inside-out Tower of Babel.  [picture]
+  >> GAME on this line: A spiral road winds down round a bottomless well. Tiny fires burn far below.  [picture]
+     kind: trace | asks: "Trace the road, round and down the well."
+    Twenty feet of plank lead to the road.
+    The others cross. Behind you, the lift slams shut and rises.  [video]
+== neverwhere 17.3 "Islington" beats
+    They lead Door away, down the spiral.  [picture]
+    I have bigger game to kill, says Hunter.  [picture]
+  >> GAME on this line: (no words)
+     kind: duel | asks: "Keep Hunter talking. The marquis cannot be far behind." | on success shows: "Hunter is still talking. She does not hear the footsteps behind her."
+    A crossbow at her back: the marquis, barefoot, implacable.  [picture]
+    Tell her, Hunter.
+== neverwhere 18.4 "Cutaway · The door with the mirror" beats
+    She fills her lungs and shouts: Hey, Beast! Here!  [picture]
+    Vandemar gags her with a dead snuff dealer's handkerchief.  [picture]
+  >> GAME on this line: A granite cliff. Oak doors, with an oval mirror set in them.  [picture]
+     kind: find | asks: "Croup knows the door by its glass. Find the mirror."
+    Croup touches the glass, and clears his throat.  [picture]
+    A sweet face swims up in the mirror.  [picture]
+== neverwhere 20.1 "Into the hall" beats
+    The doors will not open for you. It takes far too long to find the catch.  {only if LATE}
+    You lay your hand on the oak. The doors open at your touch.  {not if LATE}
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Open the doors."
+    A path of burning candles leads you in.  [picture]
+    Iron pillars run up into the dark. Water falls into a pool.  [picture]
+== neverwhere 20.2 "The empty hall" beats
+  >> GAME on this line: A dark, silent hall. One candle still burns.  [picture]
+     kind: find | asks: "In all that dark, one light. Find it."
+    Door sits beside it, one wrist still chained to a pillar.  [picture]
+    It's done, Door says. Without you.
+== neverwhere 20.4 "Jam tomorrow" beats
+    Vandemar unchains one of her hands.  [picture]
+    She lays her palm on the flint. A keyhole grows under it.  [picture]
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Turn the key."
+    She turns the key. Laser-white light pours out of the lock.  [video]
+    The angel whispers to the killers: when I am gone, kill them all.  [picture]
+== neverwhere 20.6 "The true door" after 20.6.A ("Door, shut it!")
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Shut it."
+    Door slams the true door on the struggle.  [video]
+    The angel stays in its prison.
+== neverwhere 20.10 "The mask slips" beats
+    Door will open it, it says, to spare a friend pain.
+    Vandemar takes your little finger, and bends it back until it snaps.  [video]
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Don't make a sound."
+    Then he chains you to the pillar beside Door's.
+    Croup drags in the marquis, a knife at his throat.  [picture]
+== neverwhere 21.1 "The friars' table" beats
+    Your finger is splinted. Your ear is stitched.  [picture]  {not if LATE}
+    Your wrist is bound where the manacle bit.  {only if PULLED}
+  >> GAME on this line: Door sits by the bed in a robe far too big, reading Mansfield Park.  [picture]
+     kind: find | asks: "Door is pretending not to watch you. Find what she is hiding behind."
+    You lied to an angel for Hunter, Door says, not looking up.  {only if HUNTER_BLUFF}
+    The marquis is wheeled in, like a swashbuckler.  [picture]
+== neverwhere 21.2 "Nightingale Lane" beats
+    Old Bailey comes stumping down the stairs, puffing.  [picture]
+    He waves your own handkerchief on a stick. Me little flag!  [picture]  {only if OLD_BAILEY_FRIEND}
+  >> GAME on this line: (no words)
+     kind: hold | asks: "Take the feather."
+    He gives you a black feather, bound with red thread.  [picture]
+    It came off a talking bird, he says.  {only if sandman:MATTHEW_RAVEN}
+== neverwhere 21.3 "The island of Westminster" after 21.3.C ("Take the key and turn it yourself.")
+    Then go, says Door, and turns away.  [picture]
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Turn the key."
+    You turn the key in the air yourself.  [picture]
+    The world goes dark. You do not look back.
+== neverwhere 22.1 "London Above" beats
+    The mother glares straight at you. She can see you.
+    Everyone can see you.  [picture]
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Run through the pigeons."
+    You grin, and run straight through the pigeons.  [video]
+    They burst up round you into the sun.
+== neverwhere 22.6 "A door in the brick" beats
+    Off Brewer Street, you set Hunter's knife to the bricks.  [video]  {only if KNIFE}
+    Off Brewer Street, you lay your bare hand on the bricks.  [picture]  {not if KNIFE}
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Cut the door."
+    (picture only)  {not if KNIFE}
+    One line across. Two lines down.  {only if KNIFE}
+== neverwhere 22.6 "A door in the brick" beats
+    Off Brewer Street, you lay your bare hand on the bricks.  [picture]  {not if KNIFE}
+    (picture only)  {only if KNIFE}
+  >> GAME on this line: (no words)
+     kind: swipe | asks: "Draw the door."
+    One line across. Two lines down.  {only if KNIFE}
+    One line across, two lines down, in nothing but rain.  {not if KNIFE}
+== coraline L.1 "The small door" beats
+    Drizzle blows across the reading table. The lantern flame leans.
+    dream: A door that opens on rain. Of course it does.
+  >> GAME on this line: You sit. You close your eyes.
+     kind: hold (the screen darkens as she holds) | asks: "Close your eyes."
+    The small blue door swings shut behind you. You are in a drawing room.  [video]
+    You are standing at a rainy window, in a blue hooded coat.
+== coraline L.1 "The small door" beats
+    dream: A door that opens on rain. Of course it does.
+    You sit. You close your eyes.
+  >> GAME on this line: The small blue door swings shut behind you. You are in a drawing room.  [video]
+     kind: hold (eyes open as she holds: the screen is black until then) | asks: "Open your eyes."
+    You are standing at a rainy window, in a blue hooded coat.
+    You are the woman who lives here now. New to the house, and bored already.
+== coraline 1.1 "Exploring" after 1.1.A ("*I find the well, so I know where to keep away from.*")
+  >> GAME on this line: The meadow grass is up to your knees.  [picture]
+     kind: find | asks: "The well is somewhere in the long grass. Find it." | on success shows: "A ring of old bricks under rotten boards."
+    You drop a pebble through a knothole and count.  [picture]
+    It takes a long time to land.
+== coraline 1.2 "The rainy day" beats
+    The next day it rains. Rain that means business.  [picture]
+    father: Go and count things, Aurie. Everything blue. The windows. The doors.  [picture]
+  >> GAME on this line: One hundred and fifty-three blue things. Twenty-one windows.  [picture]
+     kind: find | asks: "Thirteen doors open. Find the fourteenth." | on success shows: "A small pale blue door, flaking, in the drawing-room corner. Locked."
+    dream: The door I came in by. From this side it is locked.
+    Where does that one go, you ask your mother.
+== coraline 1.5 "Tea leaves" beats
+    Tea in a pink bone-china cup, and a dry biscuit.  [picture]
+    spink: Give me your cup, dear. Let me see.
+  >> GAME on this line: Miss Spink peers into the leaves.  [picture]
+     kind: trace | asks: "The leaves are making a shape. Trace it." | on success shows: "A door."
+    spink: Oh dear. You are in terrible danger.
+    forcible: Give it here, April. Oh. Yes. Terrible danger.
+== coraline 2.2 "The other mother" beats
+    In the study, a man looks up from a keyboard. Buttons, too.  [picture]
+    The table is laid for three. A golden chicken. Fried potatoes. Tiny peas.  [picture]
+  >> GAME on this line: You look round the kitchen. Almost yours.  [picture]
+     kind: find | asks: "Something in this kitchen is not like yours. Find it." | on success shows: "The window. There is nothing outside it."
+    dream: No garden out there. No street. Nothing at all.
+    other-mother: Everyone has an other mother, darling.
+== coraline 2.3 "The other bedroom" beats
+    A rat watches you from the top of the wardrobe. It does not blink.
+    dream: It isn't watching for itself. I know whose eyes those are.
+  >> GAME on this line: Something under the bed is looking back.  [picture]
+     kind: find | asks: "Something under the bed is looking back. Find it." | on success shows: "Fifty small red eyes."
+== coraline 2.4 "The cat" beats
+    On the wall sits the same black cat, from the same wall.  [picture]
+    It walks behind a tree, and does not come out the other side.
+  >> GAME on this line: Where did it go?  [picture]
+     kind: find | asks: "The cat went behind the tree. Find it." | on success shows: "At your feet. It never went round the tree."
+    It lands on the path beside you.  [picture]
+    cat: Good afternoon. We've met. Somewhere with a great many books.  [picture]
+== coraline 2.5 "The theatre" after 2.5.A ("*I go up on stage.*")
+    A balloon on your head.  [picture]
+    The young Miss Forcible is blindfolded and spun round, three times.
+  >> GAME on this line: You hold your breath and squeeze your fists.
+     kind: hold | asks: "Hold still."
+    The knife twangs into the board above your head.  [video]
+    The dogs go wild.
+== coraline 2.6 "Buttons" after 2.6.A ("No. I'm going home.")
+    Your other parents follow you down the hall, hand in hand.
+    other-mother: Come back soon, darling.
+  >> GAME on this line: Into the cold passage. You shut your eyes.  [video]
+     kind: hold (the screen is dark while she holds) | asks: "Keep your eyes shut, and walk."
+    Something very old and very slow is behind you.
+== coraline 2.6 "Buttons" after 2.6.B ("I'll think about it.")
+    The hand on your shoulder lets go.
+    You walk to the drawing room. Nobody stops you.
+  >> GAME on this line: Into the cold passage. You shut your eyes.  [video]
+     kind: hold (the screen is dark while she holds) | asks: "Keep your eyes shut, and walk."
+    Something very old and very slow is behind you.

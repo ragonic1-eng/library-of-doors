@@ -4,19 +4,19 @@
   "0.1": {
    "changes": [
     {
-     "path": "beats.30.text",
+     "path": "beats.10.text",
      "kind": "N",
-     "old": "You will live it as the woman there now: newly moved in, with her parents.",
-     "new": "You will live it as the woman there now: newly moved in, with your parents.",
-     "doubt": "the second writer has: You will live it as the woman there now: newly moved in, with her parents."
+     "old": "A lady with a barony can still be fetched by a cat.",
+     "new": "You, a lady with a barony, can still be fetched by a cat.",
+     "doubt": "the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat."
     }
    ],
    "doubts": [
     {
-     "path": "beats.30.text",
-     "old": "You will live it as the woman there now: newly moved in, with her parents.",
-     "new": "You will live it as the woman there now: newly moved in, with your parents.",
-     "doubt": "the second writer has: You will live it as the woman there now: newly moved in, with her parents."
+     "path": "beats.10.text",
+     "old": "A lady with a barony can still be fetched by a cat.",
+     "new": "You, a lady with a barony, can still be fetched by a cat.",
+     "doubt": "the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat."
     }
    ]
   },

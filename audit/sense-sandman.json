@@ -14,15 +14,11 @@
    }
   },
   "1.1": {
-   "hash": "6d24a73711857e35",
+   "hash": "66ce31894f4722d9",
    "title": "Chapter 1 · The Wrong Sister",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-07",
-    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "1.3": {
    "hash": "be8ac3ad910b161c",
@@ -108,26 +104,18 @@
    }
   },
   "2.9": {
-   "hash": "db8afa66ad46ac33",
+   "hash": "e82a2e5d8349b069",
    "title": "Chapter 10 · The Ruby",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-08",
-    "by": "games that play on every road (2026-11-08): fresh readers, four rounds on the new game moments; every finding fixed or checked on every path"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "2.12": {
-   "hash": "d82f359634ab421b",
+   "hash": "5b6bc1e7cbe73817",
    "title": "Chapter 11 · Her Sister",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-07",
-    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "3.0": {
    "hash": "a4ae458a4d1b5813",
@@ -141,15 +129,11 @@
    }
   },
   "3.2": {
-   "hash": "461528b96756b8fd",
+   "hash": "5abbce67ca840a13",
    "title": "Chapter 13 · The Family",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-07",
-    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "4.1": {
    "hash": "a594ce085ef176c4",
@@ -174,15 +158,11 @@
    }
   },
   "4.3": {
-   "hash": "04d5d492093f8120",
+   "hash": "60cde3629d87a2f0",
    "title": "Chapter 16 · Nada",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-07",
-    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "5.0": {
    "hash": "016e7966efc178e4",
@@ -207,15 +187,11 @@
    }
   },
   "5.2b": {
-   "hash": "230acd5896725cc0",
+   "hash": "6d4958307a327c01",
    "title": "Chapter 19 · The Vortex",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-07",
-    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "5.3": {
    "hash": "9eaffbc7fc9de579",
@@ -306,15 +282,11 @@
    }
   },
   "7.2": {
-   "hash": "be3b4dd4d72d787c",
+   "hash": "0ff33ef20fc0b682",
    "title": "Chapter 27 · Thessaly",
-   "read": "2026-11-16",
-   "by": "after the narrator was put into \"you\" (owner, 2026-11-16): two rounds of fresh readers, player view only, three a round, each reading the whole book and reporting on one part (Prologue to Part Two, Parts Three to Five, Parts Six and Seven) for person mistakes and against the eight questions",
-   "note": "round 1 found the change itself clean but \"they/them\" left where the group includes her, and three wrong-person lines: fixed by a second pass of scripts/you-rewrite.mjs and by hand (audit/you-readers-2026-11-16.md). Round 2 found no she/they left for her and nothing serious; its five unclear lines (3.2, 5.3, 2.12b, 2.4, end-A) were fixed as the readers proposed, after the read. Older points on signed-off lines are listed for the owner in the same file and were not changed.",
-   "before": {
-    "read": "2026-11-07",
-    "by": "games between the story (find, trace, duel; owner 2026-11-07): four rounds of fresh readers who never met the Sandman, every game moment read in context; all findings on the games fixed; older narration notes listed in production/sense-notes-2026-11-07.md for the owner"
-   }
+   "read": "2026-11-18",
+   "by": "fresh readers, player view only",
+   "note": "round of 2026-11-18 on the game moments (owner: \"Check all game sequence properly\"): one fresh reader checked all 86 game moments in order (audit/game-moments-2026-11-18.txt), a second fresh reader read the changed chapters on every path; prompts and success texts changed so no game asks for what the line already did (ruby, rose, ankh, Nada, the storm, the dark place, Fight back). Older points left for the owner are in CHANGELOG."
   },
   "7.3": {
    "hash": "dacf1d01334469f9",

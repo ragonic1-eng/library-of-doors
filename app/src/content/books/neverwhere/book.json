@@ -368,7 +368,9 @@
             "shape": "star",
             "prompt": "Trace the Dreaming's sigil on the door, so it knows you.",
             "done": "The door knows you."
-          }
+          },
+          "still": "nw-0.1-newdoor",
+          "cast": []
         },
         {
           "text": "You do not have to become anyone. You already are Aurie Mayhew.",
@@ -6500,7 +6502,10 @@
           "gesture": {
             "kind": "swipe",
             "prompt": "Open the Angelus."
-          }
+          },
+          "unless": [
+            "SECURITY"
+          ]
         },
         {
           "text": "Nobody stops you. Door lays her hand on the carved door.",
@@ -7701,7 +7706,7 @@
         {
           "gesture": {
             "kind": "swipe",
-            "prompt": "Step through."
+            "prompt": "Step through the door."
           }
         },
         {
@@ -10915,7 +10920,7 @@
         {
           "gesture": {
             "kind": "swipe",
-            "prompt": "Open the doors."
+            "prompt": "Push them wide."
           }
         },
         {
@@ -12352,7 +12357,7 @@
         {
           "gesture": {
             "kind": "hold",
-            "prompt": "Take the feather.",
+            "prompt": "Hold out your hand.",
             "ms": 3000
           }
         },

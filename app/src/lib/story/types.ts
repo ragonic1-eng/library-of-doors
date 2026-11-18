@@ -62,6 +62,10 @@ export interface Gesture {
   whispers?: string[]; // during a hold: what the dark says to make her let go
   look?: "cut"; // a swipe drawn as a blade (silver edge, trail, a slash across the screen) instead of a door opening
   reveal?: boolean; // the picture is dark until she holds: it brightens as she does (opening her eyes); letting go closes them again
+  // Her eyes on a hold (owner, 2026-11-18: "the scene was already lighted up before I need to click and hold to open
+  // aurie eyes"): "closed", the picture darkens while the line is said ("You close your eyes"), stays dark while she
+  // holds (letting go opens them), and stays dark after until the next picture or the hold that opens them.
+  eyes?: "closed";
   // find: where the thing is in the picture on screen, in the picture's own terms (x, y from its top-left, 0..1 of its
   // width and height; r, how near a tap must land, as a share of its height). Untimed, it glows after a while as a hint.
   spot?: { x: number; y: number; r: number };

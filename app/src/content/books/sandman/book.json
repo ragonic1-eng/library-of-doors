@@ -142,7 +142,7 @@
               "y": 0.37,
               "r": 0.05
             },
-            "prompt": "Your ruby holds your power. Find it in their hands before it is locked away."
+            "prompt": "Find your ruby in their hands before it is locked away."
           }
         },
         {
@@ -3586,7 +3586,7 @@
             {
               "gesture": {
                 "kind": "tap",
-                "prompt": "Hold on.",
+                "prompt": "Fight back.",
                 "count": 12,
                 "within": 4500,
                 "fail": "end-2.9-fail"
@@ -4041,8 +4041,8 @@
               "y": 0.586,
               "r": 0.05
             },
-            "prompt": "Only the dying can see Death. Find the silver ankh at her throat.",
-            "done": "Found. Someone in this room is ready to go with her."
+            "prompt": "Find the silver ankh at your sister's throat.",
+            "done": "Found. She has come for someone in this room."
           }
         },
         {
@@ -4410,7 +4410,7 @@
               "y": 0.645,
               "r": 0.05
             },
-            "prompt": "Desire smells of roses. Find the rose it wears."
+            "prompt": "Find the rose Desire wears."
           }
         },
         {
@@ -5164,7 +5164,7 @@
           "gesture": {
             "kind": "trace",
             "shape": "triangle",
-            "prompt": "Draw the light out into Nada's shape."
+            "prompt": "Trace her shape, so it holds."
           }
         },
         {
@@ -6177,7 +6177,7 @@
           "gesture": {
             "kind": "trace",
             "shape": "spiral",
-            "prompt": "Hold the storm still long enough to reach her."
+            "prompt": "Trace a way through the storm to her."
           }
         },
         {
@@ -9467,7 +9467,7 @@
           "gesture": {
             "kind": "trace",
             "shape": "circle",
-            "prompt": "Trace the edge of the dark place in the dreams."
+            "prompt": "Trace it all the way round."
           }
         },
         {

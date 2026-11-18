@@ -97,6 +97,11 @@ for (const dir of readdirSync(BOOKS)) {
     for (const b of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
       if (b.gesture && !["hold", "swipe", "tap", "find", "trace", "duel"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
       if (b.gesture && !b.gesture.prompt) err(`${book.id} ${sid}: a gesture needs a prompt`);
+      // Her eyes (owner, 2026-11-18: the scene was lit before she was asked to open her eyes): a hold that shuts or keeps
+      // her eyes shut darkens the picture (gesture.eyes), and the hold that opens them is the beat that shows the picture.
+      if (b.gesture?.kind === "hold" && !b.gesture.reveal && /(close|shut)[^.]*eyes|eyes[^.]*shut/i.test(b.gesture.prompt ?? "") && !b.gesture.eyes) err(`${book.id} ${sid}: the hold "${b.gesture.prompt}" shuts her eyes, so it must darken the picture (gesture.eyes "closed")`);
+      if (b.gesture?.eyes && b.gesture.eyes !== "closed") err(`${book.id} ${sid}: gesture.eyes is "closed"`);
+      if (b.gesture?.reveal && /open your eyes/i.test(b.gesture.prompt ?? "") && !(b.still || b.clip)) err(`${book.id} ${sid}: an "Open your eyes" hold must carry the picture she opens them on`);
       // A timed gesture (owner, 2026-11-05) always has a dead end that shows the consequence on video and sends her back.
       const g = b.gesture;
       if (g?.kind === "tap" && !(g.count >= 2)) err(`${book.id} ${sid}: a tap gesture needs "count" (2 or more taps)`);

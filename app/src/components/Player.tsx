@@ -407,6 +407,15 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // A moment done with her hand (hold or swipe); the timeline waits for it.
   const [gesture, setGesture] = useState<(Gesture & { key: number }) | null>(null);
   const [eyes, setEyes] = useState<number | null>(null); // a reveal hold: 0 shut (black) to 1 open; null when no such hold is on
+  const [eyesSlow, setEyesSlow] = useState(false); // her eyes opening by themselves after a hold: a slow fade, not a cut
+  const eyesTimer = useRef(0);
+  const eyesClosed = useRef(false); // her eyes stay shut after a "keep them closed" hold, until the next picture
+  const openEyes = () => {
+    clearTimeout(eyesTimer.current);
+    setEyesSlow(true);
+    setEyes(1);
+    eyesTimer.current = window.setTimeout(() => { setEyes((e) => (e === 1 ? null : e)); setEyesSlow(false); }, 1400);
+  };
   const gestureDone = useRef<(() => void) | null>(null);
   const gestureFail = useRef<(() => void) | null>(null); // a game lost on its own terms (a duel answered wrong)
   const gestureTouched = useRef<(() => void) | null>(null); // her hand first lands on the pad
@@ -832,14 +841,15 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const layerSeq = useRef(0);
   const topLayer = useRef<Layer | null>(null);
   /** The picture of a beat goes up. Returns the new layer, or null when the picture was already on screen. */
-  const show = (b: Beat): Layer | null => {
+  // `held`: a clip waits on its first frame (behind her shut eyes) until she opens them, so it does not play unseen.
+  const show = (b: Beat, held = false): Layer | null => {
     if (b.fx) setBeatFx(b.fx);
     if (b.ambience) setBeatAmb(b.ambience);
-    const src = b.clip ? clipUrl(b.clip) : b.still ? stillUrl(b.still) : null;
+    const src = b.clip ? (held ? posterUrl(b.clip) : clipUrl(b.clip)) : b.still ? stillUrl(b.still) : null;
     if (!src || topLayer.current?.src === src) return null; // nothing new, or already on screen: keep holding it
-    const poster = b.clip ? posterUrl(b.clip) : undefined;
+    const poster = b.clip && !held ? posterUrl(b.clip) : undefined;
     const cold = !inMemory(src) && !(poster && inMemory(poster));
-    const layer: Layer = { url: cachedUrl(src), src, key: `${src}#${++layerSeq.current}`, still: !!b.still, shot: b.still, poster: poster && cachedUrl(poster), cold };
+    const layer: Layer = { url: cachedUrl(src), src, key: `${src}#${++layerSeq.current}`, still: !!b.still || held, shot: b.still, poster: poster && cachedUrl(poster), cold };
     topLayer.current = layer;
     clipDone.current.waiters.splice(0).forEach((w) => w());
     clipDone.current = { key: layer.key, done: layer.still, waiters: [] };
@@ -943,11 +953,18 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         const next = list[i + 1];
         // Held Skip: run straight through to the end of this stretch, keeping the last picture.
         if (skipAllRef.current || i < quiet) {
+          if (b.gesture?.reveal || b.gesture?.eyes) { setEyes(null); eyesClosed.current = false; } // passed over: her eyes are open
           show(b);
           if (b.text) logLine("Narrator", b.text);
           continue;
         }
-        const layer = show(b);
+        // Her eyes open on this beat (a reveal hold): the dark comes first, the picture waits behind it, and its line is
+        // said once she can see (owner, 2026-11-18: the scene was lit before she was asked to open her eyes).
+        const revealFirst = !!b.gesture?.reveal;
+        if (revealFirst) { clearTimeout(eyesTimer.current); setEyesSlow(false); setEyes(0); eyesClosed.current = false; }
+        // Shut eyes open again with the next picture.
+        else if (eyesClosed.current && (b.still || b.clip)) { eyesClosed.current = false; openEyes(); }
+        const layer = show(b, revealFirst);
         if (b.sfx) playSfx(b.sfx);
         if (b.haptic) feel(b.haptic);
         // A beat that plays because of an earlier deed says so, once per deed: the payoff is seen at the moment it
@@ -970,10 +987,14 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           await Promise.race([pausableSleep((b.credit ? CREDIT_MS : CARD_MS) / speedRef.current, () => pausedRef.current), skipped]);
           if (token === runRef.current) setCard(null); // an old card's timer must not clear the next scene's card
         }
-        if (b.text && token === runRef.current) {
-          await Promise.race([playLine(b.text, () => { if (token === runRef.current) { const who = b.who ? nameOf(b.who) : undefined; setSubtitle({ text: b.text!, hook: b.style === "hook", who }); logLine(who ?? "Narrator", b.text!); } }), skipped]);
+        const say = async (cut: Promise<void>) => {
+          if (!b.text || token !== runRef.current) return;
+          await Promise.race([playLine(b.text, () => { if (token === runRef.current) { const who = b.who ? nameOf(b.who) : undefined; setSubtitle({ text: b.text!, hook: b.style === "hook", who }); logLine(who ?? "Narrator", b.text!); } }), cut]);
           setSubtitle(null);
-        }
+        };
+        // "You close your eyes": the picture darkens while the line is said, and her hold keeps them shut.
+        if (b.gesture?.eyes === "closed") { clearTimeout(eyesTimer.current); setEyesSlow(true); setEyes(1); eyesTimer.current = window.setTimeout(() => setEyes(0.1), 60); }
+        if (!revealFirst) await say(skipped);
         // Her hand: the story waits for the hold or the swipe (Skip passes it, so it can never trap her).
         if (b.gesture && token === runRef.current) {
           const done = new Promise<void>((r) => (gestureDone.current = r));
@@ -985,6 +1006,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           const gestureSkipped = new Promise<void>((r) => (gestureSkip = r));
           skipRef.current = () => gestureSkip();
           if (b.gesture.reveal) setEyes(0);
+          if (b.gesture.eyes) setEyesSlow(false); // her hand keeps them shut; letting go opens them
           setGesture({ ...b.gesture, key: Date.now() });
           // A timed gesture (the nightmare already coming at her): a jolt as it appears, and when her time runs out,
           // or she skips it, the story goes to its dead end, which shows what happened and sends her back.
@@ -1011,6 +1033,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           gestureTouched.current = null;
           setGesture(null);
           if (b.gesture.reveal) setEyes(null);
+          // Eyes kept shut stay shut: black before a hold that opens them, otherwise dark until the next picture.
+          if (b.gesture.eyes === "closed") { setEyes(next?.gesture?.reveal ? 0 : 0.1); eyesClosed.current = true; }
           if (token !== runRef.current) return false;
           if (outcome === "fail") {
             feel("jolt");
@@ -1019,6 +1043,15 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           }
         }
         if (token !== runRef.current) return false;
+        // Her eyes are open now: the clip moves, and the line is said over what she sees.
+        if (revealFirst) {
+          if (b.clip) show(b);
+          let cut!: () => void;
+          const again = new Promise<void>((r) => (cut = r));
+          skipRef.current = () => { cut(); stopAllVoices(); };
+          await say(again);
+          if (token !== runRef.current) return false;
+        }
         // Let the clip breathe a moment before the next picture replaces it, but never leave dead air:
         // a silent beat plays its clip in full; after a spoken line the picture holds at most HOLD_MS more.
         const pictureChanges = !next || !!next.clip || !!next.still;
@@ -1216,6 +1249,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   async function playScene(id: string, token: number) {
     const sc = book.scenes[id];
     imagined.current.delete(id); // a scene played again offers its imagined stretch again
+    clearTimeout(eyesTimer.current); setEyes(null); setEyesSlow(false); eyesClosed.current = false; // a new scene never opens behind shut eyes
     // The opening line of the coming conversation is voiced while she watches, so it plays the instant the talk begins.
     if (sc.conversation?.opening && openingVoice.current?.scene !== id) {
       const segs = splitSpeakers(sc.conversation.opening, sc.conversation.speakerNames);
@@ -2226,7 +2260,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         {restSrc && <ReactLoop src={restSrc} onMissing={missReact} />}
         {talkSrc && <ReactLoop src={talkSrc} className={`talk ${talking || !restSrc ? "on" : ""}`} paused={!talking && !restSrc} onMissing={missReact} />}
         <Ambience fx={fx} />
-        {eyes !== null && <div className="eyelids" style={{ opacity: 1 - Math.min(1, eyes) }} aria-hidden="true" />}
+        {eyes !== null && <div className={`eyelids ${eyesSlow ? "slow" : ""}`} style={{ opacity: 1 - Math.min(1, eyes) }} aria-hidden="true" />}
         <div className="vignette" />
       </div>
       <div className={`curtain ${curtain ? "on" : ""}`} aria-hidden="true" />
@@ -2508,7 +2542,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       {gesture && (
         <section className={`gesture-layer ${gesture.within && gesture.fail ? "urgent" : ""} ${gesture.kind === "find" ? "finding" : ""}`} key={gesture.key}>
           {gesture.kind === "hold"
-            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : undefined} onProgress={gesture.reveal ? setEyes : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
+            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : gesture.eyes === "closed" ? "Keep them shut…" : undefined} onProgress={gesture.reveal ? setEyes : gesture.eyes === "closed" ? (k: number) => setEyes(k > 0 ? 0.1 : 1) : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
             : gesture.kind === "tap"
               ? <TapPad prompt={gesture.prompt} count={gesture.count ?? 10} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} onTap={() => feel("tap")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
               : gesture.kind === "find" && gesture.spot

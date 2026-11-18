@@ -282,11 +282,22 @@
         },
         {
           "who": "lucienne",
-          "text": "Three dreamers, my lady. Somewhere no dream can reach."
+          "text": "Three dreamers, my lady. Behind a door the Dreaming cannot open."
         },
         {
           "who": "lucienne",
           "text": "That place isn't the Dreaming. It was never yours."
+        },
+        {
+          "who": "lucienne",
+          "text": "Daniel is bound to the Dreaming now, my lady. You are not.",
+          "if": [
+            "sandman:last=end-A|end-B|end-C|end-R"
+          ]
+        },
+        {
+          "who": "lucienne",
+          "text": "Lost dreamers are still yours to find, my lady. Even there."
         },
         {
           "who": "lucienne",
@@ -310,11 +321,23 @@
           "text": "The only way in is through a dream of that house, my lady."
         },
         {
+          "who": "lucienne",
+          "text": "The dream will not take a stranger, my lady. It dresses you as someone who belongs."
+        },
+        {
           "text": "You will live it as the woman there now: newly moved in, with her parents."
         },
         {
           "who": "lucienne",
-          "text": "The dream will not take a stranger, my lady. It dresses you as someone who belongs."
+          "text": "Find the three children. Bring their dreams home, so they can be finished."
+        },
+        {
+          "who": "lucienne",
+          "text": "If nobody fetches them, my lady, they never wake."
+        },
+        {
+          "who": "lucienne",
+          "text": "Whatever keeps them there will want to keep you too."
         }
       ],
       "conversation": {
@@ -326,7 +349,8 @@
           "The three dreamers were children who went through a small door in an old house in the country, split into flats; the door is in the drawing room and opens on bricks. Aurie cannot go there as Dream: the only way in is through a dream of that house, living it as the woman there now, newly moved in with her parents.",
           "The black cat walks between dreams; it needs no door. It will not say whose cat it is.",
           "The small pale blue door on the Doors wall opens on rain and an old house split into flats.",
-          "The dream will not take a stranger: it dresses Aurie as someone who belongs there, the grown woman who has just moved into the house with her parents."
+          "The dream will not take a stranger: it dresses Aurie as someone who belongs there, the grown woman who has just moved into the house with her parents.",
+          "Why Aurie goes (owner, 2026-11-18): lost dreamers are hers to find, as Dream or as one who was Dream, even where the Dreaming cannot reach. Her task is to find the three lost children and bring their stopped dreams home so they can end. Whatever keeps them on the other side of the door would keep her too. Lucienne does not know what it is."
         ],
         "opening": "The cat has been waiting since Tuesday, my lady. It will not say which Tuesday.",
         "exits": {
@@ -428,13 +452,14 @@
           "text": "You sit. You close your eyes.",
           "gesture": {
             "kind": "hold",
-            "prompt": "Close your eyes.",
+            "prompt": "Keep them closed.",
             "ms": 3500,
             "whispers": [
               "Rain.",
               "A clock somewhere.",
               "Somebody else's house."
-            ]
+            ],
+            "eyes": "closed"
           }
         },
         {
@@ -2236,7 +2261,7 @@
           "still": "cor-other-bedroom",
           "gesture": {
             "kind": "find",
-            "prompt": "Something under the bed is looking back. Find it.",
+            "prompt": "Look under the bed.",
             "spot": {
               "x": 0.5,
               "y": 0.83,
@@ -2784,15 +2809,6 @@
             },
             "done": "At your feet. It never went round the tree."
           }
-        },
-        {
-          "text": "It lands on the path beside you.",
-          "sfx": "cat-land",
-          "still": "cor-2.4-cat",
-          "cast": [
-            "aurie",
-            "cat"
-          ]
         },
         {
           "who": "cat",
@@ -3560,7 +3576,8 @@
                   "Turn round, darling.",
                   "Just one look back.",
                   "Stay."
-                ]
+                ],
+                "eyes": "closed"
               }
             },
             {
@@ -3609,7 +3626,8 @@
                   "Turn round, darling.",
                   "Just one look back.",
                   "Stay."
-                ]
+                ],
+                "eyes": "closed"
               }
             },
             {

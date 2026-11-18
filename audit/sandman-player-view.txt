@@ -26,7 +26,7 @@
   But Death has a sister. Tonight his spell caught the wrong one.
   You wake inside a sphere of glass, ringed by a circle you cannot cross.
   His men take your three treasures from you: your helm, your pouch of sand, and your ruby.
-  [she must find "Your ruby holds your power. Find it in their hands before it is locked away."]
+  [she must find "Find your ruby in their hands before it is locked away."]
   Your helm is your crown, and your rule over nightmares. Your sand carries sleep. Your ruby holds every dream you have poured into it, and much of your power.
   The brothers of his magical order lock them in a strongbox in the cellar, where you can see them and never reach them. Without them, you are only a prisoner.
   -> next: Burgess's bargain
@@ -490,7 +490,7 @@
   The ruby holds everything you ever poured into it. In Dee's hands it can be turned against you. And because it is yours, you can go inside it.
   > CHOICE: "Walk into the diner and face him."  -> next: Inside the Ruby
       Dee sees you coming. The ruby turns on you, and you are nearly unmade.
-      [she must tap "Hold on." within 4.5 s, or the story goes to "Her own stone"]
+      [she must tap "Fight back." within 4.5 s, or the story goes to "Her own stone"]
       You crawl into the stone itself, wounded, to finish it there.
   > CHOICE: "Go in through the dreams of the people inside."  -> next: Through the Dreams
 
@@ -555,7 +555,7 @@
 
 === Her Sister's Rounds
   You spend the day at your sister's side, and nobody but the dying can see you.
-  [she must find "Only the dying can see Death. Find the silver ankh at her throat."] -> on screen: "Found. Someone in this room is ready to go with her."
+  [she must find "Find the silver ankh at your sister's throat."] -> on screen: "Found. She has come for someone in this room."
   An old violinist, who asks if he can finish the piece first. Death lets him. It is a very good piece.
   Death lets you rest a hand on his shoulder while he plays the last bar.
   A young man on a bridge, who did not mean to fall. Death holds his hand all the way down, and he is not afraid.
@@ -619,7 +619,7 @@
   You take the chair that has always been yours, at your sister's right hand. You have not all sat at one table in a very long time.
   Death, your elder sister.
   Desire, beautiful and cruel, who smells of roses: neither man nor woman, and so the family calls Desire it.
-  [she must find "Desire smells of roses. Find the rose it wears."]
+  [she must find "Find the rose Desire wears."]
   You have smelled those roses before, in a sleeping girl's dream.   <only if in the talk in The world without dreams, Aurie asks about the other visitor, or searches the dream for who else is there.>
   Despair, Desire's twin, quiet and grey.
   Delirium, the youngest, who was once Delight.
@@ -729,7 +729,7 @@
 
 === Chapter 16 · Nada :: Nada
   Later, alone, you open your hand. The small light inside it grows, and becomes a woman.
-  [she must trace "Draw the light out into Nada's shape."]
+  [she must trace "Trace her shape, so it holds."]
   Nada stands free for the first time in ten thousand years.
   She was a queen. She loved you, and refused you, because a mortal who loves one of the Endless brings ruin on her people.
   In the ice she begged. Free, she can finally say what ten thousand years have taught her.
@@ -888,7 +888,7 @@
   Lucienne's library is coming apart, page by page. Rose Walker is a vortex.
   You walk into the heart of the storm, and every torn page in the air turns to look at you.
   Once in a great many ages, a vortex is born. If she is not stopped, every dreaming mind will be torn apart.
-  [she must trace "Hold the storm still long enough to reach her."]
+  [she must trace "Trace a way through the storm to her."]
   You know only one way to end a vortex: unmake the dreamer.
   You find her at the centre of it, small and terrified.
   [TALK with Rose: she types anything she likes, or picks a suggestion]
@@ -1415,7 +1415,7 @@
   They punish one crime above all: spilling the blood of your own family. On a Greek island, you ended your own daughter's life. A mercy. But blood is blood, and it gives them a claim on you.   <only if you chose "Go to her, my daughter." (The Price)>
   They punish one crime above all: spilling the blood of your own family. You never spilled your daughter's blood. They have no claim on you. Lyta does not know that yet.   <not if you chose "Go to her, my daughter." (The Price)>
   You feel it: one mother has gone dark in every dream at once. Someone has hidden her. You follow the dark place in the dreams to its edge.
-  [she must trace "Trace the edge of the dark place in the dreams."]
+  [she must trace "Trace it all the way round."]
   You told Lucienne a mortal could not harm the Dreaming. You are no longer sure.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib)>
   You step out of the mist onto the road.
   You could show her the boy. But inside Thessaly's spell, Lyta cannot see or hear you, or anything you send, even a living child. Thessaly could hear you. But Thessaly stopped believing you a long time ago.   <only if you chose "A mortal cannot harm the Dreaming." (The Empty Crib) or you chose "Bring him to the Dreaming. He will be safe there." (The Search) or you chose "(Lyta will not listen.)" (Lyta's Door)>

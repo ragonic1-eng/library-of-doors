@@ -24,14 +24,19 @@
   Long ago. Never closed.
   Daniel, the new Dream, all in white, reads them aloud. He cannot finish them either.   <only if (from an earlier book) sandman:last=end-A|end-B|end-C|end-R>
   Lucienne reads them aloud. She cannot finish them either.   <not if (from an earlier book) sandman:last=end-A|end-B|end-C|end-R>
-  Lucienne: "Three dreamers, my lady. Somewhere no dream can reach."
+  Lucienne: "Three dreamers, my lady. Behind a door the Dreaming cannot open."
   Lucienne: "That place isn't the Dreaming. It was never yours."
+  Lucienne: "Daniel is bound to the Dreaming now, my lady. You are not."   <only if (from an earlier book) sandman:last=end-A|end-B|end-C|end-R>
+  Lucienne: "Lost dreamers are still yours to find, my lady. Even there."
   Lucienne: "Three children went through a small door, in an old house in the country."
   Lucienne: "The house is split into flats."
   Lucienne: "The door is in the drawing room, and opens on bricks."
   Lucienne: "The only way in is through a dream of that house, my lady."
-  You will live it as the woman there now: newly moved in, with her parents.
   Lucienne: "The dream will not take a stranger, my lady. It dresses you as someone who belongs."
+  You will live it as the woman there now: newly moved in, with her parents.
+  Lucienne: "Find the three children. Bring their dreams home, so they can be finished."
+  Lucienne: "If nobody fetches them, my lady, they never wake."
+  Lucienne: "Whatever keeps them there will want to keep you too."
   [TALK with Lucienne: she types anything she likes, or picks a suggestion]
     Lucienne opens: "The cat has been waiting since Tuesday, my lady. It will not say which Tuesday."
   > the talk can end with: "Show me the door."  -> next: The small door
@@ -48,7 +53,7 @@
   Drizzle blows across the reading table. The lantern flame leans.
   Your thought: "A door that opens on rain. Of course it does."
   You sit. You close your eyes.
-  [she must hold "Close your eyes."]
+  [she must hold "Keep them closed."]
   The small blue door swings shut behind you. You are in a drawing room.
   [she must hold "Open your eyes."]
   You are standing at a rainy window, in a blue hooded coat.
@@ -279,7 +284,7 @@
   A rat watches you from the top of the wardrobe. It does not blink.
   Your thought: "It isn't watching for itself. I know whose eyes those are."
   Something under the bed is looking back.
-  [she must find "Something under the bed is looking back. Find it."] -> on screen: "Fifty small red eyes."
+  [she must find "Look under the bed."] -> on screen: "Fifty small red eyes."
   [SHE STEERS, up to 8 turns. On screen: "The room is yours. Everything in it wants to be played with. What do you do?" She types anything, taps a thing in the picture (the toybox, the wardrobe, under the bed, the angels, the skulls, the window), or taps one of: "*I open the toybox.*" / "I don't want any of this. Where is my real room?" / "*I kneel and look under the bed.*". Each turn the story writes what happens next.]
     [if Aurie tries on the clothes, or lets one of the toys delight her for a moment, shown: It is a wonderful room. You could stay a while.]
     [if Aurie, though plainly afraid, makes herself look closely at the rats or at whatever frightens her here, shown: You were afraid, and you looked anyway.]
@@ -347,7 +352,6 @@
   It walks behind a tree, and does not come out the other side.
   Where did it go?
   [she must find "The cat went behind the tree. Find it."] -> on screen: "At your feet. It never went round the tree."
-  It lands on the path beside you.
   Cat: "Good afternoon. We've met. Somewhere with a great many books."
   Your thought: "The cat just talked. I am not going to fall over."   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
   Your thought: "First a dog, now a cat. I am not going to fall over."   <only if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.>
