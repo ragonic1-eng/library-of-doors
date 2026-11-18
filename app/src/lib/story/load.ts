@@ -12,7 +12,7 @@ import coralineCast from "@/content/characters/coraline.json";
 const books: Record<string, Book> = {
   sandman: sandman as unknown as Book,
   neverwhere: neverwhere as unknown as Book,
-  coraline: coraline as unknown as Book, // a two-scene pilot (status "planning": its door stays shut)
+  coraline: coraline as unknown as Book, // Part One, open since 2026-11-18
 };
 
 const casts: Record<string, Record<string, CharacterCard>> = {

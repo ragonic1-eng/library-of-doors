@@ -295,6 +295,9 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     const say = book.status === "planning" ? warn : err; // a pilot may be played while it is still being tuned
     if (!rec) say(`${book.id}: no reply check on record (run: node --env-file=.env.local scripts/check-replies.mjs ${book.id})`);
     else if (rec.fingerprint !== now) say(`${book.id}: the prompts, cards or scenes changed since the reply check of ${rec.at.slice(0, 10)}: run it again`);
+    // The owner may open a book on a check that failed only on one-off slips (2026-11-18, "Open the door": 1 in 213):
+    // book.replyWaiver names that record, and any later change to the prompts, cards or scenes needs a new check.
+    else if (!rec.passed && book.replyWaiver === rec.at) warn(`${book.id}: the reply check of ${rec.at.slice(0, 10)} failed (${rec.fails.length} problem(s)), opened by the owner's waiver`);
     else if (!rec.passed) say(`${book.id}: the reply check failed (${rec.fails.length} problem(s)): ${rec.fails[0]}`);
   }
 

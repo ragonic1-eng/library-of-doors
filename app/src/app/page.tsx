@@ -20,6 +20,8 @@ const futureDoors = [{ id: "alchemist", title: "The Alchemist" }];
 const PLATES: Record<string, { picture: string; clip: string }> = {
   "sandman": { picture: "sandman/stills/library-hub.jpg", clip: "sandman/library-lantern.mp4" },
   "neverwhere,sandman": { picture: "sandman/stills/library-hub-nw.jpg", clip: "sandman/library-lantern-nw.mp4" },
+  // Coraline opened 2026-11-18 (owner: "Open the door"): no plate shows her small door ajar yet, so the Neverwhere one stands in.
+  "coraline,neverwhere,sandman": { picture: "sandman/stills/library-hub-nw.jpg", clip: "sandman/library-lantern-nw.mp4" },
 };
 const versioned = (path: string) => { const v = (VERSIONS as Record<string, string>)[path]; return v ? `${path}?v=${v}` : path; };
 
