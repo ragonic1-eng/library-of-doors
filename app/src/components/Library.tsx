@@ -28,6 +28,9 @@ export interface LibraryBook {
 }
 
 const LANTERN = { x: 0.502, y: 0.76 };
+// The nameplates stand in one row across the doors, at the same height, each no wider than the space to its neighbours,
+// so they can never run into each other (owner, 2026-11-18: "I dont want button to scatter like this").
+const PLATE_ROW = 0.55;
 const PLATE = { w: 1376, h: 768 }; // the library picture's size
 /** Where the picture is on screen. If it could not load (no connection, and not kept on this phone), where it would
  *  be: the doors are laid out all the same, so the room is never left with nothing to touch. */
@@ -45,7 +48,7 @@ const read = (k: string, d: string) => { try { return localStorage.getItem(`lod.
 export default function Library({ books, picture, clip }: { books: LibraryBook[]; picture: string; clip?: string }) {
   const router = useRouter();
   const [lit, setLit] = useState<"dark" | "lighting" | "lit">("dark");
-  const [spots, setSpots] = useState<Record<string, { left: number; top: number; width: number; height: number }>>({});
+  const [spots, setSpots] = useState<Record<string, { left: number; top: number; width: number; height: number; plateTop: number; plateW: number }>>({});
   const [lantern, setLantern] = useState<{ left: number; top: number } | null>(null);
   const [through, setThrough] = useState<string | null>(null); // the book whose door she is walking through
   const [notYet, setNotYet] = useState<string | null>(null);
@@ -108,7 +111,12 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
     const place = () => {
       const b = room();
       setLantern({ left: b.left + LANTERN.x * b.w, top: b.top + LANTERN.y * b.h });
-      setSpots(Object.fromEntries(books.map((bk) => [bk.id, { left: b.left + bk.box.x * b.w, top: b.top + bk.box.y * b.h, width: bk.box.w * b.w, height: bk.box.h * b.h }])));
+      const mid = books.map((bk) => (bk.box.x + bk.box.w / 2) * b.w);
+      setSpots(Object.fromEntries(books.map((bk, i) => {
+        const room = Math.min(...mid.filter((_, j) => j !== i).map((m) => Math.abs(m - mid[i])), b.w);
+        const top = b.top + bk.box.y * b.h;
+        return [bk.id, { left: b.left + bk.box.x * b.w, top, width: bk.box.w * b.w, height: bk.box.h * b.h, plateTop: b.top + PLATE_ROW * b.h - top, plateW: Math.min(room - 10, 190) }];
+      })));
     };
     const first = setTimeout(place, 0), every = setInterval(place, 500);
     window.addEventListener("resize", place);
@@ -183,11 +191,11 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
       {lit === "lit" && !through && books.map((b) => {
         const s = spots[b.id];
         if (!s) return null;
+        const state = sealed[b.id] ? `After ${sealed[b.id]}` : b.state !== "open" ? "Not yet written" : !where[b.id] ? "Begin" : where[b.id] === "Finished" ? "Finished" : "Continue";
         return (
-          <button key={b.id} className={`hot ${sealed[b.id] ? "sealed" : b.state} ${here === b.id ? "here" : ""} ${notYet === b.id ? "shut" : ""}`} style={s} onClick={() => enter(b)} aria-label={sealed[b.id] ? `${b.part}, ${b.title}: finish ${sealed[b.id]} first` : b.state === "open" ? `${b.part}, ${b.title}: ${!where[b.id] ? "begin" : where[b.id] === "Finished" ? "finished" : "continue"}` : `${b.part}, ${b.title}: not yet written`}>
+          <button key={b.id} className={`hot ${sealed[b.id] ? "sealed" : b.state} ${here === b.id ? "here" : ""} ${notYet === b.id ? "shut" : ""}`} style={{ left: s.left, top: s.top, width: s.width, height: s.height }} onClick={() => enter(b)} aria-label={sealed[b.id] ? `${b.part}, ${b.title}: finish ${sealed[b.id]} first` : b.state === "open" ? `${b.part}, ${b.title}: ${!where[b.id] ? "begin" : where[b.id] === "Finished" ? "finished" : "continue"}` : `${b.part}, ${b.title}: not yet written`}>
             <i aria-hidden="true" />
-            {b.state === "open" && !sealed[b.id] && <span className="hot-plate"><span className="hot-part">{b.part}</span><span className="hot-name">{b.title}</span><span className="hot-where">{!where[b.id] ? "Begin" : where[b.id] === "Finished" ? "Finished" : `Continue \u00b7 ${where[b.id]}`}</span></span>}
-            {(b.state !== "open" || sealed[b.id]) && notYet === b.id && <span className="hot-plate"><span className="hot-part">{b.part}</span><span className="hot-where">{sealed[b.id] ? `Finish ${sealed[b.id]} first` : "Not yet written"}</span></span>}
+            <span className="hot-plate" style={{ top: s.plateTop, width: s.plateW }}><span className="hot-part">{b.part}</span><span className="hot-name">{b.title}</span><span className="hot-where">{state}</span></span>
           </button>
         );
       })}
