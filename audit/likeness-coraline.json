@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1794992522,
+ "bookStamp": 1795005876,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -1141,76 +1141,6 @@
    "verdict": "not in it"
   },
   {
-   "id": "cor-1.4-bobo",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-1.4-bobo.jpg",
-   "stamp": "243035:1794508641",
-   "back": true,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "1.4"
-   ],
-   "score": 0.08,
-   "worst": null,
-   "verdict": "seen from behind"
-  },
-  {
-   "id": "cor-1.4-bobo",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-1.4-bobo.jpg",
-   "stamp": "243035:1794508641",
-   "back": null,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "1.4"
-   ],
-   "unlisted": true,
-   "score": null,
-   "worst": null,
-   "verdict": "not in it"
-  },
-  {
-   "id": "cor-1.4-bobo-close",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-1.4-bobo-close.jpg",
-   "stamp": "158243:1794508641",
-   "back": false,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "1.4"
-   ],
-   "score": 0.494,
-   "worst": null,
-   "verdict": "pass"
-  },
-  {
-   "id": "cor-1.4-bobo-close",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-1.4-bobo-close.jpg",
-   "stamp": "158243:1794508641",
-   "back": null,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "1.4"
-   ],
-   "unlisted": true,
-   "score": 0.042,
-   "worst": null,
-   "verdict": "not in it"
-  },
-  {
    "id": "cor-1.5-door",
    "who": "aurie",
    "kind": "still",
@@ -1484,111 +1414,6 @@
    ],
    "unlisted": true,
    "score": 0.125,
-   "worst": null,
-   "verdict": "not in it"
-  },
-  {
-   "id": "cor-2.1-door",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-2.1-door.jpg",
-   "stamp": "155599:1794508641",
-   "back": true,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.1"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "cor-2.1-door",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-2.1-door.jpg",
-   "stamp": "155599:1794508641",
-   "back": null,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.1"
-   ],
-   "unlisted": true,
-   "score": null,
-   "worst": null,
-   "verdict": "not in it"
-  },
-  {
-   "id": "cor-2.1-bricks-gone-v",
-   "who": "aurie",
-   "kind": "clip",
-   "file": "app/public/clips/coraline/cor-2.1-bricks-gone-v.mp4",
-   "stamp": "1349585:1794509767",
-   "back": true,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.1"
-   ],
-   "score": 0.058,
-   "worst": 0.037,
-   "verdict": "seen from behind"
-  },
-  {
-   "id": "cor-2.1-bricks-gone-v",
-   "who": "alex",
-   "kind": "clip",
-   "file": "app/public/clips/coraline/cor-2.1-bricks-gone-v.mp4",
-   "stamp": "1349585:1794509767",
-   "back": null,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.1"
-   ],
-   "unlisted": true,
-   "score": -0.11,
-   "worst": -0.148,
-   "verdict": "not in it"
-  },
-  {
-   "id": "cor-2.1-passage",
-   "who": "aurie",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-2.1-passage.jpg",
-   "stamp": "189460:1794508641",
-   "back": true,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.1"
-   ],
-   "score": null,
-   "worst": null,
-   "verdict": "no readable face"
-  },
-  {
-   "id": "cor-2.1-passage",
-   "who": "alex",
-   "kind": "still",
-   "file": "app/public/clips/coraline/stills/cor-2.1-passage.jpg",
-   "stamp": "189460:1794508641",
-   "back": null,
-   "identity": [
-    "aurie"
-   ],
-   "where": [
-    "2.1"
-   ],
-   "unlisted": true,
-   "score": null,
    "worst": null,
    "verdict": "not in it"
   },

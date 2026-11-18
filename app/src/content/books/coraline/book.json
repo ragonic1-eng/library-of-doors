@@ -495,9 +495,6 @@
           "text": "An old man with a moustache lives at the top."
         },
         {
-          "text": "You have the middle, with your mother and father."
-        },
-        {
           "text": "The actresses have warned you about the well. Nobody knows where it is."
         },
         {
@@ -510,12 +507,6 @@
         },
         {
           "text": "An old tennis court. A rockery. A meadow where nobody has cut the grass."
-        },
-        {
-          "text": "A hedgehog. A snakeskin with no snake in it."
-        },
-        {
-          "text": "A rock like a frog. A toad like a rock."
         },
         {
           "text": "A haughty black cat watches you from the wall.",
@@ -627,7 +618,7 @@
           {
             "id": "steps",
             "label": "the steps",
-            "line": "*I climb the stone steps to the old man's flat, and listen at his door.*",
+            "line": "*I climb the stone steps to the top flat, and listen at the door.*",
             "x": 0.86,
             "y": 0.47,
             "r": 0.08
@@ -664,7 +655,7 @@
           "woodsmoke from somebody's chimney",
           "the dry papery snakeskin in her fingers"
         ],
-        "maxBeats": 5,
+        "maxBeats": 10,
         "goal": "Her fortnight of exploring ends one of two ways: she goes out into the long meadow to find the old well, or she sets herself to making friends with the haughty black cat. Until then the garden is hers: let her find small real things in it, and let the two actresses talk.",
         "back": [
           {
@@ -708,19 +699,9 @@
           "sfx": "rain-on-pane"
         },
         {
-          "text": "Your father types in his study with his back to the door.",
-          "still": "cor-1.2-study",
-          "cast": [
-            "father"
-          ],
-          "sfx": "typing-keys"
-        },
-        {
           "who": "father",
-          "text": "Go and count things, Aurie. Everything blue. The windows. The doors."
-        },
-        {
-          "text": "He does not turn round."
+          "text": "Go and count things, Aurie. Everything blue. The windows. The doors.",
+          "still": "cor-1.2-study"
         },
         {
           "text": "One hundred and fifty-three blue things. Twenty-one windows.",
@@ -758,10 +739,6 @@
           "text": "It doesn't go anywhere, Aurie. They bricked it up."
         },
         {
-          "text": "The key turns.",
-          "sfx": "key-turn-clunk"
-        },
-        {
           "text": "The door opens on red bricks.",
           "clip": "cor-1.2-bricks-v",
           "cast": [
@@ -770,20 +747,12 @@
           ]
         },
         {
-          "text": "You lay your palm on them. They are cold.",
-          "sfx": "bricks"
-        },
-        {
           "text": "Your mother locks it again, and hangs the key back with the others.",
           "still": "cor-1.2-key",
           "cast": [
             "aurie",
             "mother"
           ]
-        },
-        {
-          "who": "father",
-          "text": "I've made a recipe. Leek and potato stew, with tarragon and Gruyère."
         }
       ],
       "choices": [
@@ -818,8 +787,8 @@
       ],
       "imagine": {
         "where": "real",
-        "prompt": "By evening it is still raining. A locked door, and your father's stew. What do you do?",
-        "place": "The kitchen of the real flat on a wet evening: yellow walls, a wooden table with a cloth, packing boxes not yet unpacked, a kettle on the black range, a microwave on the counter, a freezer full of boxes, a row of old keys on hooks high by the door with one big black one among them, rain on the tall window. Her mother is unpacking, and answers half of what is said to her. Her father is at his keyboard in the study through the open door, proud of a leek and potato stew that has come out green.",
+        "prompt": "The rain does not stop all day. The door is locked again, and your father is making a stew. What do you do?",
+        "place": "The kitchen of the real flat on a wet evening: yellow walls, a wooden table with a cloth, packing boxes not yet unpacked, a kettle on the black range, a microwave on the counter, a freezer full of boxes, a row of old keys on hooks high by the door with one big black one among them, rain on the tall window. Her mother is unpacking, and answers half of what is said to her. Her father is at his keyboard in the study through the open door, proud of a leek and potato stew that has come out green. The rest of the flat is hers too: her father's study through the open door, the long hall, the drawing room with the small door in the corner, locked again, and the rain on every window.",
         "cast": [
           "mother",
           "father"
@@ -870,7 +839,7 @@
           "the click of her father's keyboard through the door",
           "cardboard and packing tape"
         ],
-        "maxBeats": 4,
+        "maxBeats": 8,
         "goal": "The evening ends at supper: she sits down to her father's green stew, or she finds herself something from the freezer instead. Her parents stay kind, busy and ordinary. The black key stays on its hook tonight; the door in the corner stays locked.",
         "back": [
           {
@@ -918,17 +887,9 @@
           "sfx": "scuttle-ttt"
         },
         {
-          "text": "Then a long creak.",
-          "sfx": "long-creak"
-        },
-        {
           "text": "A shadow scuttles down the dark hall like a patch of night.",
           "clip": "cor-1.3-shadow-v",
           "cast": []
-        },
-        {
-          "who": "dream",
-          "text": "Not a spider. Please, not a spider."
         },
         {
           "text": "In the lit doorway, your shadow is a thin giant woman.",
@@ -943,9 +904,6 @@
           "if": [
             "sandman:@5.2a"
           ]
-        },
-        {
-          "text": "The shape darts into the drawing room, to the corner with the blue door."
         }
       ],
       "choices": [
@@ -1016,7 +974,91 @@
           "next": "1.31"
         }
       ],
-      "where": "the hall of her real flat, at night"
+      "where": "the hall of her real flat, at night",
+      "imagine": {
+        "where": "real",
+        "prompt": "Everyone else is asleep. Something small and dark is loose in the flat. What do you do?",
+        "place": "The real flat at night: a long dark hall with bare floorboards that creak, packing boxes stacked against the walls, a tall old mirror, a picture of a boy blowing bubbles, the bathroom light left on behind her, her parents' bedroom door shut, and further down the dark drawing room, where a small blue door in the corner was bricked up years ago. Something small and dark scuttled down the hall a moment ago and is somewhere in the dark. Her mother and father are asleep and only half wake if she is loud. The house is ordinary: a creak is a creak, and nothing here answers her.",
+        "cast": [
+          "mother",
+          "father"
+        ],
+        "offers": [
+          "*I switch on the hall light.*",
+          "Mum? Dad? Are you awake?",
+          "*I stand very still and listen.*"
+        ],
+        "things": [
+          {
+            "id": "door",
+            "label": "the far door",
+            "line": "*I creep to the far door and push it a little wider.*",
+            "x": 0.79,
+            "y": 0.3,
+            "r": 0.08
+          },
+          {
+            "id": "picture",
+            "label": "the picture",
+            "line": "*I look up at the boy blowing bubbles.*",
+            "x": 0.36,
+            "y": 0.13,
+            "r": 0.08
+          },
+          {
+            "id": "mirror",
+            "label": "the mirror",
+            "line": "*I look into the tall mirror.*",
+            "x": 0.14,
+            "y": 0.45,
+            "r": 0.08
+          },
+          {
+            "id": "boxes",
+            "label": "the boxes",
+            "line": "*I look behind the packing boxes.*",
+            "x": 0.83,
+            "y": 0.55,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "cold floorboards under her bare feet",
+          "the tick of old pipes in the wall",
+          "dust and cardboard from the packing boxes",
+          "the hum of the bathroom light",
+          "the smell of the old house at night"
+        ],
+        "maxBeats": 6,
+        "goal": "The night leads to the drawing room: whatever is loose runs in there, to the corner with the small blue door, and she goes after it, watches from the doorway, or goes back to bed. It is never seen clearly. Her parents stay asleep or only mumble; nothing in the real house is magic.",
+        "back": [
+          {
+            "who": "dream",
+            "text": "Not a spider. Please, not a spider."
+          },
+          {
+            "text": "The shape darts into the drawing room, to the corner with the blue door.",
+            "unless": [
+              "C_BACK_TO_BED",
+              "C_TO_THE_CORNER"
+            ]
+          }
+        ],
+        "moves": {
+          "TO_THE_CORNER": {
+            "when": "Aurie goes into the drawing room, switches on its light, or goes to the corner where the small blue door is.",
+            "takes": "1.3.A"
+          },
+          "WATCHED": {
+            "when": "Aurie stays in the hall or a doorway and watches the dark without going after it.",
+            "takes": "1.3.B"
+          },
+          "BACK_TO_BED": {
+            "when": "Aurie goes back to her room or gets back into bed.",
+            "takes": "1.3.C"
+          }
+        }
+      }
     },
     "1.31": {
       "id": "1.31",
@@ -1093,7 +1135,7 @@
           "a thin high singing",
           "the smell of earth and old cellars"
         ],
-        "maxBeats": 5,
+        "maxBeats": 6,
         "back": [
           {
             "text": "The dream ends the way dreams do, in the middle of something.",
@@ -1158,10 +1200,6 @@
           ]
         },
         {
-          "who": "spink",
-          "text": "Men used to send me flowers, dear. Dressing rooms full of them."
-        },
-        {
           "text": "Miss Forcible, the other actress, is close behind with the shopping."
         },
         {
@@ -1181,35 +1219,6 @@
           "if": [
             "neverwhere:@6.2"
           ]
-        },
-        {
-          "text": "Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle.",
-          "still": "cor-1.4-bobo",
-          "cast": [
-            "aurie",
-            "bobo"
-          ],
-          "sfx": "boots-wet-steps"
-        },
-        {
-          "text": "His moustache tickles your ear."
-        },
-        {
-          "who": "bobo",
-          "text": "The mice have a message for you, Audrey.",
-          "still": "cor-1.4-bobo-close",
-          "cast": [
-            "aurie",
-            "bobo"
-          ]
-        },
-        {
-          "who": "bobo",
-          "text": "Do not go through the door. Which door, they do not say."
-        },
-        {
-          "who": "bobo",
-          "text": "Audrey. No. The mice say Aurie. Mice are very particular."
         }
       ],
       "conversation": {
@@ -1305,7 +1314,106 @@
           "next": "1.5"
         }
       ],
-      "where": "the garden of the real house, in the fog"
+      "where": "the garden of the real house, in the fog",
+      "imagine": {
+        "where": "real",
+        "prompt": "The fog is thick enough to lose the house in. The two actresses are in no hurry to go in. What do you do?",
+        "place": "The garden of the old house in a thick white fog: the house is a dark shape, the great beech tree drips, the stone steps up the side of the house to the top flat vanish halfway up, the low cellar door, the mossy wall, the soaked lawn. Miss Spink, in burgundy velvet and fur, and Miss Forcible, with the shopping and her knitting, are on their way in to their flat below, talking of the theatre and of their dogs. Somewhere above, at the top of the steps, a door opens and shuts. The house is ordinary: nothing here is magic.",
+        "cast": [
+          "spink",
+          "forcible"
+        ],
+        "offers": [
+          "What was it like, being on the stage?",
+          "*I walk into the fog until the house disappears.*",
+          "*I climb the first few stone steps.*"
+        ],
+        "things": [
+          {
+            "id": "steps",
+            "label": "the steps",
+            "line": "*I climb the stone steps into the fog.*",
+            "x": 0.88,
+            "y": 0.5,
+            "r": 0.08
+          },
+          {
+            "id": "tree",
+            "label": "the beech tree",
+            "line": "*I stand under the beech tree and listen to it drip.*",
+            "x": 0.63,
+            "y": 0.3,
+            "r": 0.09
+          },
+          {
+            "id": "cellar",
+            "label": "the low door",
+            "line": "*I try the low door under the house.*",
+            "x": 0.13,
+            "y": 0.72,
+            "r": 0.08
+          },
+          {
+            "id": "knitting",
+            "label": "the knitting",
+            "line": "What are you knitting, Miss Forcible?",
+            "x": 0.66,
+            "y": 0.84,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "fog cold and wet on her face",
+          "the slow drip of the beech tree",
+          "wet fur and face powder from Miss Spink's coat",
+          "gravel crunching under her wellingtons",
+          "a milk bottle clinking somewhere above"
+        ],
+        "maxBeats": 6,
+        "goal": "The fog leads to Mr Bobo, the old man from the top flat, coming slowly down the outside steps with a milk bottle, because his mice have a message for her. He does not appear in these beats: at most his door is heard above, or a bottle clinks. Until then the fog and the garden are hers, and the two actresses talk.",
+        "back": [
+          {
+            "text": "Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle.",
+            "still": "cor-1.4-bobo",
+            "cast": [
+              "aurie",
+              "bobo"
+            ],
+            "sfx": "boots-wet-steps"
+          },
+          {
+            "text": "His moustache tickles your ear."
+          },
+          {
+            "who": "bobo",
+            "text": "The mice have a message for you, Audrey.",
+            "still": "cor-1.4-bobo-close",
+            "cast": [
+              "aurie",
+              "bobo"
+            ]
+          },
+          {
+            "who": "bobo",
+            "text": "Do not go through the door. Which door, they do not say."
+          },
+          {
+            "who": "bobo",
+            "text": "Audrey. No. The mice say Aurie. Mice are very particular."
+          }
+        ],
+        "moves": {
+          "UP_THE_STEPS": {
+            "when": "Aurie climbs the stone steps towards the top flat, or calls up to it.",
+            "ends": true
+          },
+          "KIND_IN_FOG": {
+            "when": "Aurie is kind to the two actresses, or listens properly to one of their stories.",
+            "trust": 1,
+            "ripple": "Miss Spink pats your hand, as if you had done something clever."
+          }
+        }
+      }
     },
     "1.5": {
       "id": "1.5",
@@ -1342,15 +1450,6 @@
           ]
         },
         {
-          "text": "A small white dog looks up from the hearthrug, and goes back to sleep."
-        },
-        {
-          "text": "Photographs of pretty women. Framed programmes from old theatres."
-        },
-        {
-          "text": "Miss Forcible knits. The knitting goes on and on."
-        },
-        {
           "text": "Tea in a pink bone-china cup, and a dry biscuit.",
           "sfx": "teacup-china",
           "still": "cor-1.5-cup",
@@ -1383,10 +1482,6 @@
           "text": "Give it here, April. Oh. Yes. Terrible danger."
         },
         {
-          "who": "spink",
-          "text": "And never wear green in your dressing room."
-        },
-        {
           "text": "From a jar on the mantelpiece, Miss Spink takes a stone with a hole in it.",
           "clip": "cor-1.5-stone-v",
           "cast": [
@@ -1398,10 +1493,6 @@
         {
           "who": "spink",
           "text": "A stone with a hole. They're good for bad things, sometimes."
-        },
-        {
-          "who": "dream",
-          "text": "Two actresses and a teacup. My hands are cold anyway."
         }
       ],
       "conversation": {
@@ -1551,73 +1642,6 @@
           "cast": [
             "aurie"
           ]
-        },
-        {
-          "who": "dream",
-          "text": "Nothing to do. Nobody to talk to. And that door in the corner."
-        },
-        {
-          "who": "dream",
-          "text": "Unless you can walk through bricks, she said."
-        },
-        {
-          "who": "dream",
-          "text": "The mice didn't know which door. I do.",
-          "if": [
-            "MICE_WARNING"
-          ]
-        },
-        {
-          "text": "The keys hang on hooks, high by the kitchen door."
-        },
-        {
-          "text": "You drag a chair over.",
-          "sfx": "chair-drag"
-        },
-        {
-          "text": "Of the bunch, the black key is colder than the others.",
-          "sfx": "key-cold-clink"
-        },
-        {
-          "who": "dream",
-          "text": "Colder than the silver key from London Below ever was.",
-          "if": [
-            "neverwhere:KEY_TAKEN"
-          ],
-          "unless": [
-            "neverwhere:KEY_RETURNED"
-          ]
-        },
-        {
-          "who": "dream",
-          "text": "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
-        },
-        {
-          "text": "In the drawing room, you unlock the door in the corner.",
-          "still": "cor-2.1-door",
-          "cast": [
-            "aurie"
-          ]
-        },
-        {
-          "text": "The key turns. Clunk.",
-          "sfx": "key-turn-clunk"
-        },
-        {
-          "text": "The bricks are gone.",
-          "clip": "cor-2.1-bricks-gone-v",
-          "cast": [
-            "aurie"
-          ],
-          "ambience": "passage",
-          "sfx": "cold-air"
-        },
-        {
-          "text": "A dark hallway, and a cold smell. Very old, and very slow.",
-          "still": "cor-2.1-passage",
-          "cast": [
-            "aurie"
-          ]
         }
       ],
       "choices": [
@@ -1705,7 +1729,138 @@
           "next": "2.2"
         }
       ],
-      "where": "her real flat"
+      "where": "her real flat",
+      "imagine": {
+        "where": "real",
+        "prompt": "Your mother has gone to the shops. The flat is empty, and the afternoon is yours. What do you do?",
+        "place": "The real flat on a grey afternoon, with nobody in it: the yellow kitchen with its kettle, microwave, packing boxes and a clock, a row of old keys on hooks high by the door with one big black one among them that is colder than the rest, her father's study with its keyboard, the drawing room with the small blue door in the corner that opens on bricks. The rest of the house is there too: the two actresses' flat below, smelling of dog and furniture polish, and Mr Bobo's flat at the top of the outside steps. Rain on the windows. The house is ordinary: nothing here is magic, and nobody has button eyes.",
+        "cast": [
+          "spink",
+          "forcible",
+          "bobo"
+        ],
+        "offers": [
+          "*I drag a chair over to the hooks.*",
+          "*I go down and knock on the actresses' door.*",
+          "*I try every door in the flat, one by one.*"
+        ],
+        "things": [
+          {
+            "id": "keys",
+            "label": "the keys",
+            "line": "*I reach up for the black key.*",
+            "x": 0.27,
+            "y": 0.21,
+            "r": 0.07
+          },
+          {
+            "id": "kettle",
+            "label": "the kettle",
+            "line": "*I put the kettle on, just for the noise.*",
+            "x": 0.12,
+            "y": 0.57,
+            "r": 0.07
+          },
+          {
+            "id": "study",
+            "label": "the study",
+            "line": "*I sit at my father's keyboard.*",
+            "x": 0.43,
+            "y": 0.47,
+            "r": 0.08
+          },
+          {
+            "id": "window",
+            "label": "the window",
+            "line": "*I watch the rain run down the window.*",
+            "x": 0.79,
+            "y": 0.3,
+            "r": 0.09
+          }
+        ],
+        "senses": [
+          "rain on the tall window",
+          "the ticking kitchen clock",
+          "dust and packing tape",
+          "the cold black iron of the key",
+          "the hum of the fridge"
+        ],
+        "maxBeats": 8,
+        "goal": "The afternoon leads to the drawing room, with the black key in her hand, at the small door in the corner. Until then the flat and the house are hers: the actresses or Mr Bobo may be visited, and are ordinary, kind and odd. The door in the corner stays shut until she opens it.",
+        "back": [
+          {
+            "who": "dream",
+            "text": "The mice didn't know which door. I do.",
+            "if": [
+              "MICE_WARNING"
+            ]
+          },
+          {
+            "who": "dream",
+            "text": "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
+          },
+          {
+            "text": "The keys hang on hooks, high by the kitchen door.",
+            "unless": [
+              "C_KEY_DOWN"
+            ]
+          },
+          {
+            "text": "You drag a chair over.",
+            "sfx": "chair-drag",
+            "unless": [
+              "C_KEY_DOWN"
+            ]
+          },
+          {
+            "text": "Of the bunch, the black key is colder than the others.",
+            "sfx": "key-cold-clink"
+          },
+          {
+            "who": "dream",
+            "text": "Colder than the silver key from London Below ever was.",
+            "if": [
+              "neverwhere:KEY_TAKEN"
+            ],
+            "unless": [
+              "neverwhere:KEY_RETURNED"
+            ]
+          },
+          {
+            "text": "In the drawing room, you unlock the door in the corner.",
+            "still": "cor-2.1-door",
+            "cast": [
+              "aurie"
+            ]
+          },
+          {
+            "text": "The bricks are gone.",
+            "clip": "cor-2.1-bricks-gone-v",
+            "cast": [
+              "aurie"
+            ],
+            "ambience": "passage",
+            "sfx": "cold-air"
+          },
+          {
+            "text": "A dark hallway, and a cold smell. Very old, and very slow.",
+            "still": "cor-2.1-passage",
+            "cast": [
+              "aurie"
+            ]
+          }
+        ],
+        "moves": {
+          "KEY_DOWN": {
+            "when": "Aurie takes the black key down from its hook, or goes to the door in the corner with it.",
+            "ends": true
+          },
+          "PAID_A_CALL": {
+            "when": "Aurie visits the actresses downstairs or Mr Bobo upstairs.",
+            "ripple": "Downstairs, a dog barks once, and stops."
+          }
+        }
+      }
     },
     "2.2": {
       "id": "2.2",
@@ -1727,9 +1882,6 @@
           "cast": [
             "aurie"
           ]
-        },
-        {
-          "text": "He looks as if he means to do something nasty to them."
         },
         {
           "text": "It smells of roast chicken. Your mother never roasts a chicken.",
@@ -1766,10 +1918,6 @@
           ]
         },
         {
-          "who": "dream",
-          "text": "Don't scream. Don't let her see."
-        },
-        {
           "text": "Aurie. We've been waiting for you such a long time.",
           "who": "other-mother"
         },
@@ -1783,10 +1931,6 @@
           "cast": [
             "other-father"
           ]
-        },
-        {
-          "text": "Hello, Aurie.",
-          "who": "other-father"
         },
         {
           "text": "The table is laid for three. A golden chicken. Fried potatoes. Tiny peas.",
@@ -1883,7 +2027,7 @@
           "the small click of button eyes when a head turns",
           "the rough white tablecloth under her fingers"
         ],
-        "maxBeats": 6,
+        "maxBeats": 8,
         "back": [
           {
             "text": "The other mother smooths the tablecloth flat with one long hand."
@@ -2173,7 +2317,7 @@
           "the soft rush of many small feet",
           "the quilt, too soft, like something breathing"
         ],
-        "maxBeats": 5,
+        "maxBeats": 8,
         "back": [
           {
             "text": "In the doorway now, the old man from the top flat, or something like him, in a tall black hat."
@@ -2354,7 +2498,7 @@
           "the soft click of button eyes turning to follow her",
           "the smooth cold glass of the mirror"
         ],
-        "maxBeats": 8,
+        "maxBeats": 12,
         "back": [
           {
             "who": "other-mother",
@@ -2997,7 +3141,7 @@
           "petals underfoot",
           "the flash of blue and red bulbs"
         ],
-        "maxBeats": 6,
+        "maxBeats": 8,
         "back": [
           {
             "who": "little-dog",

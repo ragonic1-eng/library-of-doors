@@ -453,3 +453,26 @@ LEFT FOR THE OWNER (minor, on signed-off lines):
 - 2.4: "At your feet" then "It lands on the path beside you"; "the same black cat, from the same wall".
 - 2.51 into 2.4: "The show goes on for ever and always" then "When the curtain comes down".
 - 2.6 on the cat-first road: "Supper, darling!" has no "From upstairs, a voice."
+
+## Round 14 (2026-11-18): "Mostly hers", two fresh readers, player view only
+
+After Part One was cut back to its fixed moments (plan-coraline.md section 12). Serious points my cuts made, all fixed by
+putting recorded lines back (no new words): the car with no outing (the department store restored in 2.1); the black
+key never taken if her afternoon ran out (2.1 call-back now hangs the keys, drags the chair and takes the key, unless
+she took it herself: `unless C_KEY_DOWN`); "They unbutton themselves" with one actress on stage (Miss Forcible's line
+restored in 2.5); "You pull them on" with nothing to pull on (the coat and wellingtons restored in 1.4); the mother's
+sigh answering no question ("Where does that one go" restored in 1.2); the meadow and the old man upstairs (restored
+in 1.1); the shape darting past while she is back in bed (1.3 call-back line skipped on that arrival).
+
+Older points on lines the owner signed off, NOT changed (for the owner):
+- Prologue: the four Neverwhere openings read as if they could stack (the player view labels each with all four endings); the lantern, the Doors wall and the ledger are not introduced; "the story you left half-read" also shows to someone who never opened Neverwhere.
+- 1.3: on two paths "In the morning it is locked" comes before the night's dream of rats.
+- 1.4: nothing says Mr Bobo keeps mice before "The mice have a message for you"; "His moustache tickles your ear" before he bends close.
+- 1.5: "April" is Miss Spink's first name, never said.
+- 1.1 call-back "Two things in the garden are still not yours" is vague.
+- 2.2: "the picture of a boy blowing bubbles" (a picture, never seen in this house's hall).
+- 2.3: no bridge from the kitchen to the bedroom; "Something under the bed is looking back" said twice (line and game); "until the window turns gold" where the window showed nothing.
+- 2.4: "At your feet. It never went round the tree." then "It lands on the path beside you."
+- 2.5: "the only thing in the house that has changed".
+- Endings: "in your own flat, the real one" while she is already in her own drawing room.
+- Display: speaker labels "Young forcible / Young spink" in lower case; "Miss Spink and Miss Forcible opens".

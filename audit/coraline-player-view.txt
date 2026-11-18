@@ -60,16 +60,13 @@
   The house is very old, and split into flats.
   Two actresses live below, long off the stage.
   An old man with a moustache lives at the top.
-  You have the middle, with your mother and father.
   The actresses have warned you about the well. Nobody knows where it is.
   For two weeks you explore.
   An old tennis court. A rockery. A meadow where nobody has cut the grass.
-  A hedgehog. A snakeskin with no snake in it.
-  A rock like a frog. A toad like a rock.
   A haughty black cat watches you from the wall.
   It looks very like the cat from the library table.
   Then it slips away.
-  [SHE STEERS, up to 5 turns. On screen: "The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?" She types anything, taps a thing in the picture (the steps, the beech tree, the cellar door, the wall), or taps one of: "*I walk the old tennis court from end to end.*" / "Excuse me. Where is this well I'm to keep away from?" / "*I turn over every stone in the rockery.*". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 10 turns. On screen: "The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?" She types anything, taps a thing in the picture (the steps, the beech tree, the cellar door, the wall), or taps one of: "*I walk the old tennis court from end to end.*" / "Excuse me. Where is this well I'm to keep away from?" / "*I turn over every stone in the rockery.*". Each turn the story writes what happens next.]
     [if Aurie goes out into the meadow or the long grass to look for the old well: this part ends, the story calls her back with the lines below, and then plays "*I find the well, so I know where to keep away from.*" as if she had chosen it]
     [if Aurie sets herself to follow, coax, feed or make friends with the black cat: this part ends, the story calls her back with the lines below, and then plays "*I try to make friends with the cat.*" as if she had chosen it]
     [if Aurie is kind to the two actresses, or listens properly to one of their stories, shown: The two actresses will remember that.]
@@ -89,21 +86,16 @@
 
 === The rainy day
   The next day it rains. Rain that means business.
-  Your father types in his study with his back to the door.
   Father: "Go and count things, Aurie. Everything blue. The windows. The doors."
-  He does not turn round.
   One hundred and fifty-three blue things. Twenty-one windows.
   [she must find "Thirteen doors open. Find the fourteenth."] -> on screen: "A small pale blue door, flaking, in the drawing-room corner. Locked."
   Your thought: "The door I came in by. From this side it is locked."
   Where does that one go, you ask your mother.
   Your mother, unpacking, sighs, and takes the oldest, blackest key from the hooks.
   Mother: "It doesn't go anywhere, Aurie. They bricked it up."
-  The key turns.
   The door opens on red bricks.
-  You lay your palm on them. They are cold.
   Your mother locks it again, and hangs the key back with the others.
-  Father: "I've made a recipe. Leek and potato stew, with tarragon and Gruyère."
-  [SHE STEERS, up to 4 turns. On screen: "By evening it is still raining. A locked door, and your father's stew. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the window, the microwave), or taps one of: "Why would anyone brick up a door?" / "*I stand under the hooks and look at the black key.*" / "*I lift the lid and look at the stew.*". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 8 turns. On screen: "The rain does not stop all day. The door is locked again, and your father is making a stew. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the window, the microwave), or taps one of: "Why would anyone brick up a door?" / "*I stand under the hooks and look at the black key.*" / "*I lift the lid and look at the stew.*". Each turn the story writes what happens next.]
     [if Aurie gets herself a pizza or chips from the freezer instead of the stew: this part ends, the story calls her back with the lines below, and then plays "*I put a pizza in the microwave.*" as if she had chosen it]
     [if Aurie sits down to eat or taste her father's stew: this part ends, the story calls her back with the lines below, and then plays "*I try the stew.*" as if she had chosen it]
     [if Aurie tries to take, touch or ask for the black key, shown: Your mother hangs the black key one hook higher.]
@@ -116,12 +108,16 @@
 
 === Chapter 2 · Tea leaves :: Something in the hall
   That night, something in the hall goes t-t-t-t.
-  Then a long creak.
   A shadow scuttles down the dark hall like a patch of night.
-  Your thought: "Not a spider. Please, not a spider."
   In the lit doorway, your shadow is a thin giant woman.
   Your thought: "In the Dreaming I met a thing that kept people's eyes. This is smaller."   <only if (from an earlier book) sandman:@5.2a>
-  The shape darts into the drawing room, to the corner with the blue door.
+  [SHE STEERS, up to 6 turns. On screen: "Everyone else is asleep. Something small and dark is loose in the flat. What do you do?" She types anything, taps a thing in the picture (the far door, the picture, the mirror, the boxes), or taps one of: "*I switch on the hall light.*" / "Mum? Dad? Are you awake?" / "*I stand very still and listen.*". Each turn the story writes what happens next.]
+    [if Aurie goes into the drawing room, switches on its light, or goes to the corner where the small blue door is: this part ends, the story calls her back with the lines below, and then plays "*I switch on the light and go to the corner.*" as if she had chosen it]
+    [if Aurie stays in the hall or a doorway and watches the dark without going after it: this part ends, the story calls her back with the lines below, and then plays "*I watch from the doorway.*" as if she had chosen it]
+    [if Aurie goes back to her room or gets back into bed: this part ends, the story calls her back with the lines below, and then plays "*I go back to bed.*" as if she had chosen it]
+    [when her turns run out, or she walks on, the story calls her back:]
+    Your thought: "Not a spider. Please, not a spider."
+    The shape darts into the drawing room, to the corner with the blue door.   <not if in the part she steers in Something in the hall, Aurie goes back to her room or gets back into bed.; not if in the part she steers in Something in the hall, Aurie goes into the drawing room, switches on its light, or goes to the corner where the small blue door is.>
   > CHOICE: "*I switch on the light and go to the corner.*"  -> next: A dream of rats
       Click.
       The blue door stands open a crack.
@@ -139,7 +135,7 @@
   You dream of rats. Small and black, with red eyes and yellow teeth.
   They are singing under the moon. The song is not for you. Not yet.
   They stop, and turn, and look at you.
-  [SHE STEERS, up to 5 turns. On screen: "It is your dream. What do you do?" She types anything, taps a thing in the picture (the moon, the rats, the window), or taps one of: "*I ask them what they are singing about.*" / "This is my dream. Stop." / "*I sit down on the grass and listen.*". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 6 turns. On screen: "It is your dream. What do you do?" She types anything, taps a thing in the picture (the moon, the rats, the window), or taps one of: "*I ask them what they are singing about.*" / "This is my dream. Stop." / "*I sit down on the grass and listen.*". Each turn the story writes what happens next.]
     [if Aurie uses her power over dreams to order the rats about, stop them, or change the dream, shown: For a moment, the rats remember who owns dreams.]
     [if Aurie, though uneasy, stays and listens to them closely, shown: You were afraid of them, and you listened anyway.]
     [when her turns run out, or she walks on, the story calls her back:]
@@ -151,16 +147,19 @@
   Blue hooded coat. Red scarf. Yellow wellingtons.
   You pull them on, and go out into it.
   Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance.
-  Spink: "Men used to send me flowers, dear. Dressing rooms full of them."
   Miss Forcible, the other actress, is close behind with the shopping.
   Forcible: "You'd have to be an explorer to go out in this."
   You say you are one.
   Out of the fog, you count yourself, the way London Below taught you.   <only if (from an earlier book) neverwhere:@6.2>
-  Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle.
-  His moustache tickles your ear.
-  Bobo: "The mice have a message for you, Audrey."
-  Bobo: "Do not go through the door. Which door, they do not say."
-  Bobo: "Audrey. No. The mice say Aurie. Mice are very particular."
+  [SHE STEERS, up to 6 turns. On screen: "The fog is thick enough to lose the house in. The two actresses are in no hurry to go in. What do you do?" She types anything, taps a thing in the picture (the steps, the beech tree, the low door, the knitting), or taps one of: "What was it like, being on the stage?" / "*I walk into the fog until the house disappears.*" / "*I climb the first few stone steps.*". Each turn the story writes what happens next.]
+    [if Aurie climbs the stone steps towards the top flat, or calls up to it: this part ends]
+    [if Aurie is kind to the two actresses, or listens properly to one of their stories, shown: Miss Spink pats your hand, as if you had done something clever.]
+    [when her turns run out, or she walks on, the story calls her back:]
+    Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle.
+    His moustache tickles your ear.
+    Bobo: "The mice have a message for you, Audrey."
+    Bobo: "Do not go through the door. Which door, they do not say."
+    Bobo: "Audrey. No. The mice say Aurie. Mice are very particular."
   [TALK with Bobo: she types anything she likes, or picks a suggestion]
     Bobo opens: "The mice are never wrong, Audrey. About doors. About names, perhaps."
   > the talk can end with: "It's Aurie. Not Audrey."  -> next: Tea leaves
@@ -178,19 +177,14 @@
   You follow the two actresses down to their flat.
   Spink: "Come in, dear, come in. Mind the dog."
   The flat below smells of furniture polish and dog.
-  A small white dog looks up from the hearthrug, and goes back to sleep.
-  Photographs of pretty women. Framed programmes from old theatres.
-  Miss Forcible knits. The knitting goes on and on.
   Tea in a pink bone-china cup, and a dry biscuit.
   Spink: "Give me your cup, dear. Let me see."
   Miss Spink peers into the leaves.
   [she must trace "The leaves are making a shape. Trace it."] -> on screen: "A door."
   Spink: "Oh dear. You are in terrible danger."
   Forcible: "Give it here, April. Oh. Yes. Terrible danger."
-  Spink: "And never wear green in your dressing room."
   From a jar on the mantelpiece, Miss Spink takes a stone with a hole in it.
   Spink: "A stone with a hole. They're good for bad things, sometimes."
-  Your thought: "Two actresses and a teacup. My hands are cold anyway."
   [TALK with Miss Spink and Miss Forcible: she types anything she likes, or picks a suggestion]
     Miss Spink and Miss Forcible opens: "SPINK: Take the stone, dear. FORCIBLE: Don't frighten her, April."
   > the talk can end with: "*I close my fist round the stone.*"  -> next: The black key
@@ -210,18 +204,19 @@
   Mother: "Nothing. Unless you can walk through bricks."
   At home your mother goes straight out again, to the shops.
   The flat is empty.
-  Your thought: "Nothing to do. Nobody to talk to. And that door in the corner."
-  Your thought: "Unless you can walk through bricks, she said."
-  Your thought: "The mice didn't know which door. I do."   <only if you chose "Which door do they mean?" (The fog)>
-  The keys hang on hooks, high by the kitchen door.
-  You drag a chair over.
-  Of the bunch, the black key is colder than the others.
-  Your thought: "Colder than the silver key from London Below ever was."   <only if (from an earlier book) neverwhere:KEY_TAKEN; not if (from an earlier book) neverwhere:KEY_RETURNED>
-  Your thought: "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
-  In the drawing room, you unlock the door in the corner.
-  The key turns. Clunk.
-  The bricks are gone.
-  A dark hallway, and a cold smell. Very old, and very slow.
+  [SHE STEERS, up to 8 turns. On screen: "Your mother has gone to the shops. The flat is empty, and the afternoon is yours. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the study, the window), or taps one of: "*I drag a chair over to the hooks.*" / "*I go down and knock on the actresses' door.*" / "*I try every door in the flat, one by one.*". Each turn the story writes what happens next.]
+    [if Aurie takes the black key down from its hook, or goes to the door in the corner with it: this part ends]
+    [if Aurie visits the actresses downstairs or Mr Bobo upstairs, shown: Downstairs, a dog barks once, and stops.]
+    [when her turns run out, or she walks on, the story calls her back:]
+    Your thought: "The mice didn't know which door. I do."   <only if you chose "Which door do they mean?" (The fog)>
+    Your thought: "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
+    The keys hang on hooks, high by the kitchen door.   <not if in the part she steers in The black key, Aurie takes the black key down from its hook, or goes to the door in the corner with it.>
+    You drag a chair over.   <not if in the part she steers in The black key, Aurie takes the black key down from its hook, or goes to the door in the corner with it.>
+    Of the bunch, the black key is colder than the others.
+    Your thought: "Colder than the silver key from London Below ever was."   <only if (from an earlier book) neverwhere:KEY_TAKEN; not if (from an earlier book) neverwhere:KEY_RETURNED>
+    In the drawing room, you unlock the door in the corner.
+    The bricks are gone.
+    A dark hallway, and a cold smell. Very old, and very slow.
   > CHOICE: "*I go through.*"  -> next: The other mother
       You go in. Something about the hallway is very familiar.
   > CHOICE: "Don't go through the door, Mr Bobo's mice said. *I go anyway.*"  -> next: The other mother
@@ -241,24 +236,21 @@
 === The other mother
   [on screen: "The other flat"]
   In the hall, the picture of a boy blowing bubbles.
-  He looks as if he means to do something nasty to them.
   It smells of roast chicken. Your mother never roasts a chicken.
   Your thought: "Better than Dad's stew. I tell myself it isn't."   <only if you chose "*I try the stew.*" (The rainy day)>
   Your thought: "Better than a pizza out of a box. Much better."   <not if you chose "*I try the stew.*" (The rainy day)>
   A woman stands at the stove with her back turned.
   Taller than your mother. Thinner. Her fingers never stop moving.
   She turns. Her eyes are big black buttons.
-  Your thought: "Don't scream. Don't let her see."
   Other mother: "Aurie. We've been waiting for you such a long time."
   Other mother: "I'm your other mother."
   In the study, a man looks up from a keyboard. Buttons, too.
-  Other father: "Hello, Aurie."
   The table is laid for three. A golden chicken. Fried potatoes. Tiny peas.
   You look round the kitchen. Almost yours.
   [she must find "Something in this kitchen is not like yours. Find it."] -> on screen: "The window. There is nothing outside it."
   Your thought: "No garden out there. No street. Nothing at all."
   Other mother: "Everyone has an other mother, darling."
-  [SHE STEERS, up to 6 turns. On screen: "The table is laid, and they are both watching you. What do you do?" She types anything, taps a thing in the picture (the chicken, the chair, the stove, the window, the study), or taps one of: "*I sit down, and do not touch the food.*" / "Where are my real mother and father?" / "*I look closely at the buttons.*". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 8 turns. On screen: "The table is laid, and they are both watching you. What do you do?" She types anything, taps a thing in the picture (the chicken, the chair, the stove, the window, the study), or taps one of: "*I sit down, and do not touch the food.*" / "Where are my real mother and father?" / "*I look closely at the buttons.*". Each turn the story writes what happens next.]
     [if Aurie tastes or nibbles something the other mother made, without sitting down to the meal, shown: One taste, and you want the rest. That is the trouble.]
     [if Aurie openly refuses, insults or defies the other mother to her face, shown: The other mother will remember that. Fondly.]
     [if Aurie sits down and eats the dinner as a meal, not just a taste: this part ends, the story calls her back with the lines below, and then plays "*I eat. It is the best chicken I have ever had.*" as if she had chosen it]
@@ -288,7 +280,7 @@
   Your thought: "It isn't watching for itself. I know whose eyes those are."
   Something under the bed is looking back.
   [she must find "Something under the bed is looking back. Find it."] -> on screen: "Fifty small red eyes."
-  [SHE STEERS, up to 5 turns. On screen: "The room is yours. Everything in it wants to be played with. What do you do?" She types anything, taps a thing in the picture (the toybox, the wardrobe, under the bed, the angels, the skulls, the window), or taps one of: "*I open the toybox.*" / "I don't want any of this. Where is my real room?" / "*I kneel and look under the bed.*". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 8 turns. On screen: "The room is yours. Everything in it wants to be played with. What do you do?" She types anything, taps a thing in the picture (the toybox, the wardrobe, under the bed, the angels, the skulls, the window), or taps one of: "*I open the toybox.*" / "I don't want any of this. Where is my real room?" / "*I kneel and look under the bed.*". Each turn the story writes what happens next.]
     [if Aurie tries on the clothes, or lets one of the toys delight her for a moment, shown: It is a wonderful room. You could stay a while.]
     [if Aurie, though plainly afraid, makes herself look closely at the rats or at whatever frightens her here, shown: You were afraid, and you looked anyway.]
     [if Aurie leaves the bedroom to see the rest of the flat: this part ends, the story calls her back with the lines below, and then plays "No, thank you. I'm going exploring." as if she had chosen it]
@@ -312,7 +304,7 @@
   Your other parents watch from the kitchen doorway, smiling.
   Through the glass of the front door: a garden, and below it a door ringed with flashing bulbs.
   Your thought: "A garden. From the kitchen window there was nothing out there at all."
-  [SHE STEERS, up to 8 turns. On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 12 turns. On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next.]
     [if Aurie opens or searches something she was not invited to, looking for the truth about this place, shown: Behind you, very softly, a door closes.]
     [if Aurie lets herself be charmed by the flat or the other parents' kindness, shown: It would be so easy to stay.]
     [if Aurie goes out of the front door into the garden: this part ends]
@@ -394,7 +386,7 @@
   Young forcible: "Is this a dagger I see before me?"
   Yes, bark the dogs.
   Young spink: "And now, ladies and dogs, a volunteer!"
-  [SHE STEERS, up to 6 turns. On screen: "The show is on, and every dog is watching. What do you do?" She types anything, taps a thing in the picture (the stage, the faces they wore, the little white dog, the torch), or taps one of: "*I whisper to the little dog beside me.*" / "*I clap, louder than any of the dogs.*" / "Whose faces are those, hanging up there?". Each turn the story writes what happens next.]
+  [SHE STEERS, up to 8 turns. On screen: "The show is on, and every dog is watching. What do you do?" She types anything, taps a thing in the picture (the stage, the faces they wore, the little white dog, the torch), or taps one of: "*I whisper to the little dog beside me.*" / "*I clap, louder than any of the dogs.*" / "Whose faces are those, hanging up there?". Each turn the story writes what happens next.]
     [if Aurie joins in, enjoys the show, or plays along with the performers, shown: It is the best show you have ever seen. That is what worries you.]
     [if Aurie, though frightened, questions the performers about the empty faces hanging behind them, or stares them down from her seat, shown: Your knees knocked. You asked anyway.]
     [if Aurie goes up onto the stage, or offers herself as the volunteer: this part ends, the story calls her back with the lines below, and then plays "*I go up on stage.*" as if she had chosen it]

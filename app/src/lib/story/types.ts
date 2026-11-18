@@ -157,7 +157,7 @@ export interface Imagine {
   offers: string[]; // her first three ways in; after that each beat brings three new ones
   things?: ImagineThing[]; // things in the picture she can tap
   senses: string[]; // what can be smelt, touched or heard here: every beat uses one
-  maxBeats: number; // 2 to 8 beats at most, then the story calls her back (she may arrive sooner: see Consequence.takes)
+  maxBeats: number; // 2 to 12 beats at most, then the story calls her back (she may arrive sooner: see Consequence.takes)
   goal?: string; // where the story is leading her: the fixed moment this stretch ends at (needed past 3 beats)
   back: Beat[]; // how the story calls her back, in its own voice
   moves?: Record<string, Consequence>; // what her acts here can change in the story (each at most once)

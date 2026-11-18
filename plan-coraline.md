@@ -403,3 +403,36 @@ and each person's approved sheet; the young doubles' sheet was missing there and
 **Checks.** scripts/check-memory.mjs plays a short road with the real writer: the actresses remember the garden at tea;
 the cat, who was not at the table, does not know what was said there; the other mother does, at the china plate;
 nobody in the theatre repeats either. check-story: a scene where she speaks or acts needs `where`. tests/memory.test.mjs.
+
+## 12. Mostly hers (owner, 2026-11-18)
+
+Owner, after Part One opened: "Caroline is a open world until now still not fixed???" It had 358 written lines and at
+most 39 beats she steered (one in ten), so it played as a scripted book with windows. Offered three ways (mostly hers,
+keep the story and add freedom, free roaming), the owner chose "Mostly hers".
+
+**The rule.** A scene keeps its fixed moment: the pictures and clips that carry a turn of the story, its game, its
+talk, and the lines that bridge from the earlier books. The rest is hers. Lines are only cut or moved, never written:
+a moved line keeps its recording (audio is filed under its words), so nothing new needed a voice.
+
+| Scene | Written lines kept | Stretch | Leads to | Her play can arrive at |
+|---|---|---|---|---|
+| 1.1 Exploring | 7 of 12 | 10 (was 5) | the well, or the cat | the well; the cat |
+| 1.2 The rainy day | 8 of 14 | 8 (was 4) | supper | the pizza; the stew |
+| 1.3 Something in the hall | 4 of 7, 2 moved to the call-back | 6 (new, the dark flat) | the drawing room | the corner; watching; bed |
+| 1.31 A dream of rats | 3 | 6 (was 5) | the rats' song | (ends with the dream) |
+| 1.4 The fog | 7 of 14, Mr Bobo's 5 moved to the call-back | 6 (new, the fog garden) | Mr Bobo's message, then his talk | climbing the steps |
+| 1.5 Tea leaves | 10 of 15 | (the talk is hers) | | |
+| 2.1 The black key | 4 of 18, 6 moved to the call-back | 8 (new, the empty flat and the whole house) | the black key and the door | taking the key |
+| 2.2 The other mother | 15 of 18 | 8 (was 6) | the dinner | eating; refusing |
+| 2.3 The other bedroom | 6 | 8 (was 5) | staying or exploring | both |
+| 2.32 Exploring the other flat | 6 | 12 (was 8) | leaving it | garden; lit door; blue door |
+| 2.5 The theatre | 15 of 17 | 8 (was 6) | the volunteer | going up; keeping her seat |
+
+80 beats at most she steers (39 before), ten stretches, five of them in the real house (kept ordinary: nothing magic,
+nobody with button eyes). A beat is 90 to 130 words, so by reading time most of a play-through is hers; the six talks
+are hers besides. A stretch may now run 2 to 12 beats; a stretch before choices needs an arrival (`takes` or `ends`)
+unless a talk follows it. Endings and the dead end are unchanged and on video. Cost: about 1.8 yuan of writing for a
+whole play at most.
+
+**Checks.** check-story (12-beat limit, arrival rule), tests/led.test.mjs (ten stretches, 80 beats, five real), the
+sense read by fresh readers of the changed chapters, and a new full reply check on the real writers.

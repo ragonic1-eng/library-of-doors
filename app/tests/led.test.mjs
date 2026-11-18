@@ -25,11 +25,12 @@ function walk(from, p) {
 }
 const after = (sceneId, tag, p = newProfile()) => applyConsequence(p, 'coraline', S[sceneId].imagine.cast[0], tag, S[sceneId].imagine.moves[tag]);
 
-test('most of Part One is hers to steer: seven stretches, each long one says where it leads', () => {
-  assert.equal(stretches.length, 7);
-  assert.ok(stretches.reduce((n, s) => n + s.imagine.maxBeats, 0) >= 35, 'at least 35 beats of her own');
+// Mostly hers (owner, 2026-11-18): ten stretches, 80 beats, and the scenes cut back to their fixed moments.
+test('most of Part One is hers to steer: ten stretches, each long one says where it leads', () => {
+  assert.equal(stretches.length, 10);
+  assert.ok(stretches.reduce((n, s) => n + s.imagine.maxBeats, 0) >= 80, 'at least 80 beats of her own');
   for (const s of stretches) if (s.imagine.maxBeats > 3) assert.ok(s.imagine.goal, `${s.id} says where the story is leading her`);
-  assert.deepEqual(stretches.filter((s) => s.imagine.where === 'real').map((s) => s.id), ['1.1', '1.2'], 'the real house is hers to steer too');
+  assert.deepEqual(stretches.filter((s) => s.imagine.where === 'real').map((s) => s.id), ['1.1', '1.2', '1.3', '1.4', '2.1'], 'the real house is hers to steer too');
 });
 
 test('her own play can arrive at a scene\'s fixed moments: every "takes" names a choice of its scene', () => {

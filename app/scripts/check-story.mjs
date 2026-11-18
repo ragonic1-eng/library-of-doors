@@ -332,14 +332,16 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     if (!((im.senses ?? []).length >= 3)) err(`${at}: an imagined stretch needs three or more senses of the room`);
     // Led open play (owner, 2026-11-14): a stretch may run up to 8 beats, but then it must say where the story is
     // leading her, and her own play must be able to arrive at the scene's fixed moments (Consequence.takes / ends).
-    if (!(im.maxBeats >= 2 && im.maxBeats <= 8)) err(`${at}: an imagined stretch runs 2 to 8 beats`);
+    // Up to 12 since Coraline became mostly hers (owner, 2026-11-18: "Mostly hers").
+    if (!(im.maxBeats >= 2 && im.maxBeats <= 12)) err(`${at}: an imagined stretch runs 2 to 12 beats`);
     if (im.maxBeats > 3 && !(im.goal ?? "").trim()) err(`${at}: a stretch of more than 3 beats must say where the story is leading her ("goal")`);
     for (const [tag, m] of Object.entries(im.moves ?? {})) {
       if (m.takes && !(sc.choices ?? []).some((c) => c.id === m.takes)) err(`${at}: move ${tag} takes "${m.takes}", which is not a choice of this scene`);
       if (m.takes && (sc.choices ?? []).find((c) => c.id === m.takes)?.requires) err(`${at}: move ${tag} takes "${m.takes}", a choice with a requirement: her play could reach a moment the story has not earned`);
       if (m.takes && m.ends) err(`${at}: move ${tag} both takes a choice and ends: say one`);
     }
-    if ((sc.choices ?? []).length && im.maxBeats > 3 && !Object.values(im.moves ?? {}).some((m) => m.takes)) err(`${at}: a long stretch before choices must let her own play arrive at one of them (a move with "takes")`);
+    // A talk after the stretch is her own way to the choices; otherwise her play must be able to arrive (takes or ends).
+    if ((sc.choices ?? []).length && !sc.conversation && im.maxBeats > 3 && !Object.values(im.moves ?? {}).some((m) => m.takes || m.ends)) err(`${at}: a long stretch before choices must let her own play arrive at one of them (a move with "takes" or "ends")`);
     if (!(im.back ?? []).some((b) => b.text)) err(`${at}: an imagined stretch must name the beat that calls her back`);
     for (const b of im.back ?? []) if (b.who && !cards[b.who]?.ttsVoice) err(`${at}: the call back is said by "${b.who}", which has no character card with a voice`);
     if (!sc.conversation && !(sc.choices ?? []).length && !sc.next) err(`${at}: nothing follows the imagined stretch`);
