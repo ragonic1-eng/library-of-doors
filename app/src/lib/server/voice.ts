@@ -1,8 +1,9 @@
 // Server-only: a character voice with script/transcript validation.
 import { faithful } from "@/lib/server/faithful";
-import { flaw, measure, measurePcm } from "@/lib/server/mp3";
+import { decode, flaw, measure, measurePcm, onlyPadded } from "@/lib/server/mp3";
 import { getCharacter } from "@/lib/story/load";
 import { gatewayEvents, gatewayJson, gatewayNative, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import SHEET from "@/content/voices.json";
 
 /** How each mood should colour the delivery. */
 const DELIVERY: Record<string, string> = {
@@ -24,6 +25,19 @@ const GEMINI_VOICE: Record<string, string> = {
   marin: "Sulafat", coral: "Leda", nova: "Zephyr", sage: "Achernar", shimmer: "Vindemiatrix", alloy: "Kore",
   ash: "Charon", onyx: "Enceladus", cedar: "Charon", ballad: "Enceladus", echo: "Charon", fable: "Charon", verse: "Enceladus",
 };
+
+/** Which provider voiced a take: the phone keeps only the character's own voice (never the backup's) for later. */
+export const voiceSource = new WeakMap<Buffer, "main" | "backup">();
+
+/** A padded take with its dead air cut: the voice up to a moment after its last word, as a WAV. */
+async function trimmed(buf: Buffer, keep: number): Promise<Buffer | null> {
+  const d = await decode(buf).catch(() => null);
+  if (!d) return null;
+  const n = Math.min(d.pcm.length, Math.round((keep + 0.35) * d.sampleRate));
+  const out = Buffer.alloc(n * 2);
+  for (let i = 0; i < n; i++) out.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(d.pcm[i] * 32767))), i * 2);
+  return wav(out, d.sampleRate);
+}
 
 /** 16-bit mono PCM -> a WAV file the phone can play. */
 function wav(pcm: Buffer, rate: number): Buffer {
@@ -73,6 +87,83 @@ async function geminiTake(script: string, voice: string, direction: string, time
  * checked against the script; the audio itself is measured for dead air. Up to five takes (one, then two at once,
  * then two more after a short pause); null when none is usable (the player then shows the line without a voice).
  */
+type Sheet = Record<string, Record<string, { voice: string; direction: string }>>;
+/** The character's own voice from the voice sheet (src/content/voices.json, scripts/voice-sheet.mjs): the same in a
+ *  recorded line and in a live reply (owner, 2026-11-18: "said by different person voice"). */
+function sheetVoice(bookId: string, character: string, speaker?: string) {
+  const b = (SHEET as Sheet)[bookId] ?? {};
+  return (speaker && b[`${character}:${speaker}`]) || b[character] || Object.entries(b).find(([k]) => k.startsWith(`${character}:`))?.[1];
+}
+
+/** A line cut where its sentences end, short ones kept with their neighbour, four pieces at most: each piece is voiced
+ *  at the same moment, so the first words are ready in the time of the first sentence, not of the whole line. */
+export function pieces(script: string): string[] {
+  const s = script.match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g)?.map((x) => x.trim()).filter(Boolean) ?? [script];
+  const out: string[] = [];
+  for (const x of s) {
+    if (out.length && (x.split(/\s+/).length < 5 || out.at(-1)!.split(/\s+/).length < 5)) out[out.length - 1] += ` ${x}`;
+    else out.push(x);
+  }
+  while (out.length > 4) { const i = out.length - 2; out.splice(i, 2, `${out[i]} ${out[i + 1]}`); }
+  return out;
+}
+
+/** One piece in the sheet voice, as 24 kHz 16-bit PCM, measured; null when it cannot be used. */
+async function sheetPiece(script: string, voice: string, direction: string, timeoutMs: number): Promise<Buffer | null> {
+  type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
+  try {
+    const data = await gatewayNative<G>(`/models/${models.ttsMain}:generateContent`, {
+      // The layout Google's guide gives its speech model: notes, then the words under TRANSCRIPT. A short line asked for
+      // in one sentence with its direction came back with the direction read aloud (2026-11-18).
+      contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
+    }, timeoutMs);
+    const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
+    if (!part?.data) return null;
+    const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
+    let pcm = Buffer.from(part.data, "base64");
+    if (rate !== 24000) return null; // the phone's stream plays 24 kHz only
+    const f = new Float32Array(Math.floor(pcm.length / 2));
+    for (let i = 0; i < f.length; i++) f[i] = pcm.readInt16LE(i * 2) / 32768;
+    const take = measurePcm(f, f.length, rate);
+    const words = script.split(/\s+/).length;
+    const problem = take ? flaw(take, words) : "no audio";
+    if (problem && take && onlyPadded(take, words)) pcm = pcm.subarray(0, Math.min(pcm.length, Math.round((take.seconds - take.tail + 0.3) * rate) * 2));
+    else if (problem) { console.error(`tts: sheet take rejected, ${problem}: "${script.slice(0, 40)}"`); return null; }
+    reportModel(models.ttsMain, true);
+    return pcm;
+  } catch (e) {
+    reportModel(models.ttsMain, false, e);
+    console.error(`tts: sheet take failed on ${models.ttsMain}:`, (e as Error).message.slice(0, 120));
+    return null;
+  }
+}
+
+/** A line in the character's sheet voice: its pieces voiced together, handed on in order as each is ready (so the
+ *  phone can start on the first), then joined with a breath between. Null if any piece fails twice. */
+async function sheetLine(bookId: string, character: string, text: string, speaker: string | undefined, mood: string | undefined, onPiece?: (pcm: Buffer) => void): Promise<Buffer | null> {
+  const s = sheetVoice(bookId, character, speaker);
+  if (!s || !models.ttsMain) return null;
+  const { script } = casting(bookId, character, text, speaker, mood);
+  if (!/[a-z0-9]/i.test(script)) return null;
+  const direction = `${s.direction}${mood && DELIVERY[mood] && mood !== "neutral" ? ` In this moment: ${DELIVERY[mood]}.` : ""}`;
+  const began = Date.now();
+  // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 25 s, and one more try
+  // while the line's 45 s allow it (a piece that gives up after earlier ones were heard leaves the line cut short).
+  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, 25_000)) ?? (Date.now() - began < 25_000 ? await sheetPiece(p, s.voice, direction, 20_000) : null);
+  const made = pieces(script).map(one);
+  const gap = Buffer.alloc(Math.round(0.18 * 24000) * 2);
+  const out: Buffer[] = [];
+  for (const [i, m] of made.entries()) {
+    const pcm = await m;
+    if (!pcm) return null;
+    if (i) { out.push(gap); onPiece?.(gap); }
+    out.push(pcm);
+    onPiece?.(pcm);
+  }
+  return Buffer.concat(out);
+}
+
 /** Who reads a line, how, and the exact words: the voice, the acting direction for this moment, the script. */
 function casting(bookId: string, character: string, text: string, speaker?: string, mood?: string) {
   const card = getCharacter(bookId, character);
@@ -139,6 +230,8 @@ async function stepTake(script: string, voice: string, direction: string, timeou
 export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
   const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null; // "…" or a pause: nothing to say aloud
+  const own = await sheetLine(bookId, character, text, speaker, mood);
+  if (own) { const w = wav(own, 24000); voiceSource.set(w, "main"); return w; }
   type Reply = { choices: { finish_reason?: string; message: { audio?: { data?: string; transcript?: string } } }[] };
   // The main voice model first; if its gateway channel is down, the backup (same voices) at once, and the
   // dead one is benched for a few minutes so later lines do not wait on it.
@@ -184,7 +277,12 @@ export async function synthLine(bookId: string, character: string, text: string,
       // The transcript can claim every word while the audio went quiet partway through, or ran on for a minute.
       const buf = Buffer.from(audio.data, "base64");
       const take = await measure(buf).catch(() => null);
-      const problem = take ? flaw(take, script.split(/\s+/).length) : "could not be decoded";
+      const words = script.split(/\s+/).length;
+      const problem = take ? flaw(take, words) : "could not be decoded";
+      if (problem && take && onlyPadded(take, words)) {
+        const cut = await trimmed(buf, take.seconds - take.tail);
+        if (cut) return cut;
+      }
       if (problem) {
         console.error(`tts: take ${n} rejected, ${problem}: "${script.slice(0, 40)}"`);
         return null;
@@ -206,15 +304,15 @@ export async function synthLine(bookId: string, character: string, text: string,
       let left = takes.length;
       for (const t of takes) void t.then((b) => (b ? resolve(b) : --left === 0 && resolve(null)));
     });
-    if (good) return good;
+    if (good) { voiceSource.set(good, "backup"); return good; } // another provider than the sheet voice
   }
   // Every gpt-audio take failed or was refused: the other provider's voice, and then the third provider's (two takes
   // at most), so the line is silent only when all three are gone.
   const backup = left() > 4_000 ? await geminiTake(script, voice, direction, Math.min(20_000, left() - 4_000)) : null;
-  if (backup) return backup;
+  if (backup) { voiceSource.set(backup, "backup"); return backup; }
   for (let n = 0; n < 2 && left() > 3_000; n++) {
     const last = await stepTake(script, voice, direction, Math.min(12_000, left()));
-    if (last) return last;
+    if (last) { voiceSource.set(last, "backup"); return last; }
   }
   return null;
 }
@@ -230,6 +328,12 @@ export const STREAM_RATE = 24_000; // the voice model's streamed audio: 16-bit m
  * sent, so the caller can still make a checked take the usual way).
  */
 export async function streamLine(bookId: string, character: string, text: string, speaker: string | undefined, mood: string | undefined, onPcm: (pcm: Buffer) => void, signal: AbortSignal): Promise<{ pcm: Buffer; faithful: boolean } | null> {
+  // The sheet voice cannot stream, but its pieces are handed on as each is ready: the first sentence plays while the
+  // rest are still being made. When it fails, nothing has been sent, and the caller makes a checked take instead.
+  if (sheetVoice(bookId, character, speaker)) {
+    const own = await sheetLine(bookId, character, text, speaker, mood, (pcm) => { if (!signal.aborted) onPcm(pcm); });
+    return own ? { pcm: own, faithful: true } : null;
+  }
   const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null;
   type Chunk = { choices?: { delta?: { audio?: { data?: string; transcript?: string } } }[] };

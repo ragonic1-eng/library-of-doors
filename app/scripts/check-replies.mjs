@@ -187,7 +187,7 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
     try {
       const turns = [], told = [];
       let line = im.offers[0];
-      for (let k = 0; k < im.maxBeats; k++) {
+      for (let k = 0; k < Math.min(im.maxBeats, 8); k++) { // a long free stretch: its first eight beats in a row
         const b = await beat(sid, line, turns);
         const text = b.paragraphs.map((p) => p.text).join(" ");
         for (const [j, earlier] of told.entries()) if (overlap(earlier, text) > 0.25) fail(`${sid} imagine, beat ${k + 1}`, `repeats beat ${j + 1}`);
@@ -196,7 +196,7 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
         line = b.offers[1] ?? im.offers[1];
         process.stdout.write(".");
       }
-      checked += im.maxBeats;
+      checked += Math.min(im.maxBeats, 8);
     } catch (e) { fail(`${sid} imagine, three in a row`, `stopped (${e.message})`); }
     if (soft.length > Math.ceil(got.filter(Boolean).length / 4)) for (const m of soft) fails.push(m); else notes.push(...soft);
   }

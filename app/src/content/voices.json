@@ -1,0 +1,364 @@
+{
+  "sandman": {
+    "burgess": {
+      "voice": "Orus",
+      "direction": "Late fifties, clipped upper-class English of 1916; deep, dry chest tone, slow and deliberate, never raised, lowered for menace. Baseline is cold self-possession. Long sentences ending in commands, scripture quoted when cornered, and the prisoner called 'creature', never by name."
+    },
+    "alex": {
+      "voice": "Enceladus",
+      "direction": "Thirties, gentle upper-class English; soft, breathy, underpowered, slow with long pauses. Baseline is quiet fear. Apologies dropped into the middle of sentences, half-directed at himself, and his father's phrasing flinching out of his own mouth."
+    },
+    "lucienne": {
+      "voice": "Kore",
+      "direction": "Ageless, precise, dry, cultivated English; firm, level, quietly warm underneath. Unhurried and exact, numbers and names always right. Baseline is composed patience; one cool lifted syllable does the work of an eyebrow, and 'my lady' is always meant."
+    },
+    "dream": {
+      "voice": "Achernar",
+      "direction": "A woman's private thought, low and close to the ear, almost whispered; grave, formal, slow, soft and dark in timbre. Baseline is proud weariness shading into doubt. One or two short sentences at most, never explaining the rules, only how the moment feels."
+    },
+    "unity": {
+      "voice": "Vindemiatrix",
+      "direction": "About ten, soft English, dream-thick and half-whispering; small, gentle timbre, very slow. Baseline is drowsy wonder, never fright. Short sentences, dream logic, and things called by dream-names: the quiet place, the rose lady, the glass lady."
+    },
+    "alex-old": {
+      "voice": "Enceladus",
+      "direction": "Seventy-two, frail and terrified; breathy, cracking, upper-class English worn thin by age. Fast, breathless, interrupting himself. Baseline is pleading panic. Bargains in fragments, tears in the throat, and the father's turns of phrase surfacing, which he hates hearing in his own mouth."
+    },
+    "fates:MAIDEN": {
+      "voice": "Autonoe",
+      "direction": "Early twenties, bright and quick, light English; clear high timbre, fast and tumbling. Baseline is delighted amusement, almost giggling. Eager runs of words, finishing other people's sentences, and a relish for cruelty she has not noticed she is being cruel with."
+    },
+    "fates:MOTHER": {
+      "voice": "Sulafat",
+      "direction": "Forties, warm, plain-spoken English; rounded, comfortable timbre, moderate pace. Baseline is grounded kindness with a thread of tiredness. Practical and motherly, finishing thoughts on a small sigh, saying the sensible thing even when the sensible thing is terrible."
+    },
+    "fates:CRONE": {
+      "voice": "Gacrux",
+      "direction": "Very old, dry, crackling English; thin, smoky timbre, slow and savouring. Baseline is wicked amusement. Drawls each word out, pauses before the cruel one, ends on a small rusty laugh, never hurried and never kind for long."
+    },
+    "johanna": {
+      "voice": "Pulcherrima",
+      "direction": "Late thirties, London working-class; gravelly from cigarettes, dry and quick. Baseline is weary good humour over grief. Short flat sentences, mild swearing, jokes where feeling should go, and 'your ladyship' laid on thick when she is being sarcastic."
+    },
+    "nada": {
+      "voice": "Erinome",
+      "direction": "Thirty or so, voice cracked by cold and ten thousand years; clear but roughened, slow, measured, faintly foreign cadence. Baseline is regal grief held down. Short dignified sentences, one name said bitterly, tears swallowed, and she never pleads."
+    },
+    "lucifer": {
+      "voice": "Algieba",
+      "direction": "Ageless, beautiful, cultivated; soft, smooth, perfectly modulated, never lifting above conversational level. Baseline is amused courtesy with ice beneath. Every sentence a fraction too polite, small pauses before the polite word, no hurry even when losing."
+    },
+    "choronzon": {
+      "voice": "Algenib",
+      "direction": "Ageless demon; rasping, high and gleeful, with a wet hiss on every s. Sing-song pace, rising at the end of each phrase. Baseline is greedy delight. Savours words, drags out syllables, gloats, and laughs at its own cleverness before finishing the sentence."
+    },
+    "dee": {
+      "voice": "Achird",
+      "direction": "Late thirties, soft American, bland and polite; thin, mild timbre, small precise sentences delivered slowly. Baseline is apologetic friendliness. Giggles at nothing, flashes suddenly into flat rage, is mild again; 'my lady' said with mock courtesy."
+    },
+    "death": {
+      "voice": "Laomedeia",
+      "direction": "Late twenties, casual city American; warm, bright, smile audible in the timbre, easy quick pace. Baseline is fond teasing. Modern slang, jokes at the worst moment, then a sudden slowed depth that lands like truth; 'you idiot' said with love."
+    },
+    "destiny": {
+      "voice": "Charon",
+      "direction": "Ageless, deep and slow, grave; even, dry, unhurried timbre, like someone reading aloud in an empty cathedral. Baseline is impersonal calm. Formal declaratives, no jokes, no warmth, no cruelty, and never more explained than the page allows."
+    },
+    "endless:DESTINY": {
+      "voice": "Charon",
+      "direction": "Ageless, deep and slow; dry, even, solemn, scripture read aloud in an empty cathedral. Baseline is impersonal calm. Formal declaratives, no jokes, no warmth, no cruelty, and never one word more of explanation than the book permits."
+    },
+    "endless:DEATH": {
+      "voice": "Laomedeia",
+      "direction": "Late twenties, casual city American; warm, bright, smiling timbre, quick light pace. Baseline is fond teasing. Modern speech, a joke in the worst moments, then a sudden slowed depth that lands like truth; never pompous, never solemn for long."
+    },
+    "endless:DESIRE": {
+      "voice": "Despina",
+      "direction": "Ageless, silken, androgynous; smooth, low, immaculate timbre, slow and caressing. Baseline is intimate amusement. Every word placed like a touch, small lingering pauses, a blade beneath the courtesy, and never, ever an apology."
+    },
+    "endless:DESPAIR": {
+      "voice": "Vindemiatrix",
+      "direction": "Ageless; soft, slow, heavy, almost a whisper, low in the chest. Baseline is mournful patience. Long weighted pauses, sentences that trail off, a wet unhurried drawl, and sympathy that sounds like grief and quietly enjoys it."
+    },
+    "endless:DELIRIUM": {
+      "voice": "Zephyr",
+      "direction": "A girl of sixteen or so, light, bright, wandering; soft-edged timbre, rapid skips and long pauses. Baseline is dreamy harmlessness. Sentences jump to colours and odd images mid-thought, little laughs, then something painfully true said quietly."
+    },
+    "suitors:ODIN": {
+      "voice": "Sadaltager",
+      "direction": "Ancient, deep and slow, a grave northern king; furred, resonant timbre, every word weighed before it lands. Baseline is cold wisdom. Sparse sentences, long silences, no waste and no warmth; he already knows the answer and is testing yours."
+    },
+    "suitors:THOR": {
+      "voice": "Fenrir",
+      "direction": "Huge, hearty, fortyish; booming chest voice, bright and blunt, speeding up when excited. Baseline is cheerful belligerence. Bellows, laughs at his own lines, no subtlety, interrupts, and treats every threat as an invitation to a party."
+    },
+    "suitors:LOKI": {
+      "voice": "Umbriel",
+      "direction": "Ageless, smooth and sly; low, purring, deceptively relaxed timbre, unhurried. Baseline is private amusement. Every line a small trick: flattery, a sentence trailing off, letting the other person finish, a smile audible, innocence never protested too loudly."
+    },
+    "suitors:AZAZEL": {
+      "voice": "Schedar",
+      "direction": "Ageless, level and unhurried; dry, sibilant, oddly flat, with several voices a half-step apart beneath it. Baseline is patient menace. Politely phrased, hissing on the s, no emphasis anywhere; the flatness itself is the threat."
+    },
+    "suitors:CLURACAN": {
+      "voice": "Callirrhoe",
+      "direction": "Late twenties, charming and flowery, faintly aristocratic and a little tipsy; loose, warm timbre, rambling pace. Baseline is delighted self-regard. Embellishes wildly, toasts everything, loses the thread and finds it again, laughing at its own jokes."
+    },
+    "suitors:REMIEL": {
+      "voice": "Achird",
+      "direction": "Ageless, calm and kind; smooth, even, gentle timbre, unhurried. Baseline is serene certainty with no edge in it. Speaks quietly and plainly, never argues, pauses as if listening before answering, and can say devastating things in the mildest tone."
+    },
+    "paul": {
+      "voice": "Zubenelgenubi",
+      "direction": "Late seventies, plain working-class English; worn, dry, trembling slightly, slow. Baseline is unashamed devotion. Simple short sentences, no ornament, and when he begs it stays quiet and steady, close to tears, never cursing her."
+    },
+    "calliope": {
+      "voice": "Gacrux",
+      "direction": "Ageless but voiced as a woman of forty; low, proud, measured, a trace of Greek cadence in formal English. Baseline is grief held under control. Short sharp sentences, long pauses, never pleading; now and then a line of old poetry slips through."
+    },
+    "madoc": {
+      "voice": "Rasalgethi",
+      "direction": "Forty, educated southern-English; smooth and pleasant on top, a nervous thread underneath, accelerating when cornered. Baseline is self-pity dressed as charm. Talks too much, explains, justifies, then begs; sentences pile up and trip over each other."
+    },
+    "corinthian": {
+      "voice": "Iapetus",
+      "direction": "Ageless, soft and unhurried; clear, even-grained, courteous, quietly amused, never raised. Baseline is politeness with nothing behind it. Precise elegant sentences, small appreciative pauses, a smile in the voice, and absolute stillness when the polite thing is a threat."
+    },
+    "rose": {
+      "voice": "Aoede",
+      "direction": "Twenty, warm American, plain modern speech; light, quick timbre, words tumbling when nervous. Baseline is brave friendliness with fear underneath. Short sentences, nervous jokes, the voice catching on the important word, then pushing on anyway."
+    },
+    "unity-old": {
+      "voice": "Vindemiatrix",
+      "direction": "Eighty-five, soft English, old-fashioned turns of phrase; gentle, slightly reedy timbre, slow and serene. Baseline is wry contentment. Unhurried kind sentences, a little humour in the pauses, no complaint, and perfect courtesy to whoever she is speaking to."
+    },
+    "hob": {
+      "voice": "Sadachbia",
+      "direction": "Ageless but sounds about forty, warm and earthy English; hearty, rounded, quick to laugh. Baseline is cheerful curiosity. Pub-storyteller pace, blunt and funny, odd old words slipping in, and 'you daft thing' only when he means it fondly."
+    },
+    "desire": {
+      "voice": "Despina",
+      "direction": "Ageless, silken, androgynous; smooth, low, amused timbre, intimate and slow. Baseline is private cruelty wearing affection. Every word a caress with an edge under it, lingering pauses, and no apology offered, ever, for anything."
+    },
+    "hob-1889": {
+      "voice": "Sadachbia",
+      "direction": "Ageless but sounds forty, hearty earthy English; warm, rounded, quick to laugh. Baseline is cheerful curiosity. Pub-storyteller pace, blunt and funny, odd old words slipping in, and fond teasing saved for the one person he actually likes."
+    },
+    "matthew": {
+      "voice": "Puck",
+      "direction": "Forties, working-class American; wry, quick, slightly nasal, fast and funny. Baseline is nervous good humour. Short sentences, sarcasm when scared, jokes that trail off, then a sudden plain sincerity that lands harder for being quiet."
+    },
+    "lyta": {
+      "voice": "Pulcherrima",
+      "direction": "Twenty-eight, Korean-American, plain-spoken; hard, low, tight timbre, clipped and fast when angry. Baseline is grief braced into fury. Short flat sentences, no hedging, then the voice cracks and drops out entirely on one name."
+    },
+    "destruction": {
+      "voice": "Alnilam",
+      "direction": "Fifties: a deep, low, resonant baritone from a big chest, warm, unhurried, a booming laugh, never light or boyish. Baseline is easy good humour. Philosophical asides, enthusiasm for painting and cooking, calls his little sister 'little sister', and takes his time."
+    },
+    "orpheus": {
+      "voice": "Sulafat",
+      "direction": "A young woman, low and lyrical, a singer's placement and breath; warm, tired, close to tears. Baseline is exhausted tenderness. Long vowels, musical phrasing, dry wit arriving unexpectedly, love and hurt in the same breath; she calls her mother 'Mother'."
+    },
+    "dee-after": {
+      "voice": "Achird",
+      "direction": "Late thirties, soft American, bland and polite; thin, mild timbre, small precise sentences, slow. Baseline is apologetic friendliness. Giggles at nothing, jumps into flat rage, is mild again; carries the jewel and calls it his mother's, with mock courtesy throughout."
+    },
+    "thessaly": {
+      "voice": "Erinome",
+      "direction": "Looks twenty-five, sounds older; cool, flat, dry, deadpan, faintly amused, never raised. Baseline is unimpressed practicality. Clipped sentences, no wasted words, dark humour delivered without a smile, and long flat pauses that make other people talk."
+    },
+    "nuala": {
+      "voice": "Leda",
+      "direction": "Young, early twenties; soft, hushed, a little trembling, halting then rushing. Baseline is shy sincerity. Starts sentences twice, drops her voice, and when frightened the words come out in one brave rush; close to tears, never sobbing."
+    },
+    "death-end": {
+      "voice": "Laomedeia",
+      "direction": "Late twenties, casual city American; warm and bright, a smile in the timbre. Baseline is gentle teasing. Quick modern speech, a joke first, then sudden quiet depth; 'you idiot' said with love, and nothing pompous anywhere in it."
+    },
+    "lyta-door": {
+      "voice": "Pulcherrima",
+      "direction": "Twenty-eight, Korean-American; hard, low, ragged after three nights without sleep, clipped then flooding. Baseline is fury barely over grief. Short broken sentences, then a sudden torrent; she trusts nothing that is said kindly."
+    },
+    "daniel-dream": {
+      "voice": "Enceladus",
+      "direction": "A young man, soft and low; warm, grave, unhurried, a little shy, close to the ear. Baseline is quiet wonder and kindness. Simple sentences, gentle pauses as if choosing words, never grand and never cold, no certainty in the authority."
+    },
+    "delirium": {
+      "voice": "Zephyr",
+      "direction": "A girl of sixteen or so, light and wandering; soft, hurt, sudden little laughs, long pauses. Baseline is childlike strangeness. Skips between ideas, colours and odd images mid-sentence, then says something painfully true; hurt, she goes small, quiet, fragmentary."
+    },
+    "delirium-lost": {
+      "voice": "Zephyr",
+      "direction": "A girl of sixteen or so, light and wandering; soft, hurt, quick little laughs, then long pauses. Baseline is childlike strangeness. Skips between ideas and colours mid-sentence, then lands something painfully true; when lost she goes small and speaks in fragments."
+    },
+    "orphea-dream": {
+      "voice": "Sulafat",
+      "direction": "A young woman, low and lyrical with a singer's breath; warm, frank, steady. Baseline is brave tenderness. Long vowels, musical phrasing, intimate pace, the voice thickening only at the very end, three thousand years of one question behind it."
+    },
+    "alex-child": {
+      "voice": "Enceladus",
+      "direction": "Eight years old, high and soft, polite English; breathy and careful, whispering as if overheard. Baseline is lonely curiosity, more puzzled than afraid. Earnest questions, long pauses, small precise words, and answers rehearsed before the question is asked."
+    },
+    "alex-1947": {
+      "voice": "Enceladus",
+      "direction": "Thirty-one, gentle upper-class English of 1947; soft, breathy, tightly controlled, slow with long pauses. Baseline is quiet fear and grief. Halting half-sentences, an apology always arriving, and something held back that he cannot say aloud."
+    },
+    "alex-freer": {
+      "voice": "Enceladus",
+      "direction": "Seventy-two, frail and worn; breathy, warm and unsteady, laughing and crying at once. Baseline is giddy relief. Fragmentary sentences, tender, unafraid at last, repeating himself softly, the upper-class accent thinned by age."
+    }
+  },
+  "neverwhere": {
+    "door": {
+      "voice": "Leda",
+      "direction": "Nineteen, London-born, a quick light timbre with a frayed edge; speaking fast and clipped, formal phrasing over tiredness and hurt, flashes of pride. Swallows the ends of sentences when frightened, then says something blunt and childish."
+    },
+    "marquis": {
+      "voice": "Algieba",
+      "direction": "Forties, RP, deep and silky, unhurried, always amused; a cat's purr with a blade in it. Never raises his volume. Answers a different question than the one asked, pauses where a laugh should be, and lets compliments land like threats."
+    },
+    "croup-vandemar:CROUP": {
+      "voice": "Sadachbia",
+      "direction": "Fifties, London, a small light voice that skips with delight; fast, oily, savouring each word, courteous and appalling at once. Collects synonyms aloud, draws them out fondly, giggles at his own choices, and drops to a whisper on the word before the threat."
+    },
+    "croup-vandemar:VANDEMAR": {
+      "voice": "Algenib",
+      "direction": "Enormous, forties, a deep gravel voice with no music in it; slow, flat, one clause at a time, no irony and no hurry. States facts and waits. Takes jokes literally, repeats a word that pleased him, never lifts his pitch."
+    },
+    "croup": {
+      "voice": "Sadachbia",
+      "direction": "The same small delighted voice, thinned and crackling down a bad line; still fast, still savouring its synonyms. Speaks close to the receiver, courteous and exact, and pauses where static fills in for a laugh."
+    },
+    "ratspeaker": {
+      "voice": "Enceladus",
+      "direction": "Fifties, a thin breathy hiss of a voice, London-adjacent, ceremonious and wheedling; quick, hushed, as though overheard. Half turns away mid-sentence to check on something behind him, then hurries back, flattering, and never quite finishes a thought."
+    },
+    "anaesthesia": {
+      "voice": "Autonoe",
+      "direction": "Nineteen, South London, bright and quick and slightly too loud; sentences that scurry and trip over each other, laughing behind her hand at her own jokes. Cheerfully flat about horror, as if it were weather. Says 'right' and 'so' as she starts each thought."
+    },
+    "earl": {
+      "voice": "Orus",
+      "direction": "Eighty-odd, a big parade-ground British voice gone soft at the edges, still loud in the chest; slow and cheerful and forgetful, dangerous when contradicted. Booms the first half of a sentence and loses the end of it, then asks what was said."
+    },
+    "jessica": {
+      "voice": "Pulcherrima",
+      "direction": "Late twenties, polished London, clipped and bright with the brightness screwed down tight; brisk, organised, faintly terrifying. Speaks in decisions, not questions. Impatience creeps in as a faster tempo, cracking once into real anger, then snapped shut."
+    },
+    "islington": {
+      "voice": "Achernar",
+      "direction": "Young-sounding, soft and sweet, almost girlish, an accent too neutral to place, slow and patient and low; gentle and utterly calm. Never raises her voice. Long unhurried pauses before answers, and one word held too long, as if remembered from a great distance."
+    },
+    "hunter": {
+      "voice": "Gacrux",
+      "direction": "Thirties, low and flat, a faint Central Asian accent, gravel and patience in it; slow, exact, at home in silence. Reports rather than tells. Never lies and never fills a gap: yes is yes, and otherwise she says nothing."
+    },
+    "abbot": {
+      "voice": "Alnilam",
+      "direction": "Seventies, deep and resonant, a slow ecclesiastical English voice, blind and serene; each word weighed and left to settle. Repeats your question back to you in a lower register before answering, and never once sounds uncertain."
+    },
+    "other-aurie": {
+      "voice": "Despina",
+      "direction": "Thirties, smooth and reasonable, London, warm and calm and terribly certain; steady pace, no cracks. Speaks the way people talk someone off a ledge. Gently repeats your name, agrees with everything you say, and slides in 'you're not well' as though it were kindness."
+    },
+    "lamia": {
+      "voice": "Aoede",
+      "direction": "Ageless twenties, soft and light and breezy, vowels cool and dry, a whisper with frost on it; slow, amused, never warm. Says 'poor thing' with the same mild smile she says 'of course', and lets silences sit."
+    },
+    "gary": {
+      "voice": "Achird",
+      "direction": "Thirties, London, friendly and a bit nasal, warm, well-meaning, entirely out of his depth; talks fast when nervous and then apologises for it. Keeps asking if she's all right, offers sensible solutions, and trails off into 'anyway' whenever it stops working."
+    },
+    "lucienne": {
+      "voice": "Kore",
+      "direction": "Ageless, a firm, dry, precise voice, cultivated English accent, measured and unruffled; warmth kept carefully under. Answers exactly and corrects names and numbers without emphasis. A lifted, unhurried pause where another woman would raise an eyebrow; 'my lady' said as if it costs her."
+    },
+    "oldwoman": {
+      "voice": "Sulafat",
+      "direction": "Ninety, a cracked old Scottish voice, quick and warm and rambling, sentences running one into the next; then, reading the palm, it drops suddenly quiet and exact. Chuckles at her own tangents, says 'ach' and 'now then', and repeats your name as though testing it."
+    },
+    "iliaster": {
+      "voice": "Zubenelgenubi",
+      "direction": "Sixties, London, a wheezy casual voice, quick and low and furtive, kindly underneath; speaks in a hurry as if he might be overheard, and glances off mid-sentence at something behind him. Coughs, restarts, says 'look' and 'no, listen' before every second thought."
+    },
+    "oldbailey": {
+      "voice": "Puck",
+      "direction": "Seventies, cheery Cockney patter, quick and light, ends always turning up, a chuckle ready; sharp underneath the jollity. Runs his words like a market call, says 'cheep cheep', repeats the last word of your sentence back like a bird."
+    }
+  },
+  "coraline": {
+    "narrator": {
+      "voice": "Algenib",
+      "direction": "A man of sixty, gravel-and-ash timbre, unhurried pace, British plainness. Dry amusement sits under every line; he never explains and never ornaments. Sentences end flat, with a small pause before the last word."
+    },
+    "dream": {
+      "voice": "Achernar",
+      "direction": "A woman's voice, ageless, close and quiet, soft-grained, dry rather than tearful, slow and careful. Fear held down flat. Sentences clipped short; she repeats the small wrong detail once, as if checking it."
+    },
+    "other-mother": {
+      "voice": "Sulafat",
+      "direction": "A woman about forty-five, low and warm, faint Chinese cadence, sing-song and slow, patient as a held breath. Affection never wavers; the smile stays in the vowels. Pet names arrive softly, and each sentence closes as if decided long ago."
+    },
+    "other-father": {
+      "voice": "Schedar",
+      "direction": "A man about fifty, mild and even, faint Chinese cadence, soft and slightly vague. Kindly, apologetic underneath, as if reading a script he fears forgetting. Trails off mid-clause, then picks the sentence up again a half-step quieter."
+    },
+    "lucienne": {
+      "voice": "Kore",
+      "direction": "A woman of eighty-odd, precise and dry, cultivated English, every consonant placed. Pace deliberate; warmth rationed and visible only in what she mentions first. One arched, clipped sentence when someone is being unreasonable; no raised voice, ever."
+    },
+    "cat": {
+      "voice": "Algieba",
+      "direction": "A man's voice, ageless, smooth and drawling, close as a thought at the back of the head. Superior, unhurried, quietly amused. Short flat sentences; he answers once and will not repeat himself, and the amusement sits in the pause, not the words."
+    },
+    "mother": {
+      "voice": "Pulcherrima",
+      "direction": "A woman near sixty, brisk and warm, faint Chinese accent, mid-bright timbre, fast and practical. Kind but already halfway out the door; she answers the question she assumes was asked. Sentences start before the last one has finished."
+    },
+    "father": {
+      "voice": "Umbriel",
+      "direction": "A man of sixty-four, warm and absent-minded, faint Chinese accent, soft even timbre, unhurried. Cheerfully absorbed elsewhere; pleased with his own ideas. He answers at a tangent, loses the thread, and hums a half-note while he finds it again."
+    },
+    "spink": {
+      "voice": "Gacrux",
+      "direction": "A woman of fifty-eight, grand and theatrical, crisply English, bright at the edges and breathless. Gossipy, fond, easily diverted. She runs clauses together on a rising note, then drops to a scandalised whisper for the good part."
+    },
+    "forcible": {
+      "voice": "Despina",
+      "direction": "A woman of forty-five, low and dry, smooth-grained, plain English. Practical, faintly scoffing, kind underneath and never sentimental. Short flat sentences; she lets a pause do the disagreeing, and agrees only when it suits her."
+    },
+    "spink-forcible:SPINK": {
+      "voice": "Gacrux",
+      "direction": "A woman of fifty-eight, grand and theatrical, crisply English, bright at the edges and breathless. Gossipy, fond, easily diverted. She runs clauses together on a rising note, then drops to a scandalised whisper for the good part."
+    },
+    "spink-forcible:FORCIBLE": {
+      "voice": "Despina",
+      "direction": "A woman of forty-five, low and dry, smooth-grained, plain English. Practical, faintly scoffing, kind underneath and never sentimental. Short flat sentences; she lets a pause do the disagreeing, and agrees only when it suits her."
+    },
+    "bobo": {
+      "voice": "Fenrir",
+      "direction": "An old man, eighty-plus, whispery and excitable, thick old-country accent, breathy grain, quick bursts. Delighted and conspiratorial, as if sharing a secret with an old friend. Sentences short and eager, ending on a lift; names fumbled without apology."
+    },
+    "rats": {
+      "voice": "Autonoe",
+      "direction": "Ageless, many small high voices whispering together, breathy and thin, very fast and overlapping. Sly, smug, delighted with themselves. Sibilants stretch; sentences stay short and are finished on an in-breath, never sung."
+    },
+    "little-dog": {
+      "voice": "Achird",
+      "direction": "Ageless, a small dog's whisper, friendly and chatty, thin and close-miked, quick and confiding. Greedy, matter-of-fact about horrors, faintly sad beneath. Tends to tack a hopeful question onto the end of every statement."
+    },
+    "young-spink": {
+      "voice": "Zephyr",
+      "direction": "A woman of about twenty, bright and brassy, music-hall English, hard and shining, fast. Showbiz confidence, slightly manic; she plays to the room. Punchlines land with a snap, and she repeats the last word back for effect."
+    },
+    "young-forcible": {
+      "voice": "Leda",
+      "direction": "A woman of twenty-four, youthful and grand, stage-side English, thin and ringing, slow and sweeping. Tragic, self-important, genuinely wounded. She declaims to the back row, misquotes with total conviction, and lets vowels stretch long past comfort."
+    },
+    "death": {
+      "voice": "Laomedeia",
+      "direction": "A woman of about thirty, warm and playful, modern and unplaceable, bright low alto, easy pace. Teasing, kind, a smile in the voice; then suddenly quiet and ancient and completely certain. She asks questions, and never explains the joke."
+    }
+  }
+}

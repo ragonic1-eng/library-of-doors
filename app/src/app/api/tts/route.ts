@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { mockMode, models } from "@/lib/server/gateway";
-import { streamLine, synthLine } from "@/lib/server/voice";
+import { streamLine, synthLine, voiceSource } from "@/lib/server/voice";
 import { cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { getBook, getCharacter } from "@/lib/story/load";
 
@@ -55,5 +55,5 @@ export async function POST(req: Request) {
   const audio = await synthLine(bookId, character, text, speaker, mood);
   if (!audio) return NextResponse.json({ error: "no faithful take" }, { status: 422 });
   const type = audio.subarray(0, 4).toString("latin1") === "RIFF" ? "audio/wav" : "audio/mpeg"; // WAV from the backup voice
-  return new Response(new Uint8Array(audio), { headers: { "Content-Type": type, "Cache-Control": "no-store" } });
+  return new Response(new Uint8Array(audio), { headers: { "Content-Type": type, "Cache-Control": "no-store", "X-Voice": voiceSource.get(audio) ?? "main" } });
 }

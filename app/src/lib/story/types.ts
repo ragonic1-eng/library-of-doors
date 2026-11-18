@@ -166,7 +166,16 @@ export interface Imagine {
   back: Beat[]; // how the story calls her back, in its own voice
   moves?: Record<string, Consequence>; // what her acts here can change in the story (each at most once)
   watchers?: string[]; // who comes to know what she does here without being in the room (the other mother, in her own house)
+  // Free play (owner, 2026-11-18: "the AI writes the next scene and follows you anywhere"): the places of the book she
+  // may go to from here (Book.places keys, the first being where the stretch starts); the picture follows her and
+  // whoever is there may speak. `away`: people not at home this time; `leanFrom`: the beat from which the place leans
+  // toward the goal (half of maxBeats if not given).
+  roam?: string[];
+  away?: string[];
+  leanFrom?: number;
 }
+/** A place of the book's world she may walk to in free play. */
+export interface Place { name: string; where: "other" | "dream" | "real"; describe: string; still: string; people: string[] }
 /** A thing in the picture she can tap: where it is (as a find's spot: 0..1 of the picture) and what tapping it does. */
 /** One thing she said or did: where, who saw or heard it, her own words, and what came of it. */
 export interface Recall { id?: string; at: string; by: string[]; her: string; then?: string } // id: the scene; at: the place, in plain words
@@ -225,6 +234,7 @@ export interface Book {
   unvoiced?: boolean; // a pilot: its narration is not recorded yet, so lines show for their reading time with no "voice did not arrive" note
   replyWaiver?: string; // the "at" of a failed reply check the owner accepted (check-story.mjs)
   replyRules?: 2; // the second set of reply rules (plan-coraline.md, section 2): the character's own mask, her turn left to her, the senses
+  places?: Record<string, Place>; // the world she may roam in free play (Imagine.roam)
   sounds?: { music: string[]; ambience: string[]; sfx: Record<string, string> }; // every sound the book owns (sfx: id -> what it is), the lists a written beat may pick from
   feathers?: Record<string, [number, number]>; // Matthew the raven hidden in one still per chapter: still id -> his centre (0..1 of the picture's width, height)
 }

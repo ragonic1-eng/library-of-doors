@@ -99,7 +99,7 @@ for (const dir of readdirSync(BOOKS)) {
       if (b.gesture && !b.gesture.prompt) err(`${book.id} ${sid}: a gesture needs a prompt`);
       // Her eyes (owner, 2026-11-18: the scene was lit before she was asked to open her eyes): a hold that shuts or keeps
       // her eyes shut darkens the picture (gesture.eyes), and the hold that opens them is the beat that shows the picture.
-      if (b.gesture?.kind === "hold" && !b.gesture.reveal && /(close|shut)[^.]*eyes|eyes[^.]*shut/i.test(b.gesture.prompt ?? "") && !b.gesture.eyes) err(`${book.id} ${sid}: the hold "${b.gesture.prompt}" shuts her eyes, so it must darken the picture (gesture.eyes "closed")`);
+      if (b.gesture?.kind === "hold" && !b.gesture.reveal && /\b(close|shut)\b[^.]*\beyes\b|\beyes\b[^.]*\bshut\b/i.test(b.gesture.prompt ?? "") && !b.gesture.eyes) err(`${book.id} ${sid}: the hold "${b.gesture.prompt}" shuts her eyes, so it must darken the picture (gesture.eyes "closed")`);
       if (b.gesture?.eyes && b.gesture.eyes !== "closed") err(`${book.id} ${sid}: gesture.eyes is "closed"`);
       if (b.gesture?.reveal && /open your eyes/i.test(b.gesture.prompt ?? "") && !(b.still || b.clip)) err(`${book.id} ${sid}: an "Open your eyes" hold must carry the picture she opens them on`);
       // A timed gesture (owner, 2026-11-05) always has a dead end that shows the consequence on video and sends her back.
@@ -287,6 +287,12 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     }
   }
 
+  // Games against the clock play the danger track (owner, 2026-11-18: "fast pace music to trigger anxiety"): a book
+  // with a timed game, a duel or a talk against the clock must have audio/music/danger.mp3 where its media is.
+  {
+    const racing = Object.values(S).some((sc) => sc.conversation?.timeout || [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])].some((b) => b.gesture && (b.gesture.kind === "duel" || (b.gesture.within && b.gesture.fail))));
+    if (racing && haveMedia && !existsSync(join(media, "audio", "music", "danger.mp3"))) err(`${book.id}: it has games against the clock but no danger music (audio/music/danger.mp3; tools/gen_music.py danger)`);
+  }
   // The second reply rules (plan-coraline.md, section 2): a book that uses them ships only with a passing reply check
   // made on the prompts, cards and scenes as they are now (scripts/check-replies.mjs keeps the same fingerprint).
   if (book.replyRules === 2) {
@@ -320,6 +326,9 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
       for (const b of [...(sc.beats ?? []), ...(sc.imagine?.back ?? []), ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) if (b.sfx && !own.sfx.has(b.sfx)) err(`${book.id} ${sid}: sound effect "${b.sfx}" is not in the book's sounds`);
     }
   }
+  // A move's tag is remembered for the whole book (C_<TAG>): two scenes must never share one, or her act in one would
+  // play the other's call-back (2026-11-18: WALKED_OUT in the other bedroom made the theatre dog tell her to sit down).
+  { const seen = new Map(); for (const [sid, sc] of Object.entries(S)) for (const tag of Object.keys(sc.imagine?.moves ?? {})) { if (seen.has(tag)) err(`${book.id} ${sid}: the move "${tag}" is also ${seen.get(tag)}'s (tags are remembered for the whole book)`); else seen.set(tag, sid); } }
   for (const [sid, sc] of Object.entries(S)) {
     const im = sc.imagine;
     if (!im) continue;
@@ -338,7 +347,8 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     // Led open play (owner, 2026-11-14): a stretch may run up to 8 beats, but then it must say where the story is
     // leading her, and her own play must be able to arrive at the scene's fixed moments (Consequence.takes / ends).
     // Up to 12 since Coraline became mostly hers (owner, 2026-11-18: "Mostly hers").
-    if (!(im.maxBeats >= 2 && im.maxBeats <= 12)) err(`${at}: an imagined stretch runs 2 to 12 beats`);
+    // Free play (Imagine.roam) may run to 20 turns: she goes where she likes, and Walk on is always there.
+    if (!(im.maxBeats >= 2 && im.maxBeats <= (im.roam?.length ? 20 : 12))) err(`${at}: an imagined stretch runs 2 to ${im.roam?.length ? 20 : 12} beats`);
     if (im.maxBeats > 3 && !(im.goal ?? "").trim()) err(`${at}: a stretch of more than 3 beats must say where the story is leading her ("goal")`);
     for (const [tag, m] of Object.entries(im.moves ?? {})) {
       if (m.takes && !(sc.choices ?? []).some((c) => c.id === m.takes)) err(`${at}: move ${tag} takes "${m.takes}", which is not a choice of this scene`);
@@ -348,6 +358,16 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     // A talk after the stretch is her own way to the choices; otherwise her play must be able to arrive (takes or ends).
     if ((sc.choices ?? []).length && !sc.conversation && im.maxBeats > 3 && !Object.values(im.moves ?? {}).some((m) => m.takes || m.ends)) err(`${at}: a long stretch before choices must let her own play arrive at one of them (a move with "takes" or "ends")`);
     if (!(im.back ?? []).some((b) => b.text)) err(`${at}: an imagined stretch must name the beat that calls her back`);
+    // Free play: every place she can roam to exists, has its picture, and holds only people with a card.
+    for (const k of im.roam ?? []) {
+      const pl = book.places?.[k];
+      if (!pl) { err(`${at}: roams to "${k}", which is not one of the book's places`); continue; }
+      if (haveMedia && !existsSync(join(media, "stills", `${pl.still}.jpg`))) err(`${at}: the place "${k}" shows ${pl.still}, which is not made`);
+      for (const w of pl.people) if (!cards[w]) err(`${at}: "${w}" is in ${k} but has no character card`);
+    }
+    // She can always leave (owner, 2026-11-18: "I said I slam the door shut and walk away... stuck at this scene again
+    // and again"): every stretch has an arrival for walking off, going to bed, waking, or turning her back on it.
+    if (!Object.values(im.moves ?? {}).some((m) => (m.takes || m.ends) && /\b(leave|leaves|walk|walks|goes back|go back|bed|wake|runs?|storms?|turns? (her|your) back|gets up|gives up)\b/i.test(m.when ?? ""))) err(`${at}: the stretch has no way for her to leave (a move with "takes" or "ends" for walking off, going to bed, waking or turning her back)`);
     for (const b of im.back ?? []) if (b.who && !cards[b.who]?.ttsVoice) err(`${at}: the call back is said by "${b.who}", which has no character card with a voice`);
     if (!sc.conversation && !(sc.choices ?? []).length && !sc.next) err(`${at}: nothing follows the imagined stretch`);
   }
@@ -536,6 +556,10 @@ for (const id of ["sandman", "coraline"]) {
   if (stale.length) err(`${id}: ${stale.length} picture(s) changed since the likeness audit (${stale.slice(0, 4).map((r) => r.id).join(", ")}…): run python -I tools/audit_likeness.py`);
   if ((a.bookStamp ?? 0) < Math.floor(statSync(join(BOOKS, id, "book.json")).mtimeMs / 1000) - 1) err(`${id}: book.json changed since the likeness audit: run python -I tools/audit_likeness.py (cached, quick)`);
   for (const r of (a.pictures ?? []).filter((r) => r.verdict === "FAIL")) err(`${id}: ${r.id} shows ${r.who === "alex" ? "Alex" : "Aurie"} at likeness ${r.score?.toFixed(2)} (under 0.40) at ${r.where.join(", ")}: restore or remake it, or the owner accepts it in production/likeness-waivers.json`);
+  // A face the audit could not read is not a face that passed (owner, 2026-11-18: "Above is mistake not aurie face":
+  // the ending's still showed a stranger and went through as "no readable face"). Only a shot staged from behind may
+  // go unjudged; any other must be restored, remade, or restaged "seen from behind, her face not seen".
+  if (id === "coraline") for (const r of (a.pictures ?? []).filter((r) => r.verdict === "no readable face" && !r.back)) err(`${id}: ${r.id} is meant to show ${r.who === "alex" ? "Alex" : "Aurie"}'s face, but the audit could not read one (at ${r.where.join(", ")}): restore or remake it, or restage it from behind`);
 }
 
 // A swipe or a hold must keep "touch-action: none": an instant-tap rule ("manipulation") placed after it let phones

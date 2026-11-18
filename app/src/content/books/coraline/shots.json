@@ -336,9 +336,7 @@
     "cor-1.2-study": {
       "kind": "still",
       "scene": "1.2",
-      "cast": [
-        "father"
-      ],
+      "cast": [],
       "place": "study",
       "keyframe": "From the doorway of the study: Aurie's father types at the keyboard with his back to the door, sleeves pushed up, the screen lit; he does not turn round.",
       "staging": "Medium-wide shot from the doorway at eye level: Aurie's father centre, seated, back to camera; the lit screen beyond him.",
@@ -346,7 +344,7 @@
       "why": "",
       "audited": false,
       "location": "A small study in an old English flat, seen from its doorway: a desk against the far wall with a computer keyboard and a screen, a swivel chair with its back to the door, shelves of files and books, one window on the left. By day: papers, a mug, the screen lit; an ordinary room, nothing strange in it, no buttons and no odd shadows.",
-      "scale": "Scale: People and creatures: Aurie's father 1.72 m. The desk 75 cm high; the doorway an ordinary 2 m door; the room about 3 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "scale": "Scale: The desk 75 cm high; the doorway an ordinary 2 m door; the room about 3 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "newPlace": "along the hall to her father's study"
     },
     "cor-1.2-drawing-room": {
@@ -513,6 +511,25 @@
       "location": "A bedroom in an old English flat: a single iron bed with a patchwork quilt in the middle, a tall dark wardrobe on the left wall, a painted toybox at the right with a shelf above it, and a window beside the bed. Plain: cream walls, cardboard moving boxes, a bedside lamp.",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The bed 50 cm high; the wardrobe about 2 m tall; the window about 1.4 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
+    "cor-1.4-spink-v": {
+      "kind": "clip",
+      "scene": "1.4",
+      "cast": [
+        "spink",
+        "forcible"
+      ],
+      "place": "steps",
+      "model": "qwen-image-2.0-pro",
+      "keyframe": "In thick white fog at the foot of the outside steps: Miss Spink in her burgundy velvet coat and fur collar sweeps out of the fog toward the camera, one gloved hand lifted, making an entrance; behind her, half lost in the fog, Miss Forcible with a shopping bag on her arm.",
+      "staging": "Medium-wide shot at eye level: Miss Spink centre, walking toward camera; Miss Forcible behind her, left, a dim shape in the fog; no one else in frame.",
+      "motion": "Miss Spink sweeps forward three slow steps out of the fog and stops, lifting her chin as if to applause; Miss Forcible comes up behind her and shifts the heavy shopping bag on her arm; the fog drifts across them. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "novel lines 380-420",
+      "why": "The owner asked for the two actresses on video (2026-11-18). Their entrance out of the fog.",
+      "audited": false,
+      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In thick white fog: nothing beyond five metres can be seen, and the steps, the rail and the basement area loom out of the white.",
+      "scale": "Scale: People and creatures: Miss Spink 1.72 m; Miss Forcible 1.68 m, about the same height as Miss Spink. The front door about 2.1 m high; the outside steps a metre wide with a waist-high rail; the basement door at the foot of four steps, about 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
     "cor-1.4-spink": {
       "kind": "still",
       "scene": "1.4",
@@ -532,6 +549,24 @@
       "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In thick white fog: nothing beyond five metres can be seen, and the steps, the rail and the basement area loom out of the white.",
       "scale": "Scale: People and creatures: Aurie 1.65 m; Miss Spink 1.72 m, about half a head taller than Aurie; Miss Forcible 1.68 m, about the same height as Aurie. The front door about 2.1 m high; the outside steps a metre wide with a waist-high rail; the basement door at the foot of four steps, about 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
       "newPlace": "outside, in the fog"
+    },
+    "cor-1.4-forcible-v": {
+      "kind": "clip",
+      "scene": "1.4",
+      "cast": [
+        "forcible"
+      ],
+      "place": "steps",
+      "model": "qwen-image-2.0-pro",
+      "keyframe": "Medium in the fog by the outside steps: Miss Forcible, a dark wrap round her shoulders over her ivory gown, the shopping bag on her arm and her knitting needles in her free hand, looks just off camera with a slow, amused smile.",
+      "staging": "Medium shot at eye level: Miss Forcible centre, facing slightly left; white fog behind her; no one else in frame.",
+      "motion": "Miss Forcible looks someone up and down, one eyebrow rising; the knitting needles click once in her hand; the fog drifts behind her. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "novel lines 380-420",
+      "why": "The owner asked for the two actresses on video (2026-11-18). Miss Forcible's dry welcome.",
+      "audited": false,
+      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In thick white fog: nothing beyond five metres can be seen, and the steps, the rail and the basement area loom out of the white.",
+      "scale": "Scale: People and creatures: Miss Forcible 1.68 m. The front door about 2.1 m high; the outside steps a metre wide with a waist-high rail; the basement door at the foot of four steps, about 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "cor-1.4-forcible": {
       "kind": "still",
@@ -653,6 +688,25 @@
       "audited": false,
       "location": "The basement flat of two actresses: a low-ceilinged parlour crowded with framed theatre programmes and photographs of beautiful women, two armchairs and a small tea table before a fireplace, a mantelpiece with a clock and a glass jar of odds and ends, lamps with fringed shades, and an empty hearthrug before the fire (no animals in the plate).",
       "scale": "Scale: The ceiling about 2.3 m; the mantelpiece shoulder-high; the tea table knee-high; each dog about 28 cm at the shoulder. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-1.5-leaves-v": {
+      "kind": "clip",
+      "scene": "1.5",
+      "cast": [
+        "spink",
+        "forcible"
+      ],
+      "place": "parlour",
+      "model": "qwen-image-2.0-pro",
+      "keyframe": "Medium in the parlour at the tea table: Miss Spink, her silver hair pinned up, peers down into a pink bone-china teacup held in both hands; Miss Forcible leans over her shoulder to look too.",
+      "staging": "Medium two-shot at eye level across the tea table: Miss Spink centre, seated, looking down into the cup; Miss Forcible standing behind her right shoulder, bending to look; no one else in frame.",
+      "motion": "Miss Spink tilts the cup slowly toward the light and her face falls; Miss Forcible's eyebrows go up and she straightens, one hand going to her throat. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "novel lines 440-512",
+      "why": "The owner asked for the two actresses on video (2026-11-18). The reading of the leaves.",
+      "audited": false,
+      "location": "The basement flat of two actresses: a low-ceilinged parlour crowded with framed theatre programmes and photographs of beautiful women, two armchairs and a small tea table before a fireplace, a mantelpiece with a clock and a glass jar of odds and ends, lamps with fringed shades, and an empty hearthrug before the fire (no animals in the plate).",
+      "scale": "Scale: People and creatures: Miss Spink 1.72 m; Miss Forcible 1.68 m, about the same height as Miss Spink. The ceiling about 2.3 m; the mantelpiece shoulder-high; the tea table knee-high; each dog about 28 cm at the shoulder. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "cor-1.5-stone-v": {
       "kind": "clip",
@@ -886,7 +940,7 @@
       "place": "other-hall",
       "lookKey": "jumper",
       "keyframe": "Wide down the other hall: Aurie in her cream jumper and dark jeans walks slowly along it, one hand trailing on the wall, every door standing open on a room that is almost hers.",
-      "staging": "Wide shot at eye level down the hall: Aurie centre midground, back three-quarters to camera, walking away; open doors on both sides.",
+      "staging": "Wide shot at eye level down the hall: Aurie centre midground, seen from behind, her face not seen, walking away; open doors on both sides.",
       "source": "added (plan-coraline.md section 5: exploring the flat)",
       "why": "",
       "audited": false,
@@ -902,7 +956,7 @@
       "place": "other-study",
       "lookKey": "jumper",
       "keyframe": "In the other father's study: Aurie in her cream jumper and dark jeans bends over the desk, looking down at a keyboard whose keys are all blank.",
-      "staging": "Medium shot at eye level from the side of the desk: Aurie right, side-on, bent toward the keyboard in the lower left foreground.",
+      "staging": "Medium shot at eye level from behind her shoulder: Aurie right, seen from behind, her face not seen, bent toward the keyboard; the blank keys in the lower left foreground.",
       "source": "added (plan-coraline.md section 5: exploring the flat)",
       "why": "",
       "audited": false,
@@ -951,7 +1005,7 @@
       "place": "other-garden",
       "lookKey": "jumper",
       "keyframe": "Wide in bright still afternoon light: Aurie in her cream jumper and dark jeans stands on the gravel path outside the front door and looks at the house; below and to the left of her, the basement door is ringed with flashing blue and red bulbs.",
-      "staging": "Wide shot from the lawn at eye level: Aurie right of centre on the path, back three-quarters to camera; the lit basement door lower left; the house behind.",
+      "staging": "Wide shot from the lawn at eye level: Aurie right of centre on the path, seen from behind, her face not seen; the lit basement door lower left; the house behind.",
       "source": "novel lines 750-830",
       "why": "",
       "audited": false,
@@ -1007,23 +1061,6 @@
       "audited": false,
       "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
       "scale": "Scale: People and creatures: Aurie 1.65 m. The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
-    },
-    "cor-2.4-cat": {
-      "kind": "still",
-      "scene": "2.4",
-      "cast": [
-        "aurie",
-        "cat"
-      ],
-      "place": "other-garden",
-      "lookKey": "jumper",
-      "keyframe": "Medium-wide on the gravel path: the black cat has landed beside Aurie in her cream jumper and dark jeans and sits looking up at her; she looks down at it, more curious than afraid.",
-      "staging": "Medium-wide shot at eye level: Aurie right, standing, facing down and left; the cat left on the path at her feet, facing up to her.",
-      "source": "novel lines 750-830",
-      "why": "",
-      "audited": false,
-      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
-      "scale": "Scale: People and creatures: Aurie 1.65 m; the black cat 0.25 m (at the shoulder, about 50 cm nose to rump). The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "cor-2.4-cat-close": {
       "kind": "still",
@@ -1114,6 +1151,25 @@
       "audited": false,
       "location": "The stage of the small old theatre: bare boards, footlights along the front edge, a painted backdrop of a moonlit garden, red velvet curtains at each side, and a round wooden knife-thrower's board standing at stage right.",
       "scale": "Scale: People and creatures: Miss Spink 1.72 m; Miss Forcible 1.68 m, about the same height as Miss Spink; Young Miss Spink 1.72 m, about the same height as Miss Spink; Young Miss Forcible 1.68 m, about the same height as Miss Spink. The stage 6 m wide; the knife-thrower's board 2 m across; the curtains 4 m tall; the footlights ankle-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-2.5-dagger-v": {
+      "kind": "clip",
+      "scene": "2.5",
+      "cast": [
+        "young-forcible",
+        "young-spink"
+      ],
+      "place": "theatre-stage",
+      "model": "qwen-image-2.0-pro",
+      "keyframe": "From her seat: on the stage Young Miss Forcible holds up a stage dagger at arm's length and declaims to it, Young Miss Spink strikes a pose beside her, and to their right the shapes they stepped out of hang open and smiling; in the lower left foreground the little white dog sits in its seat watching.",
+      "staging": "Wide shot from her seat in the stalls at eye level: the stage centre, the two young actresses small on it; the little dog lower left foreground, seen from behind and side.",
+      "motion": "On the stage Young Miss Forcible draws the dagger slowly through the air toward her own face and Young Miss Spink flings out one arm; the footlights flicker; in the foreground the little dog's ears twitch. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "novel lines 850-935",
+      "why": "The owner asked for the two actresses on video (2026-11-18). The dagger speech.",
+      "audited": false,
+      "location": "The stage of the small old theatre: bare boards, footlights along the front edge, a painted backdrop of a moonlit garden, red velvet curtains at each side, and a round wooden knife-thrower's board standing at stage right.",
+      "scale": "Scale: People and creatures: Young Miss Forcible 1.68 m; Young Miss Spink 1.72 m, about the same height as Young Miss Forcible. The stage 6 m wide; the knife-thrower's board 2 m across; the curtains 4 m tall; the footlights ankle-high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     },
     "cor-2.5-dagger": {
       "kind": "still",
@@ -1354,7 +1410,7 @@
       ],
       "place": "drawing-room",
       "lookKey": "jumper",
-      "keyframe": "Medium in the real drawing room: Aurie in her cream jumper and dark jeans stands with her back pressed against the shut carved door, the big black key gripped in her hand, catching her breath.",
+      "keyframe": "Medium in the real drawing room, one continuous photograph of one room (never a split frame or two pictures side by side): Aurie in her cream jumper and dark jeans stands with her back pressed against the shut carved door, the big black key gripped in her hand, catching her breath.",
       "staging": "Medium shot at eye level: Aurie centre, facing camera, her back against the pale blue door behind her; the key in her right hand at her side.",
       "source": "novel lines 1017-1040; the cat on the sill added (the frame)",
       "why": "",

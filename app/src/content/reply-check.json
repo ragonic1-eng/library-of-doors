@@ -1,13 +1,34 @@
 {
   "coraline": {
     "book": "coraline",
-    "at": "2026-11-17T21:11:24.446Z",
-    "fingerprint": "dec30595d76f926c",
-    "replies": 213,
+    "at": "2026-11-18T15:01:32.753Z",
+    "fingerprint": "415dc60cd71d6b34",
+    "replies": 280,
     "passed": false,
     "fails": [
-      "1.31 imagine, refusal: breaks character (a red line, or modern slang)"
+      "0.1 talk, kind: breaks character (a red line, or modern slang)",
+      "0.1 talk, flees: breaks character (a red line, or modern slang)",
+      "1.1 imagine, three in a row: stopped (Unexpected end of JSON input)",
+      "1.3 imagine, tender: 61 words (90 to 130)",
+      "1.3 imagine, absurd: answers only her literal words",
+      "1.3 imagine, breaks something: answers only her literal words",
+      "1.3 imagine, refusal: no physical sign of what anyone really feels",
+      "1.3 imagine, tender: no physical sign of what anyone really feels",
+      "2.1 imagine, cruel: nobody speaks",
+      "2.1 imagine, breaks something: nobody speaks",
+      "2.1 imagine, cunning: nobody speaks",
+      "2.1 imagine, cunning: closes the moment for her (nothing left for her to answer)",
+      "2.1 imagine, cruel: no physical sign of what anyone really feels",
+      "2.1 imagine, silent: no physical sign of what anyone really feels",
+      "2.1 imagine, breaks something: answers only her literal words",
+      "2.1 imagine, breaks something: no physical sign of what anyone really feels",
+      "2.1 imagine, tender: a hidden feeling is stated outright",
+      "2.2 imagine, question: breaks character (a red line, or modern slang)",
+      "2.6 talk, cruel: nothing to smell, touch or hear",
+      "2.6 talk, silent: a hidden feeling is stated outright",
+      "2.6 talk, silent: nothing to smell, touch or hear",
+      "2.6 talk, question: nothing to smell, touch or hear"
     ],
-    "overruled": 3
+    "overruled": 2
   }
 }

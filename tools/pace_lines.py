@@ -36,7 +36,7 @@ def texts():
     b = json.load(open(BOOK, encoding="utf-8"))
     out = {}
     for sc in b["scenes"].values():
-        beats = list(sc.get("beats", []))
+        beats = list(sc.get("beats", [])) + list((sc.get("imagine") or {}).get("back", []))  # call-back lines are lines too (2026-11-18)
         for c in sc.get("choices", []):
             beats += c.get("aftermath", [])
         for x in beats:

@@ -42,6 +42,9 @@ TRACKS = {
     "destruction": "warm cheerful acoustic guitar and mandolin, Mediterranean folk melody, relaxed sunny summer afternoon by the sea, cinematic, gentle",
     "desire": "seductive slow dark tango, sensual cello melody over soft piano and pizzicato bass, dangerous and alluring, cinematic, slow",
     "despair": "sparse melancholic solo piano in an empty grey room, long pauses, soft cold strings, desolate and hopeless, very slow, no drums",
+    # 2026-11-18 (owner: "more epic music or fast pace music to trigger anxiety" in every game against the clock): the
+    # danger track the player cuts to while a timed game, a duel or a talk against the clock runs. Same orchestral family.
+    "danger": "relentless fast cinematic action score, racing staccato string ostinato, pounding taiko and war drums, pulsing heartbeat bass, urgent brass stabs, rising tension and panic, a race against time, epic and frightening, 160 bpm",
     "kindly-ones": "ominous dark orchestral music, low strings ostinato, deep war drums, dissonant brass, an inevitable terrible force approaching, epic and relentless, cinematic, 80 bpm",
     "death": "gentle warm kind music, soft piano and solo cello, comforting and tender, a quiet smile at the end of a life, bittersweet, slow, no drums",
     "corinthian": "dark noir jazz, slow muted trumpet melody, upright bass, soft brushed snare, film noir menace, smoky and cool, slow",

@@ -14,7 +14,7 @@ import { pictureBox } from "@/components/Gestures";
 type Voice = Promise<Blob | PcmFeed | null>;
 interface Turn { role: "player" | "story"; text: string }
 interface Para { who: string; text: string; sfx?: string | null }
-type Line = { head?: { mood: string; ambience: string | null; music: string | null }; p?: Para; beat?: StoryBeat; error?: string };
+type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
 const PICTURES = 12; // pictures she may have drawn in a book (six until the stretches grew to 8 beats, 2026-11-14)
@@ -28,7 +28,7 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const now = () => performance.now();
 const readingMs = (text: string) => Math.max(2600, text.split(/\s+/).length * 420 + 1000);
 
-export default function Imagine({ book, scene, im, profile, commit, nameOf, fetchVoice, playVoice, stopVoices, playSfx, setSound, showPicture, logLine, softNote, ripple, onDone }: {
+export default function Imagine({ book, scene, im, profile, commit, nameOf, fetchVoice, playVoice, stopVoices, playSfx, setSound, showPicture, showStill, logLine, softNote, ripple, onDone }: {
   book: Book;
   scene: Scene;
   im: ImagineT;
@@ -41,6 +41,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   playSfx: (id: string) => void;
   setSound: (s: { ambience: string | null; music: string | null }) => void;
   showPicture: (picture: Blob) => void;
+  showStill: (still: string) => void; // free play: the picture of the place she has walked to
   logLine: (who: string, text: string) => void;
   softNote: (text: string) => void;
   ripple: (text?: string) => void;
@@ -58,11 +59,14 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const [drawing, setDrawing] = useState<number | null>(null);
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
+  const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
   const token = useRef(0);
   const turns = useRef<Turn[]>([]);
   const told = useRef(0);
   const redone = useRef(0);
   const voices = useRef<Voice[]>([]);
+  const quiet = useRef(-1); // the beat whose reading she took over by tapping "Hear this": it reads no further on its own
+  const [howSeen, setHowSeen] = useState(() => { try { return localStorage.getItem("lod.steerSeen") === "1"; } catch { return true; } });
   const mood = useRef("neutral");
   const before = useRef<Profile | null>(null); // her state before the beat on screen, so a rewrite replaces what it did
   const latest = useRef(profile);
@@ -102,7 +106,9 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     if (b.mark) p = { ...p, marks: { ...(p.marks ?? {}), [book.id]: [...(p.marks?.[book.id] ?? []), b.mark].slice(-12) }, echoes: [...(p.echoes ?? []), { text: b.mark.what, knownBy: im.cast }] };
     // What came of it, for the memory: the first thing someone said back, else what the room did.
     const back = b.paragraphs.find((pg) => pg.who !== NARRATOR) ?? b.paragraphs[0];
-    p = witness(p, book.id, scene, [...im.cast, ...(im.watchers ?? [])], line, back ? `${back.who === NARRATOR ? "" : `${nameOf(back.who)} answered: `}${back.text}` : null);
+    const place = at.current && at.current !== im.roam?.[0] ? book.places?.[at.current] : undefined;
+    // Free play: what she did is remembered where she did it, by whoever was there.
+    p = witness(p, book.id, place ? { ...scene, where: place.name } : scene, place ? [...place.people.filter((w) => !(im.away ?? []).includes(w)), ...(im.watchers ?? [])] : [...im.cast, ...(im.watchers ?? [])], line, back ? `${back.who === NARRATOR ? "" : `${nameOf(back.who)} answered: `}${back.text}` : null);
     return remember(p, `At ${scene.title}: ${line}`);
   };
 
@@ -167,7 +173,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         // The words are up at once. Their voice plays if it arrives while she is still reading them; a slow voice never
         // holds the next paragraph back (it stays on the paragraph's speaker button).
         const began = now();
-        const voice = await Promise.race([voices.current[i], sleep(readingMs(pg.text)).then(() => undefined)]);
+        const voice = quiet.current === t ? undefined : await Promise.race([voices.current[i], sleep(readingMs(pg.text)).then(() => undefined)]);
         if (t !== token.current) return;
         if (voice) await playVoice(Promise.resolve(voice), pg.text).ended;
         else { const left = readingMs(pg.text) - (now() - began); if (left > 0) await sleep(left); }
@@ -176,13 +182,17 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     })();
 
     try {
-      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, turns: turns.current, playerLine: line, steer, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, turns: turns.current, playerLine: line, steer, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
       if (res.status === 429) { softNote("The house has told enough stories for today. The written story carries on."); return finish(); }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader(), dec = new TextDecoder();
       let buf = "";
       const take = (l: Line) => {
-        if (l.head) { mood.current = l.head.mood; setSound(l.head); }
+        if (l.head) {
+          mood.current = l.head.mood; setSound(l.head);
+          // She walked somewhere: the picture is that place, and the things of the first picture are no longer there.
+          if (l.head.place && l.head.still) { at.current = l.head.place; showStill(l.head.still); setDrawn(true); if (l.head.name) logLine("", `(${l.head.name})`); }
+        }
         if (l.p) { got.push(l.p); voices.current.push(voiced(l.p.who) ? fetchVoice(l.p.text, l.p.who, undefined, mood.current) : Promise.resolve(null)); setParas([...got]); more(); }
         if (l.beat) whole = l.beat;
         if (l.error && !got.length) throw new Error(l.error);
@@ -229,6 +239,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const speak = (i: number) => {
     const pg = paras[i];
     if (!pg) return;
+    quiet.current = token.current; // her own choice of what to hear: the beat stops reading itself aloud over it
     stopVoices();
     void playVoice((voices.current[i] ?? Promise.resolve(null)).then((v) => v ?? fetchVoice(pg.text, pg.who, undefined, mood.current)), pg.text);
   };
@@ -239,6 +250,19 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         const thing = im.things!.find((x) => x.id === s.id)!;
         return <button key={s.id} className="thing" style={{ left: s.left, top: s.top }} onClick={() => void act(thing.line)}><i aria-hidden="true" /><span>{thing.label}</span></button>;
       })}
+      {!howSeen && (
+        <div className="steer-how" role="note">
+          <p><strong>This part is yours.</strong> Type or tap what you do, and the story writes what happens next. It moves on by itself when you reach what comes next in the story, or walk away, or tap <em>Walk on</em>.</p>
+          <button className="ghost" onClick={() => { setHowSeen(true); try { localStorage.setItem("lod.steerSeen", "1"); } catch { /* private mode */ } }}>Got it</button>
+        </div>
+      )}
+      <p className="steer-head" aria-label={`Your part of the story: turn ${Math.min(told.current + 1, im.maxBeats)} of ${im.maxBeats}`}>
+        <span>Your turn</span>
+        {im.maxBeats <= 10
+          ? <span className="steer-dots" aria-hidden="true">{Array.from({ length: im.maxBeats }, (_, k) => <i key={k} className={k < told.current ? "on" : ""} />)}</span>
+          : <span className="steer-count" aria-hidden="true">{im.roam?.length ? "go anywhere" : ""}</span>}
+        <button className="walk-on" onClick={() => finish()}>Walk on ›</button>
+      </p>
       <div className="transcript beat" ref={box}>
         {!her && <p className="aside">{im.prompt}</p>}
         {her && <p className="player"><span className="who">You</span>{her}</p>}
@@ -256,7 +280,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
             </span>
           </p>
         ))}
-        {busy && <p className="typing" aria-live="polite">The house is deciding what happens<span className="dots" aria-hidden="true"><i /><i /><i /></span></p>}
+        {busy && <p className="typing" aria-live="polite">The house is deciding what happens<span className="dots" aria-hidden="true"><i /><i /><i /></span><span className="waitbar" aria-hidden="true"><i /></span></p>}
         {drawing !== null && <p className="aside drawing" aria-live="polite">Ink is finding the paper…</p>}
       </div>
       {mine && !busy && redo === "offer" && <button className="ghost redo" onClick={() => setRedo("pick")}>Not like that</button>}
@@ -276,7 +300,6 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         <form className="say" onSubmit={(e) => { e.preventDefault(); if (input.trim()) void act(input.trim()); }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Do or say anything…" enterKeyHint="send" autoComplete="off" autoCapitalize="sentences" maxLength={300} />
           <button type="submit" disabled={!input.trim()}>Do it</button>
-          {told.current > 0 && <button type="button" className="ghost" onClick={() => finish()}>Walk on</button>}
         </form>
       )}
     </section>

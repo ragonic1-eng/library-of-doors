@@ -680,7 +680,7 @@
           "woodsmoke from somebody's chimney",
           "the dry papery snakeskin in her fingers"
         ],
-        "maxBeats": 10,
+        "maxBeats": 16,
         "goal": "Her fortnight of exploring ends one of two ways: she goes out into the long meadow to find the old well, or she sets herself to making friends with the haughty black cat. Until then the garden is hers: let her find small real things in it, and let the two actresses talk.",
         "back": [
           {
@@ -700,8 +700,20 @@
             "when": "Aurie is kind to the two actresses, or listens properly to one of their stories.",
             "trust": 1,
             "ripple": "The two actresses will remember that."
+          },
+          "WENT_INDOORS": {
+            "when": "Aurie gives up on exploring: she goes to bed, sulks, or will not go on.",
+            "ends": true
           }
-        }
+        },
+        "roam": [
+          "garden",
+          "house-front",
+          "meadow",
+          "kitchen",
+          "study"
+        ],
+        "leanFrom": 9
       },
       "where": "the garden of the real house"
     },
@@ -864,7 +876,7 @@
           "the click of her father's keyboard through the door",
           "cardboard and packing tape"
         ],
-        "maxBeats": 8,
+        "maxBeats": 12,
         "goal": "The evening ends at supper: she sits down to her father's green stew, or she finds herself something from the freezer instead. Her parents stay kind, busy and ordinary. The black key stays on its hook tonight; the door in the corner stays locked.",
         "back": [
           {
@@ -887,8 +899,19 @@
           "KEY_EYED": {
             "when": "Aurie tries to take, touch or ask for the black key.",
             "ripple": "Your mother hangs the black key one hook higher."
+          },
+          "WALKED_OFF": {
+            "when": "Aurie walks out on the evening: she storms off, slams a door, goes to her room, or will not go on with it.",
+            "ends": true
           }
-        }
+        },
+        "roam": [
+          "kitchen",
+          "study",
+          "drawing-room",
+          "house-front"
+        ],
+        "leanFrom": 7
       },
       "where": "the kitchen of her real flat"
     },
@@ -943,7 +966,10 @@
           "aftermath": [
             {
               "text": "Click.",
-              "sfx": "light-switch"
+              "sfx": "light-switch",
+              "unless": [
+                "C_TO_THE_CORNER"
+              ]
             },
             {
               "text": "The blue door stands open a crack.",
@@ -1002,8 +1028,8 @@
       "where": "the hall of her real flat, at night",
       "imagine": {
         "where": "real",
-        "prompt": "Everyone else is asleep. Something small and dark is loose in the flat. What do you do?",
-        "place": "The real flat at night: a long dark hall with bare floorboards that creak, packing boxes stacked against the walls, a tall old mirror, a picture of a boy blowing bubbles, the bathroom light left on behind her, her parents' bedroom door shut, and further down the dark drawing room, where a small blue door in the corner was bricked up years ago. Something small and dark scuttled down the hall a moment ago and is somewhere in the dark. Her mother and father are asleep and only half wake if she is loud. The house is ordinary: a creak is a creak, and nothing here answers her.",
+        "prompt": "It is the middle of the night. Something small and dark is loose in the flat. What do you do?",
+        "place": "The real flat at night: a long dark hall with bare floorboards that creak, packing boxes stacked against the walls, a tall old mirror, a picture of a boy blowing bubbles, the bathroom light left on behind her, her parents' bedroom door shut, and further down the dark drawing room, where a small blue door in the corner was bricked up years ago. Something small and dark scuttled down the hall a moment ago and is somewhere in the dark. Her father is up for a glass of water, padding about the kitchen in his dressing gown, half asleep, kind and no help; her mother calls sleepily from the bedroom. Neither sees anything. The house is ordinary: a creak is a creak, and nothing here answers her.",
         "cast": [
           "mother",
           "father"
@@ -1055,7 +1081,7 @@
           "the smell of the old house at night"
         ],
         "maxBeats": 6,
-        "goal": "The night leads to the drawing room: whatever is loose runs in there, to the corner with the small blue door, and she goes after it, watches from the doorway, or goes back to bed. It is never seen clearly. Her parents stay asleep or only mumble; nothing in the real house is magic.",
+        "goal": "The night leads to the drawing room: whatever is loose runs in there, to the corner with the small blue door, and she goes after it, watches from the doorway, or goes back to bed. It is never seen clearly. Her father goes back to bed none the wiser and her mother only mumbles; nothing in the real house is magic.",
         "back": [
           {
             "who": "dream",
@@ -1071,11 +1097,11 @@
         ],
         "moves": {
           "TO_THE_CORNER": {
-            "when": "Aurie goes into the drawing room, switches on its light, or goes to the corner where the small blue door is.",
+            "when": "Aurie goes into the drawing room, switches on the drawing-room light, or goes to the corner where the small blue door is.",
             "takes": "1.3.A"
           },
           "WATCHED": {
-            "when": "Aurie stays in the hall or a doorway and watches the dark without going after it.",
+            "when": "Aurie gives up going after it and settles in a doorway to watch the dark for the rest of the night.",
             "takes": "1.3.B"
           },
           "BACK_TO_BED": {
@@ -1083,7 +1109,8 @@
             "takes": "1.3.C"
           }
         }
-      }
+      },
+      "summary": "That night something in the dark hall of the real flat goes t-t-t-t, and a small shadow scuttles past. Aurie is up, in the doorway of her room."
     },
     "1.31": {
       "id": "1.31",
@@ -1181,6 +1208,10 @@
               }
             },
             "ripple": "You were afraid of them, and you listened anyway."
+          },
+          "WOKE": {
+            "when": "Aurie tries to wake, runs, or turns her back on the dream.",
+            "ends": true
           }
         },
         "goal": "The rats' song is about her, and about a door. Before the dream ends they finish it, or she stops them. She is Dream: a dream obeys her a little, and this one remembers that only slowly.",
@@ -1217,6 +1248,14 @@
         },
         {
           "text": "Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance.",
+          "cast": [
+            "spink",
+            "forcible"
+          ],
+          "clip": "cor-1.4-spink-v"
+        },
+        {
+          "text": "Miss Forcible, the other actress, is close behind with the shopping.",
           "still": "cor-1.4-spink",
           "cast": [
             "aurie",
@@ -1225,19 +1264,20 @@
           ]
         },
         {
-          "text": "Miss Forcible, the other actress, is close behind with the shopping."
-        },
-        {
           "who": "forcible",
           "text": "You'd have to be an explorer to go out in this.",
+          "cast": [
+            "forcible"
+          ],
+          "clip": "cor-1.4-forcible-v"
+        },
+        {
+          "text": "You say you are one.",
           "still": "cor-1.4-forcible",
           "cast": [
             "aurie",
             "forcible"
           ]
-        },
-        {
-          "text": "You say you are one."
         },
         {
           "text": "Out of the fog, you count yourself, the way London Below taught you.",
@@ -1398,13 +1438,20 @@
         "goal": "The fog leads to Mr Bobo, the old man from the top flat, coming slowly down the outside steps with a milk bottle, because his mice have a message for her. He does not appear in these beats: at most his door is heard above, or a bottle clinks. Until then the fog and the garden are hers, and the two actresses talk.",
         "back": [
           {
-            "text": "Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle.",
+            "text": "Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle, and comes to find you.",
             "still": "cor-1.4-bobo",
             "cast": [
               "aurie",
               "bobo"
             ],
             "sfx": "boots-wet-steps"
+          },
+          {
+            "who": "bobo",
+            "text": "Audrey! Wait, wait. Don't go yet. I have a message.",
+            "if": [
+              "C_WENT_IN"
+            ]
           },
           {
             "text": "His moustache tickles your ear."
@@ -1436,6 +1483,10 @@
             "when": "Aurie is kind to the two actresses, or listens properly to one of their stories.",
             "trust": 1,
             "ripple": "Miss Spink pats your hand, as if you had done something clever."
+          },
+          "WENT_IN": {
+            "when": "Aurie leaves the fog: she goes indoors, walks away, or will not stay out in it.",
+            "ends": true
           }
         }
       }
@@ -1500,7 +1551,12 @@
         },
         {
           "who": "spink",
-          "text": "Oh dear. You are in terrible danger."
+          "text": "Oh dear. You are in terrible danger.",
+          "clip": "cor-1.5-leaves-v",
+          "cast": [
+            "spink",
+            "forcible"
+          ]
         },
         {
           "who": "forcible",
@@ -1758,7 +1814,7 @@
       "imagine": {
         "where": "real",
         "prompt": "Your mother has gone to the shops. The flat is empty, and the afternoon is yours. What do you do?",
-        "place": "The real flat on a grey afternoon, with nobody in it: the yellow kitchen with its kettle, microwave, packing boxes and a clock, a row of old keys on hooks high by the door with one big black one among them that is colder than the rest, her father's study with its keyboard, the drawing room with the small blue door in the corner that opens on bricks. The rest of the house is there too: the two actresses' flat below, smelling of dog and furniture polish, and Mr Bobo's flat at the top of the outside steps. Rain on the windows. The house is ordinary: nothing here is magic, and nobody has button eyes.",
+        "place": "The real flat on a grey afternoon, with nobody in it: the yellow kitchen with its kettle, microwave, packing boxes and a clock, a row of old keys on hooks high by the door with one big black one among them that is colder than the rest, her father's study with its keyboard, the drawing room with the small blue door in the corner that opens on bricks. The rest of the house is there too: the two actresses' flat below, smelling of dog and furniture polish, and Mr Bobo's flat at the top of the outside steps. Rain on the windows. The house is ordinary: nothing here is magic, and nobody has button eyes. Through the floor come the actresses' voices and their dogs; up the outside steps Mr Bobo talks to his mice. Either may call out, or come to the door if she knocks or makes a noise; this afternoon is in the flat and the house, never back at the shop.",
         "cast": [
           "spink",
           "forcible",
@@ -1810,9 +1866,12 @@
           "the cold black iron of the key",
           "the hum of the fridge"
         ],
-        "maxBeats": 8,
+        "maxBeats": 14,
         "goal": "The afternoon leads to the drawing room, with the black key in her hand, at the small door in the corner. Until then the flat and the house are hers: the actresses or Mr Bobo may be visited, and are ordinary, kind and odd. The door in the corner stays shut until she opens it.",
         "back": [
+          {
+            "text": "Sooner or later, you are back in the kitchen."
+          },
           {
             "who": "dream",
             "text": "The mice didn't know which door. I do.",
@@ -1831,7 +1890,7 @@
             ]
           },
           {
-            "text": "You drag a chair over.",
+            "text": "You climb on a chair.",
             "sfx": "chair-drag",
             "unless": [
               "C_KEY_DOWN"
@@ -1883,9 +1942,27 @@
           "PAID_A_CALL": {
             "when": "Aurie visits the actresses downstairs or Mr Bobo upstairs.",
             "ripple": "Downstairs, a dog barks once, and stops."
+          },
+          "LEFT_IT_BE": {
+            "when": "Aurie gives up on the afternoon: she lies down, sulks, or wants the day to move on.",
+            "ends": true
           }
-        }
-      }
+        },
+        "roam": [
+          "kitchen",
+          "study",
+          "drawing-room",
+          "actresses-flat",
+          "top-steps",
+          "house-front"
+        ],
+        "leanFrom": 8,
+        "away": [
+          "mother",
+          "father"
+        ]
+      },
+      "summary": "A few days later, back from a shop where her mother bought her grey gloves, Aurie asked in the car what is behind the door in the corner (\"Nothing. Unless you can walk through bricks\"). At home her mother has gone straight out again, to the shops. Aurie is alone in the real flat for the afternoon."
     },
     "2.2": {
       "id": "2.2",
@@ -2055,6 +2132,13 @@
         "maxBeats": 8,
         "back": [
           {
+            "who": "other-mother",
+            "text": "Come back to the table, darling. Supper is not over until I say so.",
+            "if": [
+              "C_LEFT_TABLE"
+            ]
+          },
+          {
             "text": "The other mother smooths the tablecloth flat with one long hand."
           },
           {
@@ -2096,6 +2180,10 @@
                 "ASKED_PARENTS": true
               }
             }
+          },
+          "LEFT_TABLE": {
+            "when": "Aurie gets up from the table and walks out of the kitchen, or runs from it.",
+            "takes": "2.2.B"
           }
         },
         "goal": "They want one thing tonight: for her to sit down and eat the dinner they made her. Everything in the room leans toward the chair pulled out for her. It ends when she eats the meal, or tells them plainly that she will not."
@@ -2345,6 +2433,12 @@
         "maxBeats": 8,
         "back": [
           {
+            "text": "You only get as far as the doorway.",
+            "if": [
+              "C_WALKED_OUT"
+            ]
+          },
+          {
             "text": "In the doorway now, the old man from the top flat, or something like him, in a tall black hat."
           },
           {
@@ -2523,7 +2617,7 @@
           "the soft click of button eyes turning to follow her",
           "the smooth cold glass of the mirror"
         ],
-        "maxBeats": 12,
+        "maxBeats": 16,
         "back": [
           {
             "who": "other-mother",
@@ -2621,7 +2715,16 @@
             "ripple": "Nobody has ever left so soon."
           }
         },
-        "goal": "The flat is hers to search for as long as she likes, and it shows her a little more of what is wrong with it each time. Sooner or later she leaves it one of three ways: out of the front door into the garden, where a cat is waiting; down the steps to the door ringed with lights; or back through the pale blue door into the passage, to go home."
+        "goal": "The flat is hers to search for as long as she likes, and it shows her a little more of what is wrong with it each time. Sooner or later she leaves it one of three ways: out of the front door into the garden, where a cat is waiting; down the steps to the door ringed with lights; or back through the pale blue door into the passage, to go home.",
+        "roam": [
+          "other-hall",
+          "other-kitchen",
+          "other-study",
+          "other-bedroom",
+          "other-flat-view",
+          "other-drawing-room"
+        ],
+        "leanFrom": 9
       },
       "next": "2.31",
       "where": "the hall and rooms of the other flat"
@@ -2760,7 +2863,7 @@
           ]
         },
         {
-          "text": "Behind you the bulbs still spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+          "text": "Behind you the bulbs spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
           "if": [
             "THEATRE_FIRST"
           ],
@@ -3085,16 +3188,21 @@
         {
           "who": "young-forcible",
           "text": "Is this a dagger I see before me?",
+          "cast": [
+            "young-forcible",
+            "young-spink"
+          ],
+          "clip": "cor-2.5-dagger-v"
+        },
+        {
+          "text": "Yes, bark the dogs.",
+          "sfx": "dogs-applause",
           "still": "cor-2.5-dagger",
           "cast": [
             "young-forcible",
             "young-spink",
             "little-dog"
           ]
-        },
-        {
-          "text": "Yes, bark the dogs.",
-          "sfx": "dogs-applause"
         },
         {
           "who": "young-spink",
@@ -3161,6 +3269,13 @@
         "back": [
           {
             "who": "little-dog",
+            "text": "Sit down. Nobody leaves before the end. Nobody.",
+            "if": [
+              "C_LEFT_THE_SHOW"
+            ]
+          },
+          {
+            "who": "little-dog",
             "text": "That's you, that is.",
             "unless": [
               "C_KEPT_HER_SEAT",
@@ -3201,6 +3316,10 @@
           "KEPT_HER_SEAT": {
             "when": "Aurie refuses outright to go up, and stays in her seat.",
             "takes": "2.5.B"
+          },
+          "LEFT_THE_SHOW": {
+            "when": "Aurie gets up and walks out of the theatre, or turns her back on the show.",
+            "ends": true
           }
         },
         "goal": "The show wants a volunteer from the audience, and every dog in the house is looking at her. It ends when she goes up on the stage, or flatly refuses and keeps her seat.",
@@ -3517,8 +3636,8 @@
           "the smell of the kitchen, warm and sweet",
           "the cold of the china plate",
           "the small bright click of buttons on china",
-          "the thin glint of the silver needle",
-          "the long fingers on her shoulder"
+          "the slow tick of the kitchen clock",
+          "the scrape of a chair leg on the tiles"
         ],
         "watchers": [
           "other-father"
@@ -4090,5 +4209,123 @@
       ]
     }
   },
-  "narrator": "you"
+  "narrator": "you",
+  "places": {
+    "garden": {
+      "name": "the garden",
+      "where": "real",
+      "still": "cor-1.1-garden",
+      "people": [],
+      "describe": "The garden of the old house: a wide lawn gone to seed, an old tennis court with a sagging net, a rockery, a ring of toadstools, a great beech tree, a high brick wall where a black cat comes and goes. Damp grey autumn."
+    },
+    "house-front": {
+      "name": "the front of the house",
+      "where": "real",
+      "still": "cor-1.1-house",
+      "people": [],
+      "describe": "The front of the old house, split into flats: ivy on the brick, the front door and its steps, stone steps up the side to the top flat, a low cellar door, gravel underfoot."
+    },
+    "meadow": {
+      "name": "the meadow",
+      "where": "real",
+      "still": "cor-1.1-meadow",
+      "people": [],
+      "describe": "Beyond the lawn, a meadow of long wet grass nobody has cut, a few old trees; somewhere in it, boarded over, the old well the actresses warned her about."
+    },
+    "kitchen": {
+      "name": "the kitchen",
+      "where": "real",
+      "still": "cor-2.1-kitchen",
+      "people": [
+        "mother"
+      ],
+      "describe": "The kitchen of the real flat: yellow walls, packing boxes, a kettle on the black range, a microwave, a wooden table with a cloth, old keys on hooks high by the door with one big black key, grey light at the tall window."
+    },
+    "study": {
+      "name": "her father's study",
+      "where": "real",
+      "still": "cor-1.2-study",
+      "people": [
+        "father"
+      ],
+      "describe": "Her father's small study: a keyboard and a monitor, shelves of files, the door always open; he works with his back to it."
+    },
+    "drawing-room": {
+      "name": "the drawing room",
+      "where": "real",
+      "still": "cor-1.2-drawing-room",
+      "people": [],
+      "describe": "The drawing room, kept for best: grandmother's heavy furniture, a painting of a bowl of fruit, a glass ashtray, and in the far corner the small pale blue door, locked, that opens on bricks."
+    },
+    "actresses-flat": {
+      "name": "the actresses' flat below",
+      "where": "real",
+      "still": "cor-1.5-parlour",
+      "people": [
+        "spink",
+        "forcible"
+      ],
+      "describe": "Miss Spink and Miss Forcible's flat below: furniture polish and dog, photographs of pretty women, framed programmes from old theatres, a small white dog asleep on the hearthrug, tea always nearly ready."
+    },
+    "top-steps": {
+      "name": "the steps up to Mr Bobo's flat",
+      "where": "real",
+      "still": "cor-1.4-bobo",
+      "people": [
+        "bobo"
+      ],
+      "describe": "The stone steps up the side of the house to the top flat, where old Mr Bobo lives with the mice he is training for a circus; he is often on the steps with a milk bottle."
+    },
+    "other-hall": {
+      "name": "the other hall",
+      "where": "other",
+      "still": "cor-2.32-hall",
+      "people": [],
+      "describe": "The hall of the other flat: warm lamplight, a tall mirror, the picture of the boy with bubbles, every door standing open on a room that is almost hers."
+    },
+    "other-kitchen": {
+      "name": "the other kitchen",
+      "where": "other",
+      "still": "cor-other-kitchen",
+      "people": [
+        "other-mother"
+      ],
+      "describe": "The other kitchen: warm, smelling of roast chicken, everything almost as at home but better; the other mother is never far from the stove, her fingers always moving."
+    },
+    "other-study": {
+      "name": "the other father's study",
+      "where": "other",
+      "still": "cor-2.2-study",
+      "people": [
+        "other-father"
+      ],
+      "describe": "The other father's study: a keyboard whose keys have no letters on them; the other father sits at it, smiling, and waits to be told what to say."
+    },
+    "other-bedroom": {
+      "name": "the other bedroom",
+      "where": "other",
+      "still": "cor-other-bedroom",
+      "people": [
+        "rats"
+      ],
+      "describe": "Her other bedroom, green and a peculiar pink: tin angels fluttering, small skulls chattering on the shelf, toys that move by themselves, a rat on the wardrobe that never blinks."
+    },
+    "other-flat-view": {
+      "name": "the other flat's front door",
+      "where": "other",
+      "still": "cor-2.32-flat",
+      "people": [
+        "other-mother",
+        "other-father"
+      ],
+      "describe": "By the front door of the other flat, the other parents watching from the kitchen doorway, smiling; through the glass, a garden, and below it a door ringed with flashing bulbs."
+    },
+    "other-drawing-room": {
+      "name": "the other drawing room",
+      "where": "other",
+      "still": "cor-2.1-door",
+      "people": [],
+      "describe": "The drawing room of the other flat, almost hers: grandmother's heavy furniture, the painting of fruit, and in the corner the small pale blue door standing open on the cold dark passage home."
+    }
+  }
 }

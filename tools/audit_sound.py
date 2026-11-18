@@ -107,7 +107,7 @@ def main():
             check("S4", f"sfx/{k}", peak - voice <= 3, f"loudest second {peak - voice:+.1f} LU vs the narration")
         # S7: every scene names music and ambience that exist
         for sid, sc in book["scenes"].items():
-            beats = sc.get("beats", []) + [x for c in sc.get("choices", []) for x in c.get("aftermath", [])]
+            beats = sc.get("beats", []) + (sc.get("imagine") or {}).get("back", []) + [x for c in sc.get("choices", []) for x in c.get("aftermath", [])]
             if not sc.get("music"): check("S7", sid, False, "no music named")
             elif sc["music"] != "none" and sc["music"] not in kinds["music"]: check("S7", sid, False, f"music {sc['music']} missing")
             if not sc.get("ambience") and not any(x.get("ambience") for x in beats): check("S7", sid, False, "no ambience named")

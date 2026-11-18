@@ -124,7 +124,9 @@ export async function saveBook(urls: string[], scope: string, onProgress?: (done
 // Characters' voices for lines known ahead (each conversation's opening), saved so they play with no connection
 // (owner, 2026-11-09: a flight with no internet). Kept apart from the media, which saveBook prunes.
 const VOICES = "lod-voice-v1";
-const VOICE_VERSION = "1"; // raise when a character's voice changes, so old saved takes are not replayed
+// "2" (2026-11-18): takes saved while the main voice model was failing could be the backup provider's voice (another
+// person); they are dropped and made again in the character's own voice.
+const VOICE_VERSION = "2"; // raise when a character's voice changes, so old saved takes are not replayed
 export type Spoken = { bookId: string; character: string; speaker?: string; text: string };
 const fnv = (s: string) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193); return (h >>> 0).toString(16); };
 /** The made-up address a saved voice is filed under (never fetched). */

@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1795010323,
+ "bookStamp": 1795019144,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -1662,7 +1662,7 @@
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-2.32-hall.jpg",
    "stamp": "173012:1794508641",
-   "back": false,
+   "back": true,
    "identity": [
     "aurie"
    ],
@@ -1696,8 +1696,8 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-2.32-study.jpg",
-   "stamp": "157358:1794508641",
-   "back": false,
+   "stamp": "144371:1795017243",
+   "back": true,
    "identity": [
     "aurie"
    ],
@@ -1713,7 +1713,7 @@
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-2.32-study.jpg",
-   "stamp": "157358:1794508641",
+   "stamp": "144371:1795017243",
    "back": null,
    "identity": [
     "aurie"
@@ -1722,7 +1722,7 @@
     "2.32"
    ],
    "unlisted": true,
-   "score": 0.08,
+   "score": null,
    "worst": null,
    "verdict": "not in it"
   },
@@ -1796,7 +1796,7 @@
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-2.4-house.jpg",
    "stamp": "319699:1794508641",
-   "back": false,
+   "back": true,
    "identity": [
     "aurie"
    ],
@@ -2576,7 +2576,7 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-2.99-door.jpg",
-   "stamp": "163940:1794508642",
+   "stamp": "168861:1795017243",
    "back": false,
    "identity": [
     "aurie"
@@ -2587,16 +2587,16 @@
     "2.98",
     "2.99"
    ],
-   "score": null,
+   "score": 0.533,
    "worst": null,
-   "verdict": "no readable face"
+   "verdict": "pass"
   },
   {
    "id": "cor-2.99-door",
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-2.99-door.jpg",
-   "stamp": "163940:1794508642",
+   "stamp": "168861:1795017243",
    "back": null,
    "identity": [
     "aurie"
@@ -2608,7 +2608,7 @@
     "2.99"
    ],
    "unlisted": true,
-   "score": null,
+   "score": 0.108,
    "worst": null,
    "verdict": "not in it"
   },

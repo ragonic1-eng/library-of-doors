@@ -89,7 +89,7 @@ const CHOICE_MS = 2600; // the "Your choice" moment
 const SFX_VOLUME = 0.6; // one-shot sound effects (levelled to about -20 dBFS when made)
 const AMB_VOLUME = 0.55; // looping ambience bed (made at about -26 dBFS, so it sits under the music)
 const AMB_DUCK = 0.25; // ambience while someone speaks
-const LINES_VERSION = "2"; // raise when narration files are re-made under the same names
+const LINES_VERSION = "3"; // raise when narration files are re-made under the same names (3: the characters' own lines in their voice-sheet voices, 2026-11-18)
 const CURTAIN_MS = 700; // dip to black between scenes; the music starts to cross-fade with it
 const RETRY_TAIL = 3; // lines of a scene's lead-in played again after a dead end (owner's rule: back a few scenes, not twelve lines again)
 const RECAP_MS = 7000; // the "Previously" card when she comes back
@@ -149,6 +149,11 @@ function setLevel(a: HTMLMediaElement, v: number) {
 }
 /** Fade an element's level to a target over ms; resolves when done. A newer fade on the same element takes over at
  *  once, so an old fade-up can never leave the music loud under the next line. */
+/** The track that plays while a clock runs on her (audio/music/danger.mp3 in each book that has such a game). */
+const DANGER = "danger";
+/** A scene with something she must do against the clock: a timed game, a duel, or a talk against the clock. */
+const racing = (sc: Scene) => !!sc.conversation?.timeout || [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])].some((b) => b.gesture && (b.gesture.kind === "duel" || (b.gesture.within && b.gesture.fail)));
+
 function fadeTo(a: HTMLMediaElement, target: number, ms = FADE_MS): Promise<void> {
   const id = (fades.get(a) ?? 0) + 1;
   fades.set(a, id);
@@ -158,7 +163,9 @@ function fadeTo(a: HTMLMediaElement, target: number, ms = FADE_MS): Promise<void
       if (fades.get(a) !== id) return resolve();
       const k = Math.min(1, (performance.now() - t0) / ms);
       setLevel(a, start + (target - start) * k);
-      if (k < 1) requestAnimationFrame(step); else resolve();
+      // A timer, not animation frames: frames stop in a hidden page and slow down on a phone saving power, and a fade
+      // that never ends never stops its sound (2026-11-18: a scene's bed played on under every later scene).
+      if (k < 1) setTimeout(step, 33); else resolve();
     };
     step();
   });
@@ -332,6 +339,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const [beatFx, setBeatFx] = useState<Fx | undefined>(undefined);
   const [beatAmb, setBeatAmb] = useState<string | undefined>(undefined);
   const [beatMusic, setBeatMusic] = useState<string | undefined>(undefined); // a written beat names its own music (an imagined stretch); the scene's returns with the next scene
+  // A game against the clock plays the danger track while its clock can run (owner, 2026-11-18: "make more epic music
+  // or fast pace music to trigger anxiety for player... all scene that require player fast reaction").
+  const [danger, setDanger] = useState(false);
+  const calmTrack = useRef<string | null>(null); // the bed to go back to when the danger is over
   // The moment a decision is made, shown plainly so she always knows what she chose.
   const [chosen, setChosen] = useState<string | null>(null);
   const [curtain, setCurtain] = useState(false); // black between scenes
@@ -401,6 +412,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const [tip, setTip] = useState(false);
   const optionsOpenedAt = useRef(0);
   const [slow, setSlow] = useState(false);
+  // Whose words are on screen while their voice is still being made (owner, 2026-11-18: "sometime its so lag that i dont
+  // even know what happen until the scene changes"): a slow bar says the voice is coming.
+  const [voiceWait, setVoiceWait] = useState<string | null>(null);
   const [updateReady, setUpdateReady] = useState(false);
   const [updateLater, setUpdateLater] = useState(false); // "Later": the bar goes until the next check finds it again
   const [featherFall, setFeatherFall] = useState<{ key: number; left: number; top: number } | null>(null);
@@ -532,6 +546,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // Coraline's loading screen (seen on the live site, 2026-11-13).
     ...(book.unvoiced ? [] : beatsOf(scenes).filter((b) => b.text).map((b) => lineUrl(b.text!))),
     ...scenes.filter((sc) => sc.music && sc.music !== "none").map((sc) => assetUrl("music", sc.music!)),
+    ...(scenes.some(racing) ? [assetUrl("music", DANGER)] : []),
     ...[...scenes.map((sc) => sc.ambience), ...beatsOf(scenes).map((b) => b.ambience)].filter((a): a is string => !!a && a !== "none").map((a) => media(`${book.id}/audio/ambience/${a}.mp3`)),
   ];
 
@@ -583,6 +598,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // Everything currently speaking, so a scene change silences it at once.
   const stoppers = useRef(new Set<() => void>());
   const voiceChain = useRef(0); // bumping it stops a multi-speaker reply between speakers
+  // One voice at a time (owner, 2026-11-18: "double voice narration at the same time"): a voice that becomes audible
+  // silences any other still speaking, narrator or character, whatever started it.
+  const audible = useRef(new Set<() => void>());
+  const hush = (keep: () => void) => { for (const s of [...audible.current]) if (s !== keep) s(); audible.current.add(keep); };
   const stopAllVoices = () => {
     voiceChain.current++;
     for (const s of [...stoppers.current]) s();
@@ -622,6 +641,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       clearTimeout(showTimer);
       a.onplaying = a.onended = a.onerror = null;
       stoppers.current.delete(stop);
+      audible.current.delete(stop);
       playing.current.delete(a);
       a.pause();
       if (entry.blob) URL.revokeObjectURL(entry.blob);
@@ -631,7 +651,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const stop = () => finish();
     stoppers.current.add(stop);
     duck();
-    a.onplaying = () => { if (silentMode) a.pause(); else show(); };
+    a.onplaying = () => { if (silentMode) a.pause(); else { hush(stop); show(); } };
     a.onended = holdForReading;
     // No audio for this line: show it and give time to read it.
     const silent = () => {
@@ -685,7 +705,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           })();
           return feed;
         }
-        if (res.ok) return await res.blob();
+        if (res.ok) {
+          const blob = await res.blob();
+          // The backup provider is another person's voice: heard once if it must be, never kept on the phone.
+          return res.headers.get("X-Voice") === "backup" ? Object.assign(blob, { backup: true }) : blob;
+        }
       } catch {
         /* try again */
       }
@@ -715,11 +739,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       if (ducked) unduck();
       stoppers.current.delete(stop);
+      audible.current.delete(stop);
       startRes();
       endRes();
     };
     const begin = () => {
       if (stopped) return;
+      hush(stop);
       if (!ducked) { ducked = true; duck(); }
       setTalking(true);
       startRes();
@@ -1012,6 +1038,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           // or she skips it, the story goes to its dead end, which shows what happened and sends her back.
           const timed = !!(b.gesture.within && b.gesture.fail && book.scenes[b.gesture.fail]);
           if (timed) feel("jolt");
+          if (timed || b.gesture.kind === "duel") setDanger(true);
           // A duel keeps its own time, round by round; every other timed gesture has one clock for the whole of it.
           const clock = timed && b.gesture.kind !== "duel";
           // The clock on a hold, a tap or a swipe starts when her hand first touches the pad: she is never beaten
@@ -1032,6 +1059,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           gestureFail.current = null;
           gestureTouched.current = null;
           setGesture(null);
+          setDanger(false);
           if (b.gesture.reveal) setEyes(null);
           // Eyes kept shut stay shut: black before a hold that opens them, otherwise dark until the next picture.
           if (b.gesture.eyes === "closed") { setEyes(next?.gesture?.reveal ? 0 : 0.1); eyesClosed.current = true; }
@@ -1184,6 +1212,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     setHistory([...before, ...extra, ...segs.map((s) => ({ role: "character" as const, text: s.text, who: s.name }))]);
     const fallback = book.scenes[sceneId]?.conversation?.name ?? nameOf(character);
     for (const sg of segs) logLine(sg.name ?? fallback, sg.text);
+    // The words are up; if the voice is not, a bar says it is on its way, until it is heard (or never comes).
+    const who = segs[0]?.name ?? fallback;
+    let heard = false;
+    void Promise.race([v.started, v.ended]).then(() => { heard = true; setVoiceWait((w) => (w === who ? null : w)); });
+    setTimeout(() => { if (!heard && token === runRef.current) setVoiceWait(who); }, 700);
     return v;
   };
 
@@ -1249,7 +1282,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   async function playScene(id: string, token: number) {
     const sc = book.scenes[id];
     imagined.current.delete(id); // a scene played again offers its imagined stretch again
-    clearTimeout(eyesTimer.current); setEyes(null); setEyesSlow(false); eyesClosed.current = false; // a new scene never opens behind shut eyes
+    clearTimeout(eyesTimer.current); setEyes(null); setEyesSlow(false); eyesClosed.current = false; setDanger(false); setVoiceWait(null); // a new scene never opens behind shut eyes, or to danger music
     // The opening line of the coming conversation is voiced while she watches, so it plays the instant the talk begins.
     if (sc.conversation?.opening && openingVoice.current?.scene !== id) {
       const segs = splitSpeakers(sc.conversation.opening, sc.conversation.speakerNames);
@@ -1449,7 +1482,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     }
     if (c) {
       setBusy(true); // her next line cannot be lost while the scene is about to move on
-      await Promise.race([v.ended, sleep(readingMs(reply.dialogue) + 10_000)]);
+      // The character finishes speaking before the story moves on (owner, 2026-11-18: "npc haven speak finish it got
+      // cut off to next scene"): a voice still being made is waited for (the voice server gives up at 30 s), then
+      // heard to its end. It used to be cut at the reading time plus ten seconds, however late it had started.
+      const began = await Promise.race([v.started.then(() => true), v.ended.then(() => true), sleep(32_000).then(() => false)]);
+      if (began) await Promise.race([v.ended, sleep(90_000)]);
       await waitUnpaused();
       await sleep(700);
       if (token === runRef.current) void choose(c);
@@ -1796,15 +1833,19 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started]);
 
-  // Music follows the scene; a scene without a track keeps the previous one, "none" stops it.
-  const wantedTrack = beatMusic ?? scene.music ?? musicRef.current.track;
+  // Music follows the scene; a scene without a track keeps the previous one, "none" stops it. While a clock runs on her
+  // (a timed game, a duel, a talk against the clock) the danger track plays instead, and the scene's comes back after.
+  const dangerNow = danger || (phase === "talk" && !!scene.conversation?.timeout);
+  const wantedTrack = dangerNow ? DANGER : beatMusic ?? scene.music ?? calmTrack.current;
   useEffect(() => {
     if (!started) return;
     const m = musicRef.current;
     const next = wantedTrack === "none" ? null : wantedTrack ?? null;
+    if (next !== DANGER) calmTrack.current = next;
     if (next === m.track) return;
+    const sharp = next === DANGER || m.track === DANGER; // danger cuts in and out fast
     const old = m.a;
-    if (old) void fadeTo(old, 0).then(() => { old.pause(); releaseAudio(old); });
+    if (old) void fadeTo(old, 0, sharp ? 350 : FADE_MS).then(() => { old.pause(); releaseAudio(old); });
     m.track = next;
     m.a = null;
     if (!next) return;
@@ -1816,7 +1857,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // From the phone's saved copy when it has one (the loading page put it there), else streamed.
     void fromPhone(a, assetUrl("music", next)).then(() => {
       if (m.a !== a) return; // the scene moved on before the track arrived
-      a.play().then(() => void fadeTo(a, bedTarget())).catch(() => { /* missing track or blocked: silence */ });
+      a.play().then(() => void fadeTo(a, bedTarget(), sharp ? 450 : FADE_MS)).catch(() => { /* missing track or blocked: silence */ });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantedTrack, started]);
@@ -2095,7 +2136,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           const mute = await saveVoices(lines, async (v) => {
             if (!navigator.onLine) return null;
             const b = await fetchVoice(v.text, v.character, v.speaker);
-            return b instanceof Blob ? b : null;
+            return b instanceof Blob && !(b as Blob & { backup?: boolean }).backup ? b : null;
           }, (d) => setSavedBook((s) => (s ? { done: s.all - lines.length + d, all: s.all } : s)));
           setSavedBook((s) => (s ? { ...s, done: s.all, missing: lost, mute } : s));
           // Said once on this phone, the first time the whole book is really on it: she knows it is ready for a flight.
@@ -2408,6 +2449,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           playSfx={playSfx}
           setSound={(s) => { if (s.ambience) setBeatAmb(s.ambience); if (s.music) setBeatMusic(s.music); }}
           showPicture={showPicture}
+          showStill={(still) => { show({ still } as Beat); }}
           logLine={logLine}
           softNote={softNote}
           ripple={showRipple}
@@ -2438,8 +2480,16 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             )}
             {busy && history[history.length - 1]?.role !== "character" && (
               <p className="typing" aria-live="polite">
-                <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
+                <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)\b| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 {slow && <span className="slow">still coming, one moment…</span>}
+                <span className="waitbar" aria-hidden="true"><i /></span>
+              </p>
+            )}
+            {!busy && voiceWait && phase === "talk" && (
+              <p className="typing voicing" aria-live="polite">
+                <span className="who">{voiceWait}</span> is about to speak<span className="dots" aria-hidden="true"><i /><i /><i /></span>
+                <span className="slow later">the voice is slow today: the words are above</span>
+                <span className="waitbar" aria-hidden="true"><i /></span>
               </p>
             )}
           </div>

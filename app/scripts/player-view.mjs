@@ -79,7 +79,7 @@ for (const sid of order) {
   // calls her back if it does not. The beats in between are written while she plays and are not in this script.
   if (s.imagine) {
     const im = s.imagine;
-    block.push(`  [SHE STEERS, up to ${im.maxBeats} turns. On screen: "${im.prompt}" She types anything, taps a thing in the picture (${(im.things ?? []).map((t) => t.label).join(", ")}), or taps one of: ${im.offers.map((o) => `"${o}"`).join(" / ")}. Each turn the story writes what happens next.]`);
+    block.push(`  [SHE STEERS, up to ${im.maxBeats} turns. On screen: "${im.prompt}" She types anything, taps a thing in the picture (${(im.things ?? []).map((t) => t.label).join(", ")}), or taps one of: ${im.offers.map((o) => `"${o}"`).join(" / ")}. Each turn the story writes what happens next.${im.roam?.length ? ` She may walk anywhere among: ${im.roam.map((k) => book.places?.[k]?.name ?? k).join(", ")}; the picture follows her, and whoever is there answers.` : ""}]`);
     for (const m of Object.values(im.moves ?? {})) {
       if (m.takes) block.push(`    [if ${m.when.replace(/\.$/, "")}: this part ends, the story calls her back with the lines below, and then plays "${(s.choices ?? []).find((c) => c.id === m.takes)?.text}" as if she had chosen it]`);
       else if (m.ends) block.push(`    [if ${m.when.replace(/\.$/, "")}: this part ends${m.ripple ? `; shown: ${m.ripple}` : ""}]`);

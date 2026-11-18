@@ -34,6 +34,8 @@ export const models = {
   // A different provider's text-to-speech model, for when every gpt-audio channel is down or rate-limited
   // (owner, 2026-10-25: AI replies came back silent while gpt-audio-1.5 had no channel and gpt-audio returned 429).
   ttsBackup: process.env.MODEL_TTS_BACKUP ?? "gemini-3.1-flash-tts-preview",
+  // The main live voice since 2026-11-18, when gpt-audio left the gateway: every character in their voice-sheet voice.
+  ttsMain: process.env.MODEL_TTS_MAIN ?? "gemini-3.1-flash-tts-preview",
   // A third provider's voice (StepFun), for when both of the above are gone at once (owner, 2026-11-12: "Why is this
   // happening again. The app is not reading out AI generated reply": all three voices had no channel that day).
   ttsLast: process.env.MODEL_TTS_LAST ?? "step-1o-audio",

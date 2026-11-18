@@ -26,6 +26,28 @@ export async function measure(buf: Buffer): Promise<Take | null> {
   }
 }
 
+/** The take as sound samples (for trimming a take's dead air). */
+export async function decode(buf: Buffer): Promise<{ pcm: Float32Array; sampleRate: number } | null> {
+  const decoder = new MPEGDecoder();
+  try {
+    await decoder.ready;
+    const { channelData, samplesDecoded, sampleRate } = decoder.decode(new Uint8Array(buf));
+    return channelData[0] && samplesDecoded ? { pcm: channelData[0].slice(0, samplesDecoded), sampleRate } : null;
+  } finally {
+    decoder.free();
+  }
+}
+
+/**
+ * A take whose only fault is quiet at the end (the voice model pads many takes with two to seven seconds of silence):
+ * every word is there, so the silence is cut instead of the take thrown away. Throwing such takes away sent whole
+ * lines to the backup provider, a different person's voice (owner, 2026-11-18: "said by different person voice").
+ * A take that lost words goes quiet too, so it must also have enough voice for its words.
+ */
+export function onlyPadded(t: Take, words: number): boolean {
+  return t.tail > 1.5 && flaw({ ...t, tail: 0, seconds: t.seconds - t.tail }, words) === null && t.speaking >= words / 4.5;
+}
+
 /** The same reading for raw audio (the backup voice returns 16-bit PCM, wrapped as WAV). */
 export function measurePcm(pcm: Float32Array, samples: number, sampleRate: number): Take | null {
   const w = Math.max(1, Math.round(sampleRate * WINDOW));

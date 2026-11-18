@@ -22,6 +22,7 @@ const MOODS = ["neutral", "warm", "wary", "hostile", "amused", "afraid", "grievi
 
 interface Turn { role: "player" | "story"; text: string }
 interface Body {
+  at?: string; // free play: the place she is in now (a key of the stretch's roam)
   bookId: string;
   sceneId: string;
   turns: Turn[]; // this stretch so far: her lines and the beats that answered them (as plain text)
@@ -46,17 +47,21 @@ function movesLeft(im: Imagine, p: Profile, bookId: string): Record<string, Cons
 }
 
 /** The first call: the beat itself. Its rules are the reply qualities of plan-coraline.md, section 2. */
-function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string; earlier?: string[] }) {
-  const { book, scene, im, cast, profile: p, beatNo, steer, earlier = [] } = args;
+function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string; earlier?: string[]; here?: string | null; peopleOf?: (k: string) => string[] }) {
+  const { book, scene, im, cast, profile: p, beatNo, steer, earlier = [], here = null, peopleOf = () => [] } = args;
+  const roam = (im.roam ?? []).filter((k) => book.places?.[k]);
+  const at = here ? book.places![here] : null;
+  // In free play each person is told where they are now; only those in her place may speak this beat.
+  const whereIs = (key: string) => { const k = roam.find((r) => peopleOf(r).includes(key)); return roam.length && k && k !== (here ?? roam[0]) ? ` Now in ${book.places![k].name} (not with her: may speak only if she goes there).` : ""; };
   // The story's fixed moments she can reach by her own play (Consequence.takes / ends): the beat stops at their edge.
   const arrivals = Object.values(movesLeft(im, p, book.id)).filter((c) => c.takes || c.ends).map((c) => `- ${c.when}`).join("\n");
-  const leaning = !!im.goal && beatNo * 2 > im.maxBeats;
+  const leaning = !!im.goal && beatNo > (im.leanFrom ?? Math.floor(im.maxBeats / 2));
   const summary = scene.summary ?? scene.beats.filter((b) => b.text && !b.if).map((b) => b.text).join(" ");
   const people = Object.entries(cast).map(([key, c]) => {
     const rel = relationOf(p, key);
     // Their own memory: only what she said and did where they were (or where they were watching).
     const own = recallOf(p, book.id, key).filter((r) => r.id !== scene.id).slice(-5).map(recallLine).join("\n  ");
-    return `- "${key}" = ${c.name}. Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
+    return `- "${key}" = ${c.name}.${whereIs(key)} Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
   }).join("\n");
   const alone = recallOf(p, book.id).filter((r) => r.id !== scene.id && !r.by.length).slice(-6).map(recallLine).join("\n");
   const marks = (p.marks?.[book.id] ?? []).slice(-8).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
@@ -66,7 +71,8 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
   return [
     `You are the storyteller of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}, who plays Coraline at her own adult age; everything she sends is what ${p.name} says or does inside the story. She has just told you what she does. Write what happens next: one short beat. Never mention options, choices, the game, or that this is a story.`,
     `SCENE: ${scene.title}. What the audience has just seen: ${summary}`,
-    `THE PLACE: ${im.place}`,
+    `THE PLACE: ${at ? at.describe : im.place}`,
+    roam.length > 1 ? `SHE MAY GO ANYWHERE SHE LIKES. This is free play: follow her. These are the places she can reach from here (key: what it is). If what she does takes her to one of them, write this beat THERE, the moment she arrives, and set "place" to its key; if she stays, "place" is null. Never move her anywhere she did not choose, and never stop her going:\n${roam.filter((k) => k !== (here ?? roam[0])).map((k) => `- ${k}: ${book.places![k].name}`).join("\n")}${here ? `\n- ${roam[0]}: ${book.places![roam[0]]?.name ?? "where this began"}` : ""}` : "",
     `WHO IS HERE (only these may speak; use the quoted key as "who"):\n${people}`,
     `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
     alone ? `WHAT SHE DID WHERE NOBODY SAW (only the narrator knows it; no person here may speak of it):\n${alone}` : "",
@@ -86,7 +92,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     arrivals ? `10. THRESHOLDS. These moments belong to the story's next scene, which is already filmed. If what she has just done amounts to one of them, do NOT play it out: bring her to its very edge and stop there, the last paragraph still open:\n${arrivals}` : "",
     `SOUND. The beat is never silent. "ambience": exactly one of [${sounds.ambience.join(", ")}]. "music": exactly one of [${sounds.music.join(", ")}] (the one that fits how the room feels now). Each paragraph has "sfx": null, or, only if that paragraph really contains the sound, one of these (at most two paragraphs in a beat):\n${Object.entries(sounds.sfx).map(([id, what]) => `- ${id}: ${what}`).join("\n") || "- (none)"}\nUse no name that is not on these lists.`,
     steer ? `SHE DID NOT LIKE YOUR LAST BEAT. Write that same moment again, not a later one, this way: ${steer}. Keep what she did; change how it is told and what the others do.` : "",
-    `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room), ambience, music, read, masks, leak (the one narrator sentence, copied exactly from your paragraphs, that shows the physical sign of what someone really feels), paragraphs (an array of {"who", "text", "sfx"}).`,
+    `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room),${roam.length > 1 ? ` place (a key from the places she can reach, or null),` : ""} ambience, music, read, masks, leak (the one narrator sentence, copied exactly from your paragraphs, that shows the physical sign of what someone really feels), paragraphs (an array of {"who", "text", "sfx"}).`,
   ].filter(Boolean).join("\n\n");
 }
 
@@ -158,13 +164,19 @@ export async function POST(req: Request) {
     playerLine: cleanString(raw.playerLine, LIMITS.line) ?? "",
     steer: cleanString(raw.steer, 120),
     profile: cleanProfile(raw.profile),
+    at: cleanString(raw.at, 40),
   };
   const book = getBook(body.bookId);
   const scene = book && Object.hasOwn(book.scenes, body.sceneId) ? book.scenes[body.sceneId] : undefined;
   const im = scene?.imagine;
   if (!book || !scene || !im) return NextResponse.json({ error: "unknown scene" }, { status: 400 });
+  // Free play: where she is now (one of the stretch's places, else where it starts), and everyone in the places she can
+  // reach (each said to be where they are; only those in her place may speak in this beat, but she may walk to the others).
+  const roam = (im.roam ?? []).filter((k) => book.places?.[k]);
+  const here = body.at && roam.includes(body.at) && body.at !== roam[0] ? body.at : null;
+  const peopleOf = (k: string) => (book.places?.[k]?.people ?? []).filter((w) => !(im.away ?? []).includes(w));
   const cast: Record<string, CharacterCard> = {};
-  for (const key of im.cast) { const c = getCharacter(book.id, key); if (c) cast[key] = c; }
+  for (const key of [...(here ? peopleOf(here) : im.cast), ...roam.flatMap(peopleOf), ...im.cast]) { const c = getCharacter(book.id, key); if (c && !cast[key]) cast[key] = c; }
   const sounds = book.sounds ?? { music: [], ambience: [], sfx: {} };
   // The cap (lib/server/budget.ts): past it, no beat is written and the panel lets the authored story carry on.
   if (!mockMode) { const budget = await spend(); if (budget.over) { console.log(`imagine: not written, ${budget.reason}`); return NextResponse.json({ error: "capped", reason: budget.reason }, { status: 429 }); } }
@@ -178,7 +190,7 @@ export async function POST(req: Request) {
   const beatNo = Math.min(im.maxBeats, toldSoFar + (body.steer ? 0 : 1));
   const did = body.steer ? body.turns.filter((t) => t.role === "player").at(-1)?.text ?? "" : body.playerLine.trim();
   const messages = [
-    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier }) },
+    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
     { role: "user", content: body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
   ];
@@ -214,7 +226,7 @@ export async function POST(req: Request) {
         return ctrl.close();
       }
       // 1. The paragraphs, and at once to her.
-      let told: Para[] = [], head = { mood: "neutral", ambience: null as string | null, music: null as string | null }, writer = "", lastErr: unknown;
+      let told: Para[] = [], head = { mood: "neutral", ambience: null as string | null, music: null as string | null }, writer = "", lastErr: unknown, moved: string | null = null;
       for (const model of order) {
         try {
           // Room to spare: the newer models think before they write, and that thinking is counted against this limit
@@ -231,6 +243,7 @@ export async function POST(req: Request) {
           // A beat far under its form (a model that wrote two lines) is refused while another model can still be asked.
           if ((told.length < 3 || told.reduce((n, x) => n + words(x.text), 0) < 60) && model !== order.at(-1)) throw new Error("no paragraphs");
           // A name off the lists (2026-11-18: "rain" and "rain-day" swapped) falls back to the scene's own sound: never silent.
+          moved = typeof j.place === "string" && roam.includes(j.place) && j.place !== (here ?? roam[0]) ? j.place : null;
           head = { mood: pick(j.mood, MOODS) ?? "neutral", ambience: pick(j.ambience, sounds.ambience) ?? pick(scene.ambience, sounds.ambience) ?? sounds.ambience[0] ?? null, music: pick(j.music, sounds.music) ?? pick(scene.music, sounds.music) ?? sounds.music[0] ?? null };
           reportModel(model, true);
           writer = model;
@@ -243,7 +256,7 @@ export async function POST(req: Request) {
         }
       }
       if (!told.length) { put({ error: String((lastErr as Error)?.message ?? "no reply").slice(0, 120) }); return ctrl.close(); }
-      put({ head });
+      put({ head: moved ? { ...head, place: moved, still: book.places![moved].still, name: book.places![moved].name } : head });
       for (const p of told) put({ p });
       afterResponse(() => charge("beat")); // counted against the cap: the game made it (lib/server/budget.ts)
       const toldAt = Date.now() - T0;

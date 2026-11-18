@@ -64,7 +64,7 @@ for (const s of spec.shots) {
     id: s.id, kind: "scenes", model: s.model, seconds: s.seconds,
     keyframe: s.keyframe.use ? join(ROOT, s.keyframe.use) : KF(s.id),
     // Owner rule 2026-11-04: a clip that shows the sphere keeps its size and Aurie's (spec.sphere.motion).
-    prompt: `${s.motion}${spec.sphere && (s.sphere ?? /sphere/i.test(`${s.keyframe.prompt ?? ""} ${s.motion}`)) && !s.motion.includes("SCALE LOCK") ? ` ${spec.sphere.motion}` : ""} ${spec.camera} ${spec.keep}`,
+    prompt: `${s.motion}${spec.sphere && (s.sphere ?? /\bsphere\b/i.test(`${s.keyframe.prompt ?? ""} ${s.motion}`)) && !s.motion.includes("SCALE LOCK") ? ` ${spec.sphere.motion}` : ""} ${spec.camera} ${spec.keep}`,
     out: join(OUT, `${s.id}.mp4`),
     who: likenessOf(s.identity ?? []),
   });

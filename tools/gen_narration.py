@@ -60,7 +60,7 @@ def speakers(book):
     """Text -> character key for every beat a character says in their own voice ("who"); the rest are the narrator's."""
     out = {}
     for sc in book["scenes"].values():
-        for b in list(sc.get("beats", [])) + [a for c in sc.get("choices", []) for a in c.get("aftermath", [])]:
+        for b in list(sc.get("beats", [])) + list((sc.get("imagine") or {}).get("back", [])) + [a for c in sc.get("choices", []) for a in c.get("aftermath", [])]:
             if b.get("who") and (b.get("text") or "").strip():
                 out[b["text"].strip()] = b["who"]
     return out
@@ -72,11 +72,38 @@ def character_voice(who):
     return card.get("ttsVoice") or "marin", ("You are an actor speaking one line of dialogue in a film, in character, to the person in front of you. "
             f"{card.get('voiceDirection') or ''} Natural, present, as if in the same room. Add nothing to the words.")
 
+def sheet_voice(who):
+    """(Gemini voice, direction) for a character from the voice sheet (app/src/content/voices.json), which the live
+    voice reads too, so a written line and a live reply are the same person (owner, 2026-11-18)."""
+    sheet = json.load(open(os.path.join(ROOT, "app", "src", "content", "voices.json"), encoding="utf-8"))
+    v = sheet.get(BOOK_ID, {}).get(who)
+    return (v["voice"], v["direction"]) if v else (None, None)
+
+def gemini_tts(text, voice, direction):
+    """Gemini's text-to-speech model through the gateway: 24 kHz PCM, made into an MP3 like every other line."""
+    import imageio_ffmpeg
+    base = os.environ["INFISTAR_BASE_URL"].rstrip("/")
+    base = base[:-3] if base.endswith("/v1") else base
+    model = os.environ.get("MODEL_TTS_MAIN", "gemini-3.1-flash-tts-preview")
+    # Google's layout for its speech model (notes, then TRANSCRIPT): asked in one sentence, a short line came back with
+    # its direction read aloud (2026-11-18).
+    body = json.dumps({"contents": [{"parts": [{"text": f"# AUDIO PROFILE\n## DIRECTOR'S NOTES\n{direction}\n## TRANSCRIPT\n{text}"}]}],
+                       "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
+    req = urllib.request.Request(f"{base}/v1beta/models/{model}:generateContent", data=body, headers={"Authorization": f"Bearer {os.environ['INFISTAR_API_KEY']}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        j = json.load(r)
+    part = next((p["inlineData"] for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []) if p.get("inlineData", {}).get("data")), None)
+    if not part: raise RuntimeError("no audio in response")
+    rate = int(re.search(r"rate=(\d+)", part.get("mimeType", "")).group(1)) if "rate=" in part.get("mimeType", "") else 24000
+    out = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "pipe:0", "-codec:a", "libmp3lame", "-b:a", "96k", "-f", "mp3", "-"],
+                         input=base64.b64decode(part["data"]), capture_output=True, check=True)
+    return out.stdout
+
 def lines(book):
     """(scene id, text) for every narrated beat and choice aftermath, without duplicates."""
     out, seen = [], set()
     for sid, sc in book["scenes"].items():
-        beats = list(sc.get("beats", []))
+        beats = list(sc.get("beats", [])) + list((sc.get("imagine") or {}).get("back", []))
         for c in sc.get("choices", []):
             beats += c.get("aftermath", [])
         for b in beats:
@@ -385,12 +412,24 @@ def main():
         if os.path.exists(path) and not force:
             skipped += 1; continue
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        if text in who and engine != "gateway":
+        if engine == "gemini" and text not in who:
+            skipped += 1; continue  # the Gemini engine records the characters' own lines; the narrator keeps his
+        if text in who and engine not in ("gateway", "gemini"):
             print(f"- {sid} {line_id(text)}: {who[text]}'s own line is recorded only with --engine gateway (the characters' voices)", flush=True)
             skipped += 1; continue
         line_voice, line_direction = character_voice(who[text]) if text in who else (voice, DIRECTION)
         try:
-            if engine == "gateway":
+            if engine == "gemini":
+                g_voice, g_direction = sheet_voice(who[text])
+                if not g_voice: raise RuntimeError(f"{who[text]} is not on the voice sheet")
+                for take in range(1, 4):
+                    data = gemini_tts(text, g_voice, g_direction)
+                    why = problem(text, data, tone=False)
+                    if not why: break
+                    print(f"  take {take} of {line_id(text)} rejected: {why}", flush=True)
+                else:
+                    raise RuntimeError(f"no clean take in 3 tries (last: {why})")
+            elif engine == "gateway":
                 dull = []  # takes whose only fault is tone: pace_lines lifts the treble of a dull one
                 for take in range(1, 5):
                     data = gateway_tts(text, line_voice, line_direction)

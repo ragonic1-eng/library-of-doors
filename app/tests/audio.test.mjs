@@ -45,12 +45,13 @@ function narrator(t) {
   const pausedRef = { current: false };
   const stoppers = { current: new Set() }, playing = { current: new Set() };
   let shown = 0, ducks = 0;
+  const voices = oneVoice();
   const snippet = player.slice(player.indexOf('  const playLine ='), player.indexOf('  /** Fetch a character'));
   // Everything the narrator code reaches for in the player, handed in: the recorded line is ready at once.
-  const make = new Function('book','makeLine','remoteAudio','lineUrl','lineCache','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','readingMs','mixer','attach','setLevel','softNote','URL',
+  const make = new Function('book','makeLine','remoteAudio','lineUrl','lineCache','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','readingMs','mixer','attach','setLevel','softNote','URL','audible','hush',
     stripTypeScriptTypes(snippet) + '\nreturn playLine;');
   const playLine = make({ id: 'sandman' }, () => ({ a: audio, ready: Promise.resolve() }), () => audio, ()=>'test.mp3', {current:new Map()}, stoppers, playing,
-    ()=>ducks++, ()=>ducks--, pausedRef, {current:1}, watchPlayback, ()=>2200, {current:null}, ()=>{}, ()=>{}, ()=>{}, {revokeObjectURL(){}});
+    ()=>ducks++, ()=>ducks--, pausedRef, {current:1}, watchPlayback, ()=>2200, {current:null}, ()=>{}, ()=>{}, ()=>{}, {revokeObjectURL(){}}, voices.audible, voices.hush);
   const ended = playLine('Slow dramatic speech.', ()=>shown++);
   return {tick,audio,pausedRef,stoppers,playing,ended,shown:()=>shown,ducks:()=>ducks};
 }
@@ -111,15 +112,18 @@ test('book.json alone chooses the music for each scene, and every named track ex
 
 // Let the voice code finish its asynchronous setup (fetching, levelling) before driving playback.
 const settle = async (h) => { for (let i = 0; i < 50 && !h.a.onplaying; i++) await Promise.resolve(); };
+/** The player's one-voice-at-a-time rule, as it is in the player. */
+function oneVoice() { const audible = { current: new Set() }; return { audible, hush: (keep) => { for (const s of [...audible.current]) if (s !== keep) s(); audible.current.add(keep); } }; }
 function character(t, text = 'A long and slow character reply.') {
   const tick=clock(t);
   const a={currentTime:0,pauseCount:0,play:()=>Promise.resolve(),pause(){this.pauseCount++;}};
   let ducks=0, revoked=0;
   const stoppers={current:new Set()},playing={current:new Set()},pausedRef={current:false};
+  const voices=oneVoice();
   const snippet=player.slice(player.indexOf('  const playVoice ='),player.indexOf('  /** A whole reply'));
   // A voice here is a whole take (a file), not one played as it arrives: PcmFeed is a class nothing here is made from.
-  const make=new Function('useCallback','Audio','URL','setTalking','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','speechChunks','waitUnpaused','mixer','levelVoice','PcmFeed','playFeed','voiceMissed','phoneVoiceRef','softNote','sleep',stripTypeScriptTypes(snippet)+'\nreturn playVoice;');
-  const playVoice=make(f=>f,function(){return a;},{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>revoked++},()=>{},stoppers,playing,()=>ducks++,()=>ducks--,pausedRef,{current:1},watchPlayback,speechChunks,async()=>{},{current:null},async()=>false,class PcmFeed{},()=>{throw new Error('not a streamed voice')},{current:false},{current:false},()=>{},async()=>{});
+  const make=new Function('useCallback','Audio','URL','setTalking','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','speechChunks','waitUnpaused','mixer','levelVoice','PcmFeed','playFeed','voiceMissed','phoneVoiceRef','softNote','sleep','audible','hush',stripTypeScriptTypes(snippet)+'\nreturn playVoice;');
+  const playVoice=make(f=>f,function(){return a;},{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>revoked++},()=>{},stoppers,playing,()=>ducks++,()=>ducks--,pausedRef,{current:1},watchPlayback,speechChunks,async()=>{},{current:null},async()=>false,class PcmFeed{},()=>{throw new Error('not a streamed voice')},{current:false},{current:false},()=>{},async()=>{},voices.audible,voices.hush);
   const voice=playVoice(Promise.resolve(new Blob(['audio'])),text);
   return {a,tick,stoppers,playing,voice,ducks:()=>ducks,revoked:()=>revoked};
 }
