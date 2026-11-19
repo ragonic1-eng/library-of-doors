@@ -1870,7 +1870,10 @@
         "goal": "The afternoon leads to the drawing room, with the black key in her hand, at the small door in the corner. Until then the flat and the house are hers: the actresses or Mr Bobo may be visited, and are ordinary, kind and odd. The door in the corner stays shut until she opens it.",
         "back": [
           {
-            "text": "Sooner or later, you are back in the kitchen."
+            "text": "Sooner or later, you are back in the kitchen.",
+            "unless": [
+              "C_KEY_DOWN"
+            ]
           },
           {
             "who": "dream",
@@ -2720,11 +2723,11 @@
         },
         "goal": "The flat is hers to search for as long as she likes, and it shows her a little more of what is wrong with it each time. Sooner or later she leaves it one of three ways: out of the front door into the garden, where a cat is waiting; down the steps to the door ringed with lights; or back through the pale blue door into the passage, to go home.",
         "roam": [
+          "other-flat-view",
           "other-hall",
           "other-kitchen",
           "other-study",
           "other-bedroom",
-          "other-flat-view",
           "other-drawing-room"
         ],
         "leanFrom": 9

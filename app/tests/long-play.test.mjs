@@ -55,6 +55,12 @@ test('who is with her is one reckoning for the writer, her memory and the check 
   assert.deepEqual(presentAt(book, S['2.1'].imagine, 'study'), []);
   assert.deepEqual(presentAt(book, S['2.1'].imagine, 'actresses-flat'), ['spink', 'forcible']);
   assert.deepEqual(presentAt(book, S['2.2'].imagine, null), S['2.2'].imagine.cast, 'a stretch with no places: its cast');
+  // 2.32 opens on the picture of the other parents watching from the kitchen doorway: they are with her there.
+  assert.deepEqual(presentAt(book, S['2.32'].imagine, null), ['other-mother', 'other-father']);
+  assert.match(story, /is in the opening picture \(\$\{opening\.still\}\) but not with her where free play begins/);
+  // Alone, the voices still hear how she is; and a room with nobody in it is said before she walks there.
+  assert.match(route, /still hears how she is \(a bang, a long quiet, a voice that shakes or laughs\) and answers that/);
+  assert.match(route, /nobody there: if she goes, at least two paragraphs are still spoken/);
   assert.match(route, /const withHer = presentAt\(book, im, here\)/, 'the writer is told the same');
   assert.match(route, /Not at home this time, whatever the words above say/, 'a room whose person is out says so');
   assert.match(route, /NOBODY IS WITH HER HERE\. Still at least two paragraphs are spoken/, 'alone, she hears the house, never sees anyone walk in');

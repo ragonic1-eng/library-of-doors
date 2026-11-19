@@ -219,7 +219,7 @@
     [if Aurie visits the actresses downstairs or Mr Bobo upstairs, shown: Downstairs, a dog barks once, and stops.]
     [if Aurie gives up on the afternoon: she lies down, sulks, or wants the day to move on: this part ends]
     [when her turns run out, or she walks on, the story calls her back:]
-    Sooner or later, you are back in the kitchen.
+    Sooner or later, you are back in the kitchen.   <not if in the part she steers in The black key, Aurie takes the black key down from its hook, or goes to the door in the corner with it.>
     Your thought: "The mice didn't know which door. I do."   <only if you chose "Which door do they mean?" (The fog)>
     Your thought: "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
     The keys hang on hooks, high by the kitchen door.   <not if in the part she steers in The black key, Aurie takes the black key down from its hook, or goes to the door in the corner with it.>
@@ -319,7 +319,7 @@
   Your other parents watch from the kitchen doorway, smiling.
   Through the glass of the front door: a garden, and below it a door ringed with flashing bulbs.
   Your thought: "A garden. From the kitchen window there was nothing out there at all."
-  [SHE STEERS, up to 16 turns. On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next. She may walk anywhere among: the other hall, the other kitchen, the other father's study, the other bedroom, the other flat's front door, the other drawing room; the picture follows her, and whoever is there answers.]
+  [SHE STEERS, up to 16 turns. On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next. She may walk anywhere among: the other flat's front door, the other hall, the other kitchen, the other father's study, the other bedroom, the other drawing room; the picture follows her, and whoever is there answers.]
     [if Aurie opens or searches something she was not invited to, looking for the truth about this place, shown: Behind you, very softly, a door closes.]
     [if Aurie lets herself be charmed by the flat or the other parents' kindness, shown: It would be so easy to stay.]
     [if Aurie goes out of the front door into the garden: this part ends]

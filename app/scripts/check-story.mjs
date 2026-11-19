@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { narratorPrint } from "./you-lines.mjs";
+import { presentAt } from "../src/lib/state/profile.ts";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BOOKS = join(APP, "src", "content", "books");
@@ -365,6 +366,10 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     // A talk after the stretch is her own way to the choices; otherwise her play must be able to arrive (takes or ends).
     if ((sc.choices ?? []).length && !sc.conversation && im.maxBeats > 3 && !Object.values(im.moves ?? {}).some((m) => m.takes || m.ends)) err(`${at}: a long stretch before choices must let her own play arrive at one of them (a move with "takes" or "ends")`);
     if (!(im.back ?? []).some((b) => b.text)) err(`${at}: an imagined stretch must name the beat that calls her back`);
+    // Whoever is in the picture she sees as free play opens is with her where it begins (2.32 began in an empty hall
+    // while its picture showed the other parents watching; long walk, 2026-11-20).
+    const opening = (sc.beats ?? []).filter((b) => b.still).at(-1);
+    if ((im.roam ?? []).length > 1 && opening) for (const w of (opening.cast ?? []).filter((c) => !c.startsWith("aurie"))) if (!presentAt(book, im, null).includes(w)) err(`${at}: "${w}" is in the opening picture (${opening.still}) but not with her where free play begins (${im.roam[0]})`);
     // Free play: every place she can roam to exists, has its picture, and holds only people with a card.
     for (const k of im.roam ?? []) {
       const pl = book.places?.[k];
