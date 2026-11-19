@@ -2162,7 +2162,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       begin(book.start);
     };
     const chapterTitle = book.scenes[chapterOf(sceneId)]?.episodeTitle ?? scene.title;
-    const firstPicture = (id: string) => { for (const b of book.scenes[id]?.beats ?? []) { if (b.still) return stillUrl(b.still); if (b.clip) return posterUrl(b.clip); } return null; };
+    // The start screen never shows the picture she has to open her eyes on (owner, 2026-11-19: "Player already saw
+    // aurie scene before eye open?!"): a book that opens behind shut eyes has a dark start screen.
+    const firstPicture = (id: string) => { for (const b of book.scenes[id]?.beats ?? []) { if (b.still || b.clip) return b.gesture?.reveal ? null : b.still ? stillUrl(b.still) : posterUrl(b.clip!); } return null; };
     const art = firstPicture(resuming ? chapterOf(sceneId) : book.start) ?? firstPicture(book.start);
     if (entered && !loading && !gateOpened.current) return <main className="stage"><AutoBegin go={() => begin()} />{art && <div className="gate art waiting"><img className="gate-art" src={art} alt="" /><div className="gate-title">{book.title}</div></div>}</main>;
     if (loading) {
