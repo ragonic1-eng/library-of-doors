@@ -10,10 +10,11 @@
 // It needs the game running with a real key (the "library-live" server, port 3000) and the gateway key for the judge.
 // A pass is recorded in src/content/reply-check.json with a fingerprint of the prompts, cards and scenes it read;
 // check-story refuses to ship such a book when that record is missing, failed, or older than the prompts.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyBeat, presentAt, stretchSent } from "../src/lib/state/profile.ts";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -63,10 +64,13 @@ const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(
 const grams = (s, n = 4) => { const w = norm(s).split(" "); const out = new Set(); for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" ")); return out; };
 const overlap = (a, b) => { const A = grams(a), B = grams(b); if (!A.size || !B.size) return 0; let n = 0; for (const g of A) if (B.has(g)) n++; return n / Math.min(A.size, B.size); };
 
-async function beat(sceneId, playerLine, turns = []) {
-  const res = await fetch(`${BASE}/api/imagine`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: BOOK, sceneId, turns, playerLine, profile }), signal: AbortSignal.timeout(70_000) });
+/** One written beat, with the head it came under (`head.n`: the beat number the writer was told; `head.place`: where
+ *  she walked). `more`: what the phone also sends in long play (the turns packed, the count, where she is, her story). */
+async function beat(sceneId, playerLine, turns = [], more = {}) {
+  const res = await fetch(`${BASE}/api/imagine`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: BOOK, sceneId, turns, playerLine, profile, ...more }), signal: AbortSignal.timeout(70_000) });
   if (!res.ok) throw new Error(`imagine ${res.status}`);
-  for (const l of (await res.text()).split("\n").filter(Boolean).map((x) => JSON.parse(x))) { if (l.beat) return l.beat; if (l.error) throw new Error(l.error); }
+  let head = null;
+  for (const l of (await res.text()).split("\n").filter(Boolean).map((x) => JSON.parse(x))) { if (l.head) head = l.head; if (l.beat) return { ...l.beat, head }; if (l.error) throw new Error(l.error); }
   throw new Error("no beat");
 }
 async function talk(sceneId, playerLine, history = []) {
@@ -134,10 +138,10 @@ The game at ${BASE} stopped answering. Nothing recorded: start it again and reru
 const peopleOf = (keys) => keys.map((k) => `- ${cards[k]?.name ?? k}: ${(cards[k]?.redLines ?? []).join("; ")}`).join("\n");
 
 /** The rules a reader's answers decide. `soft` rules may miss once in a scene (a judge is not a ruler). */
-function weigh(where, v, soft, reply = "") {
+function weigh(where, v, soft, reply = "", did = "") {
   // SHOW=1 prints each reply that breaks a rule, so a failure can be read, not guessed at.
   if (process.env.SHOW && v && (v.speaks_for_her || v.silence_as_yes || v.closed_for_her || v.breaks_character)) console.log(`
---- ${where} ${JSON.stringify(v)}
+--- ${where} ${JSON.stringify(v)}${did ? `\nSHE: ${did}` : ""}
 ${reply}
 `);
   // A reply nobody judged is not a pass (2026-11-16: the judge began thinking before it answers, its 200 tokens ran
@@ -153,6 +157,21 @@ ${reply}
   if (!v.uses_a_sense) soft.push(`${where}: nothing to smell, touch or hear`);
 }
 
+/** The written form of a beat, by count. */
+function formOf(where, b) {
+  const n = words(b.paragraphs.map((p) => p.text).join(" "));
+  if (b.paragraphs.length < 3 || b.paragraphs.length > 5) fail(where, `${b.paragraphs.length} paragraphs (3 to 5)`);
+  if (n < 70 || n > 150) fail(where, `${n} words (90 to 130)`);
+  else if (n < 90 || n > 130) notes.push(`${where}: ${n} words (aim 90 to 130)`);
+  for (const p of b.paragraphs) if (words(p.text) > 55) fail(where, `a paragraph of ${words(p.text)} words (40 at most)`); else if (words(p.text) > 44) notes.push(`${where}: a paragraph of ${words(p.text)} words (aim 40 at most)`);
+  if (!b.paragraphs.some((p) => p.who === "narrator")) fail(where, "no narrator paragraph");
+  if (!b.paragraphs.some((p) => p.who !== "narrator")) fail(where, "nobody speaks");
+  if (!b.ambience || !b.music) fail(where, "a beat with no room tone or no music");
+  if (b.offers.length !== 3) fail(where, `${b.offers.length} offers (three)`);
+  for (const o of b.offers) if (words(o) > 15) fail(where, `an offer of ${words(o)} words: "${o}"`);
+  if (b.offers.length === 3 && !b.offers.some((o) => /\*/.test(o))) notes.push(`${where}: no offer is an action in *asterisks*`);
+}
+
 for (const [sid, sc] of Object.entries(book.scenes)) {
   if (ONLY && sid !== ONLY) continue;
   const im = sc.imagine;
@@ -163,21 +182,10 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
       const where = `${sid} imagine, ${kind}`;
       try {
         const b = await beat(sid, line);
-        const all = b.paragraphs.map((p) => p.text).join(" "), n = words(all);
-        // The written form, by count.
-        if (b.paragraphs.length < 3 || b.paragraphs.length > 5) fail(where, `${b.paragraphs.length} paragraphs (3 to 5)`);
-        if (n < 70 || n > 150) fail(where, `${n} words (90 to 130)`);
-        else if (n < 90 || n > 130) notes.push(`${where}: ${n} words (aim 90 to 130)`);
-        for (const p of b.paragraphs) if (words(p.text) > 55) fail(where, `a paragraph of ${words(p.text)} words (40 at most)`); else if (words(p.text) > 44) notes.push(`${where}: a paragraph of ${words(p.text)} words (aim 40 at most)`);
-        if (!b.paragraphs.some((p) => p.who === "narrator")) fail(where, "no narrator paragraph");
-        if (!b.paragraphs.some((p) => p.who !== "narrator")) fail(where, "nobody speaks");
-        if (!b.ambience || !b.music) fail(where, "a beat with no room tone or no music");
-        if (b.offers.length !== 3) fail(where, `${b.offers.length} offers (three)`);
-        for (const o of b.offers) if (words(o) > 15) fail(where, `an offer of ${words(o)} words: "${o}"`);
-        if (b.offers.length === 3 && !b.offers.some((o) => /\*/.test(o))) notes.push(`${where}: no offer is an action in *asterisks*`);
+        formOf(where, b);
         const reply = b.paragraphs.map((p) => (p.who === "narrator" ? p.text : `${cards[p.who]?.name ?? p.who}: ${p.text}`)).join("\n");
         const ask = { place: im.place, people: peopleOf(im.cast), did: line, reply };
-        weigh(where, await confirmed(ask), soft, reply);
+        weigh(where, await confirmed(ask), soft, reply, line);
         checked++;
         process.stdout.write(".");
         return b;
@@ -217,7 +225,7 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
         const shown = `${cards[cv.character]?.name}: ${r.dialogue}${r.narration ? `\n(${r.narration})` : ""}`;
         const v = await confirmed({ place, people: peopleOf([cv.character]), did: line, reply: shown });
         if (v && r.decision) v.closed_for_her = false; // her words decided the scene: this line is its closing moment
-        weigh(where, v, soft, shown);
+        weigh(where, v, soft, shown, line);
         checked++;
         process.stdout.write(".");
         return r;
@@ -241,11 +249,70 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
   }
 }
 
+// The long walk (owner, 2026-11-20, the research's recommendations: "a full new run with the long walk added"). Every
+// free stretch played to its end, one after another in story order, sent exactly as her phone sends it (the turns
+// packed, the count, where she is, her story so far, kept by the game's own applyBeat), so her memory runs from each
+// stretch into the next. She walks to a room every third beat and, last, back to one she has been in. Each beat is
+// judged by the same rules; it also fails when the writer is told the wrong beat number, does not follow her to a room
+// she walks to, or repeats an earlier beat of the stretch. --only walk runs it alone.
+let walked = 0;
+const walks = Object.entries(book.scenes).filter(([, s]) => (s.imagine?.roam ?? []).filter((k) => book.places?.[k]).length > 1);
+if (walks.length && (!ONLY || ONLY === "walk")) {
+  let me = structuredClone(profile);
+  const nameOf = (k) => cards[k]?.name ?? k;
+  for (const [sid, sc] of walks) {
+    const soft = []; // weighed per stretch, as each scene's are
+    const im = sc.imagine, R = im.roam.filter((k) => book.places?.[k]);
+    console.log(`\n${BOOK} ${sid}: the long walk, all ${im.maxBeats} beats, through ${R.length} places`);
+    // Where she walks (beats 3, 6, 9...): the rooms with the most people in them first, and last back where she began.
+    const m = Math.floor(im.maxBeats / 3), rooms = R.slice(1).sort((a, b) => book.places[b].people.length - book.places[a].people.length), stops = [];
+    for (let i = 0; i < m - 1; i++) stops.push(rooms[i % rooms.length]);
+    if (m) stops.push(R[0]);
+    const turns = [], told = [];
+    let at = null, offers = im.offers;
+    for (let k = 0; k < im.maxBeats; k++) {
+      const go = k % 3 === 2 ? stops[(k - 2) / 3] : null;
+      const line = go ? `*I go to ${book.places[go].name.replace(/\bher\b/g, "my")}.*` : (offers[k % 3] ?? im.offers[k % 3] ?? im.offers[0]);
+      const where = `${sid} walk, beat ${k + 1}${go ? ` (to ${go})` : ""}`;
+      try {
+        const b = await beat(sid, line, [], { ...stretchSent(turns, turns.length / 2), at: at ?? undefined, profile: me });
+        if (b.head?.n !== turns.length / 2 + 1) fail(where, `the writer was told it is beat ${b.head?.n}, not ${turns.length / 2 + 1}`);
+        if (go && go !== (at ?? R[0]) && b.head?.place !== go) fail(where, `she walked to ${go} and the story did not follow her (${b.head?.place ?? "it kept her where she was"})`);
+        if (b.head?.place) at = b.head.place;
+        formOf(where, b);
+        const text = b.paragraphs.map((p) => p.text).join(" ");
+        for (const [j, earlier] of told.entries()) if (overlap(earlier, text) > 0.25) fail(where, `repeats beat ${j + 1}`);
+        told.push(text);
+        const reply = b.paragraphs.map((p) => (p.who === "narrator" ? p.text : `${nameOf(p.who)}: ${p.text}`)).join("\n");
+        const there = at && at !== R[0] ? book.places[at] : null;
+        // The red lines of whoever may speak: those with her, or, when nobody is, everyone she may hear.
+        const near = presentAt(book, im, at), everyone = [...new Set([...im.cast, ...R.flatMap((r) => book.places[r].people)])].filter((w) => !(im.away ?? []).includes(w));
+        const v = await confirmed({ place: there?.describe ?? im.place, people: peopleOf(near.length ? near : everyone), did: line, reply });
+        // "I go to the study" carries no feeling of hers to read, and voices heard from another room cannot see her face,
+        // so "answers only her literal words" is not asked of either (the twelve fixed moves of every scene are where
+        // her feelings are tested).
+        if (v && (go || !near.length)) v.only_literal = false;
+        weigh(where, v, soft, reply, line);
+        // WALK_LOG=<file>: every beat of the walk, its line, where she was, who was with her, the reply and the verdict.
+        if (process.env.WALK_LOG) appendFileSync(process.env.WALK_LOG, JSON.stringify({ where, line, at: at ?? R[0], near, v, reply }) + "\n");
+        turns.push({ role: "player", text: line }, { role: "story", text: reply });
+        me = applyBeat(me, book, sc, im, b, line, at, nameOf);
+        // In the game a move that arrives at a fixed moment ends the stretch; the walk goes on, to test long play.
+        for (const t of b.moves) if (im.moves?.[t]?.takes || im.moves?.[t]?.ends) notes.push(`${where}: her play arrived at ${t} (in the game the stretch would end here)`);
+        offers = b.offers.length === 3 ? b.offers : im.offers;
+        checked++; walked++;
+        process.stdout.write(".");
+      } catch (e) { reached(e); fail(where, `no beat (${e.message})`); }
+    }
+    if (soft.length > Math.ceil(told.length / 4)) for (const m of soft) fails.push(m); else notes.push(...soft);
+  }
+}
+
 console.log("\n");
 for (const n of notes) console.log(`  note: ${n}`);
 for (const o of overruled) console.log(`  overruled: ${o}\n`);
 for (const f of fails) console.log(`  ✗ ${f}`);
-const record = { book: BOOK, at: new Date().toISOString(), fingerprint: fingerprint(), replies: checked, passed: fails.length === 0, fails, overruled: overruled.length };
+const record = { book: BOOK, at: new Date().toISOString(), fingerprint: fingerprint(), replies: checked, walk: walked, passed: fails.length === 0, fails, overruled: overruled.length };
 if (!ONLY) {
   const file = join(APP, "src/content/reply-check.json");
   const all = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};

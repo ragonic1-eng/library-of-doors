@@ -3,7 +3,7 @@ import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
+import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
 // One written beat of a stretch she steers herself (plan-coraline.md, section 5): she says what she does, and the story
@@ -26,6 +26,8 @@ interface Body {
   bookId: string;
   sceneId: string;
   turns: Turn[]; // this stretch so far: her lines and the beats that answered them (as plain text)
+  told?: number; // how many beats this stretch has told so far, counted on her phone (the turns sent are only the last few)
+  before?: string[]; // the exchanges older than the turns sent, one short line each: what she did, then what came of it
   playerLine: string;
   steer?: string; // "Not like that": rewrite the last beat this way (gentler, stranger, faster, or her own words)
   profile: Profile;
@@ -51,8 +53,13 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
   const { book, scene, im, cast, profile: p, beatNo, steer, earlier = [], here = null, peopleOf = () => [] } = args;
   const roam = (im.roam ?? []).filter((k) => book.places?.[k]);
   const at = here ? book.places![here] : null;
-  // In free play each person is told where they are now; only those in her place may speak this beat.
-  const whereIs = (key: string) => { const k = roam.find((r) => peopleOf(r).includes(key)); return roam.length && k && k !== (here ?? roam[0]) ? ` Now in ${book.places![k].name} (not with her: may speak only if she goes there).` : ""; };
+  // In free play each person is told where they are now; only those with her may speak this beat, unless nobody is:
+  // then the house is heard (a call, a voice through a floor), never seen. Who is with her is the same reckoning her
+  // memory and the reply check use (lib/state/profile.ts, presentAt).
+  const withHer = presentAt(book, im, here), nobody = roam.length > 0 && !withHer.length;
+  const whereIs = (key: string) => !roam.length || withHer.includes(key) ? "" : ` Now in ${book.places![roam.find((r) => peopleOf(r).includes(key)) ?? roam[0]].name} (not with her: ${nobody ? "she may hear them from there, never see them" : "may speak only if she goes there"}).`;
+  // Someone whose room this is but who is out this time (2.1: the parents): the room's words may still show them there.
+  const gone = roam.length ? (book.places![here ?? roam[0]].people ?? []).filter((w) => (im.away ?? []).includes(w)).map((w) => getCharacter(book.id, w)?.name ?? w) : [];
   // The story's fixed moments she can reach by her own play (Consequence.takes / ends): the beat stops at their edge.
   const arrivals = Object.values(movesLeft(im, p, book.id)).filter((c) => c.takes || c.ends).map((c) => `- ${c.when}`).join("\n");
   const leaning = !!im.goal && beatNo > (im.leanFrom ?? Math.floor(im.maxBeats / 2));
@@ -71,12 +78,13 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
   return [
     `You are the storyteller of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}, who plays Coraline at her own adult age; everything she sends is what ${p.name} says or does inside the story. She has just told you what she does. Write what happens next: one short beat. Never mention options, choices, the game, or that this is a story.`,
     `SCENE: ${scene.title}. What the audience has just seen: ${summary}`,
-    `THE PLACE: ${at ? at.describe : im.place}`,
+    `THE PLACE: ${at ? at.describe : im.place}${gone.length ? ` Not at home this time, whatever the words above say: ${gone.join(" and ")}. Nobody is in their place.` : ""}`,
+    nobody ? `NOBODY IS WITH HER HERE. Still at least two paragraphs are spoken: by someone elsewhere in the house, heard and not seen (calling to her, or talking behind a wall, a floor or a door), who knows only what they could hear. What they hide shows in how they are heard (a pause, a laugh that comes too quickly, a door shut a little too hard), and the room answers what she does. Nobody walks in unless she goes to them.` : "",
     roam.length > 1 ? `SHE MAY GO ANYWHERE SHE LIKES. This is free play: follow her. These are the places she can reach from here (key: what it is). If what she does takes her to one of them, write this beat THERE, the moment she arrives, and set "place" to its key; if she stays, "place" is null. Never move her anywhere she did not choose, and never stop her going:\n${roam.filter((k) => k !== (here ?? roam[0])).map((k) => `- ${k}: ${book.places![k].name}`).join("\n")}${here ? `\n- ${roam[0]}: ${book.places![roam[0]]?.name ?? "where this began"}` : ""}` : "",
     `WHO IS HERE (only these may speak; use the quoted key as "who"):\n${people}`,
     `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
     alone ? `WHAT SHE DID WHERE NOBODY SAW (only the narrator knows it; no person here may speak of it):\n${alone}` : "",
-    earlier.length ? `EARLIER IN THIS SAME STRETCH, BEFORE THE TURNS BELOW, SHE DID THIS (it happened; do not repeat it or its answers):\n${earlier.map((e) => `- ${e}`).join("\n")}` : "",
+    earlier.length ? `EARLIER IN THIS SAME STRETCH, BEFORE THE TURNS BELOW, SHE DID THIS (what she did, then what came of it; it happened: do not repeat it or its answers):\n${earlier.map((e) => `- ${e}`).join("\n")}` : "",
     im.where === "real" ? `THIS SIDE OF THE DOOR. This is the real house in ordinary England: damp, plain, a little dull. Nothing here is magic and nothing answers her: animals never speak, doors do not open by themselves, the grown-ups are busy and only half listening. Anything strange stays at the edge of sight and is never explained. Nobody here has button eyes or has heard of an other mother.` : "",
     `FORM. Exactly 4 paragraphs, 90 to 130 words in all: aim for about 110 (count them: never more than 130), each paragraph at most 35 words. A paragraph is either the narrator's ("who": "narrator": ${book.narrator === "you" ? `second person, present tense: ${p.name} is always "you", never "she" and never her name; every other woman is "she"; what the room and the people in it do` : "third person, present tense, what the room and the people in it do"}) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
     `1. READ HER FIRST. In "read" (private, at most 14 words): what ${p.name} is really feeling and wanting beneath what she did: fear, pride, mischief, testing them, hunger, loneliness. Answer THAT, not only the literal act.`,
@@ -161,6 +169,8 @@ export async function POST(req: Request) {
     bookId: cleanString(raw.bookId, 40) ?? "",
     sceneId: cleanString(raw.sceneId, 20) ?? "",
     turns: (Array.isArray(raw.turns) ? raw.turns : []).filter((t) => t && (t.role === "player" || t.role === "story") && typeof t.text === "string" && t.text.trim()).slice(-24).map((t) => ({ role: t.role, text: String(t.text).slice(0, 1200) })),
+    told: Number.isInteger(raw.told) && (raw.told as number) >= 0 ? Math.min(raw.told as number, 500) : undefined,
+    before: (Array.isArray(raw.before) ? raw.before : []).filter((x): x is string => typeof x === "string" && !!x.trim()).slice(-40).map((x) => x.replace(/\s+/g, " ").trim().slice(0, 320)),
     playerLine: cleanString(raw.playerLine, LIMITS.line) ?? "",
     steer: cleanString(raw.steer, 120),
     profile: cleanProfile(raw.profile),
@@ -182,17 +192,24 @@ export async function POST(req: Request) {
   if (!mockMode) { const budget = await spend(); if (budget.over) { console.log(`imagine: not written, ${budget.reason}`); return NextResponse.json({ error: "capped", reason: budget.reason }, { status: 429 }); } }
 
   // A rewrite answers the same moment again: its beat number is the last one's, not a new one.
-  // A led stretch runs up to 8 beats: the writer is sent the last four exchanges whole, and only her own lines from
-  // before them, so the beat is counted on the whole stretch but the request stays short.
-  const toldSoFar = body.turns.filter((t) => t.role === "story").length;
-  const earlier = body.turns.slice(0, -8).filter((t) => t.role === "player").map((t) => t.text.replace(/\s+/g, " ").slice(0, 140));
+  // The writer is sent the last four exchanges whole, and each one before them as a short line (what she did, what came
+  // of it), so the request stays short however long she plays. The beat is counted on her phone, over the whole
+  // stretch: counted from the turns, it could never pass 12, so a 14- or 16-beat stretch never reached its last beat
+  // (research, 2026-11-20). Without the phone's count (an older page) it is counted from the turns sent.
+  const toldSoFar = body.told ?? body.turns.filter((t) => t.role === "story").length;
+  const earlier = body.before?.length ? body.before : body.turns.slice(0, -8).filter((t) => t.role === "player").map((t) => t.text.replace(/\s+/g, " ").slice(0, 140));
   body.turns = body.turns.slice(-8);
   const beatNo = Math.min(im.maxBeats, toldSoFar + (body.steer ? 0 : 1));
   const did = body.steer ? body.turns.filter((t) => t.role === "player").at(-1)?.text ?? "" : body.playerLine.trim();
+  // Long play drifts from the rules (the long walk, 2026-11-20: a quarter to a third of beats lost the hidden sign or
+  // stopped answering what she felt, and two broke a "Never"), so the last thing the writer reads before each beat is
+  // the rules that slip.
+  const alone = roam.length > 0 && !presentAt(book, im, here).length;
+  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides; read every "Never" again before anyone speaks; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do or say.]`;
   const messages = [
     { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
+    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)`) + nudge },
   ];
   // Which model writes the beats is a measured choice (MODEL_IMAGINE); on the owner's computer a request may name one,
   // to compare them on the same beat.
@@ -220,7 +237,7 @@ export async function POST(req: Request) {
           { who: "narrator", text: "Nobody moves. Somewhere, something small is ticking." },
           { who, text: "Go on, then. What will you do next?" },
         ];
-        put({ head: { mood: "wary", ambience: sounds.ambience[0] ?? null, music: sounds.music[0] ?? null } });
+        put({ head: { mood: "wary", ambience: sounds.ambience[0] ?? null, music: sounds.music[0] ?? null, n: beatNo } });
         for (const p of paragraphs) put({ p: { ...p, sfx: null } });
         put({ beat: { paragraphs, mood: "wary", mark: null, moves: [], ambience: sounds.ambience[0] ?? null, music: sounds.music[0] ?? null, sfx: [], offers: im.offers } satisfies StoryBeat });
         return ctrl.close();
@@ -256,7 +273,8 @@ export async function POST(req: Request) {
         }
       }
       if (!told.length) { put({ error: String((lastErr as Error)?.message ?? "no reply").slice(0, 120) }); return ctrl.close(); }
-      put({ head: moved ? { ...head, place: moved, still: book.places![moved].still, name: book.places![moved].name } : head });
+      // `n`: the beat number the writer was told, so the reply check can see the count is true.
+      put({ head: { ...head, n: beatNo, ...(moved ? { place: moved, still: book.places![moved].still, name: book.places![moved].name } : {}) } });
       for (const p of told) put({ p });
       afterResponse(() => charge("beat")); // counted against the cap: the game made it (lib/server/budget.ts)
       const toldAt = Date.now() - T0;

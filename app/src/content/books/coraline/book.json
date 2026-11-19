@@ -2163,6 +2163,9 @@
           "DEFIED": {
             "when": "Aurie openly refuses, insults or defies the other mother to her face.",
             "fear": 1,
+            "who": [
+              "other-mother"
+            ],
             "ripple": "The other mother will remember that. Fondly."
           },
           "SAT_AND_ATE": {

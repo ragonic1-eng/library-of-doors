@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Book, Imagine as ImagineT, Profile, Scene, StoryBeat } from "@/lib/story/types";
-import { applyConsequence, applyEffect, remember, witness } from "@/lib/state/profile";
+import { applyBeat, applyEffect, stretchSent } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
 
@@ -94,22 +94,10 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
 
   const finish = (taken?: string) => { token.current++; stopVoices(); onDone(taken); };
 
-  /** What the beat changes in the story: the moves her act earned, and the mark it leaves. */
+  /** What the beat changes in the story (lib/state/profile.ts, applyBeat), and the ripple of each move it earned. */
   const applied = (b: StoryBeat, base: Profile, line: string): Profile => {
-    let p = base;
-    for (const tag of b.moves) {
-      const c = im.moves?.[tag];
-      if (!c) continue;
-      p = applyConsequence(p, book.id, im.cast[0], tag, c);
-      ripple(c.ripple);
-    }
-    if (b.mark) p = { ...p, marks: { ...(p.marks ?? {}), [book.id]: [...(p.marks?.[book.id] ?? []), b.mark].slice(-12) }, echoes: [...(p.echoes ?? []), { text: b.mark.what, knownBy: im.cast }] };
-    // What came of it, for the memory: the first thing someone said back, else what the room did.
-    const back = b.paragraphs.find((pg) => pg.who !== NARRATOR) ?? b.paragraphs[0];
-    const place = at.current && at.current !== im.roam?.[0] ? book.places?.[at.current] : undefined;
-    // Free play: what she did is remembered where she did it, by whoever was there.
-    p = witness(p, book.id, place ? { ...scene, where: place.name } : scene, place ? [...place.people.filter((w) => !(im.away ?? []).includes(w)), ...(im.watchers ?? [])] : [...im.cast, ...(im.watchers ?? [])], line, back ? `${back.who === NARRATOR ? "" : `${nameOf(back.who)} answered: `}${back.text}` : null);
-    return remember(p, `At ${scene.title}: ${line}`);
+    for (const tag of b.moves) { const c = im.moves?.[tag]; if (c) ripple(c.ripple); }
+    return applyBeat(base, book, scene, im, b, line, at.current, nameOf);
   };
 
   const draw = async (i: number, list: Para[], line: string | null) => {
@@ -182,7 +170,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     })();
 
     try {
-      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, turns: turns.current, playerLine: line, steer, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
       if (res.status === 429) { softNote("The house has told enough stories for today. The written story carries on."); return finish(); }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader(), dec = new TextDecoder();

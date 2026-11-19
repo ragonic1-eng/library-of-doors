@@ -436,3 +436,30 @@ whole play at most.
 
 **Checks.** check-story (12-beat limit, arrival rule), tests/led.test.mjs (ten stretches, 80 beats, five real), the
 sense read by fresh readers of the changed chapters, and a new full reply check on the real writers.
+
+## 13. Open Coraline: the owner's decisions (2026-11-20)
+
+The research (reports/AI story games and Coraline plan.md) recommended an open house with no fixed ending. The owner
+answered: "Go with your recommendations then do the repair!" So these stand, for Coraline only:
+
+| Decision | What it means |
+|---|---|
+| The four fixed endings retire as endings | They become four of the ways an evening closes, each still on its clip ("every evening close plays on video" replaces "every ending plays on video" when module 3 is built) |
+| "For ever" stays the one dead end | On video, rolling back to before the plate |
+| "A game in every chapter" changes | To "every set-piece keeps its game, and every evening that reaches a set-piece meets a game" |
+| When Coraline counts as read | After her first Reading |
+| A separate key for the live site | Yes, made by the owner in Vercel, before open play goes live |
+| New rooms and pictures per evening | A cap per evening: 6 new pictures an evening (my number, as the owner left it to the recommendation) |
+| How hard failure is | Gentle: failures stick, but she can always rewind |
+| The reply check | A full new run with the long walk added; ask again before any waiver |
+
+**The four repairs (done 2026-11-20, before any module).** 1. The phone counts the beats and sends the writer the true
+number, with each exchange older than the last four as a short line (what she did, what came of it): counted from
+the turns the server kept, the number could never pass 12, so the 14- and 16-beat stretches never reached their last
+beat. 2. The reply check walks every free stretch to its end (58 beats in a row, in story order, her memory carried
+from each into the next, a room every third beat and back to where she began), and check-story refuses a record without
+that walk. 3. A move's trust and fear go to whoever was with her (or to those it names, `who`): they went to the first
+of the cast wherever she was. 4. The live key is the owner's to make (production/budget.md, section 5); the voice price
+was measured (production/budget.md).
+
+The modules are built one at a time from here, each with its own checks and the owner's yes where a rule changes.

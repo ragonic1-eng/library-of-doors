@@ -113,8 +113,9 @@ export interface Branch {
 export interface Consequence {
   when: string; // what the player must say or do to earn it (shown to the AI)
   effects?: Effect;
-  trust?: number; // change to the speaking character's trust in Aurie
-  fear?: number; // change to the speaking character's fear of Aurie
+  trust?: number; // change to the speaking character's trust in Aurie (in free play: whoever was with her)
+  fear?: number; // change to the speaking character's fear of Aurie (in free play: whoever was with her)
+  who?: string[]; // free play: of those with her, only these feel it (the other mother, not the other father)
   ripple?: string; // a diegetic line shown when it fires ("Somewhere above, a man begins to weep.")
   echo?: { text: string; knownBy: string[] }; // a story fact later characters may know and mention
   requires?: Requires; // only on the menu when earlier events make it possible

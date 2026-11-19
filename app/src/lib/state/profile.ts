@@ -1,4 +1,4 @@
-import type { Consequence, Effect, Profile, Requires } from "@/lib/story/types";
+import type { Book, Consequence, Effect, Imagine, Profile, Requires, Scene, StoryBeat } from "@/lib/story/types";
 
 const KEY = "library-of-doors.profile.v1";
 
@@ -107,13 +107,57 @@ export function adjustRelation(p: Profile, who: string, trust = 0, fear = 0): Pr
 /** Flag name recording that a consequence already fired (each fires at most once per playthrough). */
 export const consequenceFlag = (tag: string) => `C_${tag}`;
 
-/** Apply one fired consequence: its effects, the speaker's feelings, its echo, and its one-time flag. */
-export function applyConsequence(p: Profile, bookId: string, who: string, tag: string, c: Consequence): Profile {
+/** Apply one fired consequence: its effects, the feelings of whoever it was done to, its echo, and its one-time flag. */
+export function applyConsequence(p: Profile, bookId: string, who: string | string[], tag: string, c: Consequence): Profile {
   if (p.flags[bookId]?.[consequenceFlag(tag)]) return p;
   let next = applyEffect(p, bookId, { ...(c.effects ?? {}), flags: { ...(c.effects?.flags ?? {}), [consequenceFlag(tag)]: true } });
-  next = adjustRelation(next, who, c.trust ?? 0, c.fear ?? 0);
+  for (const w of [who].flat()) next = adjustRelation(next, w, c.trust ?? 0, c.fear ?? 0);
   if (c.echo) next = { ...next, echoes: [...(next.echoes ?? []), c.echo] };
   return next;
+}
+
+/** Free play: who is with her where she is now, as the writer is told it (api/imagine). The people of her place, less
+ *  anyone away this time; where the stretch began, also its own people who belong to no place (the actresses in the
+ *  garden stay in the garden: the long walk of 2026-11-20 found them following her to the meadow). With no places,
+ *  the stretch's cast. */
+export function presentAt(book: Pick<Book, "places">, im: Imagine, at: string | null): string[] {
+  const roam = (im.roam ?? []).filter((k) => book.places?.[k]);
+  if (!roam.length) return [...im.cast];
+  const away = im.away ?? [], here = at && roam.includes(at) ? at : roam[0];
+  const placed = new Set(roam.flatMap((k) => book.places![k].people));
+  const stay = here === roam[0] ? im.cast.filter((w) => !placed.has(w) && !away.includes(w)) : [];
+  return [...new Set([...book.places![here].people.filter((w) => !away.includes(w)), ...stay])];
+}
+
+/** What a written beat of free play changes in her story: the moves her act earned, the mark it leaves, and the memory
+ *  of it for whoever was there. A move's trust and fear go to whoever was with her, or to those of them it names
+ *  (`who`): until 2026-11-20 they went to the first of the stretch's cast wherever she was. The game and the reply
+ *  check's long walk both keep her story with this, so what is checked is what she plays. */
+export function applyBeat(p: Profile, book: Pick<Book, "id" | "places">, scene: Scene, im: Imagine, b: StoryBeat, line: string, at: string | null, nameOf: (who: string) => string): Profile {
+  const present = presentAt(book, im, at);
+  for (const tag of b.moves) {
+    const c = im.moves?.[tag];
+    if (c) p = applyConsequence(p, book.id, c.who ? present.filter((w) => c.who!.includes(w)) : present, tag, c);
+  }
+  if (b.mark) p = { ...p, marks: { ...(p.marks ?? {}), [book.id]: [...(p.marks?.[book.id] ?? []), b.mark].slice(-12) }, echoes: [...(p.echoes ?? []), { text: b.mark.what, knownBy: im.cast }] };
+  // What came of it, for the memory: the first thing someone said back, else what the room did.
+  const back = b.paragraphs.find((pg) => pg.who !== "narrator") ?? b.paragraphs[0];
+  const place = at && at !== im.roam?.[0] ? book.places?.[at] : undefined;
+  p = witness(p, book.id, place ? { ...scene, where: place.name } : scene, [...present, ...(im.watchers ?? [])], line, back ? `${back.who === "narrator" ? "" : `${nameOf(back.who)} answered: `}${back.text}` : null);
+  return remember(p, `At ${scene.title}: ${line}`);
+}
+
+/** What a stretch sends its writer: the last four exchanges whole, each one before them as a short line (what she did,
+ *  then the start of what came of it), and how many beats it has told. Sent whole, the turns were cut to the last 24
+ *  and the count with them (research, 2026-11-20). */
+export function stretchSent(turns: { role: "player" | "story"; text: string }[], told: number) {
+  const old = turns.slice(0, -8), before: string[] = [];
+  for (let i = 0; i < old.length; i++) {
+    if (old[i].role !== "player") continue;
+    const then = old[i + 1]?.role === "story" ? old[i + 1].text.split("\n")[0] : "";
+    before.push(`${short(old[i].text, 140)}${then ? ` → ${short(then, 170)}` : ""}`);
+  }
+  return { turns: turns.slice(-8), before, told };
 }
 
 /** Does the profile meet a gate? */

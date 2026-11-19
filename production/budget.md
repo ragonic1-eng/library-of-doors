@@ -15,7 +15,9 @@ computer. Figures marked *estimate* are from earlier measurements or from the pr
 | A live picture (gemini-3.1-flash-lite-image, room attached) | ¥0.0086 | measured |
 | The style gate on one picture (gemini-3-flash, two images) | ¥0.0007 | measured |
 | A picture refused by the gate and made again on the bigger model | up to ¥0.03 | measured, one case |
-| One voice take (gpt-audio, a spoken line or a paragraph) | ¥0.17 | estimate: October's measurement; no voice model is on the gateway today |
+| One live voice piece (gemini-3.1-flash-tts-preview, the main live voice since 2026-11-18; a piece is a sentence or two, about 13 words and 7 s of speech) | ¥0.011: about ¥0.0009 a word, ¥0.0017 a second | measured 2026-11-20, six pieces in the other mother's sheet voice, meter read before and 15 and 30 s after |
+| A spoken paragraph or a talk reply (25 to 30 words, cut into two or three pieces voiced at once) | about ¥0.025 | from the line above |
+| One voice take on the old voice (gpt-audio, no longer on the gateway) | ¥0.17 | October's measurement, kept for comparison |
 | A filmed clip, made in production, not during play (Wan 2.7, 1080p) | ¥0.6 a second: a 6 s clip about ¥4 with its keyframe | estimate from the clip tool's rate |
 
 **Video is never made while she plays.** A live clip would take about three minutes and cost about ¥4; the plan
@@ -38,6 +40,11 @@ talks of four replies, and six pictures.
 So the voices are the budget, not the AI writing or the pictures. The Sandman and Neverwhere cost the same per hour
 as before: about ¥0.05 of words and ¥5 to ¥6 of voices.
 
+**Since the voice moved to Gemini (measured 2026-11-20).** The same hour's 40 spoken paragraphs and 32 talk replies
+cost about ¥1.8 of voices (72 at about ¥0.025), not ¥12: up to about ¥3.5 if every take had to be made twice. The
+narrator's paragraphs, on tap, add about ¥0.03 each. Words, pictures and voices together now come to roughly ¥2.5 to
+¥4 an hour (estimate from the measured prices), so three hours a week is about ¥30 to ¥50 a month.
+
 At three hours a week: about ¥8 a month of words and pictures, and ¥150 to ¥250 of voices, depending on how much is
 voiced unasked.
 
@@ -48,17 +55,19 @@ Three layers, none shown to her as a meter:
 1. **In the story.** An imagined stretch is 2 or 3 beats, then the authored story calls her back; at most two
    rewrites in a stretch; at most six live pictures in a book for now (the panel asks for the first unasked, the rest
    on her tap). Nothing can ask for a clip.
-2. **On the server, by the gateway's own meter** (`app/src/lib/server/budget.ts`). The meter's reading at the start
-   of the day and of the month is kept in the Blob store; the difference is what has been spent. When a day's or a
-   month's spend reaches its cap, written beats and live pictures stop and the authored story carries on; she sees one
-   quiet line ("The house has told enough stories for today."). Conversations are never stopped: they are the game.
-   Defaults: **¥20 a day, ¥250 a month**, changed in Vercel with `LIVE_CAP_DAY_CNY` and `LIVE_CAP_MONTH_CNY`.
+2. **On the server, by its own ledger** (`app/src/lib/server/budget.ts`, since 2026-11-15). Every beat and picture
+   the game makes adds its counted price (a beat ¥0.08, a picture ¥0.02, both with room to spare) to a small ledger in
+   the Blob store, and nothing else does. When a day's or a month's count reaches its cap, written beats and live
+   pictures stop and the authored story carries on; she sees one quiet line ("The house has told enough stories for
+   today."). Conversations are never stopped: they are the game. Defaults: **¥20 a day, ¥250 a month**, changed in
+   Vercel with `LIVE_CAP_DAY_CNY` and `LIVE_CAP_MONTH_CNY`. Voices are not counted in it.
 3. **Below it all, the gateway's own hard limit** on the key (set on the Infistar dashboard, by the owner).
 
-**One honest flaw.** The meter is the key's whole spend, and the same key is used on this computer for making
-clips, sheets and checks. A day of production work here counts against her day's cap. The fix is a second key for
-the live site only (the owner creates it on the dashboard and sets it in Vercel; I never handle keys). Until then,
-the day cap is generous on purpose.
+**What a shared key still risks** (corrected 2026-11-20). Until 2026-11-15 the cap read the key's whole meter, so a
+day of production work here switched her free play off; the ledger fixed that. But the key itself is still shared:
+its hard limit (layer 3) and its balance are spent by the clips, sheets and checks made on this computer as well as by
+her play, so a heavy production day can still empty it and silence her game, and a key that every tool here reads is
+the one most likely to leak. Hence the second key (section 5).
 
 ## 4. Keeping what she makes in the game's style
 
@@ -88,9 +97,10 @@ Not built, and worth considering next:
 
 ## 5. A second key for the live site (owner, 2026-11-12: "yes")
 
-The meter counts everything the key has spent, so while the live site shares the production key, the owner's own
-picture, clip and sound work counts against her ¥20 a day. The fix is a key of its own for the site; nothing in the
-code changes, because the server reads whichever key Vercel holds.
+While the live site shares the production key, the owner's own picture, clip and sound work spends the same key's
+limit and balance as her play (section 3). The fix is a key of its own for the site; nothing in the code changes,
+because the server reads whichever key Vercel holds. The owner agreed again on 2026-11-20 (the research's
+recommendations): it should be in place before open play goes live.
 
 1. On infistar.ai, make a new API key named for the site (for example `library-of-doors-live`).
 2. In Vercel, project library-of-doors, Settings, Environment Variables: replace the value of `INFISTAR_API_KEY`
@@ -98,4 +108,5 @@ code changes, because the server reads whichever key Vercel holds.
 3. Redeploy (`npm --prefix app run deploy`); the live check at the end proves the new key answers.
 4. Keep the old key in `app/.env.local` for production work on this computer.
 
-From then on the caps in section 3 measure her play alone.
+From then on the key's limit and balance are hers alone. On the dashboard, give the new key a hard limit a little
+above the month cap (for example ¥300 a month), so the gateway itself stops a runaway.
