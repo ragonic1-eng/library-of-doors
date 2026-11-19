@@ -774,6 +774,10 @@ button.ghost { border-color: transparent; color: var(--dim); }
   75% { translate: 0.4px 0.3px; }
 }
 @media (prefers-reduced-motion: reduce) { .sway.handheld { animation: none; } .fx-flicker { display: none; } }
+/* Screens with buttons hold the camera still (owner, 2026-11-20: "There is no need for camera movement. So the button
+   also won't sway and move around"). Paused, not stopped, so the picture does not jump back when choosing begins. */
+.sway.steady, .sway.handheld.steady, .sway.steady > .film.held:not(.react) { animation-play-state: paused; }
+.library .sway { animation: none; }
 @media (max-height: 520px) {
   .hud-btn { width: 36px; height: 36px; min-height: 36px; font-size: 1rem; }
   .menu-panel { padding: 1rem; gap: 0.4rem; }

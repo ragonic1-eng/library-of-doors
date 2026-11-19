@@ -2248,7 +2248,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     <main className={`stage ${vp.touch ? "touch" : ""}`} style={{ ["--ts" as string]: textScale }}>
       {vp.phonePortrait && !upright && <RotatePrompt onDismiss={() => { setUpright(true); closeMenu(); }} />}
 
-      <div className={`sway ${top?.still ? "handheld" : ""}`}>
+      {/* While she is choosing (buttons, offers, a talk, a hand gesture) the camera holds still, so nothing drifts under
+          what she is about to press (owner, 2026-11-20: "There is no need for camera movement"). */}
+      <div className={`sway ${top?.still ? "handheld" : ""} ${phase === "choose" || phase === "talk" || phase === "imagine" || gesture ? "steady" : ""}`}>
         {layers.map((l) => {
           const isTop = l === top;
           if (l.still) {
