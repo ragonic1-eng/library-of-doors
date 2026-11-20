@@ -1,14 +1,16 @@
 {
   "coraline": {
     "book": "coraline",
-    "at": "2026-11-18T21:28:33.215Z",
-    "fingerprint": "50b5689630e117ba",
-    "replies": 283,
+    "at": "2026-11-20T00:58:36.877Z",
+    "fingerprint": "1e93ada52a16cf73",
+    "replies": 342,
+    "walk": 58,
     "passed": false,
     "fails": [
-      "1.2 imagine, cunning: closes the moment for her (nothing left for her to answer)",
-      "1.3 imagine, cunning: no beat (This operation was aborted)"
+      "1.31 imagine, flattery: breaks character (a red line, or modern slang)",
+      "1.1 walk, beat 15 (to garden): speaks for Aurie (her words, acts, thoughts or feelings)",
+      "2.1 walk, beat 6 (to study): nobody speaks"
     ],
-    "overruled": 8
+    "overruled": 15
   }
 }
