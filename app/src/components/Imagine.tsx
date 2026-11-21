@@ -46,7 +46,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   showPicture: (picture: Blob) => void;
   showStill: (still: string) => void; // free play: the picture of the place she has walked to
   logLine: (who: string, text: string) => void;
-  softNote: (text: string) => void;
+  softNote: (text: string, ms?: number) => void;
   ripple: (text?: string) => void;
   onDone: (taken?: string) => void; // taken: the choice of the scene her own play arrived at (Consequence.takes)
 }) {
@@ -71,6 +71,8 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const memo = useRef(""), memoWas = useRef("");
   const told = useRef(0);
   const redone = useRef(0);
+  const lost = useRef<string | null>(null); // her words that got no beat: tried again, they are not journalled twice
+  const misses = useRef(0); // beats in a row that could not be written
   const voices = useRef<Voice[]>([]);
   const quiet = useRef(-1); // the beat whose reading she took over by tapping "Hear this": it reads no further on its own
   const [howSeen, setHowSeen] = useState(() => { try { return localStorage.getItem("lod.steerSeen") === "1"; } catch { return true; } });
@@ -139,6 +141,8 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const act = async (line: string, steer?: string) => {
     if (busy || !mine) return;
     const t = ++token.current;
+    // The beat on screen, to put back if this one cannot be written.
+    const was = { her, paras, shown, voices: voices.current, before: before.current, memoWas: memoWas.current };
     stopVoices();
     setBusy(true);
     setMine(false);
@@ -148,7 +152,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     setParas([]);
     setShown(0);
     voices.current = [];
-    if (!steer) { setHer(line); logLine("You", line); before.current = latest.current; memoWas.current = memo.current; } else redone.current++;
+    if (!steer) { setHer(line); if (lost.current !== line) logLine("You", line); lost.current = null; before.current = latest.current; memoWas.current = memo.current; } else redone.current++;
     const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
     const first = !steer && told.current === 0;
     let pictured = false; // this beat's picture is already asked for
@@ -208,9 +212,16 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     } catch {
       if (t !== token.current) return;
       if (!got.length) {
-        // No beat could be had: the story she was promised carries on from its own next line.
-        softNote("The story could not follow you there just now. It carries on.");
-        return finish();
+        // No beat could be had (2026-11-22: the gateway was down, every writer answered 502, and one failed beat
+        // ended her whole part: "this error totally make open imagination impossible"). Her part stays open: the beat
+        // before is back on screen, her words are back in the box to try again, and Walk on is always there.
+        over = true; more();
+        if (steer) redone.current--; else { lost.current = line; setInput(line); }
+        setHer(was.her); setParas(was.paras); setShown(was.shown);
+        voices.current = was.voices; before.current = was.before; memoWas.current = was.memoWas;
+        setBusy(false); setMine(true);
+        softNote(++misses.current < 2 ? "The story lost its thread just now. Your words are kept: try again." : "The house is not answering just now. Try again in a while, or tap Walk on and the written story carries you.", 9000);
+        return;
       }
     }
     if (t !== token.current) return;
@@ -221,6 +232,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     setParas([...got]);
     over = true;
     more();
+    misses.current = 0;
     const text = got.map((pg) => (pg.who === NARRATOR ? pg.text : `${nameOf(pg.who)}: ${pg.text}`)).join("\n");
     if (steer) turns.current = [...turns.current.slice(0, -1), { role: "story", text }];
     else { turns.current = [...turns.current, { role: "player", text: line }, { role: "story", text }]; told.current++; }
