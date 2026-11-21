@@ -95,6 +95,22 @@ for (const dir of readdirSync(BOOKS)) {
     if (hc && !(sc.choices ?? []).some((c) => c.id === hc.hold)) err(`${book.id} ${sid}: holdChoice.hold "${hc.hold}" is not one of its choices`);
     if (hc && !(sc.choices ?? []).some((c) => c.id === hc.release)) err(`${book.id} ${sid}: holdChoice.release "${hc.release}" is not one of its choices`);
     if (hc && !(hc.ms >= 2000 && hc.ms <= 15000)) err(`${book.id} ${sid}: holdChoice.ms should be 2 to 15 seconds`);
+    // A freeze-frame (owner, 2026-11-21: "Hesitating is a choice"): two sides of the scene's own choices, each ending on
+    // one she can always take, a hesitation that is one of them, said plainly, and time enough to read two answers.
+    const cr = sc.crisis, byId = new Map((sc.choices ?? []).map((c) => [c.id, c]));
+    if (cr) {
+      const where = `${book.id} ${sid}: crisis`;
+      if (hc) err(`${where} and holdChoice on one scene (only one can decide it)`);
+      if (!Array.isArray(cr.sides) || cr.sides.length !== 2) err(`${where}.sides must be two lists of choice ids`);
+      for (const side of cr.sides ?? []) {
+        for (const id of side) if (!byId.has(id)) err(`${where}: "${id}" is not one of its choices`);
+        if (byId.get(side.at(-1))?.requires) err(`${where}: a side must end on a choice she can always take ("${side.at(-1)}" has requires)`);
+      }
+      if (!byId.has(cr.late) || byId.get(cr.late)?.requires) err(`${where}.late "${cr.late}" must be one of its choices, open to her always`);
+      if (!/^\*I [a-z][^*]*\*$/.test(cr.froze ?? "")) err(`${where}.froze must say plainly what she did, as her act ("*I hesitate...*")`);
+      if (cr.within !== undefined && !(cr.within >= 6000 && cr.within <= 20000)) err(`${where}.within should be 6 to 20 seconds`);
+      if (sc.conversation && !(sc.conversation.maxTurns > 1)) err(`${where} in a talk needs maxTurns of 2 or more (it freezes after her line before the last)`);
+    }
     for (const b of [...sc.beats, ...(sc.choices ?? []).flatMap((c) => c.aftermath ?? [])]) {
       if (b.gesture && !["hold", "swipe", "tap", "find", "trace", "duel"].includes(b.gesture.kind)) err(`${book.id} ${sid}: unknown gesture "${b.gesture.kind}"`);
       if (b.gesture && !b.gesture.prompt) err(`${book.id} ${sid}: a gesture needs a prompt`);

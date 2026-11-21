@@ -18,7 +18,7 @@ import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
 import Imagine from "@/components/Imagine";
-import { DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
+import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { audioUrl, cachedUrl, inMemory, keepStorage, savedVoice, saveBook, saveFiles, saveVoices, scenesAhead, warm } from "@/lib/story/preload";
 import { THEME_URL } from "@/components/TitleControls";
@@ -1363,7 +1363,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     });
   }
 
-  async function choose(choice: Choice) {
+  /** `said`: what she did, when it is not the choice's own words (a freeze-frame she let run out: she hesitated).
+   *  `seen`: those with her keep it (a talk's deciding line was kept when she said it; a freeze-frame was not said). */
+  async function choose(choice: Choice, said = choice.text, seen = !scene.conversation) {
     const sc0 = scene;
     const current = profileRef.current;
     if (!current) return;
@@ -1376,10 +1378,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       }
     }
     // A plain choice is remembered by whoever is in the scene (a talk's deciding line was kept when she said it).
-    if (!sc0.conversation) p = witness(p, book.id, sc0, [...(sc0.imagine?.cast ?? []), ...(sc0.imagine?.watchers ?? [])], choice.text);
+    const by = sc0.conversation ? [sc0.conversation.character, ...(sc0.conversation.watchers ?? [])] : [...(sc0.imagine?.cast ?? []), ...(sc0.imagine?.watchers ?? [])];
+    if (seen) p = witness(p, book.id, sc0, by, said);
     commit(p);
     showRipple(choice.remembered);
-    logJournal(sceneId, choice.text);
+    logJournal(sceneId, said);
     const token = ++runRef.current;
     stopAllVoices();
     setShowOptions(false);
@@ -1393,7 +1396,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const backTo: Phase = sc0.conversation ? "talk" : "choose";
     // What Undo puts back besides her state: the picture, its effect and sound, and the talk before her last line.
     const before = { layers, top: topLayer.current, fx: beatFx, amb: beatAmb, history };
-    setChosen(choice.text);
+    setChosen(said);
     let skipRes!: () => void;
     const skipped = new Promise<void>((r) => (skipRes = r));
     skipRef.current = skipRes;
@@ -1490,6 +1493,19 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       await waitUnpaused();
       await sleep(700);
       if (token === runRef.current) void choose(c);
+    } else if (sc.crisis && sc.conversation.maxTurns > 0 && hist.filter((t) => t.role === "player").length >= sc.conversation.maxTurns - 1) {
+      // A talk that ends on a freeze-frame (scene.crisis): when the character has answered her line before the one
+      // that must decide, the moment stands still, and she answers with her thumbs, or hesitates.
+      setBusy(true);
+      const began = await Promise.race([v.started.then(() => true), v.ended.then(() => true), sleep(32_000).then(() => false)]);
+      if (began) await Promise.race([v.ended, sleep(90_000)]);
+      await waitUnpaused();
+      await sleep(500);
+      if (token !== runRef.current) return;
+      setBusy(false);
+      setOffers([]);
+      setAsked(false);
+      setPhase("choose");
     }
   }
 
@@ -1979,6 +1995,23 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   }, [options, scene]);
   // A choice made with her hand, when both of its choices are open to her (else the ordinary buttons).
   const holdChoice = scene.holdChoice && options.some((o) => o.id === scene.holdChoice!.hold) && options.some((o) => o.id === scene.holdChoice!.release) ? scene.holdChoice : undefined;
+  // A freeze-frame: on each side the first answer open to her, and what hesitating amounts to (else the ordinary buttons).
+  const crisis = useMemo(() => {
+    const cr = scene.crisis;
+    if (!cr) return undefined;
+    const [a, b] = cr.sides.map((ids) => ids.map((id) => options.find((o) => o.id === id)).find((c) => !!c));
+    const late = options.find((o) => o.id === cr.late);
+    return a && b && late ? { a, b, late, froze: cr.froze, within: cr.within ?? 10_000 } : undefined;
+  }, [scene, options]);
+  const frozen = phase === "choose" && !!crisis && !holdChoice;
+  // A freeze-frame holds its breath: the music sinks under a heartbeat until she answers (or hesitates).
+  useEffect(() => {
+    if (!frozen) return;
+    duck();
+    if (book.sounds?.sfx?.heartbeat) playSfx("heartbeat");
+    return () => unduck();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [frozen]);
   const deckOpen = phase === "talk" ? peek : drawer;
   const speakerName = scene.conversation ? scene.conversation.name ?? nameOf(scene.conversation.character) : "";
   const fx = beatFx ?? scene.fx;
@@ -2250,7 +2283,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
 
       {/* While she is choosing (buttons, offers, a talk, a hand gesture) the camera holds still, so nothing drifts under
           what she is about to press (owner, 2026-11-20: "There is no need for camera movement"). */}
-      <div className={`sway ${top?.still ? "handheld" : ""} ${phase === "choose" || phase === "talk" || phase === "imagine" || gesture ? "steady" : ""}`}>
+      <div className={`sway ${top?.still ? "handheld" : ""} ${phase === "choose" || phase === "talk" || phase === "imagine" || gesture ? "steady" : ""} ${frozen ? "frozen" : ""}`}>
         {layers.map((l) => {
           const isTop = l === top;
           if (l.still) {
@@ -2304,7 +2337,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         )}
         {restSrc && <ReactLoop src={restSrc} onMissing={missReact} />}
         {talkSrc && <ReactLoop src={talkSrc} className={`talk ${talking || !restSrc ? "on" : ""}`} paused={!talking && !restSrc} onMissing={missReact} />}
-        <Ambience fx={fx} />
+        <Ambience fx={fx} frozen={frozen} />
         {eyes !== null && <div className={`eyelids ${eyesSlow ? "slow" : ""}`} style={{ opacity: 1 - Math.min(1, eyes) }} aria-hidden="true" />}
         <div className="vignette" />
       </div>
@@ -2581,7 +2614,20 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           ))}
         </section>
       )}
-      {phase === "choose" && !holdChoice && (
+      {frozen && crisis && (
+        <section className="choose crisis" key={scene.id}>
+          <CrisisPad
+            a={crisis.a.text}
+            b={crisis.b.text}
+            ms={crisis.within}
+            paused={!!menu}
+            onPulse={() => feel("heartbeat")}
+            onPick={(side) => { const c = side === 0 ? crisis.a : crisis.b; feel("jolt"); void choose(c, c.text, true); }}
+            onLate={() => { feel("shiver"); void choose(crisis.late, crisis.froze, true); }}
+          />
+        </section>
+      )}
+      {phase === "choose" && !holdChoice && !frozen && (
         <section className="choose">
           <ul className="options">
             {options.map((c) => (

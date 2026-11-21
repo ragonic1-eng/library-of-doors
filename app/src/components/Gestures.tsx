@@ -9,10 +9,50 @@ import { uiSound } from "@/lib/uiSound";
 const RING = 2 * Math.PI * 46;
 
 /** The time she has left: a gold line that thins to nothing and reddens at the end (a timed gesture, 2026-11-05). */
-export function TimeBar({ ms }: { ms: number }) {
+export function TimeBar({ ms, paused }: { ms: number; paused?: boolean }) {
   return (
     <div className="time-bar" aria-hidden="true">
-      <i style={{ animationDuration: `${ms}ms` }} />
+      <i style={{ animationDuration: `${ms}ms`, animationPlayState: paused ? "paused" : undefined }} />
+    </div>
+  );
+}
+
+/** The freeze-frame choice (owner, 2026-11-21: "make player go into tough situation and then pause to give player 2
+ *  option"): the moment stands still, one answer under each thumb, while a line drains. When it runs out she has
+ *  hesitated, and that is her answer too. The clock stops while the menu is open or the phone is put away. */
+export function CrisisPad({ a, b, ms, paused, onPick, onLate, onPulse }: { a: string; b: string; ms: number; paused: boolean; onPick: (side: 0 | 1) => void; onLate: () => void; onPulse?: () => void }) {
+  const done = useRef(false);
+  const [away, setAway] = useState(false);
+  const still = useRef(paused);
+  still.current = paused || away;
+  useEffect(() => {
+    const seen = () => setAway(document.visibilityState === "hidden");
+    document.addEventListener("visibilitychange", seen);
+    let spent = 0, beat = 0, last = performance.now();
+    const t = setInterval(() => {
+      const now = performance.now(), dt = now - last;
+      last = now;
+      if (done.current || still.current || document.visibilityState === "hidden") return;
+      spent += dt;
+      beat += dt;
+      if (beat >= 1000) { beat -= 1000; onPulse?.(); }
+      if (spent >= ms) { done.current = true; onLate(); }
+    }, 100);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", seen); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const pick = (side: 0 | 1) => {
+    if (done.current) return;
+    done.current = true;
+    onPick(side);
+  };
+  return (
+    <div className="crisis-pad">
+      <div className="crisis-sides">
+        <button type="button" className="crisis-side" onClick={() => pick(0)}>{a}</button>
+        <button type="button" className="crisis-side" onClick={() => pick(1)}>{b}</button>
+      </div>
+      <TimeBar ms={ms} paused={paused || away} />
     </div>
   );
 }

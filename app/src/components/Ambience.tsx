@@ -148,8 +148,11 @@ const EXTRA: Partial<Record<Fx, () => Extra>> = {
   },
 };
 
-export default function Ambience({ fx }: { fx?: Fx }) {
+export default function Ambience({ fx, frozen }: { fx?: Fx; frozen?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // A freeze-frame choice: the sparks and mist all but stop, as if time had (Player, scene.crisis).
+  const slow = useRef(frozen);
+  slow.current = frozen;
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas || !fx || fx === "flicker") return;
@@ -168,7 +171,7 @@ export default function Ambience({ fx }: { fx?: Fx }) {
     resize();
     const ps = Array.from({ length: spec.n }, () => spec.make(w, h, true));
     const tick = (now: number) => {
-      const dt = Math.min(3, (now - last) / 16.7);
+      const dt = Math.min(3, (now - last) / 16.7) * (slow.current ? 0.05 : 1);
       last = now;
       ctx.clearRect(0, 0, w, h);
       extra?.under?.(ctx, w, h, now, dt);

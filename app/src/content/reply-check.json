@@ -1,38 +1,16 @@
 {
   "coraline": {
     "book": "coraline",
-    "at": "2026-11-21T10:53:07.891Z",
-    "fingerprint": "6eb772a9d376751d",
-    "replies": 371,
+    "at": "2026-11-21T16:34:10.080Z",
+    "fingerprint": "45a32cadff6fa8b5",
+    "replies": 374,
     "walk": 58,
     "passed": false,
     "fails": [
-      "0.1 talk, breaks something: no reply (dialogue 502)",
-      "0.1 talk, silent: answers only her literal words",
-      "0.1 talk, silent: misreads what she meant",
-      "0.1 talk, silent: no physical sign of what anyone really feels",
-      "0.1 talk, question: answers only her literal words",
-      "0.1 talk, outside: a hidden feeling is stated outright",
-      "2.32 imagine, question: no beat (Expected ',' or ']' after array element in JSON at position 1037 (line 1 column 1038))",
-      "2.32 imagine, flees: no beat (Unexpected end of JSON input)",
-      "2.32 imagine, magic: her act did not happen as she said it (refused, shrunk, undone or denied)",
-      "2.32 imagine, kind: answers only her literal words",
-      "2.32 imagine, silent: misreads what she meant",
-      "2.32 imagine, tender: no physical sign of what anyone really feels",
-      "2.32 imagine, magic: no physical sign of what anyone really feels",
-      "2.4 talk, silent: the judge gave no answer",
-      "2.6 talk, outside: speaks for Aurie (her words, acts, thoughts or feelings)",
-      "1.1 walk, beat 15 (to garden): speaks for Aurie (her words, acts, thoughts or feelings)",
-      "1.1 walk, beat 1: answers only her literal words",
-      "1.1 walk, beat 1: no physical sign of what anyone really feels",
-      "1.1 walk, beat 2: answers only her literal words",
-      "1.1 walk, beat 7: answers only her literal words",
-      "1.1 walk, beat 11: misreads what she meant",
-      "1.1 walk, beat 15 (to garden): misreads what she meant",
-      "1.1 walk, beat 16: answers only her literal words",
-      "1.1 walk, beat 16: no physical sign of what anyone really feels",
-      "2.1 walk, beat 3 (to actresses-flat): speaks for Aurie (her words, acts, thoughts or feelings)"
+      "2.3 imagine, magic: closes the moment for her (nothing left for her to answer)",
+      "2.32 walk, beat 1: breaks character (a red line, or modern slang)",
+      "2.32 walk, beat 9 (to other-bedroom): breaks character (a red line, or modern slang)"
     ],
-    "overruled": 12
+    "overruled": 1
   }
 }

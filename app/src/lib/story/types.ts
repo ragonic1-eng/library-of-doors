@@ -91,6 +91,17 @@ export interface HoldChoice {
   whispers?: string[];
 }
 
+/** The freeze-frame choice (owner, 2026-11-21: "make player go into tough situation and then pause to give player 2
+ *  option what to do before going to next scene"; "Hesitating is a choice"): at the scene's choice the picture stands
+ *  still, two answers appear, one under each thumb, and a line drains. If it runs out she has hesitated: `late` plays.
+ *  Each side lists choice ids, and the first she can take is the one shown (the stone, when she has it at home). */
+export interface Crisis {
+  sides: [string[], string[]];
+  late: string; // the choice hesitating amounts to: the moment passes, or someone else acts
+  froze: string; // what hesitating is, as her act like any choice ("*I hesitate in the doorway.*"): shown, journalled, remembered
+  within?: number; // ms she has (default 10 s, as long as a duel's round)
+}
+
 export interface Choice {
   id: string; // e.g. "1.2.A" — also the conversation exit id
   text: string; // what Aurie says or does, first person; tapping it says it to the character
@@ -205,6 +216,7 @@ export interface Scene {
   pov: "3P" | "POV";
   beats: Beat[]; // the scene as narrated moments, played in order before any conversation
   holdChoice?: HoldChoice; // the decision is a hold, not buttons (the other choices stay as small links)
+  crisis?: Crisis; // the decision is a freeze-frame: two answers against a draining line, and hesitating is an answer
   summary?: string; // what the AI should know has just happened (defaults to the beats' text)
   recap?: string; // one line for "Story so far" once the scene has been played
   fx?: Fx; // ambient motion for the whole scene

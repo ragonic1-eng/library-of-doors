@@ -5,7 +5,7 @@
   "trait": "courage",
   "relic": "button_key",
   "start": "0.1",
-  "replyWaiver": "2026-11-21T10:53:07.891Z",
+  "replyWaiver": "2026-11-21T16:34:10.080Z",
   "replyRules": 2,
   "_plan": [
     "PART ONE (2026-11-12, owner: \"build coraline\"): the library, the small door, Episode 1 (1.1 to 1.5, with the dream 1.31) and Episode 2 (2.1 to 2.6, with exploring 2.32, the little dog 2.51, the buttons dead end 2.69, cutaways 2.31 and 2.62). 2.99 closes Part One; Part Two is not written yet.",
@@ -1110,7 +1110,19 @@
           }
         }
       },
-      "summary": "That night something in the dark hall of the real flat goes t-t-t-t, and a small shadow scuttles past. Aurie is up, in the doorway of her room."
+      "summary": "That night something in the dark hall of the real flat goes t-t-t-t, and a small shadow scuttles past. Aurie is up, in the doorway of her room.",
+      "crisis": {
+        "sides": [
+          [
+            "1.3.A"
+          ],
+          [
+            "1.3.C"
+          ]
+        ],
+        "late": "1.3.B",
+        "froze": "*I hesitate in the doorway.*"
+      }
     },
     "1.31": {
       "id": "1.31",
@@ -1965,7 +1977,20 @@
           "father"
         ]
       },
-      "summary": "A few days later, back from a shop where her mother bought her grey gloves, Aurie asked in the car what is behind the door in the corner (\"Nothing. Unless you can walk through bricks\"). At home her mother has gone straight out again, to the shops. Aurie is alone in the real flat for the afternoon."
+      "summary": "A few days later, back from a shop where her mother bought her grey gloves, Aurie asked in the car what is behind the door in the corner (\"Nothing. Unless you can walk through bricks\"). At home her mother has gone straight out again, to the shops. Aurie is alone in the real flat for the afternoon.",
+      "crisis": {
+        "sides": [
+          [
+            "2.1.C",
+            "2.1.A"
+          ],
+          [
+            "2.1.D"
+          ]
+        ],
+        "late": "2.1.D",
+        "froze": "*I hesitate at the door.*"
+      }
     },
     "2.2": {
       "id": "2.2",
@@ -3421,7 +3446,19 @@
           ]
         }
       ],
-      "where": "the theatre in the other house"
+      "where": "the theatre in the other house",
+      "crisis": {
+        "sides": [
+          [
+            "2.5.A"
+          ],
+          [
+            "2.5.B"
+          ]
+        ],
+        "late": "2.5.B",
+        "froze": "*I hesitate in my seat.*"
+      }
     },
     "2.51": {
       "id": "2.51",
@@ -3769,7 +3806,19 @@
           "next": "2.69"
         }
       ],
-      "where": "the kitchen of the other flat, at the china plate"
+      "where": "the kitchen of the other flat, at the china plate",
+      "crisis": {
+        "sides": [
+          [
+            "2.6.A"
+          ],
+          [
+            "2.6.C"
+          ]
+        ],
+        "late": "2.6.B",
+        "froze": "*I hesitate, and say nothing.*"
+      }
     },
     "2.69": {
       "id": "2.69",
@@ -3876,7 +3925,7 @@
         },
         {
           "who": "other-mother",
-          "text": "She said she'd think about it. That is nearly yes.",
+          "text": "She did not say no. That is nearly yes.",
           "if": [
             "BUTTONS_OPEN"
           ]
@@ -3981,7 +4030,7 @@
         },
         {
           "who": "dream",
-          "text": "We'll keep the plate warm, she said. I said I'd think about it.",
+          "text": "We'll keep the plate warm, she said. And I did not say no.",
           "clip": "cor-2.96-plate-v",
           "cast": []
         },

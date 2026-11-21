@@ -1164,6 +1164,21 @@ button:not(:disabled):active { transform: scale(0.97); transition-duration: 0.06
 .time-bar { width: min(22rem, 70vw); height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
 .time-bar i { display: block; height: 100%; width: 100%; transform-origin: left center; background: var(--accent); box-shadow: 0 0 10px var(--gold-glow); animation: time-out linear forwards; }
 @keyframes time-out { 0% { transform: scaleX(1); background: var(--accent); } 70% { background: var(--accent); } 100% { transform: scaleX(0); background: #e0483a; } }
+
+/* The freeze-frame choice (scene.crisis): the moment stands still and drains of colour; one answer under each thumb,
+   a line draining beneath them. Landscape phone first: the two sit left and right; a tall screen stacks them. */
+.sway.frozen .film { filter: saturate(0.3) brightness(0.78) contrast(1.12); transition: filter 0.7s ease; }
+.choose.crisis { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); background: radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.55) 55%, transparent 80%); }
+.crisis-pad { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.crisis-sides { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.75rem, 8vw, 6rem); }
+.crisis-side { min-height: 56px; padding: 0.9rem 1.1rem; font-size: 1.06rem; line-height: 1.3; background: rgba(0, 0, 0, 0.55); border-color: rgba(201, 162, 74, 0.55); text-align: center; animation: crisis-left 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.crisis-side + .crisis-side { animation-name: crisis-right; }
+.crisis-side:active { transform: scale(0.97); background: rgba(201, 162, 74, 0.18); }
+.crisis .time-bar { width: min(30rem, 80vw); }
+@keyframes crisis-left { from { transform: translateX(-28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes crisis-right { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (orientation: portrait) { .crisis-sides { grid-template-columns: 1fr; gap: 0.6rem; } }
+@media (prefers-reduced-motion: reduce) { .crisis-side, .crisis-side + .crisis-side { animation: none; } .sway.frozen .film { transition: none; } }
 .tap-pad.struck { animation: struck 0.22s ease-out; }
 @keyframes struck { 0% { transform: scale(0.88); box-shadow: 0 0 40px 6px var(--gold-glow); } 100% { transform: none; } }
 .gesture-prompt {

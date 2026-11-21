@@ -496,3 +496,48 @@ open stretches. Checked against the script:
   the other mother." before her line.
 - Known, left open by the owner on 2026-11-20: no line from the supper table to the other bedroom.
 False alarm: "Of the bunch, the black key is colder" (the hooks hold a row of keys; the place says the same).
+
+## Round 16 (2026-11-21): chapters 2, 3 and 4 after the freeze-frame choice (two fresh readers, player view only)
+
+Owner: "There is this interesting game mechanic where it make player go into tough situation and then pause to give
+player 2 option what to do befor3 going to next scene ... Im looking to introduce this game mechanic." Chose:
+"Hesitating is a choice", "Coraline's tense four" (1.3, 2.1, 2.5, 2.6). Both readers: all four freezes are fair, clear
+and tense at their moment; hesitating reads naturally into its road at 1.3, 2.1 and 2.5.
+
+JARRING, caused by the freeze (both readers): at the buttons, the time running out shows "*I hesitate, and say
+nothing.*" and plays the "I'll think about it" road, but later the cutaway has the other mother say "She said she'd
+think about it. That is nearly yes." and the plate-kept-warm ending has "Your thought: We'll keep the plate warm, she
+said. I said I'd think about it." On that road she said nothing. Proposed (true on both roads, owner's sign-off and new
+recordings needed): "She did not say no. That is nearly yes." and "We'll keep the plate warm, she said. And I did not
+say no."
+
+Minor, there before the freeze (to the next round):
+- 1.3: "In the morning..." comes before "You dream of rats" and "You wake" (both readers); sharpest on the watch road,
+  which is now also the hesitation road.
+- 2.1: "You watch the rain" is the only rain that day (both); the "shut it" road still ends "You go in" (the door's
+  pull; the freeze gives timing, not escape) (one).
+- 2.2/2.3: no move from the supper table to the other bedroom (both; known, left open by the owner 2026-11-20);
+  "I know whose eyes those are" is never set up (both); "the picture of a boy blowing bubbles" was never shown in the
+  real flat (both); the suggestion to look under the bed right after the find that did (one).
+- 2.3/2.4: "until the window turns gold", then the cat's "Good afternoon" (one).
+- 2.4: the "I'm sorry" to the cat has no reason on screen; going to the theatre because the cat warned her (one).
+- 2.5: "the only thing in the house that has changed" repeats, and on the well road the well has gone too (one).
+- 2.51: the little dog is a thin moment (both).
+- 2.6: "Supper, darling!" with no source on the normal road, and a second supper after the chicken (one); "We'll keep
+  the plate warm", then at once she clears the china plate (one).
+- Endings: she reaches her own drawing room, then opens her eyes "in your own flat" (arriving twice) (both).
+- Labels: "Young forcible" / "Young spink" in lower case; "Miss Spink and Miss Forcible opens"; "April" never
+  introduced; "the knitting" offered but never shown (labels only).
+
+Round 16b (2026-11-21 22:40): Chapter 4 again, one new fresh reader, after the two approved lines. Nothing jarring;
+both hesitation roads (theatre, buttons) stay true to the end for someone who said nothing ("She did not say no",
+"And I did not say no").
+- False alarm: "the theatre freeze could follow her volunteering in her own play": when her play takes a choice
+  (VOLUNTEERED), the stretch plays that choice at once and no freeze is shown (Player: `if (arrived) return void
+  choose(arrived);`).
+- Edge, next round: in the buttons talk she may type a soft refusal ("I don't want your buttons") that does not reach
+  the "refuses and says she is going home" exit; if she then hesitates, "And I did not say no" is untrue. Proposed:
+  widen 2.6.A's exit to any refusal of the buttons (a conversation change: needs a full reply check).
+- Minor, older: the key "cold in your hand" in the endings was last seen at the door; she reaches her drawing room,
+  then opens her eyes "in your own flat" (all endings); on the bulbs road the "Chapter 4" card falls mid-theatre;
+  no reason given for shutting her eyes in the passage.

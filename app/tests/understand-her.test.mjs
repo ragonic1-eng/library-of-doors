@@ -64,6 +64,6 @@ test('the slips of the 2026-11-21 reply check are guarded', () => {
   assert.match(imagine, /before anyone speaks, read their "Never" again\$\{nevers \? ` \(\$\{nevers\}\)` : ""\}/, 'the Never of each who may speak is spelt out last');
   assert.match(imagine, /Nobody may describe her hands, feet, face, body or clothes/);
   assert.match(dialogue, /It is her deed: never speak of it as yours or anyone else's/);
-  assert.match(imagine, /< 75\) && model !== order\.at\(-1\)/, 'a beat under 75 words goes to the backup writer');
+  assert.match(imagine, /< 75\) && more\(i\)\)/, 'a beat under 75 words goes to the backup writer');
   assert.match(replies, /Words are not a deed: if she only spoke, asked or wished aloud/, 'the judge no longer reads a wish as a refused deed');
 });

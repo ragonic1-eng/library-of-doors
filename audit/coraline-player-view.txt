@@ -125,6 +125,7 @@
     [when her turns run out, or she walks on, the story calls her back:]
     Your thought: "Not a spider. Please, not a spider."
     The shape darts into the drawing room, to the corner with the blue door.   <not if in the part she steers in Something in the hall, Aurie goes back to her room or gets back into bed.; not if in the part she steers in Something in the hall, Aurie goes into the drawing room, switches on the drawing-room light, or goes to the corner where the small blue door is.>
+  [FREEZE: the picture stands still, drained of colour, a heartbeat under the music; two answers, one under each thumb: "*I switch on the light and go to the corner.*" | "*I go back to bed.*". She has 10 s. If it runs out she has hesitated: shown "*I hesitate in the doorway.*", and "*I watch from the doorway.*" plays as below. Other choices below come only by her own play.]
   > CHOICE: "*I switch on the light and go to the corner.*"  -> next: A dream of rats
       Click.   <not if in the part she steers in Something in the hall, Aurie goes into the drawing room, switches on the drawing-room light, or goes to the corner where the small blue door is.>
       The blue door stands open a crack.
@@ -229,6 +230,7 @@
     In the drawing room, you unlock the door in the corner.
     The bricks are gone.
     A dark hallway, and a cold smell. Very old, and very slow.
+  [FREEZE: the picture stands still, drained of colour, a heartbeat under the music; two answers, one under each thumb: "*I fetch the stone first.*" when she can, else "*I go through.*" | "*I shut it, and go away.*". She has 10 s. If it runs out she has hesitated: shown "*I hesitate at the door.*", and "*I shut it, and go away.*" plays as below. Other choices below come only by her own play.]
   > CHOICE: "*I go through.*"  -> next: The other mother
       You go in. Something about the hallway is very familiar.
   > CHOICE: "Don't go through the door, Mr Bobo's mice said. *I go anyway.*"  -> next: The other mother
@@ -410,6 +412,7 @@
     Little dog: "Sit down. Nobody leaves before the end. Nobody."   <only if in the part she steers in The theatre, Aurie gets up and walks out of the theatre, or turns her back on the show.>
     Little dog: "That's you, that is."   <not if in the part she steers in The theatre, Aurie refuses outright to go up, and stays in her seat.; not if in the part she steers in The theatre, Aurie goes up onto the stage, or offers herself as the volunteer.>
     Little dog: "Suit yourself."   <only if in the part she steers in The theatre, Aurie refuses outright to go up, and stays in her seat.>
+  [FREEZE: the picture stands still, drained of colour, a heartbeat under the music; two answers, one under each thumb: "*I go up on stage.*" | "*I stay in my seat.*". She has 10 s. If it runs out she has hesitated: shown "*I hesitate in my seat.*", and "*I stay in my seat.*" plays as below. Other choices below come only by her own play.]
   > CHOICE: "*I go up on stage.*"  -> next: The little dog
       The little white dog in the next seat watches you go.
       A balloon on your head.
@@ -450,6 +453,7 @@
   A long hand settles on your shoulder.
   [TALK with Other mother: she types anything she likes, or picks a suggestion]
     Other mother opens: "We only want you to be happy, darling. Stay. Be ours."
+  [FREEZE: after 3 lines of hers in the talk (unless her words settled it first), the picture stands still, drained of colour, a heartbeat under the music; two answers, one under each thumb: "No. I'm going home." | "*I say yes.*". She has 10 s. If it runs out she has hesitated: shown "*I hesitate, and say nothing.*", and "I'll think about it." plays as below. Other choices below come only by her own play.]
   > the talk can end with: "No. I'm going home."  -> next: Cutaway · Meanwhile, the china plate
       Your fingers close on the stone in your pocket.   <only if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
       The hand lifts off your shoulder like a frightened spider.   <only if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "*I fetch the stone first.*" (The black key)>
@@ -487,7 +491,7 @@
   The rats from your dream come up from under the table.
   Rats: "Will she come back?"
   [replaced by her own deed from the stretch she steered; skipped if none]
-  Other mother: "She said she'd think about it. That is nearly yes."   <only if you chose "I'll think about it." (Buttons)>
+  Other mother: "She did not say no. That is nearly yes."   <only if you chose "I'll think about it." (Buttons)>
   Rats: "She thanked the old man's mice. Nobody thanks rats."   <only if you chose "Please thank the mice for me." (The fog)>
   Other mother: "She said no. They always say no, the first time."   <not if you chose "I'll think about it." (Buttons)>
   Other mother: "She will. They always want to be asked twice."
@@ -505,7 +509,7 @@
   The flat is very quiet. Nobody has come home.
   Somewhere, a little white dog is eating your chocolates, slowly.   <only if you chose "*I give the chocolates to the little dog.*" (The little dog)>
   The dream has not let you go. Not yet.
-  Your thought: "We'll keep the plate warm, she said. I said I'd think about it."
+  Your thought: "We'll keep the plate warm, she said. And I did not say no."
   The black key does not go back on its hook. It goes in your pocket.
   [on screen: "Ending · The plate kept warm"]
   [on screen: "Part Two is still being written"]

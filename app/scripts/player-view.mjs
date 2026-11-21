@@ -94,6 +94,13 @@ for (const sid of order) {
     if (c.opening) block.push(`    ${c.name ?? name(c.character)} opens: "${c.opening}"`);
     if (c.timeout) block.push(`    [she has ${c.timeout.within / 1000} s to answer each line]`);
   }
+  // A freeze-frame (scene.crisis, owner 2026-11-21): what she sees and has, and what hesitating plays.
+  if (s.crisis) {
+    const t = (x) => (s.choices ?? []).find((c) => c.id === x)?.text ?? x;
+    const side = (ids) => ids.map((x, i) => (i < ids.length - 1 ? `"${t(x)}" when she can, else ` : `"${t(x)}"`)).join("");
+    const when = s.conversation ? `after ${s.conversation.maxTurns - 1} lines of hers in the talk (unless her words settled it first), ` : "";
+    block.push(`  [FREEZE: ${when}the picture stands still, drained of colour, a heartbeat under the music; two answers, one under each thumb: ${side(s.crisis.sides[0])} | ${side(s.crisis.sides[1])}. She has ${(s.crisis.within ?? 10000) / 1000} s. If it runs out she has hesitated: shown "${s.crisis.froze}", and "${t(s.crisis.late)}" plays as below. Other choices below come only by her own play.]`);
+  }
   for (const ch of s.choices ?? []) {
     const r = req(ch.requires);
     const alt = (ch.branch ?? []).map((x) => ` (instead: ${S[x.next]?.title ?? x.next}, ${req(x.requires)})`).join("");
