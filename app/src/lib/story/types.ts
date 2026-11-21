@@ -174,6 +174,10 @@ export interface Imagine {
   roam?: string[];
   away?: string[];
   leanFrom?: number;
+  // The open house (module 1, owner 2026-11-21: "start module 1"): no beat limit and nothing leading her. She plays until
+  // she taps Walk on or her own acts reach one of the story's filmed moments (a move with takes / ends). `maxBeats` is
+  // then only how far the reply check walks it, and `goal` only tells the writer what is still ahead.
+  open?: true;
 }
 /** A place of the book's world she may walk to in free play. */
 export interface Place { name: string; where: "other" | "dream" | "real"; describe: string; still: string; people: string[] }
@@ -247,6 +251,7 @@ export interface CharacterCard {
   knows: string[];
   secrets: string[]; // revealed only when earned
   redLines: string[]; // things they can never do or grant
+  noOrders?: boolean; // they never tell her what to do, where to go or where to look: such sentences are cut (lib/story/orders.ts)
   address: string; // how they address Aurie
   person?: string; // the card of the same person at another age or in another state (Alex at eight is "alex"): they share one memory of her
   look?: string; // how they look, in words, for a picture made while she plays (until an approved sheet is attached instead)

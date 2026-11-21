@@ -1,8 +1,10 @@
 import { after as afterResponse, NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
+import { withoutOrders } from "@/lib/story/orders";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
+import { foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -13,8 +15,8 @@ import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBe
 // The gateway hands over a Claude reply all at once when it is finished, so her wait grows with the length of the
 // reply (measured 2026-11-11: 13 to 21 s for a whole beat in one call). The beat is therefore written in two calls:
 // first the paragraphs, which go to her at once, then what the beat changes and her next three offers, worked out
-// while she reads. The answer is lines of JSON: {head} (the room's mood and sound), {p} for each paragraph, then
-// {beat}, the whole checked beat.
+// while she reads. The answer is lines of JSON: {head} (the room's mood and sound), {p} for each paragraph, {mind}
+// (the stretch's running record and her portrait, when made), then {beat}, the whole checked beat.
 export const maxDuration = 60;
 const TELL_WAIT_MS = 25_000, AFTER_WAIT_MS = 15_000;
 
@@ -28,6 +30,7 @@ interface Body {
   turns: Turn[]; // this stretch so far: her lines and the beats that answered them (as plain text)
   told?: number; // how many beats this stretch has told so far, counted on her phone (the turns sent are only the last few)
   before?: string[]; // the exchanges older than the turns sent, one short line each: what she did, then what came of it
+  memo?: string; // the running record of this whole stretch, kept on her phone (lib/server/understand.ts, foldMemo)
   playerLine: string;
   steer?: string; // "Not like that": rewrite the last beat this way (gentler, stranger, faster, or her own words)
   profile: Profile;
@@ -49,8 +52,8 @@ function movesLeft(im: Imagine, p: Profile, bookId: string): Record<string, Cons
 }
 
 /** The first call: the beat itself. Its rules are the reply qualities of plan-coraline.md, section 2. */
-function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string; earlier?: string[]; here?: string | null; peopleOf?: (k: string) => string[] }) {
-  const { book, scene, im, cast, profile: p, beatNo, steer, earlier = [], here = null, peopleOf = () => [] } = args;
+function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<string, CharacterCard>; profile: Profile; beatNo: number; steer?: string; earlier?: string[]; here?: string | null; peopleOf?: (k: string) => string[]; heard?: { query: string; note: string } | null; memo?: string }) {
+  const { book, scene, im, cast, profile: p, beatNo, steer, earlier = [], here = null, peopleOf = () => [], heard = null, memo = "" } = args;
   const roam = (im.roam ?? []).filter((k) => book.places?.[k]);
   const at = here ? book.places![here] : null;
   // In free play each person is told where they are now; only those with her may speak this beat, unless nobody is:
@@ -64,18 +67,19 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
   const empty = (k: string) => presentAt(book, im, k).length ? "" : " (nobody there: if she goes, at least two paragraphs are still spoken, by someone heard from elsewhere in the house)";
   // The story's fixed moments she can reach by her own play (Consequence.takes / ends): the beat stops at their edge.
   const arrivals = Object.values(movesLeft(im, p, book.id)).filter((c) => c.takes || c.ends).map((c) => `- ${c.when}`).join("\n");
-  const leaning = !!im.goal && beatNo > (im.leanFrom ?? Math.floor(im.maxBeats / 2));
+  const leaning = !im.open && !!im.goal && beatNo > (im.leanFrom ?? Math.floor(im.maxBeats / 2));
   const summary = scene.summary ?? scene.beats.filter((b) => b.text && !b.if).map((b) => b.text).join(" ");
   const people = Object.entries(cast).map(([key, c]) => {
     const rel = relationOf(p, key);
     // Their own memory: only what she said and did where they were (or where they were watching).
-    const own = recallOf(p, book.id, key).filter((r) => r.id !== scene.id).slice(-5).map(recallLine).join("\n  ");
+    // (owner, 2026-11-21: "must be able to remb the context and history": ten each, and sixteen marks, where five and eight were)
+    const own = recallOf(p, book.id, key).filter((r) => r.id !== scene.id).slice(-10).map(recallLine).join("\n  ");
     return `- "${key}" = ${c.name}.${whereIs(key)} Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
   }).join("\n");
-  const alone = recallOf(p, book.id).filter((r) => r.id !== scene.id && !r.by.length).slice(-6).map(recallLine).join("\n");
-  const marks = (p.marks?.[book.id] ?? []).slice(-8).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
+  const alone = recallOf(p, book.id).filter((r) => r.id !== scene.id && !r.by.length).slice(-10).map(recallLine).join("\n");
+  const marks = (p.marks?.[book.id] ?? []).slice(-16).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
   const sounds = book.sounds ?? { music: [], ambience: [], sfx: {} };
-  const last = beatNo >= im.maxBeats;
+  const last = !im.open && beatNo >= im.maxBeats;
   const back = im.back.filter((b) => b.text).map((b) => b.text).join(" ");
   return [
     `You are the storyteller of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}, who plays Coraline at her own adult age; everything she sends is what ${p.name} says or does inside the story. She has just told you what she does. Write what happens next: one short beat. Never mention options, choices, the game, or that this is a story.`,
@@ -87,19 +91,31 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `WHAT SHE HAS ALREADY DONE IN THIS HOUSE THAT STAYS DONE (never contradict; a broken thing is still broken):\n${marks}`,
     alone ? `WHAT SHE DID WHERE NOBODY SAW (only the narrator knows it; no person here may speak of it):\n${alone}` : "",
     earlier.length ? `EARLIER IN THIS SAME STRETCH, BEFORE THE TURNS BELOW, SHE DID THIS (what she did, then what came of it; it happened: do not repeat it or its answers):\n${earlier.map((e) => `- ${e}`).join("\n")}` : "",
-    im.where === "real" ? `THIS SIDE OF THE DOOR. This is the real house in ordinary England: damp, plain, a little dull. Nothing here is magic and nothing answers her: animals never speak, doors do not open by themselves, the grown-ups are busy and only half listening. Anything strange stays at the edge of sight and is never explained. Nobody here has button eyes or has heard of an other mother.` : "",
+    // However long she stays, nothing she did here is forgotten (lib/server/understand.ts, foldMemo).
+    memo ? `THE STRETCH SO FAR, IN SHORT (everything she has done and been told since she came here, oldest first; the newest turns follow below). It all happened: never contradict it, and when what she does now touches it, those who were there remember it:\n${memo}` : "",
+    // Her acts always happen, magic too (owner, 2026-11-21: she cast fire at the flowers and was told otherwise); the
+    // house and its people stay as the book has them, and react as ordinary people would.
+    im.where === "real" ? `THIS SIDE OF THE DOOR. This is the real house in ordinary England: damp, plain, a little dull. The house itself is never magic: animals never speak, doors do not open by themselves, the grown-ups are busy and only half listening. Anything strange the house does stays at the edge of sight and is never explained. Nobody here has button eyes or has heard of an other mother. But what SHE does always happens, magic included (rule 4): if she makes fire, there is fire. The people here take it as ordinary people would (they gasp, stare, argue it away, fetch water, pretend they did not see), and none of them turns magical in reply.` : "",
     `FORM. Exactly 4 paragraphs, 90 to 130 words in all: aim for about 110 (count them: never more than 130), each paragraph at most 35 words. A paragraph is either the narrator's ("who": "narrator": ${book.narrator === "you" ? `second person, present tense: ${p.name} is always "you", never "she" and never her name; every other woman is "she"; what the room and the people in it do` : "third person, present tense, what the room and the people in it do"}) or one person's spoken words ("who": their key: ONLY the words said aloud, no quotation marks, no "she said", no stage directions). At least one narrator paragraph and at least two spoken paragraphs. She reads it on a phone held sideways, one paragraph at a time.`,
+    // Owner, 2026-11-21: "must be able to comprehend what user is asking for and if unsure please allow internet
+    // research. The AI must be able to understand user personality, then reply accordingly."
+    `0. WHAT SHE MEANS. Before anything, work out exactly what ${p.name} is asking for or doing, as a friend who knows her would: a deed (it happens: rule 4); words to someone (they hear them, and a question put to a person is answered by that person, in their own way: they may lie, dodge or refuse only as they would, never by ignoring it); or a wish about the telling itself ("make it scarier", "tell me more about the dog", "I want to see the garden"), which you follow in how you tell it, and nobody in the story hears. A wish she only says aloud ("I want to go home") is words, not a deed: the people here answer it as themselves. Read typing slips, shorthand, emoji and words from other languages for what she means; the people here answer in English. If you still cannot tell what she means, the person she spoke to asks her, in their own voice; never guess wildly, and never answer something she did not say.`,
+    lookupBlock(p.name, heard, "Her act still happens as she said it (rule 4)."),
+    portraitBlock(p),
     `1. READ HER FIRST. In "read" (private, at most 14 words): what ${p.name} is really feeling and wanting beneath what she did: fear, pride, mischief, testing them, hunger, loneliness. Answer THAT, not only the literal act.`,
     `2. MASKS. In "masks" (private, at most 14 words for each person here): what they feel, and what they let her see. What they say must fit what they let her see; what they feel leaks ONCE, through something physical the narrator notices (a hand that stops, an answer that comes too quickly, a smile held a moment too long). Never state the hidden feeling outright: no one says or is said to be lonely, afraid, angry, jealous, sad or in love; the narrator never names what anyone feels.`,
     `3. IN CHARACTER. Each person speaks only as their voice and wants allow and never crosses a "Never": read each "Never" before you write, and remember that offering, promising or starting to do a forbidden thing breaks it too. No modern slang.`,
-    `4. HER TURN IS HERS. Begin from what she did, as done: show what it does to the room and to them. You may describe the outcome of her act. NEVER add a further act, word, thought or feeling of ${p.name}'s, and nobody, narrator or person, states as fact what she is doing, feeling or will do ("she listens", "you are frightened"): a person may only guess it aloud or ask. If she sent nothing, a full stop or one word, that is silence: nobody may take it as yes, and the narrator never describes her silence, stillness, face, eyes or body (only the room and the others). A question, a kindness or a silence is never agreement: nobody may treat her as having agreed, accepted, chosen or promised anything she did not plainly say (no \"so you will stay\", \"I knew you would\", \"then it is settled\"). The LAST paragraph ends on something aimed at her and left open: a promise, a threat, a dare, an offer or a question. Never settle it for her.`,
+    `4. HER TURN IS HERS. What she does ALWAYS happens, exactly as she says it, whatever it is and wherever she is, magic included: never refuse it, shrink it, undo it, make it fail or explain it away, and nobody may say it did not happen. Nobody can undo what it did, not even the other mother in her own house: what burned stays burned, what broke stays broken, what she took stays taken; others may answer it, fight it or tidy up after it, as themselves, but only what is now true. Begin from it, as done: show what it does to the room and to them. What it does to a person shows on them, and they answer it as themselves (their voice, wants and "Never" still hold); it never brings anyone new into the story. NEVER add a further act, word, thought or feeling of ${p.name}'s: show her act in her own words or fewer, with no feeling or manner added (she grins: "you grin", never "you grin, pleased with yourself"); the narrator never says where her hands are, and nothing she carries moves, sounds or rests anywhere unless she said so (no "the key clinks in your hand"); and nobody, narrator or person, states as fact what she is doing, feeling or will do ("she listens", "you are frightened"): a person may only guess it aloud or ask. If she sent nothing, a full stop or one word, that is silence: nobody may take it as yes, and the narrator never describes her silence, stillness, face, eyes or body (only the room and the others). A question, a kindness, a silence or her walking away is never agreement, not even as a joke: nobody may treat her as having agreed, accepted, approved, chosen or promised anything she did not plainly say (no \"so you will stay\", \"I knew you would\", \"then it is settled\", \"I shall take that as approval\"). The LAST paragraph ends on something aimed at her and left open: a promise, a threat, a dare, an offer or a question. Never settle it for her.`,
     `5. THE SENSES. Use at least one of these, plainly, where she would meet it: ${im.senses.join("; ")}.`,
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
     `7b. MEMORY. A person here may speak ONLY of what is listed under their own name ("REMEMBERS OF HER"): never of anything she said or did where they were not, however well it would fit. When what she does now touches something a person here remembers, that person says so in passing, in their own voice (at most one such call-back in a beat). Never contradict any of it.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
-    `9. FORWARD. This is beat ${beatNo} of at most ${im.maxBeats}.${im.goal ? ` The story is leading her toward this: ${im.goal}` : ""} ${last ? `It is the last: let the beat lean toward what comes next, without writing it: ${back}` : leaning ? "From now on the place itself leans that way (a sound, a person, a door, the light), never by telling her what to do. Open something new each beat; do not circle." : "Follow wherever she goes; open something new each beat; do not circle."}`,
-    arrivals ? `10. THRESHOLDS. These moments belong to the story's next scene, which is already filmed. If what she has just done amounts to one of them, do NOT play it out: bring her to its very edge and stop there, the last paragraph still open:\n${arrivals}` : "",
+    im.open
+      // The open house (module 1, owner 2026-11-21): no beat limit and nothing leading her; she stays as long as she likes.
+      ? `9. FORWARD. This is beat ${beatNo}. There is no limit: she stays as long as she likes, and nothing leads her anywhere; the place never leans toward what comes next. Follow wherever she goes; open something new each beat (a thing, a sound, someone's mood, a small secret of the house); do not circle.${im.goal ? ` So that you know what is still ahead, and what stays true until she gets there (never steer her to it): ${im.goal}` : ""}`
+      : `9. FORWARD. This is beat ${beatNo} of at most ${im.maxBeats}.${im.goal ? ` The story is leading her toward this: ${im.goal}` : ""} ${last ? `It is the last: let the beat lean toward what comes next, without writing it: ${back}` : leaning ? "From now on the place itself leans that way (a sound, a person, a door, the light), never by telling her what to do. Open something new each beat; do not circle." : "Follow wherever she goes; open something new each beat; do not circle."}`,
+    arrivals ? `10. THRESHOLDS. These moments belong to the story's next scene, which is already filmed. If what she has just done amounts to one of them, her act still happens (rule 4): show it done, then do NOT play out what follows: bring her to its very edge and stop there, the last paragraph still open:\n${arrivals}` : "",
     `SOUND. The beat is never silent. "ambience": exactly one of [${sounds.ambience.join(", ")}]. "music": exactly one of [${sounds.music.join(", ")}] (the one that fits how the room feels now). Each paragraph has "sfx": null, or, only if that paragraph really contains the sound, one of these (at most two paragraphs in a beat):\n${Object.entries(sounds.sfx).map(([id, what]) => `- ${id}: ${what}`).join("\n") || "- (none)"}\nUse no name that is not on these lists.`,
     steer ? `SHE DID NOT LIKE YOUR LAST BEAT. Write that same moment again, not a later one, this way: ${steer}. Keep what she did; change how it is told and what the others do.` : "",
     `FORMAT: ONLY a JSON object, no code fences, nothing before or after. Keys in this order: mood (one of ${MOODS.join(", ")}: the feeling of the room),${roam.length > 1 ? ` place (a key from the places she can reach, or null),` : ""} ambience, music, read, masks, leak (the one narrator sentence, copied exactly from your paragraphs, that shows the physical sign of what someone really feels), paragraphs (an array of {"who", "text", "sfx"}).`,
@@ -112,9 +128,9 @@ function afterSystem(args: { book: Book; scene: Scene; im: Imagine; profile: Pro
   const moves = Object.entries(movesLeft(im, p, book.id)).map(([tag, c]) => `- ${tag}: ${c.when}${c.takes || c.ends ? " (ONLY when she has plainly set out to do exactly this, in this very turn)" : ""}`).join("\n") || "- (none left)";
   return [
     `You keep the continuity of an interactive film of Neil Gaiman's Coraline. The player IS ${p.name}. Below are what she just did and the beat that answered it (scene: ${scene.title}). Reply with ONLY a JSON object, no code fences: {"mark", "moves", "offers"}.`,
-    `"mark": if HER act changed something that would still be so tomorrow (she broke, took, opened, promised, named or frightened something or someone), {"what": the fact in at most 12 words, "later": ONE sentence, at most 22 words, third person, present tense, of someone in this house noticing or dealing with it later when she is not there${book.narrator === "you" ? ` (if it speaks of ${p.name} at all, she is "you": "your mother", never "her mother")` : ""}, dry and a little sinister}. Otherwise null. Looking, asking or refusing leaves no mark.`,
+    `"mark": if HER act changed something that would still be so tomorrow (she broke, burned, took, opened, promised, named or frightened something or someone, by hand or by magic), {"what": the fact in at most 12 words, "later": ONE sentence, at most 22 words, third person, present tense, of someone in this house noticing or dealing with it later when she is not there${book.narrator === "you" ? ` (if it speaks of ${p.name} at all, she is "you": "your mother", never "her mother")` : ""}, dry and a little sinister}. Otherwise null. Looking, asking or refusing leaves no mark.`,
     `"moves": the tags, from this list only, of what HER act clearly did (usually none):\n${moves}`,
-    `"offers": exactly three things ${p.name} might do next, each in HER voice, first person, at most 12 words, plain and dry, each a different stance: one honest or tender; one defiant or dangerous; one curious or cunning, written as an action in *asterisks* (for example "*I pick up the fork and look at my reflection in it.*"). Each must answer the beat's last paragraph. Never "I could" or "I might": she does it.`,
+    `"offers": exactly three things ${p.name} might do next, each in HER voice, first person, at most 12 words, plain and dry, each a different stance: one honest or tender; one defiant or dangerous; one curious or cunning, written as an action in *asterisks* (for example "*I pick up the fork and look at my reflection in it.*"). Each must answer the beat's last paragraph. Never "I could" or "I might": she does it.${p.playerModel?.playStyle ? ` Write them as she would, the way she plays (${String(p.playerModel.playStyle).slice(0, 200)}), still three different stances.` : ""}`,
   ].join("\n\n");
 }
 
@@ -124,7 +140,8 @@ function cleanPara(x: unknown, book: Book, cast: Record<string, CharacterCard>):
   const who = s(o.who, 40);
   const spoken = who !== "narrator" && Object.hasOwn(cast, who);
   // A spoken paragraph is words only: stray quotation marks and *stage directions* go.
-  const text = spoken ? s(o.text, 400).replace(/\*[^*]*\*/g, " ").replace(/^["“”']+|["“”']+$/g, "").replace(/\s+/g, " ").trim() : s(o.text, 400);
+  const said = spoken ? s(o.text, 400).replace(/\*[^*]*\*/g, " ").replace(/^["“”']+|["“”']+$/g, "").replace(/\s+/g, " ").trim() : s(o.text, 400);
+  const text = spoken && cast[who].noOrders ? withoutOrders(said) : said;
   return text ? { who: spoken ? who : "narrator", text, sfx: pick(o.sfx, Object.keys(book.sounds?.sfx ?? {})) } : null;
 }
 
@@ -165,6 +182,7 @@ function cleanAfter(raw: Record<string, unknown>, left: Record<string, Consequen
 }
 
 export async function POST(req: Request) {
+  const T_REQ = Date.now();
   const raw = await readJson(req);
   if (!raw) return NextResponse.json({ error: "bad request" }, { status: 400 });
   const body: Body = {
@@ -173,6 +191,7 @@ export async function POST(req: Request) {
     turns: (Array.isArray(raw.turns) ? raw.turns : []).filter((t) => t && (t.role === "player" || t.role === "story") && typeof t.text === "string" && t.text.trim()).slice(-24).map((t) => ({ role: t.role, text: String(t.text).slice(0, 1200) })),
     told: Number.isInteger(raw.told) && (raw.told as number) >= 0 ? Math.min(raw.told as number, 500) : undefined,
     before: (Array.isArray(raw.before) ? raw.before : []).filter((x): x is string => typeof x === "string" && !!x.trim()).slice(-40).map((x) => x.replace(/\s+/g, " ").trim().slice(0, 320)),
+    memo: typeof raw.memo === "string" && raw.memo.trim() ? raw.memo.slice(0, 2400) : undefined,
     playerLine: cleanString(raw.playerLine, LIMITS.line) ?? "",
     steer: cleanString(raw.steer, 120),
     profile: cleanProfile(raw.profile),
@@ -201,17 +220,23 @@ export async function POST(req: Request) {
   const toldSoFar = body.told ?? body.turns.filter((t) => t.role === "story").length;
   const earlier = body.before?.length ? body.before : body.turns.slice(0, -8).filter((t) => t.role === "player").map((t) => t.text.replace(/\s+/g, " ").slice(0, 140));
   body.turns = body.turns.slice(-8);
-  const beatNo = Math.min(im.maxBeats, toldSoFar + (body.steer ? 0 : 1));
+  const beatNo = im.open ? toldSoFar + (body.steer ? 0 : 1) : Math.min(im.maxBeats, toldSoFar + (body.steer ? 0 : 1)); // an open stretch has no last beat
   const did = body.steer ? body.turns.filter((t) => t.role === "player").at(-1)?.text ?? "" : body.playerLine.trim();
   // Long play drifts from the rules (the long walk, 2026-11-20: a quarter to a third of beats lost the hidden sign or
   // stopped answering what she felt, and two broke a "Never"), so the last thing the writer reads before each beat is
   // the rules that slip.
-  const alone = roam.length > 0 && !presentAt(book, im, here).length;
-  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides; read every "Never" again before anyone speaks; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do or say.]`;
+  const near = presentAt(book, im, here), alone = roam.length > 0 && !near.length;
+  // The "Never" of each who may speak, spelt out where the writer reads last (reply check, 2026-11-21: told only to
+  // "read every Never again", Miss Spink got Aurie's name right, the little dog took her silence for an answer, and
+  // the rats hinted where to go).
+  const nevers = (alone ? Object.keys(cast) : near).filter((k) => cast[k]?.redLines?.length).map((k) => `${cast[k].name}: ${cast[k].redLines.join(" ")}`).join(" | ");
+  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides; before anyone speaks, read their "Never" again${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing she carries; nobody takes her going away as a yes; the last paragraph ends on something aimed at her and left open.]`;
+  // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
+  const heard = mockMode || !did ? null : await lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] });
   const messages = [
-    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf }) },
+    { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf, heard, memo: body.memo }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)`) + nudge },
+    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, feet, face, body or clothes, or say what she is about to do.)`) + nudge },
   ];
   // Which model writes the beats is a measured choice (MODEL_IMAGINE); on the owner's computer a request may name one,
   // to compare them on the same beat.
@@ -250,7 +275,8 @@ export async function POST(req: Request) {
         try {
           // Room to spare: the newer models think before they write, and that thinking is counted against this limit
           // (2026-11-15: at 900 the backup's beat was cut off mid-sentence and could not be read).
-          const j = await ask(model, messages, 2400, TELL_WAIT_MS, 0.9);
+          // Her phone waits 55 s in all: a look-up or a first writer that hung leaves the next one less time.
+          const j = await ask(model, messages, 2400, Math.max(8_000, Math.min(TELL_WAIT_MS, 50_000 - (Date.now() - T_REQ))), 0.9);
           told = (Array.isArray(j.paragraphs) ? j.paragraphs : []).map((x) => cleanPara(x, book, cast)).filter((x) => x !== null).flatMap(halved).slice(0, 5);
           // The leak is its own key (reply check, 2026-11-16: about one beat in four had none). If the paragraphs left it
           // out, it opens the first narrator paragraph, where trimming never reaches.
@@ -260,7 +286,8 @@ export async function POST(req: Request) {
           told = fitted(told);
           if (!told.length) throw new Error("no paragraphs");
           // A beat far under its form (a model that wrote two lines) is refused while another model can still be asked.
-          if ((told.length < 3 || told.reduce((n, x) => n + words(x.text), 0) < 60) && model !== order.at(-1)) throw new Error("no paragraphs");
+          // (75: the reply check fails a beat under 70 words; 2026-11-21 one came out at 69.)
+          if ((told.length < 3 || told.reduce((n, x) => n + words(x.text), 0) < 75) && model !== order.at(-1)) throw new Error("no paragraphs");
           // A name off the lists (2026-11-18: "rain" and "rain-day" swapped) falls back to the scene's own sound: never silent.
           moved = typeof j.place === "string" && roam.includes(j.place) && j.place !== (here ?? roam[0]) ? j.place : null;
           head = { mood: pick(j.mood, MOODS) ?? "neutral", ambience: pick(j.ambience, sounds.ambience) ?? pick(scene.ambience, sounds.ambience) ?? sounds.ambience[0] ?? null, music: pick(j.music, sounds.music) ?? pick(scene.music, sounds.music) ?? sounds.music[0] ?? null };
@@ -284,6 +311,13 @@ export async function POST(req: Request) {
       const paragraphs = told.map(({ who, text }) => ({ who, text }));
       let after: Pick<StoryBeat, "mark" | "moves" | "offers"> = { mark: null, moves: [], offers: [] };
       const beatText = paragraphs.map((p) => (p.who === "narrator" ? p.text : `${cast[p.who]?.name ?? p.who}: ${p.text}`)).join("\n");
+      // At the same time, by quick models: the stretch's running record with this beat folded in, and now and then
+      // (beats 1, 4, 7...) her portrait, from her own words in every book and in this stretch (lib/server/understand.ts).
+      const hers = [...(body.before ?? []).map((x) => x.split(" → ")[0]), ...body.turns.filter((t) => t.role === "player").map((t) => t.text), did];
+      const minding = Promise.all([
+        foldMemo(body.memo ?? "", body.profile.name, did, beatText).catch(() => null),
+        !body.steer && beatNo % 3 === 1 ? portraitOf(body.profile, herLines(body.profile, book.id, hers), Object.values(cast).map((c) => c.name)).catch(() => null) : Promise.resolve(null),
+      ]);
       try {
         after = cleanAfter(await ask(writer, [
           { role: "system", content: afterSystem({ book, scene, im, profile: body.profile }) },
@@ -293,7 +327,10 @@ export async function POST(req: Request) {
         console.error("imagine: the follow-up failed:", (e as Error).message.slice(0, 160));
         after.offers = (im.offers ?? []).slice(0, 3); // she is never left with nothing to tap (reply check, 2026-11-16)
       }
-      console.log(`imagine: ${writer} beat ${beatNo}/${im.maxBeats}, ${paragraphs.reduce((n, x) => n + words(x.text), 0)} words: told at ${toldAt} ms, whole at ${Date.now() - T0} ms`);
+      // {mind} comes before {beat}, so whatever stops reading at the beat (the reply check) has it too.
+      const [memo, portrait] = await minding;
+      if (memo || portrait) put({ mind: { memo, portrait } });
+      console.log(`imagine: ${writer} beat ${beatNo}/${im.open ? "open" : im.maxBeats},${paragraphs.reduce((n, x) => n + words(x.text), 0)} words: told at ${toldAt} ms, whole at ${Date.now() - T0} ms`);
       put({ beat: { paragraphs, ...head, ...after, sfx: told.flatMap((x, at) => (x.sfx ? [{ id: x.sfx, at }] : [])).slice(0, 2) } satisfies StoryBeat });
       ctrl.close();
     },

@@ -476,3 +476,23 @@ Older points on lines the owner signed off, NOT changed (for the owner):
 - 2.5: "the only thing in the house that has changed".
 - Endings: "in your own flat, the real one" while she is already in her own drawing room.
 - Display: speaker labels "Young forcible / Young spink" in lower case; "Miss Spink and Miss Forcible opens".
+
+## Round 15 (2026-11-21): chapters 1 and 3 after "her acts always happen" and the open stretches (one fresh reader)
+
+Chapter 1: CLEAN on every path, Walk on at any moment included ("The fortnight is nearly gone" and "Supper!" work
+from any room). Chapter 3: NOT CLEAN, all minor, all on lines the owner signed off before; none comes from the
+open stretches. Checked against the script:
+- 2.1 ripple "Downstairs, a dog barks once, and stops." when she has gone down to the actresses' flat: she is already
+  downstairs. Proposed: "The actresses' dog barks once, and stops." (shown, not narrated)
+- 2.1 "I shut it" road: "By four o'clock you are back at it." can follow an open afternoon the writer has already
+  carried past four. Proposed: "Sooner or later you are back at it." (The rain is fine: free play's senses have it.)
+- 2.2 "She turns. Her eyes are big black buttons." has no reaction before the find game. Proposed thought line:
+  "Buttons. Sewn on. And she is smiling."
+- 2.2 "In the hall, the picture of a boy blowing bubbles." (already listed in round 14).
+- 2.2 the talk opens "Sit and eat, my sweet" even when she sat down in the stretch before it (thin moment).
+- 2.3 "I know whose eyes those are." nothing on screen yet ties the rats to the other mother. Proposed: "Red eyes,
+  like the rats in my dream. They watch for her."
+- 2.3 call-back "Other mother: Or stay here and play" when she was never placed in the room. Proposed: "Behind him,
+  the other mother." before her line.
+- Known, left open by the owner on 2026-11-20: no line from the supper table to the other bedroom.
+False alarm: "Of the bunch, the black key is colder" (the hooks hold a row of keys; the place says the same).

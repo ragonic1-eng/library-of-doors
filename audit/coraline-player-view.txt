@@ -71,12 +71,12 @@
   A haughty black cat watches you from the wall.
   It looks very like the cat from the library table.
   Then it slips away.
-  [SHE STEERS, up to 16 turns. On screen: "The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?" She types anything, taps a thing in the picture (the steps, the beech tree, the cellar door, the wall), or taps one of: "*I walk the old tennis court from end to end.*" / "Excuse me. Where is this well I'm to keep away from?" / "*I turn over every stone in the rockery.*". Each turn the story writes what happens next. She may walk anywhere among: the garden, the front of the house, the meadow, the kitchen, her father's study; the picture follows her, and whoever is there answers.]
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "The fortnight is not over yet. The two actresses are out on the lawn with their dog. Where do you go?" She types anything, taps a thing in the picture (the steps, the beech tree, the cellar door, the wall), or taps one of: "*I walk the old tennis court from end to end.*" / "Excuse me. Where is this well I'm to keep away from?" / "*I turn over every stone in the rockery.*". Each turn the story writes what happens next. She may walk anywhere among: the garden, the front of the house, the meadow, the kitchen, her father's study; the picture follows her, and whoever is there answers.]
     [if Aurie goes out into the meadow or the long grass to look for the old well: this part ends, the story calls her back with the lines below, and then plays "*I find the well, so I know where to keep away from.*" as if she had chosen it]
     [if Aurie sets herself to follow, coax, feed or make friends with the black cat: this part ends, the story calls her back with the lines below, and then plays "*I try to make friends with the cat.*" as if she had chosen it]
     [if Aurie is kind to the two actresses, or listens properly to one of their stories, shown: The two actresses will remember that.]
     [if Aurie gives up on exploring: she goes to bed, sulks, or will not go on: this part ends]
-    [when her turns run out, or she walks on, the story calls her back:]
+    [when she walks on, the story calls her back:]
     The fortnight is nearly gone. Two things in the garden are still not yours.
   > CHOICE: "*I find the well, so I know where to keep away from.*"  -> next: The rainy day
       The meadow grass is up to your knees.
@@ -101,12 +101,12 @@
   Mother: "It doesn't go anywhere, Aurie. They bricked it up."
   The door opens on red bricks.
   Your mother locks it again, and hangs the key back with the others.
-  [SHE STEERS, up to 12 turns. On screen: "The rain does not stop all day. The door is locked again, and your father is making a stew. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the window, the microwave), or taps one of: "Why would anyone brick up a door?" / "*I stand under the hooks and look at the black key.*" / "*I lift the lid and look at the stew.*". Each turn the story writes what happens next. She may walk anywhere among: the kitchen, her father's study, the drawing room, the front of the house; the picture follows her, and whoever is there answers.]
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "The rain does not stop all day. The door is locked again, and your father is making a stew. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the window, the microwave), or taps one of: "Why would anyone brick up a door?" / "*I stand under the hooks and look at the black key.*" / "*I lift the lid and look at the stew.*". Each turn the story writes what happens next. She may walk anywhere among: the kitchen, her father's study, the drawing room, the front of the house; the picture follows her, and whoever is there answers.]
     [if Aurie gets herself a pizza or chips from the freezer instead of the stew: this part ends, the story calls her back with the lines below, and then plays "*I put a pizza in the microwave.*" as if she had chosen it]
     [if Aurie sits down to eat or taste her father's stew: this part ends, the story calls her back with the lines below, and then plays "*I try the stew.*" as if she had chosen it]
     [if Aurie tries to take, touch or ask for the black key, shown: Your mother hangs the black key one hook higher.]
     [if Aurie walks out on the evening: she storms off, slams a door, goes to her room, or will not go on with it: this part ends]
-    [when her turns run out, or she walks on, the story calls her back:]
+    [when she walks on, the story calls her back:]
     Father: "Supper! It's stew. It's meant to be that colour."   <not if in the part she steers in The rainy day, Aurie sits down to eat or taste her father's stew.>
   > CHOICE: "*I put a pizza in the microwave.*"  -> next: Something in the hall
       Chips and a mini-pizza. Your father eats his stew alone, happily.
@@ -214,11 +214,11 @@
   Mother: "Nothing. Unless you can walk through bricks."
   At home your mother goes straight out again, to the shops.
   The flat is empty.
-  [SHE STEERS, up to 14 turns. On screen: "Your mother has gone to the shops. The flat is empty, and the afternoon is yours. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the study, the window), or taps one of: "*I drag a chair over to the hooks.*" / "*I go down and knock on the actresses' door.*" / "*I try every door in the flat, one by one.*". Each turn the story writes what happens next. She may walk anywhere among: the kitchen, her father's study, the drawing room, the actresses' flat below, the steps up to Mr Bobo's flat, the front of the house; the picture follows her, and whoever is there answers.]
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "Your mother has gone to the shops. The flat is empty, and the afternoon is yours. What do you do?" She types anything, taps a thing in the picture (the keys, the kettle, the study, the window), or taps one of: "*I drag a chair over to the hooks.*" / "*I go down and knock on the actresses' door.*" / "*I try every door in the flat, one by one.*". Each turn the story writes what happens next. She may walk anywhere among: the kitchen, her father's study, the drawing room, the actresses' flat below, the steps up to Mr Bobo's flat, the front of the house; the picture follows her, and whoever is there answers.]
     [if Aurie takes the black key down from its hook, or goes to the door in the corner with it: this part ends]
     [if Aurie visits the actresses downstairs or Mr Bobo upstairs, shown: Downstairs, a dog barks once, and stops.]
     [if Aurie gives up on the afternoon: she lies down, sulks, or wants the day to move on: this part ends]
-    [when her turns run out, or she walks on, the story calls her back:]
+    [when she walks on, the story calls her back:]
     Sooner or later, you are back in the kitchen.   <not if in the part she steers in The black key, Aurie takes the black key down from its hook, or goes to the door in the corner with it.>
     Your thought: "The mice didn't know which door. I do."   <only if you chose "Which door do they mean?" (The fog)>
     Your thought: "Terrible danger, said the leaves. Bricks, said Mum. One of them is wrong."
@@ -319,13 +319,13 @@
   Your other parents watch from the kitchen doorway, smiling.
   Through the glass of the front door: a garden, and below it a door ringed with flashing bulbs.
   Your thought: "A garden. From the kitchen window there was nothing out there at all."
-  [SHE STEERS, up to 16 turns. On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next. She may walk anywhere among: the other flat's front door, the other hall, the other kitchen, the other father's study, the other bedroom, the other drawing room; the picture follows her, and whoever is there answers.]
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "The flat is yours to explore. Where do you go?" She types anything, taps a thing in the picture (the picture, the mirror, the front door, her other parents), or taps one of: "*I look for my real parents' bedroom.*" / "*I open the father's study and read what is on the screen.*" / "*I go out, and down to the door with the flashing bulbs.*". Each turn the story writes what happens next. She may walk anywhere among: the other flat's front door, the other hall, the other kitchen, the other father's study, the other bedroom, the other drawing room; the picture follows her, and whoever is there answers.]
     [if Aurie opens or searches something she was not invited to, looking for the truth about this place, shown: Behind you, very softly, a door closes.]
     [if Aurie lets herself be charmed by the flat or the other parents' kindness, shown: It would be so easy to stay.]
     [if Aurie goes out of the front door into the garden: this part ends]
     [if Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs: this part ends]
     [if Aurie goes back through the pale blue door into the cold passage, meaning to go home: this part ends; shown: Nobody has ever left so soon.]
-    [when her turns run out, or she walks on, the story calls her back:]
+    [when she walks on, the story calls her back:]
     Other mother: "Go and play outside, darling. We'll be here when you get back."   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.; not if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.; not if in the part she steers in Exploring the other flat, Aurie goes out of the front door into the garden.>
     Outside, a cat cries, once.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.; not if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.; not if in the part she steers in Exploring the other flat, Aurie goes out of the front door into the garden.>
     You open the front door, for air.   <not if in the part she steers in Exploring the other flat, Aurie goes to the door of the flat below, the one ringed with flashing coloured bulbs.; not if in the part she steers in Exploring the other flat, Aurie goes back through the pale blue door into the cold passage, meaning to go home.; not if in the part she steers in Exploring the other flat, Aurie goes out of the front door into the garden.>

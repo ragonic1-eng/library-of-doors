@@ -6,6 +6,7 @@ import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voi
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
+import { lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
 interface Turn {
@@ -169,8 +170,6 @@ export async function POST(req: Request) {
   const lastCharacterLine = [...body.history].reverse().find((t) => t.role === "character")?.text ?? "";
   const triggered = intent ? undefined : (scene.conversation?.triggers ?? []).find((t) => Object.hasOwn(exits, t.exit) && new RegExp(t.player, "i").test(body.playerLine ?? "") && (!t.afterCharacter || new RegExp(t.afterCharacter, "i").test(lastCharacterLine)))?.exit;
 
-  const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns });
-
   if (mockMode) return NextResponse.json(mockReply(body, card.name, exits, consequences, mustDecide, intent));
 
   // A tapped Idea that has been answered before: replay that reply and its voice at once, no model call.
@@ -184,6 +183,12 @@ export async function POST(req: Request) {
     console.log(`dialogue: saved reply ${key}`);
     return NextResponse.json(saved);
   }
+
+  // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
+  // A line written ahead for an offer is the game's own words, and is not. At most 6 s, so that with the reply and its
+  // voice (BUDGET_MS) she never waits past what her phone allows.
+  const heard = body.mode === "talk" && !body.prefetch && body.playerLine?.trim() ? await lookUp(body.playerLine, { id: book.id, known: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], sources: () => [book, card] }, 6_000) : null;
+  const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, heard });
 
   // The second, narrow reading of her line (lib/story/ending.ts), made while the character's reply is being written,
   // so it costs her no time. A reply written ahead for an offer is read only if its writer ended the scene.
@@ -285,7 +290,7 @@ export async function POST(req: Request) {
     const before = body.mode === "talk" ? ownMemories(body, charKey, scene).map((r) => (r.then ?? "").replace(/^[^:]{0,60} answered: /, "")) : [];
     if (before.length && repeats(parsed.dialogue, before) && Date.now() - T0 < 20_000) {
       console.log(`dialogue: ${scene.id} repeated an answer from an earlier scene; written again`);
-      const again = { system: buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, bare: true }), note: "(A note from the director, not spoken by her: she has asked you something like this before, in another place and at another moment. That moment is over. Answer her line in new words, from where you both stand NOW in this scene.)" };
+      const again = { system: buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, bare: true, heard }), note: "(A note from the director, not spoken by her: she has asked you something like this before, in another place and at another moment. That moment is over. Answer her line in new words, from where you both stand NOW in this scene.)" };
       for (const model of order.slice(0, 2)) {
         try {
           const second = safeParse(await call(model, () => {}, again));
@@ -407,8 +412,9 @@ function buildSystem(args: {
   turnsSoFar: number;
   maxTurns: number;
   bare?: boolean; // a second writing: this person's earlier answers are left out of their memory
+  heard?: { query: string; note: string } | null; // what something she named from outside the story is (lib/server/understand.ts)
 }) {
-  const { body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns } = args;
+  const { body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, heard = null } = args;
   // The second rule set: she is not known here as the Queen of Dreams, and the reply follows the rules below.
   const two = getBook(body.bookId)?.replyRules === 2;
   const her = two ? "a woman who has come through a door into a house that is almost her own" : "Dream of the Endless";
@@ -453,16 +459,21 @@ function buildSystem(args: {
     `WHAT HAS ALREADY HAPPENED THAT YOU KNOW OF (use it; it is your history with her):\n${known || "- nothing beyond the canon"}`,
     `YOUR FEELINGS TOWARD HER (scale -5 to 5): trust ${rel.trust}, fear ${rel.fear}. Let them colour every line: high fear makes you placate or flee; low trust makes you guarded; high trust makes you honest.`,
     `HOW THIS SCENE CAN BEND (likely approaches; follow her lead, improvising within the story):\n${(scene.conversation?.possibilities ?? []).map((x) => `- ${x}`).join("\n") || "- follow her lead"}`,
+    // Owner, 2026-11-21: "must be able to comprehend what user is asking for and if unsure please allow internet
+    // research. The AI must be able to understand user personality, then reply accordingly."
+    body.mode === "inner" ? "" : `WHAT SHE MEANS. Before anything, work out exactly what ${p.name} is asking for or doing, as a friend who knows her would: a deed (it happens, and it is hers, never yours); words to you (a question put to a person is answered by that person, in their own way: you may lie, dodge or refuse only as ${card.name} would, never by ignoring it); or a wish about the telling itself ("make it scarier", "tell me more"), which you follow in how you answer, never as something she said aloud. A wish she only says aloud ("I want to go home") is words, not a deed: you answer it as yourself. Read typing slips, shorthand, emoji and words from other languages for what she means, and answer in English. If you still cannot tell what she means, ask her, in your own voice; never guess wildly, and never answer something she did not say.`,
+    body.mode === "inner" ? "" : lookupBlock(p.name, heard, "If she did it, it happens as she said it."),
+    portraitBlock(p),
     `READ HER FIRST. Before you speak, write in "subtext" (private, one line) what Aurie is really feeling and wanting beneath her words: fear, pride, grief, guilt, longing, anger, mischief, testing you, hiding something. Notice what she did NOT say. Then answer THAT, the way someone who truly sees her would: name it or hint at it, press on it, comfort it, or use it against her, exactly as your character would. Pick up a word or phrase she actually used and turn it back to her. Never answer only the literal question.`,
     `SOUND LIKE A PERSON IN THIS MOMENT, NOT AN INFORMATION DESK. Let feeling show in the words themselves: a pause (...), a sentence that breaks off, a sudden softness, a flash of anger, a laugh, a hard truth said quietly. Vary the rhythm: a short blow, then one longer line. One concrete physical or sensory detail when it helps (the cold, a smell, your hands). Never generic, never polite filler, never "I understand" or "That is a good question". Your feelings toward her (trust, fear, history) should be audible.`,
     ...(two ? [
       `YOUR MASK. Before you speak, write in "mask" (private, one line) what YOU really feel, and then what you let her see. Your line must fit what you let her see. What you really feel leaks ONCE, through something small and physical (a hand that stops, an answer that comes too quickly, a smile held a moment too long): write it in "leak", one short sentence, in the third person and by your name or "the"/"his"/"her" (never "I", "my", "me", "we", "us" or "our"), and never naming the feeling. Never state the hidden feeling outright, in "leak" or in your line.`,
-      `HER TURN IS HERS. Never write what ${p.name} says, does, thinks or feels, and never describe her body, face, voice or silence: "leak" and "sense" are about you and the room only. If she did something, "sense" may carry what it does to the room (the sound of the thing she threw, the draught from the door she opened). If her line is empty, a full stop or a single word, that is silence: never take it as yes, never as agreement (no "good", "so that is settled", "you agree, then"); a refusal is a refusal, never permission or a yes. Unless her words have just decided the scene, your LAST sentence is always something left open for her to answer: a question, an offer or a dare, addressed to her. When two of you speak, the last sentence is still said TO her, never to each other. Never end on a statement that closes the subject.`,
+      `HER TURN IS HERS. Never write what ${p.name} says, does, thinks or feels, and never describe her body, face, voice or silence: "leak" and "sense" are about you and the room only. If she did something, "sense" may carry what it does to the room (the sound of the thing she threw, the draught from the door she opened). If her line is empty, a full stop or a single word, that is silence: never take it as yes, never as agreement (no "good", "so that is settled", "you agree, then"); a refusal is a refusal, never permission or a yes; and thanks, praise or good manners are never a yes to anything you have offered (reply check, 2026-11-21: "Thank you. It all looks lovely." was answered "Manners, darling... The thread is waiting"). Unless her words have just decided the scene, your LAST sentence is always something left open for her to answer: a question, an offer or a dare, addressed to her. When two of you speak, the last sentence is still said TO her, never to each other. Never end on a statement that closes the subject.`,
       `THE SENSES. In "sense", every reply: one short sentence naming one thing she can smell, touch or hear in this room right now, said plainly${(scene.conversation?.senses ?? scene.imagine?.senses ?? []).length ? `, from what this room has: ${(scene.conversation?.senses ?? scene.imagine?.senses ?? []).join("; ")}` : ""}.`,
       `WHO HAS THE UPPER HAND. Keep track of it. When she defies you and it lands, let it show: you go still, you want her more for it, or you punish it sweetly.`,
       `NEVER REPEAT. Do not reuse or closely paraphrase any line you have already said in this talk.`,
     ] : []),
-    two ? `HER INPUT CAN BE SPEECH OR ACTION. If she describes doing something (for example in *asterisks*), it happens in the scene, exactly as she wrote it and no further: react to it in "dialogue", and let "sense" carry what it does to the room. Set "narration" to null: the stage line is built from "leak" and "sense".` : `HER INPUT CAN BE SPEECH OR ACTION. If she describes doing something (for example in *asterisks*, or "I press my palm to the glass"), treat it as happening in the scene: put its visible physical effect in "narration" (one sentence, present tense, second person, e.g. "The candle flames lean away from the glass.") and react to it in "dialogue". Otherwise narration may be null, or one short line of what changes in the room.`,
+    two ? `HER INPUT CAN BE SPEECH OR ACTION. If she describes doing something (for example in *asterisks*), it happens in the scene, exactly as she wrote it and no further, whatever it is, magic included: never deny, undo or shrink it, and never say it did not happen; you cannot undo what it did, even in your own house (what burned stays burned), though you may answer it as yourself. It is her deed: never speak of it as yours or anyone else's (reply check, 2026-11-21: she threw something at the wall, and the other mother spoke of "my temper"). React to it as yourself in "dialogue", and let "sense" carry what it does to the room. Set "narration" to null: the stage line is built from "leak" and "sense".` : `HER INPUT CAN BE SPEECH OR ACTION. If she describes doing something (for example in *asterisks*, or "I press my palm to the glass"), treat it as happening in the scene: put its visible physical effect in "narration" (one sentence, present tense, second person, e.g. "The candle flames lean away from the glass.") and react to it in "dialogue". Otherwise narration may be null, or one short line of what changes in the room.`,
     `CONSEQUENCES. Her words and actions have consequences in this story. When her LATEST input clearly earns one of these, include its tag in "consequences" (at most two; only ones she has truly earned; never fire one just because it is listed):\n${menu || "- (none remaining)"}`,
     `RELATIONSHIP. Set trust_delta and fear_delta (integers -2 to 2) for how her latest input changes YOUR trust in her and fear of her. Usually 0 or 1; 2 only for something remarkable.`,
     `OFFERS. In "offers", write exactly three things ${p.name} might say or do next, each in HER voice (first person, ${herVoice}; at most 12 words), each a different stance: one tender or honest; one proud, cold or dangerous; one cunning or curious, or an action she does (an action goes in *asterisks*, e.g. "*I press my palm to the glass.*"). Each must follow from the line you have just spoken and open something new in the scene. Never repeat or paraphrase these: ${[...Object.values(exits), ...(scene.conversation?.suggestions ?? [])].map((s) => `"${s}"`).join(", ") || "(none)"}. When you set a decision, offers is [].`,
@@ -473,14 +484,15 @@ function buildSystem(args: {
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,
     `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), ${two ? "mask (private: what YOU feel, then what you let her see), " : ""}mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 or 2 sentences, at most 28 words, spoken aloud; like a line in a film, never a speech; she reads it on a phone held sideways, so say less and let it land; only spoken words, no *actions*${two ? "; unless her words have just decided the scene, its LAST sentence is aimed at her and left open, most often a question to her" : ""}), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, ${herVoice}; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or [])${two ? ", leak (one short sentence: your one small physical sign, by name, never I/my/me), sense (one short sentence: one thing she can smell, touch or hear here now)" : ""}.`,
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
-  ].join("\n\n");
+  ].filter(Boolean).join("\n\n");
 }
 
 /** What this person remembers of her from earlier scenes (the same person at another age is the same memory:
- *  mine.has(personOf(body.bookId, who))), the last twelve. */
+ *  mine.has(personOf(body.bookId, who))), the last twenty. */
 function ownMemories(body: Body, charKey: string, scene: Scene) {
   const mine = new Set([charKey, ...(scene.conversation?.watchers ?? [])].map((k) => personOf(body.bookId, k)));
-  return recallOf(body.profile, body.bookId).filter((r) => r.id !== scene.id && r.by.some((who) => mine.has(personOf(body.bookId, who)))).slice(-12);
+  // Twenty (owner, 2026-11-21: "must be able to remb the context and history of the user input"; twelve before).
+  return recallOf(body.profile, body.bookId).filter((r) => r.id !== scene.id && r.by.some((who) => mine.has(personOf(body.bookId, who)))).slice(-20);
 }
 
 /** The second, narrow reading of her line: the ending it plainly does, "none", or null when no model answered in time.

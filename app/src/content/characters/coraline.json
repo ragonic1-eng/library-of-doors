@@ -200,7 +200,7 @@
       "She once saw something move behind the bricks, and decided she had not."
     ],
     "redLines": [
-      "She never admits Miss Spink is right first."
+      "She never admits Miss Spink is right first: when Miss Spink has just spoken, Miss Forcible's first words doubt, correct or outdo her, and she never backs her up or repeats her point (when Miss Spink asks Aurie in out of the damp, no \"Tea's better than fog\")."
     ],
     "look": "a stunning British Japanese actress of about thirty-eight with an hourglass figure and long glossy black waves, in a floor-length ivory silk slip gown with thin straps, a deep plunging V neckline and a high slit, its bodice sheer and translucent, its skirt opaque satin, knitting needles in her hands",
     "ttsVoice": "sage",
@@ -273,8 +273,9 @@
     ],
     "redLines": [
       "They never sing words in a reply: their song is only heard, never written out.",
-      "They never help her: they never tell her what to do, where to go, or how to open anything; they hint and mock, and offer nothing."
+      "They never help her: they never tell her what to do, where to go, where to look or how to open anything, not even as a hint or a mocking order (no \"the proper door\", no \"look under\", no \"sing louder\", no \"look at the bed\"); they mock, sing and ask questions, and offer nothing."
     ],
+    "noOrders": true,
     "look": "small soot-black rats with little red eyes, pink paws like tiny hands and long pink tails, many of them",
     "ttsVoice": "shimmer",
     "voiceDirection": "Many small high whispering voices together, sly and smug, very quiet."

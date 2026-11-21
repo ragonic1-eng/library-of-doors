@@ -23,6 +23,7 @@ test('the open stretches roam, run long, and always let her leave', () => {
   assert.deepEqual(open.map((s) => s.id).sort(), ['1.1', '1.2', '2.1', '2.32']);
   for (const s of open) {
     assert.ok(s.imagine.maxBeats >= 12, `${s.id} runs long`);
+    assert.equal(s.imagine.open, true, `${s.id} is open (module 1): no beat limit`);
     for (const k of s.imagine.roam) assert.ok(book.places[k], `${s.id}: ${k}`);
   }
   // Chapter 1 does not let her into places the story introduces later (fresh reader, 2026-11-18).
@@ -38,7 +39,7 @@ test('the phone says where she is, the route can move her, and the picture follo
   const imagine = readFileSync(new URL('../src/components/Imagine.tsx', import.meta.url), 'utf8');
   const route = readFileSync(new URL('../src/app/api/imagine/route.ts', import.meta.url), 'utf8');
   assert.match(imagine, /at: at\.current \?\? undefined/);
-  assert.match(imagine, /if \(l\.head\.place && l\.head\.still\) \{ at\.current = l\.head\.place; showStill\(l\.head\.still\)/);
+  assert.match(imagine, /if \(l\.head\.place && l\.head\.still\) \{ at\.current = l\.head\.place; setPlace\(l\.head\.place\); showStill\(l\.head\.still\)/);
   assert.match(route, /SHE MAY GO ANYWHERE SHE LIKES/);
   assert.match(route, /moved = typeof j\.place === "string" && roam\.includes\(j\.place\)/);
 });

@@ -8,10 +8,21 @@
 //
 //   node --env-file=.env.local scripts/voice-sheet.mjs          draft any character not on the sheet, then check
 //   node --env-file=.env.local scripts/voice-sheet.mjs --check  check only
+//   ... --out <file>                                            write the sheet there instead (a draft to look at first)
+//
+// Since 2026-11-21 (owner: "this game has weak voice profiling. When ai reply. It still loses his voice profile. His
+// tone and character voice kept changing at random. It should be consist to the character that is speaking. Find
+// solution and build a proper voice sheet or voice style") every voice also has a RANGE, how this person's feelings
+// show while the voice stays the same (lib/server/voice.ts reads a moment's feeling only through it), and a BACKUP, the
+// other provider's voice for this person, of the same sex: until then a line whose voice failed fell to a voice picked
+// from the card, so the real mother came back in the other mother's voice. production/voice-sheet.md is the readable copy.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const APP = new URL("../", import.meta.url);
-const OUT = new URL("src/content/voices.json", APP);
+const SRC = new URL("src/content/voices.json", APP);
+const outAt = process.argv.indexOf("--out");
+const OUT = outAt > 0 ? pathToFileURL(process.argv[outAt + 1]) : SRC;
 const BOOKS = ["sandman", "neverwhere", "coraline"];
 // Google's prebuilt voices for its text-to-speech models, with the quality Google gives each and its register.
 export const VOICES = {
@@ -23,6 +34,9 @@ export const VOICES = {
   Alnilam: ["M", "firm"], Schedar: ["M", "even"], Achird: ["M", "friendly"], Zubenelgenubi: ["M", "casual"], Sadachbia: ["M", "lively"], Sadaltager: ["M", "knowledgeable"],
 };
 const MALE_GPT = new Set(["ash", "onyx", "cedar", "ballad", "echo", "fable", "verse"]);
+// The other provider's voices a backup may be. A man is only onyx or ash: ballad, verse, fable and echo drift into a
+// woman's register on lively lines (owner, 2026-10-25), and cedar is banned.
+export const BACKUPS = { alloy: "F", coral: "F", nova: "F", sage: "F", shimmer: "F", marin: "F", ash: "M", onyx: "M" };
 
 const cardsOf = (b) => { const j = JSON.parse(readFileSync(new URL(`src/content/characters/${b}.json`, APP), "utf8")); const c = j.characters ?? j; return Object.fromEntries(Object.entries(c).filter(([k, v]) => !k.startsWith("_") && v && typeof v === "object")); };
 const bookOf = (b) => JSON.parse(readFileSync(new URL(`src/content/books/${b}/book.json`, APP), "utf8"));
@@ -41,7 +55,7 @@ function units(b, card, key) {
   return [{ id: key, sex: MALE_GPT.has(card.ttsVoice) ? "M" : "F", about: [card.name, card.voice, card.voiceDirection, card.look, card.person ? `(the same person as "${card.person}" at another age)` : ""].filter(Boolean).join(" | ") }];
 }
 
-const sheet = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
+const sheet = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : existsSync(SRC) ? JSON.parse(readFileSync(SRC, "utf8")) : {};
 const all = BOOKS.flatMap((b) => Object.entries(cardsOf(b)).flatMap(([k, c]) => units(b, c, k).map((u) => ({ ...u, book: b, person: c.person ?? k.split(":")[0] }))));
 
 if (!process.argv.includes("--check")) {
@@ -69,6 +83,36 @@ ${todo.map((u) => `${u.book}/${u.id} [${u.sex}] person=${u.book === "sandman" ? 
     console.log(`${book}: drafted ${Object.keys(got).length} of ${todo.length}`);
   }
   }
+  // The range and the backup of every voice already cast, one book at a time.
+  // Fifteen at a time: Sandman's fifty-two in one answer came back cut off (2026-11-21).
+  for (const book of BOOKS) for (let round = 0; round < 8; round++) {
+    const todo = all.filter((u) => u.book === book && sheet[u.book]?.[u.id] && (!sheet[u.book][u.id].range || !BACKUPS[sheet[u.book][u.id].backup])).slice(0, 15);
+    if (!todo.length) break;
+    const BASE = process.env.INFISTAR_BASE_URL.replace(/\/$/, ""), KEY = process.env.INFISTAR_API_KEY;
+    const ask = `You keep the voice sheet of an interactive audio drama. Every character keeps ONE voice in every line, whatever they feel. For each character below write:
+- "range" (25 to 40 words): how this person's feelings show while the voice stays exactly the same (same pitch, pace, accent and timbre): what anger, fear, warmth or grief change in them, in small things only (a pause, a breath, a word leaned on, clipped endings), and what never changes. Begin with "Always the same voice:".
+- "backup": the other provider's voice that best matches this person (same sex; then age and timbre): one of ${Object.entries(BACKUPS).map(([n, s]) => `${n} (${s})`).join(", ")}.
+Return only JSON: {"<book>/<id>": {"range": "<text>", "backup": "<name>"}, ...}
+CHARACTERS (id [sex] voice: direction):
+${todo.map((u) => `${u.book}/${u.id} [${u.sex}] ${sheet[u.book][u.id].voice}: ${sheet[u.book][u.id].direction}`).join("\n")}`;
+    const r = await fetch(`${BASE}/chat/completions`, { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 32000, messages: [{ role: "user", content: ask }] }) });
+    const j = await r.json();
+    const text = j.choices?.[0]?.message?.content ?? "";
+    if (!text.includes("{")) { console.log(`${book}: no ranges`, JSON.stringify(j).slice(0, 300)); continue; }
+    const got = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    // Each one asked for, by its own name or, when the writer dropped the speaker ("croup-vandemar" for
+    // "croup-vandemar:CROUP"), by the card's name.
+    for (const u of todo) {
+      const v = got[`${u.book}/${u.id}`] ?? (todo.filter((t) => t.id.split(":")[0] === u.id.split(":")[0]).length === 1 ? got[`${u.book}/${u.id.split(":")[0]}`] : undefined);
+      if (!v) { console.log(`${u.book}/${u.id}: not in the answer`); continue; }
+      // A backup not on the list (the writer kept giving Mr Croup "echo") becomes the plainest of the right sex.
+      const backup = BACKUPS[v.backup] === u.sex ? v.backup : u.sex === "M" ? "onyx" : "marin";
+      if (backup !== v.backup) console.log(`${u.book}/${u.id}: backup "${v.backup}" is not allowed, ${backup} instead`);
+      Object.assign(sheet[u.book][u.id], { range: v.range, backup });
+    }
+    writeFileSync(OUT, JSON.stringify(sheet, null, 2) + "\n");
+    console.log(`${book}: ranges and backups for ${Object.keys(got).length} of ${todo.length}`);
+  }
 }
 
 // The checks, every run.
@@ -79,6 +123,9 @@ for (const u of all) {
   if (!VOICES[v.voice]) problems.push(`${u.book}/${u.id}: "${v.voice}" is not a voice`);
   else if (VOICES[v.voice][0] !== u.sex) problems.push(`${u.book}/${u.id}: ${v.voice} is ${VOICES[v.voice][0]}, the character is ${u.sex}`);
   if (!v.direction || v.direction.split(/\s+/).length < 12) problems.push(`${u.book}/${u.id}: the direction is too thin`);
+  if (!v.range || v.range.split(/\s+/).length < 12 || !/^Always the same voice/.test(v.range)) problems.push(`${u.book}/${u.id}: no range (how a feeling shows while the voice stays the same)`);
+  if (!BACKUPS[v.backup]) problems.push(`${u.book}/${u.id}: no backup voice`);
+  else if (BACKUPS[v.backup] !== u.sex) problems.push(`${u.book}/${u.id}: backup ${v.backup} is ${BACKUPS[v.backup]}, the character is ${u.sex}`);
 }
 // The same person, one voice: across ages (card.person) and across books (the same key: Lucienne, Death, her own thought).
 const byPerson = new Map();
@@ -89,6 +136,15 @@ for (const b of BOOKS) for (const pair of together(b)) {
   const [a, z] = pair.split("|"); const va = sheet[b]?.[a]?.voice, vz = sheet[b]?.[z]?.voice;
   const same = all.find((u) => u.book === b && u.id === a)?.person === all.find((u) => u.book === b && u.id === z)?.person;
   if (va && va === vz && !same) { clashes++; problems.push(`${b}: ${a} and ${z} share a scene and a voice (${va})`); }
+}
+// The readable copy for the owner (the sheet stays the source), written beside the real sheet only, and not by a check.
+if (OUT.href === SRC.href && !process.argv.includes("--check")) {
+  const md = ["# Voice sheet", "", "Every character's one voice, how a feeling shows in it while it stays the same voice, and the backup voice used only if the main one fails. Written by app/scripts/voice-sheet.mjs from app/src/content/voices.json: change it there."];
+  for (const b of BOOKS) {
+    md.push("", `## ${b[0].toUpperCase()}${b.slice(1)}`, "", "| Who | Voice | How they speak | Feelings, same voice | Backup |", "|---|---|---|---|---|");
+    for (const [id, v] of Object.entries(sheet[b] ?? {})) md.push(`| ${id} | ${v.voice} | ${(v.direction ?? "").replace(/\|/g, "/")} | ${(v.range ?? "").replace(/^Always the same voice:\s*/, "").replace(/\|/g, "/")} | ${v.backup ?? ""} |`);
+  }
+  writeFileSync(new URL("../production/voice-sheet.md", APP), md.join("\n") + "\n");
 }
 for (const p of problems) console.log(`  ✗ ${p}`);
 console.log(problems.length ? `voice sheet: ${problems.length} problem(s)` : `voice sheet: ${all.length} voices, all checked`);

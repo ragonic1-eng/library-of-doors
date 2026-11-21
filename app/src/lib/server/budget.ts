@@ -18,8 +18,9 @@ const RECHECK_MS = 60_000;
 
 // What one of each is counted as, in yuan, with room to spare. A beat: two calls to the story writer, measured
 // 2026-11-15 on the gateway's meter at 0.02 with gpt-4.1 writing; counted at four times that, since the first-choice
-// writer costs more. A picture: 0.009 plus 0.003 for its gate (api/picture, measured 2026-11-12).
-export const PRICE = { beat: 0.08, picture: 0.02 } as const;
+// writer costs more. A picture: 0.009 plus 0.003 for its gate (api/picture, measured 2026-11-12). A look-up on the web
+// (lib/server/understand.ts): about 8,000 tokens of found pages and a search fee (2026-11-21, an estimate, with room).
+export const PRICE = { beat: 0.08, picture: 0.02, lookup: 0.1 } as const;
 
 export interface Ledger { day: string; daySpent: number; month: string; monthSpent: number }
 export interface Spend { day: number; month: number; capDay: number; capMonth: number; over: boolean; reason?: string }

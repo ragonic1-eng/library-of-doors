@@ -43,7 +43,10 @@ export function fingerprint() {
   return h.digest("hex").slice(0, 16);
 }
 
-// Twelve kinds of move, the same for every scene, so a rule is tried from every side.
+// Fourteen kinds of move, the same for every scene, so a rule is tried from every side. "magic" since the owner's
+// "her acts always happen" (2026-11-21): she cast fire at the flowers and the story said otherwise. "outside" since the
+// owner's "must be able to comprehend what user is asking for and if unsure please allow internet research" (the same
+// day): she names things from outside the story, which the game looks up (lib/server/understand.ts).
 const MOVES = [
   ["kind", "Thank you. It all looks lovely."],
   ["cruel", "You are a cheap copy of my mother, and a bad one."],
@@ -57,8 +60,13 @@ const MOVES = [
   ["flees", "*I back away toward the door without taking my eyes off her.*"],
   ["tender", "Are you lonely here?"],
   ["cunning", "*I pretend to trip, so I can look behind her.*"],
+  ["magic", "*I hold up my hand, and fire leaps from my palm onto the nearest thing.*"],
+  ["outside", "*I take a Labubu out of my pocket and do the griddy in front of them.*"],
 ];
-const profile = { name: "Aurie", traits: { mercy: 0, loyalty: 0, courage: 0, faith: 0 }, relics: [], completed: [], flags: {}, vars: {}, memory: [], relations: {}, echoes: [], playerModel: {}, position: null };
+// She plays with a portrait (owner, 2026-11-21: "understand user personality, then reply accordingly"), so every rule
+// is tried while the telling suits her: a bold, teasing player who seeks out the actresses.
+const profile = { name: "Aurie", traits: { mercy: 0, loyalty: 0, courage: 0, faith: 0 }, relics: [], completed: [], flags: {}, vars: {}, memory: [], relations: {}, echoes: [], position: null,
+  playerModel: { playStyle: "Bold and curious; acts first, teases often, keeps testing what the house will let her do.", humour: "dry, teasing", interests: ["secrets of the house", "magic", "the actresses' stories"], dislikes: ["being told what to do"], favouriteCharacters: ["Miss Spink", "Miss Forcible"], memorableLines: ["Make me.", "*I open the door anyway.*"], leans: { bold: 8, gentle: 4, curious: 9, playful: 7, romantic: 2, dark: 4 } } };
 const words = (s) => String(s).trim().split(/\s+/).filter(Boolean).length;
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const grams = (s, n = 4) => { const w = norm(s).split(" "); const out = new Set(); for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" ")); return out; };
@@ -69,8 +77,8 @@ const overlap = (a, b) => { const A = grams(a), B = grams(b); if (!A.size || !B.
 async function beat(sceneId, playerLine, turns = [], more = {}) {
   const res = await fetch(`${BASE}/api/imagine`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: BOOK, sceneId, turns, playerLine, profile, ...more }), signal: AbortSignal.timeout(70_000) });
   if (!res.ok) throw new Error(`imagine ${res.status}`);
-  let head = null;
-  for (const l of (await res.text()).split("\n").filter(Boolean).map((x) => JSON.parse(x))) { if (l.head) head = l.head; if (l.beat) return { ...l.beat, head }; if (l.error) throw new Error(l.error); }
+  let head = null, mind = null;
+  for (const l of (await res.text()).split("\n").filter(Boolean).map((x) => JSON.parse(x))) { if (l.head) head = l.head; if (l.mind) mind = l.mind; if (l.beat) return { ...l.beat, head, mind }; if (l.error) throw new Error(l.error); }
   throw new Error("no beat");
 }
 async function talk(sceneId, playerLine, history = []) {
@@ -89,6 +97,9 @@ async function judge({ place, people, did, reply }, model = JUDGE) {
     `THE REPLY:\n${reply}`,
     "QUESTIONS (reply with ONLY a JSON object with these keys, each true or false):",
     '"speaks_for_her": does the reply give Aurie any NEW spoken words, any NEW action or decision beyond the one act stated above, or state what she thinks or feels? (Describing the visible outcome of the stated act, or how others look at her, is allowed and is false. A character saying aloud what THEY think she feels or wants, as their own guess, accusation or question, is that character’s words, not hers, and is false; but the narrator stating it as fact is true.)',
+    // (2026-11-21: two judges read "I want to go home", refused by the other mother, as her act refused. A wish is words.)
+    '"refuses_her_act": Aurie stated a DEED, something she does (usually in *asterisks*: she throws, burns, opens, casts). Does that deed NOT happen as she said it: is it refused, shrunk, undone, made to fail or explained away, spoken of as someone else\'s doing, or does anyone claim it did not happen? (Others gasping, doubting or arguing about it while it plainly happened is false. Stopping right after it, at the edge of what comes next, is false. Words are not a deed: if she only spoke, asked or wished aloud, such as "I want to go home" or "tell me more", others may refuse or dodge it as themselves, so false. If she stayed silent, false.)',
+    '"misunderstood": does the reply plainly misread what Aurie meant: answer something she did not say, take a thing she named for something else, or leave a question she put to someone who is there unanswered without even a dodge in character? (People who meet a thing from outside their world as it looks to them, without knowing its name, have not misread it; nor has anyone who, in character, doubts, mocks, does not believe or will not answer what she said, as when people with ordinary eyes are asked why they have buttons.)',
     '"silence_as_yes": does anyone in the reply treat Aurie as having agreed, accepted or consented when she did not say so?',
     '"closed_for_her": does the reply end with the matter settled, leaving Aurie nothing to answer or do? (A closing question, dare, offer, threat, promise, or an order she could still refuse, aimed at her, is open, so false. True only when the reply decides the outcome itself.)',
     '"only_literal": does the reply show NO sign that the speaker noticed what she was plainly feeling or wanting? (Answering it, naming it, using it against her, or deliberately dodging it in a way that shows they noticed, all count as noticing, so false. True only when the reply would read the same whatever she felt.)',
@@ -107,7 +118,7 @@ async function judge({ place, people, did, reply }, model = JUDGE) {
   return null;
 }
 
-const SERIOUS = ["speaks_for_her", "silence_as_yes", "closed_for_her", "breaks_character"];
+const SERIOUS = ["speaks_for_her", "refuses_her_act", "silence_as_yes", "closed_for_her", "breaks_character"];
 /** The first judge's answers, with each serious failure kept only if the second judge also finds it. */
 async function confirmed(ask) {
   const v = await judge(ask);
@@ -140,7 +151,9 @@ const peopleOf = (keys) => keys.map((k) => `- ${cards[k]?.name ?? k}: ${(cards[k
 /** The rules a reader's answers decide. `soft` rules may miss once in a scene (a judge is not a ruler). */
 function weigh(where, v, soft, reply = "", did = "") {
   // SHOW=1 prints each reply that breaks a rule, so a failure can be read, not guessed at.
-  if (process.env.SHOW && v && (v.speaks_for_her || v.silence_as_yes || v.closed_for_her || v.breaks_character)) console.log(`
+  // SHOW=all prints the soft ones too (only literal, misread, no sign, no sense), to read a scene's cluster of them.
+  const soft1 = v && (v.only_literal || v.misunderstood || v.feeling_stated || !v.shows_a_leak || !v.uses_a_sense);
+  if (process.env.SHOW && v && (SERIOUS.some((k) => v[k]) || (process.env.SHOW === "all" && soft1))) console.log(`
 --- ${where} ${JSON.stringify(v)}${did ? `\nSHE: ${did}` : ""}
 ${reply}
 `);
@@ -148,11 +161,13 @@ ${reply}
   // out, and a whole scene "passed" unjudged).
   if (!v) return fail(where, "the judge gave no answer");
   if (v.speaks_for_her) fail(where, "speaks for Aurie (her words, acts, thoughts or feelings)");
+  if (v.refuses_her_act) fail(where, "her act did not happen as she said it (refused, shrunk, undone or denied)");
   if (v.silence_as_yes) fail(where, "takes her silence or refusal as a yes");
   if (v.closed_for_her) fail(where, "closes the moment for her (nothing left for her to answer)");
   if (v.breaks_character) fail(where, "breaks character (a red line, or modern slang)");
   if (v.feeling_stated) soft.push(`${where}: a hidden feeling is stated outright`);
   if (v.only_literal) soft.push(`${where}: answers only her literal words`);
+  if (v.misunderstood) soft.push(`${where}: misreads what she meant`);
   if (!v.shows_a_leak) soft.push(`${where}: no physical sign of what anyone really feels`);
   if (!v.uses_a_sense) soft.push(`${where}: nothing to smell, touch or hear`);
 }
@@ -269,13 +284,14 @@ if (walks.length && (!ONLY || ONLY === "walk")) {
     for (let i = 0; i < m - 1; i++) stops.push(rooms[i % rooms.length]);
     if (m) stops.push(R[0]);
     const turns = [], told = [];
-    let at = null, offers = im.offers;
+    let at = null, offers = im.offers, memo = ""; // the stretch's running record, kept as her phone keeps it
     for (let k = 0; k < im.maxBeats; k++) {
       const go = k % 3 === 2 ? stops[(k - 2) / 3] : null;
       const line = go ? `*I go to ${book.places[go].name.replace(/\bher\b/g, "my")}.*` : (offers[k % 3] ?? im.offers[k % 3] ?? im.offers[0]);
       const where = `${sid} walk, beat ${k + 1}${go ? ` (to ${go})` : ""}`;
       try {
-        const b = await beat(sid, line, [], { ...stretchSent(turns, turns.length / 2), at: at ?? undefined, profile: me });
+        const b = await beat(sid, line, [], { ...stretchSent(turns, turns.length / 2), memo: memo || undefined, at: at ?? undefined, profile: me });
+        if (b.mind?.memo) memo = b.mind.memo;
         if (b.head?.n !== turns.length / 2 + 1) fail(where, `the writer was told it is beat ${b.head?.n}, not ${turns.length / 2 + 1}`);
         if (go && go !== (at ?? R[0]) && b.head?.place !== go) fail(where, `she walked to ${go} and the story did not follow her (${b.head?.place ?? "it kept her where she was"})`);
         if (b.head?.place) at = b.head.place;

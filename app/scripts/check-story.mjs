@@ -355,6 +355,11 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     // Free play (Imagine.roam) may run to 20 turns: she goes where she likes, and Walk on is always there.
     if (!(im.maxBeats >= 2 && im.maxBeats <= (im.roam?.length ? 20 : 12))) err(`${at}: an imagined stretch runs 2 to ${im.roam?.length ? 20 : 12} beats`);
     if (im.maxBeats > 3 && !(im.goal ?? "").trim()) err(`${at}: a stretch of more than 3 beats must say where the story is leading her ("goal")`);
+    // The open house (module 1, owner 2026-11-21): no beat limit and nothing leading her, so it must be free play she can
+    // walk out of; maxBeats is then how far the reply check walks it.
+    if (im.open && !((im.roam ?? []).length > 1)) err(`${at}: an open stretch is free play: it needs two or more places to roam`);
+    if (im.open && im.leanFrom) err(`${at}: an open stretch never leans toward what comes next: remove "leanFrom"`);
+    if ((im.roam ?? []).length > 1 && book.replyRules === 2 && !im.open) err(`${at}: free play in this book is open (module 1): set "open": true`);
     for (const [tag, m] of Object.entries(im.moves ?? {})) {
       if (m.takes && !(sc.choices ?? []).some((c) => c.id === m.takes)) err(`${at}: move ${tag} takes "${m.takes}", which is not a choice of this scene`);
       if (m.takes && (sc.choices ?? []).find((c) => c.id === m.takes)?.requires) err(`${at}: move ${tag} takes "${m.takes}", a choice with a requirement: her play could reach a moment the story has not earned`);
@@ -581,6 +586,16 @@ for (const id of ["sandman", "coraline"]) {
   const lastManip = css.lastIndexOf("touch-action: manipulation");
   const restore = css.lastIndexOf(".swipe-track, .hold-pad { touch-action: none; }");
   if (lastManip >= 0 && restore < lastManip) err('globals.css: ".swipe-track, .hold-pad { touch-action: none; }" must come after the last "touch-action: manipulation" rule, or phones cancel every swipe and hold');
+}
+
+// The voice sheet (owner, 2026-11-21: "His tone and character voice kept changing at random... build a proper voice
+// sheet"): every voice has its sex right, a range (how a feeling shows while the voice stays the same) and a backup of
+// the same sex; one person, one voice. Its own checker says what is wrong.
+try {
+  execFileSync(process.execPath, [join(APP, "scripts", "voice-sheet.mjs"), "--check"], { stdio: "pipe" });
+} catch (e) {
+  const out = String(e.stdout ?? "").trim().split("\n").filter((l) => l.includes("✗")).slice(0, 5).map((l) => l.trim());
+  err(`the voice sheet fails its check (node scripts/voice-sheet.mjs --check): ${out.join("; ") || String(e.message).slice(0, 120)}`);
 }
 
 if (errors.length) {

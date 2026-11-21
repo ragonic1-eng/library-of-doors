@@ -5,7 +5,7 @@
   "trait": "courage",
   "relic": "button_key",
   "start": "0.1",
-  "replyWaiver": "2026-11-20T00:58:36.877Z",
+  "replyWaiver": "2026-11-21T10:53:07.891Z",
   "replyRules": 2,
   "_plan": [
     "PART ONE (2026-11-12, owner: \"build coraline\"): the library, the small door, Episode 1 (1.1 to 1.5, with the dream 1.31) and Episode 2 (2.1 to 2.6, with exploring 2.32, the little dog 2.51, the buttons dead end 2.69, cutaways 2.31 and 2.62). 2.99 closes Part One; Part Two is not written yet.",
@@ -713,7 +713,7 @@
           "kitchen",
           "study"
         ],
-        "leanFrom": 9
+        "open": true
       },
       "where": "the garden of the real house"
     },
@@ -911,7 +911,7 @@
           "drawing-room",
           "house-front"
         ],
-        "leanFrom": 7
+        "open": true
       },
       "where": "the kitchen of her real flat"
     },
@@ -1959,7 +1959,7 @@
           "top-steps",
           "house-front"
         ],
-        "leanFrom": 8,
+        "open": true,
         "away": [
           "mother",
           "father"
@@ -2730,7 +2730,7 @@
           "other-bedroom",
           "other-drawing-room"
         ],
-        "leanFrom": 9
+        "open": true
       },
       "next": "2.31",
       "where": "the hall and rooms of the other flat"

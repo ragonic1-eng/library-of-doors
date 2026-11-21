@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Book, Imagine as ImagineT, Profile, Scene, StoryBeat } from "@/lib/story/types";
+import type { Book, Imagine as ImagineT, PlayerModel, Profile, Scene, StoryBeat } from "@/lib/story/types";
 import { applyBeat, applyEffect, stretchSent } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
@@ -14,7 +14,7 @@ import { pictureBox } from "@/components/Gestures";
 type Voice = Promise<Blob | PcmFeed | null>;
 interface Turn { role: "player" | "story"; text: string }
 interface Para { who: string; text: string; sfx?: string | null }
-type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; beat?: StoryBeat; error?: string };
+type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; mind?: { memo?: string | null; portrait?: PlayerModel | null }; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
 const PICTURES = 12; // pictures she may have drawn in a book (six until the stretches grew to 8 beats, 2026-11-14)
@@ -23,6 +23,9 @@ const REDOS = 2; // rewrites in one stretch (each costs a beat)
 // A voice take costs about twenty times the words (production/budget.md): the people's spoken lines are voiced
 // unasked, the narrator's paragraphs only when she taps their speaker button (owner, 2026-11-12).
 const voiced = (who: string) => who !== NARRATOR;
+// Each person here speaks in their own steady voice, never in the room's mood (owner, 2026-11-21: "His tone and
+// character voice kept changing at random"; the beat's mood is the room's, so a frightened room made the other mother
+// sound frightened). How a feeling shows is the voice sheet's "range" (lib/server/voice.ts).
 const STEERS: [string, string][] = [["Gentler", "more gently, with less menace"], ["Stranger", "stranger and more dreamlike"], ["Faster", "faster, with less talk and more happening"]];
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const now = () => performance.now();
@@ -60,8 +63,12 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
   const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
+  const [place, setPlace] = useState<string | null>(im.roam?.[0] ?? null); // the same, for the head of the panel
   const token = useRef(0);
   const turns = useRef<Turn[]>([]);
+  // The running record of this stretch (lib/server/understand.ts, foldMemo), and what it was before the beat on screen,
+  // so a rewrite folds from the record without the beat it replaces.
+  const memo = useRef(""), memoWas = useRef("");
   const told = useRef(0);
   const redone = useRef(0);
   const voices = useRef<Voice[]>([]);
@@ -108,7 +115,11 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     // The narrator's words nearest this paragraph say what is to be seen; a spoken line alone would draw a talking head.
     const seen = [...list.slice(0, i + 1)].reverse().find((x) => x.who === NARRATOR)?.text ?? list.find((x) => x.who === NARRATOR)?.text ?? list[i].text;
     try {
-      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(58_000) });
+      // The whole moment goes with it, so the shot can be studied before it is drawn (owner, 2026-11-21): her act, the
+      // beat as written (who said what), the stretch's record, and what stays done in the house. The picture now has a
+      // second try when the first fails its check, so the wait may run to about 85 s.
+      const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
       if (res.status === 429) { if (t === token.current) softNote("No more pictures today. The story carries on."); return; }
       if (!res.ok) throw new Error(String(res.status));
       const picture = await res.blob();
@@ -137,18 +148,19 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     setParas([]);
     setShown(0);
     voices.current = [];
-    if (!steer) { setHer(line); logLine("You", line); before.current = latest.current; } else redone.current++;
+    if (!steer) { setHer(line); logLine("You", line); before.current = latest.current; memoWas.current = memo.current; } else redone.current++;
     const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
     const first = !steer && told.current === 0;
+    let pictured = false; // this beat's picture is already asked for
 
     // What has arrived so far, and a way for the telling to wait for more.
     const got: Para[] = [];
     let whole: StoryBeat | null = null, over = false, wake: (() => void) | null = null;
+    const minds: NonNullable<Line["mind"]>[] = []; // the record and her portrait, when the beat brings them
     const more = () => { wake?.(); wake = null; };
     const next = async (i: number) => { while (got.length <= i && !over) await new Promise<void>((r) => (wake = r)); return got[i] ?? null; };
 
     const telling = (async () => {
-      let pictured = false;
       for (let i = 0; ; i++) {
         const pg = await next(i);
         if (!pg || t !== token.current) return;
@@ -170,7 +182,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     })();
 
     try {
-      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, memo: (steer ? memoWas.current : memo.current) || undefined, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
       if (res.status === 429) { softNote("The house has told enough stories for today. The written story carries on."); return finish(); }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader(), dec = new TextDecoder();
@@ -179,9 +191,10 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         if (l.head) {
           mood.current = l.head.mood; setSound(l.head);
           // She walked somewhere: the picture is that place, and the things of the first picture are no longer there.
-          if (l.head.place && l.head.still) { at.current = l.head.place; showStill(l.head.still); setDrawn(true); if (l.head.name) logLine("", `(${l.head.name})`); }
+          if (l.head.place && l.head.still) { at.current = l.head.place; setPlace(l.head.place); showStill(l.head.still); setDrawn(true); if (l.head.name) logLine("", `(${l.head.name})`); }
         }
-        if (l.p) { got.push(l.p); voices.current.push(voiced(l.p.who) ? fetchVoice(l.p.text, l.p.who, undefined, mood.current) : Promise.resolve(null)); setParas([...got]); more(); }
+        if (l.p) { got.push(l.p); voices.current.push(voiced(l.p.who) ? fetchVoice(l.p.text, l.p.who) : Promise.resolve(null)); setParas([...got]); more(); }
+        if (l.mind) minds.push(l.mind);
         if (l.beat) whole = l.beat;
         if (l.error && !got.length) throw new Error(l.error);
       };
@@ -204,7 +217,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     // The checked beat: anything the first sight of a paragraph missed is put right, and what it changes is applied.
     // A beat cut off part-way stands as what reached her.
     const b: StoryBeat = whole ?? { paragraphs: got.map(({ who, text }) => ({ who, text })), mood: mood.current, mark: null, moves: [], ambience: null, music: null, sfx: [], offers: [] };
-    for (let i = got.length; i < b.paragraphs.length; i++) { got.push(b.paragraphs[i]); voices.current.push(voiced(b.paragraphs[i].who) ? fetchVoice(b.paragraphs[i].text, b.paragraphs[i].who, undefined, mood.current) : Promise.resolve(null)); }
+    for (let i = got.length; i < b.paragraphs.length; i++) { got.push(b.paragraphs[i]); voices.current.push(voiced(b.paragraphs[i].who) ? fetchVoice(b.paragraphs[i].text, b.paragraphs[i].who) : Promise.resolve(null)); }
     setParas([...got]);
     over = true;
     more();
@@ -213,12 +226,20 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     else { turns.current = [...turns.current, { role: "player", text: line }, { role: "story", text }]; told.current++; }
     // A rewrite starts again from her state before the beat it replaces (keeping the pictures drawn since).
     const base = steer && before.current ? applyEffect(before.current, book.id, { vars: { pictures: (latest.current.vars[book.id]?.pictures ?? 0) - (before.current.vars[book.id]?.pictures ?? 0) } }) : latest.current;
-    save(applied(b, base, said));
+    // What the beat brought besides: the stretch's record, and her portrait (kept with her, in every book).
+    const mind = minds.at(-1);
+    if (mind?.memo) memo.current = mind.memo;
+    const played = applied(b, base, said);
+    save(mind?.portrait ? { ...played, playerModel: mind.portrait } : played);
+    // What she did changed the place (a mark: something burned, broken, taken, opened): the picture shows it, unasked,
+    // in the game's own film look (owner, 2026-11-21: "her acts always happen").
+    const shows = got.findIndex((pg) => pg.who === NARRATOR);
+    if (b.mark && !pictured && shows >= 0) { pictured = true; void draw(shows, got, said); }
     await telling;
     if (t !== token.current) return;
     // Her own play reached one of the story's fixed moments (an arrival), or the stretch has run its length.
     const arrived = b.moves.map((tag) => im.moves?.[tag]).find((c) => c && (c.takes || c.ends));
-    if (arrived || told.current >= im.maxBeats) { await sleep(1600); if (t === token.current) finish(arrived?.takes); return; }
+    if (arrived || (!im.open && told.current >= im.maxBeats)) { await sleep(1600); if (t === token.current) finish(arrived?.takes); return; }
     setOffers(b.offers.length === 3 ? b.offers : im.offers);
     setMine(true);
     if (redone.current < REDOS) { setRedo("offer"); setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS); }
@@ -229,7 +250,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     if (!pg) return;
     quiet.current = token.current; // her own choice of what to hear: the beat stops reading itself aloud over it
     stopVoices();
-    void playVoice((voices.current[i] ?? Promise.resolve(null)).then((v) => v ?? fetchVoice(pg.text, pg.who, undefined, mood.current)), pg.text);
+    void playVoice((voices.current[i] ?? Promise.resolve(null)).then((v) => v ?? fetchVoice(pg.text, pg.who)), pg.text);
   };
 
   return (
@@ -244,9 +265,11 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
           <button className="ghost" onClick={() => { setHowSeen(true); try { localStorage.setItem("lod.steerSeen", "1"); } catch { /* private mode */ } }}>Got it</button>
         </div>
       )}
-      <p className="steer-head" aria-label={`Your part of the story: turn ${Math.min(told.current + 1, im.maxBeats)} of ${im.maxBeats}`}>
+      <p className="steer-head" aria-label={im.open ? `Your part of the story${place ? `, in ${book.places?.[place]?.name ?? place}` : ""}: as long as you like` : `Your part of the story: turn ${Math.min(told.current + 1, im.maxBeats)} of ${im.maxBeats}`}>
         <span>Your turn</span>
-        {im.maxBeats <= 10
+        {im.open
+          ? <span className="steer-count" aria-hidden="true">{place ? book.places?.[place]?.name ?? "" : ""}</span>
+          : im.maxBeats <= 10
           ? <span className="steer-dots" aria-hidden="true">{Array.from({ length: im.maxBeats }, (_, k) => <i key={k} className={k < told.current ? "on" : ""} />)}</span>
           : <span className="steer-count" aria-hidden="true">{im.roam?.length ? "go anywhere" : ""}</span>}
         <button className="walk-on" onClick={() => finish()}>Walk on ›</button>

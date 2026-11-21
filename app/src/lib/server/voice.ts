@@ -16,6 +16,28 @@ const DELIVERY: Record<string, string> = {
   grieving: "grief-stricken, the voice close to breaking",
 };
 
+// THE SAME VOICE EVERY LINE (owner, 2026-11-21: "When ai reply. It still loses his voice profile. His tone and
+// character voice kept changing at random. It should be consist to the character that is speaking."). Found that day:
+// a line whose sheet voice failed fell to a voice picked from the card (the real mother came back in the other
+// mother's Sulafat, Miss Spink in Young Miss Spink's Zephyr); every person in a stretch was read in the ROOM's mood; a
+// mood swung one voice from calm to "close to breaking" line by line; and one line voiced five times drifted far more
+// at the voice model's usual randomness than at 0.3. So a sheet voice reads a feeling only as a SHADE, inside the
+// character's own range (voices.json "range"), at low randomness; its backup is the same voice first, then the sheet's
+// own matched backup voice (voices.json "backup"), never one picked from the card.
+const SHADE: Record<string, string> = {
+  neutral: "",
+  warm: "a shade warmer",
+  wary: "a little more careful",
+  hostile: "cooler and more clipped, never louder",
+  amused: "a smile just audible",
+  afraid: "a little quicker, one breath caught",
+  grieving: "a shade slower and lower, still steady",
+};
+const STEADY = "Always the same voice: the same pitch, pace, accent and timbre in every line; a feeling shows only in small things, a pause, a breath, a word leaned on.";
+const VOICE_TEMPERATURE = 0.3;
+/** A sheet voice's whole direction for one line: who they are, their range, and this moment's shade inside it. */
+const sheetDirection = (s: { direction: string; range?: string }, mood?: string) => `${s.direction} ${s.range ?? STEADY}${mood && SHADE[mood] ? ` In this line, only within that: ${SHADE[mood]}.` : ""}`;
+
 const TTS_BUDGET_MS = 30_000; // the most one line may take, all takes and the backup together
 const BACKUP_RESERVE_MS = 10_000; // kept back so the other provider's voice can still be tried
 
@@ -52,12 +74,12 @@ function wav(pcm: Buffer, rate: number): Buffer {
  * The backup voice: Gemini's text-to-speech model, a real reader (it never answers the line, and it does not read the
  * direction aloud; checked by transcription, 2026-10-25). It returns no transcript, so only the audio is measured.
  */
-async function geminiTake(script: string, voice: string, direction: string, timeoutMs = 25_000): Promise<Buffer | null> {
+async function geminiTake(script: string, geminiVoice: string, direction: string, timeoutMs = 25_000): Promise<Buffer | null> {
   type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
   try {
     const data = await gatewayNative<G>(`/models/${models.ttsBackup}:generateContent`, {
-      contents: [{ parts: [{ text: `Read this line aloud in character. ${direction}\nLine: ${script}` }] }],
-      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: GEMINI_VOICE[voice] ?? "Sulafat" } } } },
+      contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
+      generationConfig: { responseModalities: ["AUDIO"], temperature: VOICE_TEMPERATURE, speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoice } } } },
     }, timeoutMs);
     const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
     if (!part?.data) return null;
@@ -87,7 +109,7 @@ async function geminiTake(script: string, voice: string, direction: string, time
  * checked against the script; the audio itself is measured for dead air. Up to five takes (one, then two at once,
  * then two more after a short pause); null when none is usable (the player then shows the line without a voice).
  */
-type Sheet = Record<string, Record<string, { voice: string; direction: string }>>;
+type Sheet = Record<string, Record<string, { voice: string; direction: string; range?: string; backup?: string }>>;
 /** The character's own voice from the voice sheet (src/content/voices.json, scripts/voice-sheet.mjs): the same in a
  *  recorded line and in a live reply (owner, 2026-11-18: "said by different person voice"). */
 function sheetVoice(bookId: string, character: string, speaker?: string) {
@@ -95,8 +117,9 @@ function sheetVoice(bookId: string, character: string, speaker?: string) {
   return (speaker && b[`${character}:${speaker}`]) || b[character] || Object.entries(b).find(([k]) => k.startsWith(`${character}:`))?.[1];
 }
 
-/** A line cut where its sentences end, short ones kept with their neighbour, four pieces at most: each piece is voiced
- *  at the same moment, so the first words are ready in the time of the first sentence, not of the whole line. */
+/** A line cut where its sentences end, short ones kept with their neighbour, two pieces at most: the first sentence and
+ *  the rest, voiced at the same moment, so the first words are ready in the time of the first sentence. Each piece is
+ *  a take of its own, and every seam is a place the voice can shift: four pieces were three seams (2026-11-21). */
 export function pieces(script: string): string[] {
   const s = script.match(/[^.!?…]+[.!?…]+["'”’)]*\s*|[^.!?…]+$/g)?.map((x) => x.trim()).filter(Boolean) ?? [script];
   const out: string[] = [];
@@ -104,8 +127,7 @@ export function pieces(script: string): string[] {
     if (out.length && (x.split(/\s+/).length < 5 || out.at(-1)!.split(/\s+/).length < 5)) out[out.length - 1] += ` ${x}`;
     else out.push(x);
   }
-  while (out.length > 4) { const i = out.length - 2; out.splice(i, 2, `${out[i]} ${out[i + 1]}`); }
-  return out;
+  return out.length > 2 ? [out[0], out.slice(1).join(" ")] : out;
 }
 
 /** One piece in the sheet voice, as 24 kHz 16-bit PCM, measured; null when it cannot be used. */
@@ -116,7 +138,7 @@ async function sheetPiece(script: string, voice: string, direction: string, time
       // The layout Google's guide gives its speech model: notes, then the words under TRANSCRIPT. A short line asked for
       // in one sentence with its direction came back with the direction read aloud (2026-11-18).
       contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
-      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
+      generationConfig: { responseModalities: ["AUDIO"], temperature: VOICE_TEMPERATURE, speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
     }, timeoutMs);
     const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
     if (!part?.data) return null;
@@ -146,7 +168,7 @@ async function sheetLine(bookId: string, character: string, text: string, speake
   if (!s || !models.ttsMain) return null;
   const { script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null;
-  const direction = `${s.direction}${mood && DELIVERY[mood] && mood !== "neutral" ? ` In this moment: ${DELIVERY[mood]}.` : ""}`;
+  const direction = sheetDirection(s, mood);
   const began = Date.now();
   // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 25 s, and one more try
   // while the line's 45 s allow it (a piece that gives up after earlier ones were heard leaves the line cut short).
@@ -170,10 +192,13 @@ function casting(bookId: string, character: string, text: string, speaker?: stri
   // A line the model forgot to label ("Mr Vandemar, she means to…") is the first speaker's, never the default woman's
   // voice (owner, 2026-10-25: Mr Croup spoke as a woman).
   const part = card?.speakers ? (speaker && card.speakers[speaker]) || Object.values(card.speakers)[0] : undefined;
-  const voice = part?.ttsVoice ?? process.env[`TTS_VOICE_${character}`] ?? card?.ttsVoice ?? "marin";
+  // A person on the voice sheet is read by the other provider in the sheet's own backup voice, with the sheet's
+  // direction and range (2026-11-21: the voice picked from the card made the real mother the other mother's double).
+  const s = sheetVoice(bookId, character, speaker);
+  const voice = s?.backup ?? part?.ttsVoice ?? process.env[`TTS_VOICE_${character}`] ?? card?.ttsVoice ?? "marin";
   const base = part?.voiceDirection ?? card?.voiceDirection ?? "Natural, unhurried, intimate, as if in the same room.";
-  // Act the feeling of this moment, not just the character's usual voice.
-  const direction = mood && DELIVERY[mood] ? `${base} In this line the feeling is: ${DELIVERY[mood]}. Let it show in pace, breath and pauses.` : base;
+  // Act the feeling of this moment: inside the sheet's range when there is one, else as before.
+  const direction = s ? sheetDirection(s, mood) : mood && DELIVERY[mood] ? `${base} In this line the feeling is: ${DELIVERY[mood]}. Let it show in pace, breath and pauses.` : base;
   const script = text.replace(/\b[A-Z]{3,}:\s*/g, "").trim();
   return { voice, direction, script };
 }
@@ -232,6 +257,13 @@ export async function synthLine(bookId: string, character: string, text: string,
   if (!/[a-z0-9]/i.test(script)) return null; // "…" or a pause: nothing to say aloud
   const own = await sheetLine(bookId, character, text, speaker, mood);
   if (own) { const w = wav(own, 24000); voiceSource.set(w, "main"); return w; }
+  // The sheet's pieces failed: the same voice once more, the whole line in one take, before any other provider's
+  // voice (2026-11-21: a failed piece used to hand the line straight to another voice). It is still her own voice.
+  const sheet = sheetVoice(bookId, character, speaker);
+  if (sheet) {
+    const again = await geminiTake(script, sheet.voice, direction, 20_000);
+    if (again) { voiceSource.set(again, "main"); return again; }
+  }
   type Reply = { choices: { finish_reason?: string; message: { audio?: { data?: string; transcript?: string } } }[] };
   // The main voice model first; if its gateway channel is down, the backup (same voices) at once, and the
   // dead one is benched for a few minutes so later lines do not wait on it.
@@ -308,7 +340,7 @@ export async function synthLine(bookId: string, character: string, text: string,
   }
   // Every gpt-audio take failed or was refused: the other provider's voice, and then the third provider's (two takes
   // at most), so the line is silent only when all three are gone.
-  const backup = left() > 4_000 ? await geminiTake(script, voice, direction, Math.min(20_000, left() - 4_000)) : null;
+  const backup = left() > 4_000 ? await geminiTake(script, sheet?.voice ?? GEMINI_VOICE[voice] ?? "Sulafat", direction, Math.min(20_000, left() - 4_000)) : null;
   if (backup) { voiceSource.set(backup, "backup"); return backup; }
   for (let n = 0; n < 2 && left() > 3_000; n++) {
     const last = await stepTake(script, voice, direction, Math.min(12_000, left()));

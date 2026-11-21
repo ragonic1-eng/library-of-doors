@@ -452,6 +452,7 @@ answered: "Go with your recommendations then do the repair!" So these stand, for
 | New rooms and pictures per evening | A cap per evening: 6 new pictures an evening (my number, as the owner left it to the recommendation) |
 | How hard failure is | Gentle: failures stick, but she can always rewind |
 | The reply check | A full new run with the long walk added; ask again before any waiver |
+| Her acts (owner, 2026-11-21) | "Her acts always happen": whatever she does happens as she says it, magic included, on both sides of the door and in talks. Kept, in the owner's words "set actors and actresses, style and all": the real house is never magic by itself and its people react as ordinary people; everyone answers as themselves; nobody new appears; live pictures keep the photographic film look and its style gate, drawn in the room she is in |
 
 **The four repairs (done 2026-11-20, before any module).** 1. The phone counts the beats and sends the writer the true
 number, with each exchange older than the last four as a short line (what she did, what came of it): counted from
@@ -463,3 +464,23 @@ of the cast wherever she was. 4. The live key is the owner's to make (production
 was measured (production/budget.md).
 
 The modules are built one at a time from here, each with its own checks and the owner's yes where a rule changes.
+
+**Module 1, first part (2026-11-21, owner: "start module 1").** The four free stretches (1.1, 1.2, 2.1, 2.32) are open
+(`imagine.open`): no beat limit, nothing leans her toward the next filmed moment (rule 9 tells the writer what is
+still ahead only so it stays true), the panel shows where she is instead of a count, and she leaves by Walk on or when
+her own acts reach a filmed moment (rule 10 stops there, after her act has happened). `maxBeats` is only how far the
+reply check's long walk goes. check-story requires every free stretch in this book to be open. Not yet: one house
+across the stretches with both houses open at once. That needs module 2 (set-pieces with a place and a condition),
+because a room the story introduces later would otherwise be reached too early (fresh reader, 2026-11-18).
+
+**She is understood (2026-11-21, owner: "When its open ended. The Ai user speak to. Must. Be able to remb the context
+and history of the user input. Must be able to comprehend what user is asking for and if unsure please allow internet
+research. The Ai must be able to understand user personality. Then reply accordingly.").** Four parts, all in
+`app/src/lib/server/understand.ts`, used by the open stretches and the talks:
+
+| Ask | What the game does |
+|---|---|
+| Remember | Each stretch keeps a running record (about 14 short notes, written by gpt-5.4-mini while she reads, kept on her phone and sent with every beat), so a stretch with no limit forgets nothing; people remember 10 earlier moments each in a stretch and 20 in a talk; 16 lasting marks |
+| Comprehend | A first rule in both writers: a deed happens; a question put to someone is answered by them in their own way; a wish about the telling ("make it scarier") shapes the telling and is heard by nobody; a wish said aloud is words; slips, shorthand and other languages are read for what she means; if still unclear, the person asks her |
+| Research when unsure | A line naming something new, niche, regional or slang from outside the story is looked up on the web first (gpt-5.4-nano, gpt-5.4-mini, gpt-4o-mini, then Wikipedia); the people meet the thing as it looks to them. Famous things and lines in the game's own words are not looked up (no wait) |
+| Personality | From her fourth line, a portrait (how she plays, humour, what draws her, what she pushes away, whom she seeks out, her own words, six leanings) refreshed every third beat from her words in every book, kept with her; the telling and her offers suit her; nobody's voice, wants or "Never" change |
