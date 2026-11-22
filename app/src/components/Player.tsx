@@ -20,6 +20,8 @@ import Reading from "@/components/Reading";
 import Imagine from "@/components/Imagine";
 import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
+import { keepLine } from "@/lib/state/playlog";
+import WaitThread from "@/components/WaitThread";
 import { audioUrl, cachedUrl, inMemory, keepStorage, savedVoice, saveBook, saveFiles, saveVoices, scenesAhead, warm } from "@/lib/story/preload";
 import { THEME_URL } from "@/components/TitleControls";
 
@@ -303,6 +305,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const softNote = (text: string, ms = 5000) => {
     setNote(text);
+    keepLine(book.id, sceneId, "(game)", `note on screen: ${text}`);
     if (noteTimer.current) clearTimeout(noteTimer.current);
     noteTimer.current = setTimeout(() => setNote(null), ms);
   };
@@ -390,6 +393,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (b[b.length - 1]?.text === text) return;
     b.push({ who, text });
     if (b.length > 80) b.splice(0, b.length - 80);
+    keepLine(book.id, sceneId, who, text); // kept for the owner to read afterwards (lib/state/playlog.ts)
   };
   // Skip: tap for one line, hold for the whole stretch.
   const skipAllRef = useRef(false);
@@ -1367,6 +1371,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
    *  `seen`: those with her keep it (a talk's deciding line was kept when she said it; a freeze-frame was not said). */
   async function choose(choice: Choice, said = choice.text, seen = !scene.conversation) {
     const sc0 = scene;
+    keepLine(book.id, sc0.id, "You", `(choice ${choice.id}) ${said}`);
     const current = profileRef.current;
     if (!current) return;
     let p = applyEffect(current, book.id, choice.effects);
@@ -2212,7 +2217,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             <div className="loading" role="status" aria-live="polite">
               <p className="loading-line">{loading.slow ? "Lucienne is still gathering the pages…" : "Lucienne is gathering the pages…"}</p>
               <p className="loading-what">{chapterTitle}</p>
-              <div className="loading-bar"><i style={{ width: `${pct}%` }} /></div>
+              <WaitThread pct={pct} />
               {loading.limit && <p className="loading-detail">{parts.join(" · ")}</p>}
               {/* No "Begin now" while the pages are coming (owner, 2026-10-29: starting before the bar is full defeats the
                   preloader). The story opens by itself when the chapter is in. Only after LOAD_WAIT_MS on a very slow
@@ -2263,6 +2268,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               <button type="submit" disabled={!codeInput.trim()}>Load</button>
             </form>
             {syncNote && <p className="gate-note">{syncNote}</p>}
+            {syncNote?.endsWith("…") && <WaitThread wait={8} />}
           </details>
           {offline && (
             <p className="gate-note gate-offline">
@@ -2331,8 +2337,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         {top && missing === top.key && <div className="film placeholder"><div className="placeholder-title">{scene.title}</div></div>}
         {top && waitingPic === top.key && (
           <div className="soft-wait" role="status" aria-live="polite">
-            <i aria-hidden="true" />
             <span>The next page is on its way…</span>
+            <WaitThread wait={15} />
           </div>
         )}
         {restSrc && <ReactLoop src={restSrc} onMissing={missReact} />}
@@ -2519,14 +2525,14 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               <p className="typing" aria-live="polite">
                 <span className="who">{speakerName}</span> {/^The (Three|Fates|Graces|Kindly Ones)\b| and /i.test(speakerName) ? "are" : "is"} thinking<span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 {slow && <span className="slow">still coming, one moment…</span>}
-                <span className="waitbar" aria-hidden="true"><i /></span>
+                <WaitThread wait={30} />
               </p>
             )}
             {!busy && voiceWait && phase === "talk" && (
               <p className="typing voicing" aria-live="polite">
                 <span className="who">{voiceWait}</span> is about to speak<span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 <span className="slow later">the voice is slow today: the words are above</span>
-                <span className="waitbar" aria-hidden="true"><i /></span>
+                <WaitThread wait={20} />
               </p>
             )}
           </div>
@@ -2882,6 +2888,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
                   <button type="submit" disabled={!codeInput.trim()}>Load</button>
                 </form>
                 {syncNote && <p className="menu-note">{syncNote}</p>}
+                {syncNote?.endsWith("…") && <WaitThread wait={8} />}
                 <button onClick={() => setMenu("main")}>‹ Back</button>
               </>
             )}

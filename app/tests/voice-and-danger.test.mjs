@@ -36,9 +36,29 @@ test('a slow bar while a character thinks, while their voice is on its way, and 
   const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');
   const imagine = readFileSync(new URL('../src/components/Imagine.tsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
-  assert.equal((player.match(/className="waitbar"/g) ?? []).length, 2, 'thinking, and about to speak');
-  assert.match(player, /is about to speak/);
+  // Since 2026-11-22 every wait is the one gilded thread (components/WaitThread.tsx; owner: "a nice loading bar then
+  // looks in theme to the game").
+  assert.match(player, /still coming, one moment…<\/span>\}\s+<WaitThread wait=\{30\} \/>/, 'thinking');
+  assert.match(player, /the voice is slow today: the words are above<\/span>\s+<WaitThread wait=\{20\} \/>/, 'about to speak');
   assert.match(player, /void Promise\.race\(\[v\.started, v\.ended\]\)\.then\(\(\) => \{ heard = true; setVoiceWait/);
-  assert.match(imagine, /className="waitbar"/);
-  assert.match(css, /animation: waitfill 30s/);
+  assert.match(imagine, /The house is deciding what happens<span className="dots" aria-hidden="true"><i \/><i \/><i \/><\/span><WaitThread wait=\{20\} \/>/);
+  assert.match(css, /animation: thread-fill var\(--wait\) cubic-bezier\(0\.08, 0\.7, 0\.25, 1\) forwards/, 'it slows as it goes and never arrives by itself');
+});
+
+test('every wait is the gilded thread, and the menu and start screens answer with a magic touch', () => {
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const player = read('src/components/Player.tsx'), imagine = read('src/components/Imagine.tsx'), css = read('src/app/globals.css');
+  assert.doesNotMatch(player + imagine, /className="waitbar"|className="loading-bar"/, 'no old bar is left');
+  assert.match(imagine, /Ink is finding the paper<span className="dots" aria-hidden="true"><i \/><i \/><i \/><\/span><WaitThread wait=\{50\} \/>/, 'a picture being drawn');
+  assert.match(player, /<span>The next page is on its way…<\/span>\s+<WaitThread wait=\{15\} \/>/, 'the next page');
+  assert.match(player, /<WaitThread pct=\{pct\} \/>/, 'the chapter coming in, as far as it has come');
+  assert.match(read('src/components/Reading.tsx'), /: <WaitThread wait=\{25\} \/>\}/, 'her Reading being written');
+  assert.match(css, /\.thread-flame \{/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\n  \.thread-fill \{ animation: thread-fill 0\.01s forwards; width: 60%; \}/);
+  const ui = read('src/components/UiSounds.tsx'), sound = read('src/lib/uiSound.ts');
+  assert.match(ui, /const MAGIC = "\.menu, \.gate, \.title-hud, \.audio-panel";/);
+  assert.match(ui, /uiSound\(grand \? "spell" : "magic"\);\n\s+touch\(e\.clientX, e\.clientY, grand\);/);
+  assert.match(sound, /if \(kind === "magic" \|\| kind === "spell"\) \{/);
+  assert.match(sound, /if \(read\("sfx", "on"\) === "off"\) return;/, 'the Sound effects switch still silences it');
+  assert.match(css, /\.magic-touch i \{/);
 });

@@ -39,7 +39,7 @@ test('bodies, contact and the thing she named are guarded in the prompt and by t
     assert.match(route, new RegExp(`"${k}": `), `the gate asks ${k}`);
   assert.match(route, /a dog lead with no dog on it is false/);
   assert.match(route, /THE LAST TRY OF THIS PICTURE FAILED THESE CHECKS/, 'a second try is told what failed');
-  assert.match(route, /const MINOR = new Set\(\["same_light", "shows_moment"\]\)/);
+  assert.match(route, /const MINOR = new Set\(\["same_light", "shows_moment", "heroine_clothes"\]\)/);
   assert.match(route, /WHAT SHE DID IS SHOWN AS IT IS: nothing softened/);
   assert.match(panel, /signal: AbortSignal\.timeout\(95_000\)/);
 });

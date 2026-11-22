@@ -15,6 +15,7 @@ import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyBeat, presentAt, stretchSent } from "../src/lib/state/profile.ts";
+import { echoes } from "../src/lib/story/echo.ts";
 
 const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -187,6 +188,16 @@ function formOf(where, b) {
   if (b.offers.length === 3 && !b.offers.some((o) => /\*/.test(o))) notes.push(`${where}: no offer is an action in *asterisks*`);
 }
 
+// Phrases a beat brings back from the four beats before it (lib/story/echo.ts; owner's play, 2026-11-22: "The reply
+// get repetitive... It always ended up default same answer": every beat in the hall had the same dust, hum and
+// t-t-t-t). Two or more in one beat fail it; one is noted.
+const NAMES = ["Aurie", ...Object.values(cards).map((c) => c?.name).filter((n) => typeof n === "string")]; // the file also holds a plan with no name
+function again(where, told, text) {
+  const e = echoes(told.slice(-4), text, NAMES);
+  if (e.length >= 2) fail(where, `says again what an earlier beat said ("${e.slice(0, 3).join('", "')}")`);
+  else if (e.length) notes.push(`${where}: one phrase from an earlier beat again ("${e[0]}")`);
+}
+
 for (const [sid, sc] of Object.entries(book.scenes)) {
   if (ONLY && sid !== ONLY) continue;
   const im = sc.imagine;
@@ -214,6 +225,7 @@ for (const [sid, sc] of Object.entries(book.scenes)) {
         const b = await beat(sid, line, turns);
         const text = b.paragraphs.map((p) => p.text).join(" ");
         for (const [j, earlier] of told.entries()) if (overlap(earlier, text) > 0.25) fail(`${sid} imagine, beat ${k + 1}`, `repeats beat ${j + 1}`);
+        again(`${sid} imagine, beat ${k + 1}`, told, text);
         told.push(text);
         turns.push({ role: "player", text: line }, { role: "story", text: b.paragraphs.map((p) => (p.who === "narrator" ? p.text : `${cards[p.who]?.name ?? p.who}: ${p.text}`)).join("\n") });
         line = b.offers[1] ?? im.offers[1];
@@ -298,6 +310,7 @@ if (walks.length && (!ONLY || ONLY === "walk")) {
         formOf(where, b);
         const text = b.paragraphs.map((p) => p.text).join(" ");
         for (const [j, earlier] of told.entries()) if (overlap(earlier, text) > 0.25) fail(where, `repeats beat ${j + 1}`);
+        again(where, told, text);
         told.push(text);
         const reply = b.paragraphs.map((p) => (p.who === "narrator" ? p.text : `${nameOf(p.who)}: ${p.text}`)).join("\n");
         const there = at && at !== R[0] ? book.places[at] : null;

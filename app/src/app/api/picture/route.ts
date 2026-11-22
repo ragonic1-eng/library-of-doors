@@ -6,6 +6,7 @@ import { charge, spend } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
 import { presentAt } from "@/lib/state/profile";
 import HEIGHTS from "@/content/heights.json";
+import WARDROBE from "@/content/wardrobe.json";
 import type { CharacterCard } from "@/lib/story/types";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from one written beat. It is made
@@ -34,7 +35,10 @@ export const maxDuration = 90;
 // Measured 2026-11-12 with the room attached: 15 to 23 s on each of these; both kept the room.
 const MODELS = (process.env.MODEL_IMAGE_LIVE ?? "gemini-3.1-flash-lite-image,gemini-3.1-flash-image").split(",").map((m) => m.trim()).filter(Boolean);
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
-const GATE_MODEL = process.env.MODEL_PICTURE_GATE ?? "gemini-3-flash";
+// The gate is a line of models, not one (owner's play, 2026-11-22: "gemini-3-flash" had left the gateway, every live
+// picture was shown unchecked, and her face showed). Measured that day with two pictures: 3.5 Flash 13 s, 3.8 Flash
+// 15 s, 3.1 Flash Lite 20 s, all with the same verdict.
+const GATE_MODELS = (process.env.MODEL_PICTURE_GATE ?? "gemini-3.5-flash,gemini-3.8-flash,gemini-3.1-flash-lite").split(",").map((m) => m.trim()).filter(Boolean);
 // The shot's planner: a quick writer that keeps to a schema (measured 2026-11-21: gpt-5.4-mini 3.7 s, Gemini 3.6 Flash
 // 6.7 s, Claude Haiku 5.5 10 to 14 s). The planner is told each person's face, age and hair, never their clothes: Miss
 // Forcible's approved gown, described in full, made the first maker's content filter refuse five plans in eight. The
@@ -44,14 +48,15 @@ const faceOnly = (look: string) => look.split(/,? in (?:a|an|the) |,? wearing /)
 const SHEETS_MAX = 4; // reference sheets attached beside the room (each costs time; four people is a full frame)
 
 /** The questions the gate asks. `moment` and `looks` are this picture's own. */
-const gateText = (room: boolean, moment: string, looks: string) => `You are checking a picture made for a film-like game. ${room ? "The FIRST image is the room as the game films it. The SECOND image is a new picture that must look like another frame of the same film in that same room." : "The image is a new picture that must look like a frame of a film."} Answer each question with true or false, strictly. Reply with ONLY a JSON object with these keys:
+const gateText = (room: boolean, moment: string, looks: string, wears = "") => `You are checking a picture made for a film-like game. ${room ? "The FIRST image is the room as the game films it. The SECOND image is a new picture that must look like another frame of the same film in that same room." : "The image is a new picture that must look like a frame of a film."} Answer each question with true or false, strictly. Reply with ONLY a JSON object with these keys:
 "photographic": is the new picture a photorealistic film still (true), or a drawing, painting, cartoon, comic, 3D render or animation (false)?
 ${room ? `"same_room": is the new picture clearly set in the same place as the first (same furniture, walls, colours, buildings or garden)? Furniture from indoors appearing outdoors, or a different kind of room, is false.
 "same_light": does the new picture have the same lighting and colour mood as the first, apart from light made by what happens in the moment itself (a fire, a lamp lit, a door opened on daylight)?
 ` : ""}"people_real": in this story some people have black buttons sewn over their eyes ON PURPOSE; ignore the buttons. Apart from the buttons, does every person have a real human face, skin and body as a camera would photograph them (true), or does anyone look like a doll, a puppet, a porcelain or painted mask, or an animated or stop-motion character (false)? If there are no people, true.
-"heroine_face_hidden": the woman with long straight black hair in the blue hooded coat must be seen only from behind or in silhouette. Is her face hidden? If she is not in the picture, true.
+"heroine_face_hidden": the heroine, the woman with long straight black hair${wears ? ` (dressed like this: ${wears})` : " in the blue hooded coat"}, must be seen only from behind or in silhouette. Is her face hidden? If she is not in the picture, true.
 "heroine_look": is that woman (the one seen from behind) a grown woman of ordinary adult height with long, straight black hair falling well past her shoulders (true), rather than a child, a short bob, blue hair or a girl's small build (false)? If she is not in the picture, true.
-"no_text": is the new picture free of any lettering, captions, borders or watermarks?
+${wears ? `"heroine_clothes": is that woman dressed like this, and not in some other outfit: ${wears}? If she is not in the picture, true.
+` : ""}"no_text": is the new picture free of any lettering, captions, borders or watermarks?
 "no_stray_parts": is the new picture free of extra or floating hands, arms or legs, and does every lead, rope or strap held in a hand end at what it holds (a dog lead with no dog on it is false)?
 "anatomy": look closely at every visible hand, arm, leg and head. Does every hand have five fingers with natural joints, does every limb bend only the way a real one can, and is every body in natural adult proportion (no oversized or shrunken head, hands or limbs, nobody far too tall or too small for the room)? A hand partly hidden by an object is fine.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
@@ -60,29 +65,36 @@ ${room ? `"same_room": is the new picture clearly set in the same place as the f
 "shows_moment": does the picture show this moment, recognisably? ${moment}`;
 
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
-const MINOR = new Set(["same_light", "shows_moment"]);
+const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
 /** The gate's verdict: the names of the questions the picture failed; [] when it passes. Null when the gate could not look
  *  (then the picture is shown: a dead gate must not stop the game). */
-async function gate(room: string | null, picture: string, mime: string, moment: string, looks: string): Promise<string[] | null> {
-  try {
-    const j = await gatewayNative<{ candidates?: { content?: { parts?: { text?: string }[] } }[] }>(`/models/${encodeURIComponent(GATE_MODEL)}:generateContent`, {
-      contents: [{ role: "user", parts: [...(room ? [{ inlineData: { mimeType: "image/jpeg", data: room } }] : []), { inlineData: { mimeType: mime, data: picture } }, { text: gateText(!!room, moment, looks) }] }],
-    }, 25_000);
-    const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
-    const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as Record<string, unknown>;
-    return Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
-  } catch (e) {
-    console.error("picture gate could not look:", (e as Error).message.slice(0, 120));
-    return null;
+async function gate(room: string | null, picture: string, mime: string, moment: string, looks: string, wears: string, ms: number): Promise<string[] | null> {
+  const T0 = Date.now();
+  for (const model of GATE_MODELS) {
+    const left = ms - (Date.now() - T0); // what is left of her wait (the route has 90 s in all)
+    if (left < 8_000) break;
+    try {
+      const j = await gatewayNative<{ candidates?: { content?: { parts?: { text?: string }[] } }[] }>(`/models/${encodeURIComponent(model)}:generateContent`, {
+        contents: [{ role: "user", parts: [...(room ? [{ inlineData: { mimeType: "image/jpeg", data: room } }] : []), { inlineData: { mimeType: mime, data: picture } }, { text: gateText(!!room, moment, looks, wears) }] }],
+      }, Math.min(22_000, left));
+      const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
+      const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as Record<string, unknown>;
+      return Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
+    } catch (e) {
+      console.error(`picture gate: ${model} could not look:`, (e as Error).message.slice(0, 120));
+    }
   }
+  return null;
 }
 
 // The Style Bible's realism block (character-prompts.md, section 1), as every still of the game is made.
 const STYLE = "Photorealistic cinematic film still, indistinguishable from a photograph. Shot on a full-frame cinema camera with a 50mm anamorphic lens at f/2.0, shallow depth of field. Natural skin, fabric with real weave, creases and dust. Motivated practical lighting only, soft falloff, deep shadows that still hold detail. Muted desaturated palette, cool shadows, one warm accent source. Fine 35mm film grain, slight halation around highlights. 16:9. No text, no watermark. Not a cartoon, not an illustration, not a painting.";
 // Her look from behind, as the cast record locks it (production/coraline-cast.json: long, straight black hair loose
 // well past her shoulders, a curvy figure with slightly long legs; it said "shoulder-length" here until 2026-11-21).
-const heroine = (h: number) => `THE HEROINE, if she is in the picture at all: an adult woman of ${h.toFixed(2)} m, a curvy figure with slightly long legs, her long, straight black hair loose well past her shoulders, in a blue hooded raincoat (with a red scarf and yellow wellington boots out of doors), seen ONLY from behind, from over her shoulder or as a dark silhouette, once, as one whole figure. Her face is never visible, not even in a mirror or a reflection. She never has buttons for eyes.`;
+// What she wears is the scene's own (owner, 2026-11-22: "Fix her clithed": in the hall at night she was drawn in the
+// raincoat, where the story has her in her dressing gown).
+const heroine = (h: number, wears: string) => `THE HEROINE, if she is in the picture at all: an adult woman of ${h.toFixed(2)} m, a curvy figure with slightly long legs, her long, straight black hair loose well past her shoulders, ${wears ? `dressed exactly like this and in nothing else (${wears})` : "in a blue hooded raincoat (with a red scarf and yellow wellington boots out of doors)"}, seen ONLY from behind, from over her shoulder or as a dark silhouette, once, as one whole figure. Her face is never visible, not even in a mirror or a reflection. She never has buttons for eyes.`;
 const BODIES = "BODIES AND CONTACT: real adult human anatomy at the true heights given (the head about one eighth of the body; an animal at its true small size). Every hand has five fingers and a thumb; two arms and two legs each; joints bend only the natural way. Feet stand on the floor or on what they stand on. Where a hand, arm or body touches a wall, door, table, animal or person, it rests on the surface, with a little shadow: nothing passes through anything. Every person, every animal and the thing the moment is about appear exactly once, and a lead in a hand always has its dog on the other end (2026-11-21: twice a lead ran to nothing; once the toy she gave was on the hearth as well as in a hand).";
 const ASITIS = "WHAT SHE DID IS SHOWN AS IT IS: nothing softened, hidden or tidied away. Fire burns; a broken thing is broken; what she took is in her hand.";
 
@@ -131,11 +143,12 @@ async function planShot(a: { place: string; line: string; beat: string; memo: st
 - "light": where the light comes from in this instant.`;
   const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.card.look ? `: ${faceOnly(p.card.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}`;
   for (const [i, model] of PLANNERS.entries()) {
-    const left = 14_000 - (Date.now() - T0);
-    if (left < 2_000) break;
+    const left = 22_000 - (Date.now() - T0);
+    if (left < 3_000) break;
     try {
-      // The first planner gets 7 s, so a slow one leaves the next time to answer (2026-11-21: one hung for all 12).
-      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(7_000, left) : left);
+      // The first planner gets 10 s, so a slow one leaves the next time to answer (2026-11-21: one hung for all 12;
+      // 2026-11-22, a slow gateway: at 7 s and 14 s in all, both were cut off and no shot was planned).
+      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(10_000, left) : Math.min(9_000, left));
       const t = j.choices?.[0]?.message?.content ?? "";
       const plan = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)) as Plan;
       if (plan?.moment) { console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms`); return plan; }
@@ -187,6 +200,9 @@ export async function POST(req: Request) {
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator");
   const heroineHeight = heights?.aurie ?? 1.65;
+  // Her clothes in this scene: the look whose scenes (first to last, in the book's order) hold this one.
+  const order = Object.keys(book.scenes), nth = order.indexOf(scene.id);
+  const wears = ((WARDROBE as Record<string, { from: string; to: string; look: string }[]>)[book.id] ?? []).find((w) => order.indexOf(w.from) >= 0 && order.indexOf(w.from) <= nth && nth <= order.indexOf(w.to))?.look ?? "";
   const beatText = beat.length ? beat.map((p: { who: string; text: string }) => (p.who === "narrator" ? p.text : `${getCharacter(book.id, p.who)?.name ?? p.who}: ${p.text}`)).join("\n") : moment;
 
   // 1. The shot, studied.
@@ -221,7 +237,7 @@ export async function POST(req: Request) {
       : `THE PLACE: ${place?.describe ?? im.place}`,
     shot,
     nobody,
-    heroine(heroineHeight),
+    heroine(heroineHeight, wears),
     "They are REAL LIVING PEOPLE as a film camera would photograph them: never dolls, puppets, or animated or stop-motion characters.",
     BODIES,
     ASITIS,
@@ -246,12 +262,12 @@ export async function POST(req: Request) {
       const mime = (d as { mimeType?: string; mime_type?: string }).mimeType ?? (d as { mime_type?: string }).mime_type ?? "image/png";
       const made = Date.now() - T0;
       after(() => charge("picture")); // counted against the cap whether or not the gate lets it through
-      const failed = await gate(room, d.data, mime, momentLine, looks);
+      const failed = await gate(room, d.data, mime, momentLine, looks, wears, Math.min(40_000, 84_000 - (Date.now() - T0)));
       if (failed?.length) {
         console.log(`picture: ${model} refused by the gate (${failed.join(", ")}) at ${Date.now() - T0} ms`);
         if (failed.every((f) => MINOR.has(f)) && (!kept || failed.length < kept.failed.length)) kept = { data: d.data, mime, failed };
         // The next try is told what went wrong, in the gate's own words.
-        fix = `\n\nTHE LAST TRY OF THIS PICTURE FAILED THESE CHECKS, so make sure of them: ${failed.map((f) => gateText(!!room, momentLine, looks).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1] ?? f).join(" ")}`;
+        fix = `\n\nTHE LAST TRY OF THIS PICTURE FAILED THESE CHECKS, so make sure of them: ${failed.map((f) => gateText(!!room, momentLine, looks, wears).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1] ?? f).join(" ")}`;
         continue;
       }
       console.log(`picture: ${model} in ${made} ms${room ? ", in her room" : ", no room picture"}, ${sheetNo.size} sheet(s), ${plan ? "shot planned" : "no plan"}, ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);

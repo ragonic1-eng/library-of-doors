@@ -39,7 +39,8 @@ test('the writers are told: a memory per person, their looks, and a dead end tak
   assert.match(steer, /REMEMBERS OF HER \(was there for it\)/);
   assert.match(steer, /Looks, always: \$\{c\.look\}/);
   assert.match(steer, /may speak ONLY of what is listed under their own name/);
-  assert.doesNotMatch(steer, /HER STORY SO FAR/, 'the storyteller is not handed everything she said: a person in the room repeated what only someone elsewhere had heard');
+  // (The rule "HER STORY SO FAR STEERS", 2026-11-22, is a rule about the stretch's own turns, not that list.)
+  assert.doesNotMatch(steer, /HER STORY SO FAR(?! STEERS)/, 'the storyteller is not handed everything she said: a person in the room repeated what only someone elsewhere had heard');
   const talk = readFileSync(new URL('../src/app/api/dialogue/route.ts', import.meta.url), 'utf8');
   assert.match(talk, /YOUR OWN MEMORY OF HER\./);
   assert.match(talk, /mine\.has\(personOf\(body\.bookId, who\)\)/, 'the same person at another age shares the memory');

@@ -29,7 +29,7 @@ const gemini = async (model) => {
 };
 
 const used = [
-  ["main voice", process.env.MODEL_TTS ?? "gpt-audio-1.5", (m) => chat(m, "marin")],
+  ["main voice", process.env.MODEL_TTS ?? "gpt-audio", (m) => chat(m, "marin")],
   ...(process.env.MODEL_TTS_FALLBACK ?? "gpt-audio").split(",").map((m) => ["first backup", m.trim(), (x) => chat(x, "marin")]),
   ["second backup", process.env.MODEL_TTS_BACKUP ?? "gemini-3.1-flash-tts-preview", gemini],
   ["last resort", process.env.MODEL_TTS_LAST ?? "step-1o-audio", (m) => chat(m, "linjiajiejie")],

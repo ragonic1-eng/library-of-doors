@@ -595,6 +595,32 @@ for (const id of ["sandman", "coraline"]) {
   if (id === "coraline") for (const r of (a.pictures ?? []).filter((r) => r.verdict === "no readable face" && !r.back)) err(`${id}: ${r.id} is meant to show ${r.who === "alex" ? "Alex" : "Aurie"}'s face, but the audit could not read one (at ${r.where.join(", ")}): restore or remake it, or restage it from behind`);
 }
 
+// Her look (owner, 2026-11-22: "Another aurie face caught inconsistent"): the likeness audit measures only her face, so
+// cor-1.3-door-ajar went live at 0.44 with her hair in a bun, another woman to the eye. Every made still of Coraline
+// that lists Aurie must have passed tools/audit_look.py (her hair long, straight, black and loose; her face, where it
+// shows, an East Asian woman in her thirties) since it last changed, or the owner must have accepted it.
+for (const id of ["coraline"]) {
+  const stills = join(APP, "public", "clips", id, "stills");
+  if (!existsSync(stills)) continue;
+  const f = join(ROOT_DIR, "audit", `look-${id}.json`);
+  if (!existsSync(f)) { err(`${id}: no look audit yet: run BOOK_ID=${id} python -I tools/audit_look.py`); continue; }
+  const a = JSON.parse(readFileSync(f, "utf8"));
+  const seen = new Map((a.pictures ?? []).map((r) => [r.id, r]));
+  const shots = JSON.parse(readFileSync(join(BOOKS, id, "shots.json"), "utf8")).shots;
+  const run = `run BOOK_ID=${id} python -I tools/audit_look.py`;
+  const unseen = [], stale = [];
+  for (const [sid, sh] of Object.entries(shots)) {
+    if (sh.kind !== "still" || !(sh.cast ?? []).some((c) => c === "aurie" || c === "aurie-dream")) continue;
+    let st; try { st = statSync(join(stills, `${sid}.jpg`)); } catch { continue; }
+    const r = seen.get(sid);
+    if (!r || String(r.verdict).startsWith("not asked")) unseen.push(sid);
+    else if (`${st.size}:${Math.floor(st.mtimeMs / 1000)}` !== r.stamp) stale.push(sid);
+  }
+  if (unseen.length) err(`${id}: ${unseen.length} still(s) of Aurie never passed the look audit (${unseen.slice(0, 4).join(", ")}…): ${run}`);
+  if (stale.length) err(`${id}: ${stale.length} still(s) changed since the look audit (${stale.slice(0, 4).join(", ")}…): ${run}`);
+  for (const r of (a.pictures ?? []).filter((r) => r.verdict === "FAIL")) err(`${id}: ${r.id} shows Aurie with the wrong look (${(r.failed ?? []).join(", ")}): her hair is long, straight, black and loose; remake it, or the owner accepts it in production/likeness-waivers.json as "${r.id}:aurie-look"`);
+}
+
 // A swipe or a hold must keep "touch-action: none": an instant-tap rule ("manipulation") placed after it let phones
 // take the wing-cut swipe as a pan and cancel it (2026-11-04). The restoring rule must come after every such rule.
 {

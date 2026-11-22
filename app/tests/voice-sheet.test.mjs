@@ -29,7 +29,7 @@ test('a sheet voice keeps one voice: a shade of feeling inside its range, low ra
   assert.match(voice, /const direction = sheetDirection\(s, mood\);/);
   assert.match(voice, /hostile: "cooler and more clipped, never louder"/);
   assert.match(voice, /return out\.length > 2 \? \[out\[0\], out\.slice\(1\)\.join\(" "\)\] : out;/, 'two pieces at most');
-  assert.match(panel, /fetchVoice\(l\.p\.text, l\.p\.who\)/, 'a stretch never reads a person in the room\'s mood');
+  assert.match(panel, /fetchVoice\(got\[i\]\.text, got\[i\]\.who, undefined, undefined, true\)/, 'a stretch never reads a person in the room\'s mood');
   assert.doesNotMatch(panel, /fetchVoice\([^)]*mood\.current\)/);
 });
 

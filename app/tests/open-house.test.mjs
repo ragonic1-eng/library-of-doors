@@ -29,7 +29,7 @@ test('the cast, the house and the look stay as the book has them', () => {
   assert.match(picture, /const near = roam\.length \? presentAt\(book, im, here\) : im\.cast;/);
   assert.match(picture, /apart from light made by what happens in the moment itself/, 'her fire may light the room without failing the gate');
   assert.match(panel, /at: at\.current \?\? undefined, line:/, 'the phone says where she is when it asks for a picture');
-  assert.match(panel, /if \(b\.mark && !pictured && shows >= 0\) \{ pictured = true; void draw\(shows, got, said\); \}/, 'a deed that changes the place is drawn unasked');
+  assert.ok(panel.includes('const calls = !!b.mark || (b.seen ?? said.includes("*"));') && panel.includes('if (calls && !arrived && !last && !pictured && shows >= 0) { pictured = true; void draw(shows, got, said); }'), 'a deed that changes the place is drawn unasked');
 });
 
 test('module 1: the four free stretches are open, with no beat limit and no lean', () => {
@@ -42,7 +42,7 @@ test('module 1: the four free stretches are open, with no beat limit and no lean
   assert.match(imagine, /const leaning = !im\.open && /);
   assert.match(imagine, /const last = !im\.open && /);
   assert.match(imagine, /There is no limit: she stays as long as she likes, and nothing leads her anywhere/);
-  assert.match(panel, /if \(arrived \|\| \(!im\.open && told\.current >= im\.maxBeats\)\)/, 'an open stretch ends only on Walk on or an arrival');
+  assert.ok(panel.includes('const last = !im.open && told.current >= im.maxBeats;') && panel.includes('if (arrived || last) {'), 'an open stretch ends only on Walk on or an arrival');
   assert.match(panel, /im\.open\s*\? <span className="steer-count" aria-hidden="true">\{place \? book\.places\?\.\[place\]\?\.name/, 'the panel shows where she is, not a count');
   assert.match(story, /an open stretch is free play: it needs two or more places to roam/);
   assert.match(story, /free play in this book is open \(module 1\): set "open": true/);

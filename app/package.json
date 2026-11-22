@@ -10,7 +10,7 @@
     "gen": "node scripts/generate-images.mjs",
     "clips": "node scripts/generate-clips.mjs",
     "upload": "node scripts/upload-clips.mjs",
-    "deploy": "node scripts/check-story.mjs && vercel deploy --prod --yes --cwd .. && node scripts/check-live.mjs",
+    "deploy": "node scripts/check-story.mjs && node --env-file=.env.local scripts/check-models.mjs && vercel deploy --prod --yes --cwd .. && node scripts/check-live.mjs",
     "check-live": "node scripts/check-live.mjs",
     "check": "node scripts/check-story.mjs && node scripts/check-coverage.mjs neverwhere && node scripts/audit-shots.mjs neverwhere",
     "prebuild": "node scripts/check-story.mjs && node scripts/check-coverage.mjs neverwhere"

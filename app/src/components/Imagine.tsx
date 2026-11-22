@@ -5,6 +5,8 @@ import type { Book, Imagine as ImagineT, PlayerModel, Profile, Scene, StoryBeat 
 import { applyBeat, applyEffect, stretchSent } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
+import { keepLine } from "@/lib/state/playlog";
+import WaitThread from "@/components/WaitThread";
 
 // A stretch she steers herself (plan-coraline.md, section 5; owner, 2026-11-11, from his wife's Emochi play). She taps
 // an offered line, types her own, or taps a thing in the picture; the story answers with a short written beat in
@@ -17,12 +19,13 @@ interface Para { who: string; text: string; sfx?: string | null }
 type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; mind?: { memo?: string | null; portrait?: PlayerModel | null }; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
-const PICTURES = 12; // pictures she may have drawn in a book (six until the stretches grew to 8 beats, 2026-11-14)
+const PICTURES = 40; // pictures drawn for her in a book: twelve until 2026-11-22, when a picture began to follow each act of hers (about 0.02 yuan each; the day's cap in lib/server/budget.ts still holds)
 const REDO_MS = 9000; // how long "Not like that" stays after a beat
 const REDOS = 2; // rewrites in one stretch (each costs a beat)
-// A voice take costs about twenty times the words (production/budget.md): the people's spoken lines are voiced
-// unasked, the narrator's paragraphs only when she taps their speaker button (owner, 2026-11-12).
-const voiced = (who: string) => who !== NARRATOR;
+// Every paragraph is read aloud unasked, the narrator's too (owner, 2026-11-22: "There is some part that the game
+// doesn't narrates... isn't it already suppose to be default the game should read?"). Until then the narrator's were
+// read only on a tap, a saving chosen on 2026-11-12 when a take cost fifteen times more (production/budget.md: a
+// narrator paragraph is now about 0.03 yuan).
 // Each person here speaks in their own steady voice, never in the room's mood (owner, 2026-11-21: "His tone and
 // character voice kept changing at random"; the beat's mood is the room's, so a frightened room made the other mother
 // sound frightened). How a feeling shows is the voice sheet's "range" (lib/server/voice.ts).
@@ -30,6 +33,10 @@ const STEERS: [string, string][] = [["Gentler", "more gently, with less menace"]
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const now = () => performance.now();
 const readingMs = (text: string) => Math.max(2600, text.split(/\s+/).length * 420 + 1000);
+// How long a paragraph waits for its voice before the next one may come. Each voice is asked for as it is made (its
+// first sentence plays while the rest is still coming), so a whole paragraph no longer waits 14 s for its take
+// (measured 2026-11-22); a short paragraph still gives a slow voice this long, so that it is read aloud, not skipped.
+const VOICE_WAIT_MS = 12_000; // the first sound of a narrator paragraph took 10 s on a slow evening (2026-11-22)
 
 export default function Imagine({ book, scene, im, profile, commit, nameOf, fetchVoice, playVoice, stopVoices, playSfx, setSound, showPicture, showStill, logLine, softNote, ripple, onDone }: {
   book: Book;
@@ -38,7 +45,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   profile: Profile;
   commit: (p: Profile) => void;
   nameOf: (character: string) => string;
-  fetchVoice: (text: string, character: string, speaker?: string, mood?: string) => Voice;
+  fetchVoice: (text: string, character: string, speaker?: string, mood?: string, live?: boolean) => Voice;
   playVoice: (blob: Voice, text: string) => { started: Promise<void>; ended: Promise<void> };
   stopVoices: () => void;
   playSfx: (id: string) => void;
@@ -128,6 +135,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       if (t !== token.current) return;
       showPicture(picture);
       setDrawn(true);
+      keepLine(book.id, scene.id, "(game)", `picture drawn for: ${(line ?? seen).slice(0, 160)}`);
       save(applyEffect(latest.current, book.id, { vars: { pictures: 1 } }));
     } catch {
       if (t === token.current) softNote("The picture would not come. The story carries on.");
@@ -154,7 +162,6 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     voices.current = [];
     if (!steer) { setHer(line); if (lost.current !== line) logLine("You", line); lost.current = null; before.current = latest.current; memoWas.current = memo.current; } else redone.current++;
     const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
-    const first = !steer && told.current === 0;
     let pictured = false; // this beat's picture is already asked for
 
     // What has arrived so far, and a way for the telling to wait for more.
@@ -163,6 +170,8 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     const minds: NonNullable<Line["mind"]>[] = []; // the record and her portrait, when the beat brings them
     const more = () => { wake?.(); wake = null; };
     const next = async (i: number) => { while (got.length <= i && !over) await new Promise<void>((r) => (wake = r)); return got[i] ?? null; };
+    // A paragraph's voice, asked for once, as it is made (its first sentence plays while the rest is still coming).
+    const ask = (i: number) => { voices.current[i] ??= fetchVoice(got[i].text, got[i].who, undefined, undefined, true); };
 
     const telling = (async () => {
       for (let i = 0; ; i++) {
@@ -172,12 +181,14 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         setShown(i + 1);
         if (pg.sfx) playSfx(pg.sfx);
         logLine(pg.who === NARRATOR ? "Narrator" : nameOf(pg.who), pg.text);
-        // The first beat of a stretch is drawn unasked, from the first thing the narrator shows; after that she asks.
-        if (first && !pictured && pg.who === NARRATOR) { pictured = true; void draw(i, got, line); }
         // The words are up at once. Their voice plays if it arrives while she is still reading them; a slow voice never
         // holds the next paragraph back (it stays on the paragraph's speaker button).
         const began = now();
-        const voice = quiet.current === t ? undefined : await Promise.race([voices.current[i], sleep(readingMs(pg.text)).then(() => undefined)]);
+        // This paragraph's voice, and the next one's while this one is read: asked for all at once, eight pieces were
+        // made together and the first sound took 10 s where one paragraph alone takes about 5 (measured 2026-11-22).
+        ask(i);
+        if (got[i + 1]) ask(i + 1);
+        const voice = quiet.current === t ? undefined : await Promise.race([voices.current[i], sleep(Math.max(readingMs(pg.text), VOICE_WAIT_MS)).then(() => undefined)]);
         if (t !== token.current) return;
         if (voice) await playVoice(Promise.resolve(voice), pg.text).ended;
         else { const left = readingMs(pg.text) - (now() - began); if (left > 0) await sleep(left); }
@@ -197,7 +208,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
           // She walked somewhere: the picture is that place, and the things of the first picture are no longer there.
           if (l.head.place && l.head.still) { at.current = l.head.place; setPlace(l.head.place); showStill(l.head.still); setDrawn(true); if (l.head.name) logLine("", `(${l.head.name})`); }
         }
-        if (l.p) { got.push(l.p); voices.current.push(voiced(l.p.who) ? fetchVoice(l.p.text, l.p.who) : Promise.resolve(null)); setParas([...got]); more(); }
+        if (l.p) { got.push(l.p); if (got.length === 1) ask(0); setParas([...got]); more(); }
         if (l.mind) minds.push(l.mind);
         if (l.beat) whole = l.beat;
         if (l.error && !got.length) throw new Error(l.error);
@@ -216,6 +227,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         // ended her whole part: "this error totally make open imagination impossible"). Her part stays open: the beat
         // before is back on screen, her words are back in the box to try again, and Walk on is always there.
         over = true; more();
+        keepLine(book.id, scene.id, "(game)", `no beat could be written for: ${steer ? `(rewrite) ${steer}` : line}`);
         if (steer) redone.current--; else { lost.current = line; setInput(line); }
         setHer(was.her); setParas(was.paras); setShown(was.shown);
         voices.current = was.voices; before.current = was.before; memoWas.current = was.memoWas;
@@ -228,7 +240,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     // The checked beat: anything the first sight of a paragraph missed is put right, and what it changes is applied.
     // A beat cut off part-way stands as what reached her.
     const b: StoryBeat = whole ?? { paragraphs: got.map(({ who, text }) => ({ who, text })), mood: mood.current, mark: null, moves: [], ambience: null, music: null, sfx: [], offers: [] };
-    for (let i = got.length; i < b.paragraphs.length; i++) { got.push(b.paragraphs[i]); voices.current.push(voiced(b.paragraphs[i].who) ? fetchVoice(b.paragraphs[i].text, b.paragraphs[i].who) : Promise.resolve(null)); }
+    for (let i = got.length; i < b.paragraphs.length; i++) got.push(b.paragraphs[i]);
     setParas([...got]);
     over = true;
     more();
@@ -241,17 +253,25 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     // What the beat brought besides: the stretch's record, and her portrait (kept with her, in every book).
     const mind = minds.at(-1);
     if (mind?.memo) memo.current = mind.memo;
+    // Does the moment call for a new picture: the writer's word (StoryBeat.seen; a lasting mark always does), or, when
+    // it could not say, an act she wrote in *asterisks*.
+    const calls = !!b.mark || (b.seen ?? said.includes("*"));
+    keepLine(book.id, scene.id, "(game)", `beat ${told.current}${steer ? ` rewritten (${steer})` : ""}${at.current ? ` in ${at.current}` : ""}: ${whole ? "" : "cut off before its end; "}new picture ${calls ? "called for" : "not called for"}${b.mark ? `; lasting change: ${b.mark.what}` : ""}${b.moves.length ? `; story moves: ${b.moves.join(", ")}` : ""}${mind?.memo ? `; understood so far: ${mind.memo}` : ""}`);
     const played = applied(b, base, said);
     save(mind?.portrait ? { ...played, playerModel: mind.portrait } : played);
-    // What she did changed the place (a mark: something burned, broken, taken, opened): the picture shows it, unasked,
-    // in the game's own film look (owner, 2026-11-21: "her acts always happen").
+    // Her own play reached one of the story's fixed moments (an arrival): the film of that moment follows.
+    const arrived = b.moves.map((tag) => im.moves?.[tag]).find((c) => c && (c.takes || c.ends));
+    // A new picture only when the moment calls for one (owner, 2026-11-22: "no need if the context of speech from user
+    // is minimal but if it calls for a sccene change or a action you can call for a new scene image"). The writer says
+    // whether what she did is an action or a change to be seen (StoryBeat.seen; a lasting mark always is); when it
+    // could not say, an act she wrote in *asterisks* counts. Talk alone keeps the picture; walking to another room
+    // shows that room's own picture; an arrival is about to be filmed. In the game's own film look, unasked.
     const shows = got.findIndex((pg) => pg.who === NARRATOR);
-    if (b.mark && !pictured && shows >= 0) { pictured = true; void draw(shows, got, said); }
+    const last = !im.open && told.current >= im.maxBeats; // the stretch ends on this beat: the story's own film is next
+    if (calls && !arrived && !last && !pictured && shows >= 0) { pictured = true; void draw(shows, got, said); }
     await telling;
     if (t !== token.current) return;
-    // Her own play reached one of the story's fixed moments (an arrival), or the stretch has run its length.
-    const arrived = b.moves.map((tag) => im.moves?.[tag]).find((c) => c && (c.takes || c.ends));
-    if (arrived || (!im.open && told.current >= im.maxBeats)) { await sleep(1600); if (t === token.current) finish(arrived?.takes); return; }
+    if (arrived || last) { await sleep(1600); if (t === token.current) finish(arrived?.takes); return; }
     setOffers(b.offers.length === 3 ? b.offers : im.offers);
     setMine(true);
     if (redone.current < REDOS) { setRedo("offer"); setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS); }
@@ -294,17 +314,19 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
             {pg.who !== NARRATOR && <span className="who">{nameOf(pg.who)}</span>}
             {pg.text}
             <span className="beat-tools">
-              <button aria-label="Hear this" title="Hear this" onClick={() => speak(i)}>
+              <button title="Hear this again" onClick={() => speak(i)}>
                 <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+                <span>Hear again</span>
               </button>
-              <button aria-label="Draw this" title={used >= PICTURES ? "Every picture is drawn" : "Draw this"} disabled={drawing !== null || used >= PICTURES} className={drawing === i ? "on" : ""} onClick={() => void draw(i, paras, her)}>
+              <button title={used >= PICTURES ? "Every picture is drawn" : "Draw a picture of this moment"} disabled={drawing !== null || used >= PICTURES} className={drawing === i ? "on" : ""} onClick={() => void draw(i, paras, her)}>
                 <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M6 16l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+                <span>{drawing === i ? "Drawing…" : "Draw this"}</span>
               </button>
             </span>
           </p>
         ))}
-        {busy && <p className="typing" aria-live="polite">The house is deciding what happens<span className="dots" aria-hidden="true"><i /><i /><i /></span><span className="waitbar" aria-hidden="true"><i /></span></p>}
-        {drawing !== null && <p className="aside drawing" aria-live="polite">Ink is finding the paper…</p>}
+        {busy && <p className="typing" aria-live="polite">The house is deciding what happens<span className="dots" aria-hidden="true"><i /><i /><i /></span><WaitThread wait={20} /></p>}
+        {drawing !== null && <p className="typing drawing" aria-live="polite">Ink is finding the paper<span className="dots" aria-hidden="true"><i /><i /><i /></span><WaitThread wait={50} /></p>}
       </div>
       {mine && !busy && redo === "offer" && <button className="ghost redo" onClick={() => setRedo("pick")}>Not like that</button>}
       {mine && !busy && redo === "pick" && (

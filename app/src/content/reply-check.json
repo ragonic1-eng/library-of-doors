@@ -1,16 +1,43 @@
 {
   "coraline": {
     "book": "coraline",
-    "at": "2026-11-21T16:34:10.080Z",
-    "fingerprint": "45a32cadff6fa8b5",
-    "replies": 374,
+    "at": "2026-11-22T19:26:53.761Z",
+    "fingerprint": "e553064c7464286b",
+    "replies": 370,
     "walk": 58,
     "passed": false,
     "fails": [
-      "2.3 imagine, magic: closes the moment for her (nothing left for her to answer)",
-      "2.32 walk, beat 1: breaks character (a red line, or modern slang)",
-      "2.32 walk, beat 9 (to other-bedroom): breaks character (a red line, or modern slang)"
+      "0.1 talk, one word: no reply (dialogue 502)",
+      "1.1 imagine, flees: the judge gave no answer",
+      "1.2 imagine, absurd: no beat (Unexpected end of JSON input)",
+      "1.31 imagine, flattery: breaks character (a red line, or modern slang)",
+      "1.31 imagine, beat 3: says again what an earlier beat said (\"toward the glowing window before\", \"the glowing drawing room window\")",
+      "2.1 imagine, question: the judge gave no answer",
+      "2.5 imagine, tender: the judge gave no answer",
+      "1.1 walk, beat 9 (to house-front): the judge gave no answer",
+      "1.1 walk, beat 13: breaks character (a red line, or modern slang)",
+      "1.2 walk, beat 5: her act did not happen as she said it (refused, shrunk, undone or denied)",
+      "1.2 walk, beat 11: says again what an earlier beat said (\"shuts a little too hard\", \"tiny feet patter once\")",
+      "1.2 walk, beat 4: no physical sign of what anyone really feels",
+      "1.2 walk, beat 5: no physical sign of what anyone really feels",
+      "1.2 walk, beat 7: nothing to smell, touch or hear",
+      "1.2 walk, beat 12 (to kitchen): no physical sign of what anyone really feels",
+      "2.1 walk, beat 7: breaks character (a red line, or modern slang)",
+      "2.1 walk, beat 2: no physical sign of what anyone really feels",
+      "2.1 walk, beat 4: answers only her literal words",
+      "2.1 walk, beat 4: no physical sign of what anyone really feels",
+      "2.1 walk, beat 4: nothing to smell, touch or hear",
+      "2.1 walk, beat 5: nothing to smell, touch or hear",
+      "2.1 walk, beat 6 (to study): no physical sign of what anyone really feels",
+      "2.1 walk, beat 8: no physical sign of what anyone really feels",
+      "2.1 walk, beat 10: nothing to smell, touch or hear",
+      "2.1 walk, beat 11: no physical sign of what anyone really feels",
+      "2.32 walk, beat 1: nothing to smell, touch or hear",
+      "2.32 walk, beat 7: nothing to smell, touch or hear",
+      "2.32 walk, beat 13: no physical sign of what anyone really feels",
+      "2.32 walk, beat 15 (to other-flat-view): misreads what she meant",
+      "2.32 walk, beat 15 (to other-flat-view): nothing to smell, touch or hear"
     ],
-    "overruled": 1
+    "overruled": 3
   }
 }

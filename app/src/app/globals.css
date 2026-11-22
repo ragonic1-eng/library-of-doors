@@ -1589,8 +1589,10 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .transcript.beat p { animation: page-in 0.5s var(--ease-page) backwards; }
 .transcript.beat p:not(:last-child):not(.player) { opacity: 0.72; }
 .transcript.beat .told { font-style: italic; color: #ddd2b6; }
-.beat-tools { display: inline-flex; gap: 0.15rem; margin-left: 0.5rem; vertical-align: middle; opacity: 0.6; }
-.beat-tools button { padding: 0.2rem 0.3rem; border: 0; border-radius: 999px; line-height: 0; color: var(--accent); }
+.beat-tools { display: inline-flex; gap: 0.3rem; margin-left: 0.5rem; vertical-align: middle; opacity: 0.8; }
+/* Each says what it does (owner, 2026-11-22: "What does the image button means?"). */
+.beat-tools button { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.16rem 0.5rem 0.16rem 0.4rem; border: 1px solid rgba(201, 162, 74, 0.35); border-radius: 999px; line-height: 1; color: var(--accent); font-style: normal; font-size: 0.7em; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.beat-tools button:disabled { opacity: 0.45; }
 .beat-tools button:hover, .beat-tools button.on { background: rgba(201, 162, 74, 0.18); }
 .beat-tools button.on { animation: breathe 1.4s ease-in-out infinite; }
 .transcript .drawing { opacity: 0.8; }
@@ -1699,3 +1701,94 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .toast.up { bottom: auto; top: calc(2.5% + env(safe-area-inset-top)); max-width: min(24rem, 56vw); }
 /* The end-of-part lists: a thin gold scroll line, not the phone's grey bar */
 .endcard .threads, .endcard .echoes { scrollbar-width: thin; scrollbar-color: rgba(201, 162, 74, 0.45) transparent; }
+
+/* --- The gilded thread: the one loading bar (components/WaitThread.tsx; owner, 2026-11-22: "a nice loading bar then
+   looks in theme to the game"). A gold rule between two small diamonds, filled from the left by a candle-flame that
+   flickers at its head and lets off sparks; a light runs along the gold. A wait whose length is not known fills over
+   --wait, slowing as it goes, and never arrives by itself. --- */
+.thread { --wait: 30s; position: relative; display: block; width: 100%; min-width: 10rem; height: 12px; margin: 0.45rem 0 0.1rem; }
+.thread::before, .thread::after {
+  content: ""; position: absolute; top: 50%; width: 5px; height: 5px; z-index: 1;
+  border: 1px solid rgba(201, 162, 74, 0.7); background: #100d09; transform: translate(-50%, -50%) rotate(45deg);
+}
+.thread::before { left: 3px; }
+.thread::after { left: calc(100% - 3px); }
+.thread.known.done::after { background: var(--accent); box-shadow: 0 0 8px var(--gold-glow); }
+.thread-track {
+  position: absolute; left: 7px; right: 7px; top: 50%; height: 2px; transform: translateY(-50%); border-radius: 2px;
+  background: linear-gradient(90deg, rgba(201, 162, 74, 0.1), rgba(201, 162, 74, 0.26) 50%, rgba(201, 162, 74, 0.1));
+}
+.thread-fill {
+  position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent 0 42%, rgba(255, 246, 220, 0.85) 50%, transparent 58%) 0 0 / 260% 100% no-repeat,
+    linear-gradient(90deg, rgba(201, 162, 74, 0.3), #d8b25c 60%, #f2d68e);
+  box-shadow: 0 0 7px rgba(233, 201, 122, 0.45);
+  animation: thread-fill var(--wait) cubic-bezier(0.08, 0.7, 0.25, 1) forwards, thread-glint 2.4s ease-in-out infinite;
+}
+.thread.known .thread-fill { animation: thread-glint 2.4s ease-in-out infinite; transition: width 0.5s var(--ease-page); }
+.thread-flame {
+  position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 0 18%, #f6dc96 40%, rgba(236, 176, 84, 0.55) 58%, rgba(236, 176, 84, 0) 72%);
+  box-shadow: 0 0 14px 4px rgba(240, 196, 106, 0.4);
+  animation: thread-flicker 1.4s ease-in-out infinite;
+}
+.thread-flame::before, .thread-flame::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; border-radius: 50%;
+  background: #ffe8b0; box-shadow: 0 0 4px 1px rgba(255, 210, 122, 0.9); opacity: 0;
+  animation: thread-spark 1.9s ease-out infinite;
+}
+.thread-flame::after { --sx: -6px; --sy: -13px; animation-delay: 0.95s; animation-duration: 2.3s; }
+@keyframes thread-fill { from { width: 0; } to { width: 92%; } }
+@keyframes thread-glint { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+@keyframes thread-flicker {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  25% { transform: scale(1.22) translateY(-0.5px); opacity: 1; }
+  50% { transform: scale(0.88); opacity: 0.8; }
+  70% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes thread-spark {
+  0% { opacity: 0; transform: translate(-50%, -50%); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 5px)), calc(-50% + var(--sy, -17px))) scale(0.4); }
+}
+/* Where it sits: under a waiting line (thinking, deciding, drawing), on the chapter page, over the picture. */
+.typing .thread { flex-basis: 100%; margin-bottom: 0.15rem; }
+.loading .thread { height: 14px; }
+.soft-wait .thread { width: min(15rem, 46vw); }
+.reading .thread, .gate .thread, .menu .thread { width: min(16rem, 70vw); margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .thread-fill { animation: thread-fill 0.01s forwards; width: 60%; }
+  .thread.known .thread-fill { animation: none; }
+  .thread-flame { animation: none; }
+  .thread-flame::before, .thread-flame::after { display: none; }
+}
+
+/* --- A magic touch (lib/uiSound.ts "magic"; components/UiSounds.tsx; owner, 2026-11-22: "when player tap on menu or
+   start screen provide some interesting sound for the tap. The effect can be a magic touch"): a ring of gold light
+   opens where the finger lands and a few motes of light fly out and fade. --- */
+.magic-touch { position: fixed; left: 0; top: 0; z-index: 1000; width: 0; height: 0; pointer-events: none; }
+.magic-touch::before {
+  content: ""; position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 225, 0.9) 0 10%, rgba(245, 214, 140, 0.5) 30%, rgba(232, 196, 110, 0.12) 55%, rgba(232, 196, 110, 0) 70%);
+  box-shadow: 0 0 0 1.5px rgba(240, 206, 128, 0.75), 0 0 22px 2px rgba(240, 200, 110, 0.35);
+  animation: magic-ring 0.6s cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+}
+.magic-touch i {
+  position: absolute; left: -2px; top: -2px; width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+  background: #fff6da; box-shadow: 0 0 7px 3px rgba(244, 204, 112, 0.85), 0 0 2px 1px #fff;
+  animation: magic-mote 0.75s cubic-bezier(0.15, 0.7, 0.3, 1) var(--d, 0s) forwards; opacity: 0;
+}
+.magic-touch.grand::before { left: -46px; top: -46px; width: 92px; height: 92px; animation-duration: 0.95s; }
+.magic-touch.grand i { animation-duration: 1.05s; }
+@keyframes magic-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes magic-mote {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .magic-touch::before { animation: fade-out 0.4s ease forwards; transform: none; }
+  .magic-touch i { display: none; }
+}
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }

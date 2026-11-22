@@ -8,6 +8,7 @@ import type { Book, Profile, Reading as ReadingT } from "@/lib/story/types";
 import { getCharacter } from "@/lib/story/load";
 import { lineId } from "@/lib/story/lines";
 import { drawKeepsake, shareKeepsake } from "@/lib/story/keepsake";
+import WaitThread from "@/components/WaitThread";
 
 // One relic per book goes on the library's reading table (series-bible.md §6).
 const RELICS: Record<string, string> = { sand: "A pinch of dream sand", angel_key: "The Angel's key", button_key: "The black button key", stones: "Urim and Thummim" };
@@ -73,7 +74,7 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
       ) : (
         <>
           <h2 className="reading-wait">{failed ? "The End" : "Lucienne is writing your page…"}</h2>
-          {failed && <p className="reading-tagline">Lucienne will write your page when the connection comes back.</p>}
+          {failed ? <p className="reading-tagline">Lucienne will write your page when the connection comes back.</p> : <WaitThread wait={25} />}
         </>
       )}
 

@@ -207,6 +207,7 @@ export interface StoryBeat {
   music: string | null;
   sfx: { id: string; at: number }[]; // at: the paragraph it belongs to
   offers: string[];
+  seen?: boolean; // what she did is an action or a change to be seen: its picture is drawn unasked (unsaid: not judged)
 }
 
 export interface Scene {

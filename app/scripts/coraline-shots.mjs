@@ -19,6 +19,7 @@ const old = (f, k) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8"))[k] ??
 const oldPlaces = old(CAST_FILE, "places"), oldShots = old(SHOTS_FILE, "shots");
 
 // ---------- the cast ----------
+const HAIR = "her long, straight black hair worn loose down her back and over her shoulders, never tied back, never in a bun or a ponytail, never brown, never wavy";
 const QWEN = "qwen-image-2.0-pro"; // the usual image model refuses Miss Forcible's gown; her sheet was drawn by Qwen
 const characters = {
   aurie: {
@@ -27,12 +28,14 @@ const characters = {
     lock: "Aurie is the real woman of the face photographs, exactly as in her approved sheet: a grown woman in her thirties, a full, round, soft face made a little slimmer than in the photographs, almond eyes with subtle single eyelids, straight thick dark brows, a broad soft nose, a small mouth with a fuller lower lip; her own hair, long, straight and black, worn loose well past her shoulders and a little untidy, the same from behind as from the front (never short, never curly, never brown or grey, never tied up unless the shot says so); a curvy figure with slightly long legs. Her own real eyes always: she never has buttons for eyes. When she smiles or laughs, copy her own smile from the smile photographs exactly. Always clothed; never reshaped further.",
     notes: "Owner: a little slimmer face, slightly longer legs, never over-changed. She is an adult in Coraline's story (story map pillar 6). Likeness gate 0.45.",
     height: 1.65,
+    // Her hair is said in every look, in the words tools/audit_look.py holds each still to (owner, 2026-11-22: "Another
+    // aurie face caught inconsistent": a bun at the light switch, hair tied back in the car, brown waves in two more).
     looks: [
-      { from: "1.1", to: "1.1", key: "coat", look: "outdoors: her knee-length blue hooded raincoat worn open, a red wool scarf wound twice round her neck, a cream jumper and dark jeans tucked into bright yellow wellington boots" },
-      { from: "1.2", to: "1.2", key: "jumper", look: "indoors by day: her soft cream jumper and dark jeans, thick socks, her long dark hair loose and a little untidy" },
-      { from: "1.3", to: "1.31", key: "night clothes", look: "at night: a long grey T-shirt and pyjama bottoms under a blue towelling dressing gown with deep pockets, worn slippers" },
-      { from: "1.4", to: "1.5", key: "coat", look: "outdoors: her knee-length blue hooded raincoat worn open, a red wool scarf wound twice round her neck, a cream jumper and dark jeans tucked into bright yellow wellington boots" },
-      { from: "2.1", to: "2.99", key: "jumper", look: "indoors by day, and all through her first visit to the other house: her soft cream jumper and dark jeans, thick socks and plain indoor shoes, her long dark hair loose and a little untidy (the other mother's clothes, the star sweater and orange boots, do not appear until Part Two)" },
+      { from: "1.1", to: "1.1", key: "coat", look: `outdoors: her knee-length blue hooded raincoat worn open, a red wool scarf wound twice round her neck, a cream jumper and dark jeans tucked into bright yellow wellington boots; ${HAIR}` },
+      { from: "1.2", to: "1.2", key: "jumper", look: `indoors by day: her soft cream jumper and dark jeans, thick socks; ${HAIR}` },
+      { from: "1.3", to: "1.31", key: "night clothes", look: `at night: a long grey T-shirt and pyjama bottoms under a blue towelling dressing gown with deep pockets, worn slippers; ${HAIR}` },
+      { from: "1.4", to: "1.5", key: "coat", look: `outdoors: her knee-length blue hooded raincoat worn open, a red wool scarf wound twice round her neck, a cream jumper and dark jeans tucked into bright yellow wellington boots; ${HAIR}` },
+      { from: "2.1", to: "2.99", key: "jumper", look: `indoors by day, and all through her first visit to the other house: her soft cream jumper and dark jeans, thick socks and plain indoor shoes; ${HAIR} (the other mother's clothes, the star sweater and orange boots, do not appear until Part Two)` },
     ],
   },
   "aurie-dream": { ...nw.characters["aurie-dream"], lock: "Aurie as Dream of the Endless, exactly as in the Sandman: her real face, raven-black hair, the long black high-collared gown with a faint starry shimmer, the pinpoints of starlight in her eyes. Only in Lucienne's library (Coraline 0.1 and the first two pictures of L.1).", notes: "Reuses the approved Sandman sheet, as Neverwhere does." },

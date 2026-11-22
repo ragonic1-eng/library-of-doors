@@ -28,7 +28,8 @@ export const models = {
   // 2026-11-15: gpt-5.4 was out of supply at the gateway and gpt-5.4-mini had left it; gpt-4.1 keeps the form (4
   // paragraphs, 127 words, in 7 s) and comes first of the backups.
   imagineFallbacks: (process.env.MODEL_IMAGINE_FALLBACK ?? "gpt-4.1,claude-haiku-5-5").split(",").map((m) => m.trim()).filter(Boolean),
-  tts: process.env.MODEL_TTS ?? "gpt-audio-1.5",
+  // gpt-audio-1.5 left the gateway on 2026-10-25 and was still named first here until 2026-11-22 (scripts/check-models.mjs).
+  tts: process.env.MODEL_TTS ?? "gpt-audio",
   // Same voices (marin, verse, ...), used when the main voice model's channel is down.
   ttsFallbacks: (process.env.MODEL_TTS_FALLBACK ?? "gpt-audio").split(",").map((m) => m.trim()).filter(Boolean),
   // A different provider's text-to-speech model, for when every gpt-audio channel is down or rate-limited
