@@ -2009,6 +2009,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     return a && b && late ? { a, b, late, froze: cr.froze, within: cr.within ?? 10_000 } : undefined;
   }, [scene, options]);
   const frozen = phase === "choose" && !!crisis && !holdChoice;
+  // Hide the words (owner, 2026-11-23: "I dont get to hide all messages and text. I cant see the full scene picture as
+  // its covered with text!"): one tap clears everything that floats over the picture, a tap anywhere brings it back.
+  // It holds only where it was asked for: when the scene or its part moves on, the words come back by themselves; and
+  // never while she must answer in time (the freeze), in the menu, or at an ending.
+  const [clearAt, setClearAt] = useState<string | null>(null);
+  const here = `${scene.id}|${phase}`;
+  const bare = clearAt === here && !menu && !frozen && phase !== "end";
   // A freeze-frame holds its breath: the music sinks under a heartbeat until she answers (or hesitates).
   useEffect(() => {
     if (!frozen) return;
@@ -2284,7 +2291,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const top = layers[layers.length - 1];
   const code = profile.syncCode ? `${profile.syncCode.slice(0, 5)}-${profile.syncCode.slice(5)}` : null;
   return (
-    <main className={`stage ${vp.touch ? "touch" : ""}`} style={{ ["--ts" as string]: textScale }}>
+    <main className={`stage ${vp.touch ? "touch" : ""} ${bare ? "bare" : ""}`} style={{ ["--ts" as string]: textScale }}>
       {vp.phonePortrait && !upright && <RotatePrompt onDismiss={() => { setUpright(true); closeMenu(); }} />}
 
       {/* While she is choosing (buttons, offers, a talk, a hand gesture) the camera holds still, so nothing drifts under
@@ -2391,8 +2398,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </div>
       )}
 
-      {/* Top-right controls: fullscreen and the pause menu */}
+      {/* Top-right controls: hide the words, fullscreen and the pause menu */}
       <div className="hud">
+        {phase !== "end" && !frozen && (
+          <button className={`hud-btn words ${bare ? "on" : ""}`} aria-pressed={bare} aria-label={bare ? "Show the words" : "Hide the words to see the picture"} title={bare ? "Show the words" : "Hide the words"} onClick={() => setClearAt(bare ? null : here)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="12" cy="12" r="3" fill="currentColor" /></svg>
+          </button>
+        )}
         {fs.can && (
           <button className="hud-btn" aria-label={fs.on ? "Exit full screen" : "Full screen"} title={fs.on ? "Exit full screen" : "Full screen"} onClick={() => void (fs.on ? leaveFullscreen() : enterImmersive())}>
             {fs.on ? "⤡" : "⤢"}
@@ -2403,6 +2415,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </button>
         <button className="hud-btn" aria-label="Menu" title="Menu" onClick={() => openMenu()}>☰</button>
       </div>
+      {bare && (
+        <button className="clear-catch" autoFocus aria-label="Show the words again" onClick={() => setClearAt(null)}>
+          <span>Tap anywhere to bring the words back</span>
+        </button>
+      )}
       {audioPanel && (
         <div className="audio-panel" role="dialog" aria-label="Sound levels">
           {([["voice", "Narration & voices"], ["music", "Background music"], ["sfx", "Sound effects"]] as const).map(([k, label]) => (
