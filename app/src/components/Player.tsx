@@ -1572,6 +1572,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   /** Her line (typed, or a tapped idea; a tapped exit carries its id as intent) goes to the character. */
   function send(line: string, intent?: string) {
     if (!line || busy || !scene.conversation) return;
+    // Her own words that are one of the scene's ways out, word for word, are that way out, as if tapped (owner,
+    // 2026-11-23: she typed "No. I'm going home." and was then asked to tap "No. I'm going home.").
+    const plain = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+    intent ??= scene.choices?.find((c) => Object.hasOwn(scene.conversation?.exits ?? {}, c.id) && plain(c.text) === plain(line))?.id;
     setInput("");
     setShowOptions(false);
     setOffers([]);

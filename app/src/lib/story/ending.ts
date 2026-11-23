@@ -89,5 +89,8 @@ export function settle(theirs: string | null, read: string | null, last: boolean
   if (read === null) return { decision: theirs, ask: last && !theirs }; // no second reading: the writer's word stands
   if (read === NONE) return { decision: null, ask: last }; // her line ends nothing; at the last exchange she is asked
   if (theirs === read) return { decision: read, ask: false }; // both readings heard the same ending
-  return { decision: null, ask: true }; // they differ, or only the narrow reading heard an ending: she says which
+  // Only the narrow reading heard an ending: her words decided it, whatever the character wanted (owner, 2026-11-23:
+  // "Sure mummy", "No. I'm going home." and "Please thank the mice for me" each made her tap the same words again).
+  if (theirs === null) return { decision: read, ask: false };
+  return { decision: null, ask: true }; // two different endings heard: she says which
 }
