@@ -52,7 +52,16 @@ test('in a talk, what she asks for is done first, and the deed has its place in 
 // full13, both judges: the other father's "a room tells on itself", the rats' "Not theirs" and their eyes going to the house.
 test('nobody who may never show her the way hints at it, in words or with a look', () => {
   const cards = JSON.parse(read('src/content/characters/coraline.json'));
-  assert.match(cards['other-father'].redLines.join(' '), /nor hints where to look for them or anything else \(no "look closely", no "a room tells on itself"\)/);
+  assert.match(cards['other-father'].redLines.join(' '), /nor hints where to look for them or anything else \(no "look closely", no "a room tells on itself", no offer to show her some other place or thing such as "what the toybox keeps", no clue about where a thing came from\)/);
+  // full14, owner 2026-11-23: "A real emergency gets him up" (her fire caught the tea towel; he came to the doorway).
+  assert.match(cards.father.redLines.join(' '), /unless something truly alarming happens in the house \(a fire, a scream\): then he comes at once/);
   assert.match(cards.rats.redLines.join(' '), /They never hint where anything is or is not either \(no "not theirs", no "not in the quilt"\)/);
   assert.match(read('src/app/api/imagine/route.ts'), /before anyone speaks, moves or looks, read their "Never" again \(it holds for where they look and what they do, in the narration too\)/);
+});
+
+// full14: in 2.5 seven beats of sixteen named nothing to smell, touch or hear; it was the one place told only by sight.
+test('every place she plays in can be smelt, touched or heard', () => {
+  const book = JSON.parse(read('src/content/books/coraline/book.json'));
+  const sense = /smell|scent|sound|hum|buzz|tick|creak|drip|rain|wind|cold|warm|damp|soft|rough|whisper|hiss|rustl|odou?r|musty|sweet/i;
+  for (const [id, s] of Object.entries(book.scenes)) if (s.imagine) assert.match(s.imagine.place, sense, `${id}: the place names something to smell, touch or hear`);
 });
