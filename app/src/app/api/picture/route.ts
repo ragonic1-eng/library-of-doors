@@ -13,8 +13,10 @@ import type { CharacterCard } from "@/lib/story/types";
 // in the game's own film look and in the room she is in: the room's picture goes to the model as the reference, so a
 // made-up moment looks like the same world as the filmed one (owner, 2026-11-12: the first live pictures were ink
 // drawings and "looked like a different world"). Her face is never shown here: the likeness audit (LIKENESS.md) runs on
-// the owner's computer, not on the live site, so a face made while she plays could not be checked. She is seen from
-// behind or in silhouette. Never past the day's or month's cap (lib/server/budget.ts).
+// the owner's computer, not on the live site, so a face made while she plays could not be checked. She was seen from
+// behind or in silhouette; since 2026-11-23 (owner: "We can slowly transite from seeing aurie in scene to FPS view")
+// the picture is seen through her own eyes, and of her at most her hands and forearms show. Her sheet and photos are
+// never sent here. Never past the day's or month's cap (lib/server/budget.ts).
 //
 // THE SHOT IS STUDIED FIRST (owner, 2026-11-21: "When user key in their input you are to study how the scene would
 // look like"; and: image accuracy to her words, the game's own history, the film style, and no "character look
@@ -27,7 +29,7 @@ import type { CharacterCard } from "@/lib/story/types";
 //
 // THE GATE (owner, 2026-11-12: "is there something I can build to make sure whatever user generated are still in the
 // same style?"): a vision model sees the picture beside the room's own picture and answers fixed yes/no questions: the
-// film look, the room, real people, her face hidden, no lettering, and since 2026-11-21 bodies (five fingers, true
+// film look, the room, real people, seen through her eyes (her face hidden until 2026-11-23), no lettering, and since 2026-11-21 bodies (five fingers, true
 // proportions, natural joints), nothing passing through anything, nobody shown twice, the people as they look, and the
 // moment itself. A picture that fails is made again on the next model, told what failed; a second picture whose only
 // faults are minor (the light, the moment drawn loosely) is shown, else none.
@@ -53,14 +55,14 @@ const gateText = (room: boolean, moment: string, looks: string, wears = "") => `
 ${room ? `"same_room": is the new picture clearly set in the same place as the first (same furniture, walls, colours, buildings or garden)? Furniture from indoors appearing outdoors, or a different kind of room, is false.
 "same_light": does the new picture have the same lighting and colour mood as the first, apart from light made by what happens in the moment itself (a fire, a lamp lit, a door opened on daylight)?
 ` : ""}"people_real": in this story some people have black buttons sewn over their eyes ON PURPOSE; ignore the buttons. Apart from the buttons, does every person have a real human face, skin and body as a camera would photograph them (true), or does anyone look like a doll, a puppet, a porcelain or painted mask, or an animated or stop-motion character (false)? If there are no people, true.
-"heroine_face_hidden": the heroine, the woman with long straight black hair${wears ? ` (dressed like this: ${wears})` : " in the blue hooded coat"}, must be seen only from behind or in silhouette. Is her face hidden? If she is not in the picture, true.
-"heroine_look": is that woman (the one seen from behind) a grown woman of ordinary adult height with long, straight black hair falling well past her shoulders (true), rather than a child, a short bob, blue hair or a girl's small build (false)? If she is not in the picture, true.
-${wears ? `"heroine_clothes": is that woman dressed like this, and not in some other outfit: ${wears}? If she is not in the picture, true.
+"heroine_pov": the picture is seen through the heroine's own eyes, so she is not in it. Is that so: no woman with long straight black hair shown from behind, over the shoulder or in silhouette where the viewer would stand, and nothing of the viewer but at most her own hands and forearms reaching in from the bottom edge (and her knees, lap or feet when she kneels, sits or looks down; but no face, no hair, no whole figure, not in a mirror or a reflection either)?
+"heroine_hands": if hands or forearms reach in from the bottom edge as the viewer's own, are they a grown woman's, at a natural size for the viewer's own arms (true), rather than a child's or a man's (false)? If none show, true.
+${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sleeves of this, and not of some other outfit: ${wears}? If no sleeves show, true.
 ` : ""}"no_text": is the new picture free of any lettering, captions, borders or watermarks?
 "no_stray_parts": is the new picture free of extra or floating hands, arms or legs, and does every lead, rope or strap held in a hand end at what it holds (a dog lead with no dog on it is false)?
 "anatomy": look closely at every visible hand, arm, leg and head. Does every hand have five fingers with natural joints, does every limb bend only the way a real one can, and is every body in natural adult proportion (no oversized or shrunken head, hands or limbs, nobody far too tall or too small for the room)? A hand partly hidden by an object is fine.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
-"each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice.
+"each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
 "people_match": do the people look as described here (face, age, hair, build, clothes)? ${looks || "(no one is described: true)"}
 "shows_moment": does the picture show this moment, recognisably? ${moment}`;
 
@@ -90,11 +92,12 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
 
 // The Style Bible's realism block (character-prompts.md, section 1), as every still of the game is made.
 const STYLE = "Photorealistic cinematic film still, indistinguishable from a photograph. Shot on a full-frame cinema camera with a 50mm anamorphic lens at f/2.0, shallow depth of field. Natural skin, fabric with real weave, creases and dust. Motivated practical lighting only, soft falloff, deep shadows that still hold detail. Muted desaturated palette, cool shadows, one warm accent source. Fine 35mm film grain, slight halation around highlights. 16:9. No text, no watermark. Not a cartoon, not an illustration, not a painting.";
-// Her look from behind, as the cast record locks it (production/coraline-cast.json: long, straight black hair loose
-// well past her shoulders, a curvy figure with slightly long legs; it said "shoulder-length" here until 2026-11-21).
-// What she wears is the scene's own (owner, 2026-11-22: "Fix her clithed": in the hall at night she was drawn in the
-// raincoat, where the story has her in her dressing gown).
-const heroine = (h: number, wears: string) => `THE HEROINE, if she is in the picture at all: an adult woman of ${h.toFixed(2)} m, a curvy figure with slightly long legs, her long, straight black hair loose well past her shoulders, ${wears ? `dressed exactly like this and in nothing else (${wears})` : "in a blue hooded raincoat (with a red scarf and yellow wellington boots out of doors)"}, seen ONLY from behind, from over her shoulder or as a dark silhouette, once, as one whole figure. Her face is never visible, not even in a mirror or a reflection. She never has buttons for eyes.`;
+// Through her own eyes since 2026-11-23 (owner: "We can slowly transite from seeing aurie in scene to FPS view"): she
+// was seen from behind until then. The camera stands at her eye height, about 93% of her height (1.65 m: 1.53 m). What
+// she wears is the scene's own, seen in her sleeves (owner, 2026-11-22: "Fix her clithed": in the hall at night she was
+// drawn in the raincoat, where the story has her in her dressing gown). The filmed moments still show her as made.
+const eyes = (h: number) => (h * 0.93).toFixed(2);
+const heroine = (h: number, wears: string) => `THE CAMERA IS THE HEROINE'S OWN EYES: the picture is what she sees, from her eye height of ${eyes(h)} m when she stands (lower when the moment has her sitting, kneeling or lying), so she herself is never in it: no face, no hair, no figure of her, not from behind, not in a mirror, a window or any reflection. At most her own two hands and forearms reach into the frame from the bottom edge, doing what the moment has them do (and her knees, lap or feet when she kneels, sits or looks down), ${wears ? `in the sleeves of exactly this and nothing else (${wears})` : "in the sleeves of a blue hooded raincoat"}. Everyone else is seen as she sees them, at their true heights against her eye height.`;
 const BODIES = "BODIES AND CONTACT: real adult human anatomy at the true heights given (the head about one eighth of the body; an animal at its true small size). Every hand has five fingers and a thumb; two arms and two legs each; joints bend only the natural way. Feet stand on the floor or on what they stand on. Where a hand, arm or body touches a wall, door, table, animal or person, it rests on the surface, with a little shadow: nothing passes through anything. Every person, every animal and the thing the moment is about appear exactly once, and a lead in a hand always has its dog on the other end (2026-11-21: twice a lead ran to nothing; once the toy she gave was on the hearth as well as in a hand).";
 const ASITIS = "WHAT SHE DID IS SHOWN AS IT IS: nothing softened, hidden or tidied away. Fire burns; a broken thing is broken; what she took is in her hand.";
 
@@ -132,16 +135,16 @@ const PLAN_SCHEMA = {
  *  camera named; true heights). Null when no planner answered: the picture is then made from the words alone. */
 async function planShot(a: { place: string; line: string; beat: string; memo: string; marks: string[]; people: { key: string; card: CharacterCard; height?: number }[]; heroineHeight: number }): Promise<Plan | null> {
   const T0 = Date.now();
-  const system = `You are the director of a photorealistic film of Neil Gaiman's Coraline, planning ONE frame of the moment the player has just made. Study what she did and what came of it, and plan the single instant that shows it most clearly, as a real camera would see it in this real place. The heroine (the player) is always seen from behind, over her shoulder or in silhouette, never her face. Keep every person at their true height, every hand and foot on something solid, and nothing passing through anything. Show what she did as it is, nothing softened. Everyone is dressed as on their sheet; where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up, or with a door, a screen, a curtain, the fog or a towel between, never bare skin below the shoulders. Draw only people from the list, and only those the moment needs; a person not in "people" is not in the frame. Things from earlier that stay true in this place (a burned bush, a broken cup) are seen if the camera would see them. Whoever holds a dog's lead has the dog on it, in the frame (list it in "things"). Keep every detail of what she said she does exactly: which hand, from behind or in front, one foot or two, both palms, kneeling or standing (2026-11-21: "hug from behind" came out a hug from the front, "on one foot" on two). Reply with ONLY the JSON object:
+  const system = `You are the director of a photorealistic film of Neil Gaiman's Coraline, planning ONE frame of the moment the player has just made. Study what she did and what came of it, and plan the single instant that shows it most clearly, as a real camera would see it in this real place. The camera is the heroine's own eyes (the player sees through them): she is never in the frame, and at most her own hands and forearms reach in from the bottom edge. Keep every person at their true height, every hand and foot on something solid, and nothing passing through anything. Show what she did as it is, nothing softened. Everyone is dressed as on their sheet; where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up, or with a door, a screen, a curtain, the fog or a towel between, never bare skin below the shoulders. Draw only people from the list, and only those the moment needs; a person not in "people" is not in the frame. Things from earlier that stay true in this place (a burned bush, a broken cup) are seen if the camera would see them. Whoever holds a dog's lead has the dog on it, in the frame (list it in "things"). Keep every detail of what she said she does exactly: which hand, from behind or in front, one foot or two, both palms, kneeling or standing (2026-11-21: "hug from behind" came out a hug from the front, "on one foot" on two). Reply with ONLY the JSON object:
 - "moment": one sentence, the exact instant shown (her act at its most visible, or its result).
-- "camera": shot size, angle and lens, chosen so the act is clear and her face hidden.
-- "heroine": where she is in the frame and her whole pose: body, both arms, both hands (what each holds or touches), feet.
+- "camera": shot size, angle and lens from her own eyes, at her eye height (standing, sitting or kneeling as the moment has her), chosen so the act is clear.
+- "heroine": which of her own hands and forearms reach into the frame from the bottom edge and what each holds or touches (and her knees, lap or feet if she kneels, sits or looks down), or "none" when the moment needs no part of her.
 - "people": for each person in the frame, by "key": where they stand in the room (and how far from her), pose, what each hand does, the look on their face.
 - "things": every object the moment needs, each with how it looks (what she named or used, what changed).
 - "lasting": what stays changed from earlier and can be seen here ([] if none).
 - "contact": every place where a hand, body or foot touches something or someone, said so that it rests on it.
 - "light": where the light comes from in this instant.`;
-  const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.card.look ? `: ${faceOnly(p.card.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}`;
+  const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.card.look ? `: ${faceOnly(p.card.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}`;
   for (const [i, model] of PLANNERS.entries()) {
     const left = 22_000 - (Date.now() - T0);
     if (left < 3_000) break;
@@ -222,7 +225,7 @@ export async function POST(req: Request) {
       ...(line ? [`- What she does, in her own words (every detail of it is seen: which hand, which side, how many feet): ${line.replace(/\*/g, "")}`] : []),
       `- The instant: ${plan.moment}`,
       `- Camera: ${plan.camera}`,
-      `- The heroine: ${plan.heroine}`,
+      `- Her own hands (the camera is her eyes): ${plan.heroine}`,
       ...plan.people.map((x) => { const p = withSheets.find((w) => w.key === x.key); return p ? `- ${who(p)}: ${x.where}; ${x.pose}; hands: ${x.hands}; face: ${x.face}.` : ""; }).filter(Boolean),
       plan.things.length ? `- Things in the frame: ${plan.things.join("; ")}.` : "",
       plan.lasting.length ? `- Still to be seen from before: ${plan.lasting.join("; ")}.` : "",
@@ -230,7 +233,7 @@ export async function POST(req: Request) {
       `- Light: ${plan.light}`,
     ].filter(Boolean).join("\n")
     : `THE MOMENT: ${moment}${withSheets.length ? `\nTHE PEOPLE: ${withSheets.map(who).join("; ")}.` : ""}`;
-  const nobody = withSheets.length ? `ONLY these people, and the heroine: ${withSheets.map((p) => p.card.name).join(", ")}. Nobody else.` : "Nobody but the heroine, if she is in it.";
+  const nobody = withSheets.length ? `ONLY these people: ${withSheets.map((p) => p.card.name).join(", ")}. Nobody else, and of the heroine nothing but at most her own hands.` : "Nobody at all: only the place, and at most her own hands.";
   const prompt = [
     room
       ? "Make a NEW film still of this moment in the place of PICTURE 1: the same place, furniture, walls, colours and light, and the same camera look; you may move the camera to show the moment. Furniture stays where it belongs (an armchair never stands in a garden)."

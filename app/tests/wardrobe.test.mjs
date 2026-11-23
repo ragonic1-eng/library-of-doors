@@ -29,8 +29,8 @@ test('her clothes in live pictures are the cast record\'s, scene by scene', () =
 test('the picture route dresses her by the scene and asks the gate about it', () => {
   assert.match(picture, /import WARDROBE from "@\/content\/wardrobe\.json";/);
   assert.match(picture, /const heroine = \(h: number, wears: string\) =>/);
-  assert.match(picture, /dressed exactly like this and in nothing else \(\$\{wears\}\)/);
-  assert.match(picture, /"heroine_clothes": is that woman dressed like this/);
+  assert.match(picture, /in the sleeves of exactly this and nothing else \(\$\{wears\}\)/);
+  assert.match(picture, /"heroine_clothes": if the viewer's own sleeves show, are they the sleeves of this/);
   assert.match(picture, /const MINOR = new Set\(\["same_light", "shows_moment", "heroine_clothes"\]\);/, 'a second try may stand with it');
 });
 

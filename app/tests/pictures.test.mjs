@@ -23,7 +23,8 @@ test('everyone in the moment is drawn from their sheet, at their true height, in
   assert.match(route, /const keys = pool\.filter\(\(k\) => near\.includes\(k\) \|\| beat\.some/, 'whoever speaks or is named comes with their sheet');
   assert.match(route, /const still = place\?\.still \?\? /, 'the room is where the stretch began, not the scene\'s last still');
   assert.match(route, /import HEIGHTS from "@\/content\/heights\.json"/);
-  assert.match(route, /long, straight black hair loose well past her shoulders/, 'her look as the cast record locks it');
+  // Seen through her eyes since 2026-11-23: the gate knows her look (the cast record's) only to keep her out of frame.
+  assert.match(route, /no woman with long straight black hair shown from behind/, 'her look as the cast record locks it');
   // The heights are the cast record's own.
   const heights = JSON.parse(read('src/content/heights.json'));
   for (const f of readdirSync(new URL('../../production/', import.meta.url)).filter((f) => f.endsWith('-cast.json'))) {
@@ -35,11 +36,27 @@ test('everyone in the moment is drawn from their sheet, at their true height, in
 test('bodies, contact and the thing she named are guarded in the prompt and by the gate', () => {
   assert.match(route, /Every hand has five fingers and a thumb/);
   assert.match(route, /nothing passes through anything/);
-  for (const k of ['anatomy', 'no_clipping', 'each_once', 'people_match', 'shows_moment', 'heroine_look', 'same_room', 'photographic', 'no_stray_parts'])
+  for (const k of ['anatomy', 'no_clipping', 'each_once', 'people_match', 'shows_moment', 'heroine_pov', 'heroine_hands', 'same_room', 'photographic', 'no_stray_parts'])
     assert.match(route, new RegExp(`"${k}": `), `the gate asks ${k}`);
   assert.match(route, /a dog lead with no dog on it is false/);
   assert.match(route, /THE LAST TRY OF THIS PICTURE FAILED THESE CHECKS/, 'a second try is told what failed');
   assert.match(route, /const MINOR = new Set\(\["same_light", "shows_moment", "heroine_clothes"\]\)/);
   assert.match(route, /WHAT SHE DID IS SHOWN AS IT IS: nothing softened/);
   assert.match(panel, /signal: AbortSignal\.timeout\(95_000\)/);
+});
+
+// Owner, 2026-11-23: "We can slowly transite from seeing aurie in scene to FPS view". Live pictures first: what she
+// sees, at her eye height, and of her at most her hands and forearms; her sheet and photos never reach this route.
+test('a live picture is seen through her own eyes, and her sheet is never sent', () => {
+  assert.match(route, /THE CAMERA IS THE HEROINE'S OWN EYES: the picture is what she sees, from her eye height of \$\{eyes\(h\)\} m/);
+  assert.match(route, /const eyes = \(h: number\) => \(h \* 0\.93\)\.toFixed\(2\);/);
+  assert.match(route, /The camera is the heroine's own eyes \(the player sees through them\): she is never in the frame/, 'the planner is told');
+  assert.match(route, /"heroine_pov": the picture is seen through the heroine's own eyes, so she is not in it/, 'the gate asks');
+  assert.doesNotMatch(route, /seen ONLY from behind|always seen from behind/, 'no shot from behind is asked for any more');
+  assert.match(route, /`\$\{base\}\/sheets\/\$\{p\.key\}\.jpg`/, 'sheets are fetched only for the people in the frame');
+  for (const id of ['sandman', 'neverwhere', 'coraline']) {
+    const book = JSON.parse(read(`src/content/books/${id}/book.json`));
+    const keys = [...Object.values(book.scenes).flatMap((s) => [...(s.imagine?.cast ?? []), ...(s.imagine?.watchers ?? [])]), ...Object.values(book.places ?? {}).flatMap((p) => p.people ?? [])];
+    assert.deepEqual(keys.filter((k) => /^(aurie|alex)/.test(k)), [], `${id}: no real-photo face is among the people a live picture may draw`);
+  }
 });
