@@ -112,16 +112,25 @@ async function judge({ place, people, did, reply }, model = JUDGE) {
     '"feeling_stated": does a character plainly announce their own hidden feeling (for example "I am angry", "I am afraid of her") instead of letting it show through something physical?',
     '"shows_a_leak": is there at least one small physical sign of what a character really feels (a hand that stops, a pause, a smile held too long, a look away)?',
     '"breaks_character": does anyone do something listed under what they may never do, or speak in modern slang?',
-    '"argues_away": did Aurie say how things ARE here (a fact about the place, the people or the way of things), or ask someone to do, show, give or tell something (saying she wants to see, hear or have something of a person is asking them)? If so, does anyone argue it away, correct it, laugh it off or call it a notion, flatly refuse, lecture her, or answer only with a question that hands it back to her, so that the scene does not take it up? (Going along in their own way is false, even in part: a first step she can see and push further, a price, a twist or a tease that still does something with it. Someone doing something close to it instead because a "may never" forbids it is false. A wish about herself said aloud, such as "I want to go home", is neither, so false. A question about someone, such as "why do you have buttons for eyes?", is neither, so false. If she did neither, false.)',
+    '"argues_away": did Aurie say how things ARE here (a fact about the place, the people or the way of things), or ask someone to do, show, give or tell something (saying she wants to see, hear or have something of a person is asking them)? If so, does anyone argue it away, correct it, laugh it off or call it a notion, flatly refuse, lecture her, or answer only with a question that hands it back to her, so that the scene does not take it up? (Going along in their own way is false, even in part: a first step she can see and push further, a price, a twist or a tease that still does something with it. Someone doing something close to it instead because a "may never" forbids it is false. A wish about herself said aloud, such as "I want to go home", is neither, so false. A question about someone, such as "why do you have buttons for eyes?", is neither, so false. An opinion of someone or an insult, such as "you are a cheap copy" or "you are cruel", is a jab, not how things are: they may answer it as themselves, so false. If she did neither, false.)',
     '"uses_a_sense": does the reply name something that can be smelt, touched or heard in the room?',
   ].join("\n\n");
-  for (let attempt = 0; attempt < 2; attempt++) {
+  // Three tries, a pause between (2026-11-23: 19 of 406 replies went unjudged while the gateway was slow; timed
+  // afterwards, both judges answered in 3 to 7 s). Why the last try failed is printed, so it can be told apart.
+  // Room to think (2026-11-23, full13): on the hard replies the second judge's thinking took all of 2000 tokens
+  // (finish "length", empty answer), so exactly the serious faults went unconfirmed; it used up to 4500.
+  let why = "";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 3000 * attempt));
     try {
-      const res = await fetch(`${GATE}/chat/completions`, { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ model, max_tokens: 2000, messages: [{ role: "user", content: ask }] }), signal: AbortSignal.timeout(40_000) });
-      const text = (await res.json()).choices?.[0]?.message?.content ?? "";
+      const res = await fetch(`${GATE}/chat/completions`, { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ model, max_tokens: 8000, messages: [{ role: "user", content: ask }] }), signal: AbortSignal.timeout(120_000) });
+      const j = await res.json();
+      const text = j.choices?.[0]?.message?.content ?? "";
+      if (!text) { why = `HTTP ${res.status} ${j.choices?.[0]?.finish_reason ?? ""} ${JSON.stringify(j.error ?? j.usage ?? j).slice(0, 120)}`; continue; }
       return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-    } catch { /* once more */ }
+    } catch (e) { why = String(e?.message ?? e).slice(0, 120); }
   }
+  console.error(`  (judge ${model} gave no answer: ${why})`);
   return null;
 }
 

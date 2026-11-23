@@ -82,4 +82,5 @@ test('the reply check walks every free stretch to its end, and a ship needs that
   assert.match(replies, /the story did not follow her/);
   assert.match(replies, /walk: walked/);
   assert.match(story, /did not walk the free stretches to their ends/);
+  assert.ok(story.includes('rec.walk + rec.fails.filter((f) => / walk, beat \\d+[^:]*: no beat/.test(f)).length >= '), 'a beat that came back empty was walked, and is a fault on record');
 });

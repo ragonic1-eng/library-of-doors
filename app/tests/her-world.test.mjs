@@ -26,8 +26,23 @@ test('the reply check asks it of every reply, on two judges, with two moves of i
   assert.match(check, /'"argues_away": did Aurie say how things ARE here/);
   assert.match(check, /const SERIOUS = \[[^\]]*"argues_away"\]/);
   assert.match(check, /if \(v\.argues_away\) fail\(where, /);
+  // full13, 2026-11-23: the second judge thought through all 2000 tokens on exactly the hard replies and never answered.
+  const room = Number(check.match(/model, max_tokens: (\d+), messages/)?.[1]);
+  assert.ok(room >= 8000, `the judge has room to think and still answer (max_tokens ${room})`);
 });
 
 test('a picture of someone undressed is framed as a period drama would', () => {
   assert.match(read('src/app/api/picture/route.ts'), /where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up/);
+});
+
+// Reply check, 2026-11-23: asked "tell me more about yourself" or "show me your pockets", Lucienne, Mr Bobo and the
+// other mother answered only with a question back; the talk reply had no place for a deed but words.
+test('in a talk, what she asks for is done first, and the deed has its place in the stage line', () => {
+  const dialogue = read('src/app/api/dialogue/route.ts'), check = read('scripts/check-replies.mjs');
+  assert.match(dialogue, /answer her\$\{two \? " \(first do or tell what she asked, plainly enough for her to see or hear it\)" : ""\}, then end on something/);
+  assert.match(dialogue, /\$\{two \? `you answer it, truly or with a lie as \$\{card\.name\} would, never only with a question back`/);
+  assert.match(dialogue, /write the deed itself in "leak", so the stage line shows it: asked what is in your pockets, you take something out and she sees what it is/);
+  assert.match(dialogue, /When she has asked you to do, show or give something, \\"leak\\" is the deed itself, done the way you feel/);
+  assert.match(dialogue, /if she climbs onto the table, she is up there, and you speak to her up there/);
+  assert.match(check, /An opinion of someone or an insult, such as "you are a cheap copy" or "you are cruel", is a jab, not how things are/);
 });

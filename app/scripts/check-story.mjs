@@ -326,7 +326,9 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     const roams = Object.values(S).filter((s) => (s.imagine?.roam ?? []).length > 1);
     if (!rec) say(`${book.id}: no reply check on record (run: node --env-file=.env.local scripts/check-replies.mjs ${book.id})`);
     else if (rec.fingerprint !== now) say(`${book.id}: the prompts, cards or scenes changed since the reply check of ${rec.at.slice(0, 10)}: run it again`);
-    else if (roams.length && !(rec.walk >= roams.reduce((n, s) => n + s.imagine.maxBeats, 0))) say(`${book.id}: the reply check of ${rec.at.slice(0, 10)} did not walk the free stretches to their ends (the long walk): run it again`);
+    // A beat the writer failed to give was still walked past, and it stands in the record as a fault (2026-11-23, full13:
+    // two of 58 came back as broken JSON), so it counts here and is weighed with the other faults.
+    else if (roams.length && !(rec.walk + rec.fails.filter((f) => / walk, beat \d+[^:]*: no beat/.test(f)).length >= roams.reduce((n, s) => n + s.imagine.maxBeats, 0))) say(`${book.id}: the reply check of ${rec.at.slice(0, 10)} did not walk the free stretches to their ends (the long walk): run it again`);
     // The owner may open a book on a check that failed only on one-off slips (2026-11-18, "Open the door": 1 in 213):
     // book.replyWaiver names that record, and any later change to the prompts, cards or scenes needs a new check.
     else if (!rec.passed && book.replyWaiver === rec.at) warn(`${book.id}: the reply check of ${rec.at.slice(0, 10)} failed (${rec.fails.length} problem(s)), opened by the owner's waiver`);
