@@ -1792,3 +1792,40 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
   .magic-touch i { display: none; }
 }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ===================== Hide the words ===================== */
+/* Owner, 2026-11-23: "I cant see the full scene picture as its covered with text!". Everything that floats over the
+   picture goes; the picture, its light and the eye button stay, and a tap anywhere brings it all back. */
+.stage.bare > :not(.sway):not(.curtain):not(.hud):not(.clear-catch),
+.stage.bare .hud > :not(.words) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+.clear-catch,
+.clear-catch:not(:disabled):hover,
+.clear-catch:not(:disabled):active {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  margin: 0;
+  padding: 0 0 calc(5% + env(safe-area-inset-bottom));
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  display: grid;
+  place-items: end center;
+  cursor: zoom-out;
+}
+.clear-catch:focus-visible { outline: none; }
+.clear-catch span {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  animation: clear-hint 3.2s ease forwards;
+}
+.clear-catch:focus-visible span { outline: 2px solid var(--accent); animation: none; opacity: 0.9; }
+@keyframes clear-hint { 0%, 55% { opacity: 0.9; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .clear-catch span { animation: none; opacity: 0.75; } }

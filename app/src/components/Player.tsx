@@ -17,7 +17,7 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
-import Imagine from "@/components/Imagine";
+import Imagine, { PICTURES } from "@/components/Imagine";
 import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { keepLine } from "@/lib/state/playlog";
@@ -419,8 +419,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // Whose words are on screen while their voice is still being made (owner, 2026-11-18: "sometime its so lag that i dont
   // even know what happen until the scene changes"): a slow bar says the voice is coming.
   const [voiceWait, setVoiceWait] = useState<string | null>(null);
-  const [updateReady, setUpdateReady] = useState(false);
-  const [updateLater, setUpdateLater] = useState(false); // "Later": the bar goes until the next check finds it again
+  // The newer version a check found, and the one she said "Later" to: the bar comes back for any version newer than
+  // that (2026-11-23: "Later" used to hide it for good, so a tab open all evening never heard of two updates).
+  const [updateReady, setUpdateReady] = useState<string | null>(null);
+  const [updateLater, setUpdateLater] = useState<string | null>(null);
   const [featherFall, setFeatherFall] = useState<{ key: number; left: number; top: number } | null>(null);
   // A moment done with her hand (hold or swipe); the timeline waits for it.
   const [gesture, setGesture] = useState<(Gesture & { key: number }) | null>(null);
@@ -1434,6 +1436,42 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (await runTimeline(choice.aftermath ?? [], token)) goTo(route(profileRef.current, book.id, choice) ?? choice.next);
   }
 
+  // Talks draw too (owner, 2026-11-23, a screenshot of the cat's talk: "there is no button to generate image nether did
+  // you create another image after use input new convo!"): "Draw this" on a line, and after each answer a picture when
+  // a reader finds something new to see (api/picture, auto: words alone keep the picture). The same forty pictures a
+  // book as free play, counted in the same place.
+  const [drawingTalk, setDrawingTalk] = useState<number | null>(null);
+  const drawingRef = useRef(false);
+  async function drawTalk(turns: Turn[], line: string, auto: boolean, at = -1) {
+    const p = profileRef.current, sc = scene;
+    if (!p || !sc.conversation || drawingRef.current) return;
+    if ((p.vars[book.id]?.pictures ?? 0) >= PICTURES) { if (!auto) softNote("That is every picture this book can hold. They are kept for you."); return; }
+    const who = sc.conversation.character, token = runRef.current;
+    const said = turns.slice(Math.max(0, turns.map((t) => t.role).lastIndexOf("player") + 1)).filter((t) => t.role !== "player");
+    const beat = said.slice(-4).map((t) => ({ who: t.role === "narration" ? "narrator" : who, text: t.text }));
+    const seen = [...said].reverse().find((t) => t.role === "narration")?.text ?? said.at(-1)?.text ?? "";
+    if (!seen && !line) return;
+    drawingRef.current = true;
+    if (!auto) setDrawingTalk(at); // a sure picture shows its wait; the reader's quick no would only flash it
+    try {
+      const marks = (p.marks?.[book.id] ?? []).map((m) => m.what);
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: sc.id, auto, line: line || undefined, beat, marks, text: `${line ? `She has just done or said this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
+      if (res.status === 204) return; // nothing new to see: the picture stays
+      if (res.status === 429) { if (token === runRef.current) softNote("No more pictures today. The story carries on."); return; }
+      if (!res.ok) throw new Error(String(res.status));
+      const picture = await res.blob();
+      if (token !== runRef.current) return;
+      showPicture(picture);
+      keepLine(book.id, sc.id, "(game)", `talk picture ${auto ? "drawn after the answer" : "asked for"}: ${(line || seen).slice(0, 160)}`);
+      commit(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }));
+    } catch {
+      if (!auto && token === runRef.current) softNote("The picture would not come. The talk carries on.");
+    } finally {
+      drawingRef.current = false;
+      setDrawingTalk(null);
+    }
+  }
+
   /** Ask the character to answer what she just said (also used by Retry, without repeating her line). */
   async function respond(hist: Turn[], line: string, intent?: string, pre?: Promise<Ask>) {
     const sc = scene;
@@ -1483,11 +1521,14 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const c = reply.decision ? sc.choices?.find((x) => x.id === reply.decision) : undefined;
     setOffers(c ? [] : reply.offers ?? []);
     setAsked(!c && !!reply.ask);
-    if (!c && reply.offers?.length) {
-      // The talk exactly as it now stands on screen (what deliver showed), so a pre-written reply sees what a live one would.
-      const shown: Turn[] = [...hist, ...extra, ...splitSpeakers(reply.dialogue, sc.conversation.speakerNames).map((s) => ({ role: "character" as const, text: s.text, who: s.name }))];
-      prewrite(sc.id, shown, reply.offers, token, v.started);
-    }
+    // The talk exactly as it now stands on screen (what deliver showed), so a pre-written reply sees what a live one would.
+    const shown: Turn[] = [...hist, ...extra, ...splitSpeakers(reply.dialogue, sc.conversation.speakerNames).map((s) => ({ role: "character" as const, text: s.text, who: s.name }))];
+    if (!c && reply.offers?.length) prewrite(sc.id, shown, reply.offers, token, v.started);
+    // A talk that ends on a freeze-frame (scene.crisis) stands still after the answer to her line before the last.
+    const freeze = !c && !!sc.crisis && sc.conversation.maxTurns > 0 && hist.filter((t) => t.role === "player").length >= sc.conversation.maxTurns - 1;
+    // Something new to see in what she did and what came back: a picture follows (the reader on the server decides).
+    // An act she wrote in *asterisks* is always drawn, as in free play; anything else goes to the reader first.
+    if (!c && !freeze && line?.trim()) void drawTalk(shown, line, !line.includes("*"));
     if (c) {
       setBusy(true); // her next line cannot be lost while the scene is about to move on
       // The character finishes speaking before the story moves on (owner, 2026-11-18: "npc haven speak finish it got
@@ -1498,7 +1539,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       await waitUnpaused();
       await sleep(700);
       if (token === runRef.current) void choose(c);
-    } else if (sc.crisis && sc.conversation.maxTurns > 0 && hist.filter((t) => t.role === "player").length >= sc.conversation.maxTurns - 1) {
+    } else if (freeze) {
       // A talk that ends on a freeze-frame (scene.crisis): when the character has answered her line before the one
       // that must decide, the moment stands still, and she answers with her thumbs, or hesitates.
       setBusy(true);
@@ -1531,6 +1572,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   /** Her line (typed, or a tapped idea; a tapped exit carries its id as intent) goes to the character. */
   function send(line: string, intent?: string) {
     if (!line || busy || !scene.conversation) return;
+    // Her own words that are one of the scene's ways out, word for word, are that way out, as if tapped (owner,
+    // 2026-11-23: she typed "No. I'm going home." and was then asked to tap "No. I'm going home.").
+    const plain = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+    intent ??= scene.choices?.find((c) => Object.hasOwn(scene.conversation?.exits ?? {}, c.id) && plain(c.text) === plain(line))?.id;
     setInput("");
     setShowOptions(false);
     setOffers([]);
@@ -1749,7 +1794,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (BUILD_ID === "dev") return;
     const check = () => {
       void fetch("/api/version", { cache: "no-store" }).then((r) => r.json()).then((j: { id?: string }) => {
-        if (j.id && j.id !== "dev" && j.id !== BUILD_ID) setUpdateReady(true);
+        if (j.id && j.id !== "dev" && j.id !== BUILD_ID) setUpdateReady(j.id);
       }).catch(() => undefined);
     };
     check();
@@ -1969,7 +2014,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menu]);
 
-  const talker = phase === "talk" ? scene.conversation?.character : undefined;
+  // A picture drawn in the talk replaces the speaker's loop: the loop would cover it (2026-11-23).
+  const talker = phase === "talk" && !layers[layers.length - 1]?.drawn ? scene.conversation?.character : undefined;
   // A talk can have its own loops (Neverwhere: one per scene, so the set behind the speaker matches the scene).
   const loopKey = scene.conversation?.loop ?? talker;
   const reactFor = (m: string) => (talker ? media(`${book.id}/react/${loopKey}-${m}.mp4`) : undefined);
@@ -1982,6 +2028,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const missReact = (u: string) => setReactMissing((m) => ({ ...m, [u]: true }));
   // With no connection the characters cannot answer: the talk offers the scene's own choices instead (owner, 2026-11-09).
   const noTalk = offline || talkFailed;
+  const pictures = profile?.vars[book.id]?.pictures ?? 0;
+  const lastMine = [...history].reverse().find((t) => t.role === "player")?.text ?? "";
   const bookOnPhone = !!savedBook && savedBook.done >= savedBook.all && !savedBook.missing;
   // Choices closed off by earlier events are hidden (and the AI cannot steer to them either).
   const options = useMemo(() => (scene.choices ?? []).filter((c) => !profile || meets(profile, book.id, c.requires)), [scene, profile, book.id]);
@@ -2009,6 +2057,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     return a && b && late ? { a, b, late, froze: cr.froze, within: cr.within ?? 10_000 } : undefined;
   }, [scene, options]);
   const frozen = phase === "choose" && !!crisis && !holdChoice;
+  // Hide the words (owner, 2026-11-23: "I dont get to hide all messages and text. I cant see the full scene picture as
+  // its covered with text!"): one tap clears everything that floats over the picture, a tap anywhere brings it back.
+  // It holds only where it was asked for: when the scene or its part moves on, the words come back by themselves; and
+  // never while she must answer in time (the freeze), in the menu, or at an ending.
+  const [clearAt, setClearAt] = useState<string | null>(null);
+  const here = `${scene.id}|${phase}`;
+  const bare = clearAt === here && !menu && !frozen && phase !== "end";
   // A freeze-frame holds its breath: the music sinks under a heartbeat until she answers (or hesitates).
   useEffect(() => {
     if (!frozen) return;
@@ -2284,7 +2339,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const top = layers[layers.length - 1];
   const code = profile.syncCode ? `${profile.syncCode.slice(0, 5)}-${profile.syncCode.slice(5)}` : null;
   return (
-    <main className={`stage ${vp.touch ? "touch" : ""}`} style={{ ["--ts" as string]: textScale }}>
+    <main className={`stage ${vp.touch ? "touch" : ""} ${bare ? "bare" : ""}`} style={{ ["--ts" as string]: textScale }}>
       {vp.phonePortrait && !upright && <RotatePrompt onDismiss={() => { setUpright(true); closeMenu(); }} />}
 
       {/* While she is choosing (buttons, offers, a talk, a hand gesture) the camera holds still, so nothing drifts under
@@ -2391,8 +2446,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </div>
       )}
 
-      {/* Top-right controls: fullscreen and the pause menu */}
+      {/* Top-right controls: hide the words, fullscreen and the pause menu */}
       <div className="hud">
+        {phase !== "end" && !frozen && (
+          <button className={`hud-btn words ${bare ? "on" : ""}`} aria-pressed={bare} aria-label={bare ? "Show the words" : "Hide the words to see the picture"} title={bare ? "Show the words" : "Hide the words"} onClick={() => setClearAt(bare ? null : here)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="12" cy="12" r="3" fill="currentColor" /></svg>
+          </button>
+        )}
         {fs.can && (
           <button className="hud-btn" aria-label={fs.on ? "Exit full screen" : "Full screen"} title={fs.on ? "Exit full screen" : "Full screen"} onClick={() => void (fs.on ? leaveFullscreen() : enterImmersive())}>
             {fs.on ? "⤡" : "⤢"}
@@ -2403,6 +2463,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </button>
         <button className="hud-btn" aria-label="Menu" title="Menu" onClick={() => openMenu()}>☰</button>
       </div>
+      {bare && (
+        <button className="clear-catch" autoFocus aria-label="Show the words again" onClick={() => setClearAt(null)}>
+          <span>Tap anywhere to bring the words back</span>
+        </button>
+      )}
       {audioPanel && (
         <div className="audio-panel" role="dialog" aria-label="Sound levels">
           {([["voice", "Narration & voices"], ["music", "Background music"], ["sfx", "Sound effects"]] as const).map(([k, label]) => (
@@ -2460,11 +2525,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </div>
       )}
 
-      {updateReady && !updateLater && (
+      {updateReady && updateLater !== updateReady && (
         <div className="updatebar" role="status">
           <span>A newer version of the book is ready. Your place is saved; updating takes a moment.</span>
           <button onClick={() => location.reload()}>Update now</button>
-          <button className="ghost" onClick={() => setUpdateLater(true)}>Later</button>
+          <button className="ghost" onClick={() => setUpdateLater(updateReady)}>Later</button>
         </div>
       )}
 
@@ -2509,8 +2574,17 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               <p key={i} className={t.role === "narration" ? "aside" : t.role}>
                 {t.role === "character" ? <span className="who">{t.who ?? speakerName}</span> : t.role === "player" ? <span className="who">You</span> : null}
                 {acted(t.text)}
+                {t.role !== "player" && !noTalk && (
+                  <span className="beat-tools">
+                    <button title={pictures >= PICTURES ? "Every picture is drawn" : "Draw a picture of this moment"} disabled={drawingTalk !== null || pictures >= PICTURES} className={drawingTalk === i ? "on" : ""} onClick={() => void drawTalk(history, lastMine, false, i)}>
+                      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M6 16l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+                      <span>{drawingTalk === i ? "Drawing…" : "Draw this"}</span>
+                    </button>
+                  </span>
+                )}
               </p>
             ))}
+            {drawingTalk !== null && <p className="typing drawing" aria-live="polite">Ink is finding the paper<span className="dots" aria-hidden="true"><i /><i /><i /></span><WaitThread wait={50} /></p>}
             {inner && !busy && (
               <p className="thought" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>{inner}</p>
             )}

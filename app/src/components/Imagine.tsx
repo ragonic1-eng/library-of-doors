@@ -19,7 +19,7 @@ interface Para { who: string; text: string; sfx?: string | null }
 type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; mind?: { memo?: string | null; portrait?: PlayerModel | null }; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
-const PICTURES = 40; // pictures drawn for her in a book: twelve until 2026-11-22, when a picture began to follow each act of hers (about 0.02 yuan each; the day's cap in lib/server/budget.ts still holds)
+export const PICTURES = 40; // pictures drawn for her in a book: twelve until 2026-11-22, when a picture began to follow each act of hers (about 0.02 yuan each; the day's cap in lib/server/budget.ts still holds)
 const REDO_MS = 9000; // how long "Not like that" stays after a beat
 const REDOS = 2; // rewrites in one stretch (each costs a beat)
 // Every paragraph is read aloud unasked, the narrator's too (owner, 2026-11-22: "There is some part that the game

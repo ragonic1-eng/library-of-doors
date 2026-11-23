@@ -26,7 +26,7 @@ test('the cast, the house and the look stay as the book has them', () => {
   assert.match(picture, /Photorealistic cinematic film still, indistinguishable from a photograph/);
   assert.match(picture, /"photographic": is the new picture a photorealistic film still/);
   assert.match(picture, /const place = roam\.length \? book\.places!\[here \?\? roam\[0\]\] : null;/);
-  assert.match(picture, /const near = roam\.length \? presentAt\(book, im, here\) : im\.cast;/);
+  assert.match(picture, /const near = roam\.length && im \? presentAt\(book, im, here\) : cast;/);
   assert.match(picture, /apart from light made by what happens in the moment itself/, 'her fire may light the room without failing the gate');
   assert.match(panel, /at: at\.current \?\? undefined, line:/, 'the phone says where she is when it asks for a picture');
   assert.ok(panel.includes('const calls = !!b.mark || (b.seen ?? said.includes("*"));') && panel.includes('if (calls && !arrived && !last && !pictured && shows >= 0) { pictured = true; void draw(shows, got, said); }'), 'a deed that changes the place is drawn unasked');

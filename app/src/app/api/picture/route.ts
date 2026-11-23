@@ -162,6 +162,30 @@ async function planShot(a: { place: string; line: string; beat: string; memo: st
   return null;
 }
 
+// In a talk the writer gives no word on whether there is something new to see, so a reader decides before anything is
+// drawn (owner, 2026-11-23, a screenshot of the cat's talk: "there is no button to generate image nether did you create
+// another image after use input new convo!"): a change of shape, clothes or place, someone arriving or leaving,
+// something shown, given, broken or done is drawn; words, looks and small gestures alone keep the picture.
+async function worthDrawing(line: string, beat: string): Promise<boolean> {
+  const ask = `In an interactive story the heroine (the player, seen through her own eyes) did or said this:
+${line || "(nothing)"}
+
+The reply:
+${beat}
+
+Would a new picture of this moment look clearly different from the one before it? Yes when anyone does a visible deed or something visibly changes: someone moves to another spot, jumps, climbs, arrives or leaves; changes shape, size or clothes; something is shown, given, thrown, caught, eaten, taken, broken, lit or opened. No only when it is talk, a look, a feeling, or a small gesture made while talking (a twitch, a nod, a hand that stills). Answer with only JSON: {"draw": true} or {"draw": false}.`;
+  for (const [i, model] of PLANNERS.entries()) {
+    try {
+      const j = await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", { model, ...temperatureFor(model, 0), max_tokens: 1200, messages: [{ role: "user", content: ask }] }, i === 0 ? 9_000 : 7_000);
+      const m = (j.choices?.[0]?.message?.content ?? "").match(/"draw"\s*:\s*(true|false)/);
+      if (m) return m[1] === "true";
+    } catch (e) {
+      console.error(`picture: the reader ${model} failed:`, (e as Error).message.slice(0, 120));
+    }
+  }
+  return false;
+}
+
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
@@ -170,8 +194,11 @@ export async function POST(req: Request) {
   const moment = cleanString(raw?.text, 700)?.trim();
   const book = getBook(bookId);
   const scene = book && Object.hasOwn(book.scenes, sceneId) ? book.scenes[sceneId] : undefined;
-  const im = scene?.imagine;
-  if (!book || !scene || !im || !moment) return NextResponse.json({ error: "unknown scene" }, { status: 400 });
+  // Free play (scene.imagine) or a talk (scene.conversation, since 2026-11-23): whoever the talk is with is there.
+  const im = scene?.imagine, cv = scene?.conversation;
+  if (!book || !scene || !(im || cv) || !moment) return NextResponse.json({ error: "unknown scene" }, { status: 400 });
+  const cast = im?.cast ?? [cv!.character, ...(cv!.watchers ?? [])];
+  const where = im?.place ?? scene.summary ?? "";
   if (mockMode) return NextResponse.json({ error: "pictures offline" }, { status: 503 });
   const budget = await spend();
   if (budget.over) { console.log(`picture: not made, ${budget.reason}`); return NextResponse.json({ error: "capped", reason: budget.reason }, { status: 429 }); }
@@ -186,7 +213,7 @@ export async function POST(req: Request) {
 
   // The room she is standing in: in free play the place she walked to, else where the stretch began (its own picture),
   // else the scene's last still (owner, 2026-11-21: what she does is drawn where she is, in the game's own look).
-  const roam = (im.roam ?? []).filter((k) => book.places?.[k]);
+  const roam = (im?.roam ?? []).filter((k) => book.places?.[k]);
   const atRaw = cleanString(raw?.at, 40);
   const here = atRaw && roam.includes(atRaw) && atRaw !== roam[0] ? atRaw : null;
   const place = roam.length ? book.places![here ?? roam[0]] : null;
@@ -198,8 +225,8 @@ export async function POST(req: Request) {
   // in the beat, or named in it or in her line: her acts happen, so the father she hugs is there to be hugged).
   const heights = (HEIGHTS as Record<string, Record<string, number> | string>)[book.id] as Record<string, number> | undefined;
   const story = [line, ...beat.map((p: { text: string }) => p.text), moment].join(" ");
-  const near = roam.length ? presentAt(book, im, here) : im.cast;
-  const pool = [...new Set([...near, ...im.cast, ...roam.flatMap((r) => book.places![r].people), ...(im.watchers ?? [])])];
+  const near = roam.length && im ? presentAt(book, im, here) : cast;
+  const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? [])])];
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator");
   const heroineHeight = heights?.aurie ?? 1.65;
@@ -208,8 +235,11 @@ export async function POST(req: Request) {
   const wears = ((WARDROBE as Record<string, { from: string; to: string; look: string }[]>)[book.id] ?? []).find((w) => order.indexOf(w.from) >= 0 && order.indexOf(w.from) <= nth && nth <= order.indexOf(w.to))?.look ?? "";
   const beatText = beat.length ? beat.map((p: { who: string; text: string }) => (p.who === "narrator" ? p.text : `${getCharacter(book.id, p.who)?.name ?? p.who}: ${p.text}`)).join("\n") : moment;
 
+  // 0. In a talk, after each answer: is there anything new to see? If not, the picture stays as it is.
+  if (raw?.auto === true && !(await worthDrawing(line, beatText))) return new NextResponse(null, { status: 204 });
+
   // 1. The shot, studied.
-  const plan = await planShot({ place: place?.describe ?? im.place, line: line || moment, beat: beatText, memo, marks, people, heroineHeight });
+  const plan = await planShot({ place: place?.describe ?? where, line: line || moment, beat: beatText, memo, marks, people, heroineHeight });
   const inFrame = plan ? people.filter((p) => plan.people.some((x) => x.key === p.key)) : people.filter((p) => named(story, p.key, p.card) || beat.some((b: { who: string }) => b.who === p.key));
   const withSheets = await Promise.all(inFrame.slice(0, SHEETS_MAX).map(async (p) => ({ ...p, sheet: await picture(`${base}/sheets/${p.key}.jpg`) })));
 
@@ -237,7 +267,7 @@ export async function POST(req: Request) {
   const prompt = [
     room
       ? "Make a NEW film still of this moment in the place of PICTURE 1: the same place, furniture, walls, colours and light, and the same camera look; you may move the camera to show the moment. Furniture stays where it belongs (an armchair never stands in a garden)."
-      : `THE PLACE: ${place?.describe ?? im.place}`,
+      : `THE PLACE: ${place?.describe ?? where}`,
     shot,
     nobody,
     heroine(heroineHeight, wears),

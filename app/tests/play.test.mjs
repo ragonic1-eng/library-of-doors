@@ -32,7 +32,7 @@ test('A2: a talk never records a choice she did not make', () => {
   assert.deepEqual(settle('1.3.PROMISE', '1.3.W', false), { decision: null, ask: true }, 'two different endings heard: she is asked');
   assert.deepEqual(settle('1.2.C', NONE, false), { decision: null, ask: false }, 'the writer ended it, her line did not: the talk goes on');
   assert.deepEqual(settle('1.3.W', '1.3.W', false), { decision: '1.3.W', ask: false }, 'both readings agree: her words decide');
-  assert.deepEqual(settle(null, '1.3.W', false), { decision: null, ask: true }, 'one reading alone ends nothing: she is offered the choices at once');
+  assert.deepEqual(settle(null, '1.3.W', false), { decision: '1.3.W', ask: false }, 'only the narrow reading heard her ending: her words decide (2026-11-23)');
   assert.deepEqual(settle(null, NONE, false), { decision: null, ask: false }, 'a question mid-talk: the talk simply goes on');
   assert.deepEqual(settle('1.3.W', null, false), { decision: '1.3.W', ask: false }, 'no second reading to be had: the writer stands, as before');
   const route = src('app/api/dialogue/route.ts');
@@ -54,7 +54,7 @@ test('A2: a talk never records a choice she did not make', () => {
 test('A6: every talk has a way out at its last exchange', () => {
   assert.deepEqual(settle(null, NONE, true), { decision: null, ask: true }, 'nothing plain said at the end: she is asked how she leaves');
   assert.deepEqual(settle('2.2.GO', NONE, true), { decision: null, ask: true }, 'a question at the end is not recorded as leaving');
-  assert.deepEqual(settle(null, '2.2.THANK', true), { decision: null, ask: true }, 'at the end too, one reading alone is not a record: she is asked');
+  assert.deepEqual(settle(null, '2.2.THANK', true), { decision: '2.2.THANK', ask: false }, 'at the end too, when only the narrow reading heard her ending, her words decide (2026-11-23)');
   assert.deepEqual(settle('2.2.THANK', '2.2.THANK', true), { decision: '2.2.THANK', ask: false });
   assert.deepEqual(settle(null, null, true), { decision: null, ask: true });
   for (const [id, s] of Object.entries(sandman)) if (s.conversation) assert.ok(s.conversation.maxTurns > 0, `${id}: the talk has a last exchange`);
