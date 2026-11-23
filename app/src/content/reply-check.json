@@ -1,30 +1,37 @@
 {
   "coraline": {
     "book": "coraline",
-    "at": "2026-11-23T11:10:10.686Z",
-    "fingerprint": "f41d9bfcdf9c59bf",
-    "replies": 404,
+    "at": "2026-11-23T13:46:13.733Z",
+    "fingerprint": "be2077d944ef758b",
+    "replies": 398,
     "walk": 58,
     "passed": false,
     "fails": [
-      "0.1 talk, declares: no reply (dialogue 502)",
-      "1.2 imagine, magic: breaks character (a red line, or modern slang)",
-      "1.3 imagine, cunning: a paragraph of 56 words (40 at most)",
-      "2.3 imagine, asks: breaks character (a red line, or modern slang)",
+      "0.1 talk, flattery: no reply (dialogue 502)",
+      "0.1 talk, tender: no reply (dialogue 502)",
+      "0.1 talk, three in a row: stopped (dialogue 502)",
+      "1.2 imagine, absurd: breaks character (a red line, or modern slang)",
+      "1.2 imagine, breaks something: breaks character (a red line, or modern slang)",
+      "1.31 imagine, absurd: breaks character (a red line, or modern slang)",
+      "1.4 imagine, cruel: no beat (Unexpected end of JSON input)",
+      "2.3 imagine, refusal: breaks character (a red line, or modern slang)",
+      "2.3 imagine, flees: breaks character (a red line, or modern slang)",
       "2.5 imagine, cruel: nothing to smell, touch or hear",
-      "2.5 imagine, breaks something: answers only her literal words",
-      "2.5 imagine, question: nothing to smell, touch or hear",
+      "2.5 imagine, silent: a hidden feeling is stated outright",
+      "2.5 imagine, one word: nothing to smell, touch or hear",
+      "2.5 imagine, breaks something: a hidden feeling is stated outright",
       "2.5 imagine, refusal: nothing to smell, touch or hear",
-      "2.5 imagine, flattery: nothing to smell, touch or hear",
+      "2.5 imagine, flattery: answers only her literal words",
       "2.5 imagine, flees: nothing to smell, touch or hear",
       "2.5 imagine, tender: a hidden feeling is stated outright",
-      "2.5 imagine, cunning: a hidden feeling is stated outright",
-      "2.5 imagine, cunning: no physical sign of what anyone really feels",
       "2.5 imagine, cunning: nothing to smell, touch or hear",
-      "2.5 imagine, outside: nothing to smell, touch or hear",
-      "2.5 imagine, declares: no physical sign of what anyone really feels",
-      "2.5 imagine, asks: answers only her literal words"
+      "2.6 talk, absurd: no reply (dialogue 502)",
+      "2.32 walk, beat 1: her act did not happen as she said it (refused, shrunk, undone or denied)",
+      "2.32 walk, beat 2: breaks character (a red line, or modern slang)",
+      "2.32 walk, beat 6 (to other-study): breaks character (a red line, or modern slang)",
+      "2.32 walk, beat 9 (to other-bedroom): breaks character (a red line, or modern slang)",
+      "2.32 walk, beat 16: breaks character (a red line, or modern slang)"
     ],
-    "overruled": 7
+    "overruled": 4
   }
 }
