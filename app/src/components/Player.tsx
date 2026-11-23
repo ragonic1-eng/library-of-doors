@@ -419,8 +419,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // Whose words are on screen while their voice is still being made (owner, 2026-11-18: "sometime its so lag that i dont
   // even know what happen until the scene changes"): a slow bar says the voice is coming.
   const [voiceWait, setVoiceWait] = useState<string | null>(null);
-  const [updateReady, setUpdateReady] = useState(false);
-  const [updateLater, setUpdateLater] = useState(false); // "Later": the bar goes until the next check finds it again
+  // The newer version a check found, and the one she said "Later" to: the bar comes back for any version newer than
+  // that (2026-11-23: "Later" used to hide it for good, so a tab open all evening never heard of two updates).
+  const [updateReady, setUpdateReady] = useState<string | null>(null);
+  const [updateLater, setUpdateLater] = useState<string | null>(null);
   const [featherFall, setFeatherFall] = useState<{ key: number; left: number; top: number } | null>(null);
   // A moment done with her hand (hold or swipe); the timeline waits for it.
   const [gesture, setGesture] = useState<(Gesture & { key: number }) | null>(null);
@@ -1788,7 +1790,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (BUILD_ID === "dev") return;
     const check = () => {
       void fetch("/api/version", { cache: "no-store" }).then((r) => r.json()).then((j: { id?: string }) => {
-        if (j.id && j.id !== "dev" && j.id !== BUILD_ID) setUpdateReady(true);
+        if (j.id && j.id !== "dev" && j.id !== BUILD_ID) setUpdateReady(j.id);
       }).catch(() => undefined);
     };
     check();
@@ -2519,11 +2521,11 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </div>
       )}
 
-      {updateReady && !updateLater && (
+      {updateReady && updateLater !== updateReady && (
         <div className="updatebar" role="status">
           <span>A newer version of the book is ready. Your place is saved; updating takes a moment.</span>
           <button onClick={() => location.reload()}>Update now</button>
-          <button className="ghost" onClick={() => setUpdateLater(true)}>Later</button>
+          <button className="ghost" onClick={() => setUpdateLater(updateReady)}>Later</button>
         </div>
       )}
 
