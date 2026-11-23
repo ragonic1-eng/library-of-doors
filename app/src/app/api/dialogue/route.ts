@@ -202,7 +202,7 @@ export async function POST(req: Request) {
   const reading = canRead && !body.prefetch ? readHer() : null;
 
   // Owner's play, 2026-11-23 ("The character seems to divert around my reply to them"): HER WORLD, said again last.
-  const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you, you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, you tell her one thing of yours in this reply, before any question: never a flat no, a lecture or a question that hands it back.]" : "";
+  const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you, you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, the first thing you say is one thing of yours (a memory, a habit or a secret), however short you speak, and only after it may you react to her words or ask: never a flat no, a lecture or a question that hands it back.]" : "";
   const messages = [
     { role: "system", content: system },
     ...body.history.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),

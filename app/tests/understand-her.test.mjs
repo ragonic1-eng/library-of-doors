@@ -61,7 +61,7 @@ test('she is known as she plays, and the telling suits her', () => {
 });
 
 test('the slips of the 2026-11-21 reply check are guarded', () => {
-  assert.match(imagine, /before anyone speaks, read their "Never" again\$\{nevers \? ` \(\$\{nevers\}\)` : ""\}/, 'the Never of each who may speak is spelt out last');
+  assert.match(imagine, /before anyone speaks, moves or looks, read their "Never" again \(it holds for where they look and what they do, in the narration too\)\$\{nevers \? ` \(\$\{nevers\}\)` : ""\}/, 'the Never of each who may speak is spelt out last');
   assert.match(imagine, /Nobody may describe her hands, feet, face, body or clothes/);
   assert.match(dialogue, /It is her deed: never speak of it as yours or anyone else's/);
   assert.match(imagine, /< 75\) && more\(i\)\)/, 'a beat under 75 words goes to the backup writer');

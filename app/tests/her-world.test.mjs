@@ -45,4 +45,14 @@ test('in a talk, what she asks for is done first, and the deed has its place in 
   assert.match(dialogue, /When she has asked you to do, show or give something, \\"leak\\" is the deed itself, done the way you feel/);
   assert.match(dialogue, /if she climbs onto the table, she is up there, and you speak to her up there/);
   assert.match(check, /An opinion of someone or an insult, such as "you are a cheap copy" or "you are cruel", is a jab, not how things are/);
+  // full13: Mr Bobo speaks one or two short sentences, and spent both on "Nicer than your mother?" and a question back.
+  assert.match(dialogue, /the first thing you say is one thing of yours \(a memory, a habit or a secret\), however short you speak, and only after it may you react to her words or ask/);
+});
+
+// full13, both judges: the other father's "a room tells on itself", the rats' "Not theirs" and their eyes going to the house.
+test('nobody who may never show her the way hints at it, in words or with a look', () => {
+  const cards = JSON.parse(read('src/content/characters/coraline.json'));
+  assert.match(cards['other-father'].redLines.join(' '), /nor hints where to look for them or anything else \(no "look closely", no "a room tells on itself"\)/);
+  assert.match(cards.rats.redLines.join(' '), /They never hint where anything is or is not either \(no "not theirs", no "not in the quilt"\)/);
+  assert.match(read('src/app/api/imagine/route.ts'), /before anyone speaks, moves or looks, read their "Never" again \(it holds for where they look and what they do, in the narration too\)/);
 });
