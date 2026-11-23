@@ -265,6 +265,7 @@ export interface CharacterCard {
   secrets: string[]; // revealed only when earned
   redLines: string[]; // things they can never do or grant
   noOrders?: boolean; // they never tell her what to do, where to go or where to look: such sentences are cut (lib/story/orders.ts)
+  misnames?: string; // they never get her name right: in their words her name becomes this (lib/story/misname.ts)
   address: string; // how they address Aurie
   person?: string; // the card of the same person at another age or in another state (Alex at eight is "alex"): they share one memory of her
   look?: string; // how they look, in words, for a picture made while she plays (until an approved sheet is attached instead)
@@ -272,7 +273,7 @@ export interface CharacterCard {
   voiceDirection?: string; // how the voice actor should deliver this character's lines
   // Characters who are several people (the Three): replies label each part "MAIDEN: ...", and each label has
   // its own on-screen name and voice.
-  speakers?: Record<string, { name: string; ttsVoice?: string; voiceDirection?: string }>;
+  speakers?: Record<string, { name: string; ttsVoice?: string; voiceDirection?: string; misnames?: string }>;
 }
 
 export interface PlayerModel {

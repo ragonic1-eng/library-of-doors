@@ -18,7 +18,7 @@ test('a person who never gives orders loses every order, and keeps questions and
   const asks = 'Will her wake before the song is done? Will her leave it half-heard?';
   assert.equal(withoutOrders(asks), asks);
   assert.equal(cards.rats.noOrders, true, 'the rats are such people');
-  assert.match(route, /const text = spoken && cast\[who\]\.noOrders \? withoutOrders\(said\) : said;/, 'the writer\'s beat is filtered');
+  assert.match(route, /const kept = spoken && cast\[who\]\.noOrders \? withoutOrders\(said\) : said;/, 'the writer\'s beat is filtered');
 });
 
 test('her act gains no feeling, her hands stay hers, and walking away is never a yes', () => {

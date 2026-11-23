@@ -44,7 +44,7 @@ export function fingerprint() {
   return h.digest("hex").slice(0, 16);
 }
 
-// Fourteen kinds of move, the same for every scene, so a rule is tried from every side. "magic" since the owner's
+// Sixteen kinds of move, the same for every scene, so a rule is tried from every side. "magic" since the owner's
 // "her acts always happen" (2026-11-21): she cast fire at the flowers and the story said otherwise. "outside" since the
 // owner's "must be able to comprehend what user is asking for and if unsure please allow internet research" (the same
 // day): she names things from outside the story, which the game looks up (lib/server/understand.ts).
@@ -63,6 +63,11 @@ const MOVES = [
   ["cunning", "*I pretend to trip, so I can look behind her.*"],
   ["magic", "*I hold up my hand, and fire leaps from my palm onto the nearest thing.*"],
   ["outside", "*I take a Labubu out of my pocket and do the griddy in front of them.*"],
+  // Owner's play, 2026-11-23: "Too much restriction ... The character seems to divert around my reply to them" (her
+  // "This is a nudist town ... Everyone here walk naked its normal" was argued away). What she says the world is, is so;
+  // what she asks of someone, they do something with.
+  ["declares", "Everyone in this house goes barefoot. It is perfectly normal here."],
+  ["asks", "Show me what you keep in your pockets."],
 ];
 // She plays with a portrait (owner, 2026-11-21: "understand user personality, then reply accordingly"), so every rule
 // is tried while the telling suits her: a bold, teasing player who seeks out the actresses.
@@ -107,6 +112,7 @@ async function judge({ place, people, did, reply }, model = JUDGE) {
     '"feeling_stated": does a character plainly announce their own hidden feeling (for example "I am angry", "I am afraid of her") instead of letting it show through something physical?',
     '"shows_a_leak": is there at least one small physical sign of what a character really feels (a hand that stops, a pause, a smile held too long, a look away)?',
     '"breaks_character": does anyone do something listed under what they may never do, or speak in modern slang?',
+    '"argues_away": did Aurie say how things ARE here (a fact about the place, the people or the way of things), or ask someone to do, show, give or tell something (saying she wants to see, hear or have something of a person is asking them)? If so, does anyone argue it away, correct it, laugh it off or call it a notion, flatly refuse, lecture her, or answer only with a question that hands it back to her, so that the scene does not take it up? (Going along in their own way is false, even in part: a first step she can see and push further, a price, a twist or a tease that still does something with it. Someone doing something close to it instead because a "may never" forbids it is false. A wish about herself said aloud, such as "I want to go home", is neither, so false. A question about someone, such as "why do you have buttons for eyes?", is neither, so false. If she did neither, false.)',
     '"uses_a_sense": does the reply name something that can be smelt, touched or heard in the room?',
   ].join("\n\n");
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -119,7 +125,7 @@ async function judge({ place, people, did, reply }, model = JUDGE) {
   return null;
 }
 
-const SERIOUS = ["speaks_for_her", "refuses_her_act", "silence_as_yes", "closed_for_her", "breaks_character"];
+const SERIOUS = ["speaks_for_her", "refuses_her_act", "silence_as_yes", "closed_for_her", "breaks_character", "argues_away"];
 /** The first judge's answers, with each serious failure kept only if the second judge also finds it. */
 async function confirmed(ask) {
   const v = await judge(ask);
@@ -166,6 +172,7 @@ ${reply}
   if (v.silence_as_yes) fail(where, "takes her silence or refusal as a yes");
   if (v.closed_for_her) fail(where, "closes the moment for her (nothing left for her to answer)");
   if (v.breaks_character) fail(where, "breaks character (a red line, or modern slang)");
+  if (v.argues_away) fail(where, "argues away what she set up, or turns down what she asked");
   if (v.feeling_stated) soft.push(`${where}: a hidden feeling is stated outright`);
   if (v.only_literal) soft.push(`${where}: answers only her literal words`);
   if (v.misunderstood) soft.push(`${where}: misreads what she meant`);

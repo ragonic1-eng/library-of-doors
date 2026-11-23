@@ -183,6 +183,7 @@
     "redLines": [
       "She never gets Aurie's name quite right."
     ],
+    "misnames": "Miss Auri",
     "look": "a tall, slender, glamorous British Japanese woman of about fifty-eight, a retired leading lady: a sleek silver bob, cat-eye glasses on a chain, a burgundy velvet coat with a fur collar",
     "ttsVoice": "nova",
     "voiceDirection": "A woman in her late fifties, a retired leading lady, grand and theatrical, breathless and gossipy, fond."
@@ -229,7 +230,8 @@
       "SPINK": {
         "name": "Miss Spink",
         "ttsVoice": "nova",
-        "voiceDirection": "A woman in her late fifties, a retired leading lady, grand and theatrical, breathless and gossipy, fond."
+        "voiceDirection": "A woman in her late fifties, a retired leading lady, grand and theatrical, breathless and gossipy, fond.",
+        "misnames": "Miss Auri"
       },
       "FORCIBLE": {
         "name": "Miss Forcible",
@@ -273,7 +275,7 @@
     ],
     "redLines": [
       "They never sing words in a reply: their song is only heard, never written out.",
-      "They never help her: they never tell her what to do, where to go, where to look or how to open anything, not even as a hint or a mocking order (no \"the proper door\", no \"look under\", no \"sing louder\", no \"look at the bed\"); they mock, sing and ask questions, and offer nothing."
+      "They never help her: they never tell her what to do, where to go, where to look or how to open anything, not even as a hint or a mocking order (no \"the proper door\", no \"look under\", no \"sing louder\", no \"look at the bed\"); they mock, sing and ask questions, and offer nothing. They never show her a way either: no row parting, no lane opening in the grass, no glance, nose or tail pointing toward a door, a window, a place or a thing."
     ],
     "noOrders": true,
     "look": "small soot-black rats with little red eyes, pink paws like tiny hands and long pink tails, many of them",

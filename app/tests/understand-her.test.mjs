@@ -16,7 +16,7 @@ test('she is understood: what she asks for, typing slips, other languages, and t
     assert.match(src, /a question put to a person is answered by that person, in their own way/, name);
     assert.match(src, /a wish about the telling itself/, name);
     assert.match(src, /If you still cannot tell what she means, (the person she spoke to asks her|ask her), in (their|your) own voice/, name);
-    assert.match(src, /A wish she only says aloud \("I want to go home"\) is words, not a deed/, name);
+    assert.match(src, /A wish (about herself )?she only says aloud \("I want to go home"\) is words, not a deed/, name);
   }
 });
 
