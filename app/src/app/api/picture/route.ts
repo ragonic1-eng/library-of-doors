@@ -281,7 +281,7 @@ export async function POST(req: Request) {
 
   type Part = { inlineData?: { data?: string; mimeType?: string }; inline_data?: { data?: string; mime_type?: string } };
   type Reply = { candidates?: { content?: { parts?: Part[] } }[] };
-  let fix = "", kept: { data: string; mime: string; failed: string[] } | null = null;
+  let fix = "", kept: { data: string; mime: string; failed: string[] } | null = null, refused = false;
   for (const model of MODELS) {
     if (Date.now() - T0 > 55_000) break; // no time left for another picture and its gate inside her wait
     try {
@@ -306,9 +306,14 @@ export async function POST(req: Request) {
       console.log(`picture: ${model} in ${made} ms${room ? ", in her room" : ", no room picture"}, ${sheetNo.size} sheet(s), ${plan ? "shot planned" : "no plan"}, ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);
       return new Response(new Uint8Array(Buffer.from(d.data, "base64")), { headers: { "Content-Type": mime, "Cache-Control": "no-store" } });
     } catch (e) {
-      console.error(`picture: ${model} failed:`, (e as Error).message.slice(0, 160));
+      const why = (e as Error).message;
+      console.error(`picture: ${model} failed:`, why.slice(0, 160));
+      // Google's own filter refused the moment (owner, 2026-11-23, Miss Forcible bared in the garden: "Fix this!!! The
+      // picture could not come???"). The next Google model refuses it too, so she is told at once, and told why.
+      if (/IMAGE_SAFETY|PROHIBITED_CONTENT|prompt_blocked/i.test(why)) { refused = true; break; }
     }
   }
+  if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
   if (kept) {
     console.log(`picture: shown with minor faults (${kept.failed.join(", ")}) at ${Date.now() - T0} ms`);
     return new Response(new Uint8Array(Buffer.from(kept.data, "base64")), { headers: { "Content-Type": kept.mime, "Cache-Control": "no-store" } });
