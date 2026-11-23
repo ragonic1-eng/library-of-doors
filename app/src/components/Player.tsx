@@ -17,7 +17,7 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
-import Imagine from "@/components/Imagine";
+import Imagine, { PICTURES } from "@/components/Imagine";
 import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { keepLine } from "@/lib/state/playlog";
@@ -1434,6 +1434,42 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (await runTimeline(choice.aftermath ?? [], token)) goTo(route(profileRef.current, book.id, choice) ?? choice.next);
   }
 
+  // Talks draw too (owner, 2026-11-23, a screenshot of the cat's talk: "there is no button to generate image nether did
+  // you create another image after use input new convo!"): "Draw this" on a line, and after each answer a picture when
+  // a reader finds something new to see (api/picture, auto: words alone keep the picture). The same forty pictures a
+  // book as free play, counted in the same place.
+  const [drawingTalk, setDrawingTalk] = useState<number | null>(null);
+  const drawingRef = useRef(false);
+  async function drawTalk(turns: Turn[], line: string, auto: boolean, at = -1) {
+    const p = profileRef.current, sc = scene;
+    if (!p || !sc.conversation || drawingRef.current) return;
+    if ((p.vars[book.id]?.pictures ?? 0) >= PICTURES) { if (!auto) softNote("That is every picture this book can hold. They are kept for you."); return; }
+    const who = sc.conversation.character, token = runRef.current;
+    const said = turns.slice(Math.max(0, turns.map((t) => t.role).lastIndexOf("player") + 1)).filter((t) => t.role !== "player");
+    const beat = said.slice(-4).map((t) => ({ who: t.role === "narration" ? "narrator" : who, text: t.text }));
+    const seen = [...said].reverse().find((t) => t.role === "narration")?.text ?? said.at(-1)?.text ?? "";
+    if (!seen && !line) return;
+    drawingRef.current = true;
+    if (!auto) setDrawingTalk(at); // a sure picture shows its wait; the reader's quick no would only flash it
+    try {
+      const marks = (p.marks?.[book.id] ?? []).map((m) => m.what);
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: sc.id, auto, line: line || undefined, beat, marks, text: `${line ? `She has just done or said this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
+      if (res.status === 204) return; // nothing new to see: the picture stays
+      if (res.status === 429) { if (token === runRef.current) softNote("No more pictures today. The story carries on."); return; }
+      if (!res.ok) throw new Error(String(res.status));
+      const picture = await res.blob();
+      if (token !== runRef.current) return;
+      showPicture(picture);
+      keepLine(book.id, sc.id, "(game)", `talk picture ${auto ? "drawn after the answer" : "asked for"}: ${(line || seen).slice(0, 160)}`);
+      commit(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }));
+    } catch {
+      if (!auto && token === runRef.current) softNote("The picture would not come. The talk carries on.");
+    } finally {
+      drawingRef.current = false;
+      setDrawingTalk(null);
+    }
+  }
+
   /** Ask the character to answer what she just said (also used by Retry, without repeating her line). */
   async function respond(hist: Turn[], line: string, intent?: string, pre?: Promise<Ask>) {
     const sc = scene;
@@ -1483,11 +1519,14 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const c = reply.decision ? sc.choices?.find((x) => x.id === reply.decision) : undefined;
     setOffers(c ? [] : reply.offers ?? []);
     setAsked(!c && !!reply.ask);
-    if (!c && reply.offers?.length) {
-      // The talk exactly as it now stands on screen (what deliver showed), so a pre-written reply sees what a live one would.
-      const shown: Turn[] = [...hist, ...extra, ...splitSpeakers(reply.dialogue, sc.conversation.speakerNames).map((s) => ({ role: "character" as const, text: s.text, who: s.name }))];
-      prewrite(sc.id, shown, reply.offers, token, v.started);
-    }
+    // The talk exactly as it now stands on screen (what deliver showed), so a pre-written reply sees what a live one would.
+    const shown: Turn[] = [...hist, ...extra, ...splitSpeakers(reply.dialogue, sc.conversation.speakerNames).map((s) => ({ role: "character" as const, text: s.text, who: s.name }))];
+    if (!c && reply.offers?.length) prewrite(sc.id, shown, reply.offers, token, v.started);
+    // A talk that ends on a freeze-frame (scene.crisis) stands still after the answer to her line before the last.
+    const freeze = !c && !!sc.crisis && sc.conversation.maxTurns > 0 && hist.filter((t) => t.role === "player").length >= sc.conversation.maxTurns - 1;
+    // Something new to see in what she did and what came back: a picture follows (the reader on the server decides).
+    // An act she wrote in *asterisks* is always drawn, as in free play; anything else goes to the reader first.
+    if (!c && !freeze && line?.trim()) void drawTalk(shown, line, !line.includes("*"));
     if (c) {
       setBusy(true); // her next line cannot be lost while the scene is about to move on
       // The character finishes speaking before the story moves on (owner, 2026-11-18: "npc haven speak finish it got
@@ -1498,7 +1537,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       await waitUnpaused();
       await sleep(700);
       if (token === runRef.current) void choose(c);
-    } else if (sc.crisis && sc.conversation.maxTurns > 0 && hist.filter((t) => t.role === "player").length >= sc.conversation.maxTurns - 1) {
+    } else if (freeze) {
       // A talk that ends on a freeze-frame (scene.crisis): when the character has answered her line before the one
       // that must decide, the moment stands still, and she answers with her thumbs, or hesitates.
       setBusy(true);
@@ -1969,7 +2008,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menu]);
 
-  const talker = phase === "talk" ? scene.conversation?.character : undefined;
+  // A picture drawn in the talk replaces the speaker's loop: the loop would cover it (2026-11-23).
+  const talker = phase === "talk" && !layers[layers.length - 1]?.drawn ? scene.conversation?.character : undefined;
   // A talk can have its own loops (Neverwhere: one per scene, so the set behind the speaker matches the scene).
   const loopKey = scene.conversation?.loop ?? talker;
   const reactFor = (m: string) => (talker ? media(`${book.id}/react/${loopKey}-${m}.mp4`) : undefined);
@@ -1982,6 +2022,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const missReact = (u: string) => setReactMissing((m) => ({ ...m, [u]: true }));
   // With no connection the characters cannot answer: the talk offers the scene's own choices instead (owner, 2026-11-09).
   const noTalk = offline || talkFailed;
+  const pictures = profile?.vars[book.id]?.pictures ?? 0;
+  const lastMine = [...history].reverse().find((t) => t.role === "player")?.text ?? "";
   const bookOnPhone = !!savedBook && savedBook.done >= savedBook.all && !savedBook.missing;
   // Choices closed off by earlier events are hidden (and the AI cannot steer to them either).
   const options = useMemo(() => (scene.choices ?? []).filter((c) => !profile || meets(profile, book.id, c.requires)), [scene, profile, book.id]);
@@ -2526,8 +2568,17 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
               <p key={i} className={t.role === "narration" ? "aside" : t.role}>
                 {t.role === "character" ? <span className="who">{t.who ?? speakerName}</span> : t.role === "player" ? <span className="who">You</span> : null}
                 {acted(t.text)}
+                {t.role !== "player" && !noTalk && (
+                  <span className="beat-tools">
+                    <button title={pictures >= PICTURES ? "Every picture is drawn" : "Draw a picture of this moment"} disabled={drawingTalk !== null || pictures >= PICTURES} className={drawingTalk === i ? "on" : ""} onClick={() => void drawTalk(history, lastMine, false, i)}>
+                      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M6 16l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+                      <span>{drawingTalk === i ? "Drawing…" : "Draw this"}</span>
+                    </button>
+                  </span>
+                )}
               </p>
             ))}
+            {drawingTalk !== null && <p className="typing drawing" aria-live="polite">Ink is finding the paper<span className="dots" aria-hidden="true"><i /><i /><i /></span><WaitThread wait={50} /></p>}
             {inner && !busy && (
               <p className="thought" role="button" tabIndex={0} title="Tap to dismiss" onClick={() => setInner(null)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setInner(null); } }}>{inner}</p>
             )}

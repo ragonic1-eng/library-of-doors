@@ -53,7 +53,8 @@ test('the clock stops while the menu is open or the phone is put away', () => {
 });
 
 test('in a talk, the freeze comes after her line before the one that must decide, unless her words settled it', () => {
-  assert.match(player, /\} else if \(sc\.crisis && sc\.conversation\.maxTurns > 0 && hist\.filter\(\(t\) => t\.role === "player"\)\.length >= sc\.conversation\.maxTurns - 1\) \{/);
+  assert.match(player, /const freeze = !c && !!sc\.crisis && sc\.conversation\.maxTurns > 0 && hist\.filter\(\(t\) => t\.role === "player"\)\.length >= sc\.conversation\.maxTurns - 1;/);
+  assert.match(player, /\} else if \(freeze\) \{/);
   assert.equal(books.coraline.scenes['2.6'].conversation.maxTurns, 4);
 });
 
