@@ -20,7 +20,8 @@ const RECHECK_MS = 60_000;
 // 2026-11-15 on the gateway's meter at 0.02 with gpt-4.1 writing; counted at four times that, since the first-choice
 // writer costs more. A picture: 0.009 plus 0.003 for its gate (api/picture, measured 2026-11-12). A look-up on the web
 // (lib/server/understand.ts): about 8,000 tokens of found pages and a search fee (2026-11-21, an estimate, with room).
-export const PRICE = { beat: 0.08, picture: 0.02, lookup: 0.1 } as const;
+// A Venice picture (api/picture, its filter off): $0.04 an edit, about ¥0.29, counted at ¥0.3 (2026-11-24).
+export const PRICE = { beat: 0.08, picture: 0.02, lookup: 0.1, venice: 0.3 } as const;
 
 export interface Ledger { day: string; daySpent: number; month: string; monthSpent: number }
 export interface Spend { day: number; month: number; capDay: number; capMonth: number; over: boolean; reason?: string }
@@ -76,4 +77,34 @@ export async function charge(what: keyof typeof PRICE): Promise<void> {
   } catch (e) {
     console.error("budget: ledger not saved:", (e as Error).message.slice(0, 120));
   }
+}
+
+// Venice has its own count as well (owner, 2026-11-24, on topping it up: "make sure we spend carefully"): a number of
+// pictures a day and a month, from Vercel's settings: VENICE_CAP_DAY (default 10, about $0.40) and VENICE_CAP_MONTH
+// (default 150, about $6). Past it, the moment goes to the usual pictures (which may refuse it).
+const VCAP_DAY = Number(process.env.VENICE_CAP_DAY ?? 10), VCAP_MONTH = Number(process.env.VENICE_CAP_MONTH ?? 150);
+const VPATH = "budget/venice.json";
+async function readVenice(): Promise<Partial<Ledger> | null> {
+  try {
+    const r = await fetch(`${ORIGIN}/${VPATH}`, { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return r.ok ? ((await r.json()) as Partial<Ledger>) : null;
+  } catch {
+    return null;
+  }
+}
+/** May one more Venice picture be made? Counted in pictures, not yuan. Without a Blob store (local play) it may. */
+export async function veniceAllowed(): Promise<boolean> {
+  if (!ORIGIN) return true;
+  return !against(rolled(await readVenice(), today()), VCAP_DAY, VCAP_MONTH).over;
+}
+/** Count one Venice picture: in its own count and, at its price, in the game's. */
+export async function chargeVenice(): Promise<void> {
+  if (!ORIGIN || !TOKEN) return;
+  const ledger = added(await readVenice(), today(), 1);
+  try {
+    await put(VPATH, JSON.stringify(ledger), { access: "public", token: TOKEN, addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 0 });
+  } catch (e) {
+    console.error("budget: venice count not saved:", (e as Error).message.slice(0, 120));
+  }
+  await charge("venice");
 }
