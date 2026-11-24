@@ -7,6 +7,7 @@ import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
 import { keepLine } from "@/lib/state/playlog";
 import WaitThread from "@/components/WaitThread";
+import { DECLINED, SEX_ACT } from "@/lib/story/limits";
 
 // A stretch she steers herself (plan-coraline.md, section 5; owner, 2026-11-11, from his wife's Emochi play). She taps
 // an offered line, types her own, or taps a thing in the picture; the story answers with a short written beat in
@@ -149,6 +150,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
    *  at a time while it is still being written; each is shown, sounded and spoken as it lands. */
   const act = async (line: string, steer?: string) => {
     if (busy || !mine) return;
+    if (SEX_ACT.test(line)) { keepLine(book.id, scene.id, "(game)", `declined (a sexual act): ${line}`); setInput(line); return softNote(DECLINED, 7000); }
     const t = ++token.current;
     // The beat on screen, to put back if this one cannot be written.
     const was = { her, paras, shown, voices: voices.current, before: before.current, memoWas: memoWas.current };

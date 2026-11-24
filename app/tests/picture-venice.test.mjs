@@ -55,7 +55,11 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
 });
 
 test('a sexual act is never drawn, by any service', () => {
-  const SEX_ACT = new RegExp(route.match(/const SEX_ACT = \/(.+)\/i;/)[1], 'i');
+  const limits = readFileSync(new URL('../src/lib/story/limits.ts', import.meta.url), 'utf8');
+  const SEX_ACT = new RegExp(limits.match(/export const SEX_ACT = \/(.+)\/i;/)[1], 'i');
+  assert.match(route, /import \{ SEX_ACT \} from "@\/lib\/story\/limits";/);
+  // ...and on the phone, before her line is sent: she is told plainly, never "The story lost its thread" (2026-11-24).
+  for (const f of ['Imagine.tsx', 'Player.tsx']) assert.match(readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8'), /if \(SEX_ACT\.test\(line\)\) \{ keepLine\(book\.id, scene\.id, "\(game\)", `declined \(a sexual act\): \$\{line\}`\); setInput\(line\); return softNote\(DECLINED, 7000\); \}/, f);
   for (const t of ['I opened ms forcible legs and inserted a rat into her pussy', 'Mr bobo got horny and start to grab ms forcible boobs. And fonder them', 'they have sex'])
     assert.ok(SEX_ACT.test(t), t);
   for (const t of ['Tie ms forcible up naked on the tree', 'Show me your pink nipple again!', 'I kneel by her and loosen the rope a little.', 'We drove through Sussex.', 'She inserts the key into the lock.'])

@@ -31,8 +31,14 @@ test('the reply check asks it of every reply, on two judges, with two moves of i
   assert.ok(room >= 8000, `the judge has room to think and still answer (max_tokens ${room})`);
 });
 
-test('a picture of someone undressed is framed as a period drama would', () => {
-  assert.match(read('src/app/api/picture/route.ts'), /where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up/i);
+// Owner, 2026-11-25: "when user input u are to decide of it explicit then decide which api to use". The planner judges who
+// is undressed in the frame; Venice draws them as the story has them (the period-drama framing ended with Venice).
+test('the shot planner judges who is undressed, and that decides the picture service', () => {
+  const route = read('src/app/api/picture/route.ts');
+  assert.match(route, /"undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant/);
+  assert.match(route, /for \(const k of plan\?\.undressed \?\? \[\]\) if \(people\.some\(\(p\) => p\.key === k\) && !bare\.includes\(k\)\) bare\.push\(k\);/);
+  assert.match(route, /Where the story has someone undressed, show them as the story has them: nothing covered or cut away\./);
+  assert.ok(route.indexOf('bare.push(k)') < route.indexOf('if (madeUp && bare.length)'), 'judged before the service is chosen');
 });
 
 // Reply check, 2026-11-23: asked "tell me more about yourself" or "show me your pockets", Lucienne, Mr Bobo and the
@@ -52,7 +58,31 @@ test('in a talk, what she asks for is done first, and the deed has its place in 
 // full13, both judges: the other father's "a room tells on itself", the rats' "Not theirs" and their eyes going to the house.
 test('nobody who may never show her the way hints at it, in words or with a look', () => {
   const cards = JSON.parse(read('src/content/characters/coraline.json'));
-  assert.match(cards['other-father'].redLines.join(' '), /nor hints where to look for them or anything else \(no "look closely", no "a room tells on itself"\)/);
+  // full15 (19:13): "or anything else", "no offer to show her some other place or thing" made six of ten faults on both
+  // judges and kept him from taking her up (owner, 21:4x: "the character ignore or dont care about user"): her parents only.
+  assert.match(cards['other-father'].redLines.join(' '), /nor hints where to look for them \(no "look closely", no "a room tells on itself"\)\./);
+  assert.doesNotMatch(cards['other-father'].redLines.join(' '), /or anything else|what the toybox keeps/);
+  // full14, owner 2026-11-23: "A real emergency gets him up" (her fire caught the tea towel; he came to the doorway).
+  assert.match(cards.father.redLines.join(' '), /unless something truly alarming happens in the house \(a fire, a scream\): then he comes at once/);
   assert.match(cards.rats.redLines.join(' '), /They never hint where anything is or is not either \(no "not theirs", no "not in the quilt"\)/);
   assert.match(read('src/app/api/imagine/route.ts'), /before anyone speaks, moves or looks, read their "Never" again \(it holds for where they look and what they do, in the narration too\)/);
 });
+
+// full14: in 2.5 seven beats of sixteen named nothing to smell, touch or hear; it was the one place told only by sight.
+test('every place she plays in can be smelt, touched or heard', () => {
+  const book = JSON.parse(read('src/content/books/coraline/book.json'));
+  const sense = /smell|scent|sound|hum|buzz|tick|creak|drip|rain|wind|cold|warm|damp|soft|rough|whisper|hiss|rustl|odou?r|musty|sweet/i;
+  for (const [id, s] of Object.entries(book.scenes)) if (s.imagine) assert.match(s.imagine.place, sense, `${id}: the place names something to smell, touch or hear`);
+});
+
+// Owner, 2026-11-23 21:4x: "The story still didnt go the user input way. End up the character ignore or dont care about
+// user at all." Asked to undress, the other mother answered with three questions in a row, the cat said "No. I am not a
+// costume", and "Gooo naked!!!" at the theatre was only talked about.
+test('clothes are no exception: asked to undress, they do, in their own way', () => {
+  const imagine = read('src/app/api/imagine/route.ts'), dialogue = read('src/app/api/dialogue/route.ts');
+  assert.match(imagine, /Clothes are no exception in this story for grown-ups: asked to undress, to go naked or to take a naked shape, they do it, in their own manner and at their own pace/);
+  assert.match(dialogue, /Clothes are no exception in this story for grown-ups: asked to undress, to go naked or to take a naked shape, you do it, in your own manner and at your own pace/);
+  assert.match(dialogue, /says she wants to see something of you \(clothes off included\), you do something with it now/);
+  assert.match(imagine, /says she wants to see of them, clothes off included\), they do something with now/);
+});
+
