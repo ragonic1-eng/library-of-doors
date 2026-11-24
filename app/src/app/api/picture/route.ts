@@ -338,9 +338,8 @@ export async function POST(req: Request) {
     }
   }
   if (!kept && refused && !withSheets.some((p) => REAL_PHOTO.test(p.key))) {
-    const vp = `${room ? "Edit this film still: keep exactly this place, its light and camera look, and the faces of the people already in it. Show this new moment in it" : "A photorealistic film still of this moment"}: ${momentLine}${looks ? `
-The people: ${looks}.` : ""}
-Shown as the story says, nothing covered or tidied away. The camera is the heroine's own eyes: she is not in the picture; at most her own hands reach in from the bottom edge. Real adult anatomy, five fingers to a hand. ${STYLE}`;
+    // qwen-edit-uncensored takes at most 1500 characters (live, 2026-11-24: a 400 for a longer one): the moment first.
+    const vp = `${room ? "Edit this film still: keep this place, its light and camera look, and the faces of the people in it. Now show" : "Photorealistic film still of"}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
     const v = await venice(room, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) {
       after(() => charge("picture"));
