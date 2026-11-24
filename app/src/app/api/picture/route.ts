@@ -186,6 +186,30 @@ Would a new picture of this moment look clearly different from the one before it
   return false;
 }
 
+// When Google's filter refuses a moment (owner, 2026-11-24, Miss Forcible bared in the garden: "Added Venice to vercel but
+// doesn't work i still got stop for explocit scene"), the picture is made on Venice with its filter off, from the
+// room's own still, so the place and the people already in it stay as filmed. Only made-up faces go there: the faces
+// built from the owner's and his wife's real photos (Aurie, Alex) never do, in any book (owner's line, 2026-11-23).
+const VENICE_EDIT = process.env.MODEL_IMAGE_UNCENSORED ?? "qwen-edit-uncensored";
+const VENICE_MAKE = process.env.MODEL_IMAGE_UNCENSORED_NEW ?? "lustify-sdxl";
+const REAL_PHOTO = /^(aurie|alex)/;
+async function venice(room: string | null, prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
+  const key = process.env.VENICE_API_KEY;
+  if (!key || ms < 8_000) return null;
+  try {
+    const res = room
+      ? await fetch("https://api.venice.ai/api/v1/image/edit", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_EDIT, image: room, prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }), signal: AbortSignal.timeout(ms) })
+      : await fetch("https://api.venice.ai/api/v1/image/generate", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_MAKE, prompt: prompt.slice(0, 7400), width: 1280, height: 720, safe_mode: false, format: "jpeg", return_binary: true, hide_watermark: true }), signal: AbortSignal.timeout(ms) });
+    if (!res.ok) { console.error(`picture: venice ${res.status}`, (await res.text()).slice(0, 160)); return null; }
+    const mime = res.headers.get("content-type")?.split(";")[0] ?? "image/jpeg";
+    if (!mime.startsWith("image/")) return null;
+    return { data: Buffer.from(await res.arrayBuffer()).toString("base64"), mime };
+  } catch (e) {
+    console.error("picture: venice failed:", (e as Error).message.slice(0, 120));
+    return null;
+  }
+}
+
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
@@ -311,6 +335,17 @@ export async function POST(req: Request) {
       // Google's own filter refused the moment (owner, 2026-11-23, Miss Forcible bared in the garden: "Fix this!!! The
       // picture could not come???"). The next Google model refuses it too, so she is told at once, and told why.
       if (/IMAGE_SAFETY|PROHIBITED_CONTENT|prompt_blocked/i.test(why)) { refused = true; break; }
+    }
+  }
+  if (!kept && refused && !withSheets.some((p) => REAL_PHOTO.test(p.key))) {
+    const vp = `${room ? "Edit this film still: keep exactly this place, its light and camera look, and the faces of the people already in it. Show this new moment in it" : "A photorealistic film still of this moment"}: ${momentLine}${looks ? `
+The people: ${looks}.` : ""}
+Shown as the story says, nothing covered or tidied away. The camera is the heroine's own eyes: she is not in the picture; at most her own hands reach in from the bottom edge. Real adult anatomy, five fingers to a hand. ${STYLE}`;
+    const v = await venice(room, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    if (v) {
+      after(() => charge("picture"));
+      console.log(`picture: made on venice after google refused, at ${Date.now() - T0} ms`);
+      return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store" } });
     }
   }
   if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
