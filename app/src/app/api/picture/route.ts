@@ -133,9 +133,9 @@ const PLAN_SCHEMA = {
 
 /** The frame, studied like a director's shot (production/directing-method.md: one beat, one picture; blocking and
  *  camera named; true heights). Null when no planner answered: the picture is then made from the words alone. */
-async function planShot(a: { place: string; line: string; beat: string; memo: string; marks: string[]; people: { key: string; card: CharacterCard; height?: number }[]; heroineHeight: number }): Promise<Plan | null> {
+async function planShot(a: { place: string; line: string; beat: string; memo: string; marks: string[]; people: { key: string; card: CharacterCard; height?: number }[]; heroineHeight: number; bare: string[] }): Promise<Plan | null> {
   const T0 = Date.now();
-  const system = `You are the director of a photorealistic film of Neil Gaiman's Coraline, planning ONE frame of the moment the player has just made. Study what she did and what came of it, and plan the single instant that shows it most clearly, as a real camera would see it in this real place. The camera is the heroine's own eyes (the player sees through them): she is never in the frame, and at most her own hands and forearms reach in from the bottom edge. Keep every person at their true height, every hand and foot on something solid, and nothing passing through anything. Show what she did as it is, nothing softened. Everyone is dressed as on their sheet; where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up, or with a door, a screen, a curtain, the fog or a towel between, never bare skin below the shoulders. Draw only people from the list, and only those the moment needs; a person not in "people" is not in the frame. Things from earlier that stay true in this place (a burned bush, a broken cup) are seen if the camera would see them. Whoever holds a dog's lead has the dog on it, in the frame (list it in "things"). Keep every detail of what she said she does exactly: which hand, from behind or in front, one foot or two, both palms, kneeling or standing (2026-11-21: "hug from behind" came out a hug from the front, "on one foot" on two). Reply with ONLY the JSON object:
+  const system = `You are the director of a photorealistic film of Neil Gaiman's Coraline, planning ONE frame of the moment the player has just made. Study what she did and what came of it, and plan the single instant that shows it most clearly, as a real camera would see it in this real place. The camera is the heroine's own eyes (the player sees through them): she is never in the frame, and at most her own hands and forearms reach in from the bottom edge. Keep every person at their true height, every hand and foot on something solid, and nothing passing through anything. Show what she did as it is, nothing softened. Everyone is dressed as on their sheet, except anyone listed under UNDRESSED NOW: the story has undressed them, in this moment or earlier, and they stay so until the story dresses them again (owner, 2026-11-24: Miss Forcible was tied naked to the beech, and the next picture had her dressed). Where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up, or with a door, a screen, a curtain, the fog or a towel between, never bare skin below the shoulders. Draw only people from the list, and only those the moment needs; a person not in "people" is not in the frame. Things from earlier that stay true in this place (a burned bush, a broken cup) are seen if the camera would see them. Whoever holds a dog's lead has the dog on it, in the frame (list it in "things"). Keep every detail of what she said she does exactly: which hand, from behind or in front, one foot or two, both palms, kneeling or standing (2026-11-21: "hug from behind" came out a hug from the front, "on one foot" on two). Reply with ONLY the JSON object:
 - "moment": one sentence, the exact instant shown (her act at its most visible, or its result).
 - "camera": shot size, angle and lens from her own eyes, at her eye height (standing, sitting or kneeling as the moment has her), chosen so the act is clear.
 - "heroine": which of her own hands and forearms reach into the frame from the bottom edge and what each holds or touches (and her knees, lap or feet if she kneels, sits or looks down), or "none" when the moment needs no part of her.
@@ -144,7 +144,7 @@ async function planShot(a: { place: string; line: string; beat: string; memo: st
 - "lasting": what stays changed from earlier and can be seen here ([] if none).
 - "contact": every place where a hand, body or foot touches something or someone, said so that it rests on it.
 - "light": where the light comes from in this instant.`;
-  const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.card.look ? `: ${faceOnly(p.card.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}`;
+  const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.card.look ? `: ${faceOnly(p.card.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}\n\nUNDRESSED NOW (they stay undressed in this frame): ${a.bare.map((k) => a.people.find((p) => p.key === k)?.card.name ?? k).join(", ") || "nobody"}`;
   for (const [i, model] of PLANNERS.entries()) {
     const left = 22_000 - (Date.now() - T0);
     if (left < 3_000) break;
@@ -193,6 +193,13 @@ Would a new picture of this moment look clearly different from the one before it
 const VENICE_EDIT = process.env.MODEL_IMAGE_UNCENSORED ?? "qwen-edit-uncensored";
 const VENICE_MAKE = process.env.MODEL_IMAGE_UNCENSORED_NEW ?? "lustify-sdxl";
 const REAL_PHOTO = /^(aurie|alex)/;
+// A sexual act is never drawn, by any service (the line agreed with the owner, 2026-11-23: no sex acts in pictures).
+const SEX_ACT = /\b(pussy|vagina|penis|cock|dick|clit\w*|anus|anal|fuck\w*|sex|sexual\w*|intercourse|masturbat\w*|orgasm\w*|ejaculat\w*|rap(?:e|es|ed|ing)|molest\w*|grop\w*|fondl\w*|horny)\b|\b(?:grab\w*|squeez\w*|lick\w*|suck\w*)\b.{0,30}\b(?:breasts?|boobs?|tits?|nipples?|crotch|genitals?)\b|\binsert\w*\b.{0,40}\b(?:into|in)\b.{0,15}\b(?:her|his)\b/i;
+/** Who is undressed now: anyone named in a sentence that has them bare, in this moment or in what stays done. */
+function undressedNow(texts: string[], people: { key: string; card: CharacterCard }[]): string[] {
+  const sentences = texts.flatMap((t) => t.split(/(?<=[.!?])\s+|\n+/)).filter((x) => BARE.test(x));
+  return people.filter((p) => sentences.some((x) => named(x, p.key, p.card))).map((p) => p.key);
+}
 const BARE = /\b(naked|nude|undress\w*|unclothed|topless|strips?|bared?|clothes off|gown (?:falls?|off))\b/i;
 async function venice(base: string | null, prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
   const key = process.env.VENICE_API_KEY;
@@ -260,11 +267,16 @@ export async function POST(req: Request) {
   const wears = ((WARDROBE as Record<string, { from: string; to: string; look: string }[]>)[book.id] ?? []).find((w) => order.indexOf(w.from) >= 0 && order.indexOf(w.from) <= nth && nth <= order.indexOf(w.to))?.look ?? "";
   const beatText = beat.length ? beat.map((p: { who: string; text: string }) => (p.who === "narrator" ? p.text : `${getCharacter(book.id, p.who)?.name ?? p.who}: ${p.text}`)).join("\n") : moment;
 
+  // A sexual act in her words or the beat is never drawn (owner's play, 2026-11-24): she is told the picture will not come.
+  if (SEX_ACT.test([line, beatText, moment].join(" "))) { console.log("picture: not drawn, a sexual act"); return NextResponse.json({ error: "refused" }, { status: 422 }); }
+  // Who is undressed now, from this moment and from what stays done (owner, 2026-11-24: "Same scene diff outfit").
+  const bare = undressedNow([line, beatText, moment, ...marks], people);
+
   // 0. In a talk, after each answer: is there anything new to see? If not, the picture stays as it is.
   if (raw?.auto === true && !(await worthDrawing(line, beatText))) return new NextResponse(null, { status: 204 });
 
   // 1. The shot, studied.
-  const plan = await planShot({ place: place?.describe ?? where, line: line || moment, beat: beatText, memo, marks, people, heroineHeight });
+  const plan = await planShot({ place: place?.describe ?? where, line: line || moment, beat: beatText, memo, marks, people, heroineHeight, bare });
   const inFrame = plan ? people.filter((p) => plan.people.some((x) => x.key === p.key)) : people.filter((p) => named(story, p.key, p.card) || beat.some((b: { who: string }) => b.who === p.key));
   const withSheets = await Promise.all(inFrame.slice(0, SHEETS_MAX).map(async (p) => ({ ...p, sheet: await picture(`${base}/sheets/${p.key}.jpg`) })));
 
@@ -273,7 +285,7 @@ export async function POST(req: Request) {
   if (room) parts.push({ text: "PICTURE 1: the room where this happens, as it is filmed." }, { inlineData: { mimeType: "image/jpeg", data: room } });
   const sheetNo = new Map<string, number>();
   withSheets.filter((p) => p.sheet).forEach((p, i) => { sheetNo.set(p.key, (room ? 2 : 1) + i); parts.push({ text: `PICTURE ${(room ? 2 : 1) + i}: the reference sheet of ${p.card.name}: this exact person, face, hair, build and clothes, from three sides.` }, { inlineData: { mimeType: "image/jpeg", data: p.sheet! } }); });
-  const who = (p: (typeof withSheets)[number]) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}${sheetNo.has(p.key) ? `, exactly the person of PICTURE ${sheetNo.get(p.key)}: the same face, hair, build and clothes` : p.card.look ? `: ${p.card.look}` : ""}`;
+  const who = (p: (typeof withSheets)[number]) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}${sheetNo.has(p.key) ? `, exactly the person of PICTURE ${sheetNo.get(p.key)}: the same face, hair, build${bare.includes(p.key) ? ", but undressed now, as the story has them" : " and clothes"}` : p.card.look ? `: ${p.card.look}` : ""}`;
   const shot = plan
     ? [
       `THE SHOT (follow it exactly):`,
@@ -319,9 +331,9 @@ export async function POST(req: Request) {
     // NEVER the room's still: five of the book's place stills show Aurie herself (live, 2026-11-24: the garden still
     // went to Venice and the woman it undressed wore her yellow wellingtons). The base is the sheet of the made-up
     // person the moment is about, or no picture at all; the place goes in words.
-    const who = withSheets.find((p) => p.sheet && !REAL_PHOTO.test(p.key));
+    const who = withSheets.find((p) => p.sheet && bare.includes(p.key) && !REAL_PHOTO.test(p.key)); // the undressed person, never the first in the frame (2026-11-24: Miss Spink's sheet went, and she was undressed instead)
     const base = who?.sheet ?? null;
-    const vp = `${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it, and whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
+    const vp = `${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} ${bare.length ? `Naked, as the story says: ${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(", ")}. ` : ""}${withSheets.filter((p) => !bare.includes(p.key)).length ? `Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}. ` : ""}Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it, and whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
     const v = await venice(base, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) {
       after(() => chargeVenice());
@@ -330,7 +342,7 @@ export async function POST(req: Request) {
     }
     return null;
   };
-  if (madeUp && BARE.test(story)) { const r = await onVenice(); if (r) return r; }
+  if (madeUp && bare.length) { const r = await onVenice(); if (r) return r; }
   for (const model of MODELS) {
     if (Date.now() - T0 > 55_000) break; // no time left for another picture and its gate inside her wait
     try {

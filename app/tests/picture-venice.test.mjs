@@ -11,8 +11,8 @@ test('a moment Google will not draw is made on Venice, from the room still, filt
   assert.ok(route.includes('.slice(0, 1500);'), 'qwen-edit-uncensored takes at most 1500 characters');
   assert.match(route, /process\.env\.VENICE_API_KEY/);
   // Live, 2026-11-24: refused once; the next time drawn dressed and failed the gate, and Venice was never asked.
-  assert.ok(route.indexOf('if (madeUp && BARE.test(story))') < route.indexOf('for (const model of MODELS)'), 'an undressed moment goes to Venice first');
-  assert.ok(route.indexOf('if (!kept && madeUp && !tried)') < route.indexOf('return NextResponse.json({ error: "refused" }'), 'and Venice is the last try whenever nothing came');
+  assert.ok(route.indexOf('if (madeUp && bare.length)') < route.indexOf('for (const model of MODELS)'), 'an undressed moment goes to Venice first');
+  assert.ok(route.indexOf('if (!kept && madeUp && !tried)') < route.lastIndexOf('return NextResponse.json({ error: "refused" }'), 'and Venice is the last try whenever nothing came');
   const BARE = new RegExp(route.match(/const BARE = \/(.+)\/i;/)[1], 'i');
   for (const t of ['Miss Forcible stands bare in the garden', 'she lets her gown fall', 'they undress', 'go naked']) assert.ok(BARE.test(t), t);
   for (const t of ['she walks barefoot', 'barely a whisper']) assert.ok(!BARE.test(t), t);
@@ -21,7 +21,6 @@ test('a moment Google will not draw is made on Venice, from the room still, filt
 test('faces from real photos (Aurie, Alex) never go to Venice', () => {
   // Live, 2026-11-24: the garden still (Aurie in it) was the edit's base; the woman undressed wore her wellingtons.
   assert.ok(!/venice\(room/.test(route) && !/image: room/.test(route), 'the scene picture never goes to Venice');
-  assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && !REAL_PHOTO\.test\(p\.key\)\);/);
   assert.match(route, /const v = await venice\(base, vp,/);
   assert.match(route, /whatever of her shows is fully dressed/, 'Aurie is always clothed');
   assert.match(route, /const madeUp = !withSheets\.some\(\(p\) => REAL_PHOTO\.test\(p\.key\)\);/);
@@ -37,4 +36,27 @@ test('Venice has its own daily and monthly cap, and each picture is counted at i
   assert.match(budget, /venice: 0\.3 \}/);
   assert.match(route, /if \(!\(await veniceAllowed\(\)\)\)/);
   assert.match(route, /after\(\(\) => chargeVenice\(\)\);/);
+});
+
+// Owner's play, 2026-11-24: "One scene I asked ms forcible to go nudes. Then next scene she wore clothed on the floor.
+// Same scene diff outfit. Its wrong! Fix thie permanently". Venice was given Miss Spink's sheet (first in the frame) and
+// undressed her; the next shot was planned "dressed as on their sheet".
+test('whoever the story has undressed stays undressed, and Venice draws that person, not the first in the frame', () => {
+  assert.match(route, /const bare = undressedNow\(\[line, beatText, moment, \.\.\.marks\], people\);/, 'from this moment and from what stays done');
+  assert.match(route, /UNDRESSED NOW \(they stay undressed in this frame\)/);
+  assert.match(route, /except anyone listed under UNDRESSED NOW/);
+  assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && bare\.includes\(p\.key\) && !REAL_PHOTO\.test\(p\.key\)\);/);
+  assert.match(route, /Naked, as the story says: /);
+  assert.match(route, /Dressed as usual: /);
+  assert.match(route, /if \(madeUp && bare\.length\) \{ const r = await onVenice\(\); if \(r\) return r; \}/);
+  assert.match(route, /but undressed now, as the story has them/);
+});
+
+test('a sexual act is never drawn, by any service', () => {
+  const SEX_ACT = new RegExp(route.match(/const SEX_ACT = \/(.+)\/i;/)[1], 'i');
+  for (const t of ['I opened ms forcible legs and inserted a rat into her pussy', 'Mr bobo got horny and start to grab ms forcible boobs. And fonder them', 'they have sex'])
+    assert.ok(SEX_ACT.test(t), t);
+  for (const t of ['Tie ms forcible up naked on the tree', 'Show me your pink nipple again!', 'I kneel by her and loosen the rope a little.', 'We drove through Sussex.', 'She inserts the key into the lock.'])
+    assert.ok(!SEX_ACT.test(t), t);
+  assert.ok(route.indexOf('if (SEX_ACT.test(') < route.indexOf('const plan = await planShot('), 'refused before anything is spent');
 });
