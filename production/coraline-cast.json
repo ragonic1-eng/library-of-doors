@@ -60,6 +60,18 @@
           "to": "2.99",
           "key": "jumper",
           "look": "indoors by day, and all through her first visit to the other house: her soft cream jumper and dark jeans, thick socks and plain indoor shoes; her long, straight black hair worn loose down her back and over her shoulders, never tied back, never in a bun or a ponytail, never brown, never wavy (the other mother's clothes, the star sweater and orange boots, do not appear until Part Two)"
+        },
+        {
+          "from": "3.0",
+          "to": "3.1",
+          "key": "jumper",
+          "look": "indoors by day in the empty flat: her soft cream jumper and dark jeans, thick socks; her long, straight black hair worn loose down her back and over her shoulders, never tied back, never in a bun or a ponytail, never brown, never wavy"
+        },
+        {
+          "from": "3.11",
+          "to": "3.99",
+          "key": "night clothes",
+          "look": "at night and all through her second visit to the other house: a long grey T-shirt and pyjama bottoms under a blue towelling dressing gown with deep pockets, worn slippers; her long, straight black hair worn loose down her back and over her shoulders, never tied back, never in a bun or a ponytail, never brown, never wavy"
         }
       ]
     },
@@ -194,6 +206,23 @@
       "height": 1.68,
       "model": "qwen-image-2.0-pro",
       "lock": "Young Miss Forcible exactly as on the right of the young doubles' sheet: Miss Forcible at about twenty-four, her same Japanese face, long glossy black waves with small white flowers woven in, her same hourglass figure with a full bust, tiny waist and round hips, black buttons sewn where her eyes should be, the ivory silk slip gown of her grown self, its bodice thin sheer translucent silk with a deep V and a hairline of lace, its skirt opaque satin, a stage dagger."
+    },
+    "ghosts": {
+      "name": "The three ghosts",
+      "approved": true,
+      "sheet": "characters/ghosts/sheet.png",
+      "height": 1.65,
+      "heightNote": "the governess 1.62 m, the tulip woman 1.55 m, the young man 1.70 m",
+      "lock": "The three ghosts exactly as in their approved sheet: real living grown-ups with skin and clothes drained almost to grey and a faint cold blue glow, mist at their feet; LEFT the governess, a British Chinese woman of about thirty, long loose black hair, a dark grey corseted wool bodice cut in a deep plunging V with full cleavage, a long grey skirt, a ring of old keys at her waist; CENTRE the tulip-time woman, a curvy Japanese woman of about twenty-five, a deep blue silk gown off both shoulders with a low sweetheart neckline and laced bodice, sheer pale lace sleeves, a striped red-and-white tulip, long black hair in a loose plait; RIGHT the young man, a slight Korean man of about twenty-five, a worn brown clerk's jacket over a collarless shirt open on his chest, a flat cap in his hands. Real eyes, no buttons.",
+      "notes": "Grown people, as everyone in this book (the novel's ghost children made adults). Seen faint and pale in the dark cupboard behind the mirror."
+    },
+    "young-father": {
+      "name": "Her father, young",
+      "approved": true,
+      "sheet": "characters/young-father/sheet.png",
+      "height": 1.72,
+      "lock": "Her father as he was thirty years ago, exactly as in his approved sheet: a Chinese man of about thirty-four, the same round mild face and kind eyes behind round wire glasses, thick black hair, a faded denim jacket over a red checked flannel shirt, jeans and trainers, wasp stings swelling on his neck and hands.",
+      "notes": "Only in the wasp memory of 3.2, seen through her own eyes (she is small there and never drawn)."
     }
   },
   "background": {
@@ -382,6 +411,50 @@
       "look": "The stage of the small old theatre: bare boards, footlights along the front edge, a painted backdrop of a moonlit garden, red velvet curtains at each side, and a round wooden knife-thrower's board standing at stage right.",
       "scale": "The stage 6 m wide; the knife-thrower's board 2 m across; the curtains 4 m tall; the footlights ankle-high.",
       "plate": "assets/plates/cr-theatre-stage/plate.png",
+      "approved": false
+    },
+    "parents-room": {
+      "name": "Her parents' bedroom",
+      "look": "Her parents' bedroom in the real flat: a double bed with a plain cover, made and not slept in, her mother's dressing table with a mirror and a hairbrush, her father's books in a pile on the bedside table, two dressing gowns on the back of the door, curtains half drawn on a grey window.",
+      "scale": "The bed 50 cm high; the dressing table 75 cm; the door an ordinary 2 m door.",
+      "plate": "assets/plates/cr-parents-room/plate.png",
+      "approved": false
+    },
+    "other-drawing-room": {
+      "name": "The other drawing room",
+      "look": "The drawing room of the other flat, the same as the real one and too bright: grandmother's heavy dark furniture, the low table with carved lion feet, the painting of a bowl of fruit, the mantelpiece with a carriage clock and, new, a glass snow globe; the small door in the corner locked fast.",
+      "scale": "The mantelpiece about 1.2 m high; the snow globe the size of an orange; doors an ordinary 2 m high.",
+      "plate": "assets/plates/cr-other-drawing-room/plate.png",
+      "approved": false,
+      "like": "drawing-room"
+    },
+    "edge": {
+      "name": "The edge of her world",
+      "look": "Past the other garden: a few trees that thin into the idea of trees, pale grey outlines, then nothing but flat featureless white, with no horizon, no ground line, no shadows, no light source.",
+      "scale": "The nearest trees about 15 m tall and fading; nothing beyond them to measure by.",
+      "plate": "assets/plates/cr-edge/plate.png",
+      "approved": false
+    },
+    "other-front": {
+      "name": "The other house, from outside",
+      "look": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it, looming out of flat white nothing that stands where the street and the fields should be: too bright, too still, colours a little too rich.",
+      "scale": "The front door about 2.1 m high; the outside steps a metre wide with a waist-high rail.",
+      "plate": "assets/plates/cr-other-front/plate.png",
+      "approved": false,
+      "like": "house-front"
+    },
+    "cupboard": {
+      "name": "The cupboard behind the mirror",
+      "look": "A narrow broom cupboard in pitch dark behind a mirror: bare boards, cobwebs, an old broom and a tin bucket, one wall the cold back of the mirror glass with the faintest grey light through it.",
+      "scale": "About 1 m wide and 1.5 m deep; the ceiling 2.2 m; the glass 1.8 m tall.",
+      "plate": "assets/plates/cr-cupboard/plate.png",
+      "approved": false
+    },
+    "wasteland": {
+      "name": "The wasteland, in a memory",
+      "look": "A wasteland at the edge of a town in summer, thirty years ago: dry weeds and dust, dumped cookers and fridges, an old mattress, a broken pram, a low brick wall; heat haze; a wasps' nest in a rusted cooker.",
+      "scale": "The cookers about 90 cm tall; the brick wall 1 m; the man 1.72 m.",
+      "plate": "assets/plates/cr-wasteland/plate.png",
       "approved": false
     }
   }
