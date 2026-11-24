@@ -1139,6 +1139,9 @@ SURREAL DETAIL: none of the three casts any shadow on the backdrop.
 
 ### C15 Her father, young, in the wasp memory (tier C: one flashback in 3.2)
 
+**Approved by the owner 2026-11-24 ("Father 3"): `characters/young-father/candidates/young-father-sheet-v3.png`, kept as
+`characters/young-father/sheet.png`** (drawn a second time, younger, after the first two came out about fifty).
+
 **Reference sheet** (attach the approved sheet of her father: the same man, thirty years younger):
 ```
 [Reference sheet frame]
