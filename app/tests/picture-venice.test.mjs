@@ -19,6 +19,11 @@ test('a moment Google will not draw is made on Venice, from the room still, filt
 });
 
 test('faces from real photos (Aurie, Alex) never go to Venice', () => {
+  // Live, 2026-11-24: the garden still (Aurie in it) was the edit's base; the woman undressed wore her wellingtons.
+  assert.ok(!/venice\(room/.test(route) && !/image: room/.test(route), 'the scene picture never goes to Venice');
+  assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && !REAL_PHOTO\.test\(p\.key\)\);/);
+  assert.match(route, /const v = await venice\(base, vp,/);
+  assert.match(route, /whatever of her shows is fully dressed/, 'Aurie is always clothed');
   assert.match(route, /const madeUp = !withSheets\.some\(\(p\) => REAL_PHOTO\.test\(p\.key\)\);/);
   const REAL_PHOTO = new RegExp(route.match(/const REAL_PHOTO = \/(.+)\/;/)[1]);
   for (const k of ['aurie', 'aurie-dream', 'alex', 'alex-old']) assert.ok(REAL_PHOTO.test(k), k);
