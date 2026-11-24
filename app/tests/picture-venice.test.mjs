@@ -8,6 +8,7 @@ const route = readFileSync(new URL('../src/app/api/picture/route.ts', import.met
 test('a moment Google refuses is made on Venice, from the room still, filter off', () => {
   assert.match(route, /https:\/\/api\.venice\.ai\/api\/v1\/image\/edit/);
   assert.match(route, /safe_mode: false/);
+  assert.ok(route.includes(".slice(0, 1500);"), "qwen-edit-uncensored takes at most 1500 characters");
   assert.match(route, /process\.env\.VENICE_API_KEY/);
   assert.match(route, /if \(!kept && refused && !withSheets\.some\(\(p\) => REAL_PHOTO\.test\(p\.key\)\)\) \{/);
   assert.ok(route.indexOf('await venice(') < route.indexOf('return NextResponse.json({ error: "refused" }'), 'Venice is tried before she is told no');
