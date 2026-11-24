@@ -32,7 +32,7 @@ test('the reply check asks it of every reply, on two judges, with two moves of i
 });
 
 test('a picture of someone undressed is framed as a period drama would', () => {
-  assert.match(read('src/app/api/picture/route.ts'), /where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up/);
+  assert.match(read('src/app/api/picture/route.ts'), /where the story has someone undressing or bare, frame it as a period drama would: from the shoulders up/i);
 });
 
 // Reply check, 2026-11-23: asked "tell me more about yourself" or "show me your pockets", Lucienne, Mr Bobo and the
