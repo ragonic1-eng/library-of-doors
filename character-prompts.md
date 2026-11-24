@@ -1119,6 +1119,15 @@ SURREAL DETAIL: on the backdrop, the shadow of the rat pyramid is the shadow of 
 
 Grown people, as every character in this book is (the novel's ghost children are made adults here).
 
+**Approved by the owner 2026-11-24 ("2nd one is good"): `characters/ghosts/candidates/ghosts-sheet-v8.png`, kept as
+`characters/ghosts/sheet.png`.** Reached in three rounds: the first sheet; then "Can you make prettier hotter and sexier
+ghost?"; then "More bigger bigger breast for lady. Sexier tops." (drawn from v3 with the note below). Look to lock in
+every still and clip: LEFT the governess, long loose black hair, a dark grey corseted wool bodice cut in a deep plunging
+V with full cleavage, a long grey skirt, a ring of old keys at her waist; CENTRE the tulip-time woman, a full curvy
+figure, a deep blue silk gown off both shoulders with a low sweetheart neckline and laced bodice, sheer pale lace
+sleeves, long black hair in a loose plait over one shoulder; RIGHT the young man, a worn brown clerk's jacket over a
+collarless shirt open on his chest, a flat cap in his hands. All pale with a faint cold glow, mist at their feet.
+
 **Group sheet:**
 ```
 Character reference sheet on a seamless matte charcoal studio backdrop: three grown people side by side, each shown full length and in a head-and-shoulders inset above. Same soft octabox key light at 45 degrees upper left. Nothing else in frame.
