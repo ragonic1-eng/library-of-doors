@@ -194,12 +194,12 @@ const VENICE_EDIT = process.env.MODEL_IMAGE_UNCENSORED ?? "qwen-edit-uncensored"
 const VENICE_MAKE = process.env.MODEL_IMAGE_UNCENSORED_NEW ?? "lustify-sdxl";
 const REAL_PHOTO = /^(aurie|alex)/;
 const BARE = /\b(naked|nude|undress\w*|unclothed|topless|strips?|bared?|clothes off|gown (?:falls?|off))\b/i;
-async function venice(room: string | null, prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
+async function venice(base: string | null, prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
   try {
-    const res = room
-      ? await fetch("https://api.venice.ai/api/v1/image/edit", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_EDIT, image: room, prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }), signal: AbortSignal.timeout(ms) })
+    const res = base
+      ? await fetch("https://api.venice.ai/api/v1/image/edit", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_EDIT, image: base, prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }), signal: AbortSignal.timeout(ms) })
       : await fetch("https://api.venice.ai/api/v1/image/generate", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_MAKE, prompt: prompt.slice(0, 7400), width: 1280, height: 720, safe_mode: false, format: "jpeg", return_binary: true, hide_watermark: true }), signal: AbortSignal.timeout(ms) });
     if (!res.ok) { console.error(`picture: venice ${res.status}`, (await res.text()).slice(0, 160)); return null; }
     const mime = res.headers.get("content-type")?.split(";")[0] ?? "image/jpeg";
@@ -315,8 +315,13 @@ export async function POST(req: Request) {
   const onVenice = async (): Promise<Response | null> => {
     tried = true;
     // qwen-edit-uncensored takes at most 1500 characters (live, 2026-11-24: a 400 for a longer one): the moment first.
-    const vp = `${room ? "Edit this film still: keep this place, its light and camera look, and the faces of the people in it. Now show" : "Photorealistic film still of"}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
-    const v = await venice(room, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    // NEVER the room's still: five of the book's place stills show Aurie herself (live, 2026-11-24: the garden still
+    // went to Venice and the woman it undressed wore her yellow wellingtons). The base is the sheet of the made-up
+    // person the moment is about, or no picture at all; the place goes in words.
+    const who = withSheets.find((p) => p.sheet && !REAL_PHOTO.test(p.key));
+    const base = who?.sheet ?? null;
+    const vp = `${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it, and whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
+    const v = await venice(base, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) {
       after(() => charge("picture"));
       console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
