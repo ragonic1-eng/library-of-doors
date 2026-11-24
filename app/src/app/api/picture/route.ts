@@ -193,6 +193,7 @@ Would a new picture of this moment look clearly different from the one before it
 const VENICE_EDIT = process.env.MODEL_IMAGE_UNCENSORED ?? "qwen-edit-uncensored";
 const VENICE_MAKE = process.env.MODEL_IMAGE_UNCENSORED_NEW ?? "lustify-sdxl";
 const REAL_PHOTO = /^(aurie|alex)/;
+const BARE = /\b(naked|nude|undress\w*|unclothed|topless|strips?|bared?|clothes off|gown (?:falls?|off))\b/i;
 async function venice(room: string | null, prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
@@ -306,6 +307,24 @@ export async function POST(req: Request) {
   type Part = { inlineData?: { data?: string; mimeType?: string }; inline_data?: { data?: string; mime_type?: string } };
   type Reply = { candidates?: { content?: { parts?: Part[] } }[] };
   let fix = "", kept: { data: string; mime: string; failed: string[] } | null = null, refused = false;
+  // Venice, filter off (made-up faces only): first when the moment has someone undressed, since Google refuses it or
+  // dresses them (live, 2026-11-24: refused once, drawn dressed and failed the gate the next time), and last whenever
+  // nothing else came.
+  const madeUp = !withSheets.some((p) => REAL_PHOTO.test(p.key));
+  let tried = false;
+  const onVenice = async (): Promise<Response | null> => {
+    tried = true;
+    // qwen-edit-uncensored takes at most 1500 characters (live, 2026-11-24: a 400 for a longer one): the moment first.
+    const vp = `${room ? "Edit this film still: keep this place, its light and camera look, and the faces of the people in it. Now show" : "Photorealistic film still of"}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
+    const v = await venice(room, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    if (v) {
+      after(() => charge("picture"));
+      console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
+      return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store" } });
+    }
+    return null;
+  };
+  if (madeUp && BARE.test(story)) { const r = await onVenice(); if (r) return r; }
   for (const model of MODELS) {
     if (Date.now() - T0 > 55_000) break; // no time left for another picture and its gate inside her wait
     try {
@@ -337,16 +356,7 @@ export async function POST(req: Request) {
       if (/IMAGE_SAFETY|PROHIBITED_CONTENT|prompt_blocked/i.test(why)) { refused = true; break; }
     }
   }
-  if (!kept && refused && !withSheets.some((p) => REAL_PHOTO.test(p.key))) {
-    // qwen-edit-uncensored takes at most 1500 characters (live, 2026-11-24: a 400 for a longer one): the moment first.
-    const vp = `${room ? "Edit this film still: keep this place, its light and camera look, and the faces of the people in it. Now show" : "Photorealistic film still of"}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
-    const v = await venice(room, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
-    if (v) {
-      after(() => charge("picture"));
-      console.log(`picture: made on venice after google refused, at ${Date.now() - T0} ms`);
-      return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store" } });
-    }
-  }
+  if (!kept && madeUp && !tried) { const r = await onVenice(); if (r) return r; }
   if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
   if (kept) {
     console.log(`picture: shown with minor faults (${kept.failed.join(", ")}) at ${Date.now() - T0} ms`);
