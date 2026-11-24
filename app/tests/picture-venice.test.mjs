@@ -29,3 +29,12 @@ test('faces from real photos (Aurie, Alex) never go to Venice', () => {
   for (const k of ['aurie', 'aurie-dream', 'alex', 'alex-old']) assert.ok(REAL_PHOTO.test(k), k);
   for (const k of ['forcible', 'spink', 'other-mother', 'cat']) assert.ok(!REAL_PHOTO.test(k), k);
 });
+
+// Owner, 2026-11-24, on topping Venice up: "make sure we spend carefully".
+test('Venice has its own daily and monthly cap, and each picture is counted at its real price', () => {
+  const budget = readFileSync(new URL('../src/lib/server/budget.ts', import.meta.url), 'utf8');
+  assert.match(budget, /VENICE_CAP_DAY \?\? 10\), VCAP_MONTH = Number\(process\.env\.VENICE_CAP_MONTH \?\? 150\)/);
+  assert.match(budget, /venice: 0\.3 \}/);
+  assert.match(route, /if \(!\(await veniceAllowed\(\)\)\)/);
+  assert.match(route, /after\(\(\) => chargeVenice\(\)\);/);
+});

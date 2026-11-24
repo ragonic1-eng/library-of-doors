@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, gatewayNative, mockMode, temperatureFor } from "@/lib/server/gateway";
 import { after } from "next/server";
-import { charge, spend } from "@/lib/server/budget";
+import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
 import { presentAt } from "@/lib/state/profile";
 import HEIGHTS from "@/content/heights.json";
@@ -314,6 +314,7 @@ export async function POST(req: Request) {
   let tried = false;
   const onVenice = async (): Promise<Response | null> => {
     tried = true;
+    if (!(await veniceAllowed())) { console.log("picture: venice's own cap is reached"); return null; }
     // qwen-edit-uncensored takes at most 1500 characters (live, 2026-11-24: a 400 for a longer one): the moment first.
     // NEVER the room's still: five of the book's place stills show Aurie herself (live, 2026-11-24: the garden still
     // went to Venice and the woman it undressed wore her yellow wellingtons). The base is the sheet of the made-up
@@ -323,7 +324,7 @@ export async function POST(req: Request) {
     const vp = `${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it, and whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
     const v = await venice(base, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) {
-      after(() => charge("picture"));
+      after(() => chargeVenice());
       console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
       return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store" } });
     }
