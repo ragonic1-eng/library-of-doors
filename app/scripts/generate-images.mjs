@@ -156,6 +156,9 @@ const CR_CAST = [
   ["other-bobo", "C11", "**Reference sheet", () => [CR("bobo")]],
   ["dogs", "C12", "**Reference sheet", () => [1, 2, 4, 5, 3].map((n) => join(C("dogs"), `photo-${n}.jpg`))], // the owner's own dog
   ["rats", "C13", "**Group sheet", () => []],
+  // Part Two (plan-coraline-part-two.md, 2026-11-24): the ghosts behind the mirror, grown people; her father young.
+  ["ghosts", "C14", "**Group sheet", () => []],
+  ["young-father", "C15", "**Reference sheet", () => [CR("father")]],
 ];
 for (const [id, n, label, refs] of CR_CAST) {
   jobs.push({ id: `${id}-sheet`, group: "cr-sheets", dir: join(C(id), "candidates"), approved: join(C(id), "sheet.png"), prompt: () => assemble(block(`### ${n}`, label)), get refs() { return refs(); } });

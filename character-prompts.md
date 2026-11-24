@@ -1112,6 +1112,31 @@ SURREAL DETAIL: on the backdrop, the shadow of the rat pyramid is the shadow of 
 [Style Bible]
 ```
 
+
+### Part Two cast (plan-coraline-part-two.md; drawn 2026-11-24, owner: "if there is new character please generate the character sheet first")
+
+### C14 The three ghosts behind the mirror (tier B: they talk in 3.8)
+
+Grown people, as every character in this book is (the novel's ghost children are made adults here).
+
+**Group sheet:**
+```
+Character reference sheet on a seamless matte charcoal studio backdrop: three grown people side by side, each shown full length and in a head-and-shoulders inset above. Same soft octabox key light at 45 degrees upper left. Nothing else in frame.
+The three ghosts the other mother keeps behind her mirror, from a dark fairy tale. Each is an original, unknown person who resembles no real actor, celebrity or public figure. They are REAL LIVING ADULTS photographed in a studio, never dolls or puppets, real human proportions; only their colouring is a ghost's: skin and clothes drained almost to grey, as if long out of the sun, with a faint cold blue light on the skin; their eyes real and tired, no buttons. LEFT, a Victorian governess: a British Chinese woman of about thirty, about 1.62 m, slim and upright; black hair parted in the centre and drawn into a severe low bun; a high-necked dark grey wool dress to the floor with small jet buttons and a narrow white collar, a chatelaine of little keys at her waist; hands folded in front of her. Expression: stern, and kind underneath. CENTRE, a young woman of the tulip craze of the 1630s: a Japanese woman of about twenty-five, about 1.55 m, delicate, from the Dutch trading post at Hirado; long black hair in a low loose knot; a deep blue silk gown in the Dutch style with a wide white lace collar and lace cuffs; in both hands a single striped red-and-white tulip held like something precious. Expression: wistful, faraway. RIGHT, a young man of about twenty who has nearly forgotten his own name: a slight Korean man, about 1.70 m, short untidy black hair; an Edwardian shop clerk's worn brown wool suit too big for him, a collarless shirt, a flat cap held in both hands. Expression: blank and searching, as if a word were on the tip of his tongue.
+Only these three are in the picture: no fourth figure, no copy of any of them.
+SURREAL DETAIL: none of the three casts any shadow on the backdrop.
+[Style Bible]
+```
+
+### C15 Her father, young, in the wasp memory (tier C: one flashback in 3.2)
+
+**Reference sheet** (attach the approved sheet of her father: the same man, thirty years younger):
+```
+[Reference sheet frame]
+The heroine's father as he was thirty years ago, a Chinese man of about thirty-four, about 1.72 m, lean. An original, unknown person who resembles no real actor, celebrity or public figure. He is unmistakably the SAME man as the attached sheet, younger: the same round mild face and kind eyes behind the same round wire glasses, but a full head of thick black hair, smooth skin, slimmer. A real living man photographed in a studio, real human proportions. Clothing (the 1990s): a faded denim jacket over a checked flannel shirt, jeans, scuffed trainers. Posture: half turned as if to someone small behind him, one arm flung out, shouting "Run!". On his neck and hands, a few red wasp stings already swelling. Expression: frightened for someone else, and not for himself.
+SURREAL DETAIL: a single wasp sits on one lens of his glasses.
+[Style Bible]
+```
 ---
 
 ## 3b. Expression and pose sheets (movement library)
