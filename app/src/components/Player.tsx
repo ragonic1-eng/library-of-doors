@@ -22,6 +22,7 @@ import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TraceP
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { keepLine } from "@/lib/state/playlog";
 import WaitThread from "@/components/WaitThread";
+import { DECLINED, SEX_ACT } from "@/lib/story/limits";
 import { audioUrl, cachedUrl, inMemory, keepStorage, savedVoice, saveBook, saveFiles, saveVoices, scenesAhead, warm } from "@/lib/story/preload";
 import { THEME_URL } from "@/components/TitleControls";
 
@@ -1573,6 +1574,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   /** Her line (typed, or a tapped idea; a tapped exit carries its id as intent) goes to the character. */
   function send(line: string, intent?: string) {
     if (!line || busy || !scene.conversation) return;
+    if (SEX_ACT.test(line)) { keepLine(book.id, scene.id, "(game)", `declined (a sexual act): ${line}`); setInput(line); return softNote(DECLINED, 7000); }
     // Her own words that are one of the scene's ways out, word for word, are that way out, as if tapped (owner,
     // 2026-11-23: she typed "No. I'm going home." and was then asked to tap "No. I'm going home.").
     const plain = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
