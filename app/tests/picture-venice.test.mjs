@@ -46,7 +46,9 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
   assert.match(route, /UNDRESSED NOW \(they stay undressed in this frame\)/);
   assert.match(route, /except anyone listed under UNDRESSED NOW/);
   assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && bare\.includes\(p\.key\) && !REAL_PHOTO\.test\(p\.key\)\);/);
-  assert.match(route, /Naked, as the story says: /);
+  assert.ok(route.includes('no clothes at all, completely naked, the gown and everything else gone'), 'Venice is told plainly they wear nothing');
+  assert.ok(route.includes('NOT the clothes of the sheet when the story has them undressed'));
+  assert.ok(route.includes('Each person appears exactly once.'));
   assert.match(route, /Dressed as usual: /);
   assert.match(route, /if \(madeUp && bare\.length\) \{ const r = await onVenice\(\); if \(r\) return r; \}/);
   assert.match(route, /but undressed now, as the story has them/);
