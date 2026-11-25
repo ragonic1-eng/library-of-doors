@@ -4,8 +4,9 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, placeIn, bookOpenFor, developerOn, remember, restartBook, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
-import { lineFile } from "@/lib/story/lines";
+import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
+import { lineFile, lineId } from "@/lib/story/lines";
+import { eraseLines, keepSaid, loadBacklog, loadHeard, saveBacklog, saveHeard, type Said } from "@/lib/state/backlog";
 import { threadsOf } from "@/lib/story/threads";
 import { getCharacter } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
@@ -387,14 +388,42 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const [audioPanel, setAudioPanel] = useState(false);
   const sfxPlaying = useRef(new Set<HTMLAudioElement>()); // one-shot sound effects still sounding
   const ambRef = useRef<{ a: HTMLAudioElement | null; id: string | null }>({ a: null, id: null }); // the looping ambience bed
-  // Everything said recently (narrator and characters), to reread in the menu.
-  const backlog = useRef<{ who: string; text: string }[]>([]);
-  const logLine = (who: string, text: string) => {
-    const b = backlog.current;
-    if (b[b.length - 1]?.text === text) return;
-    b.push({ who, text });
-    if (b.length > 80) b.splice(0, b.length - 80);
+  // Everything said (narrator and characters), to reread and hear again in the menu. Kept on the phone for each book,
+  // so a reload loses nothing (visual-novel engines lessons, 2026-11-25; lib/state/backlog.ts). `voice`: "file" for a
+  // recorded narrator line, or the character whose made voice it was.
+  const backlog = useRef<Said[]>([]);
+  useEffect(() => { backlog.current = loadBacklog(book.id); }, [book.id]);
+  const logLine = (who: string, text: string, voice?: Said["voice"] | "file") => {
+    const b = keepSaid(backlog.current, { who, text, ...(voice === "file" ? { file: true } : voice ? { voice } : {}) });
+    if (b === backlog.current) return;
+    backlog.current = b;
+    saveBacklog(book.id, b);
     keepLine(book.id, sceneId, who, text); // kept for the owner to read afterwards (lib/state/playlog.ts)
+  };
+  // The narrator lines she has heard in this book (by line id): a held Skip passes those and stops at the first she has
+  // not heard (Ren'Py's "skip seen text"). Held again there, it passes new lines too, to the end of that stretch.
+  const heard = useRef<Set<string>>(new Set());
+  const skipNew = useRef(false);
+  const hear = (text: string) => {
+    const id = lineId(text);
+    if (heard.current.has(id)) return;
+    heard.current.add(id);
+    saveHeard(book.id, heard.current);
+  };
+  // Recent lines: one line heard again, alone (the story is paused while the menu is open); tapped again, it stops.
+  const replay = useRef<{ a: HTMLAudioElement; url?: string } | null>(null);
+  const replaySeq = useRef(0);
+  const [hearing, setHearing] = useState<number | null>(null);
+  const linesRef = useRef<HTMLUListElement>(null);
+  const stopReplay = () => {
+    replaySeq.current++;
+    const r = replay.current;
+    replay.current = null;
+    setHearing(null);
+    if (!r) return;
+    r.a.onended = r.a.onerror = null;
+    r.a.pause();
+    if (r.url) URL.revokeObjectURL(r.url);
   };
   // Skip: tap for one line, hold for the whole stretch.
   const skipAllRef = useRef(false);
@@ -984,11 +1013,17 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         if (token !== runRef.current) return false;
         const b = list[i];
         const next = list[i + 1];
+        // Held Skip passes what she has heard, and stops at the first line she has not (held again, it passes those too).
+        if (skipAllRef.current && i >= quiet && b.text && !skipNew.current && !heard.current.has(lineId(b.text))) {
+          skipAllRef.current = false;
+          skipNew.current = true;
+          softNote("A line you have not heard yet: Skip stops here. Hold Skip again to pass new lines too.", 6000);
+        }
         // Held Skip: run straight through to the end of this stretch, keeping the last picture.
         if (skipAllRef.current || i < quiet) {
           if (b.gesture?.reveal || b.gesture?.eyes) { setEyes(null); eyesClosed.current = false; } // passed over: her eyes are open
           show(b);
-          if (b.text) logLine("Narrator", b.text);
+          if (b.text) logLine("Narrator", b.text, book.unvoiced ? undefined : "file");
           continue;
         }
         // Her eyes open on this beat (a reveal hold): the dark comes first, the picture waits behind it, and its line is
@@ -1022,7 +1057,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         }
         const say = async (cut: Promise<void>) => {
           if (!b.text || token !== runRef.current) return;
-          await Promise.race([playLine(b.text, () => { if (token === runRef.current) { const who = b.who ? nameOf(b.who) : undefined; setSubtitle({ text: b.text!, hook: b.style === "hook", who }); logLine(who ?? "Narrator", b.text!); } }), cut]);
+          await Promise.race([playLine(b.text, () => { if (token === runRef.current) { const who = b.who ? nameOf(b.who) : undefined; setSubtitle({ text: b.text!, hook: b.style === "hook", who }); logLine(who ?? "Narrator", b.text!, book.unvoiced ? undefined : "file"); hear(b.text!); } }), cut]);
           setSubtitle(null);
         };
         // "You close your eyes": the picture darkens while the line is said, and her hold keeps them shut.
@@ -1097,6 +1132,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       return token === runRef.current;
     } finally {
       skipAllRef.current = false;
+      skipNew.current = false;
       if (token === runRef.current) { setSkippable(false); skipRef.current = null; }
     }
   };
@@ -1218,7 +1254,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     setBusy(false);
     setHistory([...before, ...extra, ...segs.map((s) => ({ role: "character" as const, text: s.text, who: s.name }))]);
     const fallback = book.scenes[sceneId]?.conversation?.name ?? nameOf(character);
-    for (const sg of segs) logLine(sg.name ?? fallback, sg.text);
+    for (const sg of segs) logLine(sg.name ?? fallback, sg.text, { character, ...(sg.speaker ? { speaker: sg.speaker } : {}) });
     // The words are up; if the voice is not, a bar says it is on its way, until it is heard (or never comes).
     const who = segs[0]?.name ?? fallback;
     let heard = false;
@@ -1648,6 +1684,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   function resumeAll() {
     if (!pausedRef.current) return;
     pausedRef.current = false;
+    // Back from a locked screen or another app: the phone may have put the voice mixer to sleep, and only phones with the
+    // keep-awake lock woke it again (voices would play unheard). Her tap to carry on wakes it.
+    if (mixer.current && mixer.current.state !== "running" && mixer.current.state !== "closed") void mixer.current.resume().catch(() => undefined);
     pausedMedia.current.forEach((m) => void m.play().catch(() => undefined));
     pausedMedia.current = [];
     if ("speechSynthesis" in window) window.speechSynthesis.resume();
@@ -1658,6 +1697,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     setMenu(view);
   }
   function closeMenu() {
+    stopReplay();
     setMenu(null);
     setSyncNote(null);
     if (!onHoldRef.current) resumeAll(); // paused from the drawer: closing the menu leaves it paused
@@ -1698,6 +1738,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (syncTimer.current) clearTimeout(syncTimer.current);
     stopAllVoices();
     eraseProfile();
+    eraseLines(); // her recent and heard lines in every book go too
     window.location.assign("/");
   }
   /** Developer: leave this scene now for the one that follows it, without answering or choosing. Nothing is earned or
@@ -1755,8 +1796,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       commit(loaded);
       setSyncNote(null);
       setCodeInput("");
-      const at = placeIn(loaded, book.id);
-      return at && book.scenes[at] ? at : book.start;
+      return resumeAt(loaded, book);
     } catch (e) {
       const msg = (e as Error).message;
       setSyncNote(!navigator.onLine ? "No internet connection. Connect, then try again." : /^[A-Z][^<{]*[.!]?$/.test(msg) && msg.length < 80 ? msg : "No save found for that code. Check it and try again.");
@@ -1771,7 +1811,16 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // Test-play from the Developer menu (/play/<book>?from=<scene>) starts at that scene, even in a book still being built.
     const from = new URLSearchParams(window.location.search).get("from");
     if (from && book.scenes[from]) setSceneId(from);
-    else { const at = placeIn(p, book.id); if (at && book.scenes[at]) setSceneId(at); }
+    else setSceneId(resumeAt(p, book));
+    // Heard lines; a save from before they were kept counts what she reached before as heard, all but where she is now.
+    const kept = loadHeard(book.id);
+    if (kept) heard.current = kept;
+    else {
+      const here = resumeAt(p, book);
+      const reached = visitedIn(p, book.id).filter((id) => id !== here).map((id) => book.scenes[id]).filter(Boolean);
+      heard.current = new Set(beatsOf(reached).filter((b) => b.text && !b.if && !b.unless).map((b) => lineId(b.text!)));
+      saveHeard(book.id, heard.current);
+    }
     profileRef.current = p;
     setProfile(p);
     // The books open in order: reached by a bookmark or a typed address before the book before it is finished, the page
@@ -2011,11 +2060,37 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   useEffect(() => {
     if (!menu || menu === "dev") return;
     menuRef.current?.querySelector<HTMLElement>("button, input")?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { if (menu === "main") closeMenu(); else setMenu("main"); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { if (menu === "main") closeMenu(); else { stopReplay(); setMenu("main"); } } };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menu]);
+  // Recent lines open on the newest line.
+  useEffect(() => { if (menu === "lines") linesRef.current?.lastElementChild?.scrollIntoView({ block: "end" }); }, [menu]);
+  /** Recent lines: hear one line again. A recorded line plays from the phone's copy (or its file); a character's line
+   *  is asked for again. Only one plays; the story stays paused under the menu. */
+  const hearAgain = async (l: Said, i: number) => {
+    const again = hearing === i;
+    stopReplay();
+    if (again) return;
+    const seq = replaySeq.current;
+    setHearing(i);
+    let src: string | null = null, url: string | undefined;
+    try {
+      if (l.file) { url = await audioUrl(lineUrl(l.text)).catch(() => undefined); src = url ?? lineUrl(l.text); }
+      else if (l.voice) { const v = await fetchVoice(l.text, l.voice.character, l.voice.speaker); if (v instanceof Blob) src = url = URL.createObjectURL(v); }
+    } catch { /* told below */ }
+    if (seq !== replaySeq.current) { if (url) URL.revokeObjectURL(url); return; }
+    if (!src) { setHearing(null); return softNote("That line cannot be heard again just now."); }
+    const a = new Audio(src);
+    a.volume = volRef.current.voice;
+    replay.current = { a, url };
+    const done = () => { if (replay.current?.a === a) stopReplay(); };
+    const lost = () => { if (replay.current?.a !== a) return; stopReplay(); softNote("That line cannot be heard again just now."); };
+    a.onended = done;
+    a.onerror = lost;
+    void a.play().catch(lost);
+  };
 
   // A picture drawn in the talk replaces the speaker's loop: the loop would cover it (2026-11-23).
   const talker = phase === "talk" && !layers[layers.length - 1]?.drawn ? scene.conversation?.character : undefined;
@@ -2877,12 +2952,19 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             {menu === "lines" && (
               <>
                 {menuHead("Recent lines")}
-                <ul className="backlog">
+                <ul className="backlog" ref={linesRef}>
                   {backlog.current.length
-                    ? backlog.current.slice(-40).map((l, i) => <li key={i}><span className="who">{l.who}</span> {l.text}</li>)
+                    ? backlog.current.map((l, i) => (
+                        <li key={i}>
+                          {(l.file || l.voice) && (
+                            <button className={`hear${hearing === i ? " on" : ""}`} aria-label={hearing === i ? "Stop" : "Hear this line again"} onClick={() => void hearAgain(l, i)}>{hearing === i ? "■" : "▶"}</button>
+                          )}
+                          <span>{l.who && <span className="who">{l.who}</span>} {l.text}</span>
+                        </li>
+                      ))
                     : <li>Nothing has been said yet.</li>}
                 </ul>
-                <button onClick={() => setMenu("main")}>‹ Back</button>
+                <button onClick={() => { stopReplay(); setMenu("main"); }}>‹ Back</button>
               </>
             )}
             {menu === "settings" && (

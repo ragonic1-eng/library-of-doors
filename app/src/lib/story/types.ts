@@ -254,6 +254,7 @@ export interface Book {
   replyRules?: 2; // the second set of reply rules (plan-coraline.md, section 2): the character's own mask, her turn left to her, the senses
   places?: Record<string, Place>; // the world she may roam in free play (Imagine.roam)
   sounds?: { music: string[]; ambience: string[]; sfx: Record<string, string> }; // every sound the book owns (sfx: id -> what it is), the lists a written beat may pick from
+  renamed?: Record<string, string>; // a scene id that was changed -> its new id, so a save made before the change lands in the same place (scripts/check-saves.mjs)
   feathers?: Record<string, [number, number]>; // Matthew the raven hidden in one still per chapter: still id -> his centre (0..1 of the picture's width, height)
 }
 

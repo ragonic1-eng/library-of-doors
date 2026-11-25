@@ -185,6 +185,17 @@ export function placeIn(p: Profile, bookId: string): string | null {
   return p.places?.[bookId] ?? (p.position?.book === bookId ? p.position.scene : visitedIn(p, bookId).at(-1) ?? null);
 }
 
+/** Where she picks up in a book, even after an update (visual-novel engines lessons, 2026-11-25: her save survives
+ *  every update): her place; a scene renamed since goes to its new name (Book.renamed); a scene gone takes her to the
+ *  latest scene she reached that is still there; only with none of those does the book open at its start. */
+export function resumeAt(p: Profile, book: Pick<Book, "id" | "start" | "scenes" | "renamed">): string {
+  const live = (id: string | null | undefined) => {
+    for (let n = 0; id && n < 5; n++, id = book.renamed?.[id]) if (book.scenes[id]) return id;
+    return null;
+  };
+  return live(placeIn(p, book.id)) ?? [...visitedIn(p, book.id)].reverse().map(live).find(Boolean) ?? book.start;
+}
+
 /** She is at this scene of this book now. */
 export function withPlace(p: Profile, bookId: string, scene: string): Profile {
   return { ...p, position: { book: bookId, scene }, places: { ...(p.places ?? {}), [bookId]: scene } };
