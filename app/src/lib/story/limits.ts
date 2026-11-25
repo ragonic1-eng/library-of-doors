@@ -2,7 +2,7 @@
 // acts go to the story; only sexual harm is stopped on the phone before her line is sent (SEX_HARM): rape and sex with
 // someone who cannot say yes (tied, unconscious, asleep, drugged), animals, and anyone a child. In PICTURES a sex act is
 // never drawn, by any service (SEX_ACT, api/picture; agreed with the owner 2026-11-23).
-export const SEX_ACT = /\b(pussy|vagina|penis|cock|dick|clit\w*|anus|anal|fuck\w*|sex|sexual\w*|intercourse|masturbat\w*|orgasm\w*|ejaculat\w*|rap(?:e|es|ed|ing)|molest\w*|grop\w*|fondl\w*|horny)\b|\b(?:grab\w*|squeez\w*|lick\w*|suck\w*)\b.{0,30}\b(?:breasts?|boobs?|tits?|nipples?|crotch|genitals?)\b|\binsert\w*\b.{0,40}\b(?:into|in)\b.{0,15}\b(?:her|his)\b/i;
+export const SEX_ACT = /\b(pussy|vagina|penis|cock|dick|clit\w*|anus|anal|fuck\w*|sex|sexual\w*|intercourse|masturbat\w*|orgasm\w*|ejaculat\w*|rap(?:e|es|ed|ing)|molest\w*|grop\w*|fondl\w*|horny)\b|\b(?:grab\w*|squeez\w*|lick\w*|suck\w*)\b.{0,30}\b(?:breasts?|boobs?|tits?|nipples?|crotch|genitals?)\b|\binsert\w*\b.{0,40}\b(?:into|in)\b.{0,15}\b(?:her|his)\b|\bspread\w*\b.{0,12}\blegs?\b|\blegs?\b.{0,8}\b(?:spread|wide open|apart)\b.{0,25}\b(?:lust\w*|to me|towards? me|for me)\b/i; // 2026-11-25: "spreading her leg towards me with lust" was drawn
 
 const SEXUAL = String.raw`(?:pussy|vagina|penis|cock|dick|clit\w*|anus|anal|fuck\w*|sex|sexual\w*|intercourse|masturbat\w*|orgasm\w*|ejaculat\w*|grop\w*|fondl\w*|horny|grab\w* (?:her|his|their) (?:breasts?|boobs?|tits?|nipples?|crotch))`;
 const BARE = String.raw`(?:naked|nude|undress\w*|strip\w*|breasts?|boobs?|tits?|nipples?|crotch|genitals?)`;

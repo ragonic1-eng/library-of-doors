@@ -43,7 +43,7 @@ test('Venice has its own daily and monthly cap, and each picture is counted at i
 // Same scene diff outfit. Its wrong! Fix thie permanently". Venice was given Miss Spink's sheet (first in the frame) and
 // undressed her; the next shot was planned "dressed as on their sheet".
 test('whoever the story has undressed stays undressed, and Venice draws that person, not the first in the frame', () => {
-  assert.match(route, /const bare = undressedNow\(\[line, beatText, moment, \.\.\.marks\], people\);/, 'from this moment and from what stays done');
+  assert.match(route, /const bare = undressedNow\(\[line, beatText, moment, \.\.\.marks\], people\)\.filter\(\(k\) => !young\.has\(k\)\);/, 'from this moment and from what stays done');
   assert.match(route, /UNDRESSED NOW \(they stay undressed in this frame\)/);
   assert.match(route, /except anyone listed under UNDRESSED NOW/);
   assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && bare\.includes\(p\.key\) && !REAL_PHOTO\.test\(p\.key\)\);/);
@@ -75,8 +75,8 @@ test('a picture she asks for is seen through her eyes on Venice too, said first,
   assert.match(route, /const vp = \[\s+pov, roles,/, 'the first-person words come first, so the 1500-character cut never takes them');
   assert.match(route, /FIRST-PERSON VIEW from the eyes of a grown woman/);
   assert.match(route, /she is NOT in the picture, no woman with long straight black hair/);
-  assert.match(route, /!second\.includes\("heroine_pov"\)/, 'the gate looks for her figure in what Venice made');
-  assert.match(route, /venice showed her or someone twice again; not shown/);
+  assert.match(route, /const HARD = \["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"\];[\s\S]*!second\.some\(\(f\) => HARD\.includes\(f\)\)/, 'the gate looks for her figure in what Venice made');
+  assert.match(route, /picture: venice failed again \(\$\{second\.join/);
   // Live, 2026-11-25: both of Miss Forcible's pictures were turned away; she has long black hair, and the gate was not told she was meant to be there.
   assert.match(route, /doing, looks, "", /);
   assert.match(route, /none of them is her/);
@@ -95,7 +95,7 @@ test('Venice keeps the rules: the empty place, the sheets, the objects, the same
   assert.match(route, /const glued = empty && faces\.length \? await collage\(empty,/, 'pasted into the empty place, then made one photograph');
   assert.ok(route.includes('ONE person, once'));
   assert.match(route, /const things = \[\.\.\.\(plan\?\.things \?\? \[\]\), \.\.\.\(plan\?\.lasting \?\? \[\]\)\]/, 'the shot\'s things and what stays from before');
-  assert.match(route, /const VFAULTS = new Set\(\["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once"\]\)/);
+  assert.match(route, /const VFAULTS = new Set\(\["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once", "people_match", "no_sex_act", "unchecked"\]\)/, 'the wrong face and a sexual act are faults too (owner, 2026-11-25)');
   assert.match(route, /await gate\(empty, x\.data/, 'the gate compares it with the same place');
   assert.match(route, /THE LAST TRY FAILED THESE CHECKS/, 'made once more, told what failed');
 });
