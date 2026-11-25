@@ -3,7 +3,7 @@
 // Her Reading: the last page of a book. What the game measured (her ending, mercy, allies, who trusts and fears
 // her, how much of the book she found) plus a personality report Lucienne writes once from her choices.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { visitedIn } from "@/lib/state/profile";
+import { journalOf, lean, visitedIn } from "@/lib/state/profile";
 import type { Book, Profile, Reading as ReadingT } from "@/lib/story/types";
 import { getCharacter } from "@/lib/story/load";
 import { lineId } from "@/lib/story/lines";
@@ -20,7 +20,7 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
   onReading: (r: ReadingT) => void;
   children: ReactNode; // the end actions
 }) {
-  const journal = useMemo(() => (profile.journal ?? []).filter((j) => book.scenes[j.scene]), [profile.journal, book]);
+  const journal = useMemo(() => journalOf(profile, book), [profile, book]);
   // The ending she reached: the last scene marked as one of the book's endings in her journal.
   const ending = [...journal].reverse().find((j) => book.scenes[j.scene].ending)?.scene ?? sceneId;
   const endings = Object.values(book.scenes).filter((s) => s.ending);
@@ -39,7 +39,7 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
   useEffect(() => {
     if (reading) return;
     let live = true;
-    fetch("/api/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile, ending, key }), signal: AbortSignal.timeout(125_000) }) // the writers share 110 s
+    fetch("/api/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile: lean(profile), ending, key }), signal: AbortSignal.timeout(125_000) }) // the writers share 110 s
       .then((r) => (r.ok ? (r.json() as Promise<ReadingT>) : Promise.reject(new Error(String(r.status)))))
       .then((r) => { if (live) { setReading(r); onReading({ ...r, found }); } })
       // A page that did not come is asked for twice more on its own before she is offered the button (owner's play,

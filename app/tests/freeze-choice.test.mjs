@@ -32,7 +32,7 @@ test('the moment stands still: drained picture, slowed sparks, music under a hea
   assert.match(player, /const frozen = phase === "choose" && !!crisis && !holdChoice;/);
   assert.match(player, /\$\{frozen \? "frozen" : ""\}/, 'the picture drains');
   assert.match(css, /\.sway\.frozen \.film \{ filter: saturate\(0\.3\)/);
-  assert.match(player, /<Ambience fx=\{fx\} frozen=\{frozen\} \/>/);
+  assert.match(player, /<Ambience fx=\{fx\} frozen=\{frozen\} paused=\{!!menu \|\| onHold\} \/>/);
   assert.match(fx, /\* \(slow\.current \? 0\.05 : 1\)/, 'sparks and mist all but stop');
   assert.match(player, /if \(!frozen\) return;\s+duck\(\);\s+if \(book\.sounds\?\.sfx\?\.heartbeat\) playSfx\("heartbeat"\);\s+return \(\) => unduck\(\);/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.crisis-side/);

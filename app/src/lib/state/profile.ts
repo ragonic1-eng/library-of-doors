@@ -201,6 +201,16 @@ export function withPlace(p: Profile, bookId: string, scene: string): Profile {
   return { ...p, position: { book: bookId, scene }, places: { ...(p.places ?? {}), [bookId]: scene } };
 }
 
+/** Her journal for one book. Scene ids repeat across the books (19 are shared by the Sandman and Neverwhere), so an
+ *  entry names its book since 2026-11-25; an older entry without one counts wherever its scene exists, as before
+ *  (audit: another book's choices were read into a book's ending page under its own scene titles). */
+export function journalOf(p: Pick<Profile, "journal">, book: { id: string; scenes: Record<string, unknown> }): NonNullable<Profile["journal"]> {
+  return (p.journal ?? []).filter((j) => (j.book ?? book.id) === book.id && Object.hasOwn(book.scenes, j.scene));
+}
+/** The save as the writers need it: without the checkpoints, which are copies of her state at every chapter opening
+ *  and made each request tens of kilobytes heavier (audit, 2026-11-25). The save itself keeps them. */
+export const lean = (p: Profile): Profile => ({ ...p, checkpoints: undefined });
+
 /** One book starts again; the other books keep their place, their flags and what was reached in them ("Start over" in
  *  one book used to wipe every book). What she is (traits, relics, what the world remembers) goes back to how it stood
  *  when she first opened this book, when that was kept; a save from before that starts those afresh, as it always did. */

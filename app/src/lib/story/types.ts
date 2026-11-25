@@ -304,7 +304,7 @@ export interface Profile {
   playerModel: PlayerModel;
   position: { book: string; scene: string } | null; // where she last played: the book she is in now
   places?: Record<string, string>; // book id -> the scene she is at in that book (each book keeps its own place)
-  journal?: { scene: string; recap: string; choice?: string }[]; // what she has lived through, for "Story so far"
+  journal?: { scene: string; recap: string; choice?: string; book?: string }[]; // `book` since 2026-11-25: scene ids repeat across books // what she has lived through, for "Story so far"
   visited?: string[]; // Sandman scene ids reached, latest visit last (chapters, and how other books remember it)
   visitedBy?: Record<string, string[]>; // the same for every later book, kept apart because scene ids repeat between books
   checkpoints?: Record<string, Checkpoint>; // "<book>:<scene>" -> her state on arriving there, for dead ends that send her back

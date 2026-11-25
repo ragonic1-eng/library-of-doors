@@ -148,11 +148,14 @@ const EXTRA: Partial<Record<Fx, () => Extra>> = {
   },
 };
 
-export default function Ambience({ fx, frozen }: { fx?: Fx; frozen?: boolean }) {
+export default function Ambience({ fx, frozen, paused }: { fx?: Fx; frozen?: boolean; paused?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   // A freeze-frame choice: the sparks and mist all but stop, as if time had (Player, scene.crisis).
   const slow = useRef(frozen);
   slow.current = frozen;
+  // Paused (the menu, or the drawer's Pause): the sparks and mist hold still with the picture (audit, 2026-11-25).
+  const halt = useRef(paused);
+  halt.current = paused;
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas || !fx || fx === "flicker") return;
@@ -171,6 +174,7 @@ export default function Ambience({ fx, frozen }: { fx?: Fx; frozen?: boolean }) 
     resize();
     const ps = Array.from({ length: spec.n }, () => spec.make(w, h, true));
     const tick = (now: number) => {
+      if (halt.current) { last = now; raf = requestAnimationFrame(tick); return; }
       const dt = Math.min(3, (now - last) / 16.7) * (slow.current ? 0.05 : 1);
       last = now;
       ctx.clearRect(0, 0, w, h);

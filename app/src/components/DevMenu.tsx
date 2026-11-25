@@ -38,7 +38,7 @@ function allBeats(sc: Scene): Beat[] {
 export default function DevMenu(props: Props) {
   // Only ever rendered after a tap in the game, so the browser's session storage is there to read.
   const [unlocked, setUnlocked] = useState(() => { try { return sessionStorage.getItem(UNLOCK_KEY) === "1"; } catch { return false; } });
-  return unlocked ? <DevBooks {...props} /> : <Lock onUnlock={() => { try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch { /* ignore */ } setUnlocked(true); }} onClose={props.onClose} />;
+  return unlocked ? <DevBooks {...props} /> : <DevLock onUnlock={() => { try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch { /* ignore */ } setUnlocked(true); }} onClose={props.onClose} />;
 }
 
 /** The menu can show any book's map, including one still being planned; the one being played is the default. */
@@ -64,7 +64,8 @@ function DevBooks(props: Props) {
   );
 }
 
-function Lock({ onUnlock, onClose }: { onUnlock: () => void; onClose: () => void }) {
+/** The owner's code pad. Also opened from the main menu's Settings (TitleSettings.tsx). */
+export function DevLock({ onUnlock, onClose }: { onUnlock: () => void; onClose: () => void }) {
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
   const press = async (d: string) => {

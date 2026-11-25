@@ -28,6 +28,7 @@ export interface LibraryBook {
 }
 
 const LANTERN = { x: 0.502, y: 0.76 };
+const PARTS = ["Book One", "Book Two", "Book Three", "Book Four", "Book Five"], ROMAN = ["I", "II", "III", "IV", "V"];
 // The nameplates stand in one row across the doors, at the same height, each no wider than the space to its neighbours,
 // so they can never run into each other (owner, 2026-11-18: "I dont want button to scatter like this").
 const PLATE_ROW = 0.55;
@@ -56,6 +57,8 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
   const [unsaved, setUnsaved] = useState(false); // sent back by the offline worker: that book is not on this phone yet
   const [sealed, setSealed] = useState<Record<string, string>>({}); // book id -> the book to finish first ("Book One")
   const [here, setHere] = useState<string | null>(null); // the door that is hers now: the book she last played, or Book One
+  const [devTick, setDevTick] = useState(0);
+  const [peek, setPeek] = useState<string | null>(null); // the book whose row she is touching: its door glows
   const img = useRef<HTMLImageElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const going = useRef(false);
@@ -104,7 +107,13 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
     setHere((w[opens[last]?.id] === "Finished" && opens[last + 1] ? opens[last + 1] : opens[last])?.id ?? null);
     }, 0);
     return () => clearTimeout(t);
-  }, [books]);
+  }, [books, devTick]);
+  // Developer mode switched on or off in Settings (TitleSettings.tsx): the doors are reckoned again.
+  useEffect(() => {
+    const again = () => setDevTick((n) => n + 1);
+    document.addEventListener("lod:dev", again);
+    return () => document.removeEventListener("lod:dev", again);
+  }, []);
 
   // Where the doors and the lantern are on screen right now (the picture is fitted to the screen and slowly moves).
   useEffect(() => {
@@ -168,6 +177,8 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
     setTimeout(whole, STUCK_MS);
   };
 
+  // The books in reading order (the doors in the picture stand Two, Three, Four, One).
+  const shelf = [...books].sort((x, y) => PARTS.indexOf(x.part) - PARTS.indexOf(y.part));
   const src = `${CLIP_BASE}/${picture}`;
   const wants = read("dedication", "") !== "seen"; // the dedication is said once per phone
 
@@ -187,15 +198,50 @@ export default function Library({ books, picture, clip }: { books: LibraryBook[]
         <p className="sub">for Aurie</p>
       </div>
       {lit !== "dark" && wants && <p className="dedication library-dedication" onAnimationEnd={() => { try { localStorage.setItem("lod.dedication", "seen"); } catch { /* private mode */ } }}>Specially prepared and programmed for Charmaine Lim</p>}
-      {lit === "lit" && !through && <p className="library-prompt">{unsaved ? "Connect once to save that book" : "Choose a door"}</p>}
+      {/* The main menu (owner, 2026-11-25: "throwing buttons around ... untidy"): one panel over the bookshelves at the
+          left, where no door is hidden: the title, the four books in reading order with her own as the lit "Continue"
+          row, and (from TitleControls) one footer row for settings, music and full screen. The doors carry no labels:
+          the door of the row she touches glows instead. */}
+      {lit === "lit" && !through && (
+        <nav className="library-menu" aria-label="The books">
+          <header className="lm-head">
+            <p className="lm-kicker">for Aurie</p>
+            <h2>The Library<br />of Doors</h2>
+            <span className="lm-rule" aria-hidden="true" />
+          </header>
+          <ol className="lm-books">
+            {shelf.map((b, n) => {
+              const mine = here === b.id, shut = !!sealed[b.id] || b.state !== "open";
+              const state = sealed[b.id] ? `After ${sealed[b.id]}` : b.state !== "open" ? "Not yet written" : !where[b.id] ? "Begin" : where[b.id] === "Finished" ? "Finished · open again" : where[b.id];
+              return (
+                <li key={b.id}>
+                  <button className={`lm-book ${mine ? "mine" : ""} ${shut ? "shut" : ""} ${notYet === b.id ? "nudge" : ""}`} onClick={() => enter(b)} onPointerEnter={() => setPeek(b.id)} onPointerLeave={() => setPeek(null)} onFocus={() => setPeek(b.id)} onBlur={() => setPeek(null)}
+                    aria-label={sealed[b.id] ? `${b.part}, ${b.title}: finish ${sealed[b.id]} first` : b.state === "open" ? `${b.part}, ${b.title}: ${!where[b.id] ? "begin" : where[b.id] === "Finished" ? "finished, open again" : `continue, ${where[b.id]}`}` : `${b.part}, ${b.title}: not yet written`}>
+                    <span className="lm-num" aria-hidden="true">{ROMAN[n] ?? n + 1}</span>
+                    <span className="lm-text">
+                      {mine && <span className="lm-do">{!where[b.id] ? "Begin" : where[b.id] === "Finished" ? "Finished" : "Continue"}</span>}
+                      <span className="lm-name">{b.title}</span>
+                      {!(mine && !where[b.id]) && <span className="lm-state">{mine && where[b.id] === "Finished" ? "Open again" : state}</span>}
+                    </span>
+                    <span className="lm-mark" aria-hidden="true">
+                      {shut
+                        ? <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><rect x="5.5" y="10.5" width="13" height="9" rx="1.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>
+                        : <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {unsaved && <p className="lm-note">Connect once to save that book on this phone.</p>}
+        </nav>
+      )}
       {lit === "lit" && !through && books.map((b) => {
         const s = spots[b.id];
         if (!s) return null;
-        const state = sealed[b.id] ? `After ${sealed[b.id]}` : b.state !== "open" ? "Not yet written" : !where[b.id] ? "Begin" : where[b.id] === "Finished" ? "Finished" : "Continue";
         return (
-          <button key={b.id} className={`hot ${sealed[b.id] ? "sealed" : b.state} ${here === b.id ? "here" : ""} ${notYet === b.id ? "shut" : ""}`} style={{ left: s.left, top: s.top, width: s.width, height: s.height }} onClick={() => enter(b)} aria-label={sealed[b.id] ? `${b.part}, ${b.title}: finish ${sealed[b.id]} first` : b.state === "open" ? `${b.part}, ${b.title}: ${!where[b.id] ? "begin" : where[b.id] === "Finished" ? "finished" : "continue"}` : `${b.part}, ${b.title}: not yet written`}>
+          <button key={b.id} className={`hot ${sealed[b.id] ? "sealed" : b.state} ${here === b.id ? "here" : ""} ${peek === b.id ? "peek" : ""} ${notYet === b.id ? "shut" : ""}`} style={{ left: s.left, top: s.top, width: s.width, height: s.height }} onClick={() => enter(b)} tabIndex={-1} aria-hidden="true">
             <i aria-hidden="true" />
-            <span className="hot-plate" style={{ top: s.plateTop, width: s.plateW }}><span className="hot-part">{b.part}</span><span className="hot-name">{b.title}</span><span className="hot-where">{state}</span></span>
           </button>
         );
       })}

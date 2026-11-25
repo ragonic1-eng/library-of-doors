@@ -33,7 +33,7 @@ async function keepShell() {
   // room came back black with no doors to touch (owner, 2026-11-12: "the game just jam at home menu").
   const media = [...new Set((html.match(/src="[^"]+\.(?:jpg|jpeg|png|webp|mp4)(?:\?[^"]*)?"/g) || []).map((m) => new URL(m.slice(5, -1), self.location.origin).href))];
   for (const m of media) {
-    if (await caches.match(m)) continue;
+    if (await cache.match(m)) continue; // this shell, not any cache: the old shell is deleted on activate, and the library picture went with it (audit, 2026-11-25)
     const r = await fetch(m).catch(() => null);
     if (r && r.ok) await cache.put(m, r);
   }
