@@ -1613,6 +1613,28 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .gesture-layer.finding { pointer-events: none; }
 .gesture-layer.finding .find-field { pointer-events: auto; }
 
+/* The games made harder (owner, 2026-11-25: "too easy for a 38 yr old lady ... make it more exciting"). */
+/* Find, by her own light: the picture dark but for a circle that follows her finger; the thing glints inside it. */
+.find-dark {
+  position: fixed; inset: 0; z-index: 12; pointer-events: none;
+  background: radial-gradient(circle at var(--fx, 50%) var(--fy, 42%), transparent 0, transparent 64px, rgba(0, 0, 0, 0.5) 112px, rgba(0, 0, 0, 0.88) 190px);
+  animation: fade-in 0.9s ease both;
+}
+.gesture.find { position: relative; z-index: 14; }
+.find-glint { position: fixed; z-index: 13; pointer-events: none; width: 26px; height: 26px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 216, 0.95) 0, rgba(201, 162, 74, 0.55) 35%, transparent 70%); animation: find-glint 0.9s ease-in-out infinite; }
+@keyframes find-glint { 0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.7); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } }
+/* Hold steady: the ring drifts from side to side and her finger must stay on it. */
+.gesture.hold.drift .hold-pad { animation: hold-drift 3.6s ease-in-out infinite; }
+@keyframes hold-drift { 0%, 100% { translate: 0 0; } 25% { translate: 17vw -3dvh; } 75% { translate: -17vw 2dvh; } }
+.stage.halted .hold-pad { animation-play-state: paused !important; }
+/* Tap: the ring's jump is quick, so she has to chase it. */
+.tap-pad { transition: translate 0.16s ease-out; }
+/* Trace, from memory: the guide fades once she begins; it stays after two broken lines. */
+.trace-guide { transition: opacity 0.3s ease; }
+.trace.memory.drawing .trace-guide { opacity: 0; transition: opacity 1.1s ease 0.3s; }
+@media (prefers-reduced-motion: reduce) { .gesture.hold.drift .hold-pad, .find-glint { animation: none; } .find-dark { display: none; } }
+
 /* --- A stretch she steers herself (components/Imagine.tsx): written beats of several voices, read a paragraph at a time --- */
 .talk.imagine { z-index: 12; }
 .transcript.beat { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 1.2rem); mask-image: linear-gradient(180deg, transparent, #000 1.2rem); padding-top: 1rem; }

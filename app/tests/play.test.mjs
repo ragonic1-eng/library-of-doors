@@ -76,7 +76,7 @@ test('A6: every talk has a way out at its last exchange', () => {
 test('A3, A4: a gesture says what her hand must do, and its clock waits for her hand', () => {
   const pads = src('components/Gestures.tsx');
   assert.match(pads, /Press and hold the ring/);
-  assert.match(pads, /Tap fast, again and again/);
+  assert.match(pads, /Tap fast: it will not stay still/);
   for (const pad of ['TapPad', 'HoldPad', 'SwipePad']) assert.match(pads, new RegExp(`export function ${pad}\\([^)]*onStart`), `${pad} tells the player when her hand first lands`);
   const player = src('components/Player.tsx');
   assert.match(player, /const byHand = clock && \["hold", "tap", "swipe"\]\.includes\(b\.gesture\.kind\)/);
