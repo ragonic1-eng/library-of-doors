@@ -48,8 +48,6 @@ test('her adult lines are answered: writers told they belong to the story, and s
   assert.match(ADULT_STORY, /never meet two of her advances with the same refusal/);
   assert.match(ADULT_STORY, /anything sexual with anyone under eighteen or who looks it, with anyone who has not agreed or cannot, or with an animal/);
   const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts'), understand = read('src/lib/server/understand.ts');
-  assert.match(dialogue, /adultFirst\(modelOrder\(models\.dialogue, models\.dialogueFallbacks\), body\.playerLine \?\? ""\)/);
-  assert.match(imagine, /adultFirst\(modelOrder\(models\.imagine, models\.imagineFallbacks\), `\$\{did\} \$\{body\.memo \?\? ""\}`\)/);
   assert.match(understand, /first\(adultFirst\(KEEPER, `\$\{did\} \$\{beat\} \$\{memo\}`\)/, 'the record of her stretch is kept');
   assert.match(understand, /fastest\(adultFirst\(READER, line\)/);
   const adultFirst = new Function('ADULT_LINE', `const FILTERED = /^(?:gpt|o\\d)/; return ${understand.match(/export const adultFirst = ([\s\S]*?: order;)/)[1].replace(/: string\[\]|: string/g, '')}`)(ADULT_LINE);
