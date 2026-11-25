@@ -2845,7 +2845,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       {gesture && (
         <section className={`gesture-layer ${gesture.within && gesture.fail ? "urgent" : ""} ${gesture.kind === "find" ? "finding" : ""}`} key={gesture.key}>
           {gesture.kind === "hold"
-            ? <HoldPad prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : gesture.eyes === "closed" ? "Keep them shut…" : undefined} onProgress={gesture.reveal ? setEyes : gesture.eyes === "closed" ? (k: number) => setEyes(k > 0 ? 0.1 : 1) : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
+            ? <HoldPad calm={!!gesture.reveal || !!gesture.fail} prompt={gesture.prompt} ms={gesture.ms ?? 4500} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} whispers={gesture.whispers} holdingPrompt={gesture.reveal ? "Keep them open…" : gesture.eyes === "closed" ? "Keep them shut…" : undefined} onProgress={gesture.reveal ? setEyes : gesture.eyes === "closed" ? (k: number) => setEyes(k > 0 ? 0.1 : 1) : undefined} onPulse={() => feel("heartbeat")} onDone={() => { feel("tap"); gestureDone.current?.(); }} />
             : gesture.kind === "tap"
               ? <TapPad prompt={gesture.prompt} count={gesture.count ?? 10} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} onTap={() => feel("tap")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
               : gesture.kind === "find" && gesture.spot

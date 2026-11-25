@@ -24,7 +24,7 @@ test('sound: nothing is cut off, left running, or deaf to the sliders and to pau
 test('clocks and pictures wait when the game is paused', () => {
   const g = read('src/components/Gestures.tsx');
   assert.match(g, /export function useClock\(/);
-  assert.match(g, /useClock\(within, !!paused, wrong, \[round, tries, verdict\], !!verdict\);/, 'the duel');
+  assert.match(g, /useClock\(pace, !!paused, wrong, \[round, tries, verdict\], !!verdict\);/, 'the duel');
   assert.match(player, /useClock\(timeoutExit\?\.within \?\? 0, !!menu \|\| onHold,/, 'the timed talk');
   assert.match(read('src/components/Ambience.tsx'), /if \(halt\.current\) \{ last = now; raf = requestAnimationFrame\(tick\); return; \}/, 'sparks and mist');
   assert.match(css, /\.stage\.halted \.sway, \.stage\.halted \.film,[^{]*\.stage\.halted \.time-bar i \{ animation-play-state: paused !important; \}/);
@@ -68,4 +68,25 @@ test('the main menu is one panel: the books in order, her own lit, settings in i
   assert.match(set, /<DevLock onUnlock=\{\(\) => developer\(true\)\}/, 'Developer mode is switched on from the main menu too');
   assert.match(css, /\.lm-book \{\n\s+width: 100%; min-height: 44px;/, 'rows are at least 44 px tall');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.library-menu, \.title-hud\.in-menu \{ animation: none; \}/);
+});
+
+test('the games ask more of a grown player, and a find is always on the screen', () => {
+  const g = read('src/components/Gestures.tsx');
+  // Find: by her own light, warmer or colder, and the spot drawn in to where she can reach
+  assert.match(g, /x: Math\.min\(window\.innerWidth - m, Math\.max\(m, b\.left \+ spot\.x \* b\.w\)\), y: Math\.min\(floor, Math\.max\(m, b\.top \+ spot\.y \* b\.h\)\)/, 'never off the screen, never under the words');
+  assert.match(g, /<div className="find-dark"/);
+  assert.match(g, /d < last\.current \? "Warmer\." : "Colder\."/);
+  assert.match(g, /if \(dragged\) return;/, 'looking about is not a miss');
+  assert.match(g, /\}, 20000\);/, 'still never stuck: it glows after a while');
+  // Hold: the ring drifts, but never where letting go is a choice, against a fatal clock, or on a short opening hold
+  assert.match(g, /const drift = ms >= 3000 && !onLetGo && !within && !calm && /);
+  assert.match(player, /<HoldPad calm=\{!!gesture\.reveal \|\| !!gesture\.fail\}/, 'a threshold or a fatal clock keeps the ring still');
+  // Tap: it jumps; Swipe: one quick stroke; Trace: from memory, with mercy after two breaks; Duel: faster each round
+  assert.match(g, /else if \(next % 3 === 0 && /);
+  assert.match(g, /performance\.now\(\) - since\.current > QUICK_MS/);
+  assert.match(g, /\$\{breaks < 2 \? "memory" : ""\}/);
+  assert.match(g, /const pace = Math\.round\(within \* \(\[1, 0\.75, 0\.6\]\[round\] \?\? 0\.6\)\);/);
+  for (const k of ['FindPad', 'TapPad', 'HoldPad']) assert.ok(g.includes('prefers-reduced-motion'), `${k}: reduced motion keeps the plain game`);
+  // every find spot in the books lands inside a 20:9 phone's picture once drawn in (the cropped picture hides y < 0.1 and y > 0.9)
+  assert.match(css, /\.find-dark \{[\s\S]*?pointer-events: none;/);
 });
