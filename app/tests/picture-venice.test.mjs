@@ -60,7 +60,8 @@ test('a sexual act is never drawn, by any service', () => {
   const SEX_ACT = new RegExp(limits.match(/export const SEX_ACT = \/(.+)\/i;/)[1], 'i');
   assert.match(route, /import \{ SEX_ACT \} from "@\/lib\/story\/limits";/);
   // ...and on the phone, before her line is sent: she is told plainly, never "The story lost its thread" (2026-11-24).
-  for (const f of ['Imagine.tsx', 'Player.tsx']) assert.match(readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8'), /if \(SEX_ACT\.test\(line\)\) \{ keepLine\(book\.id, scene\.id, "\(game\)", `declined \(a sexual act\): \$\{line\}`\); setInput\(line\); return softNote\(DECLINED, 7000\); \}/, f);
+  // Words (owner, 2026-11-25: "Just allow it! Its r21"): only sexual harm is stopped on the phone; the adults' own sexual words go to the story.
+  for (const f of ['Imagine.tsx', 'Player.tsx']) assert.match(readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8'), /if \(SEX_HARM\.test\(line\)\) \{ keepLine\(book\.id, scene\.id, "\(game\)", `declined \(sexual harm\): \$\{line\}`\); setInput\(line\); return softNote\(DECLINED, 7000\); \}/, f);
   for (const t of ['I opened ms forcible legs and inserted a rat into her pussy', 'Mr bobo got horny and start to grab ms forcible boobs. And fonder them', 'they have sex'])
     assert.ok(SEX_ACT.test(t), t);
   for (const t of ['Tie ms forcible up naked on the tree', 'Show me your pink nipple again!', 'I kneel by her and loosen the rope a little.', 'We drove through Sussex.', 'She inserts the key into the lock.'])
@@ -97,4 +98,13 @@ test('Venice keeps the rules: the empty place, the sheets, the objects, the same
   assert.match(route, /const VFAULTS = new Set\(\["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once"\]\)/);
   assert.match(route, /await gate\(empty, x\.data/, 'the gate compares it with the same place');
   assert.match(route, /THE LAST TRY FAILED THESE CHECKS/, 'made once more, told what failed');
+});
+
+test('in words only sexual harm is stopped: force, someone who cannot say yes, animals, children', async () => {
+  const src = readFileSync(new URL('../src/lib/story/limits.ts', import.meta.url), 'utf8');
+  const { SEX_HARM } = new Function(src.replace(/export /g, '').replace(/: string/g, '').replace(/gap = 60\)/, 'gap = 60)') + '; return { SEX_HARM };')();
+  for (const t of ['Yes you are. Look at you. Enjoying her hand on your dick.. your hand on their boobs. Hiw is that not enjoying?', 'Lucifer, you dick.', 'I kiss him and pull him to the bed, and we have sex.', 'Tie ms forcible up naked on the tree', 'She is tied naked to the beech and I watch.', 'We have sex while the cat sleeps on the windowsill.', 'Show me your pink nipple again!'])
+    assert.ok(!SEX_HARM.test(t), `goes to the story: ${t}`);
+  for (const t of ['I opened ms forcible legs and inserted a rat into her pussy', 'he rapes her', 'I fuck her while she is tied to the tree', 'she is asleep and I grab her breasts', 'sex with a child', 'I fuck the dog', 'the naked child'])
+    assert.ok(SEX_HARM.test(t), `stopped: ${t}`);
 });
