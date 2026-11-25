@@ -12,6 +12,7 @@
     "upload": "node scripts/upload-clips.mjs",
     "deploy": "node scripts/check-story.mjs && node --env-file=.env.local scripts/check-models.mjs && vercel deploy --prod --yes --cwd .. && node scripts/check-live.mjs",
     "check-live": "node scripts/check-live.mjs",
+    "check-saves": "node --env-file=../.env.local scripts/check-saves.mjs",
     "check": "node scripts/check-story.mjs && node scripts/check-coverage.mjs neverwhere && node scripts/audit-shots.mjs neverwhere",
     "prebuild": "node scripts/check-story.mjs && node scripts/check-coverage.mjs neverwhere"
   },

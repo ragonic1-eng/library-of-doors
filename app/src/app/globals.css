@@ -798,6 +798,11 @@ button.ghost { border-color: transparent; color: var(--dim); }
 @keyframes hold-fill { to { transform: scaleX(1); } }
 .backlog { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.92rem; line-height: 1.45; }
 .backlog .who { color: var(--accent); font-variant: small-caps; margin-right: 0.4em; }
+/* Recent lines: hear a line again (visual-novel engines lessons, 2026-11-25) */
+.backlog li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.menu-panel .backlog .hear { flex: none; width: 48px; min-height: 48px; height: 48px; padding: 0; text-align: center; border-radius: 50%; font-size: 0.8rem; line-height: 1; color: var(--accent); border-color: rgba(201, 162, 74, 0.45); }
+.menu-panel .backlog .hear.on { background: rgba(201, 162, 74, 0.2); }
+.backlog li > span { padding-top: 0.2rem; }
 .seg { display: flex; gap: 0.4rem; }
 .seg button { flex: 1; text-align: center; }
 .sample { font-size: calc(clamp(1.05rem, 2vw, 1.45rem) * var(--ts, 1)); text-align: center; margin: 0.4rem 0; }
