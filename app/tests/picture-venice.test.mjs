@@ -21,7 +21,8 @@ test('a moment Google will not draw is made on Venice, from the room still, filt
 test('faces from real photos (Aurie, Alex) never go to Venice', () => {
   // Live, 2026-11-24: the garden still (Aurie in it) was the edit's base; the woman undressed wore her wellingtons.
   assert.ok(!/venice\(room/.test(route) && !/image: room/.test(route), 'the scene picture never goes to Venice');
-  assert.match(route, /let v = await venice\(base, vp,/);
+  assert.match(route, /let v = await venice\(images, vp,/);
+  assert.match(route, /const images = \[\.\.\.\(empty \? \[empty\] : \[\]\), \.\.\.sheets\.map\(\(p\) => p\.sheet!\)\];/, 'only the empty place and made-up sheets');
   assert.match(route, /whatever of her shows is fully dressed/, 'Aurie is always clothed');
   assert.match(route, /const madeUp = !withSheets\.some\(\(p\) => REAL_PHOTO\.test\(p\.key\)\);/);
   const REAL_PHOTO = new RegExp(route.match(/const REAL_PHOTO = \/(.+)\/;/)[1]);
@@ -47,8 +48,8 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
   assert.match(route, /except anyone listed under UNDRESSED NOW/);
   assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && bare\.includes\(p\.key\) && !REAL_PHOTO\.test\(p\.key\)\);/);
   assert.ok(route.includes('no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing'), 'Venice is told plainly they wear nothing');
-  assert.ok(route.includes('NOT the clothes of the sheet when the story has them undressed'));
-  assert.ok(route.includes('Each person appears exactly once.'));
+  assert.ok(route.includes("but NOT the sheet's clothes"));
+  assert.ok(route.includes('Each person appears exactly once; nobody else.'));
   assert.match(route, /Dressed as usual: /);
   assert.match(route, /if \(madeUp && bare\.length\) \{ const r = await onVenice\(\); if \(r\) return r; \}/);
   assert.match(route, /but undressed now, as the story has them/);
@@ -70,10 +71,28 @@ test('a sexual act is never drawn, by any service', () => {
 // Owner, 2026-11-25: "When user type, when image is drawn ... render it as a first player view perspective. Meaning you
 // should not see aurie in scene" (the pictures she asks for, on Venice as on Google; the filmed moments keep her).
 test('a picture she asks for is seen through her eyes on Venice too, said first, and checked for her figure', () => {
-  assert.match(route, /const vp = `\$\{pov\}\$\{base \?/, 'the first-person words come first, so the 1500-character cut never takes them');
-  assert.match(route, /FIRST-PERSON VIEW: the camera is the eyes of the viewer/);
-  assert.match(route, /She is NOT in the picture: no woman with long straight black hair/);
-  assert.match(route, /\.includes\("heroine_pov"\)/, 'the gate looks for her figure in what Venice made');
-  assert.match(route, /venice showed her again; not shown/);
+  assert.match(route, /const vp = \[\s+pov, roles,/, 'the first-person words come first, so the 1500-character cut never takes them');
+  assert.match(route, /FIRST-PERSON VIEW from the eyes of a grown woman/);
+  assert.match(route, /she is NOT in the picture, no woman with long straight black hair/);
+  assert.match(route, /!second\.includes\("heroine_pov"\)/, 'the gate looks for her figure in what Venice made');
+  assert.match(route, /venice showed her or someone twice again; not shown/);
+  // Live, 2026-11-25: both of Miss Forcible's pictures were turned away; she has long black hair, and the gate was not told she was meant to be there.
+  assert.match(route, /doing, looks, "", /);
+  assert.match(route, /none of them is her/);
+  assert.ok(!/fully dressed\$\{wears/.test(route), 'her outfit is never named to Venice: it went onto the woman she saw (live, 2026-11-25)');
   assert.ok(!/Now show` : `[^`]*`\}: \$\{momentLine\}/.test(route), 'Venice is not told "She does this", which drew her');
+});
+
+// Owner, 2026-11-25: "even in Venice generation of image and scene the rule for generating still apply. Character looks
+// still follow character sheets. The environment do not change if its the same setting. The object stay consistent."
+test('Venice keeps the rules: the empty place, the sheets, the objects, the same gate', () => {
+  assert.match(route, /https:\/\/api\.venice\.ai\/api\/v1\/image\/multi-edit/, 'several pictures at once');
+  assert.match(route, /modelId: VENICE_EDIT, images: images\.slice\(0, 3\)/, 'three at most, its limit');
+  assert.match(route, /await picture\(`\$\{base\}\/plates\/\$\{here \?\? roam\[0\]\}\.jpg`\)/, 'the place she is in, empty');
+  assert.match(route, /is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light/);
+  assert.match(route, /is the reference sheet of \$\{p\.card\.name\}/);
+  assert.match(route, /const things = \[\.\.\.\(plan\?\.things \?\? \[\]\), \.\.\.\(plan\?\.lasting \?\? \[\]\)\]/, 'the shot\'s things and what stays from before');
+  assert.match(route, /const VFAULTS = new Set\(\["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once"\]\)/);
+  assert.match(route, /await gate\(empty, x\.data/, 'the gate compares it with the same place');
+  assert.match(route, /THE LAST TRY FAILED THESE CHECKS/, 'made once more, told what failed');
 });
