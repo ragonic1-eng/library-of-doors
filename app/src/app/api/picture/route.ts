@@ -350,7 +350,10 @@ export async function POST(req: Request) {
     const others = withSheets.filter((p) => p.sheet && p !== who && !REAL_PHOTO.test(p.key));
     const empty = roam.length ? await picture(`${base}/plates/${here ?? roam[0]}.jpg`) : null;
     const sheets = [who, ...others].filter((p): p is (typeof withSheets)[number] => !!p).slice(0, empty ? 2 : 3);
-    const images = [...(empty ? [empty] : []), ...sheets.map((p) => p.sheet!)];
+    // One front view of each person (clips/<book>/faces/<key>.jpg, cut from the sheet): the sheet's three views side by
+    // side came out as three of the same woman (live, 2026-11-25: Miss Spink three times in the garden).
+    const faces = await Promise.all(sheets.map(async (p) => (await picture(`${base}/faces/${p.key}.jpg`)) ?? p.sheet!));
+    const images = [...(empty ? [empty] : []), ...faces];
     const label = (n: number) => (images.length > 1 ? `IMAGE ${n}` : "The image");
     // First-person, said FIRST so the 1500-character cut never takes it (owner, 2026-11-25: "render it as a first player
     // view perspective. Meaning you should not see aurie in scene"). Never her outfit by name (live, 2026-11-25: Venice
@@ -359,7 +362,7 @@ export async function POST(req: Request) {
     const doing = `${line ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? moment}`;
     const roles = [
       empty ? `${label(1)} is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light; move the camera only to show the moment.` : `The place: ${(place?.describe ?? where).slice(0, 220)}.`,
-      ...sheets.map((p, n) => `${label((empty ? 2 : 1) + n)} is the reference sheet of ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}: the same face, hair and figure${bare.includes(p.key) ? ", but NOT the sheet's clothes" : " and clothes"}; nothing of the sheet's backdrop or layout.`),
+      ...sheets.map((p, n) => `${label((empty ? 2 : 1) + n)} shows ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}, ONE person, once: the same face, hair and figure${bare.includes(p.key) ? `, but NOT those clothes: in this picture ${p.card.name} is naked` : " and clothes"}; nothing of its backdrop.`),
     ].join(" ");
     const words = withSheets.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`);
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].join("; ");
@@ -374,7 +377,7 @@ export async function POST(req: Request) {
     // The gate, as for every picture (same room, everyone once, bodies, no stray parts, her figure absent). A failed
     // picture is made once more, told what failed; the second is shown unless she is in it or someone is shown twice.
     const VFAULTS = new Set(["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once"]);
-    const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looks, "", Math.min(22_000, 84_000 - (Date.now() - T0)))) ?? []).filter((f) => VFAULTS.has(f));
+    const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looks, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? []).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) after(() => chargeVenice());
     const first = v ? await faults(v) : [];

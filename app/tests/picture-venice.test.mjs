@@ -22,7 +22,7 @@ test('faces from real photos (Aurie, Alex) never go to Venice', () => {
   // Live, 2026-11-24: the garden still (Aurie in it) was the edit's base; the woman undressed wore her wellingtons.
   assert.ok(!/venice\(room/.test(route) && !/image: room/.test(route), 'the scene picture never goes to Venice');
   assert.match(route, /let v = await venice\(images, vp,/);
-  assert.match(route, /const images = \[\.\.\.\(empty \? \[empty\] : \[\]\), \.\.\.sheets\.map\(\(p\) => p\.sheet!\)\];/, 'only the empty place and made-up sheets');
+  assert.match(route, /const images = \[\.\.\.\(empty \? \[empty\] : \[\]\), \.\.\.faces\];/, 'only the empty place and made-up people');
   assert.match(route, /whatever of her shows is fully dressed/, 'Aurie is always clothed');
   assert.match(route, /const madeUp = !withSheets\.some\(\(p\) => REAL_PHOTO\.test\(p\.key\)\);/);
   const REAL_PHOTO = new RegExp(route.match(/const REAL_PHOTO = \/(.+)\/;/)[1]);
@@ -48,7 +48,7 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
   assert.match(route, /except anyone listed under UNDRESSED NOW/);
   assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && bare\.includes\(p\.key\) && !REAL_PHOTO\.test\(p\.key\)\);/);
   assert.ok(route.includes('no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing'), 'Venice is told plainly they wear nothing');
-  assert.ok(route.includes("but NOT the sheet's clothes"));
+  assert.ok(route.includes('but NOT those clothes: in this picture ${p.card.name} is naked'));
   assert.ok(route.includes('Each person appears exactly once; nobody else.'));
   assert.match(route, /Dressed as usual: /);
   assert.match(route, /if \(madeUp && bare\.length\) \{ const r = await onVenice\(\); if \(r\) return r; \}/);
@@ -90,7 +90,8 @@ test('Venice keeps the rules: the empty place, the sheets, the objects, the same
   assert.match(route, /modelId: VENICE_EDIT, images: images\.slice\(0, 3\)/, 'three at most, its limit');
   assert.match(route, /await picture\(`\$\{base\}\/plates\/\$\{here \?\? roam\[0\]\}\.jpg`\)/, 'the place she is in, empty');
   assert.match(route, /is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light/);
-  assert.match(route, /is the reference sheet of \$\{p\.card\.name\}/);
+  assert.match(route, /await picture\(`\$\{base\}\/faces\/\$\{p\.key\}\.jpg`\)/, 'one front view each, not the three-view sheet (Miss Spink came out three times)');
+  assert.ok(route.includes('ONE person, once'));
   assert.match(route, /const things = \[\.\.\.\(plan\?\.things \?\? \[\]\), \.\.\.\(plan\?\.lasting \?\? \[\]\)\]/, 'the shot\'s things and what stays from before');
   assert.match(route, /const VFAULTS = new Set\(\["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once"\]\)/);
   assert.match(route, /await gate\(empty, x\.data/, 'the gate compares it with the same place');
