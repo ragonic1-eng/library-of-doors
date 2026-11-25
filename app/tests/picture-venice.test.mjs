@@ -75,5 +75,9 @@ test('a picture she asks for is seen through her eyes on Venice too, said first,
   assert.match(route, /She is NOT in the picture: no woman with long straight black hair/);
   assert.match(route, /\.includes\("heroine_pov"\)/, 'the gate looks for her figure in what Venice made');
   assert.match(route, /venice showed her again; not shown/);
+  // Live, 2026-11-25: both of Miss Forcible's pictures were turned away; she has long black hair, and the gate was not told she was meant to be there.
+  assert.match(route, /doing, looks, "", /);
+  assert.match(route, /none of them is her/);
+  assert.ok(!/fully dressed\$\{wears/.test(route), 'her outfit is never named to Venice: it went onto the woman she saw (live, 2026-11-25)');
   assert.ok(!/Now show` : `[^`]*`\}: \$\{momentLine\}/.test(route), 'Venice is not told "She does this", which drew her');
 });
