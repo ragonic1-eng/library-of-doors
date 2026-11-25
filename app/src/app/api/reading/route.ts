@@ -58,6 +58,21 @@ type Raw = {
 };
 type Body = { bookId: string; profile: Profile; ending: string; key: string };
 
+/** The page's shape, given to the writer as a strict schema, so what comes back is always readable JSON (owner's play,
+ *  2026-11-25: twice in eight, Claude Haiku wrote a whole page that could not be read, and the page never came). */
+function pageSchema(lens: boolean, below: boolean) {
+  const str = { type: "string" };
+  const obj = (props: Record<string, unknown>) => ({ type: "object", additionalProperties: false, required: Object.keys(props), properties: props });
+  return obj({
+    archetype: str, tagline: str,
+    dims: obj(Object.fromEntries(DIMS.map((d) => [d.name, obj({ score: { type: "integer" }, because: str })]))),
+    depth: obj({ strengths: { type: "array", items: str }, shadow: str, fears: str, love: str }),
+    ...(lens ? { dream: obj({ title: str, realm: str, gifts: { type: "array", items: obj({ to: str, dream: str }) }, nightmare: str }) } : {}),
+    ...(below ? { below: obj({ title: str, talent: str, trade: str, cameBack: str }) } : {}),
+    moments: { type: "array", items: str }, letter: str,
+  });
+}
+
 // Up to three models in turn (READERS), sharing 110 s, at most 55 s each.
 export const maxDuration = 120;
 
@@ -118,7 +133,7 @@ What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] 
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
           ...temperatureFor(model, 0.8),
           max_tokens: 8000, // the thinking counts against this
-          response_format: { type: "json_object" },
+          response_format: { type: "json_schema", json_schema: { name: "page", strict: true, schema: pageSchema(!!lens, below) } },
         }, Math.min(55_000, left));
         text = j.choices?.[0]?.message?.content ?? "";
         reportModel(model, true);
