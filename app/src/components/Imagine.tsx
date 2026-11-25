@@ -149,7 +149,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       // second try when the first fails its check, so the wait may run to about 85 s.
       const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
       const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
-      if (res.status === 429) { if (t === token.current) softNote("No more pictures today. The story carries on."); return; }
+      if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (t === token.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The story carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (t === token.current) softNote("The picture service will not draw this moment. The story carries on.", 7000); return; }
       if (!res.ok) { if (t === token.current) await spare(t); return; }
       const picture = await res.blob();

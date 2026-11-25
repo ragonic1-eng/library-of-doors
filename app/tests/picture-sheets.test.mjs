@@ -8,7 +8,8 @@ import { existsSync, readFileSync } from 'node:fs';
 const route = readFileSync(new URL('../src/app/api/picture/route.ts', import.meta.url), 'utf8');
 const looks = JSON.parse(readFileSync(new URL('../src/content/looks.json', import.meta.url), 'utf8'));
 const src = (route.match(/const REAL_PHOTO = (\/.*\/);/) ?? [])[1];
-const REAL = eval(src), YOUNG = eval((route.match(/const YOUNG = (\/.*\/i);/) ?? [])[1]);
+const REAL = eval(src);
+const { YOUNG } = await import('../src/lib/story/limits.ts');
 
 test('every made-up person who can be drawn in Sandman and Neverwhere has a sheet, a front view and a written look', () => {
   const skip = new Set(['unity-old', 'hob-1889', 'fates', 'endless', 'suitors', 'croup-vandemar', 'nada', 'nuala']);
@@ -38,6 +39,9 @@ test('nobody who looks under eighteen is drawn undressed, nor anyone beside them
   assert.ok(YOUNG.test(`Delirium ${looks.sandman.delirium}`), 'Delirium looks sixteen');
   for (const k of ['orpheus', 'calliope', 'lyta', 'lucifer', 'thessaly']) assert.ok(!YOUNG.test(`x ${looks.sandman[k]}`), `${k} is a grown-up`);
   assert.ok(!YOUNG.test('heavily pregnant (about eight months)'));
+  const cards = (b) => { const c = JSON.parse(readFileSync(new URL(`../src/content/characters/${b}.json`, import.meta.url), 'utf8')); return Object.entries(c.characters ?? c).filter(([k]) => !k.startsWith('_')); };
+  const young = ['sandman', 'neverwhere', 'coraline'].flatMap((b) => cards(b).filter(([k, v]) => YOUNG.test(`${v.name} ${v.voice ?? ''} ${v.look ?? ''} ${looks[b]?.[k] ?? ''}`)).map(([k]) => k));
+  assert.deepEqual(young.sort(), ['alex-child', 'delirium', 'delirium-lost', 'unity'], "exactly the young ones: not Door (a child's bluntness), not Alex at seventy-two");
   assert.match(route, /\.filter\(\(k\) => !young\.has\(k\)\)/);
   assert.match(route, /if \(inFrame\.some\(\(p\) => young\.has\(p\.key\)\)\) bare\.length = 0;/);
 });

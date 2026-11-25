@@ -6,7 +6,7 @@ import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voi
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
-import { lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { adultFirst, lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
@@ -258,7 +258,8 @@ export async function POST(req: Request) {
     // whichever begins first answers (owner, 2026-11-09: replies stay quick when a gateway channel hangs). The one
     // left behind finishes in the background only to report its health; it is never shown.
     // A pre-written reply gets one try on the model a live reply would use now; if it fails, the tap simply asks live.
-    const order = body.model ? [body.model] : modelOrder(models.dialogue, models.dialogueFallbacks);
+    // An adult line goes to writers that take it (lib/server/understand.ts, adultFirst), not those behind a filter.
+    const order = body.model ? [body.model] : adultFirst(modelOrder(models.dialogue, models.dialogueFallbacks), body.playerLine ?? "");
     const list = body.prefetch ? order.slice(0, 1) : order;
     const running: Promise<unknown>[] = [];
     const content = body.draft ? JSON.stringify({ dialogue: body.draft }) : await new Promise<string>((resolve, reject) => {

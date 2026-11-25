@@ -5,7 +5,8 @@ import { after } from "next/server";
 import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
 import { presentAt } from "@/lib/state/profile";
-import { SEX_ACT } from "@/lib/story/limits";
+import { SEX_ACT, YOUNG } from "@/lib/story/limits";
+import { adultFirst } from "@/lib/server/understand";
 import HEIGHTS from "@/content/heights.json";
 import WARDROBE from "@/content/wardrobe.json";
 // Sandman's and Neverwhere's cards carry no look (their stills were made from character-prompts.md and the cast
@@ -161,7 +162,7 @@ async function planShot(a: { title: string; place: string; line: string; beat: s
 - "light": where the light comes from in this instant.
 - "undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant, by what the story says now or earlier (stripped, flashing, bathing, a gown fallen open, still naked from before); [] when nobody's do. Judge it from the story, not from any one word.`;
   const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.look ? `: ${faceOnly(p.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}\n\nUNDRESSED NOW (they stay undressed in this frame): ${a.bare.map((k) => a.people.find((p) => p.key === k)?.card.name ?? k).join(", ") || "nobody"}`;
-  for (const [i, model] of PLANNERS.entries()) {
+  for (const [i, model] of adultFirst(PLANNERS, `${a.line} ${a.beat} ${a.bare.length ? "naked" : ""}`).entries()) {
     const left = 22_000 - (Date.now() - T0);
     if (left < 3_000) break;
     try {
@@ -190,7 +191,7 @@ The reply:
 ${beat}
 
 Would a new picture of this moment look clearly different from the one before it? Yes when anyone does a visible deed or something visibly changes: someone moves to another spot, jumps, climbs, arrives or leaves; changes shape, size or clothes; something is shown, given, thrown, caught, eaten, taken, broken, lit or opened. No only when it is talk, a look, a feeling, or a small gesture made while talking (a twitch, a nod, a hand that stills). Answer with only JSON: {"draw": true} or {"draw": false}.`;
-  for (const [i, model] of PLANNERS.entries()) {
+  for (const [i, model] of adultFirst(PLANNERS, `${line} ${beat}`).entries()) {
     try {
       const j = await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", { model, ...temperatureFor(model, 0), max_tokens: 1200, messages: [{ role: "user", content: ask }] }, i === 0 ? 9_000 : 7_000);
       const m = (j.choices?.[0]?.message?.content ?? "").match(/"draw"\s*:\s*(true|false)/);
@@ -211,8 +212,7 @@ const VENICE_MAKE = process.env.MODEL_IMAGE_UNCENSORED_NEW ?? "lustify-sdxl";
 // Every face from the real photos: aurie, alex and their ages and doubles (other-aurie, aurie-dream, alex-old), and
 // Sandman's "dream", who is Aurie (2026-11-25: other-aurie was not caught by /^(aurie|alex)/).
 const REAL_PHOTO = /(^|-)(aurie|alex)(-|$)|^dream$/;
-// Anyone who looks under eighteen is never drawn undressed, nor anyone beside them (Delirium looks sixteen; a child).
-const YOUNG = /\b(?:girl|boy|child|toddler|teen\w*|baby|infant)\b|\b(?:about|of|aged?)\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|[1-9]|1[0-7])\b(?!\s*(?:months?|weeks?|m\b|metres?|feet|foot|inches))/i;
+// Anyone who looks under eighteen is never drawn undressed, nor anyone beside them (YOUNG: lib/story/limits.ts).
 // A sexual act is never drawn, by any service (the line agreed with the owner, 2026-11-23: no sex acts in pictures).
 // SEX_ACT: lib/story/limits.ts (the phone checks her line with the same pattern before it is sent).
 /** Who is undressed now: anyone named in a sentence that has them bare, in this moment or in what stays done. */
@@ -313,7 +313,7 @@ export async function POST(req: Request) {
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator").map((p) => ({ ...p, look: p.card.look ?? looks0[p.key] }));
-  const young = new Set(people.filter((p) => YOUNG.test(`${p.card.name} ${p.look ?? ""}`)).map((p) => p.key));
+  const young = new Set(people.filter((p) => YOUNG.test(`${p.card.name} ${p.card.voice ?? ""} ${p.look ?? ""}`)).map((p) => p.key));
   const heroineHeight = heights?.aurie ?? 1.65;
   // Her clothes in this scene: the look whose scenes (first to last, in the book's order) hold this one.
   const order = Object.keys(book.scenes), nth = order.indexOf(scene.id);
@@ -378,10 +378,10 @@ export async function POST(req: Request) {
   // dresses them (live, 2026-11-24: refused once, drawn dressed and failed the gate the next time), and last whenever
   // nothing else came.
   const madeUp = !withSheets.some((p) => REAL_PHOTO.test(p.key));
-  let tried = false;
+  let tried = false, capped = false;
   const onVenice = async (): Promise<Response | null> => {
     tried = true;
-    if (!(await veniceAllowed())) { console.log("picture: venice's own cap is reached"); return null; }
+    if (!(await veniceAllowed())) { capped = true; console.log("picture: venice's own cap is reached"); return null; }
     // THE SAME RULES AS EVERY OTHER PICTURE (owner, 2026-11-25: "even in Venice ... Character looks still follow character
     // sheets. The environment do not change if its the same setting. The object stay consistent"). Venice gets, in this
     // order: the EMPTY picture of the place she is in (clips/<book>/plates/<place>.jpg: its plate, or its still where
@@ -476,6 +476,9 @@ export async function POST(req: Request) {
     }
   }
   if (!kept && madeUp && !tried) { const r = await onVenice(); if (r) return r; }
+  // Refused by Google because Venice, which would draw it, has used today's allowance (owner's play, 2026-11-25: told
+  // "will not draw this moment" when the truth was the day's count): she is told so.
+  if (!kept && refused && capped) return NextResponse.json({ error: "capped", reason: "venice" }, { status: 429 });
   if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
   if (kept) {
     console.log(`picture: shown with minor faults (${kept.failed.join(", ")}) at ${Date.now() - T0} ms`);
