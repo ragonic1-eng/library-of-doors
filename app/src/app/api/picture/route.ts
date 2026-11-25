@@ -336,10 +336,23 @@ export async function POST(req: Request) {
     // person the moment is about, or no picture at all; the place goes in words.
     const who = withSheets.find((p) => p.sheet && bare.includes(p.key) && !REAL_PHOTO.test(p.key)); // the undressed person, never the first in the frame (2026-11-24: Miss Spink's sheet went, and she was undressed instead)
     const base = who?.sheet ?? null;
-    const vp = `${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; NOT the clothes of the sheet when the story has them undressed; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${momentLine} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} ${bare.length ? `${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked, the gown and everything else gone (the story has undressed them). ` : ""}${withSheets.filter((p) => !bare.includes(p.key)).length ? `Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}. ` : ""}Each person appears exactly once. Shown as the story says, nothing covered. Seen through the heroine's eyes: she is not in it, and whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
-    const v = await venice(base, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    // First-person, said FIRST so the 1500-character cut never takes it (owner, 2026-11-25: "render it as a first player
+    // view perspective. Meaning you should not see aurie in scene", for the pictures she asks for, on Venice too).
+    const pov = `FIRST-PERSON VIEW: the camera is the eyes of the viewer, a grown woman in the scene, at her eye height of ${eyes(heroineHeight)} m (lower when she kneels or sits). She is NOT in the picture: no woman with long straight black hair, no figure seen from behind or over the shoulder, not in a mirror or any reflection. At most her own two hands and forearms reach in from the bottom edge, fully dressed${wears ? `, in the sleeves of ${wears.slice(0, 120)}` : ""}. `;
+    const doing = `${line ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? moment}`;
+    const vp = `${pov}${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; NOT the clothes of the sheet when the story has them undressed; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${doing} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} ${bare.length ? `${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked, the gown and everything else gone (the story has undressed them). ` : ""}${withSheets.filter((p) => !bare.includes(p.key)).length ? `Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}. ` : ""}Each person appears exactly once. Shown as the story says, nothing covered; whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
+    let v = await venice(base, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    if (v) after(() => chargeVenice());
+    // Her own figure must not be in it: the gate looks at that one question (a gate that cannot look lets it through).
+    // Once more if it is; never shown if it still is.
+    const seen = async (x: { data: string; mime: string }) => ((await gate(null, x.data, x.mime, doing, "", "", Math.min(20_000, 84_000 - (Date.now() - T0)))) ?? []).includes("heroine_pov");
+    if (v && (await seen(v))) {
+      console.log("picture: venice showed the heroine herself; once more");
+      v = Date.now() - T0 < 55_000 && (await veniceAllowed()) ? await venice(base, `THE LAST PICTURE SHOWED THE VIEWER HERSELF: she must not be in it at all. ${vp}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
+      if (v) after(() => chargeVenice());
+      if (v && Date.now() - T0 < 70_000 && (await seen(v))) { console.log("picture: venice showed her again; not shown"); v = null; }
+    }
     if (v) {
-      after(() => chargeVenice());
       console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
       return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store" } });
     }

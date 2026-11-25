@@ -21,7 +21,7 @@ test('a moment Google will not draw is made on Venice, from the room still, filt
 test('faces from real photos (Aurie, Alex) never go to Venice', () => {
   // Live, 2026-11-24: the garden still (Aurie in it) was the edit's base; the woman undressed wore her wellingtons.
   assert.ok(!/venice\(room/.test(route) && !/image: room/.test(route), 'the scene picture never goes to Venice');
-  assert.match(route, /const v = await venice\(base, vp,/);
+  assert.match(route, /let v = await venice\(base, vp,/);
   assert.match(route, /whatever of her shows is fully dressed/, 'Aurie is always clothed');
   assert.match(route, /const madeUp = !withSheets\.some\(\(p\) => REAL_PHOTO\.test\(p\.key\)\);/);
   const REAL_PHOTO = new RegExp(route.match(/const REAL_PHOTO = \/(.+)\/;/)[1]);
@@ -65,4 +65,15 @@ test('a sexual act is never drawn, by any service', () => {
   for (const t of ['Tie ms forcible up naked on the tree', 'Show me your pink nipple again!', 'I kneel by her and loosen the rope a little.', 'We drove through Sussex.', 'She inserts the key into the lock.'])
     assert.ok(!SEX_ACT.test(t), t);
   assert.ok(route.indexOf('if (SEX_ACT.test(') < route.indexOf('const plan = await planShot('), 'refused before anything is spent');
+});
+
+// Owner, 2026-11-25: "When user type, when image is drawn ... render it as a first player view perspective. Meaning you
+// should not see aurie in scene" (the pictures she asks for, on Venice as on Google; the filmed moments keep her).
+test('a picture she asks for is seen through her eyes on Venice too, said first, and checked for her figure', () => {
+  assert.match(route, /const vp = `\$\{pov\}\$\{base \?/, 'the first-person words come first, so the 1500-character cut never takes them');
+  assert.match(route, /FIRST-PERSON VIEW: the camera is the eyes of the viewer/);
+  assert.match(route, /She is NOT in the picture: no woman with long straight black hair/);
+  assert.match(route, /\.includes\("heroine_pov"\)/, 'the gate looks for her figure in what Venice made');
+  assert.match(route, /venice showed her again; not shown/);
+  assert.ok(!/Now show` : `[^`]*`\}: \$\{momentLine\}/.test(route), 'Venice is not told "She does this", which drew her');
 });
