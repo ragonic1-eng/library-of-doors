@@ -8,6 +8,7 @@ import { presentAt } from "@/lib/state/profile";
 import { SEX_ACT } from "@/lib/story/limits";
 import HEIGHTS from "@/content/heights.json";
 import WARDROBE from "@/content/wardrobe.json";
+import sharp from "sharp";
 import type { CharacterCard } from "@/lib/story/types";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from one written beat. It is made
@@ -203,6 +204,26 @@ function undressedNow(texts: string[], people: { key: string; card: CharacterCar
   return people.filter((p) => sentences.some((x) => named(x, p.key, p.card))).map((p) => p.key);
 }
 const BARE = /\b(naked|nude|nudes?|undress\w*|unclothed|topless|bottomless|strips?|stripped|bared?|clothes off|gown (?:falls?|off)|nipples?|breasts?|boobs?|tits?|flash(?:es|ed|ing)?|knickers off|bra off|skinny-dip\w*)\b/i;
+/** One picture for Venice: the empty place with each person's front view pasted in, left to right, standing at the
+ *  bottom (owner, 2026-11-25: the place, the faces and the objects must stay; Venice's several-picture edit drew one woman
+ *  three times, then someone twice). Venice's edit turns the collage into one photograph. */
+async function collage(place: string, people: { img: string; height?: number }[]): Promise<string | null> {
+  try {
+    const W = 1280, H = 720;
+    const bg = await sharp(Buffer.from(place, "base64")).resize(W, H, { fit: "cover" }).toBuffer();
+    const layers = await Promise.all(people.map(async (p, i) => {
+      // at their true height: a grown woman of 1.70 m stands 80% of the frame, a cat a fraction of it
+      const h = Math.round(H * 0.8 * Math.min(1.1, Math.max(0.12, (p.height ?? 1.7) / 1.7)));
+      const input = await sharp(Buffer.from(p.img, "base64")).resize({ height: h }).toBuffer();
+      const w = (await sharp(input).metadata()).width ?? 0;
+      return { input, left: Math.max(0, Math.min(W - w, Math.round(((i + 1) / (people.length + 1)) * W - w / 2))), top: H - h - 12 };
+    }));
+    return (await sharp(bg).composite(layers).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+  } catch (e) {
+    console.error("picture: collage failed:", (e as Error).message.slice(0, 120));
+    return null;
+  }
+}
 async function venice(images: string[], prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
@@ -349,21 +370,22 @@ export async function POST(req: Request) {
     const who = withSheets.find((p) => p.sheet && bare.includes(p.key) && !REAL_PHOTO.test(p.key));
     const others = withSheets.filter((p) => p.sheet && p !== who && !REAL_PHOTO.test(p.key));
     const empty = roam.length ? await picture(`${base}/plates/${here ?? roam[0]}.jpg`) : null;
-    const sheets = [who, ...others].filter((p): p is (typeof withSheets)[number] => !!p).slice(0, empty ? 2 : 3);
+    const sheets = [who, ...others].filter((p): p is (typeof withSheets)[number] => !!p).slice(0, 3);
     // One front view of each person (clips/<book>/faces/<key>.jpg, cut from the sheet): the sheet's three views side by
     // side came out as three of the same woman (live, 2026-11-25: Miss Spink three times in the garden).
-    const faces = await Promise.all(sheets.map(async (p) => (await picture(`${base}/faces/${p.key}.jpg`)) ?? p.sheet!));
-    const images = [...(empty ? [empty] : []), ...faces];
-    const label = (n: number) => (images.length > 1 ? `IMAGE ${n}` : "The image");
+    const faces = await Promise.all(sheets.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
+    const glued = empty && faces.length ? await collage(empty, faces.map((img, n) => ({ img, height: sheets[n].height }))) : null;
+    const images = glued ? [glued] : faces.length ? [faces[0]] : empty ? [empty] : [];
     // First-person, said FIRST so the 1500-character cut never takes it (owner, 2026-11-25: "render it as a first player
     // view perspective. Meaning you should not see aurie in scene"). Never her outfit by name (live, 2026-11-25: Venice
     // put her raincoat and scarf on Miss Forcible).
     const pov = `FIRST-PERSON VIEW from the eyes of a grown woman (eye height ${eyes(heroineHeight)} m): she is NOT in the picture, no woman with long straight black hair, no figure from behind, no reflection; at most her own hands reach in from the bottom edge, in plain dark sleeves. `;
     const doing = `${line ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? moment}`;
-    const roles = [
-      empty ? `${label(1)} is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light; move the camera only to show the moment.` : `The place: ${(place?.describe ?? where).slice(0, 220)}.`,
-      ...sheets.map((p, n) => `${label((empty ? 2 : 1) + n)} shows ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}, ONE person, once: the same face, hair and figure${bare.includes(p.key) ? `, but NOT those clothes: in this picture ${p.card.name} is naked` : " and clothes"}; nothing of its backdrop.`),
-    ].join(" ");
+    const roles = glued
+      ? `The image is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light. The ${sheets.length > 1 ? `${sheets.length} people pasted in, left to right, are` : "person pasted in is"} ${sheets.map((p) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}`).join(", ")}: each ONE person, once, with exactly that face and hair, standing in the place (no grey backdrop, matched to its light), posed as the moment needs.${sheets.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name} is NOT in the clothes pasted: naked.`).join("")}`
+      : sheets[0] && images[0] === faces[0]
+        ? `The image shows ${sheets[0].card.name}: the same face, hair and figure${bare.includes(sheets[0].key) ? ", NOT those clothes" : " and clothes"}, once, nothing of its backdrop, in this place: ${(place?.describe ?? where).slice(0, 220)}.`
+        : empty ? "The image is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light." : `The place: ${(place?.describe ?? where).slice(0, 220)}.`;
     const words = withSheets.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`);
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].join("; ");
     const vp = [
