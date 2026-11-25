@@ -25,5 +25,79 @@
       "to": "2.99",
       "look": "indoors by day, and all through her first visit to the other house: her soft cream jumper and dark jeans, thick socks and plain indoor shoes; her long, straight black hair worn loose down her back and over her shoulders, never tied back, never in a bun or a ponytail, never brown, never wavy"
     }
+  ],
+  "sandman": [
+    {
+      "from": "0.a",
+      "to": "fin-credits",
+      "look": "the long black high-collared gown-coat of Dream of the Endless, falling to the floor, dense matte black silk-wool with a faint shimmer of distant stars in its deepest folds; long fitted black sleeves to the wrist"
+    }
+  ],
+  "neverwhere": [
+    {
+      "from": "0.1",
+      "to": "0.2",
+      "look": "the long black high-collared gown-coat of Dream of the Endless, falling to the floor, dense matte black silk-wool with a faint shimmer of distant stars in its deepest folds; long fitted black sleeves to the wrist"
+    },
+    {
+      "from": "0.3",
+      "to": "0.3",
+      "look": "the night before London, three years younger: a black long-sleeved high-necked going-out top (back covered), black skinny jeans, black ankle boots, a black wool coat worn on and buttoned, her long dark hair loose to mid-back and soaked by the rain; a white umbrella printed with the Tube map, rolled up until she gives it away"
+    },
+    {
+      "from": "1.1",
+      "to": "3.3",
+      "look": "London office worker: a black trouser suit and white shirt with a black coat over it outdoors (coat off indoors at home), her long dark hair loose to mid-back; everything neat and whole, her hands clean and unmarked"
+    },
+    {
+      "from": "4.1",
+      "to": "4.3",
+      "look": "the same black trouser suit and white shirt, black coat over it outdoors, her long dark hair loose to mid-back; the coat's left sleeve torn and a graze on her right hand"
+    },
+    {
+      "from": "4.4",
+      "to": "5.2",
+      "look": "her black cable-knit crew-neck sweater, black jeans, black sneakers, the black sports bag on her shoulder, her long dark hair loose to mid-back, clean"
+    },
+    {
+      "from": "5.3",
+      "to": "9.1",
+      "look": "her black cable-knit crew-neck sweater, black jeans, black sneakers, her long dark hair loose to mid-back, clean; no bag"
+    },
+    {
+      "from": "9.2",
+      "to": "18.4",
+      "look": "the same black sweater and jeans now ruined: mud to the knees, bleached pale patches on the jeans where the gap's smoke touched (from 9.2), grime on her face and hands, hair tangled"
+    },
+    {
+      "from": "19.1",
+      "to": "20.7",
+      "look": "the ruined sweater and jeans, now bloodied and torn; from the angel's hall (20.3) her little finger broken"
+    },
+    {
+      "from": "21.1",
+      "to": "22.1",
+      "look": "a borrowed grey friar's robe of rough wool, her little finger splinted, a stitched cut by her ear; from 21.5 (the Rat-speaker returns it) the black sports bag over her shoulder"
+    },
+    {
+      "from": "23.3",
+      "to": "23.3",
+      "look": "Ending B, she never went up: her black sweater and jeans mended in Underside fashion under a long patched black leather coat, little finger healed crooked"
+    },
+    {
+      "from": "23.4",
+      "to": "23.4",
+      "look": "Ending C, a Saturday in the penthouse: a clean black sweater and black jeans, little finger still splinted"
+    },
+    {
+      "from": "22.2",
+      "to": "23.5",
+      "look": "back in London Above: a smart black office suit, her little finger still splinted"
+    },
+    {
+      "from": "0.1",
+      "to": "23.5",
+      "look": "her black cable-knit crew-neck sweater, black jeans, black sneakers, her long dark hair loose to mid-back"
+    }
   ]
 }
