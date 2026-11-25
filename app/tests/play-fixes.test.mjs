@@ -37,6 +37,8 @@ test('her ending page comes: reliable writers first, each in time, asked again o
   assert.match(route, /for \(const model of modelOrder\(READERS\[0\], READERS\.slice\(1\)\)\)/);
   assert.match(route, /\}, Math\.min\(55_000, left\)\);/, 'they share 110 s, at most 55 s each');
   assert.match(page, /if \(attempt % 3 < 2\) setTimeout\(/, 'tried three times before she is asked');
+  assert.match(page, /AbortSignal\.timeout\(125_000\)/, 'the phone waits as long as the writers may take');
+  assert.match(route, /json_schema: \{ name: "page", strict: true, schema: pageSchema\(!!lens, below\) \}/, 'always readable JSON');
   assert.match(page, />Ask Lucienne again<\/button>/);
   assert.match(page, /!navigator\.onLine \? "Lucienne will write your page when the connection comes back\." : "Lucienne could not finish your page just now\."/);
 });

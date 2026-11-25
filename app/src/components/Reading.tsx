@@ -39,7 +39,7 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
   useEffect(() => {
     if (reading) return;
     let live = true;
-    fetch("/api/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile, ending, key }), signal: AbortSignal.timeout(90_000) })
+    fetch("/api/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile, ending, key }), signal: AbortSignal.timeout(125_000) }) // the writers share 110 s
       .then((r) => (r.ok ? (r.json() as Promise<ReadingT>) : Promise.reject(new Error(String(r.status)))))
       .then((r) => { if (live) { setReading(r); onReading({ ...r, found }); } })
       // A page that did not come is asked for twice more on its own before she is offered the button (owner's play,
