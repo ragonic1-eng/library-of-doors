@@ -203,21 +203,30 @@ function undressedNow(texts: string[], people: { key: string; card: CharacterCar
   return people.filter((p) => sentences.some((x) => named(x, p.key, p.card))).map((p) => p.key);
 }
 const BARE = /\b(naked|nude|nudes?|undress\w*|unclothed|topless|bottomless|strips?|stripped|bared?|clothes off|gown (?:falls?|off)|nipples?|breasts?|boobs?|tits?|flash(?:es|ed|ing)?|knickers off|bra off|skinny-dip\w*)\b/i;
-async function venice(base: string | null, prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
+async function venice(images: string[], prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
-  try {
-    const res = base
-      ? await fetch("https://api.venice.ai/api/v1/image/edit", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_EDIT, image: base, prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }), signal: AbortSignal.timeout(ms) })
-      : await fetch("https://api.venice.ai/api/v1/image/generate", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: VENICE_MAKE, prompt: prompt.slice(0, 7400), width: 1280, height: 720, safe_mode: false, format: "jpeg", return_binary: true, hide_watermark: true }), signal: AbortSignal.timeout(ms) });
-    if (!res.ok) { console.error(`picture: venice ${res.status}`, (await res.text()).slice(0, 160)); return null; }
-    const mime = res.headers.get("content-type")?.split(";")[0] ?? "image/jpeg";
-    if (!mime.startsWith("image/")) return null;
-    return { data: Buffer.from(await res.arrayBuffer()).toString("base64"), mime };
-  } catch (e) {
-    console.error("picture: venice failed:", (e as Error).message.slice(0, 120));
-    return null;
+  const T = Date.now();
+  const call = (url: string, body: object) => fetch(url, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(Math.max(5_000, ms - (Date.now() - T))) });
+  const tries: [string, object][] = images.length > 1
+    ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_EDIT, images: images.slice(0, 3), prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }],
+       // if the multi-edit is refused, the person's own sheet alone (their face matters more than the room)
+       ["https://api.venice.ai/api/v1/image/edit", { model: VENICE_EDIT, image: images[1], prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]]
+    : images.length
+      ? [["https://api.venice.ai/api/v1/image/edit", { model: VENICE_EDIT, image: images[0], prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]]
+      : [["https://api.venice.ai/api/v1/image/generate", { model: VENICE_MAKE, prompt: prompt.slice(0, 7400), width: 1280, height: 720, safe_mode: false, format: "jpeg", return_binary: true, hide_watermark: true }]];
+  for (const [url, body] of tries) {
+    try {
+      const res = await call(url, body);
+      if (!res.ok) { console.error(`picture: venice ${url.split("/").pop()} ${res.status}`, (await res.text()).slice(0, 160)); continue; }
+      const mime = res.headers.get("content-type")?.split(";")[0] ?? "image/jpeg";
+      if (!mime.startsWith("image/")) continue;
+      return { data: Buffer.from(await res.arrayBuffer()).toString("base64"), mime };
+    } catch (e) {
+      console.error("picture: venice failed:", (e as Error).message.slice(0, 120));
+    }
   }
+  return null;
 }
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
@@ -330,27 +339,53 @@ export async function POST(req: Request) {
   const onVenice = async (): Promise<Response | null> => {
     tried = true;
     if (!(await veniceAllowed())) { console.log("picture: venice's own cap is reached"); return null; }
-    // qwen-edit-uncensored takes at most 1500 characters (live, 2026-11-24: a 400 for a longer one): the moment first.
-    // NEVER the room's still: five of the book's place stills show Aurie herself (live, 2026-11-24: the garden still
-    // went to Venice and the woman it undressed wore her yellow wellingtons). The base is the sheet of the made-up
-    // person the moment is about, or no picture at all; the place goes in words.
-    const who = withSheets.find((p) => p.sheet && bare.includes(p.key) && !REAL_PHOTO.test(p.key)); // the undressed person, never the first in the frame (2026-11-24: Miss Spink's sheet went, and she was undressed instead)
-    const base = who?.sheet ?? null;
+    // THE SAME RULES AS EVERY OTHER PICTURE (owner, 2026-11-25: "even in Venice ... Character looks still follow character
+    // sheets. The environment do not change if its the same setting. The object stay consistent"). Venice gets, in this
+    // order: the EMPTY picture of the place she is in (clips/<book>/plates/<place>.jpg: its plate, or its still where
+    // nobody is in it), never a scene still with Aurie in it (live, 2026-11-24: the garden still went and the woman it
+    // undressed wore her yellow wellingtons); the sheet of the made-up person the moment is about (2026-11-24: Miss
+    // Spink's sheet went, and she was undressed instead); one more made-up person's sheet. Three at most (its limit).
+    // The prompt carries the shot's things and what stays from before; its picture passes the same gate.
+    const who = withSheets.find((p) => p.sheet && bare.includes(p.key) && !REAL_PHOTO.test(p.key));
+    const others = withSheets.filter((p) => p.sheet && p !== who && !REAL_PHOTO.test(p.key));
+    const empty = roam.length ? await picture(`${base}/plates/${here ?? roam[0]}.jpg`) : null;
+    const sheets = [who, ...others].filter((p): p is (typeof withSheets)[number] => !!p).slice(0, empty ? 2 : 3);
+    const images = [...(empty ? [empty] : []), ...sheets.map((p) => p.sheet!)];
+    const label = (n: number) => (images.length > 1 ? `IMAGE ${n}` : "The image");
     // First-person, said FIRST so the 1500-character cut never takes it (owner, 2026-11-25: "render it as a first player
-    // view perspective. Meaning you should not see aurie in scene", for the pictures she asks for, on Venice too).
-    const pov = `FIRST-PERSON VIEW: the camera is the eyes of the viewer, a grown woman in the scene, at her eye height of ${eyes(heroineHeight)} m (lower when she kneels or sits). She is NOT in the picture: no woman with long straight black hair, no figure seen from behind or over the shoulder, not in a mirror or any reflection. At most her own two hands and forearms reach in from the bottom edge, in plain dark sleeves. `; // never her outfit by name (live, 2026-11-25: Venice put her raincoat and scarf on Miss Forcible)
+    // view perspective. Meaning you should not see aurie in scene"). Never her outfit by name (live, 2026-11-25: Venice
+    // put her raincoat and scarf on Miss Forcible).
+    const pov = `FIRST-PERSON VIEW from the eyes of a grown woman (eye height ${eyes(heroineHeight)} m): she is NOT in the picture, no woman with long straight black hair, no figure from behind, no reflection; at most her own hands reach in from the bottom edge, in plain dark sleeves. `;
     const doing = `${line ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? moment}`;
-    const vp = `${pov}${base ? `This reference sheet shows ${who!.card.name}. Make one photorealistic film still of this same woman or man (the same face, hair and figure; NOT the clothes of the sheet when the story has them undressed; nothing of the sheet's backdrop or layout), in this place: ${(place?.describe ?? where).slice(0, 300)}. Now show` : `Photorealistic film still in this place: ${(place?.describe ?? where).slice(0, 300)}. Show`}: ${doing} ${withSheets.length ? `People: ${withSheets.map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`).join("; ")}.` : ""} ${bare.length ? `${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). ` : ""}${withSheets.filter((p) => !bare.includes(p.key)).length ? `Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}. ` : ""}Each person appears exactly once. Shown as the story says, nothing covered; whatever of her shows is fully dressed. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text.`.slice(0, 1500);
-    let v = await venice(base, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    const roles = [
+      empty ? `${label(1)} is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light; move the camera only to show the moment.` : `The place: ${(place?.describe ?? where).slice(0, 220)}.`,
+      ...sheets.map((p, n) => `${label((empty ? 2 : 1) + n)} is the reference sheet of ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}: the same face, hair and figure${bare.includes(p.key) ? ", but NOT the sheet's clothes" : " and clothes"}; nothing of the sheet's backdrop or layout.`),
+    ].join(" ");
+    const words = withSheets.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.card.look ? `, ${faceOnly(p.card.look)}` : ""}`);
+    const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].join("; ");
+    const vp = [
+      pov, roles, ` Show: ${doing.slice(0, 380)}`,
+      bare.length ? ` ${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them).` : "",
+      withSheets.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
+      words.length ? ` Also there: ${words.join("; ").slice(0, 160)}.` : "",
+      things ? ` In the frame, as before: ${things.slice(0, 220)}.` : "",
+      " Each person appears exactly once; nobody else. Shown as the story says, nothing covered; whatever of her shows is fully dressed. Real adult anatomy, five fingers, nothing passing through anything. Photorealistic 35mm film still, muted colours, film grain, no text.",
+    ].join("").slice(0, 1500);
+    // The gate, as for every picture (same room, everyone once, bodies, no stray parts, her figure absent). A failed
+    // picture is made once more, told what failed; the second is shown unless she is in it or someone is shown twice.
+    const VFAULTS = new Set(["photographic", "same_room", "heroine_pov", "no_text", "no_stray_parts", "anatomy", "no_clipping", "each_once"]);
+    const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looks, "", Math.min(22_000, 84_000 - (Date.now() - T0)))) ?? []).filter((f) => VFAULTS.has(f));
+    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) after(() => chargeVenice());
-    // Her own figure must not be in it: the gate looks at that one question (a gate that cannot look lets it through).
-    // Once more if it is; never shown if it still is.
-    const seen = async (x: { data: string; mime: string }) => ((await gate(null, x.data, x.mime, doing, looks, "", Math.min(20_000, 84_000 - (Date.now() - T0)))) ?? []).includes("heroine_pov");
-    if (v && (await seen(v))) {
-      console.log("picture: venice showed the heroine herself; once more");
-      v = Date.now() - T0 < 55_000 && (await veniceAllowed()) ? await venice(base, `THE LAST PICTURE SHOWED THE VIEWER HERSELF: she must not be in it at all. ${vp}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
-      if (v) after(() => chargeVenice());
-      if (v && Date.now() - T0 < 70_000 && (await seen(v))) { console.log("picture: venice showed her again; not shown"); v = null; }
+    const first = v ? await faults(v) : [];
+    if (v && first.length) {
+      console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
+      const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looks).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
+      const again = Date.now() - T0 < 52_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
+      if (again) after(() => chargeVenice());
+      const second = again && Date.now() - T0 < 68_000 ? await faults(again) : [];
+      v = again && !second.includes("heroine_pov") && !second.includes("each_once") ? again : first.includes("heroine_pov") || first.includes("each_once") ? null : v;
+      if (!v) console.log("picture: venice showed her or someone twice again; not shown");
     }
     if (v) {
       console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
