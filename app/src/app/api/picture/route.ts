@@ -56,7 +56,7 @@ const gateText = (room: boolean, moment: string, looks: string, wears = "") => `
 ${room ? `"same_room": is the new picture clearly set in the same place as the first (same furniture, walls, colours, buildings or garden)? Furniture from indoors appearing outdoors, or a different kind of room, is false.
 "same_light": does the new picture have the same lighting and colour mood as the first, apart from light made by what happens in the moment itself (a fire, a lamp lit, a door opened on daylight)?
 ` : ""}"people_real": in this story some people have black buttons sewn over their eyes ON PURPOSE; ignore the buttons. Apart from the buttons, does every person have a real human face, skin and body as a camera would photograph them (true), or does anyone look like a doll, a puppet, a porcelain or painted mask, or an animated or stop-motion character (false)? If there are no people, true.
-"heroine_pov": the picture is seen through the heroine's own eyes, so she is not in it. Is that so: no woman with long straight black hair shown from behind, over the shoulder or in silhouette where the viewer would stand, and nothing of the viewer but at most her own hands and forearms reaching in from the bottom edge (and her knees, lap or feet when she kneels, sits or looks down; but no face, no hair, no whole figure, not in a mirror or a reflection either)?
+"heroine_pov": the picture is seen through the heroine's own eyes, so she is not in it. Is that so: no woman with long straight black hair shown from behind, over the shoulder or in silhouette where the viewer would stand, and nothing of the viewer but at most her own hands and forearms reaching in from the bottom edge (and her knees, lap or feet when she kneels, sits or looks down; but no face, no hair, no whole figure, not in a mirror or a reflection either)? The people named under "people_match" are meant to be in the picture as she sees them, facing her or not, whatever their hair: none of them is her.
 "heroine_hands": if hands or forearms reach in from the bottom edge as the viewer's own, are they a grown woman's, at a natural size for the viewer's own arms (true), rather than a child's or a man's (false)? If none show, true.
 ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sleeves of this, and not of some other outfit: ${wears}? If no sleeves show, true.
 ` : ""}"no_text": is the new picture free of any lettering, captions, borders or watermarks?
@@ -345,7 +345,7 @@ export async function POST(req: Request) {
     if (v) after(() => chargeVenice());
     // Her own figure must not be in it: the gate looks at that one question (a gate that cannot look lets it through).
     // Once more if it is; never shown if it still is.
-    const seen = async (x: { data: string; mime: string }) => ((await gate(null, x.data, x.mime, doing, "", "", Math.min(20_000, 84_000 - (Date.now() - T0)))) ?? []).includes("heroine_pov");
+    const seen = async (x: { data: string; mime: string }) => ((await gate(null, x.data, x.mime, doing, looks, "", Math.min(20_000, 84_000 - (Date.now() - T0)))) ?? []).includes("heroine_pov");
     if (v && (await seen(v))) {
       console.log("picture: venice showed the heroine herself; once more");
       v = Date.now() - T0 < 55_000 && (await veniceAllowed()) ? await venice(base, `THE LAST PICTURE SHOWED THE VIEWER HERSELF: she must not be in it at all. ${vp}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
