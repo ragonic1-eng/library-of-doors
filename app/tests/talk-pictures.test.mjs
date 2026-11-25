@@ -12,7 +12,7 @@ test('a talk can be drawn: the picture maker takes a talk scene, with whoever th
   assert.match(route, /const im = scene\?\.imagine, cv = scene\?\.conversation;/);
   assert.match(route, /if \(!book \|\| !scene \|\| !\(im \|\| cv\) \|\| !moment\)/);
   assert.match(route, /const cast = im\?\.cast \?\? \[cv!\.character, \.\.\.\(cv!\.watchers \?\? \[\]\)\];/);
-  assert.match(route, /const where = im\?\.place \?\? scene\.summary \?\? "";/);
+  assert.match(route, /const where = im\?\.place \?\? \(\[scene\.where, scene\.summary, cv\?\.canon\?\.\[0\]\]\.filter\(Boolean\)\.join\(". "\) \|\| ""\);/);
   assert.doesNotMatch(route, /\bim\.(cast|place|roam|watchers)\b/, 'nothing assumes free play');
 });
 
