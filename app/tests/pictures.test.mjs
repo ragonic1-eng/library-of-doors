@@ -12,7 +12,7 @@ const route = read('src/app/api/picture/route.ts'), panel = read('src/components
 test('the shot is studied before it is drawn, from the whole moment and its history', () => {
   assert.match(route, /async function planShot\(/);
   assert.match(route, /const PLANNERS = \(process\.env\.MODEL_PICTURE_PLAN \?\? "gpt-5\.4-mini,gemini-3\.6-flash,gpt-4\.1-mini"\)/);
-  assert.match(route, /faceOnly\(p\.card\.look\)/, 'the planner is never sent clothes (a content filter refused five plans in eight)');
+  assert.match(route, /faceOnly\(p\.look\)/, 'the planner is never sent clothes (a content filter refused five plans in eight)');
   assert.match(route, /Keep every detail of what she said she does exactly/);
   assert.match(route, /What she does, in her own words/);
   assert.match(route, /WHAT STAYS DONE IN THIS HOUSE/, 'her lasting marks reach the planner');

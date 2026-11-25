@@ -36,7 +36,7 @@ test('the reply check asks it of every reply, on two judges, with two moves of i
 test('the shot planner judges who is undressed, and that decides the picture service', () => {
   const route = read('src/app/api/picture/route.ts');
   assert.match(route, /"undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant/);
-  assert.match(route, /for \(const k of plan\?\.undressed \?\? \[\]\) if \(people\.some\(\(p\) => p\.key === k\) && !bare\.includes\(k\)\) bare\.push\(k\);/);
+  assert.match(route, /for \(const k of plan\?\.undressed \?\? \[\]\) if \(people\.some\(\(p\) => p\.key === k\) && !bare\.includes\(k\) && !young\.has\(k\)\) bare\.push\(k\);/);
   assert.match(route, /Where the story has someone undressed, show them as the story has them: nothing covered or cut away\./);
   assert.ok(route.indexOf('bare.push(k)') < route.indexOf('if (madeUp && bare.length)'), 'judged before the service is chosen');
 });
