@@ -9,8 +9,11 @@ import type { Profile, Reading } from "@/lib/story/types";
 
 // Who writes the page, in order (owner's play, 2026-11-25: her Neverwhere page never came). Claude Haiku, the talks'
 // writer, spent about a minute and answered nothing usable in the JSON shape asked for, so the page reached the phone
-// only after its 90 s had run out; gpt-4.1 writes it in about 20 s. Each writer gets 40 s, so all three fit in 120.
-const READERS = (process.env.MODEL_READING ?? "gpt-4.1,gemini-3.8-flash,claude-haiku-5-5").split(",").map((m) => m.trim()).filter(Boolean);
+// only after its 90 s had run out: it thinks before it writes, and the thinking counts against max_tokens (a three-line
+// answer took 1,400 of them), so the page was cut off empty. With room to think it wrote her Neverwhere page in 28 to
+// 41 s, four times in five; gpt-4.1's content filter refused that book's own story every time. The writers share 110 s,
+// at most 55 s each.
+const READERS = (process.env.MODEL_READING ?? "claude-haiku-5-5,gpt-4.1,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 
 const ARCHETYPES_BY_BOOK: Record<string, string[]> = {
   sandman: [
@@ -55,7 +58,7 @@ type Raw = {
 };
 type Body = { bookId: string; profile: Profile; ending: string; key: string };
 
-// Up to three models in turn (READERS), each allowed 40 s for a long answer.
+// Up to three models in turn (READERS), sharing 110 s, at most 55 s each.
 export const maxDuration = 120;
 
 export async function POST(req: Request) {
@@ -104,16 +107,19 @@ Answer with this JSON object only, nothing before or after it:
 {"archetype": "one of: ${ARCHETYPES.join(" | ")}", "tagline": "...", "dims": {${DIMS.map((d) => `"${d.name}": {"score": 0-100, "because": "..."}`).join(", ")}}, "depth": {"strengths": ["...", "...", "..."], "shadow": "...", "fears": "...", "love": "..."},${lens ? ` "dream": {"title": "...", "realm": "...", "gifts": [{"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}], "nightmare": "..."},` : ""}${below ? ` "below": {"title": "Lady Aurie of ...", "talent": "...", "trade": "...", "cameBack": "..."},` : ""} "moments": ["...", "...", "..."], "letter": "..."}`;
     const user = `Her story, in order:\n${story || "(she made no recorded choices)"}\n\nHow the people she met feel about her now: ${relations || "unknown"}.\nAllies who came when she needed them: ${profile.vars?.[bookId]?.allies ?? 0}.${below ? `
 What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] ?? {}).filter(([, v]) => v).map(([k]) => k).join(", ") || "nothing marked"}.` : ""}\nHer ending: ${book.scenes[ending]?.title ?? ending}.`;
+    const T0 = Date.now();
     for (const model of modelOrder(READERS[0], READERS.slice(1))) {
+      const left = 110_000 - (Date.now() - T0);
+      if (left < 10_000) break;
       let text: string;
       try {
         const j = await gatewayJson<{ choices: { message: { content: string } }[] }>("/chat/completions", {
           model,
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
           ...temperatureFor(model, 0.8),
-          max_tokens: 2400,
+          max_tokens: 8000, // the thinking counts against this
           response_format: { type: "json_object" },
-        }, 40_000);
+        }, Math.min(55_000, left));
         text = j.choices?.[0]?.message?.content ?? "";
         reportModel(model, true);
       } catch (e) {
