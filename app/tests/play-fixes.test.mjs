@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// Owner, 2026-11-25, after a night's play: "The game is very buggy." White noise in the voices after skipping, the
+// ending page that never came, pictures refused, and the chat answering the same whatever she typed.
+const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const player = read('src/components/Player.tsx');
+const level = read('src/lib/story/level.ts');
+const voice = read('src/lib/server/voice.ts');
+
+test('every voice lets go of its mixer nodes when it ends or is skipped (dozens left running made the phone crackle)', () => {
+  assert.match(level, /routed\.set\(el, \[source, gain, limiter\]\);/, 'a character voice records its nodes');
+  assert.match(player, /routed\.set\(a, \[source, g\]\);/, 'a narrator line or bed records its nodes');
+  assert.match(player, /a\.pause\(\);\n\s+unroute\(a\); \/\/ its mixer nodes go with it, heard or skipped/, 'a narrator line, heard or skipped');
+  assert.match(player, /playing\.current\.delete\(a\);\n\s+unroute\(a\);\n\s+\}/, 'a character voice, heard or skipped');
+  assert.match(player, /function releaseAudio\(a: HTMLMediaElement\) \{\n\s+unroute\(a\);/, 'a bed that fades out');
+});
+
+test('sound that is not speech is never played as a voice', () => {
+  const body = voice.slice(voice.indexOf('export function noisy'), voice.indexOf('/** 16-bit mono PCM'));
+  const noisy = new Function('Buffer', body.replace('export function noisy(pcm: Buffer, mimeType?: string): string | null {', 'return function (pcm, mimeType) {').replace(/\n\}\s*$/, '\n};'))(Buffer);
+  const tone = Buffer.alloc(48000), hiss = Buffer.alloc(48000);
+  for (let i = 0; i < 24000; i++) { tone.writeInt16LE(Math.round(8000 * Math.sin(i / 24000 * 2 * Math.PI * 180)), i * 2); hiss.writeInt16LE(Math.round((Math.random() * 2 - 1) * 8000), i * 2); }
+  assert.equal(noisy(tone), null);
+  assert.match(noisy(hiss), /noise, not speech/);
+  assert.match(noisy(tone, 'audio/mpeg'), /not raw sound/, 'an MP3 is never read as raw samples');
+  assert.equal(noisy(tone, 'audio/L16;codec=pcm;rate=24000'), null);
+  assert.equal((voice.match(/const hiss = noisy\(pcm, part\.mimeType\);/g) ?? []).length, 2, 'both Gemini takes');
+  assert.ok(voice.includes('if (!pieces.length) { const hiss = noisy(b); if (hiss) {') && voice.includes('ctrl.abort(); return; } }'), 'the first streamed piece');
+});
+
+test('her ending page comes: reliable writers first, each in time, asked again on its own, then a button', () => {
+  const route = read('src/app/api/reading/route.ts'), page = read('src/components/Reading.tsx');
+  assert.match(route, /MODEL_READING \?\? "gpt-4\.1,gemini-3\.8-flash,claude-haiku-5-5"/);
+  assert.match(route, /for \(const model of modelOrder\(READERS\[0\], READERS\.slice\(1\)\)\)/);
+  assert.match(route, /\}, 40_000\);/);
+  assert.match(page, /if \(attempt % 3 < 2\) setTimeout\(/, 'tried three times before she is asked');
+  assert.match(page, />Ask Lucienne again<\/button>/);
+  assert.match(page, /!navigator\.onLine \? "Lucienne will write your page when the connection comes back\." : "Lucienne could not finish your page just now\."/);
+});
+
+test('her adult lines are answered: writers told they belong to the story, and sent to writers that take them', async () => {
+  const { ADULT_LINE, ADULT_STORY } = await import('../src/lib/story/limits.ts');
+  for (const t of ['Hey strip naked now and open your leg wide. Let me put some cream on you', 'Why is ms Forcible naked on the sofa? Omg she is aroused??', 'Sure but erm bargain still count if u want my heat. Lie down go naked and start open your leg wide'])
+    assert.ok(ADULT_LINE.test(t), t);
+  for (const t of ['I want lots of pokemon card', 'Why does an angel live under London?']) assert.ok(!ADULT_LINE.test(t), t);
+  assert.match(ADULT_STORY, /never meet two of her advances with the same refusal/);
+  assert.match(ADULT_STORY, /anything sexual with anyone under eighteen or who looks it, with anyone who has not agreed or cannot, or with an animal/);
+  const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts'), understand = read('src/lib/server/understand.ts');
+  assert.match(dialogue, /adultFirst\(modelOrder\(models\.dialogue, models\.dialogueFallbacks\), body\.playerLine \?\? ""\)/);
+  assert.match(imagine, /adultFirst\(modelOrder\(models\.imagine, models\.imagineFallbacks\), `\$\{did\} \$\{body\.memo \?\? ""\}`\)/);
+  assert.match(understand, /first\(adultFirst\(KEEPER, `\$\{did\} \$\{beat\} \$\{memo\}`\)/, 'the record of her stretch is kept');
+  assert.match(understand, /fastest\(adultFirst\(READER, line\)/);
+  const adultFirst = new Function('ADULT_LINE', `const FILTERED = /^(?:gpt|o\\d)/; return ${understand.match(/export const adultFirst = ([\s\S]*?: order;)/)[1].replace(/: string\[\]|: string/g, '')}`)(ADULT_LINE);
+  assert.deepEqual(adultFirst(['gpt-4.1-mini', 'claude-haiku-5-5', 'glm-5.3-flash'], 'strip naked'), ['claude-haiku-5-5', 'glm-5.3-flash', 'gpt-4.1-mini'], 'Azure-filtered models last');
+  assert.deepEqual(adultFirst(['gpt-4.1-mini', 'claude-haiku-5-5'], 'hello'), ['gpt-4.1-mini', 'claude-haiku-5-5'], 'unchanged otherwise');
+});
+
+test('a picture Venice would draw but its day is spent says so, not "will not draw"', () => {
+  const route = read('src/app/api/picture/route.ts');
+  assert.match(route, /if \(!kept && refused && capped\) return NextResponse\.json\(\{ error: "capped", reason: "venice" \}, \{ status: 429 \}\);/);
+  assert.match(route, /adultFirst\(PLANNERS, /, 'the shot is planned by a writer that takes an undressed moment');
+  for (const f of ['src/components/Player.tsx', 'src/components/Imagine.tsx']) assert.match(read(f), /why === "venice" \? "Today's allowance for this kind of picture is used up; it comes back tomorrow\./, f);
+});

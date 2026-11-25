@@ -42,7 +42,9 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
     fetch("/api/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile, ending, key }), signal: AbortSignal.timeout(90_000) })
       .then((r) => (r.ok ? (r.json() as Promise<ReadingT>) : Promise.reject(new Error(String(r.status)))))
       .then((r) => { if (live) { setReading(r); onReading({ ...r, found }); } })
-      .catch(() => { if (live) setFailed(true); });
+      // A page that did not come is asked for twice more on its own before she is offered the button (owner's play,
+      // 2026-11-25: online all along, she was told to wait for a connection that had never gone).
+      .catch(() => { if (live) { if (attempt % 3 < 2) setTimeout(() => live && setAttempt((n) => n + 1), 3000); else setFailed(true); } });
     return () => { live = false; };
     // Written once per ending and set of choices.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,7 +76,12 @@ export default function Reading({ book, profile, sceneId, onReading, children }:
       ) : (
         <>
           <h2 className="reading-wait">{failed ? "The End" : "Lucienne is writing your page…"}</h2>
-          {failed ? <p className="reading-tagline">Lucienne will write your page when the connection comes back.</p> : <WaitThread wait={25} />}
+          {failed
+            ? <>
+                <p className="reading-tagline">{typeof navigator !== "undefined" && !navigator.onLine ? "Lucienne will write your page when the connection comes back." : "Lucienne could not finish your page just now."}</p>
+                <button className="reading-again" onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}>Ask Lucienne again</button>
+              </>
+            : <WaitThread wait={25} />}
         </>
       )}
 

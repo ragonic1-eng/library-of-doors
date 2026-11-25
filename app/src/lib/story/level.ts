@@ -22,6 +22,16 @@ export function speechGain(samples: Float32Array, sampleRate: number): number {
   return level > 1e-4 ? Math.min(MAX_GAIN, Math.max(MIN_GAIN, TARGET / level)) : 1;
 }
 
+/** The mixer nodes each element was routed through. They are let go when its line is over (owner, 2026-11-25: "when I
+ *  skip too many scene white noise will appear during voice over"): every line made a source, a gain and a limiter
+ *  that stayed connected for good, and a phone with dozens of them running starves its audio thread, which crackles. */
+export const routed = new WeakMap<HTMLMediaElement, AudioNode[]>();
+/** Let an element's mixer nodes go (it is not played again: an element can be routed only once). */
+export function unroute(el: HTMLMediaElement) {
+  for (const n of routed.get(el) ?? []) try { n.disconnect(); } catch { /* already gone */ }
+  routed.delete(el);
+}
+
 /** Route a voice through the mixer at a level matched to the rest of the cast. Returns false when it cannot,
  *  and the element then plays on its own exactly as before. */
 export async function levelVoice(ctx: AudioContext | null, el: HTMLAudioElement, blob: Blob, volume = 1): Promise<boolean> {
@@ -37,7 +47,9 @@ export async function levelVoice(ctx: AudioContext | null, el: HTMLAudioElement,
     limiter.ratio.value = 20;
     limiter.attack.value = 0.003;
     limiter.release.value = 0.1;
-    ctx.createMediaElementSource(el).connect(gain).connect(limiter).connect(ctx.destination);
+    const source = ctx.createMediaElementSource(el);
+    source.connect(gain).connect(limiter).connect(ctx.destination);
+    routed.set(el, [source, gain, limiter]);
     return true;
   } catch {
     return false;

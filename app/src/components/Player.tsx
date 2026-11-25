@@ -12,7 +12,7 @@ import { getCharacter } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 import { watchPlayback } from "@/lib/story/audio";
 import { PcmFeed, playFeed } from "@/lib/story/pcmFeed";
-import { levelVoice } from "@/lib/story/level";
+import { levelVoice, routed, unroute } from "@/lib/story/level";
 import Ambience from "@/components/Ambience";
 import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
@@ -131,6 +131,7 @@ async function fromPhone(a: HTMLMediaElement, url: string) {
   } catch { a.src = url; }
 }
 function releaseAudio(a: HTMLMediaElement) {
+  unroute(a);
   a.src = "";
   const b = blobs.get(a);
   if (b) { URL.revokeObjectURL(b); blobs.delete(a); }
@@ -141,9 +142,11 @@ function attach(ctx: AudioContext | null, a: HTMLMediaElement) {
   try {
     const g = ctx.createGain();
     g.gain.value = a.volume;
-    ctx.createMediaElementSource(a).connect(g).connect(ctx.destination);
+    const source = ctx.createMediaElementSource(a);
+    source.connect(g).connect(ctx.destination);
     a.volume = 1;
     gains.set(a, g);
+    routed.set(a, [source, g]);
   } catch { /* already routed, or no Web Audio: its own volume is used */ }
 }
 const levelOf = (a: HTMLMediaElement) => gains.get(a)?.gain.value ?? a.volume;
@@ -680,6 +683,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       audible.current.delete(stop);
       playing.current.delete(a);
       a.pause();
+      unroute(a); // its mixer nodes go with it, heard or skipped
       if (entry.blob) URL.revokeObjectURL(entry.blob);
       unduck();
       resolve();
@@ -771,6 +775,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         a.onplaying = a.onended = a.onerror = null;
         a.pause();
         playing.current.delete(a);
+        unroute(a);
       }
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       if (ducked) unduck();
@@ -1494,7 +1499,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       const marks = (p.marks?.[book.id] ?? []).map((m) => m.what);
       const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: sc.id, auto, line: line || undefined, beat, marks, text: `${line ? `She has just done or said this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
       if (res.status === 204) return; // nothing new to see: the picture stays
-      if (res.status === 429) { if (token === runRef.current) softNote("No more pictures today. The story carries on."); return; }
+      if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (token === runRef.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The talk carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (!auto && token === runRef.current) softNote("The picture service will not draw this moment. The talk carries on.", 7000); return; }
       if (!res.ok) throw new Error(String(res.status));
       const picture = await res.blob();

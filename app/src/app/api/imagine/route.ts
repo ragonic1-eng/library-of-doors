@@ -5,7 +5,7 @@ import { misnamed } from "@/lib/story/misname";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -258,7 +258,8 @@ export async function POST(req: Request) {
   const asked = process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined;
   // The backup is another maker's model (reply check, 2026-11-16: one content filter refused gpt-5.4 and gpt-4.1 alike).
   const family = (m: string) => m.split("-")[0];
-  const line = modelOrder(models.imagine, models.imagineFallbacks);
+  // An adult line, or a stretch that has turned so, goes to writers that take it (lib/server/understand.ts, adultFirst).
+  const line = adultFirst(modelOrder(models.imagine, models.imagineFallbacks), `${did} ${body.memo ?? ""}`);
   // A third writer, the one left, while there is time (reply check, 2026-11-21: twice in 2.32 both writers sent JSON
   // that could not be read, and she got no beat).
   const two = [line[0], line.find((m) => family(m) !== family(line[0])) ?? line[1]].filter((m): m is string => !!m);

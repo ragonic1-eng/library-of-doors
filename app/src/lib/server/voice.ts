@@ -61,6 +61,18 @@ async function trimmed(buf: Buffer, keep: number): Promise<Buffer | null> {
   return wav(out, d.sampleRate);
 }
 
+/** Raw sound that is not speech (owner, 2026-11-25: "white noise will appear during voice over"): a reply in another
+ *  format read as raw samples (an MP3 or WAV labelled as sound with no rate, which was taken for 24 kHz) is hiss,
+ *  crossing zero about every other sample; speech crosses about one sample in seven (measured 0.13 to 0.15). */
+export function noisy(pcm: Buffer, mimeType?: string): string | null {
+  if (mimeType && !/l16|pcm/i.test(mimeType)) return `not raw sound (${mimeType.slice(0, 40)})`;
+  const n = Math.floor(pcm.length / 2);
+  if (n < 2400) return null;
+  let z = 0, prev = 0;
+  for (let i = 0; i < n; i++) { const s = pcm.readInt16LE(i * 2); if ((s >= 0) !== (prev >= 0)) z++; prev = s; }
+  return z / n > 0.35 ? `noise, not speech (zero crossings ${(z / n).toFixed(2)})` : null;
+}
+
 /** 16-bit mono PCM -> a WAV file the phone can play. */
 function wav(pcm: Buffer, rate: number): Buffer {
   const h = Buffer.alloc(44);
@@ -85,6 +97,8 @@ async function geminiTake(script: string, geminiVoice: string, direction: string
     if (!part?.data) return null;
     const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
     const pcm = Buffer.from(part.data, "base64");
+    const hiss = noisy(pcm, part.mimeType);
+    if (hiss) { console.error(`tts: backup take rejected, ${hiss}: "${script.slice(0, 40)}"`); return null; }
     const f = new Float32Array(Math.floor(pcm.length / 2));
     for (let i = 0; i < f.length; i++) f[i] = pcm.readInt16LE(i * 2) / 32768;
     const take = measurePcm(f, f.length, rate);
@@ -145,6 +159,8 @@ async function sheetPiece(script: string, voice: string, direction: string, time
     const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
     let pcm = Buffer.from(part.data, "base64");
     if (rate !== 24000) return null; // the phone's stream plays 24 kHz only
+    const hiss = noisy(pcm, part.mimeType);
+    if (hiss) { console.error(`tts: sheet take rejected, ${hiss}: "${script.slice(0, 40)}"`); return null; }
     const f = new Float32Array(Math.floor(pcm.length / 2));
     for (let i = 0; i < f.length; i++) f[i] = pcm.readInt16LE(i * 2) / 32768;
     const take = measurePcm(f, f.length, rate);
@@ -385,6 +401,8 @@ export async function streamLine(bookId: string, character: string, text: string
         if (a?.transcript) transcript += a.transcript;
         if (!a?.data) return;
         const b = Buffer.from(a.data, "base64");
+        // The first piece decides: hiss is never sent (the stream gives up and a checked take follows).
+        if (!pieces.length) { const hiss = noisy(b); if (hiss) { console.error(`tts: stream on ${model} is ${hiss}`); ctrl.abort(); return; } }
         if (!pieces.length) clearTimeout(quiet);
         pieces.push(b);
         onPcm(b);

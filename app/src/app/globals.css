@@ -545,6 +545,8 @@ button.ghost { border-color: transparent; color: var(--dim); }
 /* Its own name: a second "breathe" overrode the start button's gentler pulse (UI audit, 2026-10-28). */
 @keyframes breathe-deep { 50% { opacity: 0.45; } }
 .reading-tagline { margin: 0.5rem auto 1.4rem; max-width: 44rem; color: #d9c8a0; font-style: italic; line-height: 1.45; }
+.reading-again { display: block; margin: -0.6rem auto 1.4rem; min-height: 48px; padding: 0.6rem 1.4rem; border-radius: 999px; border: 1px solid rgba(201, 162, 74, 0.55); background: rgba(20, 16, 10, 0.6); color: #ead9ac; font: inherit; letter-spacing: 0.06em; cursor: pointer; }
+.reading-again:active { transform: scale(0.97); background: rgba(201, 162, 74, 0.18); }
 .reading-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; text-align: left; align-items: start; }
 .reading-facts { margin: 0; display: grid; gap: 0.7rem; }
 .reading-facts div { border-bottom: 1px solid rgba(201, 162, 74, 0.18); padding-bottom: 0.45rem; }
