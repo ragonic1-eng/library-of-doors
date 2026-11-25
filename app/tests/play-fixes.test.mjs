@@ -64,3 +64,11 @@ test('a picture Venice would draw but its day is spent says so, not "will not dr
   assert.match(route, /adultFirst\(PLANNERS, /, 'the shot is planned by a writer that takes an undressed moment');
   for (const f of ['src/components/Player.tsx', 'src/components/Imagine.tsx']) assert.match(read(f), /why === "venice" \? "Today's allowance for this kind of picture is used up; it comes back tomorrow\./, f);
 });
+
+test('held for the reply check: the writers are told her adult lines belong to the story, and get them first', () => {
+  const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts');
+  assert.match(dialogue, /\? "YOU ARE YOUNG: nothing sexual[^"]*"\n\s+: ADULT_STORY,/, 'a talk: the rule, or for someone young the opposite');
+  assert.match(imagine, /`6b\. \$\{ADULT_STORY\}/, 'free play');
+  assert.match(dialogue, /adultFirst\(modelOrder\(models\.dialogue, models\.dialogueFallbacks\), body\.playerLine \?\? ""\)/);
+  assert.match(imagine, /adultFirst\(modelOrder\(models\.imagine, models\.imagineFallbacks\), `\$\{did\} \$\{body\.memo \?\? ""\}`\)/);
+});

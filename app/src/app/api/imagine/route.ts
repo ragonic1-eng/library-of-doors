@@ -5,7 +5,8 @@ import { misnamed } from "@/lib/story/misname";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -118,6 +119,9 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
       ? `5. THE SENSES. Use ONE of these, plainly, where she would meet it: ${fresh.join("; ")}.${worn.length ? ` These have been used in this stretch already, so none of them again, in any words: ${worn.join("; ")}.` : ""}`
       : `5. THE SENSES. Every sense listed for this place has been used in this stretch (${worn.join("; ")}): none of them again, in any words. Give her ONE new plain thing to smell, touch or hear that belongs to this place.`,
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
+    // Owner, 2026-11-25: "whatever user input the ai just reply the same": her adult lines were met with the same coy
+    // refusal (rule 4 says her acts happen; nothing said that these may). Never with anyone here who looks under eighteen.
+    `6b. ${ADULT_STORY}${Object.entries(cast).filter(([, c]) => YOUNG.test(`${c.name} ${c.voice} ${c.look ?? ""}`)).map(([, c]) => ` ${c.name} looks under eighteen: nothing sexual involves them or happens before them.`).join("")}`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
     `7b. MEMORY. A person here may speak ONLY of what is listed under their own name ("REMEMBERS OF HER"): never of anything she said or did where they were not, however well it would fit. When what she does now touches something a person here remembers, that person says so in passing, in their own voice (at most one such call-back in a beat). Never contradict any of it.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
@@ -258,7 +262,8 @@ export async function POST(req: Request) {
   const asked = process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined;
   // The backup is another maker's model (reply check, 2026-11-16: one content filter refused gpt-5.4 and gpt-4.1 alike).
   const family = (m: string) => m.split("-")[0];
-  const line = modelOrder(models.imagine, models.imagineFallbacks);
+  // An adult line, or a stretch that has turned so, goes to writers that take it (lib/server/understand.ts, adultFirst).
+  const line = adultFirst(modelOrder(models.imagine, models.imagineFallbacks), `${did} ${body.memo ?? ""}`);
   // A third writer, the one left, while there is time (reply check, 2026-11-21: twice in 2.32 both writers sent JSON
   // that could not be read, and she got no beat).
   const two = [line[0], line.find((m) => family(m) !== family(line[0])) ?? line[1]].filter((m): m is string => !!m);

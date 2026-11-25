@@ -6,7 +6,9 @@ import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voi
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
-import { lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { adultFirst, lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { ADULT_STORY, YOUNG } from "@/lib/story/limits";
+import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
@@ -258,7 +260,8 @@ export async function POST(req: Request) {
     // whichever begins first answers (owner, 2026-11-09: replies stay quick when a gateway channel hangs). The one
     // left behind finishes in the background only to report its health; it is never shown.
     // A pre-written reply gets one try on the model a live reply would use now; if it fails, the tap simply asks live.
-    const order = body.model ? [body.model] : modelOrder(models.dialogue, models.dialogueFallbacks);
+    // An adult line goes to writers that take it (lib/server/understand.ts, adultFirst), not those behind a filter.
+    const order = body.model ? [body.model] : adultFirst(modelOrder(models.dialogue, models.dialogueFallbacks), body.playerLine ?? "");
     const list = body.prefetch ? order.slice(0, 1) : order;
     const running: Promise<unknown>[] = [];
     const content = body.draft ? JSON.stringify({ dialogue: body.draft }) : await new Promise<string>((resolve, reject) => {
@@ -494,6 +497,11 @@ function buildSystem(args: {
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,
     `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), ${two ? "mask (private: what YOU feel, then what you let her see), " : ""}mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 or 2 sentences, at most 28 words, spoken aloud; like a line in a film, never a speech; she reads it on a phone held sideways, so say less and let it land; only spoken words, no *actions*${two ? "; unless her words have just decided the scene, its LAST sentence is aimed at her and left open, most often a question to her" : ""}), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, ${herVoice}; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or [])${two ? ", leak (one short sentence: your one small physical sign, by name, never I/my/me), sense (one short sentence: one thing she can smell, touch or hear here now)" : ""}.`,
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
+    // Owner, 2026-11-25: "whatever user input the ai just reply the same": with no word that her adult lines belong to
+    // the story, every writer met each advance with the same refusal. Never for someone who looks under eighteen.
+    YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey] ?? ""}`)
+      ? "YOU ARE YOUNG: nothing sexual is ever part of what you say or do; if she says something of the kind, you do not understand it, or you leave."
+      : ADULT_STORY,
   ].filter(Boolean).join("\n\n");
 }
 
