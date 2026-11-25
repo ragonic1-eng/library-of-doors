@@ -26,6 +26,14 @@ export function speechGain(samples: Float32Array, sampleRate: number): number {
  *  skip too many scene white noise will appear during voice over"): every line made a source, a gain and a limiter
  *  that stayed connected for good, and a phone with dozens of them running starves its audio thread, which crackles. */
 export const routed = new WeakMap<HTMLMediaElement, AudioNode[]>();
+const levelled = new WeakMap<HTMLMediaElement, { gain: GainNode; base: number }>();
+/** The player's voice level for a voice already levelled through the mixer; false when this element is not one. */
+export function setVoiceVolume(el: HTMLMediaElement, volume: number): boolean {
+  const l = levelled.get(el);
+  if (!l) return false;
+  l.gain.gain.value = l.base * volume;
+  return true;
+}
 /** Let an element's mixer nodes go (it is not played again: an element can be routed only once). */
 export function unroute(el: HTMLMediaElement) {
   for (const n of routed.get(el) ?? []) try { n.disconnect(); } catch { /* already gone */ }
@@ -50,6 +58,7 @@ export async function levelVoice(ctx: AudioContext | null, el: HTMLAudioElement,
     const source = ctx.createMediaElementSource(el);
     source.connect(gain).connect(limiter).connect(ctx.destination);
     routed.set(el, [source, gain, limiter]);
+    levelled.set(el, { gain, base: gain.gain.value / (volume || 1) });
     return true;
   } catch {
     return false;

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
+import { journalOf } from "@/lib/state/profile";
 
 // A letter waiting for her after days away (owner, 2026-10-28; after Lifeline, whose characters reached out between
 // sessions): a few lines from someone she met, in their own voice, about something she actually did.
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
   const days = Math.max(1, Math.min(365, Math.round(Number(raw.days) || 2)));
 
   // Who writes: the person she has won most trust from in this book, else whoever she last talked to, else Lucienne.
-  const journal = (p.journal ?? []).filter((j) => Object.hasOwn(book.scenes, j.scene)).slice(-5);
+  const journal = journalOf(p, book).slice(-5);
   const talked = [...journal].reverse().map((j) => book.scenes[j.scene].conversation?.character).filter((c): c is string => !!c && !!getCharacter(bookId, c));
   const trusted = Object.entries(p.relations ?? {}).filter(([who, r]) => getCharacter(bookId, who) && r.trust > 0).sort((a, b) => b[1].trust - a[1].trust).map(([who]) => who);
   const writer = trusted.find((w) => talked.includes(w)) ?? talked[0] ?? trusted[0] ?? (getCharacter(bookId, "lucienne") ? "lucienne" : null);

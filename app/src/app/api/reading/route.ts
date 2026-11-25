@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/lib/story/load";
 import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
+import { journalOf } from "@/lib/state/profile";
 import { gatewayJson, mockMode, modelOrder, reportModel, temperatureFor } from "@/lib/server/gateway";
 import type { Profile, Reading } from "@/lib/story/types";
 
@@ -83,7 +84,7 @@ export async function POST(req: Request) {
   const profile = cleanProfile(raw0.profile);
   const book = getBook(bookId);
   if (!book) return NextResponse.json({ error: "unknown book" }, { status: 400 });
-  const journal = (profile.journal ?? []).filter((j) => Object.hasOwn(book.scenes, j.scene)).map((j) => ({ ...j, recap: typeof j.recap === "string" ? j.recap.slice(0, 300) : "", choice: typeof j.choice === "string" ? j.choice.slice(0, 300) : undefined }));
+  const journal = journalOf(profile, book).map((j) => ({ ...j, recap: typeof j.recap === "string" ? j.recap.slice(0, 300) : "", choice: typeof j.choice === "string" ? j.choice.slice(0, 300) : undefined }));
   const choices = journal.filter((j) => j.choice).map((j) => j.choice!);
   const mercy = profile.traits?.mercy ?? 0;
   const lens = LENS[bookId];

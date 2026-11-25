@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
+import { lean, adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
 import { lineFile, lineId } from "@/lib/story/lines";
 import { eraseLines, keepSaid, loadBacklog, loadHeard, saveBacklog, saveHeard, type Said } from "@/lib/state/backlog";
 import { threadsOf } from "@/lib/story/threads";
@@ -12,14 +12,14 @@ import { getCharacter } from "@/lib/story/load";
 import VERSIONS from "@/content/media-versions.json";
 import { watchPlayback } from "@/lib/story/audio";
 import { PcmFeed, playFeed } from "@/lib/story/pcmFeed";
-import { levelVoice, routed, unroute } from "@/lib/story/level";
+import { levelVoice, routed, setVoiceVolume, unroute } from "@/lib/story/level";
 import Ambience from "@/components/Ambience";
 import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
 import Imagine, { PICTURES } from "@/components/Imagine";
-import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad } from "@/components/Gestures";
+import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad, useClock } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { keepLine } from "@/lib/state/playlog";
 import WaitThread from "@/components/WaitThread";
@@ -307,9 +307,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const picReady = useRef<{ keys: Set<string>; waiters: Map<string, (() => void)[]> }>({ keys: new Set(), waiters: new Map() });
   // Quiet notices about things that did not arrive (a voice, a picture): said once, softly, and the story carries on.
   const [note, setNote] = useState<string | null>(null);
+  const [noteShow, setNoteShow] = useState({ n: 0, ms: 5000 });
   const noteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const softNote = (text: string, ms = 5000) => {
     setNote(text);
+    // Shown for as long as asked, and shown again when the same words come twice (audit, 2026-11-25: every note faded
+    // at 5 s whatever its time, and a repeated one stayed invisible).
+    setNoteShow((o) => ({ n: o.n + 1, ms }));
     keepLine(book.id, sceneId, "(game)", `note on screen: ${text}`);
     if (noteTimer.current) clearTimeout(noteTimer.current);
     noteTimer.current = setTimeout(() => setNote(null), ms);
@@ -426,6 +430,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (!r) return;
     r.a.onended = r.a.onerror = null;
     r.a.pause();
+    unroute(r.a);
     if (r.url) URL.revokeObjectURL(r.url);
   };
   // Skip: tap for one line, hold for the whole stretch.
@@ -484,6 +489,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // Developer only (owner, 2026-11-13: "add a skip scene button as developer... I don't need to answer the NPC"): shown
   // while the Developer menu is unlocked with the owner's code (DevMenu.tsx, this browser session only).
   const [devOn, setDevOn] = useState(false);
+  const trail = useRef<string[]>([]); // the scenes played before this one, for the Developer bar's Back
+  const backing = useRef(false);
   const [sealedBy, setSealedBy] = useState<{ part: string; title: string } | null>(null); // the book to finish first
   const vibrateRef = useRef(true);
   const feel = (k: Parameters<typeof buzz>[0]) => buzz(k, vibrateRef.current);
@@ -557,7 +564,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const a = remoteAudio(media(`${book.id}/audio/sfx/${id}.mp3`));
     attach(mixer.current, a);
     setLevel(a, SFX_VOLUME * volRef.current.sfx);
-    const done = () => sfxPlaying.current.delete(a);
+    const done = () => { sfxPlaying.current.delete(a); unroute(a); }; // its mixer nodes go with it (as the voices' do)
     a.onended = done;
     a.onerror = done;
     sfxPlaying.current.add(a);
@@ -565,7 +572,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   };
   /** Sounds from the last scene fade under the curtain instead of carrying into the next one. */
   const fadeOutSfx = () => {
-    for (const a of sfxPlaying.current) void fadeTo(a, 0, 600).then(() => a.pause());
+    for (const a of sfxPlaying.current) void fadeTo(a, 0, 600).then(() => { a.pause(); unroute(a); });
     sfxPlaying.current.clear();
   };
   const assetUrl = (kind: "music" | "lines", id: string) => media(`${book.id}/audio/${kind}/${id}.mp3`);
@@ -614,7 +621,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     a.preload = "auto";
     const entry: LineEntry = { a, ready: Promise.resolve() };
     // The saved copy, or the file itself after 8 s (a slow fetch must not hold the words back; the element streams it).
-    entry.ready = Promise.race([audioUrl(url).then((b) => { entry.blob = b; a.src = b; }), sleep(8000)])
+    // A saved copy that lands after the 8 s is let go: swapping the source under a line already playing cut it off
+    // mid-sentence, with nothing heard for 30 s (audit, 2026-11-25).
+    entry.ready = Promise.race([audioUrl(url).then((b) => { if (a.src) { URL.revokeObjectURL(b); return; } entry.blob = b; a.src = b; }), sleep(8000)])
       .catch(() => undefined)
       .then(() => { if (!a.src) a.src = url; });
     lineCache.current.set(url, entry);
@@ -636,6 +645,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
 
   // Everything currently speaking, so a scene change silences it at once.
   const stoppers = useRef(new Set<() => void>());
+  const feedVolume = useRef<((v: number) => void) | null>(null); // the streamed voice now playing, for the voice slider
   const voiceChain = useRef(0); // bumping it stops a multi-speaker reply between speakers
   // One voice at a time (owner, 2026-11-18: "double voice narration at the same time"): a voice that becomes audible
   // silences any other still speaking, narrator or character, whatever started it.
@@ -709,7 +719,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // The file itself could not be played (missing, or the connection dropped): say so softly, once, and read along.
     a.onerror = () => { if (!finished && !silentMode) softNote("The narrator's voice for this line did not arrive. Read along; the story carries on."); silent(); };
     if (book.unvoiced) { silent(); return; } // not recorded yet: the line shows for its reading time
-    void entry.ready.then(() => {
+    void entry.ready.then(async () => {
+      if (finished) return;
+      await waitUnpaused(); // never under the menu or in the background (audit, 2026-11-25: it spoke on, unpausable)
       if (finished) return;
       a.currentTime = 0;
       attach(mixer.current, a);
@@ -804,7 +816,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
           const unwatchStall = watchPlayback({ get currentTime() { return f.heard(); } }, () => pausedRef.current, stop);
           const longest = text.split(/\s+/).length / 1.1 + 8;
           const overrun = setInterval(() => { if (f.heard() > longest) stop(); }, 500);
-          unwatch = () => { unwatchStall(); clearInterval(overrun); f.stop(); };
+          feedVolume.current = f.setVolume;
+          unwatch = () => { unwatchStall(); clearInterval(overrun); f.stop(); if (feedVolume.current === f.setVolume) feedVolume.current = null; };
           return;
         }
         b = await b.whole(); // the mixer closed meanwhile: wait for the whole take and play it as a file
@@ -1171,7 +1184,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const sc = book.scenes[sid];
     // A scene without a recap still records her choice (the Reading is written from these); its title stands in.
     if (!p || !sc || (!sc.recap && !choice)) return;
-    const journal = [...(p.journal ?? []).filter((j) => j.scene !== sid), { scene: sid, recap: sc.recap ?? sc.title, ...(choice ? { choice } : {}) }];
+    // Only this book's entry for the scene is replaced: the same id in another book is another scene.
+    const journal = [...(p.journal ?? []).filter((j) => !(j.scene === sid && (j.book ?? book.id) === book.id)), { scene: sid, book: book.id, recap: sc.recap ?? sc.title, ...(choice ? { choice } : {}) }];
     commit({ ...p, journal });
   };
 
@@ -1192,7 +1206,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         const res = await fetch("/api/dialogue", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: p, ...(prefetch ? { prefetch: true } : mode === "talk" && canStream() ? { stream: true } : {}) }),
+          body: JSON.stringify({ bookId: book.id, sceneId: sid, mode, history: hist.filter((t) => t.role !== "narration").map((t) => ({ role: t.role, text: t.who ? `${(Object.entries(book.scenes[sid]?.conversation?.speakerNames ?? {}).find(([, n]) => n === t.who)?.[0]) ?? t.who.replace(/^The /, "").toUpperCase()}: ${t.text}` : t.text })), playerLine, intent, profile: lean(p), ...(prefetch ? { prefetch: true } : mode === "talk" && canStream() ? { stream: true } : {}) }),
           signal: ctl.signal,
         });
         if (!res.ok || !res.body) return { error: "server" };
@@ -1389,6 +1403,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (m.a && nextTrack && nextTrack !== m.track) void fadeTo(m.a, 0, CURTAIN_MS + 600);
     const amb = ambRef.current;
     if (amb.a && (book.scenes[next]?.ambience ?? null) !== amb.id) void fadeTo(amb.a, 0, CURTAIN_MS + 600);
+    // The road here, for the Developer bar's Back (the scenes actually played, newest last).
+    if (backing.current) backing.current = false;
+    else if (sceneId !== next) { trail.current.push(sceneId); if (trail.current.length > 300) trail.current.shift(); }
     void sleep(CURTAIN_MS).then(() => {
       if (token !== runRef.current) return;
       setSceneId(next);
@@ -1666,12 +1683,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const exit = to ? scene.choices?.find((c) => c.id === to.exit) : undefined;
     return phase === "talk" && !busy && to && exit && last && last.role !== "player" ? { exit, within: to.within } : null;
   }, [phase, busy, history, scene]);
-  useEffect(() => {
-    if (!timeoutExit) return;
-    const t = setTimeout(() => void choose(timeoutExit.exit), timeoutExit.within);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeoutExit]);
+  // The talk's clock waits under the menu, on hold and behind another app (audit, 2026-11-25: the Oldest Game was lost
+  // to a phone call).
+  useClock(timeoutExit?.within ?? 0, !!menu || onHold, () => { if (timeoutExit) void choose(timeoutExit.exit); }, [timeoutExit], !timeoutExit);
 
   // ---------- pause menu ----------
   function pauseAll() {
@@ -1692,7 +1706,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     // Back from a locked screen or another app: the phone may have put the voice mixer to sleep, and only phones with the
     // keep-awake lock woke it again (voices would play unheard). Her tap to carry on wakes it.
     if (mixer.current && mixer.current.state !== "running" && mixer.current.state !== "closed") void mixer.current.resume().catch(() => undefined);
-    pausedMedia.current.forEach((m) => void m.play().catch(() => undefined));
+    // Only what is still alive: a voice she skipped while paused is over, and must not speak again (audit, 2026-11-25).
+    const alive = (m: HTMLMediaElement) => m instanceof HTMLVideoElement || m === musicRef.current.a || m === ambRef.current.a || playing.current.has(m as HTMLAudioElement) || sfxPlaying.current.has(m as HTMLAudioElement);
+    pausedMedia.current.filter(alive).forEach((m) => void m.play().catch(() => undefined));
     pausedMedia.current = [];
     if ("speechSynthesis" in window) window.speechSynthesis.resume();
     resumeWaiters.current.splice(0).forEach((r) => r());
@@ -1754,6 +1770,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const to = route(p, book.id, sc) ?? (open ? route(p, book.id, open) : undefined) ?? order[order.indexOf(sceneId) + 1];
     if (to && book.scenes[to]) jump(to);
     else softNote("Developer: this is the last scene of the book.");
+  }
+  /** Developer: back to the scene she came from (the road actually played; with none, the scene before in the book). */
+  function devBack() {
+    const to = trail.current.pop() ?? order[order.indexOf(sceneId) - 1];
+    if (!to || !book.scenes[to]) { softNote("Developer: this is the first scene of the book."); return; }
+    backing.current = true;
+    jump(to);
   }
   /** The end of a book leads straight on to the next one, with no walk back through the library. */
   function onward(id: string) {
@@ -2037,7 +2060,14 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // (bug audit, 2026-10-28: narration played on behind other apps and behind the "turn your phone" card).
   useEffect(() => {
     if (!started) return;
-    const away = () => { if (document.visibilityState === "hidden" && !pausedRef.current && phase !== "end") openMenu(); };
+    // On an ending page no menu opens, but its music must not play on behind another app (audit, 2026-11-25): the beds
+    // wait while the page is hidden and come back with it.
+    let held: HTMLMediaElement[] = [];
+    const away = () => {
+      if (phase !== "end") { if (document.visibilityState === "hidden" && !pausedRef.current) openMenu(); return; }
+      if (document.visibilityState === "hidden") { held = [musicRef.current.a, ambRef.current.a].filter((m): m is HTMLAudioElement => !!m && !m.paused); held.forEach((m) => m.pause()); }
+      else { held.forEach((m) => void m.play().catch(() => undefined)); held = []; }
+    };
     document.addEventListener("visibilitychange", away);
     return () => document.removeEventListener("visibilitychange", away);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2087,8 +2117,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     } catch { /* told below */ }
     if (seq !== replaySeq.current) { if (url) URL.revokeObjectURL(url); return; }
     if (!src) { setHearing(null); return softNote("That line cannot be heard again just now."); }
-    const a = new Audio(src);
-    a.volume = volRef.current.voice;
+    // Through the mixer like every voice: an iPhone ignores an element's own volume (audit, 2026-11-25).
+    const a = remoteAudio(src);
+    attach(mixer.current, a);
+    setLevel(a, volRef.current.voice);
     replay.current = { a, url };
     const done = () => { if (replay.current?.a === a) stopReplay(); };
     const lost = () => { if (replay.current?.a !== a) return; stopReplay(); softNote("That line cannot be heard again just now."); };
@@ -2172,6 +2204,16 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   }, [chapterId, order, book]);
   const sceneNo = chapterList.indexOf(sceneId) + 1;
   const chapterTitleNow = book.scenes[chapterId]?.episodeTitle ?? book.title;
+  // Every scene of the book in order, under its chapter, for the Developer bar's list.
+  const devGroups = useMemo(() => {
+    const out: { head: string; title: string; ids: string[] }[] = [];
+    for (const id of order) {
+      const t = book.scenes[id].episodeTitle;
+      if (t || !out.length) out.push({ head: id, title: t ?? "Opening", ids: [] });
+      out[out.length - 1].ids.push(id);
+    }
+    return out;
+  }, [order, book]);
   /** Ask before something that cannot be undone. */
   const ask = (c: Confirm) => { setConfirmBox(c); setMenu("confirm"); };
   /** Every menu page has the same top row: its name, and one close that always resumes the story. */
@@ -2241,7 +2283,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       if (ambRef.current.a) { fades.delete(ambRef.current.a); setLevel(ambRef.current.a, ambTarget()); }
       for (const a of sfxPlaying.current) setLevel(a, SFX_VOLUME * v);
     }
-    if (k === "voice") for (const a of playing.current) setLevel(a, v);
+    // The line in flight follows the slider: a levelled voice through its own gain (its element stays at full, or 50%
+    // came out as 25% and iPhone ignored it), a streamed voice through its feed (audit, 2026-11-25).
+    if (k === "voice") { for (const a of playing.current) if (!setVoiceVolume(a, v)) setLevel(a, v); feedVolume.current?.(v); }
   };
 
   if (!profile) return <main className="stage" />;
@@ -2278,7 +2322,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       const away = pl?.lastPlayed ? Date.now() - pl.lastPlayed : 0;
       const forced = new URLSearchParams(window.location.search).get("letter") === "1"; // test: ?letter=1
       if (pl && (pl.journal ?? []).length && (forced || (away > LETTER_AFTER_MS && (pl.lettersRead ?? 0) < (pl.lastPlayed ?? 0)))) {
-        letterAsk.current = fetch("/api/letter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile: pl, days: Math.max(1, Math.round(away / 86_400_000)) }), signal: AbortSignal.timeout(15_000) })
+        letterAsk.current = fetch("/api/letter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, profile: lean(pl), days: Math.max(1, Math.round(away / 86_400_000)) }), signal: AbortSignal.timeout(15_000) })
           .then((r) => (r.ok ? r.json() : null)).catch(() => null);
       }
       // The whole chapter ahead of her loads first, behind a loading page, so nothing in it waits for the network:
@@ -2333,7 +2377,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     };
     const startOver = () => {
       const p = profileRef.current;
-      commit({ ...newProfile(p?.name), playerModel: p?.playerModel ?? {}, syncCode: p?.syncCode, readings: p?.readings, feathers: p?.feathers });
+      // Only this book starts again (audit, 2026-11-25: this button wiped every book, so a finished Sandman was
+      // forgotten by Neverwhere and Coraline; the menu's own "Start over" already kept them).
+      commit(restartBook(p ?? newProfile(), book.id, book.start));
       setSceneId(book.start);
       begin(book.start);
     };
@@ -2422,7 +2468,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const top = layers[layers.length - 1];
   const code = profile.syncCode ? `${profile.syncCode.slice(0, 5)}-${profile.syncCode.slice(5)}` : null;
   return (
-    <main className={`stage ${vp.touch ? "touch" : ""} ${bare ? "bare" : ""}`} style={{ ["--ts" as string]: textScale }}>
+    <main className={`stage ${vp.touch ? "touch" : ""} ${bare ? "bare" : ""} ${menu || onHold ? "halted" : ""}`} style={{ ["--ts" as string]: textScale }}>
       {vp.phonePortrait && !upright && <RotatePrompt onDismiss={() => { setUpright(true); closeMenu(); }} />}
 
       {/* While she is choosing (buttons, offers, a talk, a hand gesture) the camera holds still, so nothing drifts under
@@ -2481,7 +2527,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         )}
         {restSrc && <ReactLoop src={restSrc} onMissing={missReact} />}
         {talkSrc && <ReactLoop src={talkSrc} className={`talk ${talking || !restSrc ? "on" : ""}`} paused={!talking && !restSrc} onMissing={missReact} />}
-        <Ambience fx={fx} frozen={frozen} />
+        <Ambience fx={fx} frozen={frozen} paused={!!menu || onHold} />
         {eyes !== null && <div className={`eyelids ${eyesSlow ? "slow" : ""}`} style={{ opacity: 1 - Math.min(1, eyes) }} aria-hidden="true" />}
         <div className="vignette" />
       </div>
@@ -2515,12 +2561,6 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
             >
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6v12l9-6z" fill="currentColor" /><rect x="15.5" y="6" width="3" height="12" rx="1" fill="currentColor" /></svg>
             </button>
-            {devOn && (
-              <button className="deck-btn dev" tabIndex={deckOpen ? 0 : -1} aria-label="Developer: skip this scene" title="Developer: skip to the next scene" onClick={devSkip}>
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6v12l7-6zM10.5 6v12l7-6z" fill="currentColor" /><rect x="18.5" y="6" width="2.5" height="12" rx="1" fill="currentColor" /></svg>
-                <b>DEV</b>
-              </button>
-            )}
           </div>
           <button className="deck-tab" aria-expanded={deckOpen} aria-controls="deck-tray" aria-label={deckOpen ? "Hide the playback controls" : "Show the playback controls"} title={deckOpen ? "Hide controls" : "Show controls"} onClick={phase === "talk" ? () => setPeek((v) => !v) : toggleDrawer}>
             <svg viewBox="0 0 12 24" width="10" height="20" aria-hidden="true"><path d="M3 5l6 7-6 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -2616,7 +2656,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </div>
       )}
 
-      {note && <div className={`toast ${phase === "talk" || phase === "choose" || phase === "imagine" ? "up" : ""}`} role="status" key={note}>{note}</div>}
+      {note && <div className={`toast ${phase === "talk" || phase === "choose" || phase === "imagine" ? "up" : ""}`} role="status" key={noteShow.n} style={{ animationDuration: `${noteShow.ms}ms` }}>{note}</div>}
 
       {(netError || (offline && !bookOnPhone && phase !== "talk")) && (
         <div className="netbar" role="alert">
@@ -2813,7 +2853,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
                 : gesture.kind === "trace"
                   ? <><TracePad prompt={gesture.prompt} shape={gesture.shape ?? "circle"} done={gesture.done} onBreak={() => feel("shiver")} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />{gesture.within && gesture.fail && <TimeBar ms={gesture.within} />}</>
                   : gesture.kind === "duel" && gesture.rounds?.length
-                    ? <DuelPad prompt={gesture.prompt} done={gesture.done} foe={gesture.by ? (/\s/.test(gesture.by) ? gesture.by : nameOf(gesture.by)) : "The dark"} rounds={gesture.rounds} within={gesture.within ?? 10000} onWrong={() => feel("jolt")} onFail={gesture.fail && book.scenes[gesture.fail] ? () => gestureFail.current?.() : undefined} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
+                    ? <DuelPad paused={!!menu || onHold} prompt={gesture.prompt} done={gesture.done} foe={gesture.by ? (/\s/.test(gesture.by) ? gesture.by : nameOf(gesture.by)) : "The dark"} rounds={gesture.rounds} within={gesture.within ?? 10000} onWrong={() => feel("jolt")} onFail={gesture.fail && book.scenes[gesture.fail] ? () => gestureFail.current?.() : undefined} onDone={() => { feel("jolt"); gestureDone.current?.(); }} />
                     : <SwipePad prompt={gesture.prompt} cut={gesture.look === "cut"} within={gesture.fail && gestureArmed ? gesture.within : undefined} onStart={() => gestureTouched.current?.()} onDone={() => { feel(gesture.look === "cut" ? "jolt" : "tap"); gestureDone.current?.(); }} />}
         </section>
       )}
@@ -2888,6 +2928,24 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         </section>
       )}
 
+      {/* The Developer bar (owner, 2026-11-25: "I should be able to skip scene to scene or go back prev scene. I should
+          have full control of what scene I want to go to"): back, any scene by name, on, and the map; shown as soon as
+          the code is entered. A direct child of the stage, so the eye button hides it like every overlay. */}
+      {devOn && !menu && started && (
+        <div className="dev-strip" role="toolbar" aria-label="Developer">
+          <button onClick={devBack} aria-label="Developer: back to the scene before" title="Back to the scene before">◀ Back</button>
+          <select value={sceneId} onChange={(e) => jump(e.target.value)} aria-label="Developer: go to any scene">
+            {devGroups.map((g) => (
+              <optgroup key={g.head} label={g.title}>
+                {g.ids.map((id) => <option key={id} value={id}>{id} · {book.scenes[id].title}{book.scenes[id].conversation ? " 💬" : ""}{book.scenes[id].type === "end" ? " ■" : ""}</option>)}
+              </optgroup>
+            ))}
+          </select>
+          <button onClick={() => jump(sceneId)} aria-label="Developer: play this scene again" title="Play this scene again">↻</button>
+          <button onClick={devSkip} aria-label="Developer: on to the next scene" title="On to the next scene">Next ▶</button>
+          <button onClick={() => openMenu("dev")} aria-label="Developer: the map of every scene" title="Map and storyboard">Map</button>
+        </div>
+      )}
       {menu === "dev" && (
         <DevMenu book={book} current={sceneId} clipUrl={clipUrl} stillUrl={stillUrl} onPlay={(id) => jump(id)} onClose={() => setMenu("settings")} />
       )}

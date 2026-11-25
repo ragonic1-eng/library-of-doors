@@ -81,7 +81,7 @@ test('the books open in order: Book Two after Book One is finished, a started bo
 
 test('the skip-scene button is the developer\'s alone', () => {
   const player = readFileSync(new URL('../src/components/Player.tsx', import.meta.url), 'utf8');
-  assert.match(player, /\{devOn && \(\s*<button className="deck-btn dev"/, 'shown only while the Developer menu is unlocked');
+  assert.match(player, /\{devOn && !menu && started && \(\s*<div className="dev-strip"/, 'the Developer bar is shown only while the Developer menu is unlocked');
   assert.match(player, /setDevOn\(sessionStorage\.getItem\("lod\.devUnlocked"\) === "1"\)/, 'the same lock as the Developer menu');
   assert.doesNotMatch(player, /useState\(true\);\s*\/\/ devOn/, 'never on by default');
 });

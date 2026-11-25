@@ -55,7 +55,7 @@ test('4. Nothing stops the story: every wait has a way out', () => {
   assert.match(player, /entry\.ready = Promise\.race\(\[audioUrl\(url\)[^\n]+sleep\(8000\)\]\)/, 'nor holds the line back');
   assert.match(player, /unwatch = watchPlayback\(a, \(\) => pausedRef\.current, silent\);/, 'a voice that stalls gives way to reading');
   assert.match(player, /if \(mixer\.current && mixer\.current\.state !== "running" && mixer\.current\.state !== "closed"\) void mixer\.current\.resume\(\)/, 'back from a locked screen, the voices are woken on every phone');
-  assert.match(player, /const away = \(\) => \{ if \(document\.visibilityState === "hidden"/, 'hidden, the story waits');
+  assert.match(player, /if \(phase !== "end"\) \{ if \(document\.visibilityState === "hidden" && !pausedRef\.current\) openMenu\(\); return; \}/, 'hidden, the story waits');
 });
 
 test('5. A picture that cannot be made shows the place as it stands, said plainly', () => {

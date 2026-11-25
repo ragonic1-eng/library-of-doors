@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Book, Imagine as ImagineT, PlayerModel, Profile, Scene, StoryBeat } from "@/lib/story/types";
-import { applyBeat, applyEffect, stretchSent } from "@/lib/state/profile";
+import { applyBeat, applyEffect, lean, stretchSent } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
 import { keepLine } from "@/lib/state/playlog";
@@ -70,6 +70,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const [input, setInput] = useState("");
   const [how, setHow] = useState("");
   const [drawing, setDrawing] = useState<number | null>(null);
+  const inFlight = useRef<{ t: number; ctl: AbortController } | null>(null); // the picture being made, and for which moment
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
   const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
@@ -137,7 +138,12 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   };
 
   const draw = async (i: number, list: Para[], line: string | null) => {
-    if (drawing !== null) return;
+    // One picture at a time for one moment; a picture still being made for a moment she has left is let go, so the new
+    // moment gets its own (audit, 2026-11-25: it was thrown away on arrival, and the new one was never asked for).
+    if (inFlight.current && inFlight.current.t === token.current) return;
+    inFlight.current?.ctl.abort();
+    const ctl = new AbortController();
+    inFlight.current = { t: token.current, ctl };
     if ((latest.current.vars[book.id]?.pictures ?? 0) >= PICTURES) return softNote("That is every picture this part can hold. They are kept for you.");
     const t = token.current;
     setDrawing(i);
@@ -148,7 +154,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       // beat as written (who said what), the stretch's record, and what stays done in the house. The picture now has a
       // second try when the first fails its check, so the wait may run to about 85 s.
       const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
-      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(95_000)]) });
       if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (t === token.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The story carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (t === token.current) softNote("The picture service will not draw this moment. The story carries on.", 7000); return; }
       if (!res.ok) { if (t === token.current) await spare(t); return; }
@@ -161,7 +167,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     } catch {
       if (t === token.current) await spare(t);
     } finally {
-      setDrawing(null);
+      if (inFlight.current?.ctl === ctl) { inFlight.current = null; setDrawing(null); }
     }
   };
 
@@ -219,7 +225,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     })();
 
     try {
-      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, memo: (steer ? memoWas.current : memo.current) || undefined, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, memo: (steer ? memoWas.current : memo.current) || undefined, at: at.current ?? undefined, profile: lean(steer ? before.current ?? latest.current : latest.current) }), signal: AbortSignal.timeout(55_000) });
       if (res.status === 429) { softNote("The house has told enough stories for today. The written story carries on."); return finish(); }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader(), dec = new TextDecoder();
@@ -242,6 +248,9 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         for (let nl = buf.indexOf("\n"); nl >= 0; nl = buf.indexOf("\n")) { const l = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1); if (l) take(JSON.parse(l) as Line); }
         if (done) break;
       }
+      // An answer cut off before any paragraph (a dropped connection) is a failed beat, not a silent one: without this
+      // she was left on "the house is deciding" with nothing to press but Walk on (audit, 2026-11-25).
+      if (!got.length && !whole) throw new Error("empty");
     } catch {
       if (t !== token.current) return;
       if (!got.length) {

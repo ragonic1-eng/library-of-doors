@@ -9,6 +9,27 @@ import { uiSound } from "@/lib/uiSound";
 const RING = 2 * Math.PI * 46;
 
 /** The time she has left: a gold line that thins to nothing and reddens at the end (a timed gesture, 2026-11-05). */
+/** A clock that waits while the game is paused or the page is hidden (as the freeze-frame's does): `late` is called once
+ *  when `ms` of playing time have gone. Started again whenever `deps` change; `off` holds it stopped. */
+export function useClock(ms: number, paused: boolean, late: () => void, deps: unknown[], off = false) {
+  const still = useRef(paused), fn = useRef(late);
+  still.current = paused;
+  fn.current = late;
+  useEffect(() => {
+    if (off) return;
+    let spent = 0, last = performance.now();
+    const t = setInterval(() => {
+      const now = performance.now(), dt = now - last;
+      last = now;
+      if (still.current || document.visibilityState === "hidden") return;
+      spent += dt;
+      if (spent >= ms) { clearInterval(t); fn.current(); }
+    }, 100);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
 export function TimeBar({ ms, paused }: { ms: number; paused?: boolean }) {
   return (
     <div className="time-bar" aria-hidden="true">
@@ -400,7 +421,8 @@ const shuffled = <T,>(xs: T[]) => xs.map((x) => [Math.random(), x] as const).sor
 
 /** A battle of wits: each round the foe speaks and she picks the answer that beats it before the line thins away.
  *  A wrong or late answer calls onFail (a dead end) when given; otherwise the foe laughs and it starts again. */
-export function DuelPad({ prompt, foe, rounds, within, done, onWrong, onFail, onDone }: {
+export function DuelPad({ prompt, foe, rounds, within, done, paused, onWrong, onFail, onDone }: {
+  paused?: boolean; // the menu is open or the game is on hold: the round's clock waits (audit, 2026-11-25: a phone call lost her the duel)
   prompt: string;
   done?: string;
   foe: string;
@@ -425,11 +447,7 @@ export function DuelPad({ prompt, foe, rounds, within, done, onWrong, onFail, on
     if (onFail) { over.current = true; setTimeout(onFail, 900); return; }
     setTimeout(() => { goTo(0); setTries((n) => n + 1); }, 1400);
   };
-  useEffect(() => {
-    if (verdict) return;
-    const t = setTimeout(wrong, within);
-    return () => clearTimeout(t);
-  }, [round, tries, verdict]); // eslint-disable-line react-hooks/exhaustive-deps
+  useClock(within, !!paused, wrong, [round, tries, verdict], !!verdict);
   const pick = (i: number) => {
     if (over.current || verdict) return;
     if (i !== r.answer) { wrong(); return; }
