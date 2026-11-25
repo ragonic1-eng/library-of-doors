@@ -32,9 +32,10 @@ test('sound that is not speech is never played as a voice', () => {
 
 test('her ending page comes: reliable writers first, each in time, asked again on its own, then a button', () => {
   const route = read('src/app/api/reading/route.ts'), page = read('src/components/Reading.tsx');
-  assert.match(route, /MODEL_READING \?\? "gpt-4\.1,gemini-3\.8-flash,claude-haiku-5-5"/);
+  assert.match(route, /MODEL_READING \?\? "claude-haiku-5-5,gpt-4\.1,gemini-3\.8-flash"/);
+  assert.match(route, /max_tokens: 8000, \/\/ the thinking counts against this/, 'Haiku thinks first: 2400 left it no room for the page');
   assert.match(route, /for \(const model of modelOrder\(READERS\[0\], READERS\.slice\(1\)\)\)/);
-  assert.match(route, /\}, 40_000\);/);
+  assert.match(route, /\}, Math\.min\(55_000, left\)\);/, 'they share 110 s, at most 55 s each');
   assert.match(page, /if \(attempt % 3 < 2\) setTimeout\(/, 'tried three times before she is asked');
   assert.match(page, />Ask Lucienne again<\/button>/);
   assert.match(page, /!navigator\.onLine \? "Lucienne will write your page when the connection comes back\." : "Lucienne could not finish your page just now\."/);
