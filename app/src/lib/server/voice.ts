@@ -2,7 +2,7 @@
 import { faithful } from "@/lib/server/faithful";
 import { decode, flaw, measure, measurePcm, onlyPadded } from "@/lib/server/mp3";
 import { getCharacter } from "@/lib/story/load";
-import { gatewayEvents, gatewayJson, gatewayNative, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayEvents, gatewayJson, gatewayNative, googleNative, googleVoice, modelOrder, models, reportModel, voiceKey } from "@/lib/server/gateway";
 import SHEET from "@/content/voices.json";
 
 /** How each mood should colour the delivery. */
@@ -43,7 +43,34 @@ const TTS_BUDGET_MS = 40_000; // the most one line may take from its first try: 
 // again (2026-11-26: the channel hung, each line waited 25 s and then 20 s more on it, which is the server's whole
 // 45 s, so the line died with a 504 while gpt-audio would have spoken it in 2 s).
 const SHEET_REST_MS = 3 * 60_000, SHEET_WAIT_MS = 15_000;
-let sheetDown = 0;
+let sheetDown = 0, googleDown = 0;
+const googleUp = () => googleVoice && Date.now() >= googleDown;
+const sheetUp = () => Date.now() >= sheetDown || googleUp();
+/** The Gemini voice: through the gateway, and straight from Google (the owner's own key) when the gateway's channel is
+ *  resting or fails, so the same voice still speaks (2026-11-26: every voice model had left the gateway). With Google
+ *  to fall back on, the gateway gets 8 s at most, so a hang still leaves Google time inside the piece's wait. */
+async function geminiSpeech<G>(model: string, body: unknown, timeoutMs: number): Promise<G> {
+  const began = Date.now();
+  if (Date.now() >= sheetDown) {
+    try {
+      const data = await gatewayNative<G>(`/models/${model}:generateContent`, body, googleUp() ? Math.min(timeoutMs, 8_000) : timeoutMs);
+      sheetDown = 0;
+      return data;
+    } catch (e) {
+      reportModel(model, false, e);
+      sheetDown = Date.now() + SHEET_REST_MS;
+      if (!googleUp()) throw e;
+      console.error(`tts: ${model} failed at the gateway, asking Google:`, (e as Error).message.slice(0, 120));
+    }
+  }
+  if (!googleUp()) throw new Error("no channel for the Gemini voice");
+  try {
+    return await googleNative<G>(model, body, Math.max(5_000, timeoutMs - (Date.now() - began)));
+  } catch (e) {
+    googleDown = Date.now() + SHEET_REST_MS;
+    throw e;
+  }
+}
 const BACKUP_RESERVE_MS = 10_000; // kept back so the other provider's voice can still be tried
 
 /** The Gemini voice for each gpt-audio voice. Every man gets one of the two deepest (Charon, Enceladus), so a male
@@ -94,7 +121,7 @@ function wav(pcm: Buffer, rate: number): Buffer {
 async function geminiTake(script: string, geminiVoice: string, direction: string, timeoutMs = 25_000): Promise<Buffer | null> {
   type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
   try {
-    const data = await gatewayNative<G>(`/models/${models.ttsBackup}:generateContent`, {
+    const data = await geminiSpeech<G>(models.ttsBackup, {
       contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
       generationConfig: { responseModalities: ["AUDIO"], temperature: VOICE_TEMPERATURE, speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoice } } } },
     }, timeoutMs);
@@ -153,7 +180,7 @@ export function pieces(script: string): string[] {
 async function sheetPiece(script: string, voice: string, direction: string, timeoutMs: number): Promise<Buffer | null> {
   type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
   try {
-    const data = await gatewayNative<G>(`/models/${models.ttsMain}:generateContent`, {
+    const data = await geminiSpeech<G>(models.ttsMain, {
       // The layout Google's guide gives its speech model: notes, then the words under TRANSCRIPT. A short line asked for
       // in one sentence with its direction came back with the direction read aloud (2026-11-18).
       contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
@@ -174,11 +201,8 @@ async function sheetPiece(script: string, voice: string, direction: string, time
     if (problem && take && onlyPadded(take, words)) pcm = pcm.subarray(0, Math.min(pcm.length, Math.round((take.seconds - take.tail + 0.3) * rate) * 2));
     else if (problem) { console.error(`tts: sheet take rejected, ${problem}: "${script.slice(0, 40)}"`); return null; }
     reportModel(models.ttsMain, true);
-    sheetDown = 0;
     return pcm;
   } catch (e) {
-    reportModel(models.ttsMain, false, e);
-    sheetDown = Date.now() + SHEET_REST_MS;
     console.error(`tts: sheet take failed on ${models.ttsMain}:`, (e as Error).message.slice(0, 120));
     return null;
   }
@@ -188,7 +212,7 @@ async function sheetPiece(script: string, voice: string, direction: string, time
  *  phone can start on the first), then joined with a breath between. Null if any piece fails twice. */
 async function sheetLine(bookId: string, character: string, text: string, speaker: string | undefined, mood: string | undefined, onPiece?: (pcm: Buffer) => void): Promise<Buffer | null> {
   const s = sheetVoice(bookId, character, speaker);
-  if (!s || !models.ttsMain || Date.now() < sheetDown) return null;
+  if (!s || !models.ttsMain || !sheetUp()) return null;
   const { script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null;
   const direction = sheetDirection(s, mood);
@@ -196,7 +220,7 @@ async function sheetLine(bookId: string, character: string, text: string, speake
   // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 15 s. One more try only
   // when the first came back quickly and unusable (a flawed take), never after a refusal or a hang: the other voices
   // must still have their time.
-  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS)) ?? (Date.now() - began < 5_000 && Date.now() >= sheetDown ? await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS - (Date.now() - began)) : null);
+  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS)) ?? (Date.now() - began < 5_000 && sheetUp() ? await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS - (Date.now() - began)) : null);
   const made = pieces(script).map(one);
   const gap = Buffer.alloc(Math.round(0.18 * 24000) * 2);
   const out: Buffer[] = [];
@@ -253,7 +277,7 @@ async function stepTake(script: string, voice: string, direction: string, timeou
   try {
     const data = await gatewayJson<R>("/chat/completions", {
       model: models.ttsLast, modalities: ["text", "audio"], audio: { voice: STEP_VOICE[voice] ?? "linjiajiejie", format: "mp3" }, temperature: 0.6, messages: reading(direction, script),
-    }, timeoutMs);
+    }, timeoutMs, voiceKey);
     reportModel(models.ttsLast, true);
     const audio = data.choices?.[0]?.message?.audio;
     if (!audio?.data) return null;
@@ -285,7 +309,7 @@ export async function synthLine(bookId: string, character: string, text: string,
   // The sheet's pieces failed: the same voice once more, the whole line in one take, before any other provider's
   // voice (2026-11-21: a failed piece used to hand the line straight to another voice). It is still her own voice.
   const sheet = sheetVoice(bookId, character, speaker);
-  if (sheet && Date.now() >= sheetDown) { // not when its channel has just failed: that is the same model
+  if (sheet && sheetUp()) { // not when its channel has just failed: that is the same model
     const again = await geminiTake(script, sheet.voice, direction, 12_000);
     if (again) { voiceSource.set(again, "main"); return again; }
   }
@@ -309,6 +333,7 @@ export async function synthLine(bookId: string, character: string, text: string,
           messages: reading(direction, script),
         },
         Math.min(25_000, left() - BACKUP_RESERVE_MS),
+        voiceKey,
         );
         reportModel(model, true);
         return data;
@@ -414,7 +439,7 @@ export async function streamLine(bookId: string, character: string, text: string
         if (!pieces.length) clearTimeout(quiet);
         pieces.push(b);
         onPcm(b);
-      });
+      }, voiceKey);
       reportModel(model, true);
     } catch (e) {
       if (!pieces.length && !signal.aborted) {

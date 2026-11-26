@@ -2,6 +2,13 @@
 
 const BASE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, "");
 const KEY = process.env.INFISTAR_API_KEY ?? "";
+// A second gateway key for the voices only, when the owner makes one in a key group that still sells a voice model
+// (2026-11-26: gpt-audio was sold in one supplier group only, which the main key's group "auto" does not reach).
+export const voiceKey = process.env.INFISTAR_VOICE_KEY || undefined;
+// The owner's own Google key: the same Gemini voice model bought straight from Google, for when the gateway serves
+// no voice at all (2026-11-26: every voice model had left it). Every character keeps their voice-sheet voice.
+const GOOGLE_KEY = process.env.GEMINI_API_KEY ?? "";
+export const googleVoice = !!GOOGLE_KEY;
 
 export const models = {
   // Claude Haiku 5.5 by the owner's choice: the richest character writing. Gemini 3 Flash is about 3x faster but plainer (tools/bench_dialogue.mjs).
@@ -79,13 +86,13 @@ export function modelHealth() {
   return Object.fromEntries([...benchedUntil].filter(([, t]) => t > now).map(([m, t]) => [m, `benched ${Math.round((t - now) / 1000)}s`]));
 }
 
-export async function gatewayJson<T>(path: string, body: unknown, timeoutMs = 60_000): Promise<T> {
+export async function gatewayJson<T>(path: string, body: unknown, timeoutMs = 60_000, key = KEY): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(`${BASE}${path}`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
       signal: ctrl.signal,
     });
@@ -94,6 +101,20 @@ export async function gatewayJson<T>(path: string, body: unknown, timeoutMs = 60
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** The same Gemini call made straight to Google with the owner's key (GEMINI_API_KEY); throws when there is none. */
+export async function googleNative<T>(model: string, body: unknown, timeoutMs = 30_000): Promise<T> {
+  if (!GOOGLE_KEY) throw new Error("google: no GEMINI_API_KEY");
+  const name = process.env.GOOGLE_TTS_MODEL ?? model;
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${name}:generateContent`, {
+    method: "POST",
+    headers: { "x-goog-api-key": GOOGLE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`google ${name} ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  return (await res.json()) as T;
 }
 
 /** A call on the gateway's Gemini-native route (/v1beta), for models it serves only there (Gemini text-to-speech). */
@@ -115,10 +136,10 @@ export async function gatewayNative<T>(path: string, body: unknown, timeoutMs = 
 }
 
 /** A streamed chat completion, every event as it arrives (the parsed `data:` JSON). Throws if it cannot start. */
-export async function gatewayEvents(path: string, body: Record<string, unknown>, signal: AbortSignal, onEvent: (e: unknown) => void): Promise<void> {
+export async function gatewayEvents(path: string, body: Record<string, unknown>, signal: AbortSignal, onEvent: (e: unknown) => void, key = KEY): Promise<void> {
   const res = await fetch(`${BASE}${path}`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({ ...body, stream: true }),
     signal,
   });
