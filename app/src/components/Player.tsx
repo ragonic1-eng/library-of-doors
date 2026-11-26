@@ -1500,17 +1500,20 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // a reader finds something new to see (api/picture, auto: words alone keep the picture). The same forty pictures a
   // book as free play, counted in the same place.
   const [drawingTalk, setDrawingTalk] = useState<number | null>(null);
-  const drawingRef = useRef(false);
+  // Owner's play, 2026-11-26: a picture being made after her last answer swallowed her own "Draw this" (nothing
+  // happened), so her own request always goes; whichever was asked for last is the one that stays up.
+  const drawingRef = useRef(0), talkAsked = useRef(0), talkUp = useRef(0);
   async function drawTalk(turns: Turn[], line: string, auto: boolean, at = -1) {
     const p = profileRef.current, sc = scene;
-    if (!p || !sc.conversation || drawingRef.current) return;
+    if (!p || !sc.conversation || (auto && drawingRef.current > 0)) return;
     if ((p.vars[book.id]?.pictures ?? 0) >= PICTURES) { if (!auto) softNote("That is every picture this book can hold. They are kept for you."); return; }
     const who = sc.conversation.character, token = runRef.current;
     const said = turns.slice(Math.max(0, turns.map((t) => t.role).lastIndexOf("player") + 1)).filter((t) => t.role !== "player");
     const beat = said.slice(-4).map((t) => ({ who: t.role === "narration" ? "narrator" : who, text: t.text }));
     const seen = [...said].reverse().find((t) => t.role === "narration")?.text ?? said.at(-1)?.text ?? "";
     if (!seen && !line) return;
-    drawingRef.current = true;
+    drawingRef.current++;
+    const n = ++talkAsked.current;
     if (!auto) setDrawingTalk(at); // a sure picture shows its wait; the reader's quick no would only flash it
     try {
       const marks = (p.marks?.[book.id] ?? []).map((m) => m.what);
@@ -1520,15 +1523,16 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       if (res.status === 422) { if (!auto && token === runRef.current) softNote("The picture service will not draw this moment. The talk carries on.", 7000); return; }
       if (!res.ok) throw new Error(String(res.status));
       const picture = await res.blob();
-      if (token !== runRef.current) return;
+      if (token !== runRef.current || n < talkUp.current) return;
+      talkUp.current = n;
       showPicture(picture);
       keepLine(book.id, sc.id, "(game)", `talk picture ${auto ? "drawn after the answer" : "asked for"}: ${(line || seen).slice(0, 160)}`);
       commit(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }));
     } catch {
       if (!auto && token === runRef.current) softNote("The picture would not come. The talk carries on.");
     } finally {
-      drawingRef.current = false;
-      setDrawingTalk(null);
+      drawingRef.current--;
+      if (!auto) setDrawingTalk(null);
     }
   }
 

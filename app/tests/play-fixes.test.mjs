@@ -94,3 +94,28 @@ test('a hung or refused sheet voice never eats the line: the other voices get th
   const budget = Number(v.match(/const TTS_BUDGET_MS = (\d+)_000;/)[1]), wait = 15, max = Number(r.match(/export const maxDuration = (\d+);/)[1]);
   assert.ok(wait + budget < max, `a streamed try (${wait} s) and the checked takes (${budget} s) fit the server's ${max} s`);
 });
+
+// Owner's play, 2026-11-26: "After the new message are generated the scene it try to draw got push back end up nothing
+// is generated"; "in explicit scene ... the game doesnt generate any scene it just got block".
+test('a picture asked for is shown when it comes, though she has typed on; her own "Draw this" always goes', () => {
+  const imagine = read('src/components/Imagine.tsx');
+  assert.match(imagine, /if \(gone\.current \|\| where !== at\.current \|\| n < up\.current\) return;\n\s+up\.current = n;\n\s+showPicture\(picture\);/, 'kept unless the stretch is over, she walked elsewhere, or a newer picture is up');
+  assert.doesNotMatch(imagine, /inFlight\.current\?\.ctl\.abort\(\)/, 'a new moment no longer throws away the picture being made');
+  assert.doesNotMatch(imagine, /const picture = await res\.blob\(\);\n\s+if \(t !== token\.current\) return;/, 'never dropped only because she typed again');
+  assert.match(player, /if \(!p \|\| !sc\.conversation \|\| \(auto && drawingRef\.current > 0\)\) return;/, 'in a talk only an unasked picture waits its turn');
+  assert.match(player, /if \(token !== runRef\.current \|\| n < talkUp\.current\) return;/);
+});
+
+test('the quick jobs do not think, and no gate model can hang the others out of time', () => {
+  const gw = read('src/lib/server/gateway.ts'), und = read('src/lib/server/understand.ts'), pic = read('src/app/api/picture/route.ts');
+  const noThinking = new Function(`return ${gw.match(/export const noThinking = \(model: string\): Record<string, unknown> => ([^;]+);/)[1].replace('model.startsWith', 'm.startsWith').replace('model.startsWith', 'm.startsWith')}`.replace('return ', 'return (m) => '))();
+  assert.deepEqual(noThinking('claude-haiku-5-5'), { reasoning_effort: 'none' });
+  assert.deepEqual(noThinking('glm-5.3-flash'), { thinking: { type: 'disabled' } });
+  assert.deepEqual(noThinking('gpt-5.4-mini'), {});
+  assert.match(und, /\{ model, \.\.\.noThinking\(model\), \.\.\.body\(model\) \}, left\)/, 'the reader, the keeper and the portrait');
+  assert.equal((pic.match(/\.\.\.noThinking\(model\)/g) ?? []).length, 3, 'the planner, the talk reader and the gate');
+  assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
+  assert.match(pic, /Promise\.any\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\)\)/, 'at once: one that hangs costs nothing');
+  assert.match(pic, /const GATE_WAIT_MS = 12_000;/);
+  assert.match(pic, /\?\? \["unchecked"\]\)/, 'a Venice picture nobody could look at is still not shown');
+});

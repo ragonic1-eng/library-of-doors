@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
-import { gatewayJson, gatewayNative, mockMode, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, gatewayNative, mockMode, noThinking, temperatureFor } from "@/lib/server/gateway";
 import { after } from "next/server";
 import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
@@ -47,7 +47,13 @@ const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/,
 // The gate is a line of models, not one (owner's play, 2026-11-22: "gemini-3-flash" had left the gateway, every live
 // picture was shown unchecked, and her face showed). Measured that day with two pictures: 3.5 Flash 13 s, 3.8 Flash
 // 15 s, 3.1 Flash Lite 20 s, all with the same verdict.
-const GATE_MODELS = (process.env.MODEL_PICTURE_GATE ?? "gemini-3.5-flash,gemini-3.8-flash,gemini-3.1-flash-lite").split(",").map((m) => m.trim()).filter(Boolean);
+// Owner's play, 2026-11-26 ("in explicit scene ... the game doesnt generate any scene it just got block"): three
+// pictures were made on Venice and thrown away unseen, because the first gate model (Gemini 3.5 Flash) hung for its
+// whole 22 s and left the next no time. Measured that night on a good still and a bad one: Claude Haiku (thinking
+// off) 4 s and the strictest, Gemini 3.1 Flash Lite 4 to 6 s, Grok 4.5 right but 17 to 35 s, GLM quick but lax (not
+// used), Gemini 3.5 Flash no answer in 40 s. So the first two look at once and the first verdict stands; the rest
+// follow one at a time, none for longer than 12 s.
+const GATE_MODELS = (process.env.MODEL_PICTURE_GATE ?? "claude-haiku-5-5,gemini-3.1-flash-lite,gemini-3.8-flash,grok-4.5,gemini-3.5-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // The shot's planner: a quick writer that keeps to a schema (measured 2026-11-21: gpt-5.4-mini 3.7 s, Gemini 3.6 Flash
 // 6.7 s, Claude Haiku 5.5 10 to 14 s). The planner is told each person's face, age and hair, never their clothes: Miss
 // Forcible's approved gown, described in full, made the first maker's content filter refuse five plans in eight. The
@@ -75,6 +81,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "people_match": do the people look as described here (face, age, hair, build, clothes)? ${looks || "(no one is described: true)"}
 "shows_moment": does the picture show this moment, recognisably? ${moment}`;
 
+const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
@@ -88,20 +95,35 @@ const small = async (b64: string) => (await sharp(Buffer.from(b64, "base64")).re
 async function gate(room: string | null, picture: string, mime: string, moment: string, looks: string, wears: string, ms: number): Promise<string[] | null> {
   const T0 = Date.now();
   try { [room, picture] = await Promise.all([room ? small(room) : null, small(picture)]); mime = "image/jpeg"; } catch { /* the pictures as they are */ }
-  for (const model of GATE_MODELS) {
-    const left = ms - (Date.now() - T0); // what is left of her wait (the route has 90 s in all)
-    if (left < 8_000) break;
+  const ask = gateText(!!room, moment, looks, wears);
+  const look = async (model: string, wait: number): Promise<string[]> => {
     try {
-      const j = await gatewayNative<{ candidates?: { content?: { parts?: { text?: string }[] } }[] }>(`/models/${encodeURIComponent(model)}:generateContent`, {
-        contents: [{ role: "user", parts: [...(room ? [{ inlineData: { mimeType: "image/jpeg", data: room } }] : []), { inlineData: { mimeType: mime, data: picture } }, { text: gateText(!!room, moment, looks, wears) }] }],
-        generationConfig: { thinkingConfig: { thinkingLevel: "low" } },
-      }, Math.min(22_000, left));
-      const text = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
+      // Gemini on the gateway's own Gemini route; every other maker on the chat route, the pictures as data addresses.
+      const text = model.startsWith("gemini-")
+        ? ((await gatewayNative<{ candidates?: { content?: { parts?: { text?: string }[] } }[] }>(`/models/${encodeURIComponent(model)}:generateContent`, {
+            contents: [{ role: "user", parts: [...(room ? [{ inlineData: { mimeType: "image/jpeg", data: room } }] : []), { inlineData: { mimeType: mime, data: picture } }, { text: ask }] }],
+            generationConfig: { thinkingConfig: { thinkingLevel: "low" } },
+          }, wait)).candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("")
+        : (await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", {
+            model, max_tokens: 700, ...noThinking(model),
+            messages: [{ role: "user", content: [...(room ? [{ type: "image_url", image_url: { url: `data:image/jpeg;base64,${room}` } }] : []), { type: "image_url", image_url: { url: `data:${mime};base64,${picture}` } }, { type: "text", text: ask }] }],
+          }, wait)).choices?.[0]?.message?.content ?? "";
       const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as Record<string, unknown>;
+      if (!("photographic" in v)) throw new Error("not the answers asked for");
+      console.log(`picture gate: ${model} looked in ${Date.now() - T0} ms`);
       return Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
     } catch (e) {
       console.error(`picture gate: ${model} could not look:`, (e as Error).message.slice(0, 120));
+      throw e;
     }
+  };
+  // The first two at once: the first verdict stands, and one that hangs costs nothing.
+  if (ms >= 6_000) { const v = await Promise.any(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)))).catch(() => null); if (v) return v; }
+  for (const model of GATE_MODELS.slice(2)) {
+    const left = ms - (Date.now() - T0); // what is left of her wait (the route has 90 s in all)
+    if (left < 6_000) break;
+    const v = await look(model, Math.min(GATE_WAIT_MS, left)).catch(() => null);
+    if (v) return v;
   }
   return null;
 }
@@ -168,7 +190,7 @@ async function planShot(a: { title: string; place: string; line: string; beat: s
     try {
       // The first planner gets 10 s, so a slow one leaves the next time to answer (2026-11-21: one hung for all 12;
       // 2026-11-22, a slow gateway: at 7 s and 14 s in all, both were cut off and no shot was planned).
-      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(10_000, left) : Math.min(9_000, left));
+      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, ...noThinking(model), response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(10_000, left) : Math.min(9_000, left));
       const t = j.choices?.[0]?.message?.content ?? "";
       const plan = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)) as Plan;
       if (plan?.moment) { console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms`); return plan; }
@@ -193,7 +215,7 @@ ${beat}
 Would a new picture of this moment look clearly different from the one before it? Yes when anyone does a visible deed or something visibly changes: someone moves to another spot, jumps, climbs, arrives or leaves; changes shape, size or clothes; something is shown, given, thrown, caught, eaten, taken, broken, lit or opened. No only when it is talk, a look, a feeling, or a small gesture made while talking (a twitch, a nod, a hand that stills). Answer with only JSON: {"draw": true} or {"draw": false}.`;
   for (const [i, model] of adultFirst(PLANNERS, `${line} ${beat}`).entries()) {
     try {
-      const j = await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", { model, ...temperatureFor(model, 0), max_tokens: 1200, messages: [{ role: "user", content: ask }] }, i === 0 ? 9_000 : 7_000);
+      const j = await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", { model, ...temperatureFor(model, 0), max_tokens: 1200, ...noThinking(model), messages: [{ role: "user", content: ask }] }, i === 0 ? 9_000 : 7_000);
       const m = (j.choices?.[0]?.message?.content ?? "").match(/"draw"\s*:\s*(true|false)/);
       if (m) return m[1] === "true";
     } catch (e) {

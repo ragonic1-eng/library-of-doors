@@ -32,7 +32,7 @@ test('clocks and pictures wait when the game is paused', () => {
 });
 
 test('pictures and notes: none lost, none stuck, none invisible', () => {
-  assert.match(imagine, /if \(inFlight\.current && inFlight\.current\.t === token\.current\) return;\n\s+inFlight\.current\?\.ctl\.abort\(\);/, 'a new moment gets its own picture');
+  assert.match(imagine, /if \(inFlight\.current && inFlight\.current\.t === token\.current\) return;\n\s+if \(\(latest\.current/, 'a new moment gets its own picture, and the one before is not thrown away (2026-11-26)');
   assert.match(imagine, /if \(!got\.length && !whole\) throw new Error\("empty"\);/, 'a cut-off answer is a failed beat, not a silent one');
   assert.match(player, /key=\{noteShow\.n\} style=\{\{ animationDuration: `\$\{noteShow\.ms\}ms` \}\}/, 'a note is shown as long as asked, and again when repeated');
   assert.match(read('public/sw.js'), /if \(await cache\.match\(m\)\) continue;/, 'the library picture is kept in the new shell');

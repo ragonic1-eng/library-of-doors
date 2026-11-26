@@ -42,7 +42,7 @@ test('bodies, contact and the thing she named are guarded in the prompt and by t
   assert.match(route, /THE LAST TRY OF THIS PICTURE FAILED THESE CHECKS/, 'a second try is told what failed');
   assert.match(route, /const MINOR = new Set\(\["same_light", "shows_moment", "heroine_clothes"\]\)/);
   assert.match(route, /WHAT SHE DID IS SHOWN AS IT IS: nothing softened/);
-  assert.match(panel, /signal: AbortSignal\.any\(\[ctl\.signal, AbortSignal\.timeout\(95_000\)\]\)/);
+  assert.match(panel, /signal: AbortSignal\.timeout\(95_000\) \}\);/); // never let go because she typed on (2026-11-26)
 });
 
 // Owner, 2026-11-23: "We can slowly transite from seeing aurie in scene to FPS view". Live pictures first: what she
