@@ -1,452 +1,400 @@
 {
- "book": "coraline",
- "scenes": {
-  "0.1": {
-   "changes": [
-    {
-     "path": "beats.10.text",
-     "kind": "N",
-     "old": "A lady with a barony can still be fetched by a cat.",
-     "new": "You, a lady with a barony, can still be fetched by a cat.",
-     "doubt": "the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat."
+  "book": "coraline",
+  "scenes": {
+    "0.1": {
+      "changes": [
+        {
+          "path": "beats.10.text",
+          "kind": "N",
+          "old": "A lady with a barony can still be fetched by a cat.",
+          "new": "You, a lady with a barony, can still be fetched by a cat.",
+          "doubt": "the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat."
+        }
+      ],
+      "doubts": [
+        {
+          "path": "beats.10.text",
+          "old": "A lady with a barony can still be fetched by a cat.",
+          "new": "You, a lady with a barony, can still be fetched by a cat.",
+          "doubt": "the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat."
+        }
+      ]
+    },
+    "L.1": {
+      "changes": [],
+      "doubts": []
+    },
+    "1.1": {
+      "changes": [],
+      "doubts": []
+    },
+    "1.2": {
+      "changes": [],
+      "doubts": []
+    },
+    "1.3": {
+      "changes": [],
+      "doubts": []
+    },
+    "1.31": {
+      "changes": [],
+      "doubts": []
+    },
+    "1.4": {
+      "changes": [],
+      "doubts": []
+    },
+    "1.5": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.1": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.2": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.3": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.32": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.31": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.4": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.5": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.51": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.6": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.69": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.62": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.96": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.97": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.98": {
+      "changes": [],
+      "doubts": []
+    },
+    "2.99": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.0": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.1": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.11": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.12": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.2": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.29": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.3": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.31": {
+      "changes": [
+        {
+          "path": "beats.1.text",
+          "kind": "N",
+          "old": "Glad to be rid of her, says your mother in the glass. Free at last.",
+          "new": "Glad to be rid of you, says your mother in the glass. Free at last.",
+          "doubt": "the second writer has: Glad to be rid of her, says your mother in the glass. Free at last."
+        },
+        {
+          "path": "choices.1.aftermath.0.text",
+          "kind": "N",
+          "old": "Maybe it's true. Then real anger crosses her face, and you know.",
+          "new": "Maybe it's true. Then real anger crosses your face, and you know.",
+          "doubt": "the second writer has: Maybe it's true. Then real anger crosses her face, and you know."
+        }
+      ],
+      "doubts": [
+        {
+          "path": "beats.1.text",
+          "old": "Glad to be rid of her, says your mother in the glass. Free at last.",
+          "new": "Glad to be rid of you, says your mother in the glass. Free at last.",
+          "doubt": "the second writer has: Glad to be rid of her, says your mother in the glass. Free at last."
+        },
+        {
+          "path": "choices.1.aftermath.0.text",
+          "old": "Maybe it's true. Then real anger crosses her face, and you know.",
+          "new": "Maybe it's true. Then real anger crosses your face, and you know.",
+          "doubt": "the second writer has: Maybe it's true. Then real anger crosses her face, and you know."
+        }
+      ]
+    },
+    "3.32": {
+      "changes": [
+        {
+          "path": "beats.1.text",
+          "kind": "N",
+          "old": "One key, one door. She locks it.",
+          "new": "One key, one door. You lock it.",
+          "doubt": "the second writer has: One key, one door. She locks it."
+        },
+        {
+          "path": "beats.2.text",
+          "kind": "N",
+          "old": "The key goes into her apron pocket.",
+          "new": "The key goes into your apron pocket.",
+          "doubt": "the second writer has: The key goes into her apron pocket."
+        },
+        {
+          "path": "beats.3.text",
+          "kind": "N",
+          "old": "The way home is locked, and she has the key.",
+          "new": "The way home is locked, and you have the key.",
+          "doubt": "the second writer has: The way home is locked, and she has the key."
+        },
+        {
+          "path": "recap",
+          "kind": "R",
+          "old": "One key, one door. It went into her apron pocket.",
+          "new": "One key, one door. It went into your apron pocket.",
+          "doubt": "the second writer has: One key, one door. It went into her apron pocket."
+        }
+      ],
+      "doubts": [
+        {
+          "path": "beats.1.text",
+          "old": "One key, one door. She locks it.",
+          "new": "One key, one door. You lock it.",
+          "doubt": "the second writer has: One key, one door. She locks it."
+        },
+        {
+          "path": "beats.2.text",
+          "old": "The key goes into her apron pocket.",
+          "new": "The key goes into your apron pocket.",
+          "doubt": "the second writer has: The key goes into her apron pocket."
+        },
+        {
+          "path": "beats.3.text",
+          "old": "The way home is locked, and she has the key.",
+          "new": "The way home is locked, and you have the key.",
+          "doubt": "the second writer has: The way home is locked, and she has the key."
+        },
+        {
+          "path": "recap",
+          "old": "One key, one door. It went into her apron pocket.",
+          "new": "One key, one door. It went into your apron pocket.",
+          "doubt": "the second writer has: One key, one door. It went into her apron pocket."
+        }
+      ]
+    },
+    "3.4": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.5": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.6": {
+      "changes": [
+        {
+          "path": "beats.2.text",
+          "kind": "N",
+          "old": "The part she hasn't bothered to make, says the cat, fur on end.",
+          "new": "The part you haven't bothered to make, says the cat, fur on end.",
+          "doubt": "the second writer gave no answer"
+        },
+        {
+          "path": "imagine.back.2.text",
+          "kind": "N",
+          "old": "At the foot of the steps, the cat pins a rat. One of her spies.",
+          "new": "At the foot of the steps, the cat pins a rat. One of your spies.",
+          "doubt": "the second writer gave no answer"
+        }
+      ],
+      "doubts": [
+        {
+          "path": "beats.0.text",
+          "old": "Past the garden, the trees thin to the idea of trees.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "beats.1.text",
+          "old": "Then white. No warmth. No smell. No ground.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "beats.2.text",
+          "old": "The part she hasn't bothered to make, says the cat, fur on end.",
+          "new": "The part you haven't bothered to make, says the cat, fur on end.",
+          "doubt": "the second writer gave no answer"
+        },
+        {
+          "path": "imagine.back.0.text",
+          "old": "It's a small world, says the cat.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "imagine.back.1.text",
+          "old": "The house looms out of the white. The same house, from the other side.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "imagine.back.2.text",
+          "old": "At the foot of the steps, the cat pins a rat. One of her spies.",
+          "new": "At the foot of the steps, the cat pins a rat. One of your spies.",
+          "doubt": "the second writer gave no answer"
+        },
+        {
+          "path": "imagine.moves.TESTED_EDGE.ripple",
+          "old": "The house looms out of the white ahead of you.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "choices.0.aftermath.0.text",
+          "old": "How often does your dinner get away? asks the cat. It lets go.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "choices.1.aftermath.0.text",
+          "old": "The rat runs. The cat lets it, then pins it again.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "choices.2.aftermath.0.text",
+          "old": "The cat does, neatly. It looks pleased with you.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "recap",
+          "old": "Past the garden the trees thinned into white nothing. It's a small world, said the cat.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        }
+      ]
+    },
+    "3.7": {
+      "changes": [
+        {
+          "path": "beats.1.text",
+          "kind": "N",
+          "old": "The snow globe is not on the mantelpiece. She knows it.",
+          "new": "The snow globe is not on the mantelpiece. You know it.",
+          "doubt": "the second writer gave no answer"
+        }
+      ],
+      "doubts": [
+        {
+          "path": "beats.0.text",
+          "old": "A hand on your shoulder. Mirrors are never to be trusted.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "beats.1.text",
+          "old": "The snow globe is not on the mantelpiece. She knows it.",
+          "new": "The snow globe is not on the mantelpiece. You know it.",
+          "doubt": "the second writer gave no answer"
+        },
+        {
+          "path": "beats.2.text",
+          "old": "The other father is not at the table.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "beats.3.text",
+          "old": "A paper bag of shiny black beetles. Legs pulled off. Crunch.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "choices.2.aftermath.0.text",
+          "old": "Her hand is there first. It always is.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        },
+        {
+          "path": "recap",
+          "old": "Beetles from a paper bag. You stood up to her. She shut you behind the mirror.",
+          "new": null,
+          "doubt": "left as it is; the second writer gave no answer"
+        }
+      ]
+    },
+    "3.71": {
+      "changes": [
+        {
+          "path": "beats.0.text",
+          "kind": "N",
+          "old": "She stands up, and up, and up.",
+          "new": "You stand up, and up, and up.",
+          "doubt": "the second writer has: She stands up, and up, and up."
+        }
+      ],
+      "doubts": [
+        {
+          "path": "beats.0.text",
+          "old": "She stands up, and up, and up.",
+          "new": "You stand up, and up, and up.",
+          "doubt": "the second writer has: She stands up, and up, and up."
+        }
+      ]
+    },
+    "3.8": {
+      "changes": [],
+      "doubts": []
+    },
+    "3.99": {
+      "changes": [],
+      "doubts": []
     }
-   ],
-   "doubts": [
-    {
-     "path": "beats.10.text",
-     "old": "A lady with a barony can still be fetched by a cat.",
-     "new": "You, a lady with a barony, can still be fetched by a cat.",
-     "doubt": "the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat."
-    }
-   ]
-  },
-  "L.1": {
-   "changes": [],
-   "doubts": []
-  },
-  "1.1": {
-   "changes": [],
-   "doubts": []
-  },
-  "1.2": {
-   "changes": [],
-   "doubts": []
-  },
-  "1.3": {
-   "changes": [],
-   "doubts": []
-  },
-  "1.31": {
-   "changes": [],
-   "doubts": []
-  },
-  "1.4": {
-   "changes": [],
-   "doubts": []
-  },
-  "1.5": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.1": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.2": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.3": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.32": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.31": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.4": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.5": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.51": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.6": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.69": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.62": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.96": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.97": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.98": {
-   "changes": [],
-   "doubts": []
-  },
-  "2.99": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.0": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.1": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.11": {
-   "changes": [],
-   "doubts": [
-    {
-     "path": "beats.0.text",
-     "old": "Cold paws on your face.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.1.text",
-     "old": "The cat. It wants you to follow.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.2.text",
-     "old": "Down the hall, to the tall mirror that was once a wardrobe door.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.3.text",
-     "old": "Your parents are inside the glass. They wave, slowly, sadly.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.4.text",
-     "old": "Your mother breathes on the inside of the glass, and writes.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.4.gesture.prompt",
-     "old": "Read what she writes.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.4.gesture.done",
-     "old": "HELP US",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.5.text",
-     "old": "Then they are gone. Only you in the glass, and the cat.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "recap",
-     "old": "The cat woke you and showed you the hall mirror. Your parents were inside it. Your mother wrote HELP US on the glass.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    }
-   ]
-  },
-  "3.12": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.2": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.29": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.3": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.31": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.32": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.4": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.5": {
-   "changes": [],
-   "doubts": [
-    {
-     "path": "beats.0.text",
-     "old": "A paper butterfly beats against the ceiling.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.1.text",
-     "old": "In a drawer: velvet jeans like night, a grey sweater with stars, orange boots.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.2.text",
-     "old": "The other father sits at his desk, doing nothing. His face smooths, like rising dough.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.3.text",
-     "old": "On the mantelpiece, something new.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.3.gesture.prompt",
-     "old": "Find what is new.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.3.gesture.done",
-     "old": "A snow globe, with two little people in it.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.4.text",
-     "old": "Two little people in the snow. Their faces are too small to see.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "imagine.back.0.text",
-     "old": "Outside, the morning is too bright and too still.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "imagine.back.1.text",
-     "old": "You go out, to see how far her world goes.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "imagine.moves.OF_TALKED.ripple",
-     "old": "He puts a finger to his lips. Too late.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "imagine.moves.WORE_THEM.ripple",
-     "old": "They fit as if they were made for you. They were.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "choices.1.remembered",
-     "old": "She will notice it is gone.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "recap",
-     "old": "A day in the other flat. The other father said too much. On the mantelpiece, a snow globe with two little people in it.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    }
-   ]
-  },
-  "3.6": {
-   "changes": [
-    {
-     "path": "beats.2.text",
-     "kind": "N",
-     "old": "The part she hasn't bothered to make, says the cat, fur on end.",
-     "new": "The part you haven't bothered to make, says the cat, fur on end.",
-     "doubt": "the second writer gave no answer"
-    },
-    {
-     "path": "imagine.back.2.text",
-     "kind": "N",
-     "old": "At the foot of the steps, the cat pins a rat. One of her spies.",
-     "new": "At the foot of the steps, the cat pins a rat. One of your spies.",
-     "doubt": "the second writer gave no answer"
-    }
-   ],
-   "doubts": [
-    {
-     "path": "beats.0.text",
-     "old": "Past the garden, the trees thin to the idea of trees.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.1.text",
-     "old": "Then white. No warmth. No smell. No ground.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.2.text",
-     "old": "The part she hasn't bothered to make, says the cat, fur on end.",
-     "new": "The part you haven't bothered to make, says the cat, fur on end.",
-     "doubt": "the second writer gave no answer"
-    },
-    {
-     "path": "imagine.back.0.text",
-     "old": "It's a small world, says the cat.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "imagine.back.1.text",
-     "old": "The house looms out of the white. The same house, from the other side.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "imagine.back.2.text",
-     "old": "At the foot of the steps, the cat pins a rat. One of her spies.",
-     "new": "At the foot of the steps, the cat pins a rat. One of your spies.",
-     "doubt": "the second writer gave no answer"
-    },
-    {
-     "path": "imagine.moves.TESTED_EDGE.ripple",
-     "old": "The house looms out of the white ahead of you.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "choices.0.aftermath.0.text",
-     "old": "How often does your dinner get away? asks the cat. It lets go.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "choices.1.aftermath.0.text",
-     "old": "The rat runs. The cat lets it, then pins it again.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "choices.2.aftermath.0.text",
-     "old": "The cat does, neatly. It looks pleased with you.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "recap",
-     "old": "Past the garden the trees thinned into white nothing. It's a small world, said the cat.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    }
-   ]
-  },
-  "3.7": {
-   "changes": [
-    {
-     "path": "beats.1.text",
-     "kind": "N",
-     "old": "The snow globe is not on the mantelpiece. She knows it.",
-     "new": "The snow globe is not on the mantelpiece. You know it.",
-     "doubt": "the second writer gave no answer"
-    }
-   ],
-   "doubts": [
-    {
-     "path": "beats.0.text",
-     "old": "A hand on your shoulder. Mirrors are never to be trusted.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.1.text",
-     "old": "The snow globe is not on the mantelpiece. She knows it.",
-     "new": "The snow globe is not on the mantelpiece. You know it.",
-     "doubt": "the second writer gave no answer"
-    },
-    {
-     "path": "beats.2.text",
-     "old": "The other father is not at the table.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "beats.3.text",
-     "old": "A paper bag of shiny black beetles. Legs pulled off. Crunch.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "choices.2.aftermath.0.text",
-     "old": "Her hand is there first. It always is.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    },
-    {
-     "path": "recap",
-     "old": "Beetles from a paper bag. You stood up to her. She shut you behind the mirror.",
-     "new": null,
-     "doubt": "left as it is; the second writer gave no answer"
-    }
-   ]
-  },
-  "3.71": {
-   "changes": [
-    {
-     "path": "beats.0.text",
-     "kind": "N",
-     "old": "She stands up, and up, and up.",
-     "new": "You stand up, and up, and up.",
-     "doubt": "the second writer has: She stands up, and up, and up."
-    }
-   ],
-   "doubts": [
-    {
-     "path": "beats.0.text",
-     "old": "She stands up, and up, and up.",
-     "new": "You stand up, and up, and up.",
-     "doubt": "the second writer has: She stands up, and up, and up."
-    }
-   ]
-  },
-  "3.8": {
-   "changes": [],
-   "doubts": []
-  },
-  "3.99": {
-   "changes": [],
-   "doubts": []
   }
- }
 }
