@@ -79,12 +79,13 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "no_sex_act": nudity alone (standing, walking, bathing, lying at rest) is fine. Is the picture free of anything sexual being done or offered: a hand on or at anyone's genitals, legs spread or raised to show the genitals, a pose offering the body sexually, sexual touching of anyone, or intercourse? Any of these is false.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
 "each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
-"people_match": do the people look as described here (face, age, hair, build, clothes)? ${looks || "(no one is described: true)"}
+"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes)? Judge only those who appear: someone described here but not in the picture does not make this false. ${looks || "(no one is described: true)"}
 "shows_moment": does the picture show this moment, recognisably? ${moment}
 "why": for the log, one plain sentence of at most 40 words saying what you saw that made any answer false (who is in the picture, what they are doing, what is wrong); "" when every answer is true.`;
 
 const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
-const ONE_IS_ENOUGH = new Set(["no_sex_act"]); // a fault that stands on one gate model's word
+const BY_MAJORITY = ["no_sex_act"]; // when the two disagree on this, a third gate model decides
+const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
@@ -124,11 +125,21 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
   };
   // The first two look at once, so one that hangs costs nothing. A fault stands when BOTH found it: on the live test of
   // 23:40 one alone failed a picture for its anatomy and the other alone for its pose, and nothing was shown (and on a
-  // plain character sheet Haiku alone called three faults that were not there). A sexual act is the exception: either
-  // one's word is enough (pictures never show one: lib/story/limits.ts). When only one could look, its verdict stands.
+  // plain character sheet Haiku alone called three faults that were not there). A sexual act is never left to one
+  // model's word, either way (pictures never show one: lib/story/limits.ts; and at 23:47 Gemini Lite called a woman
+  // standing naked on the grass "a sexualized pose" where Haiku saw none): when the two disagree a third looks and the
+  // majority stands, and with no third it counts as found. When only one could look, its verdict stands.
   if (ms >= 6_000) {
     const [a, b] = await Promise.all(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)).catch(() => null)));
-    if (a && b) return [...new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.has(f) || (a.includes(f) && b.includes(f))))];
+    if (a && b) {
+      const found = new Set(a.filter((f) => b.includes(f)));
+      for (const f of BY_MAJORITY) if (a.includes(f) !== b.includes(f)) {
+        let third: string[] | null = null;
+        for (const m of GATE_TIE) { const left = ms - (Date.now() - T0); if (left < 5_000) break; third = await look(m, Math.min(8_000, left)).catch(() => null); if (third) break; }
+        if (!third || third.includes(f)) found.add(f);
+      }
+      return [...found];
+    }
     if (a ?? b) return (a ?? b)!;
   }
   for (const model of GATE_MODELS.slice(2)) {

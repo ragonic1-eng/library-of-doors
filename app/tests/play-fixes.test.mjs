@@ -133,11 +133,13 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.equal((pic.match(/\.\.\.noThinking\(model\)/g) ?? []).length, 3, 'the planner, the talk reader and the gate');
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
   assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
-  assert.match(pic, /ONE_IS_ENOUGH\.has\(f\) \|\| \(a\.includes\(f\) && b\.includes\(f\)\)/, 'a fault stands when both found it');
+  assert.match(pic, /const found = new Set\(a\.filter\(\(f\) => b\.includes\(f\)\)\);/, 'a fault stands when both found it');
+  assert.match(pic, /if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/, 'with no third to look, it counts as found');
+  assert.match(pic, /Judge only those who appear: someone described here but not in the picture does not make this false\./);
   assert.match(pic, /wearing nothing is right, judge the face, age, hair and build only/, 'someone the story undressed is not failed for her clothes');
   assert.match(pic, /gate\(empty, x\.data, x\.mime, doing, looksNow, "",/);
   assert.match(pic, /never a pin-up, glamour or sexual pose, nothing touched or offered\./, 'Venice is told the pose the gate will pass');
-  assert.match(pic, /const ONE_IS_ENOUGH = new Set\(\["no_sex_act"\]\);/, 'a sexual act on one model\'s word');
+  assert.match(pic, /const BY_MAJORITY = \["no_sex_act"\];/, 'a sexual act is never one model\'s word, either way');
   assert.match(pic, /const GATE_WAIT_MS = 12_000;/);
   assert.match(pic, /\?\? \["unchecked"\]\)/, 'a Venice picture nobody could look at is still not shown');
 });
