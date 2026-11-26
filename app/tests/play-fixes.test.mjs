@@ -193,7 +193,8 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
   assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
   assert.match(pic, /const found = new Set\(\[\.\.\.a, \.\.\.b\]\.filter\(\(f\) => ONE_IS_ENOUGH\.includes\(f\) \|\| \(a\.includes\(f\) && b\.includes\(f\)\)\)\);/, 'a fault stands when both found it');
-  assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov"\];/, "the heroine in the frame stands on one model's word");
+  assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov", "people_match"\];/, "the heroine in the frame, or the wrong person, stands on one model's word");
+  assert.match(pic, /return p \? `\$\{p\.card\.name\} \(\$\{faceOnly\(p\.look \?\? p\.card\.name\)\}\)` : k;/, 'Venice is told her face and hair');
   assert.doesNotMatch(pic, /facing her, \$\{CALM\}/, '"facing her" drew a her');
   assert.match(pic, /The near foreground is empty ground and air, with nobody and no body part in it/, 'Venice is not told what she looks like');
   assert.doesNotMatch(pic, /const pov = `[^`]*long straight black hair/);
