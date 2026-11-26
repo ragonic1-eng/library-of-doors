@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+// (voice channel test at the end: owner, 2026-11-26, "Fix the voice")
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
@@ -71,4 +72,15 @@ test('held for the reply check: the writers are told her adult lines belong to t
   assert.match(imagine, /`6b\. \$\{ADULT_STORY\}/, 'free play');
   assert.match(dialogue, /adultFirst\(modelOrder\(models\.dialogue, models\.dialogueFallbacks\), body\.playerLine \?\? ""\)/);
   assert.match(imagine, /adultFirst\(modelOrder\(models\.imagine, models\.imagineFallbacks\), `\$\{did\} \$\{body\.memo \?\? ""\}`\)/);
+});
+
+test('a hung or refused sheet voice never eats the line: the other voices get their time', () => {
+  const v = read('src/lib/server/voice.ts'), r = read('src/app/api/tts/route.ts');
+  assert.match(v, /const SHEET_REST_MS = 3 \* 60_000, SHEET_WAIT_MS = 15_000;/);
+  assert.match(v, /reportModel\(models\.ttsMain, false, e\);\n\s+sheetDown = Date\.now\(\) \+ SHEET_REST_MS;/, 'a failed channel rests');
+  assert.match(v, /if \(!s \|\| !models\.ttsMain \|\| Date\.now\(\) < sheetDown\) return null;/, 'while it rests, lines go straight to the other voices');
+  assert.match(v, /Date\.now\(\) - began < 5_000 && Date\.now\(\) >= sheetDown \?/, 'a second try only after a quick flawed take');
+  assert.match(v, /const began = Date\.now\(\), left = \(\) => TTS_BUDGET_MS - \(Date\.now\(\) - began\);\n\s+const own = await sheetLine\(/, 'one budget from the first try on');
+  const budget = Number(v.match(/const TTS_BUDGET_MS = (\d+)_000;/)[1]), wait = 15, max = Number(r.match(/export const maxDuration = (\d+);/)[1]);
+  assert.ok(wait + budget < max, `a streamed try (${wait} s) and the checked takes (${budget} s) fit the server's ${max} s`);
 });
