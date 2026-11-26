@@ -1,0 +1,6410 @@
+[
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-library",
+    "line": "The Dreaming is still mending around her, but the library stands.",
+    "cond": "unless sandman:@end-A,sandman:@end-B,sandman:@end-C,sandman:@end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-library",
+    "line": "On its far wall, one of the three new doors has begun to rattle.",
+    "cond": "unless sandman:@end-A,sandman:@end-B,sandman:@end-C,sandman:@end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-library",
+    "line": "As if someone were knocking from the other side.",
+    "cond": "unless sandman:@end-A,sandman:@end-B,sandman:@end-C,sandman:@end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-wake",
+    "line": "At her wake they sang the oldest song for the dead.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-wake",
+    "line": "If ever thou gavest hosen or shoon, the fire shall never make thee shrink.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-wake",
+    "line": "The Dreaming kept her anyway.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-wake",
+    "line": "It keeps every dream it is not ready to lose.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-daniel",
+    "line": "Daniel, the new Dream, in white, finds her among the shelves.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 2,
+    "issue": "No shelves and no woman visible — he stands alone in a starry void, so the 'among the shelves' moment isn't shown"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-daniel",
+    "line": "You always wanted to know, he says, what it is like to be one of them.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-daniel",
+    "line": "One life. No idea how it ends.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-0.1-ash-v",
+    "line": "Her realm is ash, and she has forever.",
+    "cond": "only if sandman:last=end-B|end-A|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-0.1-ash-v",
+    "line": "The nightmares she can no longer hold drift out into the waking world.",
+    "cond": "only if sandman:last=end-B|end-A|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-0.1-ash-v",
+    "line": "One of them has found a sleeper in London.",
+    "cond": "only if sandman:last=end-B|end-A|end-C|end-R",
+    "score": 2,
+    "issue": "Frame shows only the ash-strewn ruined realm and the seated woman; no London, no sleeper, no single nightmare finding anyone."
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-flat",
+    "line": "She walked away from the Dreaming years ago, and has a life now.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-flat",
+    "line": "A flat over a bakery. An office off the Strand.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 2,
+    "issue": "A flat is shown, but no bakery below it and no office off the Strand appears"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-flat",
+    "line": "A fiancée called Jessica, and a name nobody questions.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 2,
+    "issue": "No fiancée or second person visible; only the woman alone is shown"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-flat",
+    "line": "Some nights she dreams of a library, and a door.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-throne",
+    "line": "She keeps everything, and she will never change.",
+    "cond": "only if sandman:last=end-R|end-A|end-B|end-C",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-throne",
+    "line": "So Lucienne brings her the only new thing in the Dreaming.",
+    "cond": "only if sandman:last=end-R|end-A|end-B|end-C",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-throne",
+    "line": "A door that was not on the wall yesterday.",
+    "cond": "only if sandman:last=end-R|end-A|end-B|end-C",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-throne",
+    "line": "A queen who will never change, Lucienne says, can still read.",
+    "cond": "only if sandman:last=end-R|end-A|end-B|end-C",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "Lucienne's report: a dream has come in from the waking world.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 2,
+    "issue": "No library, no Lucienne, no report — frame shows the boar in the sewer, not the Dreaming's library scene"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "It belongs to no one here.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "A sewer. A boar the size of an ox.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "A spear, in a hand that is not quite a hand.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "In the dream, a librarian she half remembers reads her a report.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "A sewer, and a boar the size of an ox.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "A spear, in a hand that is not quite a hand.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "Someone in London dreams it every night, and never reaches the end.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-newdoor",
+    "line": "A dream that nobody finishes becomes a door.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.1",
+    "where": "beats",
+    "picture": "still:nw-0.1-newdoor",
+    "line": "It is her nightmare. She will have to go in and fetch it back.",
+    "cond": "only if sandman:last=end-B|end-A|end-C|end-R",
+    "score": 2,
+    "issue": "No character is visible — the room is empty, so the line's 'her nightmare' and going in to fetch something back are not depicted."
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-door",
+    "line": "Among the carved doors stands a plain London street door.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-letterbox",
+    "line": "Peeling black paint, a brass letterbox, the Underground roundel worn into the wood.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "To walk a dream from the inside, the Queen of Dreams must become its dreamer.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "One woman, one life, an office off the Strand, and a name: Aurie Mayhew.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "She will not remember being anything else until the story ends.",
+    "cond": "unless sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "She does not have to become anyone. She already is Aurie Mayhew.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "She has only to remember to open the door.",
+    "cond": "only if sandman:last=end-C|end-A|end-B|end-R",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "Lucienne’s raven, Matthew, has flown in ahead of her.",
+    "cond": "",
+    "score": 2,
+    "issue": "no raven anywhere in the library scene; only the woman and the doors are visible"
+  },
+  {
+    "scene": "0.2",
+    "where": "beats",
+    "picture": "still:nw-0.2-becoming",
+    "line": "He hides in the pictures. Find him, and keep his feather.",
+    "cond": "",
+    "score": 2,
+    "issue": "no hidden raven or feather can be made out in the framed picture or shelves"
+  },
+  {
+    "scene": "0.2",
+    "where": "after 0.2.A",
+    "picture": "still:nw-0.2-becoming",
+    "line": "A city under a city, Lucienne says. And a girl who opens doors.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.2",
+    "where": "after 0.2.A",
+    "picture": "clip:nw-0.2-threshold-v",
+    "line": "The door opens, and the rain comes in, and the warm noise of a pub.",
+    "cond": "",
+    "score": 2,
+    "issue": "The open door shows a beam of light and sparkles/mist, not rain coming in, and the doorway leads into a dark library rather than a pub; only the 'door opens' part is present."
+  },
+  {
+    "scene": "0.2",
+    "where": "after 0.2.B",
+    "picture": "clip:nw-0.2-threshold-v",
+    "line": "The door opens, and the rain comes in, and the warm noise of a pub.",
+    "cond": "",
+    "score": 2,
+    "issue": "A door is open and glowing, but no rain is coming in and nothing suggests a pub's warm noise — the visible doorway is a bright portal in a library."
+  },
+  {
+    "scene": "0.3",
+    "where": "beats",
+    "picture": "still:nw-0.3-window",
+    "line": "Through the steamed pub window, her leaving party roars on without her.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "beats",
+    "picture": "still:nw-0.3-alone",
+    "line": "Aurie sits shivering on the kerb outside, sick, a rolled-up white umbrella in her arms.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "beats",
+    "picture": "still:nw-0.3-umbrella",
+    "line": "Her friends chipped in for it: the whole London Underground, printed on the cloth.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "beats",
+    "picture": "still:nw-0.3-kerb",
+    "line": "A cracked old voice: you want to keep an eye out. They'll move you on.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "beats",
+    "picture": "still:nw-0.3-palm",
+    "line": "The old woman takes her hand, turns the palm to the light, and blinks.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "after 0.3.A",
+    "picture": "still:nw-0.3-umbrella",
+    "line": "She clicks the umbrella open; it blossoms into the whole Underground, every line a colour.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "after 0.3.A",
+    "picture": "still:nw-0.3-umbrella",
+    "line": "A good heart is sometimes enough, the old woman says, and wraps herself round it.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "after 0.3.A",
+    "picture": "clip:nw-0.3-walk-v",
+    "line": "She wobbles off into the rain, a round white shape spelling Earl's Court, Blackfriars, Angel.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "0.3",
+    "where": "after 0.3.A",
+    "picture": "clip:nw-0.3-walk-v",
+    "line": "In the morning she takes the train south to London, feeling like death.",
+    "cond": "",
+    "score": 2,
+    "issue": "No train, no morning journey shown — the frame is a rainy alley at night with her walking under the umbrella, not her travelling south to London."
+  },
+  {
+    "scene": "0.3",
+    "where": "after 0.3.B",
+    "picture": "still:nw-0.3-window",
+    "line": "Aurie goes back inside to the noise. When she looks out again, the street is empty.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is standing outside in the rain facing the pub window, not back inside looking out; no empty street shown"
+  },
+  {
+    "scene": "0.3",
+    "where": "after 0.3.B",
+    "picture": "still:nw-0.3-window",
+    "line": "In the morning she takes the train south to London, feeling like death.",
+    "cond": "",
+    "score": 1,
+    "issue": "Night-time rainy cobbled street with a woman holding an umbrella — not morning, not a train"
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-burrow",
+    "line": "Under London, a girl has run for four days.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-burrow",
+    "line": "At last she sleeps, in a burrow of stone.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-tunnels",
+    "line": "Somewhere behind her, two gentlemen in elegant black suits send their canary ahead.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-ross",
+    "line": "Their canary is Mr Ross. Huge, hairless, and very fond of hurting things.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "clip:nw-1.1-throw-v",
+    "line": "A rat crosses the tunnel. Mr Vandemar's knife pins it, thirty feet away.",
+    "cond": "",
+    "score": 2,
+    "issue": "Knife is frozen in mid-air and the rat is loose on the floor — the pinning moment isn't shown"
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "clip:nw-1.1-rat-v",
+    "line": "He eats it head first. Mr Croup slaps it from his hand.",
+    "cond": "",
+    "score": 2,
+    "issue": "No canary, no eating, no slap — only a knife held in the tunnel"
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "clip:nw-1.1-rat-v",
+    "line": "People to damage, Mr Vandemar.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "clip:nw-1.1-grab-v",
+    "line": "Far ahead, their canary has followed her scent to the burrow where she sleeps.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-ross-tear",
+    "line": "He pulls the rags off her, and stabs at her heart.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is gripping her collar/scarf, but no blade and no stabbing motion toward her heart is shown"
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-ross-tear",
+    "line": "She rolls. The blade catches her arm.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is standing upright, not rolling, and no blade is visible; only the bloodied arm loosely fits"
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "clip:nw-1.1-ross-v",
+    "line": "She lays her hand on his chest, and opens him.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "still:nw-1.1-knee",
+    "line": "She knees Mr Croup as she passes, and runs, bleeding.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.1",
+    "where": "beats",
+    "picture": "clip:nw-1.1-wall-v",
+    "line": "Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-office",
+    "line": "Friday, half past six, an office off the Strand. The Wandsworth report is late.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-gary",
+    "line": "Gary from the next desk picks up one of her little Eeyore toys.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-gary",
+    "line": "Going anywhere nice tonight?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-postit",
+    "line": "A yellow Post-it on Jessica's photo says: tonight.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-postit",
+    "line": "Dinner with her boss. Aurie forgot.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "clip:nw-1.2-run-v",
+    "line": "She runs home to change.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-keys",
+    "line": "She drops her keys on the hall table, so as not to forget them.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-keys",
+    "line": "And runs out again.",
+    "cond": "",
+    "score": 2,
+    "issue": "Hand is still setting keys down by the table; no one is shown running out, so this depicts the previous moment"
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-jessica",
+    "line": "Jessica is waiting on the corner, beautiful and furious, already planning the evening.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-coin",
+    "line": "On the way, Aurie drops a coin to an old man in a doorway.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-coin",
+    "line": "There isn't time, says Jessica.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "clip:nw-1.2-fall-v",
+    "line": "Ahead of them, a door opens in a high brick wall where there was no door.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "clip:nw-1.2-fall-v",
+    "line": "A girl steps out, sways for one long moment, and folds onto the pavement.",
+    "cond": "",
+    "score": 2,
+    "issue": "Door is gone from wall; only a prone figure in a cap and heavy coat is visible — no girl stepping out or swaying, and the figure reads as an adult man"
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-step",
+    "line": "Jessica steps over her.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-blood",
+    "line": "Aurie kneels. There is blood on her fingertips.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-eyes",
+    "line": "The girl's eyes open, white in a smudge of dust and blood.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "beats",
+    "picture": "still:nw-1.2-plea",
+    "line": "Not a hospital. They'll find me.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "after 1.2.A",
+    "picture": "still:nw-1.2-lift",
+    "line": "Aurie lifts her. She is surprisingly light.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "after 1.2.A",
+    "picture": "still:nw-1.2-ultimatum",
+    "line": "Put that girl down, says Jessica, or this engagement is at an end.",
+    "cond": "",
+    "score": 2,
+    "issue": "Jessica is alone and pointing at the empty pavement; no girl, no second person, and nothing being put down is visible."
+  },
+  {
+    "scene": "1.2",
+    "where": "after 1.2.A",
+    "picture": "clip:nw-1.2-tears-v",
+    "line": "Aurie walks on, and leaves Jessica on the pavement, in tears.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "after 1.2.A",
+    "picture": "still:nw-1.2-flat",
+    "line": "At the flat, the keys are locked inside.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "1.2",
+    "where": "after 1.2.A",
+    "picture": "still:nw-1.2-touch",
+    "line": "The girl touches the door, and it swings open.",
+    "cond": "",
+    "score": 2,
+    "issue": "Hand on the door fits, but it reads as an adult man's bloodied hand in a heavy shearling coat, not a girl's, and the door is shut rather than swinging open"
+  },
+  {
+    "scene": "1.2",
+    "where": "after 1.2.B",
+    "picture": "still:nw-1.2-dial",
+    "line": "Aurie dials, gives no name, and lets Jessica take her arm.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.3",
+    "where": "beats",
+    "picture": "still:nw-1.3-dinner",
+    "line": "Dinner with Mr Stockton. Aurie hears none of it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "1.3",
+    "where": "beats",
+    "picture": "still:nw-1.3-midnight",
+    "line": "The ambulance never came. At midnight the girl still lies there, seen by no one.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "1.3",
+    "where": "beats",
+    "picture": "still:nw-1.3-carry",
+    "line": "Aurie carries her home after all.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "That night, the first Beast dream: a sewer, and a boar the size of an ox.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "clip:nw-2.1-beast-dream-v",
+    "line": "The dream from the library. Aurie does not remember the library.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture stays in the sewer with the boar; no library or library imagery appears, so the line describes a different place than what is shown"
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "still:nw-2.1-claw",
+    "line": "A spear in her hand. A hand furred and clawed.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "still:nw-2.1-claw",
+    "line": "The charge. Face down in bloody water.",
+    "cond": "",
+    "score": 2,
+    "issue": "No one is face down in the water; the view shows the clawed hand gripping the spear, standing over the flooded floor"
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "still:nw-2.1-wake",
+    "line": "She wakes on the sofa, gasping. The girl is asleep in her bed.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "still:nw-2.1-window",
+    "line": "Morning. The girl stares out at the red buses: I'm in London Above.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.1",
+    "where": "beats",
+    "picture": "still:nw-2.1-flat-morning",
+    "line": "They bandage her arm at the sink. Most of the blood was someone else's.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "beats",
+    "picture": "still:nw-2.2-knock",
+    "line": "A knock at the door.",
+    "cond": "",
+    "score": 2,
+    "issue": "No one is knocking; only a dim silhouette behind frosted glass, and the woman walking the hall is the focus — no gentlemen at the door visible."
+  },
+  {
+    "scene": "2.2",
+    "where": "beats",
+    "picture": "still:nw-2.2-doorway",
+    "line": "Two gentlemen in black suits cut two centuries wrong.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "beats",
+    "picture": "still:nw-2.2-poster",
+    "line": "They hold up a poster: HAVE YOU SEEN THIS GIRL?",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "beats",
+    "picture": "still:nw-2.2-croup",
+    "line": "Mr Croup, small and orange-haired, smiles a fraction late. Mr Vandemar, huge, says nothing.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
+    "cond": "only if sandman:ALEX_CURSED",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "They thank her for her time, and leave.",
+    "cond": "",
+    "score": 2,
+    "issue": "man is bent over the tub inside the bathroom, not thanking her or leaving; single figure, no departure shown"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-machine",
+    "line": "The phone rings once, and dies in her hand.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-machine",
+    "line": "The cord hangs in two pieces.",
+    "cond": "",
+    "score": 2,
+    "issue": "the coiled cord is visibly intact and unbroken, not severed into two pieces"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-tape",
+    "line": "From the answering machine, Jessica's voice.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-tape",
+    "line": "You embarrassed me very deeply last night, Aurie.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "Our engagement is at an end.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "I shan't be returning the ring. Bye.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "Friday's dinner. The girl on the pavement.",
+    "cond": "",
+    "score": 2,
+    "issue": "Shows a woman at a desk indoors at night, not a girl on a pavement; no dinner scene"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-receiver",
+    "line": "Aurie puts the dead receiver down very carefully.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-tea",
+    "line": "The girl is in the kitchen, making tea. I'm Door, she says.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-tea",
+    "line": "Where were you? Here all along, says Door.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.A",
+    "picture": "still:nw-2.2-tea",
+    "line": "They just didn't see me.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
+    "cond": "only if sandman:ALEX_CURSED",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "They thank her for her time, smiling, and leave.",
+    "cond": "",
+    "score": 2,
+    "issue": "Man is alone in the bathroom, bent over the tub; no woman present, no smiling, no leaving"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-machine",
+    "line": "The phone rings once, and dies in her hand.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-machine",
+    "line": "The cord hangs in two pieces.",
+    "cond": "",
+    "score": 1,
+    "issue": "The cord is visibly intact — one coiled length running from the handset down to the base; nothing is cut or in two pieces."
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-tape",
+    "line": "From the answering machine, Jessica's voice.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-tape",
+    "line": "You embarrassed me very deeply last night, Aurie.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "Our engagement is at an end.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "I shan't be returning the ring. Bye.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "Friday's dinner. The girl on the pavement.",
+    "cond": "",
+    "score": 2,
+    "issue": "night office interior, no pavement or girl on the street"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-receiver",
+    "line": "Aurie puts the dead receiver down very carefully.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-tea",
+    "line": "The girl is in the kitchen, making tea. I'm Door, she says.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-tea",
+    "line": "Where were you? Here all along, says Door.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.B",
+    "picture": "still:nw-2.2-tea",
+    "line": "They just didn't see me.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "Vandemar walks straight to the bathroom. It is spotlessly empty.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty.",
+    "cond": "only if sandman:ALEX_CURSED",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "clip:nw-2.2-bathroom-v",
+    "line": "They find nothing, and leave.",
+    "cond": "",
+    "score": 2,
+    "issue": "Only one man is in the room and he is still inside, bent over the tub — no one is leaving."
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-machine",
+    "line": "The phone rings once, and dies in her hand.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-machine",
+    "line": "The cord hangs in two pieces.",
+    "cond": "",
+    "score": 2,
+    "issue": "the coiled cord is whole and still connected to the base on the table; nothing is cut in two"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tape",
+    "line": "From the answering machine, Jessica's voice.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tape",
+    "line": "You embarrassed me very deeply last night, Aurie.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "Our engagement is at an end.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "I shan't be returning the ring. Bye.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-jessphone",
+    "line": "Friday's dinner. The girl on the pavement.",
+    "cond": "",
+    "score": 2,
+    "issue": "Line references a girl on the pavement; the picture is a woman indoors at a desk, no pavement or street scene"
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-receiver",
+    "line": "Aurie puts the dead receiver down very carefully.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tea",
+    "line": "The girl is simply there in the kitchen, making tea.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tea",
+    "line": "She does not look at Aurie for a long time.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tea",
+    "line": "I'm Door.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tea",
+    "line": "Where were you? Here all along, says Door.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.2",
+    "where": "after 2.2.C",
+    "picture": "still:nw-2.2-tea",
+    "line": "They just didn't see me.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.3",
+    "where": "beats",
+    "picture": "still:nw-2.3-pigeon",
+    "line": "Door ties a note to a pigeon's leg with Aurie's blue rubber band.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "2.3",
+    "where": "beats",
+    "picture": "still:nw-2.3-note",
+    "line": "To the marquis de Carabas, it says. From Door.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "2.3",
+    "where": "beats",
+    "picture": "clip:nw-2.3-pigeon-v",
+    "line": "The pigeon goes out over the rooftops.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.3",
+    "where": "beats",
+    "picture": "still:nw-2.3-remote",
+    "line": "Something bigger than a mouse darts from the videotapes. Aurie flings the remote.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.3",
+    "where": "beats",
+    "picture": "still:nw-2.3-rat",
+    "line": "Door whistles it back: a rat, a brown-paper reply under the same blue band.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "2.3",
+    "where": "beats",
+    "picture": "still:nw-2.3-rat",
+    "line": "Orme Passage, after dark, the reply says. Turn three times.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture is a daylight interior room, not Orme Passage after dark; no passage, no night"
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-sunday",
+    "line": "Sunday. Jessica's machine is off, and so is her mobile.",
+    "cond": "",
+    "score": 2,
+    "issue": "Machine and phone are there, but the answering-machine indicator is lit, so it reads as on rather than off"
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-sunday",
+    "line": "Aurie plays the message again and again, waiting for warmth in it.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-sunday",
+    "line": "There is none.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-note",
+    "line": "What is real is the rat's reply, in the girl's hand.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-note",
+    "line": "Orme Passage, after dark. The marquis will meet her there.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-note",
+    "line": "Turn three times.",
+    "cond": "",
+    "score": 2,
+    "issue": "Woman stands still facing the window; no turning is shown"
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-alley",
+    "line": "Orme Passage: an alley that should not exist, under one gas jet.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-turn",
+    "line": "She turns three times widdershins, feeling foolish.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is shown standing still facing away down the alley with arms spread; no turning motion is visible — the pose reads as walking, not spinning widdershins."
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "clip:nw-3.1-rags-v",
+    "line": "She tosses the note at a bin.",
+    "cond": "",
+    "score": 2,
+    "issue": "No woman tossing a note — a man walks holding a note, bin only visible in the later frame"
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "clip:nw-3.1-rags-v",
+    "line": "A pile of rags stands up, and catches it.",
+    "cond": "",
+    "score": 2,
+    "issue": "No rags standing up or catching anything; just a smiling man standing empty-handed in the alley"
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-marquis",
+    "line": "The marquis de Carabas: a huge black coat, high boots, rags beneath, eyes burning white.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.1",
+    "where": "beats",
+    "picture": "still:nw-3.1-marquis",
+    "line": "De Carabas, at your service.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "clip:nw-3.2-flare-v",
+    "line": "He lifts a manhole with a little metal key and lights a scarlet flare.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "clip:nw-3.2-flare-v",
+    "line": "Door is waiting at your flat? he asks.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "clip:nw-3.2-flare-v",
+    "line": "Then we go the long way.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "still:nw-3.2-rules",
+    "line": "No questions, no buts: he will hide Door until the Floating Market, two days from now.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "still:nw-3.2-rules",
+    "line": "The Floating Market: a market of London Below that never meets twice in one place.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture is an empty red-lit brick alley with one man; no market, stalls, or crowd are visible, so the Floating Market description plays over an unrelated moment."
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "clip:nw-3.2-down-v",
+    "line": "Rusted rungs, down into total darkness.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "clip:nw-3.2-ladder-v",
+    "line": "Then daylight: the same ladder climbs the outside of a tower a thousand feet up.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "beats",
+    "picture": "still:nw-3.2-fingers",
+    "line": "Above her, the marquis lets go with both hands, and waggles his fingers.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.A",
+    "picture": "still:nw-3.2-roof",
+    "line": "On the roof, Old Bailey offers starling stew.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.A",
+    "picture": "still:nw-3.2-box",
+    "line": "The marquis forces a little silver box on him: keep it safe for me.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.A",
+    "picture": "still:nw-3.2-cupboard",
+    "line": "A broom cupboard lets them out into Aurie's own stairwell.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.A",
+    "picture": "still:nw-3.2-cupboard",
+    "line": "Door is waiting upstairs.",
+    "cond": "",
+    "score": 2,
+    "issue": "No door waiting upstairs — the shot stays on the two of them in the downstairs hall."
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.B",
+    "picture": "still:nw-3.2-fingers",
+    "line": "He gives no help, but he waits.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.B",
+    "picture": "still:nw-3.2-roof",
+    "line": "On the roof, Old Bailey offers starling stew.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.B",
+    "picture": "still:nw-3.2-box",
+    "line": "The marquis forces a little silver box on him: keep it safe for me.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.B",
+    "picture": "still:nw-3.2-cupboard",
+    "line": "A broom cupboard lets them out into Aurie's own stairwell.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.2",
+    "where": "after 3.2.B",
+    "picture": "still:nw-3.2-cupboard",
+    "line": "Door is waiting upstairs.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "3.3",
+    "where": "beats",
+    "picture": "still:nw-3.3-washed",
+    "line": "Door has washed. Her short hair shines dark auburn and copper.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.3",
+    "where": "beats",
+    "picture": "still:nw-3.3-kneel",
+    "line": "The marquis kneels to her: my lady.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "3.3",
+    "where": "beats",
+    "picture": "still:nw-3.3-kneel",
+    "line": "Forget me, if you can, says Door. My world sticks to people.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.3",
+    "where": "after 3.3.A",
+    "picture": "still:nw-3.3-kneel",
+    "line": "I can't, Door says, and almost smiles.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "3.3",
+    "where": "after 3.3.A",
+    "picture": "clip:nw-3.3-goodbye-v",
+    "line": "She kisses Aurie's cheek, as friends do. When Aurie looks up, nobody is there.",
+    "cond": "",
+    "score": 2,
+    "issue": "No cheek kiss is visible; only the second half (one woman alone) matches."
+  },
+  {
+    "scene": "3.3",
+    "where": "after 3.3.B",
+    "picture": "clip:nw-3.3-goodbye-v",
+    "line": "She kisses Aurie's cheek, as friends do. When Aurie looks up, nobody is there.",
+    "cond": "",
+    "score": 2,
+    "issue": "No kiss on the cheek is shown; a second figure only fades away while the woman stands alone, so the described action isn't visible."
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-morning",
+    "line": "Monday. The flat is quiet, and nobody's but hers.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-morning",
+    "line": "She puts on the suit and goes to work.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-morning",
+    "line": "That is what Mondays are for.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-morning",
+    "line": "A taxi slides past her raised hand. Then another.",
+    "cond": "",
+    "score": 2,
+    "issue": "No taxi and no raised hand — she is indoors on a stairwell landing, a different moment than hailing a cab on the street."
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-coins",
+    "line": "At the station, her coins fall straight through the ticket machine.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-platform",
+    "line": "The Tube is packed.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-sleeve",
+    "line": "Her coat sleeve catches in the closing doors.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-fall",
+    "line": "The train drags her along the platform until the cloth tears, and she falls.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is already down and staring up; the train is stopped in the background, so no dragging or tearing cloth is shown."
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-nobody",
+    "line": "Nobody looks.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-office",
+    "line": "At the office, two men are carrying her desk away.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-sylvia",
+    "line": "Sylvia from accounts asks politely: and you are?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-gary",
+    "line": "Gary looks round, as if he heard something.",
+    "cond": "",
+    "score": 2,
+    "issue": "He faces the camera with the receiver at his ear, not turning to look round for a sound."
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-gary",
+    "line": "She slams a hand on his phone.",
+    "cond": "",
+    "score": 2,
+    "issue": "The hand is a bare, bloodied male hand in a torn sleeve reaching for the desk phone, not a woman slamming down his phone."
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-gary",
+    "line": "He smiles up at her.",
+    "cond": "",
+    "score": 2,
+    "issue": "He smiles straight at the viewer; no woman is present for him to look up at."
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-gary",
+    "line": "I'm Gary Perunu. Can I help?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-gary",
+    "line": "Not a joke, then. Nobody is playing.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-hob",
+    "line": "Only one man in London looks straight at her.",
+    "cond": "only if sandman:HOB_FRIEND",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-hob",
+    "line": "Hob Gadling, in the window of the White Horse.",
+    "cond": "only if sandman:HOB_FRIEND",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-hob",
+    "line": "He raises his glass, puzzled.",
+    "cond": "only if sandman:HOB_FRIEND",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-hob",
+    "line": "I know you, he says. From somewhere.",
+    "cond": "only if sandman:HOB_FRIEND",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-tower",
+    "line": "She runs to Jessica's mirrored tower, under posters for Angels over England.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-lift",
+    "line": "In the mirrored lift she sees herself: coat torn, hand grazed, hair a mess.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "beats",
+    "picture": "still:nw-4.1-jessica",
+    "line": "Jessica looks at her politely, as at a stranger.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "after 4.1.A",
+    "picture": "still:nw-4.1-jessica",
+    "line": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "after 4.1.A",
+    "picture": "still:nw-4.1-doors",
+    "line": "Mayhew, she says to the closing doors. Whatever this is, it is real.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.1",
+    "where": "after 4.1.B",
+    "picture": "still:nw-4.1-jessica",
+    "line": "As the lift doors close, Jessica calls after her: Aurie... Maybury?",
+    "cond": "",
+    "score": 2,
+    "issue": "The two women stand facing each other in the lobby; no lift doors are closing and no one is calling after a departing figure."
+  },
+  {
+    "scene": "4.1",
+    "where": "after 4.1.B",
+    "picture": "still:nw-4.1-doors",
+    "line": "Mayhew, she says to the closing doors. Whatever this is, it is real.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-agent",
+    "line": "Home. Her key still turns.",
+    "cond": "",
+    "score": 2,
+    "issue": "No key or door in shot; she is already standing inside, so the key-turning beat is not shown"
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-agent",
+    "line": "Inside, an estate agent is showing a couple round her flat.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-things",
+    "line": "Her books, her mugs, her coat on the hook.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-shrug",
+    "line": "The last tenant? Gone, says the agent.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-shrug",
+    "line": "Just gone, apparently. People do.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-bath",
+    "line": "She hides in the bath, absurdly, and listens.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is standing at the sink with two men in the room; the empty bath in the foreground is where she would be hiding, so the action described isn't happening."
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-sink",
+    "line": "The woman runs a finger along the sink. We'll take it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-sink",
+    "line": "Since Sunday, she thinks, in the bath.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-sink",
+    "line": "Since the girl walked out of here, nobody in London has seen me.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-phone",
+    "line": "When they have gone, the phone rings.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.2",
+    "where": "beats",
+    "picture": "still:nw-4.2-phone",
+    "line": "Through the static, a small oily voice: Mistress Mayhew.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-4.3-door-v",
+    "line": "Croup, delighted: twice helpful, Mistress Mayhew.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "still:nw-4.3-vandemar",
+    "line": "Vandemar: we don't need the other one.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "still:nw-4.3-door",
+    "line": "The line goes dead. The flat door opens on its own.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Her sister is waiting, in black, a silver ankh at her throat.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "You don't die in a dream, little sister, Death says. You wake.",
+    "cond": "unless sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Go back, and choose better.",
+    "cond": "unless sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "You did this properly once, Death says.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "This isn't that. Go back.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Giving her away once was weakness.",
+    "cond": "",
+    "score": 2,
+    "issue": "Line is about giving a child away; picture shows only the sister standing alone in fog, no such moment"
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Twice was a contract, and they collect.",
+    "cond": "",
+    "score": 2,
+    "issue": "Describes a contract and collectors; nothing of that is visible, only the woman in the void"
+  },
+  {
+    "scene": "4.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "The story goes back to the two gentlemen at the door.",
+    "cond": "",
+    "score": 2,
+    "issue": "Wrong place for the line — no door and no two gentlemen in frame, just an empty foggy ground"
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-dress",
+    "line": "Jeans, trainers, her thick black sweater.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-packing",
+    "line": "Into a black sports bag: socks, passport, wallet, fruit from the bowl.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-door",
+    "line": "Door was the last person who saw her.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-door",
+    "line": "She is the only one who might undo this.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-atm",
+    "line": "At the cash machine, her card is rejected.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-iliaster",
+    "line": "She offers the card to a short old homeless man.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-iliaster",
+    "line": "There's fifteen hundred on it, she says, if you can use it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-iliaster",
+    "line": "He hands it back. He can see her.",
+    "cond": "",
+    "score": 2,
+    "issue": "No handover happening: she still holds the card out and both his hands are on the lantern"
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-4.4-iliaster",
+    "line": "He says his name is Iliaster.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "beats",
+    "picture": "still:nw-1.2-coin",
+    "line": "A yellow-grey beard. She gave him a coin once.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "after 4.4.A",
+    "picture": "still:nw-4.4-steps",
+    "line": "For the coin, he mutters. Not here in the street.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "after 4.4.A",
+    "picture": "still:nw-4.4-steps",
+    "line": "Iliaster leads her down the basement steps.",
+    "cond": "",
+    "score": 2,
+    "issue": "nobody is leading or descending the basement steps; the woman stands still on the pavement facing the crouched man at the railing"
+  },
+  {
+    "scene": "4.4",
+    "where": "after 4.4.A",
+    "picture": "clip:nw-4.4-lamp-v",
+    "line": "A match flares in the dark; he lights an old railwayman's lamp.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "4.4",
+    "where": "after 4.4.B",
+    "picture": "still:nw-4.4-runs",
+    "line": "He tears his sleeve free and runs.",
+    "cond": "",
+    "score": 2,
+    "issue": "The man is walking with a lantern, not running, and nothing shows a sleeve being torn free."
+  },
+  {
+    "scene": "4.5",
+    "where": "beats",
+    "picture": "still:nw-4.5-bench",
+    "line": "Aurie sleeps on a bench, her bag under her head.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.5",
+    "where": "beats",
+    "picture": "still:nw-4.5-rat",
+    "line": "Near dawn a rat sits watching her, then leads her to a basement door.",
+    "cond": "only if RAT_RESPECT",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "4.5",
+    "where": "beats",
+    "picture": "still:nw-4.4-steps",
+    "line": "Near dawn Iliaster comes back, grumbling, and leads her to the basement door after all.",
+    "cond": "unless RAT_RESPECT",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.1",
+    "where": "beats",
+    "picture": "still:nw-5.1-hospital",
+    "line": "Under a closed Victorian hospital, two gentlemen keep house in the cellar.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.1",
+    "where": "beats",
+    "picture": "clip:nw-5.1-cellar-v",
+    "line": "Vandemar drives his knife through his own hand, into the plaster. That's how it's done.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.1",
+    "where": "beats",
+    "picture": "still:nw-5.1-phone",
+    "line": "Croup takes a call on a Bakelite phone, and cringes: the employer wants the girl alive.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.1",
+    "where": "beats",
+    "picture": "clip:nw-5.1-hand-v",
+    "line": "Vandemar spits on the wound, and it closes.",
+    "cond": "",
+    "score": 2,
+    "issue": "The palm wound is shown but open and bleeding; no spitting and no closing."
+  },
+  {
+    "scene": "5.1",
+    "where": "beats",
+    "picture": "clip:nw-5.1-hand-v",
+    "line": "If you cut us, do we not bleed?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.1",
+    "where": "beats",
+    "picture": "still:nw-5.1-thinks",
+    "line": "Vandemar thinks about it in the dark. No.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-arrive",
+    "line": "Down the basement steps, through tunnels, into a vaulted hall of greasy fires and spits.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-hall",
+    "line": "A glass dagger at her throat.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-hall",
+    "line": "An Upworlder, in the rat-speakers' hall. Nobody comes here uninvited.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-bag",
+    "line": "A thin girl tips out her bag onto the floor.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-longtail",
+    "line": "Across the hall, people drop flat.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-longtail",
+    "line": "A large old brown rat comes out of the wall.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "beats",
+    "picture": "still:nw-5.2-wink",
+    "line": "The one she threw the remote at. It seems to wink.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.A",
+    "picture": "still:nw-5.2-wink",
+    "line": "Horror in the room, amusement in the rat.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.A",
+    "picture": "still:nw-5.2-girl",
+    "line": "The bag is taken. A thin girl is told to guide her to the market.",
+    "cond": "",
+    "score": 2,
+    "issue": "The woman still carries her own shoulder bag — nothing is being taken; only the thin girl standing beside her fits the line."
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.B",
+    "picture": "still:nw-5.2-nick",
+    "line": "Longtail hesitates a moment too long.",
+    "cond": "unless RAT_RESPECT",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.B",
+    "picture": "still:nw-5.2-nick",
+    "line": "The glass leaves a thin red line under her jaw.",
+    "cond": "unless RAT_RESPECT",
+    "score": 2,
+    "issue": "blade is at her jaw but no red line or cut is visible"
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.B",
+    "picture": "still:nw-5.2-girl",
+    "line": "The bag is taken. A thin girl is told to guide her to the market.",
+    "cond": "",
+    "score": 2,
+    "issue": "The woman still carries her own shoulder bag — nothing is being taken — and the thin girl merely stands holding a candle, not guiding anyone toward a market in this ruined hall."
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.C",
+    "picture": "still:nw-5.2-nick",
+    "line": "A cut on the neck before Longtail stops it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.2",
+    "where": "after 5.2.C",
+    "picture": "still:nw-5.2-girl",
+    "line": "The bag is taken. A thin girl is told to guide her to the market.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-5.3-hall-v",
+    "line": "Her hand closes on the glass. The Rat-speaker's closes first.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-5.3-hall-v",
+    "line": "Master Longtail does not stop him.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-5.3-hall-v",
+    "line": "No one here has ever seen her be polite to a rat.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Her sister is waiting, in black, a silver ankh at her throat.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "You don't die in a dream, little sister, Death says. You wake.",
+    "cond": "unless sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Go back, and choose better.",
+    "cond": "unless sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "You did this properly once, Death says.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "This isn't that. Go back.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.3",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "The story goes back to the cash machine.",
+    "cond": "",
+    "score": 2,
+    "issue": "Line names a cash machine; both frames show only the foggy dead end, so the described place is not on screen."
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-hall",
+    "line": "Inside: a white hall hung with pictures of rooms.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "clip:nw-5.4-brother-v",
+    "line": "The walls remember. Her brother, floating face down in a Victorian pool.",
+    "cond": "",
+    "score": 1,
+    "issue": "Figure is upright in the water facing the viewer — not floating face down; also reads as a woman in a black top, not 'her brother'."
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-mother",
+    "line": "Her mother and sister watering plants, until Mr Croup steps in.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-mother",
+    "line": "Her whole family killed, but for a little sister who was never found.",
+    "cond": "",
+    "score": 1,
+    "issue": "Family is alive and together in the greenhouse; no killing, and the little sister is plainly visible rather than missing"
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-study",
+    "line": "Her father's study. The marquis pockets a small obsidian beast from the desk.",
+    "cond": "",
+    "score": 2,
+    "issue": "Study and a man in a long coat are present, but he stands well away from the desk with empty hands, not pocketing any small obsidian object"
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-hands",
+    "line": "Croup and Vandemar are only hands, the marquis says.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-hands",
+    "line": "Somebody's head ordered this, and it wants her dead.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-watch",
+    "line": "He snaps open Lord Portico's gold watch. He's not using it any more.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "clip:nw-5.4-journal-v",
+    "line": "The journal machine: a cabinet of walnut, brass and prisms.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-portico",
+    "line": "Her father, Lord Portico, bleeding, on its little screen.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-portico",
+    "line": "Go to Islington. Trust Islington.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-portico",
+    "line": "Avenge us.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-portico",
+    "line": "He steps out of frame, and blood arcs across the white wall.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is still centered in the round frame; no exit from frame and no blood arc on a white wall is visible."
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-varney",
+    "line": "Elsewhere, Croup and Vandemar hire Varney by pulling his morning-star apart, link by link.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "5.4",
+    "where": "beats",
+    "picture": "still:nw-5.4-varney",
+    "line": "He is to become Door's bodyguard, and their spy.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-hall",
+    "line": "By the hall's spits, the thin girl finishes Aurie's last banana.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-badge",
+    "line": "A stained badge on her rags reads I AM 11.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-badge",
+    "line": "Her name, she says, is Anaesthesia.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-badge",
+    "line": "Do you like cat? Thigh or breast?",
+    "cond": "",
+    "score": 2,
+    "issue": "No cat, meat or food is visible; the frame just holds on her coat and necklace"
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-embankment",
+    "line": "Then up through a grating, onto the Embankment at night.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-bridge",
+    "line": "The Albert Bridge is strung with tiny white lights, doubled in the Thames.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-bridge",
+    "line": "The way to the market crosses a bad place, the girl whispers.",
+    "cond": "",
+    "score": 2,
+    "issue": "no girl, no market or crossing — just an empty embankment"
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-bridge",
+    "line": "Knightsbridge.",
+    "cond": "",
+    "score": 2,
+    "issue": "caption names Knightsbridge but the view is the Chelsea bank by Albert Bridge"
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-bridge",
+    "line": "Aurie laughs. Knightsbridge is all posh shops.",
+    "cond": "",
+    "score": 2,
+    "issue": "no laughing person and no shops visible"
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-turnaway",
+    "line": "The girl turns away.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.1",
+    "where": "beats",
+    "picture": "still:nw-6.1-turnaway",
+    "line": "I said you'd laugh.",
+    "cond": "",
+    "score": 2,
+    "issue": "She stands alone and stony-faced; no one is laughing or being addressed, so the line's exchange isn't shown"
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-varney",
+    "line": "At the bridge, Varney's gang shoves Aurie to the stones.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-hiss",
+    "line": "Anaesthesia hisses like a cornered rat.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-hiss",
+    "line": "Varney spits at her shoes, and leads his gang over first.",
+    "cond": "",
+    "score": 2,
+    "issue": "Varney stands alone with a spiked chain; no gang behind him and no spit at her shoes — the line describes a group move the picture doesn't show"
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "clip:nw-6.2-hunter-v",
+    "line": "A tall woman in mottled leather steps out of the dark.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "clip:nw-6.2-hunter-v",
+    "line": "She falls in beside Aurie and the girl, without a word.",
+    "cond": "",
+    "score": 2,
+    "issue": "Only the lone woman is shown; no Aurie or girl beside her"
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-candle",
+    "line": "Anaesthesia puts the candle-lamp in Aurie's hand, and holds the other.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "clip:nw-6.2-dark-v",
+    "line": "A stone bridge over a void. No sky, no water.",
+    "cond": "",
+    "score": 2,
+    "issue": "No bridge or void visible — the frame shows hands holding a candle in a bottle with a burning creature and stone wall behind"
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "clip:nw-6.2-dark-v",
+    "line": "Not Knightsbridge. Night's Bridge.",
+    "cond": "",
+    "score": 2,
+    "issue": "Nothing on screen identifies Night's Bridge; the shot is a close-up of a candle in a bottle, not the bridge location"
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-dark",
+    "line": "The dark is turned up until it touches the skin.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-vision",
+    "line": "Jessica's contempt. A labyrinth.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-vision",
+    "line": "A spear.",
+    "cond": "",
+    "score": 2,
+    "issue": "No spear in frame — only a torch on a pole and iron railing; the object described is absent"
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-beast",
+    "line": "The Beast, charging slowly out of the black.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-beast",
+    "line": "Anaesthesia's hand shakes in hers. The candle flares so bright it hurts.",
+    "cond": "",
+    "score": 2,
+    "issue": "No girl and no candle in a hand; only a wall torch far behind the beast, which fills the frame."
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-beast",
+    "line": "From somewhere, a song she cannot place.",
+    "cond": "",
+    "score": 2,
+    "issue": "Nothing audible or sung is shown; frame is the charging beast, not a moment of her hearing a song."
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-beast",
+    "line": "From Brig o' Dread when thou may'st pass, every night and all.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "6.2",
+    "where": "beats",
+    "picture": "still:nw-6.2-beast",
+    "line": "They sang it at her wake. She does not know how she knows that.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "6.2",
+    "where": "after 6.2.A",
+    "picture": "still:nw-6.2-beast",
+    "line": "She grips the small hand until her own hurts.",
+    "cond": "",
+    "score": 2,
+    "issue": "The frame shows only a huge spear-studded boar charging across a stone bridge; no woman or child, and no hand-holding action is visible."
+  },
+  {
+    "scene": "6.2",
+    "where": "after 6.2.B",
+    "picture": "still:nw-6.2-beast",
+    "line": "She lets go, just for a second, to shield her eyes.",
+    "cond": "",
+    "score": 1,
+    "issue": "No person in frame — only a giant boar charging across the bridge; nothing shows someone letting go or shielding her eyes."
+  },
+  {
+    "scene": "6.2",
+    "where": "after 6.2.C",
+    "picture": "still:nw-6.2-beast",
+    "line": "She calls the girl's name. The dark swallows it.",
+    "cond": "",
+    "score": 2,
+    "issue": "Night bridge setting fits, but no one is calling a name — the frame is a spear-pierced boar, no adult or girl present"
+  },
+  {
+    "scene": "6.3",
+    "where": "beats",
+    "picture": "clip:nw-6.3-gone-v",
+    "line": "The small hand slips out of hers, into the dark.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "beats",
+    "picture": "still:nw-6.3-empty",
+    "line": "Nobody is holding her hand.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "beats",
+    "picture": "clip:nw-6.3-beads-v",
+    "line": "Beads patter down the bridge.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "beats",
+    "picture": "clip:nw-6.3-beads-v",
+    "line": "Anaesthesia is gone.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "after 6.3.A",
+    "picture": "still:nw-6.3-bead",
+    "line": "She picks up one bead, and keeps it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "after 6.3.A",
+    "picture": "still:nw-6.3-across",
+    "line": "The woman in leather walks her the rest of the way, saying nothing.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "after 6.3.B",
+    "picture": "still:nw-6.3-hauled",
+    "line": "The woman hauls her back by the collar; the beads roll into the dark.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "after 6.3.B",
+    "picture": "still:nw-6.3-across",
+    "line": "The woman in leather walks her the rest of the way, saying nothing.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.3",
+    "where": "after 6.3.C",
+    "picture": "clip:nw-6.3-beads-v",
+    "line": "She walks on, and does not look back.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is crouching and holding a glowing object, not walking on."
+  },
+  {
+    "scene": "6.3",
+    "where": "after 6.3.C",
+    "picture": "still:nw-6.3-across",
+    "line": "The woman in leather walks her the rest of the way, saying nothing.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-6.4-bridge-v",
+    "line": "She let go in the dark, and would not look back for the beads.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-6.4-bridge-v",
+    "line": "The bridge takes its toll, and tonight it takes two.",
+    "cond": "",
+    "score": 2,
+    "issue": "Frame is near-total darkness with one distant light; no bridge, no toll, no second figure visible"
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "still:nw-6.4-alone",
+    "line": "The woman in leather walks on alone.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Her sister is waiting, in black, a silver ankh at her throat.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "You don't die in a dream, little sister, Death says. You wake.",
+    "cond": "unless sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "Go back, and choose better.",
+    "cond": "unless sandman:last=end-A|end-B|end-C|end-R",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "You did this properly once, Death says.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "This isn't that. Go back.",
+    "cond": "only if sandman:last=end-A|end-B|end-C|end-R",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "6.4",
+    "where": "beats",
+    "picture": "clip:nw-shared-death-v",
+    "line": "The story goes back to the Embankment, and Anaesthesia.",
+    "cond": "",
+    "score": 2,
+    "issue": "Line moves the story to the Embankment, but the frame is still the misty dead end with the speaker present"
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-harrods",
+    "line": "Knightsbridge, after closing. Every light in Harrods is burning.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture is a torch-lit bazaar/market hall interior with costumed crowds, not a Harrods storefront in Knightsbridge; only the 'lights burning' part loosely matches."
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-hunter",
+    "line": "Harrods? Only for tonight, says the woman in leather.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-hunter",
+    "line": "The Floating Market. Tonight, it is here.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-hunter",
+    "line": "What is it you do? Aurie asks.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-hunter",
+    "line": "Personal physical services, says the woman.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-hunter",
+    "line": "Aurie decides not to ask more.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-watch",
+    "line": "Her watch stopped somewhere on Night's Bridge.",
+    "cond": "",
+    "score": 2,
+    "issue": "Only the watch is shown, held over a bin in a dim market; no bridge or stopping moment."
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-watch",
+    "line": "She drops it in a bin, and does not look back.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-market",
+    "line": "The Egyptian Room is full of strangeness.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-knight",
+    "line": "Dream sellers, and a knight selling lost property.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-dentist",
+    "line": "A dentist with a hand drill.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-gone",
+    "line": "Fare you well, says the woman, and she is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "no farewell or departure is visible — the woman stands still, back to camera, and no one is leaving"
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-gone",
+    "line": "Aurie is alone among a thousand strangers.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-gone",
+    "line": "No money, no map, and no idea where Door is.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-bailey",
+    "line": "A hand-painted sign: OLD BAILEY'S BIRDS AND INFORMATION.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "beats",
+    "picture": "still:nw-7.1-bailey",
+    "line": "You need a bird, miss? It is the old man from the roof.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "after 7.1.A",
+    "picture": "still:nw-7.1-flag",
+    "line": "He waves the handkerchief over his head like a flag.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "after 7.1.A",
+    "picture": "still:nw-7.1-flag",
+    "line": "Food Halls, miss. They're auditioning bodyguards.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "after 7.1.B",
+    "picture": "still:nw-7.1-bead",
+    "line": "He rolls the quartz bead in his palm, and gives it back.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "after 7.1.B",
+    "picture": "still:nw-7.1-bead",
+    "line": "Some things you keep, miss. Food Halls.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.1",
+    "where": "after 7.1.C",
+    "picture": "still:nw-7.1-market",
+    "line": "Nothing for nothing, he says. She finds the way herself, too late for the first bouts.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "beats",
+    "picture": "still:nw-7.2-velvets",
+    "line": "Five pale sisters sweep past in heavy velvet.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "beats",
+    "picture": "still:nw-7.2-velvets",
+    "line": "Dark green, chocolate, royal blue, blood.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "beats",
+    "picture": "still:nw-7.2-velvets",
+    "line": "They make no sound but a sigh of cloth.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "beats",
+    "picture": "still:nw-7.2-smile",
+    "line": "The last and palest, in thin white linen, turns her head.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "beats",
+    "picture": "still:nw-7.2-lamia",
+    "line": "She smiles at Aurie, as if she has been waiting for her.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "beats",
+    "picture": "still:nw-7.2-lamia",
+    "line": "Something in the smile is cold. Something in Aurie wants it anyway.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "after 7.2.A",
+    "picture": "still:nw-7.2-lamia",
+    "line": "She smiles back. The pale woman's eyes stay on her until the crowd closes between them.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.2",
+    "where": "after 7.2.B",
+    "picture": "still:nw-7.2-empty",
+    "line": "She looks away. When she looks again, the sisters are gone.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-hall",
+    "line": "The Fish and Meat Hall. Sawdust on marble.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-hall",
+    "line": "The marquis judges the bodyguard auditions. Door watches beside him.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "clip:nw-7.3-ruislip-v",
+    "line": "Ruislip, huge and placid, stares at the Fop With No Name.",
+    "cond": "unless MARKET_LATE",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "clip:nw-7.3-ruislip-v",
+    "line": "The Fop flies backwards as if hit by a wall.",
+    "cond": "unless MARKET_LATE",
+    "score": 2,
+    "issue": "No one is flying backwards; the figure on the ground is already down in frame 1 and absent in frame 2."
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-varney",
+    "line": "Then Varney. Teeth like a ruined graveyard, a belt of knives.",
+    "cond": "unless MARKET_LATE",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-varney",
+    "line": "He fights dirty, and he wins.",
+    "cond": "unless MARKET_LATE",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-varney",
+    "line": "The marquis nods.",
+    "cond": "unless MARKET_LATE",
+    "score": 2,
+    "issue": "No nod visible; bystander sits watching, no marquis nodding"
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-late",
+    "line": "Aurie pushes through the crowd to the ringside.",
+    "cond": "unless MARKET_LATE",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-late",
+    "line": "Late, she pushes into the ring just as a bout ends.",
+    "cond": "only if MARKET_LATE",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-late",
+    "line": "Varney, grinning, has won it.",
+    "cond": "only if MARKET_LATE",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-landed",
+    "line": "A thrown Ruislip comes catapulting over the crowd and lands squarely on top of her.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-door",
+    "line": "She opens her eyes on fire-opal eyes, in a pale, furious face.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "beats",
+    "picture": "still:nw-7.3-door",
+    "line": "Temple and Arch. What are you doing here?",
+    "cond": "",
+    "score": 2,
+    "issue": "Only the woman is visible; no Temple or Arch in frame to be addressed"
+  },
+  {
+    "scene": "7.3",
+    "where": "after 7.3.A",
+    "picture": "still:nw-7.3-tell",
+    "line": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "after 7.3.A",
+    "picture": "still:nw-7.3-tell",
+    "line": "Door's anger goes out of her all at once.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "after 7.3.B",
+    "picture": "still:nw-7.3-tell",
+    "line": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "after 7.3.B",
+    "picture": "still:nw-7.3-tell",
+    "line": "Door's anger goes out of her all at once.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "after 7.3.C",
+    "picture": "still:nw-7.3-tell",
+    "line": "She tells Door about Anaesthesia, and the bridge, and the beads.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "7.3",
+    "where": "after 7.3.C",
+    "picture": "still:nw-7.3-tell",
+    "line": "Door's anger goes out of her all at once.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-hunter",
+    "line": "A woman in mottled leather steps into the ring.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-hunter",
+    "line": "I heard you put out a call for bodyguards.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-hunter",
+    "line": "Not for enthusiastic amateurs.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-whisper",
+    "line": "That's her, Aurie whispers. From the bridge.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-sneer",
+    "line": "Varney sneers. Varney is the best in the Underside.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-down",
+    "line": "Seconds later he is flat on his back, his own knife at his throat.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-down",
+    "line": "I'm called Hunter, she says.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-crowd",
+    "line": "The Hunter? The whisper goes round the crowd.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-crowd",
+    "line": "Door's eyes go wide. I'm back, says Hunter.",
+    "cond": "",
+    "score": 2,
+    "issue": "No identifiable Door or Hunter; no face shown with widening eyes or anyone speaking — just a general crowd, so the specific beat isn't in frame."
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "clip:nw-8.1-crowbar-v",
+    "line": "Varney snatches up the crowbar with his mind, and hurls it at her head.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "clip:nw-8.1-crowbar-v",
+    "line": "She simply reaches out and catches it.",
+    "cond": "",
+    "score": 2,
+    "issue": "Second frame shows her empty-handed looking off; the crowbar is gone and no catch is visible."
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-truce",
+    "line": "Market Truce, says Hunter. Try that again and I'll have your eyes.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-truce",
+    "line": "He apologises, and runs.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is still kneeling at her feet, not running"
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-truce",
+    "line": "You're dead! he shouts, from far away.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is right next to her, not shouting from far away"
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-hire",
+    "line": "Door, very quietly: can you stop people from killing me?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-hire",
+    "line": "I can, says Hunter. She takes the job.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-bell",
+    "line": "A Black Friar tolls a brass bell. The market packs itself away.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-bell",
+    "line": "They come out into a wet, empty street.",
+    "cond": "",
+    "score": 2,
+    "issue": "Indoor crowded market hall with lit stalls, not an empty wet street"
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-bell",
+    "line": "For a moment she thinks she could hail a taxi, and simply go home.",
+    "cond": "",
+    "score": 2,
+    "issue": "No street or taxi visible; group is walking through the market"
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-bell",
+    "line": "But no taxi would see her.",
+    "cond": "",
+    "score": 2,
+    "issue": "Still inside the market, no taxi or street in view"
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-ladder",
+    "line": "She follows them down a ladder into the sewers.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-ladder",
+    "line": "At the bottom, the marquis turns, and raises a hand.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "beats",
+    "picture": "still:nw-8.1-ladder",
+    "line": "London Below, he calls it. The city under the city, for people who fall through.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "after 8.1.A",
+    "picture": "still:nw-8.1-alone",
+    "line": "They simply walk away into the dark.",
+    "cond": "",
+    "score": 1,
+    "issue": "One person sitting still, not a group walking away"
+  },
+  {
+    "scene": "8.1",
+    "where": "after 8.1.A",
+    "picture": "still:nw-8.1-alone",
+    "line": "The water rushes on toward East London.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.1",
+    "where": "after 8.1.A",
+    "picture": "still:nw-8.1-alone",
+    "line": "Alone, for the first time since her father died, Aurie cries.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.2",
+    "where": "beats",
+    "picture": "still:nw-8.2-lamp",
+    "line": "She keeps their lamp in sight through two tunnels.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.2",
+    "where": "beats",
+    "picture": "still:nw-8.2-lamp",
+    "line": "Then she loses it at a fork, and sits down in the dark.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is still standing and walking with the lamp visible ahead; the fork, the loss of the light and sitting in the dark are all a later moment not shown"
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "clip:nw-8.3-stairs-v",
+    "line": "Varney flees down a spiral stair. Two hundred and fifty-nine steps.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "clip:nw-8.3-stairs-v",
+    "line": "An empty station, where no one could follow.",
+    "cond": "",
+    "score": 2,
+    "issue": "The station is clearly not empty: three men are visible (one on the stair, one with a cleaver, one seated), so the 'empty station, no one could follow' line describes a different moment."
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-lift",
+    "line": "The lift doors open with magnificent slowness.",
+    "cond": "",
+    "score": 2,
+    "issue": "Lift is visible but its doors are shut — nothing is opening"
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-lift",
+    "line": "Mr Vandemar sits on the bottom step, paring his nails with a machete.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-lift",
+    "line": "You told the Lady Door you were the best, says Croup, from above.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-lift",
+    "line": "And you weren't. Liar.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-fall",
+    "line": "He falls on him.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-turn",
+    "line": "In a tunnel, Door stops dead. We can't leave her back there.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-turn",
+    "line": "Of course we can, says the marquis. We did.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-door",
+    "line": "She saved my life.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-door",
+    "line": "She could have left me on the pavement. She didn't.",
+    "cond": "",
+    "score": 2,
+    "issue": "Line describes a pavement rescue moment; picture is a static tunnel portrait, no pavement or rescue action"
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-door",
+    "line": "Then, too tired for patience: you are working for me, aren't you?",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.3",
+    "where": "beats",
+    "picture": "still:nw-8.3-bow",
+    "line": "The marquis bows, and they turn back.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "beats",
+    "picture": "still:nw-8.4-drain",
+    "line": "A ledge above a storm drain. The water roars toward East London.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "beats",
+    "picture": "still:nw-8.4-drain",
+    "line": "A lamp comes round the corner.",
+    "cond": "",
+    "score": 2,
+    "issue": "Lamp is a fixed fixture hanging in the tunnel ahead; nothing is coming round a corner."
+  },
+  {
+    "scene": "8.4",
+    "where": "beats",
+    "picture": "still:nw-8.4-ledge",
+    "line": "Door stands over her.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "beats",
+    "picture": "still:nw-8.4-ledge",
+    "line": "You wouldn't be in this mess if it weren't for me.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "beats",
+    "picture": "still:nw-8.4-ledge",
+    "line": "And you won't be safer with us.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.A",
+    "picture": "still:nw-8.4-hug",
+    "line": "She hugs her, and promises to try to get her home.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.A",
+    "picture": "still:nw-8.4-hug",
+    "line": "They are looking for Islington.",
+    "cond": "",
+    "score": 2,
+    "issue": "The two are standing still in an embrace, no searching or looking around is happening"
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.A",
+    "picture": "still:nw-8.4-hug",
+    "line": "Her father's last words: go to Islington. Trust Islington.",
+    "cond": "",
+    "score": 2,
+    "issue": "No father and no recollection shown; the image is only the two women in the tunnel"
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.A",
+    "picture": "still:nw-8.4-hug",
+    "line": "Aurie laughs until it echoes.",
+    "cond": "",
+    "score": 2,
+    "issue": "The visible face is somber and tense, not laughing"
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.B",
+    "picture": "still:nw-8.4-hug",
+    "line": "She promises, carefully. They are looking for an angel.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.B",
+    "picture": "still:nw-8.4-hug",
+    "line": "Her father's last words: go to Islington. Trust Islington.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture shows two women embracing in a tunnel; no father or dying words depicted."
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.B",
+    "picture": "still:nw-8.4-hug",
+    "line": "Aurie laughs until it echoes.",
+    "cond": "",
+    "score": 1,
+    "issue": "The visible woman's face is tense and unsmiling — clearly not laughing."
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.C",
+    "picture": "still:nw-8.4-silence",
+    "line": "Door sits beside her in silence.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.C",
+    "picture": "still:nw-8.4-up",
+    "line": "After a while she asks again. This time, Aurie gets up.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.C",
+    "picture": "still:nw-8.4-up",
+    "line": "They are looking for Islington, Door says.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.4",
+    "where": "after 8.4.C",
+    "picture": "still:nw-8.4-up",
+    "line": "Her father's last words: go to Islington. Trust Islington.",
+    "cond": "",
+    "score": 2,
+    "issue": "recalled words about her father; no father or deathbed moment in frame, only the two women in the tunnel"
+  },
+  {
+    "scene": "8.5",
+    "where": "beats",
+    "picture": "clip:nw-8.5-candles-v",
+    "line": "Far below, a rock hall. Iron pillars, a waterfall, a pool.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.5",
+    "where": "beats",
+    "picture": "clip:nw-8.5-candles-v",
+    "line": "And a great black door of flint and silver.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.5",
+    "where": "beats",
+    "picture": "clip:nw-8.5-candles-v",
+    "line": "The candles light by themselves as a figure in white walks past them, barefoot.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.5",
+    "where": "beats",
+    "picture": "still:nw-8.5-angel",
+    "line": "It kneels at the pool and drinks.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "8.5",
+    "where": "beats",
+    "picture": "still:nw-8.5-angel",
+    "line": "No wings. But there is no mistaking it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "8.5",
+    "where": "beats",
+    "picture": "still:nw-8.5-face",
+    "line": "The angel Islington.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "beats",
+    "picture": "still:nw-9.1-walk",
+    "line": "Morning, somewhere under the City. They walk toward Bank station.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "beats",
+    "picture": "still:nw-9.1-walk",
+    "line": "Islington, says the marquis. A good place to start looking.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture still shows the tunnel they are walking through, not Islington; the line names a new location that isn't shown"
+  },
+  {
+    "scene": "9.1",
+    "where": "beats",
+    "picture": "still:nw-9.1-map",
+    "line": "He taps Angel on the Tube map: Islington. Aurie has heard enough about angels.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.A",
+    "picture": "still:nw-9.1-hunter",
+    "line": "Hunter, quietly: there are shepherds in Shepherd's Bush. Pray you never meet them.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.A",
+    "picture": "still:nw-9.1-lear",
+    "line": "In the passage at Bank, a very tall busker called Lear plays.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.A",
+    "picture": "still:nw-9.1-coins",
+    "line": "His coat holds three coins, all his own.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.A",
+    "picture": "still:nw-9.1-trade",
+    "line": "The marquis trades him a tune for a train schedule.",
+    "cond": "",
+    "score": 2,
+    "issue": "The two men are just talking on the platform; the sax is held, not played, and no train schedule or exchange is visible."
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.A",
+    "picture": "still:nw-9.1-reel",
+    "line": "A pennywhistle reel, and coins rain onto the coat.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.A",
+    "picture": "still:nw-9.1-reel",
+    "line": "Don't overuse it, the marquis says.",
+    "cond": "",
+    "score": 2,
+    "issue": "No one is shown speaking a line of dialogue; only the whistler mid-performance with blurred commuters passing."
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.B",
+    "picture": "still:nw-9.1-smile",
+    "line": "The marquis only smiles: you will, my dear. You will.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.B",
+    "picture": "still:nw-9.1-lear",
+    "line": "In the passage at Bank, a very tall busker called Lear plays.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.B",
+    "picture": "still:nw-9.1-coins",
+    "line": "His coat holds three coins, all his own.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.B",
+    "picture": "still:nw-9.1-trade",
+    "line": "The marquis trades him a tune for a train schedule.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.B",
+    "picture": "still:nw-9.1-reel",
+    "line": "A pennywhistle reel, and coins rain onto the coat.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.1",
+    "where": "after 9.1.B",
+    "picture": "still:nw-9.1-reel",
+    "line": "Don't overuse it, the marquis says.",
+    "cond": "",
+    "score": 2,
+    "issue": "No marquis or speaker is visible; the image only shows the musician playing."
+  },
+  {
+    "scene": "9.2",
+    "where": "beats",
+    "picture": "still:nw-9.2-platform",
+    "line": "A Central Line platform. The recorded voice says: mind the gap.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.2",
+    "where": "beats",
+    "picture": "still:nw-9.2-hunter",
+    "line": "Nobody listens to it any more. Hunter does.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.2",
+    "where": "beats",
+    "picture": "clip:nw-9.2-gap-v",
+    "line": "Stand back, by the wall, says Hunter.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.2",
+    "where": "beats",
+    "picture": "clip:nw-9.2-gap-v",
+    "line": "Black smoke wells up over the edge of the platform, reaching.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.2",
+    "where": "after 9.2.A",
+    "picture": "still:nw-9.2-hand",
+    "line": "The smoke snaps at nothing. Door holds her hand while she shakes.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.2",
+    "where": "after 9.2.B",
+    "picture": "still:nw-9.2-hand",
+    "line": "It wraps her ankle. Hunter beats it off.",
+    "cond": "",
+    "score": 2,
+    "issue": "No ankle-wrap or beating-off action visible; the two only stand holding hands on a calm platform."
+  },
+  {
+    "scene": "9.2",
+    "where": "after 9.2.B",
+    "picture": "still:nw-9.2-bleach",
+    "line": "Her jeans bleach where it touched. Purple welts rise.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.2",
+    "where": "after 9.2.B",
+    "picture": "still:nw-9.2-hand",
+    "line": "Door holds her hand while she shakes.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-rage",
+    "line": "In the hospital cellar, Croup is furious.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-rage",
+    "line": "Varney is dead. The girl has hired the Hunter.",
+    "cond": "",
+    "score": 2,
+    "issue": "No dead Varney, no girl, no Hunter visible — the frame shows the two men reacting, not the events described"
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-rage",
+    "line": "Nothing is going properly.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-phone",
+    "line": "The telephone rings. Croup listens, and shrinks.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-phone",
+    "line": "Scare the girl. Don't kill her.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-phone",
+    "line": "And leave the Upworlder alone.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-receiver",
+    "line": "He puts the receiver down very gently.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.3",
+    "where": "beats",
+    "picture": "still:nw-9.3-scare",
+    "line": "Scare her, he says to Vandemar. We can do scaring.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-warn",
+    "line": "Earl's Court. The marquis leans close to Door.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-warn",
+    "line": "There's something I should perhaps have mentioned.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-warn",
+    "line": "The earl may not be pleased to see me.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "clip:nw-9.4-carriage-v",
+    "line": "One carriage stands dark and locked. The marquis knocks.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "clip:nw-9.4-carriage-v",
+    "line": "The door slides open six inches, on firelight and smoke.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-court",
+    "line": "Inside: straw, chickens, a wolfhound, and a log fire.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-guards",
+    "line": "Old men-at-arms in knitted mail.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-guards",
+    "line": "A jester called Tooley leads in a huge one-eyed earl.",
+    "cond": "",
+    "score": 2,
+    "issue": "No jester and no one-eyed earl; three armored men stand still in the carriage"
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-door",
+    "line": "I am the Lady Door. The Lord Portico was my father.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-door",
+    "line": "The earl brightens. Come-come-come.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-door",
+    "line": "Let me look at you.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-tooley",
+    "line": "The marquis bows, and gives his name.",
+    "cond": "",
+    "score": 2,
+    "issue": "Nobody bows — the jester is pointing and the man stands upright, smiling"
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-tooley",
+    "line": "The jester blinks. The thief?",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-tooley",
+    "line": "The bodysnatcher? The traitor?",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-seized",
+    "line": "The earl surges up, his head brushing the roof.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "beats",
+    "picture": "still:nw-9.4-seized",
+    "line": "Two ancient guards level crossbows at the marquis.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-house",
+    "line": "Door raises her chin.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-house",
+    "line": "Violence against my companion is aggression against my house.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-subside",
+    "line": "The earl subsides, muttering.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-subside",
+    "line": "But the earl will not ride with him, whatever Door says.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is shown riding the train alone; no one he refuses to ride with, no sign of refusal"
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-off",
+    "line": "The marquis bows, and steps off at the next stop.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-off",
+    "line": "The next market, he calls back, and is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is still standing on the platform, not gone, and no market is shown"
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-vending",
+    "line": "At a stop, a man-at-arms raps a vending machine.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-vending",
+    "line": "Orders from the earl. Choc'lits.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-choc",
+    "line": "Chocolate bars pour into his helmet.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.A",
+    "picture": "still:nw-9.4-choc",
+    "line": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-peer",
+    "line": "The earl peers at Aurie, baffled.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-peer",
+    "line": "Then Door speaks for him too, and the crossbows come down.",
+    "cond": "",
+    "score": 2,
+    "issue": "No crossbows or third speaker visible; only two figures, no weapons being lowered"
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-peer",
+    "line": "But the earl will not ride with him, whatever Door says.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-off",
+    "line": "The marquis bows, and steps off at the next stop.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-off",
+    "line": "The next market, he calls back, and is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is still standing on the platform hand on chest; no calling back, no departure, no market"
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-vending",
+    "line": "At a stop, a man-at-arms raps a vending machine.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-vending",
+    "line": "Orders from the earl. Choc'lits.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-choc",
+    "line": "Chocolate bars pour into his helmet.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.B",
+    "picture": "still:nw-9.4-choc",
+    "line": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-seized",
+    "line": "Door's look could cut glass. Then she speaks for him anyway, and the crossbows come down.",
+    "cond": "",
+    "score": 2,
+    "issue": "Crossbows are still raised and aiming, not coming down, and no woman (Door) is visible speaking."
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-seized",
+    "line": "But the earl will not ride with him, whatever Door says.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-off",
+    "line": "The marquis bows, and steps off at the next stop.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-off",
+    "line": "The next market, he calls back, and is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is still on the platform facing the camera; no calling back over the shoulder and he has not left."
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-vending",
+    "line": "At a stop, a man-at-arms raps a vending machine.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-vending",
+    "line": "Orders from the earl. Choc'lits.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-choc",
+    "line": "Chocolate bars pour into his helmet.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.4",
+    "where": "after 9.4.C",
+    "picture": "still:nw-9.4-choc",
+    "line": "The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course.",
+    "cond": "",
+    "score": 2,
+    "issue": "Only the station platform is visible; no earl or speaking man, and the line describes dialogue, not this pouring action"
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-library",
+    "line": "Behind the throne, a stone library of everything London ever lost.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-shelf",
+    "line": "Umbrellas, dentures, a wooden leg, four garden gnomes.",
+    "cond": "",
+    "score": 2,
+    "issue": "Umbrellas, dentures in a jar and the wooden leg are all there, but only one garden gnome is visible, not four"
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-mumble",
+    "line": "Portico asked me about change, the earl mumbles. Things getting better.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-mumble",
+    "line": "I told him: Islington.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-hair",
+    "line": "Pretty thing. Stay with me, and keep an old man warm.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-hair",
+    "line": "He strokes Door's hair.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-hair",
+    "line": "Hunter steps forward.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "beats",
+    "picture": "still:nw-9.5-hair",
+    "line": "Door's small hand says: not yet.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-ask",
+    "line": "Your Grace, says Door again, patiently. How do I get to the Angel Islington?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-scroll",
+    "line": "He gives Door a scroll. The Angelus, the quick way to Islington.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-scroll",
+    "line": "It works only once, and only for an opener.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-scroll",
+    "line": "The Angelus is in the British Museum, the earl says.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-station",
+    "line": "The train stops at BRITISH MUSEUM.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-station",
+    "line": "There isn't a British Museum station, says Aurie.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.A",
+    "picture": "still:nw-9.5-station",
+    "line": "Then be very careful getting off, booms the earl.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-aurie",
+    "line": "Your Grace, says Aurie. The Angel Islington?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-aurie",
+    "line": "The earl blinks, and remembers.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-scroll",
+    "line": "He gives Door a scroll. The Angelus, the quick way to Islington.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-scroll",
+    "line": "It works only once, and only for an opener.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-scroll",
+    "line": "The Angelus is in the British Museum, the earl says.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-station",
+    "line": "The train stops at BRITISH MUSEUM.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-station",
+    "line": "There isn't a British Museum station, says Aurie.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.5",
+    "where": "after 9.5.B",
+    "picture": "still:nw-9.5-station",
+    "line": "Then be very careful getting off, booms the earl.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-lear",
+    "line": "At Bank, Lear is bleeding.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-lear",
+    "line": "A blank-eyed mob forces money on him, and kicks his coat to rags.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-charm",
+    "line": "The marquis plays the counter-charm. The mob wanders off.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-owe",
+    "line": "Now you owe me, he tells Lear.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-owe",
+    "line": "One T'ang horse, from the museum.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-roof",
+    "line": "Old Bailey's roof, facing St Paul's.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-roof",
+    "line": "The marquis shows him a small figure of black glass. A boar.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-roof",
+    "line": "The Great Beast of London, says Old Bailey.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-legend",
+    "line": "A butcher's animal that got into the Fleet Ditch.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-beast",
+    "line": "It ate the sewers, and it grew.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-beast",
+    "line": "It is the beast in Aurie's dreams.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-drop",
+    "line": "The marquis drops off the roof.",
+    "cond": "",
+    "score": 2,
+    "issue": "The man is standing on the rooftop next to a tent and campfire, smiling and stepping down the stairs — he is not dropping off the roof at this moment."
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-box",
+    "line": "Keep the box till this is over, he calls.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "9.6",
+    "where": "beats",
+    "picture": "still:nw-9.6-box",
+    "line": "The rats will tell you what to do.",
+    "cond": "",
+    "score": 2,
+    "issue": "Frame is full of pigeons on the roof; the rats the line points to are nowhere visible, so it reads as a different subject."
+  },
+  {
+    "scene": "10.1",
+    "where": "beats",
+    "picture": "still:nw-10.1-station",
+    "line": "BRITISH MUSEUM: a sealed platform, posters for malted drinks from the nineteen-thirties, dust lying like snow.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.1",
+    "where": "beats",
+    "picture": "still:nw-10.1-whiskers",
+    "line": "Door crouches. A brown rat, Miss Whiskers, steps into the light.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.1",
+    "where": "beats",
+    "picture": "still:nw-10.1-whiskers",
+    "line": "Door listens, and smiles. I'm glad you aren't dead, too.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.1",
+    "where": "beats",
+    "picture": "still:nw-10.1-whiskers",
+    "line": "Aurie wants to ask the rat something.",
+    "cond": "",
+    "score": 2,
+    "issue": "Aurie is not in the shot; only Door and the rat are shown"
+  },
+  {
+    "scene": "10.1",
+    "where": "beats",
+    "picture": "still:nw-10.1-whiskers",
+    "line": "Then ask her yourself, says Door. She understands.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.1",
+    "where": "after 10.1.A",
+    "picture": "still:nw-10.1-whiskers",
+    "line": "The rats don't blame her, Miss Whiskers says.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.1",
+    "where": "after 10.1.A",
+    "picture": "still:nw-10.1-beads",
+    "line": "Anaesthesia was taken by the night, as tribute.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.1",
+    "where": "after 10.1.A",
+    "picture": "still:nw-10.1-beads",
+    "line": "Sometimes they come back.",
+    "cond": "",
+    "score": 2,
+    "issue": "No person or thing visibly returning; only scattered glass beads on a dark stone platform — the line's action isn't shown"
+  },
+  {
+    "scene": "10.1",
+    "where": "after 10.1.B",
+    "picture": "still:nw-10.1-whiskers",
+    "line": "Aurie says nothing. Miss Whiskers looks at her for a long moment, then is gone.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-door",
+    "line": "A rusted iron door. Door lays her hand on it.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-door",
+    "line": "My family are openers. It's our Talent.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-stairs",
+    "line": "It crashes open, on stairs going up.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-hunter",
+    "line": "At the foot of the stairs, Hunter stops.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-hunter",
+    "line": "I am your bodyguard in London Below, my lady.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-hunter",
+    "line": "I cannot go with you Above.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-afraid",
+    "line": "For the first time, Hunter looks afraid.",
+    "cond": "",
+    "score": 2,
+    "issue": "Her face is calm and watchful, jaw set — no fear is visible, so the line describes an emotion the picture doesn't show"
+  },
+  {
+    "scene": "10.2",
+    "where": "beats",
+    "picture": "still:nw-10.2-afraid",
+    "line": "A curse, she admits at last. Like an embarrassing illness.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "after 10.2.A",
+    "picture": "still:nw-10.2-sit",
+    "line": "Hunter only shakes her head, and sits down on the bottom step.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "after 10.2.B",
+    "picture": "still:nw-10.2-afraid",
+    "line": "Hunter almost smiles. I'll be here.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "after 10.2.C",
+    "picture": "still:nw-10.2-afraid",
+    "line": "Things, says Hunter. Bad things.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.2",
+    "where": "after 10.2.C",
+    "picture": "still:nw-10.2-afraid",
+    "line": "She will not say another word.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-eyes",
+    "line": "Close your eyes, says Door. Nothing to it.",
+    "cond": "",
+    "score": 2,
+    "issue": "Her eyes are wide open and she is smiling at the camera; the 'close your eyes' moment is not happening, and the tiled platform reads as a station, not a storeroom"
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-eyes",
+    "line": "A breeze. The sound of a much bigger room.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-open",
+    "line": "A storeroom of museum junk. Egyptian cats, broken urns, plaster saints.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-open",
+    "line": "When people say nothing to it in films, Aurie says, something awful happens.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-plinths",
+    "line": "Round a corner, on two plinths like exhibits: Mr Croup and Mr Vandemar, perfectly still.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-thanks",
+    "line": "Croup steps down, and thanks Mistress Mayhew most warmly.",
+    "cond": "only if TOLD_CV",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "beats",
+    "picture": "still:nw-10.3-thanks",
+    "line": "For her earlier help. Right in front of Door.",
+    "cond": "only if TOLD_CV",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "after 10.3.A",
+    "picture": "still:nw-10.3-pleased",
+    "line": "Vandemar, pleased: all right. Thanks.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "after 10.3.A",
+    "picture": "still:nw-10.3-cuckoo",
+    "line": "Croup leans close to Door: there's a traitor in your nest.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "after 10.3.A",
+    "picture": "clip:nw-10.3-run-v",
+    "line": "A cuckoo. They run.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "after 10.3.B",
+    "picture": "still:nw-10.3-cuckoo",
+    "line": "Croup leans close to Door: there's a traitor in your nest.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.3",
+    "where": "after 10.3.B",
+    "picture": "clip:nw-10.3-run-v",
+    "line": "A cuckoo. They run.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-street",
+    "line": "Out into Great Russell Street, running.",
+    "cond": "",
+    "score": 2,
+    "issue": "Place matches (Great Russell Street, museum facade), but the pair are walking hand-in-hand, not running"
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-street",
+    "line": "Behind them a cuckoo calls, and something howls like a wolf.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-gate",
+    "line": "The side gate will not open for her.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-gate",
+    "line": "Door has gone grey. She has opened too many doors today.",
+    "cond": "",
+    "score": 2,
+    "issue": "No door is visible going grey; the frame shows a closed iron gate and two figures, not the described door/aftermath moment"
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-steps",
+    "line": "So they climb the museum steps among the furs and dinner jackets.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-steps",
+    "line": "Nobody sees them at all.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-steps",
+    "line": "A traitor, says Aurie, on the steps. What did he mean, a cuckoo in your nest?",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "beats",
+    "picture": "still:nw-10.4-steps",
+    "line": "Door looks at Aurie a long moment before she answers.",
+    "cond": "only if TOLD_CV",
+    "score": 0,
+    "issue": "no score"
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.A",
+    "picture": "still:nw-10.4-think",
+    "line": "Door shakes her head.",
+    "cond": "",
+    "score": 2,
+    "issue": "She is standing still and looking off; no head-shake is visible in the frame."
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.A",
+    "picture": "still:nw-10.4-think",
+    "line": "My father trusted him. So do I.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.A",
+    "picture": "still:nw-10.4-watch",
+    "line": "Across the road, Croup fumes. Scare her, he mutters.",
+    "cond": "",
+    "score": 2,
+    "issue": "Neither man is fuming or scaring anyone — one is calmly feeding pigeons, and no 'her' is in frame."
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.A",
+    "picture": "still:nw-10.4-watch",
+    "line": "That we should be brought to this.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.A",
+    "picture": "still:nw-10.4-pigeon",
+    "line": "Vandemar feeds the pigeons. Then he eats one.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.B",
+    "picture": "still:nw-10.4-think",
+    "line": "Door frowns.",
+    "cond": "",
+    "score": 2,
+    "issue": "No door visible anywhere in frame; only a woman on exterior steps"
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.B",
+    "picture": "still:nw-10.4-think",
+    "line": "Hunter has kept us alive.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.B",
+    "picture": "still:nw-10.4-watch",
+    "line": "Across the road, Croup fumes. Scare her, he mutters.",
+    "cond": "",
+    "score": 2,
+    "issue": "Both men stand passively by the door with one feeding pigeons — no fuming or muttering shown."
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.B",
+    "picture": "still:nw-10.4-watch",
+    "line": "That we should be brought to this.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.B",
+    "picture": "still:nw-10.4-pigeon",
+    "line": "Vandemar feeds the pigeons. Then he eats one.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.C",
+    "picture": "still:nw-10.4-think",
+    "line": "Door nods, unconvinced. Maybe.",
+    "cond": "",
+    "score": 2,
+    "issue": "Woman stands motionless looking off-frame; no nod or reaction visible"
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.C",
+    "picture": "still:nw-10.4-watch",
+    "line": "Across the road, Croup fumes. Scare her, he mutters.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.C",
+    "picture": "still:nw-10.4-watch",
+    "line": "That we should be brought to this.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.4",
+    "where": "after 10.4.C",
+    "picture": "still:nw-10.4-pigeon",
+    "line": "Vandemar feeds the pigeons. Then he eats one.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-search",
+    "line": "Door leads her through the dark Egyptian rooms, reading the scroll.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-search",
+    "line": "The Angelus has an angel on it. That's all it says.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-guard",
+    "line": "A guard's torch sweeps straight across them, and on.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-guard",
+    "line": "London Above forgets us, Door says, unless we speak.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-odd",
+    "line": "But I saw you. Isn't that odd?",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-gallery",
+    "line": "Under a banner, ANGELS OVER ENGLAND: a string quartet, champagne, a room crowded with angels.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-jessfar",
+    "line": "And Jessica, in green silk, running the whole night.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-jessfar",
+    "line": "That's her, Aurie says. That's Jessica.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-doorlooks",
+    "line": "Door looks for a long time.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-doorlooks",
+    "line": "She's very... clean.",
+    "cond": "",
+    "score": 2,
+    "issue": "she's dressed in a scuffed leather jacket and patchwork corset, conspicuously not 'clean' next to the black-tie guests"
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-jessica",
+    "line": "Jessica notices them across the room.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-jessica",
+    "line": "She cannot think why they seem familiar.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "beats",
+    "picture": "still:nw-10.5-clarence",
+    "line": "Journalists, her assistant guesses.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.5",
+    "where": "after 10.5.A",
+    "picture": "still:nw-10.5-security",
+    "line": "Jessica laughs, too brightly, and signals to a guard.",
+    "cond": "",
+    "score": 0,
+    "issue": "judge failed: substring not found"
+  },
+  {
+    "scene": "10.5",
+    "where": "after 10.5.B",
+    "picture": "still:nw-10.5-security",
+    "line": "Jessica goes very pale. Then she signals to a guard.",
+    "cond": "",
+    "score": 1,
+    "issue": "She is smiling brightly, not pale, and is not signaling to anyone; no guard in view."
+  },
+  {
+    "scene": "10.5",
+    "where": "after 10.5.C",
+    "picture": "still:nw-10.5-clarence",
+    "line": "Aurie walks away.",
+    "cond": "",
+    "score": 2,
+    "issue": "Nobody is walking away — the woman stands still while a man whispers to her"
+  },
+  {
+    "scene": "10.5",
+    "where": "after 10.5.C",
+    "picture": "still:nw-10.5-clarence",
+    "line": "Jessica watches her go, and does not know why it hurts.",
+    "cond": "",
+    "score": 2,
+    "issue": "She faces forward with a man whispering in her ear; no one is seen leaving for her to watch"
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "still:nw-10.6-stockton",
+    "line": "Mr Stockton arrives, enormous and late.",
+    "cond": "",
+    "score": 2,
+    "issue": "He is already at the podium mid-speech, not arriving; nothing shows him as enormous or late"
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "still:nw-10.6-stockton",
+    "line": "He talks about the angel he loved when he was a poor boy.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "still:nw-10.6-angelus",
+    "line": "He pulls the rope. A cathedral door, twice a man's height.",
+    "cond": "",
+    "score": 2,
+    "issue": "No rope or cathedral door in frame — a suited crowd faces a large angel statue on a stage instead of anyone pulling a bell rope"
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "still:nw-10.6-carving",
+    "line": "Carved with an angel in red, white and gold.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "still:nw-10.6-itsit",
+    "line": "That's it! says Door.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "still:nw-10.6-guards",
+    "line": "Guards grip Aurie's arms. Door, on the stage, screams into the microphone like a power drill.",
+    "cond": "only if SECURITY",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "Nobody stops them. Door lays her hand on the carved door.",
+    "cond": "unless SECURITY",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "beats",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "It swings in, and light pours out like fireworks.",
+    "cond": "unless SECURITY",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.A",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "Wrong London, says Aurie, and tears free.",
+    "cond": "",
+    "score": 2,
+    "issue": "The two walk hand in hand toward the light; nothing shows Aurie tearing free from a grip."
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.A",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "Door's hand on the carved door, and light pours out like fireworks.",
+    "cond": "",
+    "score": 3,
+    "issue": "The pouring light is clearly visible, but no hand on a carved door is shown."
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.A",
+    "picture": "still:nw-10.6-after",
+    "line": "They walk into it. The room agrees it never happened.",
+    "cond": "",
+    "score": 2,
+    "issue": "Nobody is entering — the guests are already inside, standing and chatting over drinks, so the walking-in action isn't shown."
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.B",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "Door will not go without her.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.B",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "The scream has frozen the room. Aurie pulls free, and takes her hand.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.B",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "They walk into the light.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "10.6",
+    "where": "after 10.6.C",
+    "picture": "clip:nw-10.6-light-v",
+    "line": "The door swings in on light like fireworks; they walk into it and are gone.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-arrive",
+    "line": "Dark, and cold. A vast rock hall.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-arrive",
+    "line": "Candles flicker alight, one by one.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-arrive",
+    "line": "Someone walks toward them through the candles.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-greet",
+    "line": "I am the Angel Islington.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-greet",
+    "line": "You are welcome here, Lady Door. And you, Aurie Mayhew.",
+    "cond": "",
+    "score": 2,
+    "issue": "She gestures a welcome, but neither Lady Door nor Aurie Mayhew is in the frame; only the speaker is visible."
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-wine",
+    "line": "The angel pours wine from Atlantis. It glows like sunlight on a swimming pool.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-wine",
+    "line": "The way you came works once for each traveller.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-wine",
+    "line": "Your father was a good man, Door, and my friend.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-doorasks",
+    "line": "Who had them killed? asks Door.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "beats",
+    "picture": "still:nw-11.1-doorasks",
+    "line": "The angel does not know.",
+    "cond": "",
+    "score": 2,
+    "issue": "line is about the angel's reaction; picture shows only the woman in the candle-lit chamber, no angel present"
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.A",
+    "picture": "still:nw-11.1-doorasks",
+    "line": "That can happen, says the angel.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.A",
+    "picture": "still:nw-11.1-eyes",
+    "line": "Aurie looks into eyes as old as stardust, and believes it.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.A",
+    "picture": "still:nw-11.1-hall",
+    "line": "A black Beast statuette for Door, to bring her safely back.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.A",
+    "picture": "still:nw-11.1-hall",
+    "line": "And a task. Bring me the key the Black Friars keep.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.A",
+    "picture": "still:nw-11.1-hall",
+    "line": "Then light, and the hall is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "Picture shows the hall still intact with candles and both figures; the line describes a later moment when the hall vanishes in light"
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.B",
+    "picture": "still:nw-11.1-doorasks",
+    "line": "The angel smiles. Then help her you shall.",
+    "cond": "",
+    "score": 2,
+    "issue": "No angel is visible and no one is smiling; the woman shown looks tense and grim, so neither the speaker nor the described action matches."
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.B",
+    "picture": "still:nw-11.1-hall",
+    "line": "A black Beast statuette for Door, to bring her safely back.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.B",
+    "picture": "still:nw-11.1-hall",
+    "line": "And a task. Bring me the key the Black Friars keep.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.B",
+    "picture": "still:nw-11.1-hall",
+    "line": "Then light, and the hall is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "The hall and its candlelight are still fully visible, not gone"
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.C",
+    "picture": "still:nw-11.1-atlantis",
+    "line": "London Below is the second city I have cared for, it says.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.C",
+    "picture": "still:nw-11.1-atlantis",
+    "line": "The first sank beneath the waves.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.C",
+    "picture": "still:nw-11.1-hall",
+    "line": "A black Beast statuette for Door, to bring her safely back.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.C",
+    "picture": "still:nw-11.1-hall",
+    "line": "And a task. Bring me the key the Black Friars keep.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.1",
+    "where": "after 11.1.C",
+    "picture": "still:nw-11.1-hall",
+    "line": "Then light, and the hall is gone.",
+    "cond": "",
+    "score": 2,
+    "issue": "Hall is still fully visible; the described light flash and the hall vanishing are not shown"
+  },
+  {
+    "scene": "11.2",
+    "where": "beats",
+    "picture": "still:nw-11.2-wake",
+    "line": "Dawn. They wake beneath the Angelus, the party long over.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "beats",
+    "picture": "still:nw-11.2-wake",
+    "line": "Door turns the black statuette over. My father had one of these.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "beats",
+    "picture": "still:nw-11.2-wake",
+    "line": "The Black Friars? Aurie asks.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "beats",
+    "picture": "still:nw-11.2-wake",
+    "line": "People, says Door, and pockets it.",
+    "cond": "",
+    "score": 2,
+    "issue": "statuette is still being held up in front of her, not pocketed"
+  },
+  {
+    "scene": "11.2",
+    "where": "beats",
+    "picture": "still:nw-11.2-wake",
+    "line": "Outside, the museum's stone steps run down to Great Russell Street.",
+    "cond": "",
+    "score": 1,
+    "issue": "interior hall with tables and a carved door — no outdoor stone steps or street"
+  },
+  {
+    "scene": "11.2",
+    "where": "beats",
+    "picture": "still:nw-11.2-wake",
+    "line": "The wine is still in them.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.A",
+    "picture": "still:nw-11.2-dance",
+    "line": "Aurie soft-shoes down the steps. Door giggles, and joins in.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.A",
+    "picture": "still:nw-11.2-tumble",
+    "line": "Door dances better. They tumble together at the bottom.",
+    "cond": "",
+    "score": 2,
+    "issue": "Both figures are standing still, facing each other on the steps — no dancing or tumbling together is happening."
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.A",
+    "picture": "still:nw-11.2-tumble",
+    "line": "Door pulls away first.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.A",
+    "picture": "still:nw-11.2-hunter",
+    "line": "Back down through the iron door, Hunter is exactly where they left her.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.A",
+    "picture": "still:nw-11.2-hunter",
+    "line": "You have been gone eight hours.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.A",
+    "picture": "still:nw-11.2-asleep",
+    "line": "Door giggles, and folds up asleep.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.B",
+    "picture": "still:nw-11.2-dignity",
+    "line": "Dignity lasts eleven steps.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.B",
+    "picture": "still:nw-11.2-hunter",
+    "line": "Back down through the iron door, Hunter is exactly where they left her.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.B",
+    "picture": "still:nw-11.2-hunter",
+    "line": "You have been gone eight hours.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.2",
+    "where": "after 11.2.B",
+    "picture": "still:nw-11.2-asleep",
+    "line": "Door giggles, and folds up asleep.",
+    "cond": "",
+    "score": 2,
+    "issue": "No door and no giggling visible; only the folded-up sleeping figure loosely fits"
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-enter",
+    "line": "The marquis walks into the gentlemen's cellar.",
+    "cond": "",
+    "score": 2,
+    "issue": "he is already seated, mid-pose; no walking into the room is shown"
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-enter",
+    "line": "He sweeps the razor blades off a chair, sits, and waits.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-enter",
+    "line": "Hello, boys.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-enter",
+    "line": "He wants to know who is really behind all this.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-hammer",
+    "line": "He holds a hammer over a stolen T'ang horse. Three answers, or it's dust.",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-croupasks",
+    "line": "Why not kill the girl? She's the only one who can open the door.",
+    "cond": "",
+    "score": 2,
+    "issue": "No girl or door visible; man alone in ruin, line is about another character's action"
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-croupasks",
+    "line": "Why does he protect her? Her father saved his life.",
+    "cond": "",
+    "score": 2,
+    "issue": "Line refers to a girl and her father; only one man shown, no such people present"
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-thinks",
+    "line": "And the Upworlder? Sentimentality, says the marquis.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-thinks",
+    "line": "He wonders, as he says it, whether that is the whole truth.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "clip:nw-11.3-figurine-v",
+    "line": "Croup takes the figurine, grins far too wide, and bites its head off.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-sends",
+    "line": "Croup promised him an hour's start.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-sends",
+    "line": "After six minutes, he sends Vandemar.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-marble-arch",
+    "line": "Thirty-five minutes later, on tunnel steps past Marble Arch.",
+    "cond": "",
+    "score": 4,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-marble-arch",
+    "line": "Vandemar sits picking his nails. Is it an hour yet?",
+    "cond": "",
+    "score": 5,
+    "issue": ""
+  },
+  {
+    "scene": "11.3",
+    "where": "beats",
+    "picture": "still:nw-11.3-drag",
+    "line": "A knife hilt to the temple. They drag the marquis back down into the dark.",
+    "cond": "",
+    "score": 3,
+    "issue": ""
+  }
+]
