@@ -86,6 +86,9 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 
 const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 const BY_MAJORITY = ["no_sex_act"]; // when the two disagree on this, a third gate model decides
+// Stands on ONE gate model's word: the heroine herself in the frame (live test, 2026-11-27 00:47: Haiku saw a dark-haired
+// woman in blue from behind at the left edge, Gemini Lite passed it, and it was shown).
+const ONE_IS_ENOUGH = ["heroine_pov"];
 const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
@@ -138,7 +141,7 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
   if (ms >= 6_000) {
     const [a, b] = await Promise.all(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)).catch(() => null)));
     if (a && b) {
-      const found = new Set(a.filter((f) => b.includes(f)));
+      const found = new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.includes(f) || (a.includes(f) && b.includes(f))));
       for (const f of BY_MAJORITY) if (a.includes(f) !== b.includes(f)) {
         let third: string[] | null = null;
         for (const m of GATE_TIE) { const left = ms - (Date.now() - T0); if (left < 5_000) break; third = await look(m, Math.min(8_000, left)).catch(() => null); if (third) break; }
@@ -466,7 +469,7 @@ export async function POST(req: Request) {
     // makes any free description of a naked body sexual; a fixed pose is the only thing that passed every time (23:54, 23:57).
     const bareNames = bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k);
     const doing = bareNames.length
-      ? `${bareNames.join(" and ")} ${bareNames.length > 1 ? "stand" : "stands"} naked at rest a few steps from the viewer, facing her, ${CALM}${withSheets.some((p) => !bare.includes(p.key)) ? `; ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(" and ")} nearby, dressed, watching` : ""}.`
+      ? `${bareNames.join(" and ")} ${bareNames.length > 1 ? "stand" : "stands"} naked at rest a few steps from the camera, facing the camera, ${CALM}${withSheets.some((p) => !bare.includes(p.key)) ? `; ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(" and ")} nearby, dressed, watching` : ""}.`
       : `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? (ADULT_LINE.test(moment) ? "the people of the moment, at rest, as the story has them" : moment)}`;
     const roles = glued
       ? `The image is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light. The ${sheets.length > 1 ? `${sheets.length} people pasted in, left to right, are` : "person pasted in is"} ${sheets.map((p) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}`).join(", ")}: each ONE person, once, with exactly that face and hair, standing in the place (no grey backdrop, matched to its light), posed as the moment needs.${sheets.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name} is NOT in the clothes pasted: naked.`).join("")}`
