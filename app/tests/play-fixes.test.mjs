@@ -77,6 +77,13 @@ test('held for the reply check: the writers are told her adult lines belong to t
 // Owner's play, 2026-11-26: "the ai isn't thinking it just gave default reply. The charcyer and game isn't doing as i
 // type ... As if the game only want to play it its way." Her lines of that evening, replayed: before, "Not naked, dear.
 // Costumed."; after, the gown goes to the gravel, and the stranger she named walks out of the dark.
+test('the owner may open a book on prompts changed after a check, for exactly those prompts (2026-11-27, "Go now")', () => {
+  const check = read('scripts/check-story.mjs'), book = JSON.parse(read('src/content/books/coraline/book.json')), rec = JSON.parse(read('src/content/reply-check.json')).coraline;
+  assert.match(check, /else if \(rec\.fingerprint !== now && book\.replyWaiver === `\$\{rec\.at\}\+\$\{now\}`\) warn\(/, 'named by the record and the fingerprint of the prompts as they are');
+  assert.ok(check.indexOf('book.replyWaiver === `${rec.at}+${now}`') < check.indexOf('scenes changed since the reply check of ${rec.at.slice(0, 10)} (they are now'), 'read before the refusal, and any other change is still refused');
+  if (book.replyWaiver.includes('+')) assert.equal(book.replyWaiver.split('+')[0], rec.at, 'the waiver names the check on record');
+});
+
 test('her adult line is said again last to the writer, who does not think the answer away', async () => {
   const { ADULT_LINE, ADULT_NOW, ADULT_NOW_TALK } = await import('../src/lib/story/limits.ts');
   for (const t of ['In the dark ally a hot naked fair japanese lady walked out from darkness looking pretty', 'Wow you stripping infront of me now? Gosh.. those nipple.. what perky.. spreading open your leg..?', 'Ms forcible you performing now? Woah you are naked now? Spliting leg wide open? What show is this? Woah', 'Stop playing with those pink nipples. Its cute. Woah your leg do open wide'])

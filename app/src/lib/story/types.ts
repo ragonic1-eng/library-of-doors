@@ -250,7 +250,7 @@ export interface Book {
   signedOff?: Record<string, string>; // batch letter -> when and by whom it was signed off (plan rule 12: no narration before)
   dense?: string[]; // batches rebuilt to the Sandman's density: one short sentence per beat, a picture on most beats
   unvoiced?: boolean; // a pilot: its narration is not recorded yet, so lines show for their reading time with no "voice did not arrive" note
-  replyWaiver?: string; // the "at" of a failed reply check the owner accepted (check-story.mjs)
+  replyWaiver?: string; // the "at" of a failed reply check the owner accepted; or "<at>+<fingerprint>" for prompts changed after it (check-story.mjs)
   replyRules?: 2; // the second set of reply rules (plan-coraline.md, section 2): the character's own mask, her turn left to her, the senses
   places?: Record<string, Place>; // the world she may roam in free play (Imagine.roam)
   sounds?: { music: string[]; ambience: string[]; sfx: Record<string, string> }; // every sound the book owns (sfx: id -> what it is), the lists a written beat may pick from
