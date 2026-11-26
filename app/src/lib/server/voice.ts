@@ -38,7 +38,12 @@ const VOICE_TEMPERATURE = 0.3;
 /** A sheet voice's whole direction for one line: who they are, their range, and this moment's shade inside it. */
 const sheetDirection = (s: { direction: string; range?: string }, mood?: string) => `${s.direction} ${s.range ?? STEADY}${mood && SHADE[mood] ? ` In this line, only within that: ${SHADE[mood]}.` : ""}`;
 
-const TTS_BUDGET_MS = 30_000; // the most one line may take, all takes and the backup together
+const TTS_BUDGET_MS = 40_000; // the most one line may take from its first try: the sheet voice, all takes and the backups together
+// The sheet voice's channel failed or hung: lines go straight to the other voices for a while, then one line tries it
+// again (2026-11-26: the channel hung, each line waited 25 s and then 20 s more on it, which is the server's whole
+// 45 s, so the line died with a 504 while gpt-audio would have spoken it in 2 s).
+const SHEET_REST_MS = 3 * 60_000, SHEET_WAIT_MS = 15_000;
+let sheetDown = 0;
 const BACKUP_RESERVE_MS = 10_000; // kept back so the other provider's voice can still be tried
 
 /** The Gemini voice for each gpt-audio voice. Every man gets one of the two deepest (Charon, Enceladus), so a male
@@ -169,9 +174,11 @@ async function sheetPiece(script: string, voice: string, direction: string, time
     if (problem && take && onlyPadded(take, words)) pcm = pcm.subarray(0, Math.min(pcm.length, Math.round((take.seconds - take.tail + 0.3) * rate) * 2));
     else if (problem) { console.error(`tts: sheet take rejected, ${problem}: "${script.slice(0, 40)}"`); return null; }
     reportModel(models.ttsMain, true);
+    sheetDown = 0;
     return pcm;
   } catch (e) {
     reportModel(models.ttsMain, false, e);
+    sheetDown = Date.now() + SHEET_REST_MS;
     console.error(`tts: sheet take failed on ${models.ttsMain}:`, (e as Error).message.slice(0, 120));
     return null;
   }
@@ -181,14 +188,15 @@ async function sheetPiece(script: string, voice: string, direction: string, time
  *  phone can start on the first), then joined with a breath between. Null if any piece fails twice. */
 async function sheetLine(bookId: string, character: string, text: string, speaker: string | undefined, mood: string | undefined, onPiece?: (pcm: Buffer) => void): Promise<Buffer | null> {
   const s = sheetVoice(bookId, character, speaker);
-  if (!s || !models.ttsMain) return null;
+  if (!s || !models.ttsMain || Date.now() < sheetDown) return null;
   const { script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null;
   const direction = sheetDirection(s, mood);
   const began = Date.now();
-  // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 25 s, and one more try
-  // while the line's 45 s allow it (a piece that gives up after earlier ones were heard leaves the line cut short).
-  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, 25_000)) ?? (Date.now() - began < 25_000 ? await sheetPiece(p, s.voice, direction, 20_000) : null);
+  // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 15 s. One more try only
+  // when the first came back quickly and unusable (a flawed take), never after a refusal or a hang: the other voices
+  // must still have their time.
+  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS)) ?? (Date.now() - began < 5_000 && Date.now() >= sheetDown ? await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS - (Date.now() - began)) : null);
   const made = pieces(script).map(one);
   const gap = Buffer.alloc(Math.round(0.18 * 24000) * 2);
   const out: Buffer[] = [];
@@ -271,13 +279,14 @@ async function stepTake(script: string, voice: string, direction: string, timeou
 export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
   const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null; // "…" or a pause: nothing to say aloud
+  const began = Date.now(), left = () => TTS_BUDGET_MS - (Date.now() - began);
   const own = await sheetLine(bookId, character, text, speaker, mood);
   if (own) { const w = wav(own, 24000); voiceSource.set(w, "main"); return w; }
   // The sheet's pieces failed: the same voice once more, the whole line in one take, before any other provider's
   // voice (2026-11-21: a failed piece used to hand the line straight to another voice). It is still her own voice.
   const sheet = sheetVoice(bookId, character, speaker);
-  if (sheet) {
-    const again = await geminiTake(script, sheet.voice, direction, 20_000);
+  if (sheet && Date.now() >= sheetDown) { // not when its channel has just failed: that is the same model
+    const again = await geminiTake(script, sheet.voice, direction, 12_000);
     if (again) { voiceSource.set(again, "main"); return again; }
   }
   type Reply = { choices: { finish_reason?: string; message: { audio?: { data?: string; transcript?: string } } }[] };
@@ -286,7 +295,6 @@ export async function synthLine(bookId: string, character: string, text: string,
   let channelsDown = false; // every gpt-audio channel refused (503/429): no point in more takes there
   // One deadline for the whole line, so a phone never waits past it and nothing keeps spending after it
   // (bug audit, 2026-10-28: the rounds and the backup could add up to about 100 s).
-  const began = Date.now(), left = () => TTS_BUDGET_MS - (Date.now() - began);
   const ask = async (n: number): Promise<Reply | null> => {
     for (const model of modelOrder(models.tts, models.ttsFallbacks)) {
       if (left() < BACKUP_RESERVE_MS) break;
