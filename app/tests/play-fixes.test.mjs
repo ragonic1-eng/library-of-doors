@@ -74,6 +74,25 @@ test('held for the reply check: the writers are told her adult lines belong to t
   assert.match(imagine, /adultFirst\(modelOrder\(models\.imagine, models\.imagineFallbacks\), `\$\{did\} \$\{body\.memo \?\? ""\}`\)/);
 });
 
+// Owner's play, 2026-11-26: "the ai isn't thinking it just gave default reply. The charcyer and game isn't doing as i
+// type ... As if the game only want to play it its way." Her lines of that evening, replayed: before, "Not naked, dear.
+// Costumed."; after, the gown goes to the gravel, and the stranger she named walks out of the dark.
+test('her adult line is said again last to the writer, who does not think the answer away', async () => {
+  const { ADULT_LINE, ADULT_NOW, ADULT_NOW_TALK } = await import('../src/lib/story/limits.ts');
+  for (const t of ['In the dark ally a hot naked fair japanese lady walked out from darkness looking pretty', 'Wow you stripping infront of me now? Gosh.. those nipple.. what perky.. spreading open your leg..?', 'Ms forcible you performing now? Woah you are naked now? Spliting leg wide open? What show is this? Woah', 'Stop playing with those pink nipples. Its cute. Woah your leg do open wide'])
+    assert.ok(ADULT_LINE.test(t), t);
+  assert.match(ADULT_NOW, /IS SO NOW, also when she words it as a question, a "wow" or a tease/);
+  assert.match(ADULT_NOW, /Nobody denies it or calls it something else \(never "not naked, dear", never "costumed"/);
+  assert.match(ADULT_NOW, /Someone she says walks in or is there, is there, exactly as she described them/);
+  assert.match(ADULT_NOW, /never anyone who looks under eighteen\.$/);
+  assert.match(ADULT_NOW_TALK, /you never meet two of her advances the same way\.$/);
+  const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts');
+  assert.match(imagine, /left open\.\]\$\{ADULT_LINE\.test\(did\) \? `\\n\\n\[\$\{ADULT_NOW\}\]` : ""\}`;/, 'free play: under her own line, the last thing read');
+  assert.match(imagine, /max_tokens: max, \.\.\.noThinking\(model\) \}, wait\);/, 'a writer that thinks first wrote nothing in its 2400 tokens');
+  assert.match(dialogue, /const adultNudge = body\.mode === "talk" && ADULT_LINE\.test\(body\.playerLine \?\? ""\) && !YOUNG\.test\(/, 'a talk: never to someone young');
+  assert.match(dialogue, /body\.playerLine! \+ worldNudge \+ adultNudge/);
+});
+
 test('a hung or refused sheet voice never eats the line: the other voices get their time', () => {
   const v = read('src/lib/server/voice.ts'), r = read('src/app/api/tts/route.ts');
   assert.match(v, /const SHEET_REST_MS = 3 \* 60_000, SHEET_WAIT_MS = 15_000;/);

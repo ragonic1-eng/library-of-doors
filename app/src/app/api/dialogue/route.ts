@@ -7,7 +7,7 @@ import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
 import { adultFirst, lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
-import { ADULT_STORY, YOUNG } from "@/lib/story/limits";
+import { ADULT_LINE, ADULT_NOW_TALK, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
@@ -205,10 +205,12 @@ export async function POST(req: Request) {
 
   // Owner's play, 2026-11-23 ("The character seems to divert around my reply to them"): HER WORLD, said again last.
   const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you (clothes off included), you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, the first thing you say is one thing of yours (a memory, a habit or a secret), however short you speak, and only after it may you react to her words or ask: never a flat no, a lecture or a question that hands it back.]" : "";
+  // Her adult line, said again last (lib/story/limits.ts, ADULT_NOW_TALK); never to someone who looks under eighteen.
+  const adultNudge = body.mode === "talk" && ADULT_LINE.test(body.playerLine ?? "") && !YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey ?? ""] ?? ""}`) ? `\n\n[${ADULT_NOW_TALK}]` : "";
   const messages = [
     { role: "system", content: system },
     ...body.history.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + worldNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
+    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + worldNudge + adultNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
     // A full stop or nothing at all is silence, and is said so in words (reply check, 2026-11-18: "Quiet, good.")
   ];
 

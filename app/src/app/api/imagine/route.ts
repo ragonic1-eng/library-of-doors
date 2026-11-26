@@ -2,11 +2,11 @@ import { after as afterResponse, NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { withoutOrders } from "@/lib/story/orders";
 import { misnamed } from "@/lib/story/misname";
-import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
 import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
-import { ADULT_STORY, YOUNG } from "@/lib/story/limits";
+import { ADULT_LINE, ADULT_NOW, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -249,7 +249,7 @@ export async function POST(req: Request) {
   // "read every Never again", Miss Spink got Aurie's name right, the little dog took her silence for an answer, and
   // the rats hinted where to go).
   const nevers = (alone ? Object.keys(cast) : near).filter((k) => cast[k]?.redLines?.length).map((k) => `${cast[k].name}: ${cast[k].redLines.join(" ")}`).join(" | ");
-  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides, a new one, never a sign, smell or sound from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone (or says she wants to see of them, clothes off included), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again (it holds for where they look and what they do, in the narration too)${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing of hers (not her feet, not what she carries); nobody takes her going away as a yes; the last paragraph ends on something aimed at her and left open.]`;
+  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides, a new one, never a sign, smell or sound from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone (or says she wants to see of them, clothes off included), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again (it holds for where they look and what they do, in the narration too)${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing of hers (not her feet, not what she carries); nobody takes her going away as a yes; the last paragraph ends on something aimed at her and left open.]${ADULT_LINE.test(did) ? `\n\n[${ADULT_NOW}]` : ""}`;
   // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
   const heard = mockMode || !did ? null : await lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] });
   const messages = [
@@ -270,7 +270,9 @@ export async function POST(req: Request) {
   const order = asked ? [asked] : [...two, ...line.filter((m) => !two.includes(m))].slice(0, 3);
   type Reply = { choices: { message: { content?: string } }[] };
   const ask = async (model: string, msgs: unknown[], max: number, wait: number, temp: number) => {
-    const data = await gatewayJson<Reply>("/chat/completions", { model, messages: msgs, ...temperatureFor(model, temp), max_tokens: max }, wait);
+    // A writer that thinks first spent all 2400 tokens thinking over this long prompt and wrote nothing (measured
+    // 2026-11-26 on her own lines: Claude Haiku, Sonnet and GLM, every time; with thinking off Haiku wrote the beat in 5 s).
+    const data = await gatewayJson<Reply>("/chat/completions", { model, messages: msgs, ...temperatureFor(model, temp), max_tokens: max, ...noThinking(model) }, wait);
     return parse(data.choices?.[0]?.message?.content ?? "");
   };
 
