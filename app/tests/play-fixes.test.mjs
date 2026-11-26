@@ -193,6 +193,10 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
   assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
   assert.match(pic, /const found = new Set\(\[\.\.\.a, \.\.\.b\]\.filter\(\(f\) => ONE_IS_ENOUGH\.includes\(f\) \|\| \(a\.includes\(f\) && b\.includes\(f\)\)\)\);/, 'a fault stands when both found it');
+  assert.match(pic, /const sheets = \(who \? \[who\] : others\)\.filter\(/, 'someone undressed is drawn alone on Venice (00:53: two people were merged or doubled)');
+  assert.match(pic, /const inPic = who \? \[who\] : withSheets;/);
+  const venice = pic.slice(pic.indexOf('const inPic = '), pic.indexOf('let v = await venice(images, vp,'));
+  assert.doesNotMatch(venice.split('\n').slice(1).join('\n'), /withSheets/, 'its prompt and gate name only who is in it');
   assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov", "people_match"\];/, "the heroine in the frame, or the wrong person, stands on one model's word");
   assert.match(pic, /return p \? `\$\{p\.card\.name\} \(\$\{faceOnly\(p\.look \?\? p\.card\.name\)\}\)` : k;/, 'Venice is told her face and hair');
   assert.doesNotMatch(pic, /facing her, \$\{CALM\}/, '"facing her" drew a her');

@@ -451,7 +451,11 @@ export async function POST(req: Request) {
     const others = withSheets.filter((p) => p.sheet && p !== who && !REAL_PHOTO.test(p.key));
     const plate = roam.length ? here ?? roam[0] : (PLATES as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
     const empty = plate ? await picture(`${base}/plates/${plate}.jpg`) : null;
-    const sheets = [who, ...others].filter((p): p is (typeof withSheets)[number] => !!p).slice(0, 3);
+    // Someone undressed is drawn ALONE on Venice (live tests, 2026-11-27 00:47 to 00:53: with two people in the collage
+    // Venice swapped their hair, merged them or drew the undressed one twice; with one person it held). The others of
+    // the moment are not in this picture.
+    const sheets = (who ? [who] : others).filter((p): p is (typeof withSheets)[number] => !!p).slice(0, 3);
+    const inPic = who ? [who] : withSheets; // who is in the Venice picture, for its prompt and its gate
     // One front view of each person (clips/<book>/faces/<key>.jpg, cut from the sheet): the sheet's three views side by
     // side came out as three of the same woman (live, 2026-11-25: Miss Spink three times in the garden).
     const faces = await Promise.all(sheets.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
@@ -470,21 +474,21 @@ export async function POST(req: Request) {
     // plan still said "her raised leg", and Venice's filter-off model turned it into a display both times). Venice's model
     // makes any free description of a naked body sexual; a fixed pose is the only thing that passed every time (23:54, 23:57).
     // With her own face and hair said (live test, 00:52: Miss Forcible came out blonde, Miss Spink's silver bob beside her).
-    const bareNames = bare.map((k) => { const p = withSheets.find((w) => w.key === k); return p ? `${p.card.name} (${faceOnly(p.look ?? p.card.name)})` : k; });
+    const bareNames = bare.map((k) => { const p = inPic.find((w) => w.key === k); return p ? `${p.card.name} (${faceOnly(p.look ?? p.card.name)})` : k; });
     const doing = bareNames.length
-      ? `${bareNames.join(" and ")} ${bareNames.length > 1 ? "stand" : "stands"} naked at rest a few steps from the camera, facing the camera, ${CALM}${withSheets.some((p) => !bare.includes(p.key)) ? `; ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(" and ")} nearby, dressed, watching` : ""}.`
+      ? `${bareNames.join(" and ")} ${bareNames.length > 1 ? "stand" : "stands"} naked at rest a few steps from the camera, facing the camera, ${CALM}${inPic.some((p) => !bare.includes(p.key)) ? `; ${inPic.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(" and ")} nearby, dressed, watching` : ""}.`
       : `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? (ADULT_LINE.test(moment) ? "the people of the moment, at rest, as the story has them" : moment)}`;
     const roles = glued
       ? `The image is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light. The ${sheets.length > 1 ? `${sheets.length} people pasted in, left to right, are` : "person pasted in is"} ${sheets.map((p) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}`).join(", ")}: each ONE person, once, with exactly that face and hair, standing in the place (no grey backdrop, matched to its light), posed as the moment needs.${sheets.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name} is NOT in the clothes pasted: naked.`).join("")}`
       : sheets[0] && images[0] === faces[0]
         ? `The image shows ${sheets[0].card.name}: the same face, hair and figure${bare.includes(sheets[0].key) ? ", NOT those clothes" : " and clothes"}, once, nothing of its backdrop, in this place: ${(place?.describe ?? where).slice(0, 220)}.`
         : empty ? "The image is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light." : `The place: ${(place?.describe ?? where).slice(0, 220)}.`;
-    const words = withSheets.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.look ? `, ${faceOnly(p.look)}` : ""}`);
+    const words = inPic.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.look ? `, ${faceOnly(p.look)}` : ""}`);
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => !bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))).join("; ");
     const vp = [
       pov, roles, ` Show: ${doing.slice(0, 380)}`,
-      bare.length ? ` ${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
-      withSheets.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
+      bare.length ? ` ${bare.map((k) => inPic.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
+      inPic.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${inPic.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
       words.length ? ` Also there: ${words.join("; ").slice(0, 160)}.` : "",
       things ? ` In the frame, as before: ${things.slice(0, 220)}.` : "",
       " Each person appears exactly once; nobody else. Shown as the story says, nothing covered; whatever of her shows is fully dressed. Real adult anatomy, five fingers, nothing passing through anything. Photorealistic 35mm film still, muted colours, film grain, no text.",
@@ -497,7 +501,7 @@ export async function POST(req: Request) {
     const HARD = ["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"];
     // Whoever the story has undressed is judged on face, age, hair and build alone (live test, 2026-11-26 23:42: both
     // gate models failed Miss Forcible, naked as the story had her, for not wearing the gown her description names).
-    const looksNow = withSheets.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ");
+    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ");
     const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) after(() => chargeVenice());
