@@ -149,6 +149,20 @@ test('a shot plan in any shape is made usable, never a crash (live, 2026-11-26 2
   assert.match(read('src/app/api/picture/route.ts'), /const plan = tidyPlan\(JSON\.parse\(/);
 });
 
+// Owner, 2026-11-27: "I still had error again. The picture couldn't come out? ... Please find a permanent fix." At 00:22
+// her words ("your leg do open wide") went to Venice as typed, the gate rightly refused the pose, and slow planners had
+// left no time for the second try.
+test('a picture is planned in a pose that may be drawn, from the planned instant, with time for its second try', () => {
+  const pic = read('src/app/api/picture/route.ts');
+  assert.match(pic, /A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT \(the owner's rule, whatever the words say\)/, 'the planner chooses an instant that may be drawn');
+  assert.match(pic, /plan the instant just before it or just after it, or the faces and the room as it happens/);
+  assert.match(pic, /const doing = `\$\{line && !ADULT_LINE\.test\(line\) \? /, 'her adult words never go to Venice as typed');
+  assert.match(pic, /const again = Date\.now\(\) - T0 < 62_000 && /, 'the second try has its time');
+  assert.match(pic, /const second = again && Date\.now\(\) - T0 < 78_000 \? /);
+  const max = Number(pic.match(/export const maxDuration = (\d+);/)[1]);
+  assert.ok(62 + 30 / 2 < max, 'a second try begun at 62 s has room inside the route');
+});
+
 test('a one-place scene sends Venice its empty place, so the place stays (live, 2026-11-26: the fog garden came out a black house)', async () => {
   const { existsSync } = await import('node:fs');
   const plates = JSON.parse(read('src/content/plates.json')), book = JSON.parse(read('src/content/books/coraline/book.json'));

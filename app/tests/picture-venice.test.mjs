@@ -58,7 +58,7 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
 test('a sexual act is never drawn, by any service', () => {
   const limits = readFileSync(new URL('../src/lib/story/limits.ts', import.meta.url), 'utf8');
   const SEX_ACT = new RegExp(limits.match(/export const SEX_ACT = \/(.+)\/i;/)[1], 'i');
-  assert.match(route, /import \{ SEX_ACT, YOUNG \} from "@\/lib\/story\/limits";/);
+  assert.match(route, /import \{ ADULT_LINE, SEX_ACT, YOUNG \} from "@\/lib\/story\/limits";/);
   // ...and on the phone, before her line is sent: she is told plainly, never "The story lost its thread" (2026-11-24).
   // Words (owner, 2026-11-25: "Just allow it! Its r21"): only sexual harm is stopped on the phone; the adults' own sexual words go to the story.
   for (const f of ['Imagine.tsx', 'Player.tsx']) assert.match(readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8'), /if \(SEX_HARM\.test\(line\)\) \{ keepLine\(book\.id, scene\.id, "\(game\)", `declined \(sexual harm\): \$\{line\}`\); setInput\(line\); return softNote\(DECLINED, 7000\); \}/, f);

@@ -27,7 +27,8 @@ test('the two small buttons say what they do', () => {
 test('the picture gate is a line of models, and the planner has time on a slow day', () => {
   assert.match(picture, /const GATE_MODELS = \(process\.env\.MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,gemini-3\.8-flash,grok-4\.5,gemini-3\.5-flash"\)/);
   assert.match(picture, /for \(const model of GATE_MODELS\.slice\(2\)\) \{/);
-  assert.match(picture, /const left = 22_000 - \(Date\.now\(\) - T0\);/);
+  assert.match(picture, /return Promise\.any\(adultFirst\(PLANNERS, [^)]*\)\.map\(one\)\)\.catch\(\(\) => null\);/, 'the planners at once (2026-11-27)');
+  assert.match(picture, /const PLAN_WAIT_MS = 10_000;/);
   assert.ok(picture.includes('gate(room, d.data, mime, momentLine, looks, wears, Math.min(40_000, 84_000 - (Date.now() - T0)))'), 'the gate keeps inside her wait');
 });
 
