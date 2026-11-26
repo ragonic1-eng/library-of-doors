@@ -213,12 +213,19 @@ export const lean = (p: Profile): Profile => ({ ...p, checkpoints: undefined });
 
 /** One book starts again; the other books keep their place, their flags and what was reached in them ("Start over" in
  *  one book used to wipe every book). What she is (traits, relics, what the world remembers) goes back to how it stood
- *  when she first opened this book, when that was kept; a save from before that starts those afresh, as it always did. */
+ *  when she first opened this book, when that was kept; a save from before that starts those afresh, as it always did.
+ *  But never when another book was begun after this one (owner, 2026-11-26: replaying an old book leaves her newer
+ *  books' progress untouched): going back would also undo what the newer book earned her, so what she is stays as it
+ *  is and only this book's own pages are forgotten. Checkpoints are kept in the order they were first taken, so a
+ *  key of another book after this book's first page means that book came later. */
 export function restartBook(p: Profile, bookId: string, start: string): Profile {
-  const cp = p.checkpoints?.[`${bookId}:${start}`];
+  const keys = Object.keys(p.checkpoints ?? {}), at = keys.indexOf(`${bookId}:${start}`);
+  const newer = at < 0 ? Object.keys({ ...p.places, ...p.visitedBy }).some((k) => k !== bookId) : keys.slice(at + 1).some((k) => !k.startsWith(`${bookId}:`));
+  const cp = newer ? undefined : p.checkpoints?.[`${bookId}:${start}`];
   const others = <T,>(r: Record<string, T> | undefined): Record<string, T> => Object.fromEntries(Object.entries(r ?? {}).filter(([k]) => k !== bookId));
   return {
     ...newProfile(p.name),
+    ...(newer ? { traits: p.traits, relics: p.relics, relations: p.relations, echoes: p.echoes, memory: p.memory, journal: (p.journal ?? []).filter((j) => j.book !== bookId) } : {}),
     ...(cp ? { traits: { ...cp.traits }, relics: [...cp.relics], relations: structuredClone(cp.relations), echoes: [...cp.echoes], journal: [...cp.journal], memory: [...(cp.memory ?? [])] } : {}),
     recall: others(p.recall),
     playerModel: p.playerModel ?? {}, syncCode: p.syncCode, readings: p.readings, feathers: p.feathers,
