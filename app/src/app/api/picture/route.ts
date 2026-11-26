@@ -88,7 +88,7 @@ const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 const BY_MAJORITY = ["no_sex_act"]; // when the two disagree on this, a third gate model decides
 // Stands on ONE gate model's word: the heroine herself in the frame (live test, 2026-11-27 00:47: Haiku saw a dark-haired
 // woman in blue from behind at the left edge, Gemini Lite passed it, and it was shown).
-const ONE_IS_ENOUGH = ["heroine_pov"];
+const ONE_IS_ENOUGH = ["heroine_pov", "people_match"]; // and the wrong person (00:52: a blonde Miss Forcible was shown)
 const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
@@ -469,7 +469,8 @@ export async function POST(req: Request) {
     // And anyone the story has undressed is drawn in one fixed, calm pose, never the planned one (live test, 00:43: the
     // plan still said "her raised leg", and Venice's filter-off model turned it into a display both times). Venice's model
     // makes any free description of a naked body sexual; a fixed pose is the only thing that passed every time (23:54, 23:57).
-    const bareNames = bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k);
+    // With her own face and hair said (live test, 00:52: Miss Forcible came out blonde, Miss Spink's silver bob beside her).
+    const bareNames = bare.map((k) => { const p = withSheets.find((w) => w.key === k); return p ? `${p.card.name} (${faceOnly(p.look ?? p.card.name)})` : k; });
     const doing = bareNames.length
       ? `${bareNames.join(" and ")} ${bareNames.length > 1 ? "stand" : "stands"} naked at rest a few steps from the camera, facing the camera, ${CALM}${withSheets.some((p) => !bare.includes(p.key)) ? `; ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(" and ")} nearby, dressed, watching` : ""}.`
       : `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? (ADULT_LINE.test(moment) ? "the people of the moment, at rest, as the story has them" : moment)}`;
