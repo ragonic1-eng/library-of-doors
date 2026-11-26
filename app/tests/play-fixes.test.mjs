@@ -98,6 +98,23 @@ test('a picture asked for is shown when it comes, though she has typed on; her o
   assert.match(player, /if \(token !== runRef\.current \|\| n < talkUp\.current\) return;/);
 });
 
+test('a shot plan in any shape is made usable, never a crash (live, 2026-11-26 23:37: "people" came as an object)', async () => {
+  const { tidyPlan } = await import('../src/lib/server/plan.ts');
+  const p = tidyPlan({ moment: 'She hands over the scarf.', camera: 'medium', heroine: null, undressed: { forcible: true }, people: { forcible: { where: 'by the beech', pose: 'standing', hands: ['left: scarf', 'right: knitting'], face: 'amused' }, spink: 'on the path' }, things: 'a red scarf', contact: { hand: 'on the scarf' }, light: 'fog' });
+  assert.deepEqual(p.people.map((x) => x.key), ['forcible', 'spink']);
+  assert.equal(p.people[0].hands, 'left: scarf; right: knitting');
+  assert.equal(p.people[1].pose, 'on the path');
+  assert.deepEqual(p.undressed, ['forcible']);
+  assert.deepEqual(p.things, ['a red scarf']);
+  assert.deepEqual(p.lasting, []);
+  assert.equal(p.heroine, 'none');
+  assert.equal(tidyPlan({ people: [] }), null, 'no moment: the next planner is asked');
+  assert.equal(tidyPlan('nothing'), null);
+  const ok = tidyPlan({ moment: 'm', camera: 'c', heroine: 'h', undressed: [], people: [{ key: 'spink', where: 'w', pose: 'p', hands: 'h', face: 'f' }, 'junk'], things: ['a'], lasting: [], contact: 'k', light: 'l' });
+  assert.deepEqual(ok.people, [{ key: 'spink', where: 'w', pose: 'p', hands: 'h', face: 'f' }]);
+  assert.match(read('src/app/api/picture/route.ts'), /const plan = tidyPlan\(JSON\.parse\(/);
+});
+
 test('the quick jobs do not think, and no gate model can hang the others out of time', () => {
   const gw = read('src/lib/server/gateway.ts'), und = read('src/lib/server/understand.ts'), pic = read('src/app/api/picture/route.ts');
   const noThinking = new Function(`return ${gw.match(/export const noThinking = \(model: string\): Record<string, unknown> => ([^;]+);/)[1].replace('model.startsWith', 'm.startsWith').replace('model.startsWith', 'm.startsWith')}`.replace('return ', 'return (m) => '))();

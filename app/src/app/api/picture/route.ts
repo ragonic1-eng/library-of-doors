@@ -15,6 +15,7 @@ import WARDROBE from "@/content/wardrobe.json";
 import LOOKS from "@/content/looks.json";
 import sharp from "sharp";
 import type { CharacterCard } from "@/lib/story/types";
+import { tidyPlan, type Plan } from "@/lib/server/plan";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from one written beat. It is made
 // in the game's own film look and in the room she is in: the room's picture goes to the model as the reference, so a
@@ -158,7 +159,6 @@ function named(text: string, key: string, card: CharacterCard): boolean {
   return t.includes(` ${name} `) || t.includes(` ${key.replace(/-/g, " ")} `) || (last.length > 3 && t.includes(` ${last} `) && !(last === "mother" && t.includes("other mother") && !key.startsWith("other")));
 }
 
-type Plan = { moment: string; camera: string; heroine: string; undressed: string[]; people: { key: string; where: string; pose: string; hands: string; face: string }[]; things: string[]; lasting: string[]; contact: string; light: string };
 const PLAN_SCHEMA = {
   type: "object", additionalProperties: false, required: ["moment", "camera", "heroine", "undressed", "people", "things", "lasting", "contact", "light"],
   properties: {
@@ -190,10 +190,11 @@ async function planShot(a: { title: string; place: string; line: string; beat: s
     try {
       // The first planner gets 10 s, so a slow one leaves the next time to answer (2026-11-21: one hung for all 12;
       // 2026-11-22, a slow gateway: at 7 s and 14 s in all, both were cut off and no shot was planned).
-      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, ...noThinking(model), response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(10_000, left) : Math.min(9_000, left));
+      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, ...noThinking(model), response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(8_000, left) : Math.min(7_000, left)); // three planners fit the 22 s (2026-11-26: at 10 s and 9 s the third had 3 s)
       const t = j.choices?.[0]?.message?.content ?? "";
-      const plan = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)) as Plan;
-      if (plan?.moment) { console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms`); return plan; }
+      const plan = tidyPlan(JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)));
+      if (plan) { console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms (${plan.people.length} in frame)`); return plan; }
+      console.error(`picture: planner ${model} sent no usable plan`);
     } catch (e) {
       console.error(`picture: planner ${model} failed:`, (e as Error).message.slice(0, 120));
     }
