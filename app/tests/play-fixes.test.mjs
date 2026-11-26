@@ -66,6 +66,40 @@ test('a picture Venice would draw but its day is spent says so, not "will not dr
   for (const f of ['src/components/Player.tsx', 'src/components/Imagine.tsx']) assert.match(read(f), /why === "venice" \? "Today's allowance for this kind of picture is used up; it comes back tomorrow\./, f);
 });
 
+test('held for the reply check: the writers are told her adult lines belong to the story, and get them first', () => {
+  const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts');
+  assert.match(dialogue, /\? "YOU ARE YOUNG: nothing sexual[^"]*"\n\s+: ADULT_STORY,/, 'a talk: the rule, or for someone young the opposite');
+  assert.match(imagine, /`6b\. \$\{ADULT_STORY\}/, 'free play');
+  assert.match(dialogue, /adultFirst\(modelOrder\(models\.dialogue, models\.dialogueFallbacks\), body\.playerLine \?\? ""\)/);
+  assert.match(imagine, /adultFirst\(modelOrder\(models\.imagine, models\.imagineFallbacks\), `\$\{did\} \$\{body\.memo \?\? ""\}`\)/);
+});
+
+// Owner's play, 2026-11-26: "the ai isn't thinking it just gave default reply. The charcyer and game isn't doing as i
+// type ... As if the game only want to play it its way." Her lines of that evening, replayed: before, "Not naked, dear.
+// Costumed."; after, the gown goes to the gravel, and the stranger she named walks out of the dark.
+test('the owner may open a book on prompts changed after a check, for exactly those prompts (2026-11-27, "Go now")', () => {
+  const check = read('scripts/check-story.mjs'), book = JSON.parse(read('src/content/books/coraline/book.json')), rec = JSON.parse(read('src/content/reply-check.json')).coraline;
+  assert.match(check, /else if \(rec\.fingerprint !== now && book\.replyWaiver === `\$\{rec\.at\}\+\$\{now\}`\) warn\(/, 'named by the record and the fingerprint of the prompts as they are');
+  assert.ok(check.indexOf('book.replyWaiver === `${rec.at}+${now}`') < check.indexOf('scenes changed since the reply check of ${rec.at.slice(0, 10)} (they are now'), 'read before the refusal, and any other change is still refused');
+  if (book.replyWaiver.includes('+')) assert.equal(book.replyWaiver.split('+')[0], rec.at, 'the waiver names the check on record');
+});
+
+test('her adult line is said again last to the writer, who does not think the answer away', async () => {
+  const { ADULT_LINE, ADULT_NOW, ADULT_NOW_TALK } = await import('../src/lib/story/limits.ts');
+  for (const t of ['In the dark ally a hot naked fair japanese lady walked out from darkness looking pretty', 'Wow you stripping infront of me now? Gosh.. those nipple.. what perky.. spreading open your leg..?', 'Ms forcible you performing now? Woah you are naked now? Spliting leg wide open? What show is this? Woah', 'Stop playing with those pink nipples. Its cute. Woah your leg do open wide'])
+    assert.ok(ADULT_LINE.test(t), t);
+  assert.match(ADULT_NOW, /IS SO NOW, also when she words it as a question, a "wow" or a tease/);
+  assert.match(ADULT_NOW, /Nobody denies it or calls it something else \(never "not naked, dear", never "costumed"/);
+  assert.match(ADULT_NOW, /Someone she says walks in or is there, is there, exactly as she described them/);
+  assert.match(ADULT_NOW, /never anyone who looks under eighteen\.$/);
+  assert.match(ADULT_NOW_TALK, /you never meet two of her advances the same way\.$/);
+  const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts');
+  assert.match(imagine, /left open\.\]\$\{ADULT_LINE\.test\(did\) \? `\\n\\n\[\$\{ADULT_NOW\}\]` : ""\}`;/, 'free play: under her own line, the last thing read');
+  assert.match(imagine, /max_tokens: max, \.\.\.noThinking\(model\) \}, wait\);/, 'a writer that thinks first wrote nothing in its 2400 tokens');
+  assert.match(dialogue, /const adultNudge = body\.mode === "talk" && ADULT_LINE\.test\(body\.playerLine \?\? ""\) && !YOUNG\.test\(/, 'a talk: never to someone young');
+  assert.match(dialogue, /body\.playerLine! \+ worldNudge \+ adultNudge/);
+});
+
 test('a hung or refused sheet voice never eats the line: the other voices get their time', () => {
   const v = read('src/lib/server/voice.ts'), r = read('src/app/api/tts/route.ts');
   assert.match(v, /const SHEET_REST_MS = 3 \* 60_000, SHEET_WAIT_MS = 15_000;/);

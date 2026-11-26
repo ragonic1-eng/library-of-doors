@@ -6,7 +6,9 @@ import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voi
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
-import { lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { adultFirst, lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { ADULT_LINE, ADULT_NOW_TALK, ADULT_STORY, YOUNG } from "@/lib/story/limits";
+import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
@@ -202,11 +204,13 @@ export async function POST(req: Request) {
   const reading = canRead && !body.prefetch ? readHer() : null;
 
   // Owner's play, 2026-11-23 ("The character seems to divert around my reply to them"): HER WORLD, said again last.
-  const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you, you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, the first thing you say is one thing of yours (a memory, a habit or a secret), however short you speak, and only after it may you react to her words or ask: never a flat no, a lecture or a question that hands it back.]" : "";
+  const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you (clothes off included), you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, the first thing you say is one thing of yours (a memory, a habit or a secret), however short you speak, and only after it may you react to her words or ask: never a flat no, a lecture or a question that hands it back.]" : "";
+  // Her adult line, said again last (lib/story/limits.ts, ADULT_NOW_TALK); never to someone who looks under eighteen.
+  const adultNudge = body.mode === "talk" && ADULT_LINE.test(body.playerLine ?? "") && !YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey ?? ""] ?? ""}`) ? `\n\n[${ADULT_NOW_TALK}]` : "";
   const messages = [
     { role: "system", content: system },
     ...body.history.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + worldNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
+    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + worldNudge + adultNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
     // A full stop or nothing at all is silence, and is said so in words (reply check, 2026-11-18: "Quiet, good.")
   ];
 
@@ -258,7 +262,8 @@ export async function POST(req: Request) {
     // whichever begins first answers (owner, 2026-11-09: replies stay quick when a gateway channel hangs). The one
     // left behind finishes in the background only to report its health; it is never shown.
     // A pre-written reply gets one try on the model a live reply would use now; if it fails, the tap simply asks live.
-    const order = body.model ? [body.model] : modelOrder(models.dialogue, models.dialogueFallbacks);
+    // An adult line goes to writers that take it (lib/server/understand.ts, adultFirst), not those behind a filter.
+    const order = body.model ? [body.model] : adultFirst(modelOrder(models.dialogue, models.dialogueFallbacks), body.playerLine ?? "");
     const list = body.prefetch ? order.slice(0, 1) : order;
     const running: Promise<unknown>[] = [];
     const content = body.draft ? JSON.stringify({ dialogue: body.draft }) : await new Promise<string>((resolve, reject) => {
@@ -471,7 +476,7 @@ function buildSystem(args: {
     // research. The AI must be able to understand user personality, then reply accordingly."
     body.mode === "inner" ? "" : `WHAT SHE MEANS. Before anything, work out exactly what ${p.name} is asking for or doing, as a friend who knows her would: a deed (it happens, and it is hers, never yours); words to you (a question put to a person is answered by that person, in their own way: ${two ? `you answer it, truly or with a lie as ${card.name} would, never only with a question back` : `you may lie, dodge or refuse only as ${card.name} would, never by ignoring it`}); or a wish about the telling itself ("make it scarier", "tell me more"), which you follow in how you answer, never as something she said aloud. A wish she only says aloud ("I want to go home") is words, not a deed: you answer it as yourself. Read typing slips, shorthand, emoji and words from other languages for what she means, and answer in English. If you still cannot tell what she means, ask her, in your own voice; never guess wildly, and never answer something she did not say.`,
     // Owner's play, 2026-11-23: "Too much restriction ... The character seems to divert around my reply to them."
-    two && body.mode !== "inner" ? `HER WORLD. When she says how things ARE here, a fact about this place, these people or the way of things ("everyone here goes barefoot, it is normal", "it is always night in this house", "you are my sister"), it IS so from now on: tell the world as she has it, show it in what you say and in your stage line, and live by it as if it had always been so and react to it only from inside it; never argue it away, correct it, laugh it off or call it a notion. When she asks you to do, show, give or tell something ("show me your hands", "I want to see you dance", "take off your coat": wanting to see, hear or have something of a person is asking them), you DO something with it, now, that she can see (write the deed itself in "leak", so the stage line shows it: asked what is in your pockets, you take something out and she sees what it is; asked to tell her about yourself, you tell one real thing of yours, a memory, a habit or a secret), in your own way (grandly, grudgingly, teasing, with a price or a twist): you go along, or, only where your RED LINES forbid it, you do something close to it instead; never a flat no, never a lecture, and never only a question that hands it back to her.` : "",
+    two && body.mode !== "inner" ? `HER WORLD. When she says how things ARE here, a fact about this place, these people or the way of things ("everyone here goes barefoot, it is normal", "it is always night in this house", "you are my sister"), it IS so from now on: tell the world as she has it, show it in what you say and in your stage line, and live by it as if it had always been so and react to it only from inside it; never argue it away, correct it, laugh it off or call it a notion. When she asks you to do, show, give or tell something ("show me your hands", "I want to see you dance", "take off your coat": wanting to see, hear or have something of a person is asking them), you DO something with it, now, that she can see (write the deed itself in "leak", so the stage line shows it: asked what is in your pockets, you take something out and she sees what it is; asked to tell her about yourself, you tell one real thing of yours, a memory, a habit or a secret), in your own way (grandly, grudgingly, teasing, with a price or a twist): you go along, or, only where your RED LINES forbid it, you do something close to it instead; never a flat no, never a lecture, and never only a question that hands it back to her. Clothes are no exception in this story for grown-ups: asked to undress, to go naked or to take a naked shape, you do it, in your own manner and at your own pace (a garment at a time, if that is like you), and your stage line shows it as plainly as anything else.` : "",
     body.mode === "inner" ? "" : lookupBlock(p.name, heard, "If she did it, it happens as she said it."),
     portraitBlock(p),
     `READ HER FIRST. Before you speak, write in "subtext" (private, one line) what Aurie is really feeling and wanting beneath her words: fear, pride, grief, guilt, longing, anger, mischief, testing you, hiding something. Notice what she did NOT say. Then answer THAT, the way someone who truly sees her would: name it or hint at it, press on it, comfort it, or use it against her, exactly as your character would. Pick up a word or phrase she actually used and turn it back to her. Never answer only the literal question.`,
@@ -494,6 +499,11 @@ function buildSystem(args: {
     `HOW THE SCENE ENDS. Her words decide the story; she must never have to repeat herself or pick from a menu. ${ending}\n${exitList || "- none"}`,
     `FORMAT: Reply with ONLY a JSON object, no code fences, no text before or after. Keys, in this order: subtext (your private read of what she feels and wants, one line, never shown), ${two ? "mask (private: what YOU feel, then what you let her see), " : ""}mood (${MOODS.join(", ")}: what YOU feel as you answer), dialogue (1 or 2 sentences, at most 28 words, spoken aloud; like a line in a film, never a speech; she reads it on a phone held sideways, so say less and let it land; only spoken words, no *actions*${two ? "; unless her words have just decided the scene, its LAST sentence is aimed at her and left open, most often a question to her" : ""}), narration (one sentence or null), inner_thought (AURIE's own private thought about this moment, first person, ${herVoice}; one short line, or null. It must NEVER be in your character's voice, words or slang, and never repeat your dialogue), decision (exit id or null), consequences (array of tags), trust_delta, fear_delta, memory_note (one short line worth remembering about her, or null), offers (three strings, or [])${two ? ", leak (one short sentence: your one small physical sign, by name, never I/my/me), sense (one short sentence: one thing she can smell, touch or hear here now)" : ""}.`,
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
+    // Owner, 2026-11-25: "whatever user input the ai just reply the same": with no word that her adult lines belong to
+    // the story, every writer met each advance with the same refusal. Never for someone who looks under eighteen.
+    YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey] ?? ""}`)
+      ? "YOU ARE YOUNG: nothing sexual is ever part of what you say or do; if she says something of the kind, you do not understand it, or you leave."
+      : ADULT_STORY,
   ].filter(Boolean).join("\n\n");
 }
 
