@@ -115,6 +115,19 @@ test('a shot plan in any shape is made usable, never a crash (live, 2026-11-26 2
   assert.match(read('src/app/api/picture/route.ts'), /const plan = tidyPlan\(JSON\.parse\(/);
 });
 
+test('a one-place scene sends Venice its empty place, so the place stays (live, 2026-11-26: the fog garden came out a black house)', async () => {
+  const { existsSync } = await import('node:fs');
+  const plates = JSON.parse(read('src/content/plates.json')), book = JSON.parse(read('src/content/books/coraline/book.json'));
+  assert.equal(plates.coraline['1.4'], 'garden');
+  for (const [id, plate] of Object.entries(plates.coraline)) {
+    assert.ok(book.scenes[id]?.imagine || book.scenes[id]?.conversation, `${id} is a scene she plays or talks in`);
+    assert.ok(!(book.scenes[id].imagine?.roam ?? []).length, `${id} does not roam (a roaming scene names its own places)`);
+    const f = new URL(`../public/clips/coraline/plates/${plate}.jpg`, import.meta.url);
+    if (existsSync(new URL('../public/clips/coraline/plates/', import.meta.url))) assert.ok(existsSync(f), `${plate}.jpg is there`);
+  }
+  assert.match(read('src/app/api/picture/route.ts'), /const empty = plate \? await picture\(`\$\{base\}\/plates\/\$\{plate\}\.jpg`\) : null;/);
+});
+
 test('the quick jobs do not think, and no gate model can hang the others out of time', () => {
   const gw = read('src/lib/server/gateway.ts'), und = read('src/lib/server/understand.ts'), pic = read('src/app/api/picture/route.ts');
   const noThinking = new Function(`return ${gw.match(/export const noThinking = \(model: string\): Record<string, unknown> => ([^;]+);/)[1].replaceAll('model.startsWith', 'm.startsWith')}`.replace('return ', 'return (m) => '))();
