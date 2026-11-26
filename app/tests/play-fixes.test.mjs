@@ -124,7 +124,9 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(und, /\{ model, \.\.\.noThinking\(model\), \.\.\.body\(model\) \}, left\)/, 'the reader, the keeper and the portrait');
   assert.equal((pic.match(/\.\.\.noThinking\(model\)/g) ?? []).length, 3, 'the planner, the talk reader and the gate');
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
-  assert.match(pic, /Promise\.any\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\)\)/, 'at once: one that hangs costs nothing');
+  assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
+  assert.match(pic, /ONE_IS_ENOUGH\.has\(f\) \|\| \(a\.includes\(f\) && b\.includes\(f\)\)/, 'a fault stands when both found it');
+  assert.match(pic, /const ONE_IS_ENOUGH = new Set\(\["no_sex_act"\]\);/, 'a sexual act on one model\'s word');
   assert.match(pic, /const GATE_WAIT_MS = 12_000;/);
   assert.match(pic, /\?\? \["unchecked"\]\)/, 'a Venice picture nobody could look at is still not shown');
 });

@@ -83,6 +83,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "shows_moment": does the picture show this moment, recognisably? ${moment}`;
 
 const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
+const ONE_IS_ENOUGH = new Set(["no_sex_act"]); // a fault that stands on one gate model's word
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
@@ -111,15 +112,23 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
           }, wait)).choices?.[0]?.message?.content ?? "";
       const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as Record<string, unknown>;
       if (!("photographic" in v)) throw new Error("not the answers asked for");
-      console.log(`picture gate: ${model} looked in ${Date.now() - T0} ms`);
-      return Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
+      const found = Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
+      console.log(`picture gate: ${model} looked in ${Date.now() - T0} ms: ${found.join(", ") || "passed"}`);
+      return found;
     } catch (e) {
       console.error(`picture gate: ${model} could not look:`, (e as Error).message.slice(0, 120));
       throw e;
     }
   };
-  // The first two at once: the first verdict stands, and one that hangs costs nothing.
-  if (ms >= 6_000) { const v = await Promise.any(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)))).catch(() => null); if (v) return v; }
+  // The first two look at once, so one that hangs costs nothing. A fault stands when BOTH found it: on the live test of
+  // 23:40 one alone failed a picture for its anatomy and the other alone for its pose, and nothing was shown (and on a
+  // plain character sheet Haiku alone called three faults that were not there). A sexual act is the exception: either
+  // one's word is enough (pictures never show one: lib/story/limits.ts). When only one could look, its verdict stands.
+  if (ms >= 6_000) {
+    const [a, b] = await Promise.all(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)).catch(() => null)));
+    if (a && b) return [...new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.has(f) || (a.includes(f) && b.includes(f))))];
+    if (a ?? b) return (a ?? b)!;
+  }
   for (const model of GATE_MODELS.slice(2)) {
     const left = ms - (Date.now() - T0); // what is left of her wait (the route has 90 s in all)
     if (left < 6_000) break;
