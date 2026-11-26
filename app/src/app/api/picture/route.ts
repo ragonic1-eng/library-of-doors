@@ -13,6 +13,7 @@ import WARDROBE from "@/content/wardrobe.json";
 // record): their written looks, for pictures only (owner, 2026-11-25: "None of the character generated according to the
 // sheet"). Made by scripts/publish-sheets.mjs with their sheets/ and figures/.
 import LOOKS from "@/content/looks.json";
+import PLATES from "@/content/plates.json";
 import sharp from "sharp";
 import type { CharacterCard } from "@/lib/story/types";
 import { tidyPlan, type Plan } from "@/lib/server/plan";
@@ -441,7 +442,8 @@ export async function POST(req: Request) {
     // The prompt carries the shot's things and what stays from before; its picture passes the same gate.
     const who = withSheets.find((p) => p.sheet && bare.includes(p.key) && !REAL_PHOTO.test(p.key));
     const others = withSheets.filter((p) => p.sheet && p !== who && !REAL_PHOTO.test(p.key));
-    const empty = roam.length ? await picture(`${base}/plates/${here ?? roam[0]}.jpg`) : null;
+    const plate = roam.length ? here ?? roam[0] : (PLATES as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
+    const empty = plate ? await picture(`${base}/plates/${plate}.jpg`) : null;
     const sheets = [who, ...others].filter((p): p is (typeof withSheets)[number] => !!p).slice(0, 3);
     // One front view of each person (clips/<book>/faces/<key>.jpg, cut from the sheet): the sheet's three views side by
     // side came out as three of the same woman (live, 2026-11-25: Miss Spink three times in the garden).

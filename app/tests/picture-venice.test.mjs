@@ -89,7 +89,8 @@ test('a picture she asks for is seen through her eyes on Venice too, said first,
 test('Venice keeps the rules: the empty place, the sheets, the objects, the same gate', () => {
   assert.match(route, /async function collage\(place: string/, 'the place and the people as one picture');
   assert.match(route, /\(p\.height \?\? 1\.7\) \/ 1\.7/, 'each at their true height');
-  assert.match(route, /await picture\(`\$\{base\}\/plates\/\$\{here \?\? roam\[0\]\}\.jpg`\)/, 'the place she is in, empty');
+  assert.match(route, /const plate = roam\.length \? here \?\? roam\[0\] : /, 'the place she is in, empty (a one-place scene names its own: content/plates.json)');
+  assert.match(route, /await picture\(`\$\{base\}\/plates\/\$\{plate\}\.jpg`\)/);
   assert.match(route, /The place behind is real: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light/);
   assert.match(route, /await picture\(`\$\{base\}\/figures\/\$\{p\.key\}\.jpg`\)/, 'one full figure each, not the three-view sheet (Miss Spink came out three times)');
   assert.match(route, /const glued = empty && faces\.length \? await collage\(empty,/, 'pasted into the empty place, then made one photograph');
