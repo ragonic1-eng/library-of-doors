@@ -73,8 +73,8 @@ test('a sexual act is never drawn, by any service', () => {
 // should not see aurie in scene" (the pictures she asks for, on Venice as on Google; the filmed moments keep her).
 test('a picture she asks for is seen through her eyes on Venice too, said first, and checked for her figure', () => {
   assert.match(route, /const vp = \[\s+pov, roles,/, 'the first-person words come first, so the 1500-character cut never takes them');
-  assert.match(route, /FIRST-PERSON VIEW from the eyes of a grown woman/);
-  assert.match(route, /she is NOT in the picture, no woman with long straight black hair/);
+  assert.match(route, /POINT-OF-VIEW SHOT: the camera is someone's eyes/); // said without describing her (2026-11-27)
+  assert.match(route, /The near foreground is empty ground and air, with nobody and no body part in it/);
   assert.match(route, /const HARD = \["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"\];[\s\S]*!second\.some\(\(f\) => HARD\.includes\(f\)\)/, 'the gate looks for her figure in what Venice made');
   assert.match(route, /picture: venice failed again \(\$\{second\.join/);
   // Live, 2026-11-25: both of Miss Forcible's pictures were turned away; she has long black hair, and the gate was not told she was meant to be there.
