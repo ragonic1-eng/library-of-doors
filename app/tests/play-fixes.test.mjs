@@ -69,9 +69,19 @@ test('a picture Venice would draw but its day is spent says so, not "will not dr
 test('a hung or refused sheet voice never eats the line: the other voices get their time', () => {
   const v = read('src/lib/server/voice.ts'), r = read('src/app/api/tts/route.ts');
   assert.match(v, /const SHEET_REST_MS = 3 \* 60_000, SHEET_WAIT_MS = 15_000;/);
-  assert.match(v, /reportModel\(models\.ttsMain, false, e\);\n\s+sheetDown = Date\.now\(\) \+ SHEET_REST_MS;/, 'a failed channel rests');
-  assert.match(v, /if \(!s \|\| !models\.ttsMain \|\| Date\.now\(\) < sheetDown\) return null;/, 'while it rests, lines go straight to the other voices');
-  assert.match(v, /Date\.now\(\) - began < 5_000 && Date\.now\(\) >= sheetDown \?/, 'a second try only after a quick flawed take');
+  assert.match(v, /reportModel\(model, false, e\);\n\s+sheetDown = Date\.now\(\) \+ SHEET_REST_MS;/, 'a failed channel rests');
+  assert.match(v, /if \(!s \|\| !models\.ttsMain \|\| !sheetUp\(\)\) return null;/, 'while it rests, lines go straight to the other voices');
+  assert.match(v, /Date\.now\(\) - began < 5_000 && sheetUp\(\) \?/, 'a second try only after a quick flawed take');
+  // Owner, 2026-11-26: "I want to add" a second voice provider. The same Gemini voice straight from Google with the
+  // owner's own key, and an optional second gateway key for the voices only.
+  const g = read('src/lib/server/gateway.ts');
+  assert.match(g, /const GOOGLE_KEY = process\.env\.GEMINI_API_KEY \?\? "";/);
+  assert.match(g, /https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/\$\{name\}:generateContent/);
+  assert.match(g, /export const voiceKey = process\.env\.INFISTAR_VOICE_KEY \|\| undefined;/);
+  assert.match(v, /const sheetUp = \(\) => Date\.now\(\) >= sheetDown \|\| googleUp\(\);/, 'with Google to ask, a resting gateway does not silence the sheet voice');
+  assert.match(v, /return await googleNative<G>\(model, body, Math\.max\(5_000, timeoutMs - \(Date\.now\(\) - began\)\)\);/);
+  assert.equal((v.match(/voiceKey[,)]/g) ?? []).length, 3, 'all three gateway voice calls take the voice key');
+  assert.doesNotMatch(v + g, /AIza|sk-[A-Za-z0-9]{20}/, 'no key in the code');
   assert.match(v, /const began = Date\.now\(\), left = \(\) => TTS_BUDGET_MS - \(Date\.now\(\) - began\);\n\s+const own = await sheetLine\(/, 'one budget from the first try on');
   const budget = Number(v.match(/const TTS_BUDGET_MS = (\d+)_000;/)[1]), wait = 15, max = Number(r.match(/export const maxDuration = (\d+);/)[1]);
   assert.ok(wait + budget < max, `a streamed try (${wait} s) and the checked takes (${budget} s) fit the server's ${max} s`);
