@@ -6,7 +6,7 @@
 //               a word from another language): it is looked up on the web, and the writer is told what it is.
 //   foldMemo:   the running record of one stretch, so nothing she did there is forgotten however long she stays.
 //   portraitOf: how she plays (Profile.playerModel), refreshed now and then from her own words, so the telling suits her.
-import { gatewayJson, modelOrder, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, modelOrder, noThinking, temperatureFor } from "@/lib/server/gateway";
 import { charge } from "@/lib/server/budget";
 import type { PlayerModel, Profile } from "@/lib/story/types";
 import { ADULT_LINE } from "@/lib/story/limits";
@@ -39,7 +39,7 @@ async function first<T>(order: string[], budgetMs: number, body: (model: string)
     const left = budgetMs - (Date.now() - T0);
     if (left < 800) break;
     try {
-      const data = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...body(model) }, left);
+      const data = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...noThinking(model), ...body(model) }, left);
       const c = data.choices?.[0], text = c?.message?.content?.trim();
       const got = text && c?.finish_reason !== "length" ? take(text) : null;
       if (got !== null) return got;

@@ -70,7 +70,12 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const [input, setInput] = useState("");
   const [how, setHow] = useState("");
   const [drawing, setDrawing] = useState<number | null>(null);
-  const inFlight = useRef<{ t: number; ctl: AbortController } | null>(null); // the picture being made, and for which moment
+  const inFlight = useRef<{ t: number; n: number } | null>(null); // the newest picture being made, and for which moment
+  // Owner's play, 2026-11-26: "After the new message are generated the scene it try to draw got push back end up nothing
+  // is generated": a picture takes up to 85 s and she types sooner than that, so every picture was thrown away when it
+  // arrived. A picture asked for is shown when it comes, unless a newer one is already up, she has walked to another
+  // place, or the stretch is over.
+  const asked = useRef(0), up = useRef(0), gone = useRef(false);
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
   const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
@@ -97,7 +102,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const used = profile.vars[book.id]?.pictures ?? 0;
 
   // Leaving (the scene moves on, or she opens another chapter) silences whatever this stretch was saying.
-  useEffect(() => () => { token.current++; }, []);
+  useEffect(() => { gone.current = false; return () => { token.current++; gone.current = true; }; }, []);
   // The newest paragraph is the one in view.
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [shown, busy, drawing]);
   // Where the tappable things are on screen right now (the picture is fitted to the screen and slowly zooms). A thing
@@ -112,7 +117,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     return () => { clearTimeout(first); clearInterval(every); };
   }, [mine, drawn, im.things, paras.length]);
 
-  const finish = (taken?: string) => { token.current++; stopVoices(); onDone(taken); };
+  const finish = (taken?: string) => { token.current++; gone.current = true; stopVoices(); onDone(taken); };
 
   /** What the beat changes in the story (lib/state/profile.ts, applyBeat), and the ripple of each move it earned. */
   const applied = (b: StoryBeat, base: Profile, line: string): Profile => {
@@ -138,14 +143,12 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   };
 
   const draw = async (i: number, list: Para[], line: string | null) => {
-    // One picture at a time for one moment; a picture still being made for a moment she has left is let go, so the new
-    // moment gets its own (audit, 2026-11-25: it was thrown away on arrival, and the new one was never asked for).
+    // One picture for one moment. A picture still being made for the moment before is NOT let go when she moves on: it
+    // is shown when it comes, and the new moment's own picture replaces it when that one comes.
     if (inFlight.current && inFlight.current.t === token.current) return;
-    inFlight.current?.ctl.abort();
-    const ctl = new AbortController();
-    inFlight.current = { t: token.current, ctl };
     if ((latest.current.vars[book.id]?.pictures ?? 0) >= PICTURES) return softNote("That is every picture this part can hold. They are kept for you.");
-    const t = token.current;
+    const t = token.current, n = ++asked.current, where = at.current;
+    inFlight.current = { t, n };
     setDrawing(i);
     // The narrator's words nearest this paragraph say what is to be seen; a spoken line alone would draw a talking head.
     const seen = [...list.slice(0, i + 1)].reverse().find((x) => x.who === NARRATOR)?.text ?? list.find((x) => x.who === NARRATOR)?.text ?? list[i].text;
@@ -154,12 +157,13 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       // beat as written (who said what), the stretch's record, and what stays done in the house. The picture now has a
       // second try when the first fails its check, so the wait may run to about 85 s.
       const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
-      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(95_000)]) });
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
       if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (t === token.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The story carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (t === token.current) softNote("The picture service will not draw this moment. The story carries on.", 7000); return; }
       if (!res.ok) { if (t === token.current) await spare(t); return; }
       const picture = await res.blob();
-      if (t !== token.current) return;
+      if (gone.current || where !== at.current || n < up.current) return;
+      up.current = n;
       showPicture(picture);
       setDrawn(true);
       keepLine(book.id, scene.id, "(game)", `picture drawn for: ${(line ?? seen).slice(0, 160)}`);
@@ -167,7 +171,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     } catch {
       if (t === token.current) await spare(t);
     } finally {
-      if (inFlight.current?.ctl === ctl) { inFlight.current = null; setDrawing(null); }
+      if (inFlight.current?.n === n) { inFlight.current = null; setDrawing(null); }
     }
   };
 

@@ -55,6 +55,12 @@ export const mockMode = !KEY || process.env.MOCK_AI === "1";
  *  "`temperature` is deprecated for this model" (HTTP 400) for Claude models, which silently pushed every
  *  conversation onto the fallback model. */
 export const temperatureFor = (model: string, t: number) => (model.startsWith("claude-") ? {} : { temperature: t });
+/** Thinking switched off, for the quick jobs (reading her line, keeping the record, planning a shot, looking at a
+ *  picture). Measured 2026-11-26 after the owner's play ("the ai isn't thinking it just gave default reply", pictures
+ *  that never came): Claude Haiku and GLM think before they answer, the thinking is counted against max_tokens, and
+ *  over a long prompt it used all of it, so they answered nothing or ran out of time (27 times in that day's reply
+ *  check, and every reader, keeper and planner of her evening). With it off: Haiku 2 to 5 s, GLM 3 s. */
+export const noThinking = (model: string): Record<string, unknown> => (model.startsWith("claude-") ? { reasoning_effort: "none" } : model.startsWith("glm-") ? { thinking: { type: "disabled" } } : {});
 // On Vercel a missing key would quietly turn every character into the offline stand-in; say so in the logs.
 if (!KEY && process.env.VERCEL) console.error("gateway: INFISTAR_API_KEY is not set; characters and voices are offline");
 
