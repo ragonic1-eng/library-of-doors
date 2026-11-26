@@ -34,7 +34,7 @@ test('a sheet voice keeps one voice: a shade of feeling inside its range, low ra
 });
 
 test('when the voice fails, the same voice is tried first, then the sheet\'s own backup', () => {
-  assert.match(voice, /const again = await geminiTake\(script, sheet\.voice, direction, 20_000\);/);
+  assert.match(voice, /const again = await geminiTake\(script, sheet\.voice, direction, 12_000\);/);
   assert.match(voice, /const voice = s\?\.backup \?\? part\?\.ttsVoice/, 'the other provider reads in the sheet\'s backup voice');
   assert.match(voice, /geminiTake\(script, sheet\?\.voice \?\? GEMINI_VOICE\[voice\] \?\? "Sulafat"/);
 });

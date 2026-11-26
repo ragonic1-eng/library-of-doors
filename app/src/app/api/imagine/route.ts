@@ -2,10 +2,11 @@ import { after as afterResponse, NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
 import { withoutOrders } from "@/lib/story/orders";
 import { misnamed } from "@/lib/story/misname";
-import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { ADULT_LINE, ADULT_NOW, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
 
@@ -118,6 +119,9 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
       ? `5. THE SENSES. Use ONE of these, plainly, where she would meet it: ${fresh.join("; ")}.${worn.length ? ` These have been used in this stretch already, so none of them again, in any words: ${worn.join("; ")}.` : ""}`
       : `5. THE SENSES. Every sense listed for this place has been used in this stretch (${worn.join("; ")}): none of them again, in any words. Give her ONE new plain thing to smell, touch or hear that belongs to this place.`,
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
+    // Owner, 2026-11-25: "whatever user input the ai just reply the same": her adult lines were met with the same coy
+    // refusal (rule 4 says her acts happen; nothing said that these may). Never with anyone here who looks under eighteen.
+    `6b. ${ADULT_STORY}${Object.entries(cast).filter(([, c]) => YOUNG.test(`${c.name} ${c.voice} ${c.look ?? ""}`)).map(([, c]) => ` ${c.name} looks under eighteen: nothing sexual involves them or happens before them.`).join("")}`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
     `7b. MEMORY. A person here may speak ONLY of what is listed under their own name ("REMEMBERS OF HER"): never of anything she said or did where they were not, however well it would fit. When what she does now touches something a person here remembers, that person says so in passing, in their own voice (at most one such call-back in a beat). Never contradict any of it.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
@@ -245,7 +249,7 @@ export async function POST(req: Request) {
   // "read every Never again", Miss Spink got Aurie's name right, the little dog took her silence for an answer, and
   // the rats hinted where to go).
   const nevers = (alone ? Object.keys(cast) : near).filter((k) => cast[k]?.redLines?.length).map((k) => `${cast[k].name}: ${cast[k].redLines.join(" ")}`).join(" | ");
-  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides, a new one, never a sign, smell or sound from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone (or says she wants to see of them, clothes off included), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again (it holds for where they look and what they do, in the narration too)${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing of hers (not her feet, not what she carries); nobody takes her going away as a yes; the last paragraph ends on something aimed at her and left open.]`;
+  const nudge = `\n\n[The storyteller's reminder, not her words: answer what ${body.profile.name} feels beneath this, not only what she did; let one physical sign show what someone hides, a new one, never a sign, smell or sound from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone (or says she wants to see of them, clothes off included), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again (it holds for where they look and what they do, in the narration too)${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing of hers (not her feet, not what she carries); nobody takes her going away as a yes; the last paragraph ends on something aimed at her and left open.]${ADULT_LINE.test(did) ? `\n\n[${ADULT_NOW}]` : ""}`;
   // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
   const heard = mockMode || !did ? null : await lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] });
   const messages = [
@@ -258,14 +262,17 @@ export async function POST(req: Request) {
   const asked = process.env.NODE_ENV !== "production" ? cleanString(raw.model, 60) : undefined;
   // The backup is another maker's model (reply check, 2026-11-16: one content filter refused gpt-5.4 and gpt-4.1 alike).
   const family = (m: string) => m.split("-")[0];
-  const line = modelOrder(models.imagine, models.imagineFallbacks);
+  // An adult line, or a stretch that has turned so, goes to writers that take it (lib/server/understand.ts, adultFirst).
+  const line = adultFirst(modelOrder(models.imagine, models.imagineFallbacks), `${did} ${body.memo ?? ""}`);
   // A third writer, the one left, while there is time (reply check, 2026-11-21: twice in 2.32 both writers sent JSON
   // that could not be read, and she got no beat).
   const two = [line[0], line.find((m) => family(m) !== family(line[0])) ?? line[1]].filter((m): m is string => !!m);
   const order = asked ? [asked] : [...two, ...line.filter((m) => !two.includes(m))].slice(0, 3);
   type Reply = { choices: { message: { content?: string } }[] };
   const ask = async (model: string, msgs: unknown[], max: number, wait: number, temp: number) => {
-    const data = await gatewayJson<Reply>("/chat/completions", { model, messages: msgs, ...temperatureFor(model, temp), max_tokens: max }, wait);
+    // A writer that thinks first spent all 2400 tokens thinking over this long prompt and wrote nothing (measured
+    // 2026-11-26 on her own lines: Claude Haiku, Sonnet and GLM, every time; with thinking off Haiku wrote the beat in 5 s).
+    const data = await gatewayJson<Reply>("/chat/completions", { model, messages: msgs, ...temperatureFor(model, temp), max_tokens: max, ...noThinking(model) }, wait);
     return parse(data.choices?.[0]?.message?.content ?? "");
   };
 

@@ -5,8 +5,9 @@ import { cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { getBook, getCharacter } from "@/lib/story/load";
 
 // A character's voice for one line (openings, inner voice, and any line the dialogue reply did not voice).
-// The words are guaranteed to be the script: see synthLine. One line takes at most its 30 s budget.
-export const maxDuration = 45;
+// The words are guaranteed to be the script: see synthLine. One line takes at most its 40 s budget, after at most
+// 15 s of a streamed try in the sheet voice.
+export const maxDuration = 60;
 
 /** Warm-up ping from the start gate. Reading the request keeps it a live call (not prerendered at build). */
 export async function GET(req: Request) {

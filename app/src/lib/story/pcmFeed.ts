@@ -72,7 +72,7 @@ export function playFeed(ctx: AudioContext, feed: PcmFeed, volume: number, pause
   limiter.release.value = 0.1;
   node.connect(gain).connect(limiter).connect(ctx.destination);
   const step = feed.rate / ctx.sampleRate;
-  let pos = 0, started = false, over = false;
+  let pos = 0, started = false, over = false, base = 1, vol = volume;
   const stop = () => {
     if (over) return;
     over = true;
@@ -86,7 +86,8 @@ export function playFeed(ctx: AudioContext, feed: PcmFeed, volume: number, pause
     if (!started) {
       if (feed.length < feed.rate * START_S && !feed.ended) return;
       started = true;
-      gain.gain.value = speechGain(feed.samples.subarray(0, feed.length), feed.rate) * volume;
+      base = speechGain(feed.samples.subarray(0, feed.length), feed.rate);
+      gain.gain.value = base * vol;
       onPlaying();
     }
     for (let i = 0; i < out.length; i++) {
@@ -101,5 +102,6 @@ export function playFeed(ctx: AudioContext, feed: PcmFeed, volume: number, pause
       setTimeout(onEnded, (out.length / ctx.sampleRate) * 1000); // let this last block be heard
     }
   };
-  return { stop, heard: () => pos / feed.rate };
+  // setVolume: the player's voice slider, moved while this line plays.
+  return { stop, heard: () => pos / feed.rate, setVolume: (v: number) => { vol = v; if (started) gain.gain.value = base * v; } };
 }

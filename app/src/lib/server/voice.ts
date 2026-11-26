@@ -2,7 +2,7 @@
 import { faithful } from "@/lib/server/faithful";
 import { decode, flaw, measure, measurePcm, onlyPadded } from "@/lib/server/mp3";
 import { getCharacter } from "@/lib/story/load";
-import { gatewayEvents, gatewayJson, gatewayNative, modelOrder, models, reportModel } from "@/lib/server/gateway";
+import { gatewayEvents, gatewayJson, gatewayNative, googleNative, googleVoice, modelOrder, models, reportModel, voiceKey } from "@/lib/server/gateway";
 import SHEET from "@/content/voices.json";
 
 /** How each mood should colour the delivery. */
@@ -38,7 +38,39 @@ const VOICE_TEMPERATURE = 0.3;
 /** A sheet voice's whole direction for one line: who they are, their range, and this moment's shade inside it. */
 const sheetDirection = (s: { direction: string; range?: string }, mood?: string) => `${s.direction} ${s.range ?? STEADY}${mood && SHADE[mood] ? ` In this line, only within that: ${SHADE[mood]}.` : ""}`;
 
-const TTS_BUDGET_MS = 30_000; // the most one line may take, all takes and the backup together
+const TTS_BUDGET_MS = 40_000; // the most one line may take from its first try: the sheet voice, all takes and the backups together
+// The sheet voice's channel failed or hung: lines go straight to the other voices for a while, then one line tries it
+// again (2026-11-26: the channel hung, each line waited 25 s and then 20 s more on it, which is the server's whole
+// 45 s, so the line died with a 504 while gpt-audio would have spoken it in 2 s).
+const SHEET_REST_MS = 3 * 60_000, SHEET_WAIT_MS = 15_000;
+let sheetDown = 0, googleDown = 0;
+const googleUp = () => googleVoice && Date.now() >= googleDown;
+const sheetUp = () => Date.now() >= sheetDown || googleUp();
+/** The Gemini voice: through the gateway, and straight from Google (the owner's own key) when the gateway's channel is
+ *  resting or fails, so the same voice still speaks (2026-11-26: every voice model had left the gateway). With Google
+ *  to fall back on, the gateway gets 8 s at most, so a hang still leaves Google time inside the piece's wait. */
+async function geminiSpeech<G>(model: string, body: unknown, timeoutMs: number): Promise<G> {
+  const began = Date.now();
+  if (Date.now() >= sheetDown) {
+    try {
+      const data = await gatewayNative<G>(`/models/${model}:generateContent`, body, googleUp() ? Math.min(timeoutMs, 8_000) : timeoutMs);
+      sheetDown = 0;
+      return data;
+    } catch (e) {
+      reportModel(model, false, e);
+      sheetDown = Date.now() + SHEET_REST_MS;
+      if (!googleUp()) throw e;
+      console.error(`tts: ${model} failed at the gateway, asking Google:`, (e as Error).message.slice(0, 120));
+    }
+  }
+  if (!googleUp()) throw new Error("no channel for the Gemini voice");
+  try {
+    return await googleNative<G>(model, body, Math.max(5_000, timeoutMs - (Date.now() - began)));
+  } catch (e) {
+    googleDown = Date.now() + SHEET_REST_MS;
+    throw e;
+  }
+}
 const BACKUP_RESERVE_MS = 10_000; // kept back so the other provider's voice can still be tried
 
 /** The Gemini voice for each gpt-audio voice. Every man gets one of the two deepest (Charon, Enceladus), so a male
@@ -61,6 +93,18 @@ async function trimmed(buf: Buffer, keep: number): Promise<Buffer | null> {
   return wav(out, d.sampleRate);
 }
 
+/** Raw sound that is not speech (owner, 2026-11-25: "white noise will appear during voice over"): a reply in another
+ *  format read as raw samples (an MP3 or WAV labelled as sound with no rate, which was taken for 24 kHz) is hiss,
+ *  crossing zero about every other sample; speech crosses about one sample in seven (measured 0.13 to 0.15). */
+export function noisy(pcm: Buffer, mimeType?: string): string | null {
+  if (mimeType && !/l16|pcm/i.test(mimeType)) return `not raw sound (${mimeType.slice(0, 40)})`;
+  const n = Math.floor(pcm.length / 2);
+  if (n < 2400) return null;
+  let z = 0, prev = 0;
+  for (let i = 0; i < n; i++) { const s = pcm.readInt16LE(i * 2); if ((s >= 0) !== (prev >= 0)) z++; prev = s; }
+  return z / n > 0.35 ? `noise, not speech (zero crossings ${(z / n).toFixed(2)})` : null;
+}
+
 /** 16-bit mono PCM -> a WAV file the phone can play. */
 function wav(pcm: Buffer, rate: number): Buffer {
   const h = Buffer.alloc(44);
@@ -77,7 +121,7 @@ function wav(pcm: Buffer, rate: number): Buffer {
 async function geminiTake(script: string, geminiVoice: string, direction: string, timeoutMs = 25_000): Promise<Buffer | null> {
   type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
   try {
-    const data = await gatewayNative<G>(`/models/${models.ttsBackup}:generateContent`, {
+    const data = await geminiSpeech<G>(models.ttsBackup, {
       contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
       generationConfig: { responseModalities: ["AUDIO"], temperature: VOICE_TEMPERATURE, speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoice } } } },
     }, timeoutMs);
@@ -85,6 +129,8 @@ async function geminiTake(script: string, geminiVoice: string, direction: string
     if (!part?.data) return null;
     const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
     const pcm = Buffer.from(part.data, "base64");
+    const hiss = noisy(pcm, part.mimeType);
+    if (hiss) { console.error(`tts: backup take rejected, ${hiss}: "${script.slice(0, 40)}"`); return null; }
     const f = new Float32Array(Math.floor(pcm.length / 2));
     for (let i = 0; i < f.length; i++) f[i] = pcm.readInt16LE(i * 2) / 32768;
     const take = measurePcm(f, f.length, rate);
@@ -134,7 +180,7 @@ export function pieces(script: string): string[] {
 async function sheetPiece(script: string, voice: string, direction: string, timeoutMs: number): Promise<Buffer | null> {
   type G = { candidates?: { content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] } }[] };
   try {
-    const data = await gatewayNative<G>(`/models/${models.ttsMain}:generateContent`, {
+    const data = await geminiSpeech<G>(models.ttsMain, {
       // The layout Google's guide gives its speech model: notes, then the words under TRANSCRIPT. A short line asked for
       // in one sentence with its direction came back with the direction read aloud (2026-11-18).
       contents: [{ parts: [{ text: `# AUDIO PROFILE\n## DIRECTOR'S NOTES\n${direction}\n## TRANSCRIPT\n${script}` }] }],
@@ -145,6 +191,8 @@ async function sheetPiece(script: string, voice: string, direction: string, time
     const rate = Number(part.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
     let pcm = Buffer.from(part.data, "base64");
     if (rate !== 24000) return null; // the phone's stream plays 24 kHz only
+    const hiss = noisy(pcm, part.mimeType);
+    if (hiss) { console.error(`tts: sheet take rejected, ${hiss}: "${script.slice(0, 40)}"`); return null; }
     const f = new Float32Array(Math.floor(pcm.length / 2));
     for (let i = 0; i < f.length; i++) f[i] = pcm.readInt16LE(i * 2) / 32768;
     const take = measurePcm(f, f.length, rate);
@@ -155,7 +203,6 @@ async function sheetPiece(script: string, voice: string, direction: string, time
     reportModel(models.ttsMain, true);
     return pcm;
   } catch (e) {
-    reportModel(models.ttsMain, false, e);
     console.error(`tts: sheet take failed on ${models.ttsMain}:`, (e as Error).message.slice(0, 120));
     return null;
   }
@@ -165,14 +212,15 @@ async function sheetPiece(script: string, voice: string, direction: string, time
  *  phone can start on the first), then joined with a breath between. Null if any piece fails twice. */
 async function sheetLine(bookId: string, character: string, text: string, speaker: string | undefined, mood: string | undefined, onPiece?: (pcm: Buffer) => void): Promise<Buffer | null> {
   const s = sheetVoice(bookId, character, speaker);
-  if (!s || !models.ttsMain) return null;
+  if (!s || !models.ttsMain || !sheetUp()) return null;
   const { script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null;
   const direction = sheetDirection(s, mood);
   const began = Date.now();
-  // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 25 s, and one more try
-  // while the line's 45 s allow it (a piece that gives up after earlier ones were heard leaves the line cut short).
-  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, 25_000)) ?? (Date.now() - began < 25_000 ? await sheetPiece(p, s.voice, direction, 20_000) : null);
+  // The gateway's voice can take 10 s or more for a sentence when it is busy: a piece gets 15 s. One more try only
+  // when the first came back quickly and unusable (a flawed take), never after a refusal or a hang: the other voices
+  // must still have their time.
+  const one = async (p: string) => (await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS)) ?? (Date.now() - began < 5_000 && sheetUp() ? await sheetPiece(p, s.voice, direction, SHEET_WAIT_MS - (Date.now() - began)) : null);
   const made = pieces(script).map(one);
   const gap = Buffer.alloc(Math.round(0.18 * 24000) * 2);
   const out: Buffer[] = [];
@@ -229,7 +277,7 @@ async function stepTake(script: string, voice: string, direction: string, timeou
   try {
     const data = await gatewayJson<R>("/chat/completions", {
       model: models.ttsLast, modalities: ["text", "audio"], audio: { voice: STEP_VOICE[voice] ?? "linjiajiejie", format: "mp3" }, temperature: 0.6, messages: reading(direction, script),
-    }, timeoutMs);
+    }, timeoutMs, voiceKey);
     reportModel(models.ttsLast, true);
     const audio = data.choices?.[0]?.message?.audio;
     if (!audio?.data) return null;
@@ -255,13 +303,14 @@ async function stepTake(script: string, voice: string, direction: string, timeou
 export async function synthLine(bookId: string, character: string, text: string, speaker?: string, mood?: string): Promise<Buffer | null> {
   const { voice, direction, script } = casting(bookId, character, text, speaker, mood);
   if (!/[a-z0-9]/i.test(script)) return null; // "…" or a pause: nothing to say aloud
+  const began = Date.now(), left = () => TTS_BUDGET_MS - (Date.now() - began);
   const own = await sheetLine(bookId, character, text, speaker, mood);
   if (own) { const w = wav(own, 24000); voiceSource.set(w, "main"); return w; }
   // The sheet's pieces failed: the same voice once more, the whole line in one take, before any other provider's
   // voice (2026-11-21: a failed piece used to hand the line straight to another voice). It is still her own voice.
   const sheet = sheetVoice(bookId, character, speaker);
-  if (sheet) {
-    const again = await geminiTake(script, sheet.voice, direction, 20_000);
+  if (sheet && sheetUp()) { // not when its channel has just failed: that is the same model
+    const again = await geminiTake(script, sheet.voice, direction, 12_000);
     if (again) { voiceSource.set(again, "main"); return again; }
   }
   type Reply = { choices: { finish_reason?: string; message: { audio?: { data?: string; transcript?: string } } }[] };
@@ -270,7 +319,6 @@ export async function synthLine(bookId: string, character: string, text: string,
   let channelsDown = false; // every gpt-audio channel refused (503/429): no point in more takes there
   // One deadline for the whole line, so a phone never waits past it and nothing keeps spending after it
   // (bug audit, 2026-10-28: the rounds and the backup could add up to about 100 s).
-  const began = Date.now(), left = () => TTS_BUDGET_MS - (Date.now() - began);
   const ask = async (n: number): Promise<Reply | null> => {
     for (const model of modelOrder(models.tts, models.ttsFallbacks)) {
       if (left() < BACKUP_RESERVE_MS) break;
@@ -285,6 +333,7 @@ export async function synthLine(bookId: string, character: string, text: string,
           messages: reading(direction, script),
         },
         Math.min(25_000, left() - BACKUP_RESERVE_MS),
+        voiceKey,
         );
         reportModel(model, true);
         return data;
@@ -385,10 +434,12 @@ export async function streamLine(bookId: string, character: string, text: string
         if (a?.transcript) transcript += a.transcript;
         if (!a?.data) return;
         const b = Buffer.from(a.data, "base64");
+        // The first piece decides: hiss is never sent (the stream gives up and a checked take follows).
+        if (!pieces.length) { const hiss = noisy(b); if (hiss) { console.error(`tts: stream on ${model} is ${hiss}`); ctrl.abort(); return; } }
         if (!pieces.length) clearTimeout(quiet);
         pieces.push(b);
         onPcm(b);
-      });
+      }, voiceKey);
       reportModel(model, true);
     } catch (e) {
       if (!pieces.length && !signal.aborted) {

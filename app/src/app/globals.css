@@ -545,6 +545,8 @@ button.ghost { border-color: transparent; color: var(--dim); }
 /* Its own name: a second "breathe" overrode the start button's gentler pulse (UI audit, 2026-10-28). */
 @keyframes breathe-deep { 50% { opacity: 0.45; } }
 .reading-tagline { margin: 0.5rem auto 1.4rem; max-width: 44rem; color: #d9c8a0; font-style: italic; line-height: 1.45; }
+.reading-again { display: block; margin: -0.6rem auto 1.4rem; min-height: 48px; padding: 0.6rem 1.4rem; border-radius: 999px; border: 1px solid rgba(201, 162, 74, 0.55); background: rgba(20, 16, 10, 0.6); color: #ead9ac; font: inherit; letter-spacing: 0.06em; cursor: pointer; }
+.reading-again:active { transform: scale(0.97); background: rgba(201, 162, 74, 0.18); }
 .reading-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; text-align: left; align-items: start; }
 .reading-facts { margin: 0; display: grid; gap: 0.7rem; }
 .reading-facts div { border-bottom: 1px solid rgba(201, 162, 74, 0.18); padding-bottom: 0.45rem; }
@@ -777,6 +779,16 @@ button.ghost { border-color: transparent; color: var(--dim); }
 /* Screens with buttons hold the camera still (owner, 2026-11-20: "There is no need for camera movement. So the button
    also won't sway and move around"). Paused, not stopped, so the picture does not jump back when choosing begins. */
 .sway.steady, .sway.handheld.steady, .sway.steady > .film.held:not(.react) { animation-play-state: paused; }
+/* Audit, 2026-11-25. A still that arrives with buttons drifted under them for 16 s (the steady-camera rule covered only
+   held frames); paused, the camera, the flicker and every clock's bar hold still with the picture; with reduced motion
+   no still pushes in; the eye button hides the "next page" wait too. */
+.sway.steady > .film.still, .sway.steady .feather-layer { animation-play-state: paused; }
+.stage.halted .sway, .stage.halted .film, .stage.halted .fx-flicker, .stage.halted .feather-layer, .stage.halted .time-bar i { animation-play-state: paused !important; }
+.stage.bare .soft-wait { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .film.still:not(.prev):not(.react), .film.still { animation: fade-in 0.9s ease both; }
+  .sway > .film.held:not(.react), .feather-layer { animation: none; }
+}
 .library .sway { animation: none; }
 @media (max-height: 520px) {
   .hud-btn { width: 36px; height: 36px; min-height: 36px; font-size: 1rem; }
@@ -798,6 +810,11 @@ button.ghost { border-color: transparent; color: var(--dim); }
 @keyframes hold-fill { to { transform: scaleX(1); } }
 .backlog { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.92rem; line-height: 1.45; }
 .backlog .who { color: var(--accent); font-variant: small-caps; margin-right: 0.4em; }
+/* Recent lines: hear a line again (visual-novel engines lessons, 2026-11-25) */
+.backlog li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.menu-panel .backlog .hear { flex: none; width: 48px; min-height: 48px; height: 48px; padding: 0; text-align: center; border-radius: 50%; font-size: 0.8rem; line-height: 1; color: var(--accent); border-color: rgba(201, 162, 74, 0.45); }
+.menu-panel .backlog .hear.on { background: rgba(201, 162, 74, 0.2); }
+.backlog li > span { padding-top: 0.2rem; }
 .seg { display: flex; gap: 0.4rem; }
 .seg button { flex: 1; text-align: center; }
 .sample { font-size: calc(clamp(1.05rem, 2vw, 1.45rem) * var(--ts, 1)); text-align: center; margin: 0.4rem 0; }
@@ -898,6 +915,19 @@ button.ghost { border-color: transparent; color: var(--dim); }
 
 /* ===================== Developer menu (code-locked): scene map and storyboard ===================== */
 .dev-entry { margin-top: 0.6rem; opacity: 0.55; font-size: 0.8rem; }
+/* The Developer bar on the stage (owner only; shown once the code is entered). */
+.dev-strip {
+  position: absolute; z-index: 16; top: calc(2.5% + env(safe-area-inset-top)); left: max(2.5%, env(safe-area-inset-left)); right: 15.5rem;
+  display: flex; align-items: center; gap: 0.3rem; max-width: 34rem; padding: 0.2rem 0.3rem;
+  border-radius: 999px; border: 1px dashed var(--accent); background: rgba(5, 5, 7, 0.82);
+}
+.dev-strip button, .dev-strip select {
+  min-height: 44px; padding: 0 0.7rem; border-radius: 999px; border: 1px solid rgba(201, 162, 74, 0.35);
+  background: transparent; color: var(--ink); font: inherit; font-size: 0.78rem; white-space: nowrap; cursor: pointer;
+}
+.dev-strip select { flex: 1; min-width: 0; max-width: 16rem; text-overflow: ellipsis; background: #0d0b09; }
+.dev-strip button:active { background: var(--gold-wash); }
+.menu-panel { scrollbar-width: thin; scrollbar-color: rgba(201, 162, 74, 0.45) transparent; }
 .dev-lock, .dev { position: fixed; inset: 0; z-index: 40; background: rgba(6, 6, 10, 0.96); color: var(--ink); }
 .dev-lock { display: grid; place-items: center; }
 .dev-lock-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; }
@@ -1003,6 +1033,7 @@ button.ghost { border-color: transparent; color: var(--dim); }
 :root {
   --display: var(--font-display, "Cormorant Garamond"), Georgia, serif;
   --gold-glow: rgba(201, 162, 74, 0.35);
+  --gold-light: #d9c8a0;
   --gold-wash: rgba(201, 162, 74, 0.1);
   --ease-page: cubic-bezier(0.2, 0.75, 0.2, 1);
 }
@@ -1582,6 +1613,28 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .gesture-layer.finding { pointer-events: none; }
 .gesture-layer.finding .find-field { pointer-events: auto; }
 
+/* The games made harder (owner, 2026-11-25: "too easy for a 38 yr old lady ... make it more exciting"). */
+/* Find, by her own light: the picture dark but for a circle that follows her finger; the thing glints inside it. */
+.find-dark {
+  position: fixed; inset: 0; z-index: 12; pointer-events: none;
+  background: radial-gradient(circle at var(--fx, 50%) var(--fy, 42%), transparent 0, transparent 64px, rgba(0, 0, 0, 0.5) 112px, rgba(0, 0, 0, 0.88) 190px);
+  animation: fade-in 0.9s ease both;
+}
+.gesture.find { position: relative; z-index: 14; }
+.find-glint { position: fixed; z-index: 13; pointer-events: none; width: 26px; height: 26px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 216, 0.95) 0, rgba(201, 162, 74, 0.55) 35%, transparent 70%); animation: find-glint 0.9s ease-in-out infinite; }
+@keyframes find-glint { 0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.7); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } }
+/* Hold steady: the ring drifts from side to side and her finger must stay on it. */
+.gesture.hold.drift .hold-pad { animation: hold-drift 3.6s ease-in-out infinite; }
+@keyframes hold-drift { 0%, 100% { translate: 0 0; } 25% { translate: 17vw -3dvh; } 75% { translate: -17vw 2dvh; } }
+.stage.halted .hold-pad { animation-play-state: paused !important; }
+/* Tap: the ring's jump is quick, so she has to chase it. */
+.tap-pad { transition: translate 0.16s ease-out; }
+/* Trace, from memory: the guide fades once she begins; it stays after two broken lines. */
+.trace-guide { transition: opacity 0.3s ease; }
+.trace.memory.drawing .trace-guide { opacity: 0; transition: opacity 1.1s ease 0.3s; }
+@media (prefers-reduced-motion: reduce) { .gesture.hold.drift .hold-pad, .find-glint { animation: none; } .find-dark { display: none; } }
+
 /* --- A stretch she steers herself (components/Imagine.tsx): written beats of several voices, read a paragraph at a time --- */
 .talk.imagine { z-index: 12; }
 .transcript.beat { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 1.2rem); mask-image: linear-gradient(180deg, transparent, #000 1.2rem); padding-top: 1rem; }
@@ -1673,6 +1726,58 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 .library-veil { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: #000; opacity: 0; animation: fade-in 0.55s ease 0.85s forwards; }
 .library-veil span { color: #e6dcc4; font-size: clamp(1.4rem, 4vw, 2.6rem); letter-spacing: 0.2em; text-transform: uppercase; text-align: center; padding: 0 1rem; }
 .title-hud.dim { opacity: 0.35; }
+/* ===== The main menu (owner, 2026-11-25: "throwing buttons around ... untidy"). One panel at the left over the
+   bookshelves; the doors stay bare and glow for the row she touches. Tokens only (production/ui/style-contract.md). ===== */
+.library-menu {
+  position: absolute; z-index: 8; inset: 0 auto 0 0; width: clamp(16.5rem, 37vw, 22rem); box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; gap: clamp(0.5rem, 2.2dvh, 1rem);
+  padding: calc(0.9rem + env(safe-area-inset-top)) 1.6rem calc(4.3rem + env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  background: linear-gradient(90deg, rgba(5, 5, 7, 0.94) 0%, rgba(5, 5, 7, 0.86) 62%, rgba(5, 5, 7, 0.5) 86%, transparent 100%);
+  animation: menu-in 0.7s var(--ease-page) both;
+}
+.library-menu::after { /* the footer's rule, above the three round buttons */
+  content: ""; position: absolute; left: max(1.5rem, env(safe-area-inset-left)); right: 3.2rem; bottom: calc(3.9rem + env(safe-area-inset-bottom));
+  height: 1px; background: linear-gradient(90deg, rgba(201, 162, 74, 0.5), transparent);
+}
+@keyframes menu-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.lm-head { padding-right: 1.6rem; }
+.lm-kicker { margin: 0 0 0.25rem; font-size: 0.78rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--accent); }
+.lm-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 6.4dvh, 2.1rem); line-height: 1.02; letter-spacing: 0.05em; color: var(--ink); }
+.lm-rule { display: block; width: 3.2rem; height: 1px; margin-top: clamp(0.4rem, 1.6dvh, 0.7rem); background: var(--accent); }
+.lm-books { list-style: none; margin: 0; padding: 0 1.6rem 0 0; display: grid; gap: 0.15rem; counter-reset: none; }
+.lm-book {
+  width: 100%; min-height: 44px; display: grid; grid-template-columns: 1.7rem 1fr auto; align-items: center; gap: 0.55rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.5rem; border: 0; border-left: 2px solid transparent; border-radius: 0 10px 10px 0;
+  background: transparent; color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.lm-book:hover, .lm-book:focus-visible { background: var(--gold-wash); border-left-color: rgba(201, 162, 74, 0.55); outline: none; }
+.lm-book:active { transform: scale(0.98); }
+.lm-num { font-family: var(--display); font-size: 1.05rem; color: var(--dim); text-align: center; }
+.lm-text { display: grid; gap: 0; min-width: 0; }
+.lm-name { font-family: var(--display); font-size: 1.15rem; line-height: 1.15; letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lm-state { font-size: 0.78rem; font-style: italic; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lm-mark { color: var(--dim); display: grid; }
+/* her own book: the one lit row, with its chapter */
+.lm-book.mine { min-height: 62px; padding-top: 0.4rem; padding-bottom: 0.45rem; border-left-color: var(--accent); background: linear-gradient(90deg, rgba(201, 162, 74, 0.2), rgba(201, 162, 74, 0.04)); box-shadow: inset 0 0 0 1px rgba(201, 162, 74, 0.28); }
+.lm-book.mine .lm-num, .lm-book.mine .lm-mark { color: var(--accent); }
+.lm-book.mine .lm-state { color: var(--gold-light); white-space: normal; line-height: 1.25; }
+.lm-do { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); line-height: 1.3; }
+.lm-book.shut .lm-name { color: var(--dim); }
+.lm-book.shut .lm-state { color: rgba(154, 148, 138, 0.75); }
+.lm-book.nudge { animation: hot-shut 0.5s ease; }
+.lm-note { margin: 0; padding-right: 1.6rem; font-size: 0.78rem; font-style: italic; color: var(--gold-light); }
+/* the footer row: settings, music, full screen, in the panel once the lantern is lit */
+.title-hud.in-menu { top: auto; right: auto; left: max(1.5rem, env(safe-area-inset-left)); bottom: calc(0.75rem + env(safe-area-inset-bottom)); gap: 0.55rem; animation: fade-in 0.6s ease 2.4s backwards; }
+.title-hud.in-menu .hud-btn { width: 44px; height: 44px; min-height: 44px; background: transparent; border-color: rgba(201, 162, 74, 0.3); color: var(--gold-light); opacity: 1; }
+.title-hud.in-menu .hud-btn.on { border-color: var(--accent); color: var(--accent); }
+/* the doors: bare, and the door of the touched row glows */
+.hot.open.peek i { animation: none; opacity: 1; box-shadow: 0 0 40px 10px var(--gold-glow), inset 0 0 44px rgba(232, 196, 110, 0.3); }
+.hot:not(.open).peek i, .hot.sealed.peek i { border: 1px solid rgba(232, 228, 220, 0.3); opacity: 0.7; }
+@media (max-height: 340px) { .lm-kicker { display: none; } .lm-book.mine { min-height: 54px; } }
+@media (prefers-reduced-motion: reduce) { .library-menu, .title-hud.in-menu { animation: none; } .lm-book { transition: none; } }
+.title-menu { position: fixed; z-index: 40; }
+.title-menu .sample { margin: 0; color: var(--gold-light); font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   .library.lighting .library-dark { animation-duration: 0.4s; }
   .lantern-hint, .hot i { animation: none; opacity: 1; }

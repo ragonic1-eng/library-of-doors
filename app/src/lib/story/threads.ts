@@ -22,7 +22,7 @@ export interface Threads {
  * a dead end, which the journal does hold, cut the list short: playthrough, 2026-11-15.)
  */
 export function threadsOf(book: Book, profile: Profile, endId: string, nameOf: (character: string) => string, visited: string[]): Threads {
-  const journal = (profile.journal ?? []).filter((j) => book.scenes[j.scene] && j.scene !== endId);
+  const journal = (profile.journal ?? []).filter((j) => (j.book ?? book.id) === book.id && book.scenes[j.scene] && j.scene !== endId); // this book's own entries (scene ids repeat across books)
   const been = visited.filter((id) => id !== endId); // visitedIn(profile, book.id): in the order she reached them
   const lastEnd = been.map((id) => book.scenes[id]?.type === "end" && !book.scenes[id].retryFrom).lastIndexOf(true);
   const since = new Set(been.slice(lastEnd + 1));

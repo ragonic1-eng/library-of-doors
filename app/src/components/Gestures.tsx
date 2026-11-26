@@ -9,6 +9,27 @@ import { uiSound } from "@/lib/uiSound";
 const RING = 2 * Math.PI * 46;
 
 /** The time she has left: a gold line that thins to nothing and reddens at the end (a timed gesture, 2026-11-05). */
+/** A clock that waits while the game is paused or the page is hidden (as the freeze-frame's does): `late` is called once
+ *  when `ms` of playing time have gone. Started again whenever `deps` change; `off` holds it stopped. */
+export function useClock(ms: number, paused: boolean, late: () => void, deps: unknown[], off = false) {
+  const still = useRef(paused), fn = useRef(late);
+  still.current = paused;
+  fn.current = late;
+  useEffect(() => {
+    if (off) return;
+    let spent = 0, last = performance.now();
+    const t = setInterval(() => {
+      const now = performance.now(), dt = now - last;
+      last = now;
+      if (still.current || document.visibilityState === "hidden") return;
+      spent += dt;
+      if (spent >= ms) { clearInterval(t); fn.current(); }
+    }, 100);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
 export function TimeBar({ ms, paused }: { ms: number; paused?: boolean }) {
   return (
     <div className="time-bar" aria-hidden="true">
@@ -61,6 +82,8 @@ export function CrisisPad({ a, b, ms, paused, onPick, onLate, onPulse }: { a: st
 export function TapPad({ prompt, count, within, onTap, onStart, onDone }: { prompt: string; count: number; within?: number; onTap?: () => void; /** Her first tap: a timed fight's clock starts here. */ onStart?: () => void; onDone: () => void }) {
   const [taps, setTaps] = useState(0);
   const finished = useRef(false), begun = useRef(false);
+  // The ring jumps to a new place every third tap (owner, 2026-11-25: too easy): she must find it again, fast.
+  const [hop, setHop] = useState({ x: 0, y: 0 });
   const tap = () => {
     if (finished.current) return;
     if (!begun.current) { begun.current = true; onStart?.(); }
@@ -68,6 +91,7 @@ export function TapPad({ prompt, count, within, onTap, onStart, onDone }: { prom
     setTaps((n) => {
       const next = n + 1;
       if (next >= count && !finished.current) { finished.current = true; setTimeout(onDone, 250); }
+      else if (next % 3 === 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setHop((h) => ({ x: (h.x >= 0 ? -1 : 1) * (10 + Math.random() * 16), y: -Math.random() * 12 }));
       return next;
     });
   };
@@ -78,6 +102,7 @@ export function TapPad({ prompt, count, within, onTap, onStart, onDone }: { prom
       <button
         type="button"
         className={`hold-pad tap-pad ${taps > 0 ? "struck" : ""}`}
+        style={{ translate: `${hop.x}vw ${hop.y}dvh` }}
         key={taps} // a fresh element each tap, so the strike animation plays every time
         aria-label={`${prompt} Tap quickly, ${count} times.`}
         onPointerDown={(e) => { e.preventDefault(); tap(); }}
@@ -92,14 +117,16 @@ export function TapPad({ prompt, count, within, onTap, onStart, onDone }: { prom
       </button>
       <p className="gesture-prompt">{taps > 0 ? "Again! Keep going…" : prompt}</p>
       {/* What her hand must do, said on the screen: the story's words alone ("Hold on.") did not say tap (2026-11-15). */}
-      <p className="swipe-hint" aria-hidden="true">Tap fast, again and again</p>
+      <p className="swipe-hint" aria-hidden="true">Tap fast: it will not stay still</p>
     </div>
   );
 }
 
-export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse, onProgress, onStart, holdingPrompt }: {
+export function HoldPad({ prompt, ms, within, calm, whispers, onDone, onLetGo, onPulse, onProgress, onStart, holdingPrompt }: {
   prompt: string;
   ms: number;
+  /** A threshold (her eyes opening) or a hold against a clock that ends the story: the ring stays where it is. */
+  calm?: boolean;
   /** A timed hold: how long she has to finish it (the line above thins away). */
   within?: number;
   /** Called as the ring fills (0..1), and with 0 when she lets go early. */
@@ -121,6 +148,12 @@ export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse
   const start = useRef(0), raf = useRef(0), pulse = useRef<ReturnType<typeof setInterval> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null), talk = useRef<ReturnType<typeof setInterval> | null>(null);
   const finished = useRef(false), holding = useRef(false), begun = useRef(false);
+  // Hold steady (owner, 2026-11-25: too easy): on a long hold the ring drifts and her finger must stay on it, or it
+  // slips and the hold begins again. Never where letting go is itself a choice, nor against a clock that ends the
+  // story, nor on the short holds that open a book, nor with reduced motion.
+  const drift = ms >= 3000 && !onLetGo && !within && !calm && typeof matchMedia === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [slipped, setSlipped] = useState(false);
+  const padEl = useRef<HTMLButtonElement>(null);
 
   const stopTimers = () => {
     cancelAnimationFrame(raf.current);
@@ -165,16 +198,25 @@ export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse
     setProgress(0); // "Hold on" means the whole way through
     onProgress?.(0);
   };
+  /** Her finger moved while holding: off the drifting ring, it slips. */
+  const stay = (cx: number, cy: number) => {
+    if (!drift || !holding.current || finished.current) return;
+    const r = padEl.current?.getBoundingClientRect();
+    if (!r) return;
+    if (Math.hypot(cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)) > r.width * 0.62) { up(); setSlipped(true); setTimeout(() => setSlipped(false), 1400); }
+  };
 
   return (
-    <div className={`gesture hold ${held ? "held" : ""}`}>
+    <div className={`gesture hold ${held ? "held" : ""} ${drift ? "drift" : ""}`}>
       {within && <TimeBar ms={within} />}
       {whisper && <p key={whisper} className="gesture-whisper">{whisper}</p>}
       <button
         type="button"
         className="hold-pad"
-        aria-label={`${prompt} Press and hold.`}
+        ref={padEl}
+        aria-label={`${prompt} Press and hold${drift ? ", and stay on the ring as it moves" : ""}.`}
         onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* not a live pointer */ } down(); }}
+        onPointerMove={(e) => stay(e.clientX, e.clientY)}
         onPointerUp={up}
         onPointerCancel={up}
         onLostPointerCapture={up}
@@ -188,8 +230,8 @@ export function HoldPad({ prompt, ms, within, whispers, onDone, onLetGo, onPulse
         </svg>
         <span className="hold-flame" aria-hidden="true" />
       </button>
-      <p className="gesture-prompt">{held ? (holdingPrompt ?? "Don't let go…") : prompt}</p>
-      {!held && <p className="swipe-hint" aria-hidden="true">Press and hold the ring</p>}
+      <p className="gesture-prompt">{held ? (holdingPrompt ?? "Don't let go…") : slipped ? "It slipped. Again." : prompt}</p>
+      {!held && <p className="swipe-hint" aria-hidden="true">{drift ? "Press and hold the ring, and stay on it" : "Press and hold the ring"}</p>}
     </div>
   );
 }
@@ -202,6 +244,10 @@ export function SwipePad({ prompt, onDone, cut, within, onStart }: { prompt: str
   const from = useRef(0);
   const down = useRef(false); // read at once by each move (state would lag behind a fast flick)
   const begun = useRef(false);
+  // One quick stroke (owner, 2026-11-25: too easy): a drag that takes longer than this springs back.
+  const QUICK_MS = 650;
+  const since = useRef(0);
+  const [slow, setSlow] = useState(false);
 
   const finish = () => {
     if (open) return;
@@ -216,6 +262,7 @@ export function SwipePad({ prompt, onDone, cut, within, onStart }: { prompt: str
     const r = track.current?.getBoundingClientRect();
     if (!r) return;
     const k = Math.max(0, Math.min(1, (clientX - from.current) / ((r.width - 56) * 0.55)));
+    if (k > 0.05 && k < 1 && performance.now() - since.current > QUICK_MS) { down.current = false; setDragging(false); setX(0); setSlow(true); return; }
     setX(k);
     if (k >= 1) finish();
   };
@@ -234,6 +281,8 @@ export function SwipePad({ prompt, onDone, cut, within, onStart }: { prompt: str
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } }}
         onPointerDown={(e) => {
           from.current = e.clientX;
+          since.current = performance.now();
+          setSlow(false);
           if (!begun.current) { begun.current = true; onStart?.(); }
           down.current = true;
           setDragging(true);
@@ -247,7 +296,7 @@ export function SwipePad({ prompt, onDone, cut, within, onStart }: { prompt: str
         <span className="swipe-label">{prompt}</span>
         <span className={`swipe-thumb ${dragging ? "dragging" : ""}`} style={{ left: `calc(${x} * (100% - 56px))` }} aria-hidden="true">{cut ? "⟋" : "›"}</span>
       </div>
-      <p className="swipe-hint" aria-hidden="true">Swipe right →</p>
+      <p className="swipe-hint" aria-hidden="true">{slow ? "Too slow. One quick stroke →" : "Swipe right, in one quick stroke →"}</p>
     </div>
   );
 }
@@ -268,17 +317,28 @@ export function pictureBox() {
   return { left: r.left + (r.width - w) * px, top: r.top + (r.height - h) * (py ?? 0.5), w, h };
 }
 
-/** Find something in the picture: she taps where it is. A wrong tap ripples and says so; left untimed, the thing
- *  glows after a while so she is never stuck. */
+/** Find something in the picture, by her own light (owner, 2026-11-25: "some mini game are too easy for a 38 yr old
+ *  lady ... make it more exciting"): the picture goes dark and her finger carries a circle of light across it; the thing
+ *  glints only while the light is near, and a tap on it finds it. A wrong tap says whether she is warmer or colder; left
+ *  alone for a while, the thing glows so she is never stuck. The spot is always on the screen: the picture is cropped to
+ *  fill a long phone, which cut the top and bottom tenth off, and a spot there could not be touched (owner: "some
+ *  tapping point is out of screen"): it is drawn in to the nearest place she can reach, clear of the words below. */
 export function FindPad({ prompt, spot, done: won, onMiss, onDone }: { prompt: string; spot: { x: number; y: number; r: number }; done?: string; onMiss?: () => void; onDone: () => void }) {
   const [miss, setMiss] = useState<{ x: number; y: number; k: number } | null>(null);
   const [found, setFound] = useState<{ x: number; y: number } | null>(null);
   const [hint, setHint] = useState<{ x: number; y: number } | null>(null);
   const [say, setSay] = useState(prompt);
-  const done = useRef(false);
-  const at = () => { const b = pictureBox(); return b && { x: b.left + spot.x * b.w, y: b.top + spot.y * b.h, b }; };
+  const [light, setLight] = useState<{ x: number; y: number } | null>(null); // where her light is (the middle until she touches)
+  const done = useRef(false), from = useRef<{ x: number; y: number } | null>(null), last = useRef(Infinity);
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const at = () => {
+    const b = pictureBox();
+    if (!b) return null;
+    const m = 34, floor = window.innerHeight - Math.min(120, window.innerHeight * 0.3); // the words sit along the bottom
+    return { x: Math.min(window.innerWidth - m, Math.max(m, b.left + spot.x * b.w)), y: Math.min(floor, Math.max(m, b.top + spot.y * b.h)), b };
+  };
   useEffect(() => {
-    const t = setTimeout(() => { const p = at(); if (p && !done.current) { setHint({ x: p.x, y: p.y }); setSay("There. Something catches the light."); } }, 14000);
+    const t = setTimeout(() => { const p = at(); if (p && !done.current) { setHint({ x: p.x, y: p.y }); setSay("There. Something catches the light."); } }, 20000);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const finish = (x: number, y: number) => {
@@ -287,33 +347,44 @@ export function FindPad({ prompt, spot, done: won, onMiss, onDone }: { prompt: s
     uiSound("open");
     setTimeout(onDone, won ? 2200 : 900); // the find blooms gold (and its result is read), then the story goes on
   };
-  const tap = (cx: number, cy: number) => {
+  const reach = (p: NonNullable<ReturnType<typeof at>>) => Math.max(spot.r * p.b.h, 30); // a fingertip's worth of slack on a small screen
+  /** Her finger lifts: on the thing, it is found; a plain tap elsewhere is a miss (a drag was only her looking). */
+  const lift = (cx: number, cy: number) => {
     if (done.current) return;
     const p = at();
     if (!p) return;
-    // within r of the spot, measured in picture heights (a fingertip's worth of slack on a small screen)
-    const d = Math.hypot(cx - p.x, cy - p.y), near = Math.max(spot.r * p.b.h, 30);
-    if (d <= near) { finish(p.x, p.y); return; }
+    const d = Math.hypot(cx - p.x, cy - p.y);
+    if (d <= reach(p)) { finish(p.x, p.y); return; }
+    const dragged = from.current ? Math.hypot(cx - from.current.x, cy - from.current.y) > 16 : false;
+    if (dragged) return;
     onMiss?.();
     setMiss({ x: cx, y: cy, k: Date.now() });
-    setSay("Not there. Look again.");
+    setSay(last.current === Infinity ? "Not there. Look again." : d < last.current ? "Warmer." : "Colder.");
+    last.current = d;
   };
+  const p = light && !found ? at() : null;
+  const near = !!p && !!light && Math.hypot(light.x - p.x, light.y - p.y) < reach(p) * 2.2; // the light is on it: it glints
   return (
     <>
       <div
         className="find-field"
         role="button"
         tabIndex={0}
-        aria-label={`${prompt} Tap it in the picture, or press Enter.`}
-        onPointerDown={(e) => { e.preventDefault(); tap(e.clientX, e.clientY); }}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const p = at(); if (p) finish(p.x, p.y); } }}
+        aria-label={`${prompt} Move your finger to search, tap it when you see it, or press Enter.`}
+        onPointerDown={(e) => { e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* not a live pointer */ } from.current = { x: e.clientX, y: e.clientY }; setLight({ x: e.clientX, y: e.clientY }); }}
+        onPointerMove={(e) => { if (from.current || e.pointerType === "mouse") setLight({ x: e.clientX, y: e.clientY }); }}
+        onPointerUp={(e) => { lift(e.clientX, e.clientY); from.current = null; }}
+        onPointerCancel={() => { from.current = null; }}
+        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const q = at(); if (q) finish(q.x, q.y); } }}
       />
+      {!found && !still && <div className="find-dark" style={light ? { ["--fx" as string]: `${light.x}px`, ["--fy" as string]: `${light.y}px` } : undefined} aria-hidden="true" />}
+      {near && p && !hint && <span className="find-glint" style={{ left: p.x, top: p.y }} aria-hidden="true" />}
       {miss && <span key={miss.k} className="find-miss" style={{ left: miss.x, top: miss.y }} aria-hidden="true" />}
       {hint && !found && <span className="find-hint" style={{ left: hint.x, top: hint.y }} aria-hidden="true" />}
       {found && <span className="find-found" style={{ left: found.x, top: found.y }} aria-hidden="true" />}
       <div className="gesture find">
         <p className="gesture-prompt">{found ? (won ?? "Found.") : say}</p>
-        {!found && <p className="swipe-hint" aria-hidden="true">Tap it in the picture</p>}
+        {!found && <p className="swipe-hint" aria-hidden="true">{still ? "Tap it in the picture" : "Search with your finger, then tap it"}</p>}
       </div>
     </>
   );
@@ -346,6 +417,8 @@ export function TracePad({ prompt, shape, done, onBreak, onDone }: { prompt: str
   const [stroke, setStroke] = useState<[number, number][]>([]);
   const [state, setState] = useState<"ready" | "drawing" | "broken" | "sealed">("ready");
   const drawing = useRef(false);
+  // From memory (owner, 2026-11-25: too easy): the guide fades as she begins to draw; after two broken lines it stays.
+  const [breaks, setBreaks] = useState(0);
   const point = (e: React.PointerEvent): [number, number] | null => {
     const r = pad.current?.getBoundingClientRect();
     return r ? [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height] : null;
@@ -361,12 +434,13 @@ export function TracePad({ prompt, shape, done, onBreak, onDone }: { prompt: str
     drawing.current = false;
     if (judge(stroke)) { setState("sealed"); uiSound("door"); setTimeout(onDone, done ? 2200 : 900); return; }
     onBreak?.();
+    setBreaks((n) => n + 1);
     setState("broken");
     setTimeout(() => { setStroke([]); setState("ready"); }, 900);
   };
   const d = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${(x * 100).toFixed(1)} ${(y * 100).toFixed(1)}`).join(" ");
   return (
-    <div className={`gesture trace ${state}`}>
+    <div className={`gesture trace ${state} ${breaks < 2 ? "memory" : ""}`}>
       <svg
         ref={pad}
         className="trace-pad"
@@ -391,7 +465,8 @@ export function TracePad({ prompt, shape, done, onBreak, onDone }: { prompt: str
         <circle className="trace-start" cx={guide[0][0] * 100} cy={guide[0][1] * 100} r="3.2" />
         {stroke.length > 1 && <path className="trace-ink" d={d(stroke)} />}
       </svg>
-      <p className="gesture-prompt">{state === "sealed" ? (done ?? "It holds.") : state === "broken" ? "The line breaks. Again." : prompt}</p>
+      <p className="gesture-prompt">{state === "sealed" ? (done ?? "It holds.") : state === "broken" ? (breaks >= 2 ? "The line breaks. It stays lit this time." : "The line breaks. Again.") : prompt}</p>
+      {state === "ready" && breaks < 2 && <p className="swipe-hint" aria-hidden="true">Look well: it fades as you draw</p>}
     </div>
   );
 }
@@ -400,7 +475,8 @@ const shuffled = <T,>(xs: T[]) => xs.map((x) => [Math.random(), x] as const).sor
 
 /** A battle of wits: each round the foe speaks and she picks the answer that beats it before the line thins away.
  *  A wrong or late answer calls onFail (a dead end) when given; otherwise the foe laughs and it starts again. */
-export function DuelPad({ prompt, foe, rounds, within, done, onWrong, onFail, onDone }: {
+export function DuelPad({ prompt, foe, rounds, within, done, paused, onWrong, onFail, onDone }: {
+  paused?: boolean; // the menu is open or the game is on hold: the round's clock waits (audit, 2026-11-25: a phone call lost her the duel)
   prompt: string;
   done?: string;
   foe: string;
@@ -425,11 +501,9 @@ export function DuelPad({ prompt, foe, rounds, within, done, onWrong, onFail, on
     if (onFail) { over.current = true; setTimeout(onFail, 900); return; }
     setTimeout(() => { goTo(0); setTries((n) => n + 1); }, 1400);
   };
-  useEffect(() => {
-    if (verdict) return;
-    const t = setTimeout(wrong, within);
-    return () => clearTimeout(t);
-  }, [round, tries, verdict]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Each round is quicker than the last (owner, 2026-11-25: too easy): the whole time, then three quarters, then six tenths.
+  const pace = Math.round(within * ([1, 0.75, 0.6][round] ?? 0.6));
+  useClock(pace, !!paused, wrong, [round, tries, verdict], !!verdict);
   const pick = (i: number) => {
     if (over.current || verdict) return;
     if (i !== r.answer) { wrong(); return; }
@@ -443,7 +517,7 @@ export function DuelPad({ prompt, foe, rounds, within, done, onWrong, onFail, on
   return (
     <div className={`gesture duel ${verdict ?? ""}`}>
       <p className="duel-prompt">{prompt}</p>
-      {!verdict && <TimeBar key={`${round}-${tries}`} ms={within} />}
+      {!verdict && <TimeBar key={`${round}-${tries}`} ms={pace} />}
       <p className="duel-round" aria-hidden="true">{rounds.map((_, i) => <i key={i} className={i < round || (i === round && verdict === "right") ? "won" : i === round ? "now" : ""} />)}</p>
       <p className="duel-foe"><span className="duel-name">{foe}</span>{won ? done : verdict === "wrong" ? (onFail ? "That is not an answer." : "Wrong. Again, from the start.") : r.line}</p>
       <ul className="duel-options">

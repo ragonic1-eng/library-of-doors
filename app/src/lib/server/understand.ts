@@ -6,9 +6,18 @@
 //               a word from another language): it is looked up on the web, and the writer is told what it is.
 //   foldMemo:   the running record of one stretch, so nothing she did there is forgotten however long she stays.
 //   portraitOf: how she plays (Profile.playerModel), refreshed now and then from her own words, so the telling suits her.
-import { gatewayJson, modelOrder, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, modelOrder, noThinking, temperatureFor } from "@/lib/server/gateway";
 import { charge } from "@/lib/server/budget";
 import type { PlayerModel, Profile } from "@/lib/story/types";
+import { ADULT_LINE } from "@/lib/story/limits";
+
+// The OpenAI models on this gateway sit behind Azure's content filter, which refuses an adult line outright (owner's
+// play, 2026-11-25: every read and every fold of her stretch failed, so the story forgot what she had done). For such a
+// line the others go first: Claude Haiku kept the record in 4 s, GLM in 8 s; the filtered ones stay last.
+const FILTERED = /^(?:gpt|o\d)/;
+export const adultFirst = (order: string[], text: string) => ADULT_LINE.test(text)
+  ? [...new Set(["claude-haiku-5-5", ...order.filter((m) => !FILTERED.test(m)), "glm-5.3-flash", ...order.filter((m) => FILTERED.test(m))])]
+  : order;
 
 const list = (v: string | undefined, d: string) => (v ?? d).split(",").map((m) => m.trim()).filter(Boolean);
 // The reader of her line: quick, cheap, three makers (the same three the ending reader trusts, measured 2026-11-15).
@@ -30,7 +39,7 @@ async function first<T>(order: string[], budgetMs: number, body: (model: string)
     const left = budgetMs - (Date.now() - T0);
     if (left < 800) break;
     try {
-      const data = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...body(model) }, left);
+      const data = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...noThinking(model), ...body(model) }, left);
       const c = data.choices?.[0], text = c?.message?.content?.trim();
       const got = text && c?.finish_reason !== "length" ? take(text) : null;
       if (got !== null) return got;
@@ -59,7 +68,7 @@ const keep = <K, V>(m: Map<K, V>, k: K, v: V) => { m.set(k, v); if (m.size > 300
 /** Does her line name something from outside the story that a storyteller might not know or could misread? The
  *  query to look it up with, or null. `known`: the names of this book's own people, places and things. */
 export async function needsLookup(line: string, known: string[], budgetMs = 2_500): Promise<string | null> {
-  const text = await fastest(READER, budgetMs, (model) => ({
+  const text = await fastest(adultFirst(READER, line), budgetMs, (model) => ({
     ...temperatureFor(model, 0),
     max_tokens: 120,
     response_format: { type: "json_schema", json_schema: { name: "lookup", strict: true, schema: { type: "object", additionalProperties: false, required: ["lookup"], properties: { lookup: { type: ["string", "null"] } } } } },
@@ -146,7 +155,7 @@ export const lookupBlock = (name: string, l: { query: string; note: string } | n
 export const MEMO_NOTES = 14;
 /** The record of the stretch so far with the newest exchange folded in: at most 14 short notes, oldest first, or null. */
 export async function foldMemo(memo: string, name: string, did: string, beat: string, budgetMs = 9_000): Promise<string | null> {
-  return first(KEEPER, budgetMs, (model) => ({
+  return first(adultFirst(KEEPER, `${did} ${beat} ${memo}`), budgetMs, (model) => ({
     ...temperatureFor(model, 0.2),
     max_tokens: 900,
     messages: [
@@ -172,7 +181,7 @@ const PORTRAIT_FROM = 4;
 export async function portraitOf(p: Profile, lines: string[], people: string[], budgetMs = 12_000): Promise<PlayerModel | null> {
   if (lines.length < PORTRAIT_FROM) return null;
   const readings = Object.entries(p.readings ?? {}).map(([book, r]) => `- ${book}: ${r.archetype}: ${r.tagline}${r.depth ? ` Strengths: ${r.depth.strengths.join(", ")}. Shadow: ${r.depth.shadow}` : ""}`).join("\n");
-  const j = await first(KEEPER, budgetMs, (model) => ({
+  const j = await first(adultFirst(KEEPER, lines.join(" ")), budgetMs, (model) => ({
     ...temperatureFor(model, 0.3),
     max_tokens: 1400,
     response_format: { type: "json_schema", json_schema: { name: "portrait", strict: true, schema: {

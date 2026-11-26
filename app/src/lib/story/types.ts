@@ -250,10 +250,11 @@ export interface Book {
   signedOff?: Record<string, string>; // batch letter -> when and by whom it was signed off (plan rule 12: no narration before)
   dense?: string[]; // batches rebuilt to the Sandman's density: one short sentence per beat, a picture on most beats
   unvoiced?: boolean; // a pilot: its narration is not recorded yet, so lines show for their reading time with no "voice did not arrive" note
-  replyWaiver?: string; // the "at" of a failed reply check the owner accepted (check-story.mjs)
+  replyWaiver?: string; // the "at" of a failed reply check the owner accepted; or "<at>+<fingerprint>" for prompts changed after it (check-story.mjs)
   replyRules?: 2; // the second set of reply rules (plan-coraline.md, section 2): the character's own mask, her turn left to her, the senses
   places?: Record<string, Place>; // the world she may roam in free play (Imagine.roam)
   sounds?: { music: string[]; ambience: string[]; sfx: Record<string, string> }; // every sound the book owns (sfx: id -> what it is), the lists a written beat may pick from
+  renamed?: Record<string, string>; // a scene id that was changed -> its new id, so a save made before the change lands in the same place (scripts/check-saves.mjs)
   feathers?: Record<string, [number, number]>; // Matthew the raven hidden in one still per chapter: still id -> his centre (0..1 of the picture's width, height)
 }
 
@@ -303,7 +304,7 @@ export interface Profile {
   playerModel: PlayerModel;
   position: { book: string; scene: string } | null; // where she last played: the book she is in now
   places?: Record<string, string>; // book id -> the scene she is at in that book (each book keeps its own place)
-  journal?: { scene: string; recap: string; choice?: string }[]; // what she has lived through, for "Story so far"
+  journal?: { scene: string; recap: string; choice?: string; book?: string }[]; // `book` since 2026-11-25: scene ids repeat across books // what she has lived through, for "Story so far"
   visited?: string[]; // Sandman scene ids reached, latest visit last (chapters, and how other books remember it)
   visitedBy?: Record<string, string[]>; // the same for every later book, kept apart because scene ids repeat between books
   checkpoints?: Record<string, Checkpoint>; // "<book>:<scene>" -> her state on arriving there, for dead ends that send her back

@@ -48,10 +48,10 @@ function narrator(t) {
   const voices = oneVoice();
   const snippet = player.slice(player.indexOf('  const playLine ='), player.indexOf('  /** Fetch a character'));
   // Everything the narrator code reaches for in the player, handed in: the recorded line is ready at once.
-  const make = new Function('book','makeLine','remoteAudio','lineUrl','lineCache','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','readingMs','mixer','attach','setLevel','softNote','URL','audible','hush',
+  const make = new Function('book','makeLine','remoteAudio','lineUrl','lineCache','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','readingMs','mixer','attach','setLevel','softNote','URL','audible','hush','unroute','waitUnpaused',
     stripTypeScriptTypes(snippet) + '\nreturn playLine;');
   const playLine = make({ id: 'sandman' }, () => ({ a: audio, ready: Promise.resolve() }), () => audio, ()=>'test.mp3', {current:new Map()}, stoppers, playing,
-    ()=>ducks++, ()=>ducks--, pausedRef, {current:1}, watchPlayback, ()=>2200, {current:null}, ()=>{}, ()=>{}, ()=>{}, {revokeObjectURL(){}}, voices.audible, voices.hush);
+    ()=>ducks++, ()=>ducks--, pausedRef, {current:1}, watchPlayback, ()=>2200, {current:null}, ()=>{}, ()=>{}, ()=>{}, {revokeObjectURL(){}}, voices.audible, voices.hush, ()=>{}, async()=>{});
   const ended = playLine('Slow dramatic speech.', ()=>shown++);
   return {tick,audio,pausedRef,stoppers,playing,ended,shown:()=>shown,ducks:()=>ducks};
 }
@@ -122,8 +122,8 @@ function character(t, text = 'A long and slow character reply.') {
   const voices=oneVoice();
   const snippet=player.slice(player.indexOf('  const playVoice ='),player.indexOf('  /** A whole reply'));
   // A voice here is a whole take (a file), not one played as it arrives: PcmFeed is a class nothing here is made from.
-  const make=new Function('useCallback','Audio','URL','setTalking','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','speechChunks','waitUnpaused','mixer','levelVoice','PcmFeed','playFeed','voiceMissed','phoneVoiceRef','softNote','sleep','audible','hush',stripTypeScriptTypes(snippet)+'\nreturn playVoice;');
-  const playVoice=make(f=>f,function(){return a;},{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>revoked++},()=>{},stoppers,playing,()=>ducks++,()=>ducks--,pausedRef,{current:1},watchPlayback,speechChunks,async()=>{},{current:null},async()=>false,class PcmFeed{},()=>{throw new Error('not a streamed voice')},{current:false},{current:false},()=>{},async()=>{},voices.audible,voices.hush);
+  const make=new Function('useCallback','Audio','URL','setTalking','stoppers','playing','duck','unduck','pausedRef','speedRef','watchPlayback','speechChunks','waitUnpaused','mixer','levelVoice','PcmFeed','playFeed','voiceMissed','phoneVoiceRef','softNote','sleep','audible','hush','unroute','feedVolume',stripTypeScriptTypes(snippet)+'\nreturn playVoice;');
+  const playVoice=make(f=>f,function(){return a;},{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>revoked++},()=>{},stoppers,playing,()=>ducks++,()=>ducks--,pausedRef,{current:1},watchPlayback,speechChunks,async()=>{},{current:null},async()=>false,class PcmFeed{},()=>{throw new Error('not a streamed voice')},{current:false},{current:false},()=>{},async()=>{},voices.audible,voices.hush,()=>{},{current:null});
   const voice=playVoice(Promise.resolve(new Blob(['audio'])),text);
   return {a,tick,stoppers,playing,voice,ducks:()=>ducks,revoked:()=>revoked};
 }
@@ -189,11 +189,11 @@ test('a beat sound effect plays once, can be switched off, and fades out when th
   const made = [], faded = [];
   class FakeAudio { constructor(src) { this.src = src; this.paused = false; made.push(this); } play() { return Promise.resolve(); } pause() { this.paused = true; } }
   const snippet = player.slice(player.indexOf('  const playSfx ='), player.indexOf('  const assetUrl ='));
-  const make = new Function('remoteAudio','media','book','SFX_VOLUME','sfxOnRef','sfxPlaying','fadeTo','mixer','attach','setLevel',
+  const make = new Function('remoteAudio','media','book','SFX_VOLUME','sfxOnRef','sfxPlaying','fadeTo','mixer','attach','setLevel','unroute',
     stripTypeScriptTypes(snippet) + '\nreturn { playSfx, fadeOutSfx };');
   const sfxOnRef = { current: true }, sfxPlaying = { current: new Set() };
   const { playSfx, fadeOutSfx } = make((src) => new FakeAudio(src), (p) => `/clips/${p}`, { id: 'sandman' }, 0.7, sfxOnRef, sfxPlaying,
-    (a, v) => { faded.push([a, v]); return Promise.resolve(); }, { current: null }, () => {}, (a, v) => { a.volume = v; });
+    (a, v) => { faded.push([a, v]); return Promise.resolve(); }, { current: null }, () => {}, (a, v) => { a.volume = v; }, () => {});
   playSfx('glass-break');
   assert.equal(made.length, 1);
   assert.equal(made[0].src, '/clips/sandman/audio/sfx/glass-break.mp3');

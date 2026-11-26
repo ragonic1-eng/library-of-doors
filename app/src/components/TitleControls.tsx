@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import VERSIONS from "@/content/media-versions.json";
-import { uiAudio } from "@/lib/uiSound";
+import { uiAudio, uiSound } from "@/lib/uiSound";
+import TitleSettings from "@/components/TitleSettings";
 
 // The start screen's music, full-screen button and first tap (owner, 2026-11-04: "the start screen doesn't have any
 // music", "no full screen button at start screen"). A phone plays no sound before a tap, so the first tap opens the
@@ -68,6 +69,7 @@ export default function TitleControls() {
   const [open, setOpen] = useState(false); // past the first tap
   const [fs, setFs] = useState({ on: false, can: false });
   const [music, setMusic] = useState(true);
+  const [settings, setSettings] = useState(false); // the main menu's Settings (owner, 2026-11-25: there was none)
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the setting lives in localStorage, read after mount
@@ -86,7 +88,15 @@ export default function TitleControls() {
     const leave = () => stopMusic(900);
     document.addEventListener("lod:lantern", lantern);
     document.addEventListener("lod:door", leave);
+    // Settings changed the music's switch or level: the theme follows at once.
+    const tune = () => { const on = musicWanted(); setMusic(on); if (on) startMusic(); else stopMusic(600); };
+    document.addEventListener("lod:music", tune);
+    // The theme waits while the page is hidden (another app, a locked screen) and comes back with it (audit, 2026-11-25).
+    const hidden = () => { if (document.visibilityState === "hidden") audio?.pause(); else if (audio && musicWanted() && (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive) startMusic(); };
+    document.addEventListener("visibilitychange", hidden);
     return () => {
+      document.removeEventListener("lod:music", tune);
+      document.removeEventListener("visibilitychange", hidden);
       document.removeEventListener("fullscreenchange", sync);
       document.removeEventListener("lod:lantern", lantern);
       document.removeEventListener("lod:door", leave);
@@ -104,17 +114,21 @@ export default function TitleControls() {
 
   return (
     <>
-      <div className={`hud title-hud ${open ? "" : "dim"}`}>
+      <div className={`hud title-hud ${open ? "in-menu" : "dim"}`}>
         {fs.can && (
           <button className="hud-btn" aria-label={fs.on ? "Exit full screen" : "Full screen"} title={fs.on ? "Exit full screen" : "Full screen"}
             onClick={() => void (fs.on ? document.exitFullscreen().catch(() => {}) : enterImmersive())}>
             {fs.on ? "⤡" : "⤢"}
           </button>
         )}
+        <button className="hud-btn" aria-label="Settings" title="Settings" aria-haspopup="dialog" onClick={() => { uiSound("tap"); setOpen(true); setSettings(true); }}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg>
+        </button>
         <button className={`hud-btn ${music ? "on" : ""}`} aria-label={music ? "Music off" : "Music on"} aria-pressed={music} title={music ? "Music off" : "Music on"} onClick={toggleMusic}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="16.5" cy="16" r="2.5" fill="currentColor" />{!music && <path d="M4 4l16 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}</svg>
         </button>
       </div>
+      {settings && <TitleSettings onClose={() => setSettings(false)} fs={fs} onFullscreen={() => void (fs.on ? document.exitFullscreen().catch(() => {}) : enterImmersive())} />}
     </>
   );
 }

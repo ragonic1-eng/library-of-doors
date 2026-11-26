@@ -12,7 +12,7 @@ const route = read('src/app/api/picture/route.ts'), panel = read('src/components
 test('the shot is studied before it is drawn, from the whole moment and its history', () => {
   assert.match(route, /async function planShot\(/);
   assert.match(route, /const PLANNERS = \(process\.env\.MODEL_PICTURE_PLAN \?\? "gpt-5\.4-mini,gemini-3\.6-flash,gpt-4\.1-mini"\)/);
-  assert.match(route, /faceOnly\(p\.card\.look\)/, 'the planner is never sent clothes (a content filter refused five plans in eight)');
+  assert.match(route, /faceOnly\(p\.look\)/, 'the planner is never sent clothes (a content filter refused five plans in eight)');
   assert.match(route, /Keep every detail of what she said she does exactly/);
   assert.match(route, /What she does, in her own words/);
   assert.match(route, /WHAT STAYS DONE IN THIS HOUSE/, 'her lasting marks reach the planner');
@@ -42,7 +42,7 @@ test('bodies, contact and the thing she named are guarded in the prompt and by t
   assert.match(route, /THE LAST TRY OF THIS PICTURE FAILED THESE CHECKS/, 'a second try is told what failed');
   assert.match(route, /const MINOR = new Set\(\["same_light", "shows_moment", "heroine_clothes"\]\)/);
   assert.match(route, /WHAT SHE DID IS SHOWN AS IT IS: nothing softened/);
-  assert.match(panel, /signal: AbortSignal\.timeout\(95_000\)/);
+  assert.match(panel, /signal: AbortSignal\.timeout\(95_000\) \}\);/); // never let go because she typed on (2026-11-26)
 });
 
 // Owner, 2026-11-23: "We can slowly transite from seeing aurie in scene to FPS view". Live pictures first: what she

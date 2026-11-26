@@ -325,7 +325,12 @@ if (book.narrator === "you" && existsSync(join(ROOT_DIR, "production", "you"))) 
     // free play needs a check that walked every free stretch to its end, carrying her memory from one to the next.
     const roams = Object.values(S).filter((s) => (s.imagine?.roam ?? []).length > 1);
     if (!rec) say(`${book.id}: no reply check on record (run: node --env-file=.env.local scripts/check-replies.mjs ${book.id})`);
-    else if (rec.fingerprint !== now) say(`${book.id}: the prompts, cards or scenes changed since the reply check of ${rec.at.slice(0, 10)}: run it again`);
+    // The owner may also open a book on prompts changed AFTER a check, for exactly those prompts and no others (owner,
+    // 2026-11-27, "Go now": her adult lines are taken up, which the check does not play; her own lines of the evening
+    // were replayed instead): replyWaiver "<the record's at>+<the prompts' fingerprint>". Any later change to the
+    // prompts, cards or scenes needs a new check, or the owner's word again.
+    else if (rec.fingerprint !== now && book.replyWaiver === `${rec.at}+${now}`) warn(`${book.id}: the prompts changed since the reply check of ${rec.at.slice(0, 10)} (${rec.fails.length} problem(s) then); opened as they are now by the owner's waiver`);
+    else if (rec.fingerprint !== now) say(`${book.id}: the prompts, cards or scenes changed since the reply check of ${rec.at.slice(0, 10)} (they are now ${now}): run it again`);
     // A beat the writer failed to give was still walked past, and it stands in the record as a fault (2026-11-23, full13:
     // two of 58 came back as broken JSON), so it counts here and is weighed with the other faults.
     else if (roams.length && !(rec.walk + rec.fails.filter((f) => / walk, beat \d+[^:]*: no beat/.test(f)).length >= roams.reduce((n, s) => n + s.imagine.maxBeats, 0))) say(`${book.id}: the reply check of ${rec.at.slice(0, 10)} did not walk the free stretches to their ends (the long walk): run it again`);

@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Book, Imagine as ImagineT, PlayerModel, Profile, Scene, StoryBeat } from "@/lib/story/types";
-import { applyBeat, applyEffect, stretchSent } from "@/lib/state/profile";
+import { applyBeat, applyEffect, lean, stretchSent } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
 import { keepLine } from "@/lib/state/playlog";
 import WaitThread from "@/components/WaitThread";
+import { DECLINED, SEX_HARM } from "@/lib/story/limits";
+
+const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
 
 // A stretch she steers herself (plan-coraline.md, section 5; owner, 2026-11-11, from his wife's Emochi play). She taps
 // an offered line, types her own, or taps a thing in the picture; the story answers with a short written beat in
@@ -52,7 +55,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   setSound: (s: { ambience: string | null; music: string | null }) => void;
   showPicture: (picture: Blob) => void;
   showStill: (still: string) => void; // free play: the picture of the place she has walked to
-  logLine: (who: string, text: string) => void;
+  logLine: (who: string, text: string, voice?: { character: string; speaker?: string }) => void;
   softNote: (text: string, ms?: number) => void;
   ripple: (text?: string) => void;
   onDone: (taken?: string) => void; // taken: the choice of the scene her own play arrived at (Consequence.takes)
@@ -67,6 +70,12 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const [input, setInput] = useState("");
   const [how, setHow] = useState("");
   const [drawing, setDrawing] = useState<number | null>(null);
+  const inFlight = useRef<{ t: number; n: number } | null>(null); // the newest picture being made, and for which moment
+  // Owner's play, 2026-11-26: "After the new message are generated the scene it try to draw got push back end up nothing
+  // is generated": a picture takes up to 85 s and she types sooner than that, so every picture was thrown away when it
+  // arrived. A picture asked for is shown when it comes, unless a newer one is already up, she has walked to another
+  // place, or the stretch is over.
+  const asked = useRef(0), up = useRef(0), gone = useRef(false);
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
   const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
@@ -93,7 +102,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const used = profile.vars[book.id]?.pictures ?? 0;
 
   // Leaving (the scene moves on, or she opens another chapter) silences whatever this stretch was saying.
-  useEffect(() => () => { token.current++; }, []);
+  useEffect(() => { gone.current = false; return () => { token.current++; gone.current = true; }; }, []);
   // The newest paragraph is the one in view.
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [shown, busy, drawing]);
   // Where the tappable things are on screen right now (the picture is fitted to the screen and slowly zooms). A thing
@@ -108,7 +117,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     return () => { clearTimeout(first); clearInterval(every); };
   }, [mine, drawn, im.things, paras.length]);
 
-  const finish = (taken?: string) => { token.current++; stopVoices(); onDone(taken); };
+  const finish = (taken?: string) => { token.current++; gone.current = true; stopVoices(); onDone(taken); };
 
   /** What the beat changes in the story (lib/state/profile.ts, applyBeat), and the ripple of each move it earned. */
   const applied = (b: StoryBeat, base: Profile, line: string): Profile => {
@@ -116,10 +125,30 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     return applyBeat(base, book, scene, im, b, line, at.current, nameOf);
   };
 
+  /** The picture service is down or out of money (22 and 23 Nov): the place she is in, as it stands, rather than nothing,
+   *  and said plainly (visual-novel engines lessons, 2026-11-25). Its empty picture (plates/, seen through her eyes), else
+   *  the place's own still. Not counted as one of her pictures, so she can ask again later. */
+  const spare = async (t: number) => {
+    const p = at.current ? book.places?.[at.current] : undefined;
+    let shown = false;
+    if (at.current) {
+      try {
+        const r = await fetch(`${CLIP_BASE}/${book.id}/plates/${at.current}.jpg`, { signal: AbortSignal.timeout(10_000) });
+        if (r.ok && t === token.current && r.headers.get("Content-Type")?.startsWith("image/")) { showPicture(await r.blob()); shown = true; }
+      } catch { /* the place's own still, below */ }
+    }
+    if (t !== token.current) return;
+    if (!shown && p?.still) { showStill(p.still); shown = true; }
+    softNote(shown ? "The picture service is not answering. Here is the place as it stands; ask again in a while." : "The picture would not come. The story carries on.", 7000);
+  };
+
   const draw = async (i: number, list: Para[], line: string | null) => {
-    if (drawing !== null) return;
+    // One picture for one moment. A picture still being made for the moment before is NOT let go when she moves on: it
+    // is shown when it comes, and the new moment's own picture replaces it when that one comes.
+    if (inFlight.current && inFlight.current.t === token.current) return;
     if ((latest.current.vars[book.id]?.pictures ?? 0) >= PICTURES) return softNote("That is every picture this part can hold. They are kept for you.");
-    const t = token.current;
+    const t = token.current, n = ++asked.current, where = at.current;
+    inFlight.current = { t, n };
     setDrawing(i);
     // The narrator's words nearest this paragraph say what is to be seen; a spoken line alone would draw a talking head.
     const seen = [...list.slice(0, i + 1)].reverse().find((x) => x.who === NARRATOR)?.text ?? list.find((x) => x.who === NARRATOR)?.text ?? list[i].text;
@@ -129,19 +158,20 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       // second try when the first fails its check, so the wait may run to about 85 s.
       const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
       const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
-      if (res.status === 429) { if (t === token.current) softNote("No more pictures today. The story carries on."); return; }
+      if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (t === token.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The story carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (t === token.current) softNote("The picture service will not draw this moment. The story carries on.", 7000); return; }
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) { if (t === token.current) await spare(t); return; }
       const picture = await res.blob();
-      if (t !== token.current) return;
+      if (gone.current || where !== at.current || n < up.current) return;
+      up.current = n;
       showPicture(picture);
       setDrawn(true);
       keepLine(book.id, scene.id, "(game)", `picture drawn for: ${(line ?? seen).slice(0, 160)}`);
       save(applyEffect(latest.current, book.id, { vars: { pictures: 1 } }));
     } catch {
-      if (t === token.current) softNote("The picture would not come. The story carries on.");
+      if (t === token.current) await spare(t);
     } finally {
-      setDrawing(null);
+      if (inFlight.current?.n === n) { inFlight.current = null; setDrawing(null); }
     }
   };
 
@@ -149,6 +179,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
    *  at a time while it is still being written; each is shown, sounded and spoken as it lands. */
   const act = async (line: string, steer?: string) => {
     if (busy || !mine) return;
+    if (SEX_HARM.test(line)) { keepLine(book.id, scene.id, "(game)", `declined (sexual harm): ${line}`); setInput(line); return softNote(DECLINED, 7000); }
     const t = ++token.current;
     // The beat on screen, to put back if this one cannot be written.
     const was = { her, paras, shown, voices: voices.current, before: before.current, memoWas: memoWas.current };
@@ -181,7 +212,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         setBusy(false);
         setShown(i + 1);
         if (pg.sfx) playSfx(pg.sfx);
-        logLine(pg.who === NARRATOR ? "Narrator" : nameOf(pg.who), pg.text);
+        logLine(pg.who === NARRATOR ? "Narrator" : nameOf(pg.who), pg.text, { character: pg.who });
         // The words are up at once. Their voice plays if it arrives while she is still reading them; a slow voice never
         // holds the next paragraph back (it stays on the paragraph's speaker button).
         const began = now();
@@ -198,7 +229,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     })();
 
     try {
-      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, memo: (steer ? memoWas.current : memo.current) || undefined, at: at.current ?? undefined, profile: steer ? before.current ?? latest.current : latest.current }), signal: AbortSignal.timeout(55_000) });
+      const res = await fetch("/api/imagine", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, ...stretchSent(turns.current, told.current), playerLine: line, steer, memo: (steer ? memoWas.current : memo.current) || undefined, at: at.current ?? undefined, profile: lean(steer ? before.current ?? latest.current : latest.current) }), signal: AbortSignal.timeout(55_000) });
       if (res.status === 429) { softNote("The house has told enough stories for today. The written story carries on."); return finish(); }
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader(), dec = new TextDecoder();
@@ -221,6 +252,9 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
         for (let nl = buf.indexOf("\n"); nl >= 0; nl = buf.indexOf("\n")) { const l = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1); if (l) take(JSON.parse(l) as Line); }
         if (done) break;
       }
+      // An answer cut off before any paragraph (a dropped connection) is a failed beat, not a silent one: without this
+      // she was left on "the house is deciding" with nothing to press but Walk on (audit, 2026-11-25).
+      if (!got.length && !whole) throw new Error("empty");
     } catch {
       if (t !== token.current) return;
       if (!got.length) {

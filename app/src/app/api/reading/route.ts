@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/lib/story/load";
 import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
-import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { journalOf } from "@/lib/state/profile";
+import { gatewayJson, mockMode, modelOrder, reportModel, temperatureFor } from "@/lib/server/gateway";
 import type { Profile, Reading } from "@/lib/story/types";
 
 // Her Reading: the personality report at the end of a book, written once from the choices she actually made.
 // Mercy is the game's own measure and is set here, not by the model; every quoted moment must be one of her choices.
+
+// Who writes the page, in order (owner's play, 2026-11-25: her Neverwhere page never came). Claude Haiku, the talks'
+// writer, spent about a minute and answered nothing usable in the JSON shape asked for, so the page reached the phone
+// only after its 90 s had run out: it thinks before it writes, and the thinking counts against max_tokens (a three-line
+// answer took 1,400 of them), so the page was cut off empty. With room to think it wrote her Neverwhere page in 28 to
+// 41 s, four times in five; gpt-4.1's content filter refused that book's own story every time. The writers share 110 s,
+// at most 55 s each.
+const READERS = (process.env.MODEL_READING ?? "claude-haiku-5-5,gpt-4.1,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 
 const ARCHETYPES_BY_BOOK: Record<string, string[]> = {
   sandman: [
@@ -50,7 +59,22 @@ type Raw = {
 };
 type Body = { bookId: string; profile: Profile; ending: string; key: string };
 
-// Up to three models in turn, each allowed a minute for a long answer.
+/** The page's shape, given to the writer as a strict schema, so what comes back is always readable JSON (owner's play,
+ *  2026-11-25: twice in eight, Claude Haiku wrote a whole page that could not be read, and the page never came). */
+function pageSchema(lens: boolean, below: boolean) {
+  const str = { type: "string" };
+  const obj = (props: Record<string, unknown>) => ({ type: "object", additionalProperties: false, required: Object.keys(props), properties: props });
+  return obj({
+    archetype: str, tagline: str,
+    dims: obj(Object.fromEntries(DIMS.map((d) => [d.name, obj({ score: { type: "integer" }, because: str })]))),
+    depth: obj({ strengths: { type: "array", items: str }, shadow: str, fears: str, love: str }),
+    ...(lens ? { dream: obj({ title: str, realm: str, gifts: { type: "array", items: obj({ to: str, dream: str }) }, nightmare: str }) } : {}),
+    ...(below ? { below: obj({ title: str, talent: str, trade: str, cameBack: str }) } : {}),
+    moments: { type: "array", items: str }, letter: str,
+  });
+}
+
+// Up to three models in turn (READERS), sharing 110 s, at most 55 s each.
 export const maxDuration = 120;
 
 export async function POST(req: Request) {
@@ -60,7 +84,7 @@ export async function POST(req: Request) {
   const profile = cleanProfile(raw0.profile);
   const book = getBook(bookId);
   if (!book) return NextResponse.json({ error: "unknown book" }, { status: 400 });
-  const journal = (profile.journal ?? []).filter((j) => Object.hasOwn(book.scenes, j.scene)).map((j) => ({ ...j, recap: typeof j.recap === "string" ? j.recap.slice(0, 300) : "", choice: typeof j.choice === "string" ? j.choice.slice(0, 300) : undefined }));
+  const journal = journalOf(profile, book).map((j) => ({ ...j, recap: typeof j.recap === "string" ? j.recap.slice(0, 300) : "", choice: typeof j.choice === "string" ? j.choice.slice(0, 300) : undefined }));
   const choices = journal.filter((j) => j.choice).map((j) => j.choice!);
   const mercy = profile.traits?.mercy ?? 0;
   const lens = LENS[bookId];
@@ -99,16 +123,19 @@ Answer with this JSON object only, nothing before or after it:
 {"archetype": "one of: ${ARCHETYPES.join(" | ")}", "tagline": "...", "dims": {${DIMS.map((d) => `"${d.name}": {"score": 0-100, "because": "..."}`).join(", ")}}, "depth": {"strengths": ["...", "...", "..."], "shadow": "...", "fears": "...", "love": "..."},${lens ? ` "dream": {"title": "...", "realm": "...", "gifts": [{"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}, {"to": "...", "dream": "..."}], "nightmare": "..."},` : ""}${below ? ` "below": {"title": "Lady Aurie of ...", "talent": "...", "trade": "...", "cameBack": "..."},` : ""} "moments": ["...", "...", "..."], "letter": "..."}`;
     const user = `Her story, in order:\n${story || "(she made no recorded choices)"}\n\nHow the people she met feel about her now: ${relations || "unknown"}.\nAllies who came when she needed them: ${profile.vars?.[bookId]?.allies ?? 0}.${below ? `
 What she did that the story remembers: ${Object.entries(profile.flags?.[bookId] ?? {}).filter(([, v]) => v).map(([k]) => k).join(", ") || "nothing marked"}.` : ""}\nHer ending: ${book.scenes[ending]?.title ?? ending}.`;
-    for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
+    const T0 = Date.now();
+    for (const model of modelOrder(READERS[0], READERS.slice(1))) {
+      const left = 110_000 - (Date.now() - T0);
+      if (left < 10_000) break;
       let text: string;
       try {
         const j = await gatewayJson<{ choices: { message: { content: string } }[] }>("/chat/completions", {
           model,
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
           ...temperatureFor(model, 0.8),
-          max_tokens: 2400,
-          response_format: { type: "json_object" },
-        }, 60_000);
+          max_tokens: 8000, // the thinking counts against this
+          response_format: { type: "json_schema", json_schema: { name: "page", strict: true, schema: pageSchema(!!lens, below) } },
+        }, Math.min(55_000, left));
         text = j.choices?.[0]?.message?.content ?? "";
         reportModel(model, true);
       } catch (e) {
