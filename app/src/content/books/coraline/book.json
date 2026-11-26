@@ -4040,9 +4040,6 @@
         },
         {
           "card": "Ending · The plate kept warm"
-        },
-        {
-          "card": "Part Two is still being written"
         }
       ],
       "next": "3.0"
@@ -4114,9 +4111,6 @@
         },
         {
           "card": "Ending · The cat's road"
-        },
-        {
-          "card": "Part Two is still being written"
         }
       ],
       "next": "3.0"
@@ -4186,9 +4180,6 @@
         },
         {
           "card": "Ending · Home early"
-        },
-        {
-          "card": "Part Two is still being written"
         }
       ],
       "next": "3.0"
@@ -4261,9 +4252,6 @@
         },
         {
           "card": "Ending · The door locked"
-        },
-        {
-          "card": "Part Two is still being written"
         }
       ],
       "next": "3.0"
@@ -4343,7 +4331,7 @@
       "summary": "Aurie has been alone in the real flat for two days. Her parents are gone without a word. She eats toast and frozen pizza and watches television, and the neighbours are kind and do not believe anything is wrong.",
       "beats": [
         {
-          "text": "Toast. Frozen pizza. The television, talking to nobody.",
+          "text": "A day of toast. A day of frozen pizza. The television, talking to nobody.",
           "clip": "cor-3.1-alone-v",
           "cast": [
             "aurie"
@@ -4478,6 +4466,12 @@
           "haptic": "tap"
         },
         {
+          "text": "The black cat from the garden wall. However it got in, it is in.",
+          "unless": [
+            "coraline:last=2.97|2.96|2.98|2.99"
+          ]
+        },
+        {
           "text": "The cat. It wants you to follow.",
           "still": "cor-3.11-hall",
           "cast": [
@@ -4539,7 +4533,7 @@
       "summary": "In the middle of the night Aurie telephones the police. A tired, kind night-shift officer answers. He thinks it is a nightmare and a lonely evening.",
       "beats": [
         {
-          "text": "You pick up the telephone in the dark hall.",
+          "text": "Grown-ups first. You pick up the telephone in the dark hall.",
           "still": "cor-3.12-phone",
           "cast": [
             "aurie"
@@ -4628,6 +4622,10 @@
       "summary": "Night. Aurie, in her dressing gown and slippers, with a candle and an apple in each pocket, has put the black key in the lock of the small door in the drawing room and not turned it. She tells the cat a story from when she was small: her father in a wasteland of dumped cookers, shouting Run, stung thirty-nine times to her one, and walking back alone that afternoon for the glasses he had dropped. Standing there was not brave, he said. Going back, when you are scared: that was brave.",
       "beats": [
         {
+          "text": "Nobody is coming. Then you will go and fetch them yourself.",
+          "still": "cor-3.2-candle"
+        },
+        {
           "text": "Dressing gown. Slippers. A candle; the torch is dead.",
           "still": "cor-3.2-candle",
           "cast": [
@@ -4643,7 +4641,19 @@
           "sfx": "key-cold-clink"
         },
         {
-          "text": "You tell the cat a story, because it is there."
+          "text": "And the stone with the hole in it. Good for bad things, sometimes.",
+          "if": [
+            "STONE_HELD"
+          ]
+        },
+        {
+          "text": "On the mat outside your door, a stone with a hole in it. Miss Spink has left it after all. It goes in your pocket.",
+          "unless": [
+            "STONE_HELD"
+          ]
+        },
+        {
+          "text": "Your hand will not turn the key. You tell the cat a story, because it is there."
         },
         {
           "text": "You are small. A wasteland of dumped cookers. Your father turns, and shouts Run.",
@@ -4661,6 +4671,9 @@
         {
           "text": "It wasn't brave, standing there, he said. Going back, scared: that was brave.",
           "who": "dream"
+        },
+        {
+          "text": "With the key in the lock, the other place is close. Close enough, tonight, for the cat to answer."
         }
       ],
       "conversation": {
@@ -4674,7 +4687,7 @@
         "opening": "Well. Are you going to turn it, or tell me another story?",
         "exits": {
           "3.2.A": "Aurie turns the key and opens the door.",
-          "3.2.B": "Aurie locks the door again and decides to wait for the grown-ups."
+          "3.2.B": "Aurie takes the key out of the lock and decides to wait for the grown-ups."
         },
         "possibilities": [
           "If she asks whether it would go: it would not. It is a cat.",
@@ -4719,7 +4732,7 @@
         },
         {
           "id": "3.2.B",
-          "text": "*I lock it again, and wait for the grown-ups.*",
+          "text": "*I take the key out, and wait for the grown-ups.*",
           "effects": {
             "traits": {
               "courage": -1
@@ -4903,8 +4916,7 @@
           ]
         },
         {
-          "text": "Glad to be rid of you, she says. Free at last.",
-          "who": "other-mother"
+          "text": "Glad to be rid of her, says your mother in the glass. Free at last."
         }
       ],
       "choices": [
@@ -4966,6 +4978,9 @@
             "aurie",
             "other-mother"
           ]
+        },
+        {
+          "text": "The way home is locked, and she has the key."
         }
       ],
       "next": "3.4"
@@ -4983,7 +4998,7 @@
       "summary": "Grey dawn. Aurie sits on the outside steps of the other house. The black cat pushes against her. Calling cats is overrated, it says; Dinner! works.",
       "beats": [
         {
-          "text": "Grey dawn on the outside steps.",
+          "text": "You will not sleep under her roof. You sit on the outside steps until the sky goes grey.",
           "still": "cor-3.4-steps",
           "cast": [
             "aurie"
@@ -5082,7 +5097,7 @@
       "summary": "Morning in the other flat. A paper butterfly beats against the ceiling of the other bedroom; in a drawer are velvet jeans the colour of night, a smoke-grey sweater with stars and orange boots. The other mother is out fixing doors. The other father sits at his desk doing nothing, his face smoothing like rising dough until Aurie speaks. The drawing-room door is locked fast. On the mantelpiece, something new: a snow globe with two little people inside.",
       "beats": [
         {
-          "text": "A paper butterfly beats against the ceiling.",
+          "text": "Morning. There is nowhere to go but back in. In the other bedroom, a paper butterfly beats against the ceiling.",
           "still": "cor-3.5-butterfly",
           "cast": [
             "aurie"
@@ -5433,13 +5448,13 @@
         "canon": [
           "She wants to play Happy Families.",
           "She can break the proudest spirit with love, she says.",
-          "The black key is in her handbag on the table."
+          "The black key is in her apron pocket, where it went last night."
         ],
         "opening": "Happy Families, darling? Or are you going to sulk?",
         "exits": {
           "3.7.A": "Aurie tells her she is not her mother.",
           "3.7.B": "Aurie eats a beetle to show her.",
-          "3.7.C": "Aurie lunges for the black key in the handbag."
+          "3.7.C": "Aurie lunges for the black key in her apron pocket."
         },
         "possibilities": [
           "If she asks to go home: she is home.",
@@ -5481,7 +5496,7 @@
         },
         {
           "id": "3.7.C",
-          "text": "*I lunge for the key in her handbag.*",
+          "text": "*I lunge for the key in her apron pocket.*",
           "effects": {
             "traits": {
               "courage": 1
@@ -5562,7 +5577,7 @@
           ]
         },
         {
-          "text": "Hush. The beldam may be listening.",
+          "text": "Hush. The beldam may be listening. She who shut you in.",
           "who": "ghosts"
         }
       ],
@@ -5663,7 +5678,7 @@
           ]
         },
         {
-          "text": "Look through the stone, a ghost whispers.",
+          "text": "Look through the stone.",
           "who": "ghosts"
         },
         {
@@ -5686,6 +5701,12 @@
           "unless": [
             "GHOST_PROMISE"
           ]
+        },
+        {
+          "card": "End of Part Two · Look through the stone"
+        },
+        {
+          "card": "Part Three is still being written"
         }
       ]
     }
