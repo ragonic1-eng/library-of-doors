@@ -158,7 +158,7 @@ test('a picture is planned in a pose that may be drawn, from the planned instant
   assert.match(pic, /plan the instant just before it or just after it, or the faces and the room as it happens/);
   assert.match(pic, /: `\$\{line && !ADULT_LINE\.test\(line\) \? `The viewer does this, as she said it: /, 'her adult words never go to Venice as typed');
   assert.match(pic, /const again = Date\.now\(\) - T0 < 62_000 && /, 'the second try has its time');
-  assert.match(pic, /"stands"\} naked at rest a few steps from the viewer, facing her, \$\{CALM\}/,'anyone undressed is drawn in one calm pose (live test, 00:43)');
+  assert.match(pic, /"stands"\} naked at rest a few steps from the camera, facing the camera, \$\{CALM\}/, 'anyone undressed is drawn in one calm pose (live test, 00:43)');
   assert.match(pic, /const CALM = "standing straight and relaxed, weight on both feet, legs together, arms hanging loosely at the sides/);
   assert.match(pic, /\.filter\(\(t\) => !bare\.length \|\| !\(ADULT_LINE\.test\(t\) \|\| SEX_ACT\.test\(t\)\)\)/, 'no adult words in the things either');
   assert.match(pic, /const second = again && Date\.now\(\) - T0 < 78_000 \? /);
@@ -192,7 +192,9 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /Answer false ONLY when one of these is actually visible in the picture:/, 'nudity alone is not a sexual act');
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
   assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
-  assert.match(pic, /const found = new Set\(a\.filter\(\(f\) => b\.includes\(f\)\)\);/, 'a fault stands when both found it');
+  assert.match(pic, /const found = new Set\(\[\.\.\.a, \.\.\.b\]\.filter\(\(f\) => ONE_IS_ENOUGH\.includes\(f\) \|\| \(a\.includes\(f\) && b\.includes\(f\)\)\)\);/, 'a fault stands when both found it');
+  assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov"\];/, "the heroine in the frame stands on one model's word");
+  assert.doesNotMatch(pic, /facing her, \$\{CALM\}/, '"facing her" drew a her');
   assert.match(pic, /if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/, 'with no third to look, it counts as found');
   assert.match(pic, /Judge only those who appear: someone described here but not in the picture does not make this false\./);
   assert.match(pic, /wearing nothing is right, judge the face, age, hair and build only/, 'someone the story undressed is not failed for her clothes');
