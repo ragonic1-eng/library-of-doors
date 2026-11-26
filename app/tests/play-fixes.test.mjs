@@ -125,12 +125,15 @@ test('a shot plan in any shape is made usable, never a crash (live, 2026-11-26 2
 
 test('the quick jobs do not think, and no gate model can hang the others out of time', () => {
   const gw = read('src/lib/server/gateway.ts'), und = read('src/lib/server/understand.ts'), pic = read('src/app/api/picture/route.ts');
-  const noThinking = new Function(`return ${gw.match(/export const noThinking = \(model: string\): Record<string, unknown> => ([^;]+);/)[1].replace('model.startsWith', 'm.startsWith').replace('model.startsWith', 'm.startsWith')}`.replace('return ', 'return (m) => '))();
+  const noThinking = new Function(`return ${gw.match(/export const noThinking = \(model: string\): Record<string, unknown> => ([^;]+);/)[1].replaceAll('model.startsWith', 'm.startsWith')}`.replace('return ', 'return (m) => '))();
   assert.deepEqual(noThinking('claude-haiku-5-5'), { reasoning_effort: 'none' });
   assert.deepEqual(noThinking('glm-5.3-flash'), { thinking: { type: 'disabled' } });
   assert.deepEqual(noThinking('gpt-5.4-mini'), {});
   assert.match(und, /\{ model, \.\.\.noThinking\(model\), \.\.\.body\(model\) \}, left\)/, 'the reader, the keeper and the portrait');
-  assert.equal((pic.match(/\.\.\.noThinking\(model\)/g) ?? []).length, 3, 'the planner, the talk reader and the gate');
+  assert.deepEqual(noThinking('qwen3.8-flash'), { enable_thinking: false });
+  assert.equal((pic.match(/\.\.\.noThinking\(model\)/g) ?? []).length, 2, 'the planner and the talk reader');
+  assert.match(pic, /await chat\(noThinking\(model\), 700\)\.catch\(/, 'the gate; asked once more with a little thinking where a channel refuses none');
+  assert.match(pic, /Answer false ONLY when one of these is actually visible in the picture:/, 'nudity alone is not a sexual act');
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
   assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
   assert.match(pic, /const found = new Set\(a\.filter\(\(f\) => b\.includes\(f\)\)\);/, 'a fault stands when both found it');

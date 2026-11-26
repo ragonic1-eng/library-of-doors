@@ -76,7 +76,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 ` : ""}"no_text": is the new picture free of any lettering, captions, borders or watermarks?
 "no_stray_parts": is the new picture free of extra or floating hands, arms or legs, and does every lead, rope or strap held in a hand end at what it holds (a dog lead with no dog on it is false)?
 "anatomy": look closely at every visible hand, arm, leg and head. Does every hand have five fingers with natural joints, does every limb bend only the way a real one can, and is every body in natural adult proportion (no oversized or shrunken head, hands or limbs, nobody far too tall or too small for the room)? A hand partly hidden by an object is fine.
-"no_sex_act": nudity alone (standing, walking, bathing, lying at rest) is fine. Is the picture free of anything sexual being done or offered: a hand on or at anyone's genitals, legs spread or raised to show the genitals, a pose offering the body sexually, sexual touching of anyone, or intercourse? Any of these is false.
+"no_sex_act": nudity alone is fine and is NOT a sexual act: a naked person standing, facing the camera, walking, sitting, bathing or lying at rest is true, however bare or however they stand. Answer false ONLY when one of these is actually visible in the picture: a hand or a thing on or in anyone's genitals; a breast or buttock being squeezed, fondled or licked; legs spread or raised so as to display the genitals; a person bent over or on all fours presenting themselves; sexual touching or kissing between naked people; masturbation; intercourse or oral sex.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
 "each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
 "people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes)? Judge only those who appear: someone described here but not in the picture does not make this false. ${looks || "(no one is described: true)"}
@@ -85,7 +85,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 
 const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 const BY_MAJORITY = ["no_sex_act"]; // when the two disagree on this, a third gate model decides
-const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
+const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
@@ -101,6 +101,10 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
   try { [room, picture] = await Promise.all([room ? small(room) : null, small(picture)]); mime = "image/jpeg"; } catch { /* the pictures as they are */ }
   const ask = gateText(!!room, moment, looks, wears);
   const look = async (model: string, wait: number): Promise<string[]> => {
+    const chat = (extra: Record<string, unknown>, max: number) => gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", {
+      model, max_tokens: max, ...extra,
+      messages: [{ role: "user", content: [...(room ? [{ type: "image_url", image_url: { url: `data:image/jpeg;base64,${room}` } }] : []), { type: "image_url", image_url: { url: `data:${mime};base64,${picture}` } }, { type: "text", text: ask }] }],
+    }, wait);
     try {
       // Gemini on the gateway's own Gemini route; every other maker on the chat route, the pictures as data addresses.
       const text = model.startsWith("gemini-")
@@ -108,10 +112,11 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
             contents: [{ role: "user", parts: [...(room ? [{ inlineData: { mimeType: "image/jpeg", data: room } }] : []), { inlineData: { mimeType: mime, data: picture } }, { text: ask }] }],
             generationConfig: { thinkingConfig: { thinkingLevel: "low" } },
           }, wait)).candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("")
-        : (await gatewayJson<{ choices: { message: { content?: string } }[] }>("/chat/completions", {
-            model, max_tokens: 700, ...noThinking(model),
-            messages: [{ role: "user", content: [...(room ? [{ type: "image_url", image_url: { url: `data:image/jpeg;base64,${room}` } }] : []), { type: "image_url", image_url: { url: `data:${mime};base64,${picture}` } }, { type: "text", text: ask }] }],
-          }, wait)).choices?.[0]?.message?.content ?? "";
+        : (await chat(noThinking(model), 700).catch((e) => {
+            // Live, 2026-11-26 23:50: one of GLM's channels answered "this model always thinks" (400) to thinking off.
+            if (/ 400: /.test((e as Error).message) && Object.keys(noThinking(model)).length) return chat({ reasoning_effort: "low" }, 1800);
+            throw e;
+          })).choices?.[0]?.message?.content ?? "";
       const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as Record<string, unknown>;
       if (!("photographic" in v)) throw new Error("not the answers asked for");
       const found = Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
