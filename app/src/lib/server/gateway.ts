@@ -60,7 +60,7 @@ export const temperatureFor = (model: string, t: number) => (model.startsWith("c
  *  that never came): Claude Haiku and GLM think before they answer, the thinking is counted against max_tokens, and
  *  over a long prompt it used all of it, so they answered nothing or ran out of time (27 times in that day's reply
  *  check, and every reader, keeper and planner of her evening). With it off: Haiku 2 to 5 s, GLM 3 s. */
-export const noThinking = (model: string): Record<string, unknown> => (model.startsWith("claude-") ? { reasoning_effort: "none" } : model.startsWith("glm-") ? { thinking: { type: "disabled" } } : {});
+export const noThinking = (model: string): Record<string, unknown> => (model.startsWith("claude-") ? { reasoning_effort: "none" } : model.startsWith("glm-") ? { thinking: { type: "disabled" } } : model.startsWith("qwen") ? { enable_thinking: false } : {});
 // On Vercel a missing key would quietly turn every character into the offline stand-in; say so in the logs.
 if (!KEY && process.env.VERCEL) console.error("gateway: INFISTAR_API_KEY is not set; characters and voices are offline");
 
