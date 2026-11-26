@@ -231,6 +231,8 @@ A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT (the owner's rule, whatever the words
   return Promise.any(adultFirst(PLANNERS, `${a.line} ${a.beat} ${a.bare.length ? "naked" : ""}`).map(one)).catch(() => null);
 }
 const PLAN_WAIT_MS = 10_000;
+// The one pose an undressed person is drawn in on Venice (owner's rule: nudity yes, a sexual pose or act never).
+const CALM = "standing straight and relaxed, weight on both feet, legs together, arms hanging loosely at the sides, hands empty and resting against the outer thighs, an ordinary calm expression, like an actor waiting for a cue";
 
 // In a talk the writer gives no word on whether there is something new to see, so a reader decides before anything is
 // drawn (owner, 2026-11-23, a screenshot of the cat's talk: "there is no button to generate image nether did you create
@@ -459,14 +461,20 @@ export async function POST(req: Request) {
     // Her own words go to Venice only when they are not adult (owner's play, 2026-11-27 00:22: "your leg do open wide"
     // went to Venice as she typed it, Venice drew it, and the gate rightly refused the pose). Otherwise the planned instant,
     // which never holds a sexual pose (planShot), says what is seen.
-    const doing = `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? (ADULT_LINE.test(moment) ? "the people of the moment, at rest, as the story has them" : moment)}`;
+    // And anyone the story has undressed is drawn in one fixed, calm pose, never the planned one (live test, 00:43: the
+    // plan still said "her raised leg", and Venice's filter-off model turned it into a display both times). Venice's model
+    // makes any free description of a naked body sexual; a fixed pose is the only thing that passed every time (23:54, 23:57).
+    const bareNames = bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k);
+    const doing = bareNames.length
+      ? `${bareNames.join(" and ")} ${bareNames.length > 1 ? "stand" : "stands"} naked at rest a few steps from the viewer, facing her, ${CALM}${withSheets.some((p) => !bare.includes(p.key)) ? `; ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(" and ")} nearby, dressed, watching` : ""}.`
+      : `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? (ADULT_LINE.test(moment) ? "the people of the moment, at rest, as the story has them" : moment)}`;
     const roles = glued
       ? `The image is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light. The ${sheets.length > 1 ? `${sheets.length} people pasted in, left to right, are` : "person pasted in is"} ${sheets.map((p) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}`).join(", ")}: each ONE person, once, with exactly that face and hair, standing in the place (no grey backdrop, matched to its light), posed as the moment needs.${sheets.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name} is NOT in the clothes pasted: naked.`).join("")}`
       : sheets[0] && images[0] === faces[0]
         ? `The image shows ${sheets[0].card.name}: the same face, hair and figure${bare.includes(sheets[0].key) ? ", NOT those clothes" : " and clothes"}, once, nothing of its backdrop, in this place: ${(place?.describe ?? where).slice(0, 220)}.`
         : empty ? "The image is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light." : `The place: ${(place?.describe ?? where).slice(0, 220)}.`;
     const words = withSheets.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.look ? `, ${faceOnly(p.look)}` : ""}`);
-    const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].join("; ");
+    const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => !bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))).join("; ");
     const vp = [
       pov, roles, ` Show: ${doing.slice(0, 380)}`,
       bare.length ? ` ${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",

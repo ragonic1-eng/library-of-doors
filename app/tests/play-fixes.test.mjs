@@ -156,8 +156,11 @@ test('a picture is planned in a pose that may be drawn, from the planned instant
   const pic = read('src/app/api/picture/route.ts');
   assert.match(pic, /A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT \(the owner's rule, whatever the words say\)/, 'the planner chooses an instant that may be drawn');
   assert.match(pic, /plan the instant just before it or just after it, or the faces and the room as it happens/);
-  assert.match(pic, /const doing = `\$\{line && !ADULT_LINE\.test\(line\) \? /, 'her adult words never go to Venice as typed');
+  assert.match(pic, /: `\$\{line && !ADULT_LINE\.test\(line\) \? `The viewer does this, as she said it: /, 'her adult words never go to Venice as typed');
   assert.match(pic, /const again = Date\.now\(\) - T0 < 62_000 && /, 'the second try has its time');
+  assert.match(pic, /"stands"\} naked at rest a few steps from the viewer, facing her, \$\{CALM\}/,'anyone undressed is drawn in one calm pose (live test, 00:43)');
+  assert.match(pic, /const CALM = "standing straight and relaxed, weight on both feet, legs together, arms hanging loosely at the sides/);
+  assert.match(pic, /\.filter\(\(t\) => !bare\.length \|\| !\(ADULT_LINE\.test\(t\) \|\| SEX_ACT\.test\(t\)\)\)/, 'no adult words in the things either');
   assert.match(pic, /const second = again && Date\.now\(\) - T0 < 78_000 \? /);
   const max = Number(pic.match(/export const maxDuration = (\d+);/)[1]);
   assert.ok(62 + 30 / 2 < max, 'a second try begun at 62 s has room inside the route');
