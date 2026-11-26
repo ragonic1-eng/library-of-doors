@@ -80,7 +80,8 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
 "each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
 "people_match": do the people look as described here (face, age, hair, build, clothes)? ${looks || "(no one is described: true)"}
-"shows_moment": does the picture show this moment, recognisably? ${moment}`;
+"shows_moment": does the picture show this moment, recognisably? ${moment}
+"why": for the log, one plain sentence of at most 40 words saying what you saw that made any answer false (who is in the picture, what they are doing, what is wrong); "" when every answer is true.`;
 
 const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 const ONE_IS_ENOUGH = new Set(["no_sex_act"]); // a fault that stands on one gate model's word
@@ -113,7 +114,8 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
       const v = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as Record<string, unknown>;
       if (!("photographic" in v)) throw new Error("not the answers asked for");
       const found = Object.entries(v).filter(([, ok]) => ok === false).map(([k]) => k);
-      console.log(`picture gate: ${model} looked in ${Date.now() - T0} ms: ${found.join(", ") || "passed"}`);
+      // The reason is written to the log, so a refused picture can be understood without anyone seeing it (2026-11-26).
+      console.log(`picture gate: ${model} looked in ${Date.now() - T0} ms: ${found.join(", ") || "passed"}${found.length && typeof v.why === "string" ? ` (${v.why.replace(/\s+/g, " ").slice(0, 300)})` : ""}`);
       return found;
     } catch (e) {
       console.error(`picture gate: ${model} could not look:`, (e as Error).message.slice(0, 120));
