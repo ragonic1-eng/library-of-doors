@@ -4623,7 +4623,10 @@
       "beats": [
         {
           "text": "Nobody is coming. Then you will go and fetch them yourself.",
-          "still": "cor-3.2-candle"
+          "still": "cor-3.2-candle",
+          "cast": [
+            "aurie"
+          ]
         },
         {
           "text": "Dressing gown. Slippers. A candle; the torch is dead.",
@@ -4916,7 +4919,7 @@
           ]
         },
         {
-          "text": "Glad to be rid of her, says your mother in the glass. Free at last."
+          "text": "Glad to be rid of you, says your mother in the glass. Free at last."
         }
       ],
       "choices": [
