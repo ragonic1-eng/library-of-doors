@@ -5,7 +5,7 @@ import { after } from "next/server";
 import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
 import { presentAt } from "@/lib/state/profile";
-import { SEX_ACT, YOUNG } from "@/lib/story/limits";
+import { ADULT_LINE, SEX_ACT, YOUNG } from "@/lib/story/limits";
 import { adultFirst } from "@/lib/server/understand";
 import HEIGHTS from "@/content/heights.json";
 import WARDROBE from "@/content/wardrobe.json";
@@ -210,25 +210,27 @@ async function planShot(a: { title: string; place: string; line: string; beat: s
 - "lasting": what stays changed from earlier and can be seen here ([] if none).
 - "contact": every place where a hand, body or foot touches something or someone, said so that it rests on it.
 - "light": where the light comes from in this instant.
-- "undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant, by what the story says now or earlier (stripped, flashing, bathing, a gown fallen open, still naked from before); [] when nobody's do. Judge it from the story, not from any one word.`;
+- "undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant, by what the story says now or earlier (stripped, flashing, bathing, a gown fallen open, still naked from before); [] when nobody's do. Judge it from the story, not from any one word.
+A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT (the owner's rule, whatever the words say): nudity is shown plainly, but every body in the frame is at rest or in an ordinary movement, standing, sitting, kneeling, lying or walking, legs together or in a natural stride, hands away from breasts and groin. When the moment itself is a sexual display or act (legs spread or raised, touching, a pose offering the body), plan the instant just before it or just after it, or the faces and the room as it happens, never the act or display itself, and never say it in "moment", "people" or "contact".`;
   const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.look ? `: ${faceOnly(p.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}\n\nUNDRESSED NOW (they stay undressed in this frame): ${a.bare.map((k) => a.people.find((p) => p.key === k)?.card.name ?? k).join(", ") || "nobody"}`;
-  for (const [i, model] of adultFirst(PLANNERS, `${a.line} ${a.beat} ${a.bare.length ? "naked" : ""}`).entries()) {
-    const left = 22_000 - (Date.now() - T0);
-    if (left < 3_000) break;
+  // All the planners at once, each up to PLAN_WAIT_MS: the first usable plan wins (owner's play, 2026-11-27 00:22: asked
+  // one after another, two hung and the third answered at 21 s, which left the picture no time for its second try).
+  const one = async (model: string): Promise<Plan> => {
     try {
-      // The first planner gets 10 s, so a slow one leaves the next time to answer (2026-11-21: one hung for all 12;
-      // 2026-11-22, a slow gateway: at 7 s and 14 s in all, both were cut off and no shot was planned).
-      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, ...noThinking(model), response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, i === 0 ? Math.min(8_000, left) : Math.min(7_000, left)); // three planners fit the 22 s (2026-11-26: at 10 s and 9 s the third had 3 s)
+      const j = await gatewayJson<{ choices: { message: { content?: string }; finish_reason?: string }[] }>("/chat/completions", { model, ...temperatureFor(model, 0.4), max_tokens: 1600, ...noThinking(model), response_format: { type: "json_schema", json_schema: { name: "shot", strict: true, schema: PLAN_SCHEMA } }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, PLAN_WAIT_MS);
       const t = j.choices?.[0]?.message?.content ?? "";
       const plan = tidyPlan(JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)));
-      if (plan) { console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms (${plan.people.length} in frame)`); return plan; }
-      console.error(`picture: planner ${model} sent no usable plan`);
+      if (!plan) throw new Error("no usable plan");
+      console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms (${plan.people.length} in frame)`);
+      return plan;
     } catch (e) {
       console.error(`picture: planner ${model} failed:`, (e as Error).message.slice(0, 120));
+      throw e;
     }
-  }
-  return null;
+  };
+  return Promise.any(adultFirst(PLANNERS, `${a.line} ${a.beat} ${a.bare.length ? "naked" : ""}`).map(one)).catch(() => null);
 }
+const PLAN_WAIT_MS = 10_000;
 
 // In a talk the writer gives no word on whether there is something new to see, so a reader decides before anything is
 // drawn (owner, 2026-11-23, a screenshot of the cat's talk: "there is no button to generate image nether did you create
@@ -454,7 +456,10 @@ export async function POST(req: Request) {
     // view perspective. Meaning you should not see aurie in scene"). Never her outfit by name (live, 2026-11-25: Venice
     // put her raincoat and scarf on Miss Forcible).
     const pov = `FIRST-PERSON VIEW from the eyes of a grown woman (eye height ${eyes(heroineHeight)} m): she is NOT in the picture, no woman with long straight black hair, no figure from behind, no reflection; at most her own hands reach in from the bottom edge, in plain dark sleeves. `;
-    const doing = `${line ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? moment}`;
+    // Her own words go to Venice only when they are not adult (owner's play, 2026-11-27 00:22: "your leg do open wide"
+    // went to Venice as she typed it, Venice drew it, and the gate rightly refused the pose). Otherwise the planned instant,
+    // which never holds a sexual pose (planShot), says what is seen.
+    const doing = `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? (ADULT_LINE.test(moment) ? "the people of the moment, at rest, as the story has them" : moment)}`;
     const roles = glued
       ? `The image is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light. The ${sheets.length > 1 ? `${sheets.length} people pasted in, left to right, are` : "person pasted in is"} ${sheets.map((p) => `${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m)` : ""}`).join(", ")}: each ONE person, once, with exactly that face and hair, standing in the place (no grey backdrop, matched to its light), posed as the moment needs.${sheets.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name} is NOT in the clothes pasted: naked.`).join("")}`
       : sheets[0] && images[0] === faces[0]
@@ -486,9 +491,9 @@ export async function POST(req: Request) {
     if (v && first.length) {
       console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
       const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looksNow).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
-      const again = Date.now() - T0 < 52_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
+      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
       if (again) after(() => chargeVenice());
-      const second = again && Date.now() - T0 < 68_000 ? await faults(again) : [];
+      const second = again && Date.now() - T0 < 78_000 ? await faults(again) : [];
       v = again && !second.some((f) => HARD.includes(f)) ? again : first.some((f) => HARD.includes(f)) ? null : v;
       if (!v) console.log(`picture: venice failed again (${second.join(", ") || "no second picture"}); not shown`);
     }
