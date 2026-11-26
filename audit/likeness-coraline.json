@@ -1,7 +1,7 @@
 {
  "book": "coraline",
  "pass": 0.4,
- "bookStamp": 1795709302,
+ "bookStamp": 1795735459,
  "pictures": [
   {
    "id": "cor-0.1-rattle",
@@ -702,14 +702,15 @@
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-1.2-study.jpg",
    "stamp": "156534:1794508640",
-   "back": true,
+   "back": null,
    "identity": [],
    "where": [
     "1.2"
    ],
+   "unlisted": true,
    "score": null,
    "worst": null,
-   "verdict": "no readable face"
+   "verdict": "not in it"
   },
   {
    "id": "cor-1.2-study",
@@ -2943,6 +2944,1388 @@
    "identity": [],
    "where": [
     "2.99"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-plate",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-plate.jpg",
+   "stamp": "166434:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-plate",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-plate.jpg",
+   "stamp": "166434:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-cat",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-cat.jpg",
+   "stamp": "182842:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-cat",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-cat.jpg",
+   "stamp": "182842:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-note",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-note.jpg",
+   "stamp": "152132:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-note",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-note.jpg",
+   "stamp": "152132:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-hooks",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-hooks.jpg",
+   "stamp": "151727:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-hooks",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-hooks.jpg",
+   "stamp": "151727:1795569518",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.0-kitchen",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-kitchen.jpg",
+   "stamp": "183216:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.0"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.0-kitchen",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.0-kitchen.jpg",
+   "stamp": "183216:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.0"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.1-alone-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.1-alone-v.mp4",
+   "stamp": "1414230:1795620053",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.1"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.1-alone-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.1-alone-v.mp4",
+   "stamp": "1414230:1795620053",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.1"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.1-bed",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.1-bed.jpg",
+   "stamp": "147900:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.1"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.1-bed",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.1-bed.jpg",
+   "stamp": "147900:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.1"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-cat",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-cat.jpg",
+   "stamp": "159099:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-cat",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-cat.jpg",
+   "stamp": "159099:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-hall",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-hall.jpg",
+   "stamp": "160192:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.11"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.11-hall",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-hall.jpg",
+   "stamp": "160192:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-parents-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.11-parents-v.mp4",
+   "stamp": "905142:1795717541",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-parents-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.11-parents-v.mp4",
+   "stamp": "905142:1795717541",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-glass",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-glass.jpg",
+   "stamp": "153530:1795569519",
+   "back": true,
+   "identity": [],
+   "where": [
+    "3.11"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.11-glass",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-glass.jpg",
+   "stamp": "153530:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.11-empty",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-empty.jpg",
+   "stamp": "153355:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.11"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.11-empty",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.11-empty.jpg",
+   "stamp": "153355:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.11"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.12-phone",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.12-phone.jpg",
+   "stamp": "151131:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.12"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.12-phone",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.12-phone.jpg",
+   "stamp": "151131:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.12"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.2-candle",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.2-candle.jpg",
+   "stamp": "139498:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.2",
+    "3.2"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.2-candle",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.2-candle.jpg",
+   "stamp": "139498:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.2",
+    "3.2"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.2-key",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.2-key.jpg",
+   "stamp": "217818:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.2"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.2-key",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.2-key.jpg",
+   "stamp": "217818:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.2"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.2-wasps-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.2-wasps-v.mp4",
+   "stamp": "1177782:1795717543",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.2"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.2-wasps-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.2-wasps-v.mp4",
+   "stamp": "1177782:1795717543",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.2"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.2-door-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.2-door-v.mp4",
+   "stamp": "695973:1795717542",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.2/3.2.A"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.2-door-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.2-door-v.mp4",
+   "stamp": "695973:1795717542",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.2/3.2.A"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.29-candle-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.29-candle-v.mp4",
+   "stamp": "764080:1795717544",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.29"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.29-candle-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.29-candle-v.mp4",
+   "stamp": "764080:1795717544",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.29"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.3-candle-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.3-candle-v.mp4",
+   "stamp": "1159136:1795717545",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.3"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.3-candle-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.3-candle-v.mp4",
+   "stamp": "1159136:1795717545",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.3"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.3-light",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.3-light.jpg",
+   "stamp": "203066:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.3"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.3-light",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.3-light.jpg",
+   "stamp": "203066:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.3"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.3-arms",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.3-arms.jpg",
+   "stamp": "172757:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.3"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.3-arms",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.3-arms.jpg",
+   "stamp": "172757:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.3"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.31-mirror",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.31-mirror.jpg",
+   "stamp": "176560:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.31"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.31-mirror",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.31-mirror.jpg",
+   "stamp": "176560:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.31"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.32-rat",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.32-rat.jpg",
+   "stamp": "177372:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.32"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.32-rat",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.32-rat.jpg",
+   "stamp": "177372:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.32"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.32-pocket",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.32-pocket.jpg",
+   "stamp": "169482:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.32"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.32-pocket",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.32-pocket.jpg",
+   "stamp": "169482:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.32"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.4-steps",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.4-steps.jpg",
+   "stamp": "243985:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.4"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.4-steps",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.4-steps.jpg",
+   "stamp": "243985:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.4"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.4-cat-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.4-cat-v.mp4",
+   "stamp": "1415494:1795620502",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.4"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.4-cat-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.4-cat-v.mp4",
+   "stamp": "1415494:1795620502",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.4"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.5-butterfly",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.5-butterfly.jpg",
+   "stamp": "161360:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.5"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.5-butterfly",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.5-butterfly.jpg",
+   "stamp": "161360:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.5"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.5-father-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.5-father-v.mp4",
+   "stamp": "1003776:1795717546",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.5"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.5-father-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.5-father-v.mp4",
+   "stamp": "1003776:1795717546",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.5"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.5-mantel",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.5-mantel.jpg",
+   "stamp": "185325:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.5"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.5-mantel",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.5-mantel.jpg",
+   "stamp": "185325:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.5"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.5-globe",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.5-globe.jpg",
+   "stamp": "142507:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.5"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.5-globe",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.5-globe.jpg",
+   "stamp": "142507:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.5"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.6-trees",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.6-trees.jpg",
+   "stamp": "72747:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.6"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.6-trees",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.6-trees.jpg",
+   "stamp": "72747:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.6"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.6-white-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.6-white-v.mp4",
+   "stamp": "833432:1795620596",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.6"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.6-white-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.6-white-v.mp4",
+   "stamp": "833432:1795620596",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.6"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.6-edge",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.6-edge.jpg",
+   "stamp": "137047:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.6"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.6-edge",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.6-edge.jpg",
+   "stamp": "137047:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.6"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.7-hand",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.7-hand.jpg",
+   "stamp": "183853:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.7"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.7-hand",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.7-hand.jpg",
+   "stamp": "183853:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.7"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.7-beetles",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.7-beetles.jpg",
+   "stamp": "176288:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.7"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.7-beetles",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.7-beetles.jpg",
+   "stamp": "176288:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.7"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.71-tall",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.71-tall.jpg",
+   "stamp": "175673:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.71"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.71-tall",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.71-tall.jpg",
+   "stamp": "175673:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.71"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.71-mirror-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.71-mirror-v.mp4",
+   "stamp": "381049:1795717546",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.71"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.71-mirror-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.71-mirror-v.mp4",
+   "stamp": "381049:1795717546",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.71"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.8-dark",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.8-dark.jpg",
+   "stamp": "132981:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.8"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.8-dark",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.8-dark.jpg",
+   "stamp": "132981:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.8"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.8-ghosts",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.8-ghosts.jpg",
+   "stamp": "141408:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.8"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.8-ghosts",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.8-ghosts.jpg",
+   "stamp": "141408:1795569519",
+   "back": null,
+   "identity": [],
+   "where": [
+    "3.8"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.99-sleep",
+   "who": "aurie",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.99-sleep.jpg",
+   "stamp": "140695:1795569519",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.99"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.99-sleep",
+   "who": "alex",
+   "kind": "still",
+   "file": "app/public/clips/coraline/stills/cor-3.99-sleep.jpg",
+   "stamp": "140695:1795569519",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.99"
+   ],
+   "unlisted": true,
+   "score": null,
+   "worst": null,
+   "verdict": "not in it"
+  },
+  {
+   "id": "cor-3.99-kiss-v",
+   "who": "aurie",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.99-kiss-v.mp4",
+   "stamp": "1321209:1795711134",
+   "back": true,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.99"
+   ],
+   "score": null,
+   "worst": null,
+   "verdict": "no readable face"
+  },
+  {
+   "id": "cor-3.99-kiss-v",
+   "who": "alex",
+   "kind": "clip",
+   "file": "app/public/clips/coraline/cor-3.99-kiss-v.mp4",
+   "stamp": "1321209:1795711134",
+   "back": null,
+   "identity": [
+    "aurie"
+   ],
+   "where": [
+    "3.99"
    ],
    "unlisted": true,
    "score": null,

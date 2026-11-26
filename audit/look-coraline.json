@@ -1035,6 +1035,342 @@
     "note": ""
    },
    "failed": []
+  },
+  {
+   "id": "cor-3.0-kitchen",
+   "file": "app/public/clips/coraline/stills/cor-3.0-kitchen.jpg",
+   "stamp": "183216:1795569519",
+   "scene": "3.0",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.11-hall",
+   "file": "app/public/clips/coraline/stills/cor-3.11-hall.jpg",
+   "stamp": "160192:1795569519",
+   "scene": "3.11",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.11-empty",
+   "file": "app/public/clips/coraline/stills/cor-3.11-empty.jpg",
+   "stamp": "153355:1795569519",
+   "scene": "3.11",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.12-phone",
+   "file": "app/public/clips/coraline/stills/cor-3.12-phone.jpg",
+   "stamp": "151131:1795569519",
+   "scene": "3.12",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.2-candle",
+   "file": "app/public/clips/coraline/stills/cor-3.2-candle.jpg",
+   "stamp": "139498:1795569519",
+   "scene": "3.2",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.2-key",
+   "file": "app/public/clips/coraline/stills/cor-3.2-key.jpg",
+   "stamp": "217818:1795569519",
+   "scene": "3.2",
+   "verdict": "not in it",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": false,
+    "hair_seen": false,
+    "hair_loose": false,
+    "hair_long": false,
+    "hair_black": false,
+    "hair_straight": false,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": "Her head and hair are not visible in the frame."
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.3-arms",
+   "file": "app/public/clips/coraline/stills/cor-3.3-arms.jpg",
+   "stamp": "172757:1795569519",
+   "scene": "3.3",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.31-mirror",
+   "file": "app/public/clips/coraline/stills/cor-3.31-mirror.jpg",
+   "stamp": "176560:1795569519",
+   "scene": "3.31",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.32-pocket",
+   "file": "app/public/clips/coraline/stills/cor-3.32-pocket.jpg",
+   "stamp": "169482:1795569519",
+   "scene": "3.32",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.4-steps",
+   "file": "app/public/clips/coraline/stills/cor-3.4-steps.jpg",
+   "stamp": "243985:1795569519",
+   "scene": "3.4",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.5-butterfly",
+   "file": "app/public/clips/coraline/stills/cor-3.5-butterfly.jpg",
+   "stamp": "161360:1795569519",
+   "scene": "3.5",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.5-globe",
+   "file": "app/public/clips/coraline/stills/cor-3.5-globe.jpg",
+   "stamp": "142507:1795569519",
+   "scene": "3.5",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.6-trees",
+   "file": "app/public/clips/coraline/stills/cor-3.6-trees.jpg",
+   "stamp": "72747:1795569519",
+   "scene": "3.6",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.7-hand",
+   "file": "app/public/clips/coraline/stills/cor-3.7-hand.jpg",
+   "stamp": "183853:1795569519",
+   "scene": "3.7",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.8-dark",
+   "file": "app/public/clips/coraline/stills/cor-3.8-dark.jpg",
+   "stamp": "132981:1795569519",
+   "scene": "3.8",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
+  },
+  {
+   "id": "cor-3.99-sleep",
+   "file": "app/public/clips/coraline/stills/cor-3.99-sleep.jpg",
+   "stamp": "140695:1795569519",
+   "scene": "3.99",
+   "verdict": "pass",
+   "first": {
+    "model": "gemini-3.5-flash",
+    "in_picture": true,
+    "hair_seen": true,
+    "hair_loose": true,
+    "hair_long": true,
+    "hair_black": true,
+    "hair_straight": true,
+    "face_seen": false,
+    "east_asian_woman": null,
+    "adult_in_thirties": null,
+    "note": ""
+   },
+   "failed": []
   }
  ]
 }

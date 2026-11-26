@@ -512,7 +512,7 @@
   Your thought: "We'll keep the plate warm, she said. And I did not say no."
   The black key does not go back on its hook. It goes in your pocket.
   [on screen: "Ending · The plate kept warm"]
-  [on screen: "Part Two is still being written"]
+  -> next: The morning after
 
 === End of Part One · The cat's road  (end of a part)
   You reach your own drawing room. Something black slips through ahead of you.
@@ -528,7 +528,7 @@
   It stays, all the same. It is warm, and heavy, and on your side.
   The dream has not let you go. Not yet.
   [on screen: "Ending · The cat's road"]
-  [on screen: "Part Two is still being written"]
+  -> next: The morning after
 
 === End of Part One · Home early  (end of a part)
   The passage is colder going back. You shut your eyes, and walk.
@@ -543,7 +543,7 @@
   It will keep. That house is very good at keeping.
   The dream has not let you go. Not yet.
   [on screen: "Ending · Home early"]
-  [on screen: "Part Two is still being written"]
+  -> next: The morning after
 
 === End of Part One · The door locked  (end of a part)
   You reach your own drawing room and shut the door behind you.
@@ -558,4 +558,199 @@
   The dream has not let you go. Not yet.
   On the windowsill, the black cat washes one paw, and watches the door.
   [on screen: "Ending · The door locked"]
-  [on screen: "Part Two is still being written"]
+  -> next: The morning after
+
+=== Chapter 5 · Going back :: The morning after
+  The china plate is on your kitchen table. Empty. Warm to the touch.   <only if (from an earlier book) coraline:last=2.96|2.97|2.98|2.99>
+  The cat is still across your feet. It does not go, that day or the next.   <only if (from an earlier book) coraline:last=2.97|2.96|2.98|2.99>
+  On the fridge, a note in your mother's hand: Back soon. It was not there last night.   <only if (from an earlier book) coraline:last=2.98|2.96|2.97|2.99>
+  The black key hangs on its hook again. You are sure you kept it.   <only if (from an earlier book) coraline:last=2.99|2.96|2.97|2.98>
+  Morning. Nobody has come home.
+  Their coats hang on the pegs. Their car sits in the drive.
+  You call out. The flat swallows it.
+  -> next: A single child family
+
+=== A single child family
+  A day of toast. A day of frozen pizza. The television, talking to nobody.
+  Your thought: "Two days, you tell the fridge. I am now a single child family."
+  Their bed is made. Nobody has slept in it.
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "The flat is yours, and so is the house. Two days, and nobody has come home. What do you do?" She types anything, taps a thing in the picture (the keyboard, the pillow, the phone), or taps one of: "*I go down and tell the actresses my parents are gone.*" / "*I sit at my father's computer and type.*" / "*I search every room for a sign they left me.*". Each turn the story writes what happens next. She may walk anywhere among: the kitchen, her father's study, her parents' bedroom, the actresses' flat below, the steps up to Mr Bobo's flat, the front of the house; the picture follows her, and whoever is there answers.]
+    [if Aurie tells a neighbour that her parents have vanished, shown: They are kind. They do not believe a word of it.]
+    [if Aurie types something of her own on her father's computer, shown: The words stay on the screen, lit, in the dark study.]
+    [if Aurie goes to bed, or lies down to sleep, or lets the night come: this part ends]
+    [when she walks on, the story calls her back:]
+    Night comes, the second night.
+    At 3:12 in the morning you are crying, quietly, all on your own.
+    You fall asleep in their bed, in the smell of them.
+  -> next: The mirror
+
+=== The mirror
+  Cold paws on your face.
+  The black cat from the garden wall. However it got in, it is in.   <not if (from an earlier book) coraline:last=2.97|2.96|2.98|2.99>
+  The cat. It wants you to follow.
+  Down the hall, to the tall mirror that was once a wardrobe door.
+  Your parents are inside the glass. They wave, slowly, sadly.
+  Your mother breathes on the inside of the glass, and writes.
+  [she must find "Read what she writes."] -> on screen: "HELP US"
+  Then they are gone. Only you in the glass, and the cat.
+  Your thought: "The cat looks at the mirror, then at you, as if it were obvious."
+  -> next: The police
+
+=== The police
+  Grown-ups first. You pick up the telephone in the dark hall.
+  [TALK with Officer: she types anything she likes, or picks a suggestion]
+    Officer opens: "Police, Ashton Road. What's the trouble, love?"
+  > the talk can end with: "My parents are missing. I want to report it."  -> next: The wasps
+      He writes it down. He is very kind about it.
+  > the talk can end with: "Please. Send someone tonight."  -> next: The wasps
+      He says they will turn up. Parents do.
+  > the talk can end with: "Sorry. It's nothing. *I hang up.*"  -> next: The wasps
+      You put the phone down before he can be kind again.
+
+=== The wasps
+  Nobody is coming. Then you will go and fetch them yourself.
+  Dressing gown. Slippers. A candle; the torch is dead.
+  An apple in each pocket. You put the black key in the lock, and do not turn it.
+  And the stone with the hole in it. Good for bad things, sometimes.   <only if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "Thank you. I'll keep it somewhere safe." (Tea leaves)>
+  On the mat outside your door, a stone with a hole in it. Miss Spink has left it after all. It goes in your pocket.   <not if you chose "*I close my fist round the stone.*" (Tea leaves) or you chose "Thank you. I'll keep it somewhere safe." (Tea leaves)>
+  Your hand will not turn the key. You tell the cat a story, because it is there.
+  You are small. A wasteland of dumped cookers. Your father turns, and shouts Run.
+  One sting for you. Thirty-nine for him.
+  That afternoon he walked back alone, for the glasses he dropped.
+  Your thought: "It wasn't brave, standing there, he said. Going back, scared: that was brave."
+  With the key in the lock, the other place is close. Close enough, tonight, for the cat to answer.
+  [TALK with Cat: she types anything she likes, or picks a suggestion]
+    Cat opens: "Well. Are you going to turn it, or tell me another story?"
+  > the talk can end with: "*I turn the key.*"  -> next: You don't frighten me
+      The key turns.
+      The door opens on the dark passage, and cold air.
+  > the talk can end with: "*I take the key out, and wait for the grown-ups.*"  -> next: Evening · The door stays shut
+
+=== Evening · The door stays shut  (dead end: goes back to "The wasps")
+  You wait for the grown-ups.
+  The candle burns down. Morning comes. Then another.
+  Nobody comes. Nobody was ever going to.
+  Your thought: "Going back, scared: that was brave. You go back to the door."
+
+=== You don't frighten me
+  The passage. Something snuffs the candle, like a hand.
+  A cobweb across your face.
+  At the end, a woman in the light. Darling.
+  You run to the voice before you can stop.
+  Cold arms. Too long.
+  [TALK with Other mother: she types anything she likes, or picks a suggestion]
+    Other mother opens: "I knew you'd come back, darling. Hot chocolate? There's a snack for midnight."
+  > the talk can end with: "*I bite my own apple.* You don't frighten me."  -> next: The mirror trick
+      You don't frighten me, you say. She frightens you very much.
+  > the talk can end with: "*I take the hot chocolate.*"  -> next: The mirror trick
+      It is the best you have ever tasted. That is the trouble.
+  > the talk can end with: "*I run back down the passage.*"  -> next: The mirror trick
+      You run. The passage only leads back to her kitchen.
+
+=== The mirror trick
+  In the hall mirror: your parents, back from a holiday, laughing.
+  Glad to be rid of you, says your mother in the glass. Free at last.
+  > CHOICE: "I don't believe it."  -> next: One key, one door
+      You don't. Not one word.
+  > CHOICE: "*I let the doubt in.*"  -> next: One key, one door
+      Maybe it's true. Then real anger crosses her face, and you know.
+
+=== One key, one door
+  A rat brings the black key in its mouth.
+  One key, one door. She locks it.
+  The key goes into her apron pocket.
+  The way home is locked, and she has the key.
+  -> next: Dawn on the steps
+
+=== Dawn on the steps
+  You will not sleep under her roof. You sit on the outside steps until the sky goes grey.
+  The cat pushes its head against your hand.
+  [TALK with Cat: she types anything she likes, or picks a suggestion]
+    Cat opens: "Calling cats is overrated. Dinner! works. Well?"
+  > the talk can end with: "What should I do?"  -> next: Morning in her world
+      Challenge her, says the cat. Her kind loves games. Mind, she may not play fair.
+      [shown: Her kind loves games, the cat said.]
+  > the talk can end with: "What is she?"  -> next: Morning in her world
+      The cat looks away, and says nothing at all.
+  > the talk can end with: "Is there a way out?"  -> next: Morning in her world
+      There are ways, says the cat. Not for you. Not yet.
+
+=== Morning in her world
+  Morning. There is nowhere to go but back in. In the other bedroom, a paper butterfly beats against the ceiling.
+  In a drawer: velvet jeans like night, a grey sweater with stars, orange boots.
+  The other father sits at his desk, doing nothing. His face smooths, like rising dough.
+  On the mantelpiece, something new.
+  [she must find "Find what is new."] -> on screen: "A snow globe, with two little people in it."
+  Two little people in the snow. Their faces are too small to see.
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "The other flat by day. The other mother is out, fixing doors. What do you do?" She types anything, taps a thing in the picture (the snow globe, the locked door), or taps one of: "*I try the drawing-room door.*" / "*I sit down with the other father and get him talking.*" / "*I put on the clothes in the drawer.*". Each turn the story writes what happens next. She may walk anywhere among: the other hall, the other bedroom, the other father's study, the other kitchen, the other drawing room; the picture follows her, and whoever is there answers.]
+    [if Aurie gets the other father talking about how the house was made, shown: He puts a finger to his lips. Too late.]
+    [if Aurie puts on the clothes laid out for her, shown: They fit as if they were made for you. They were.]
+    [if Aurie leaves the flat and walks out past the garden to explore, or gives up on the flat: this part ends]
+    [when she walks on, the story calls her back:]
+    Outside, the morning is too bright and too still.
+    You go out, to see how far her world goes.
+  > CHOICE: "*I shake the snow globe, and put it back.*"  -> next: The edge of the world
+  > CHOICE: "*I put the snow globe in my pocket.*"  -> next: The edge of the world
+      [shown: She will notice it is gone.]
+  > CHOICE: "*I leave it where it is.*"  -> next: The edge of the world
+
+=== The edge of the world
+  Past the garden, the trees thin to the idea of trees.
+  Then white. No warmth. No smell. No ground.
+  The part she hasn't bothered to make, says the cat, fur on end.
+  [SHE STEERS, for as long as she likes (no limit: she leaves with Walk on, or when her own acts reach what comes next). On screen: "White in every direction. What do you do?" She types anything, taps a thing in the picture (the white, the cat), or taps one of: "*I keep walking into the white.*" / "*I ask the cat what is out there.*" / "*I turn back toward the house.*". Each turn the story writes what happens next. She may walk anywhere among: the edge of her world, the other house, from outside; the picture follows her, and whoever is there answers.]
+    [if Aurie walks into the white or touches it, to see how far the world goes, shown: The house looms out of the white ahead of you.]
+    [if Aurie turns back, or walks on through the white until she reaches the house again: this part ends]
+    [when she walks on, the story calls her back:]
+    It's a small world, says the cat.
+    The house looms out of the white. The same house, from the other side.
+    At the foot of the steps, the cat pins a rat. One of her spies.
+  > CHOICE: "Stop it. Let it go."  -> next: Beetles
+      How often does your dinner get away? asks the cat. It lets go.
+  > CHOICE: "*I watch.*"  -> next: Beetles
+      The rat runs. The cat lets it, then pins it again.
+  > CHOICE: "Finish it. It's her spy."  -> next: Beetles
+      The cat does, neatly. It looks pleased with you.
+
+=== Beetles
+  A hand on your shoulder. Mirrors are never to be trusted.
+  The snow globe is not on the mantelpiece. She knows it.   <only if you chose "*I put the snow globe in my pocket.*" (Morning in her world)>
+  The other father is not at the table.   <only if in the part she steers in Morning in her world, Aurie gets the other father talking about how the house was made.>
+  A paper bag of shiny black beetles. Legs pulled off. Crunch.
+  [TALK with Other mother: she types anything she likes, or picks a suggestion]
+    Other mother opens: "Happy Families, darling? Or are you going to sulk?"
+  > the talk can end with: "You aren't my mother."  -> next: Out when you've learned manners
+  > the talk can end with: "*I eat a beetle, to show her.*"  -> next: Out when you've learned manners
+      Your thought: "Stubborn, not brave. It crunches all the same."
+  > the talk can end with: "*I lunge for the key in her apron pocket.*"  -> next: Out when you've learned manners
+      Her hand is there first. It always is.
+
+=== Out when you've learned manners
+  She stands up, and up, and up.
+  A tiny silver key twists into the glass. The mirror opens like a door.
+  Other mother: "Out when you've learned some manners."
+  A fragment of beetle on her lip. Then dark.
+  -> next: Behind the mirror
+
+=== Behind the mirror
+  A cupboard of dark. One wall is cold glass.
+  A sob, stopped. Something cold brushes your cheek.
+  Three pale shapes, faint as a daytime moon.
+  Ghosts: "Hush. The beldam may be listening. She who shut you in."
+  [TALK with Ghosts: she types anything she likes, or picks a suggestion]
+    Ghosts opens: "Another one. Oh, my dear."
+  > the talk can end with: "*I hold the coldest hand.* I'll win you back too. I promise."  -> next: End of Part Two · Look through the stone
+      [shown: You promised them.]
+  > the talk can end with: "Fine. I'll free you, if I can."  -> next: End of Part Two · Look through the stone
+      [shown: You promised them.]
+  > the talk can end with: "I'll run. I'm sorry."  -> next: End of Part Two · Look through the stone
+
+=== End of Part Two · Look through the stone  (end of a part)
+  You eat your last apple in the dark, and sleep.
+  A kiss on your cheek, cold as dew.
+  Ghosts: "Look through the stone."
+  Your thought: "You promised them. You will have to keep it."   <only if you chose "*I hold the coldest hand.* I'll win you back too. I promise." (Behind the mirror) or you chose "Fine. I'll free you, if I can." (Behind the mirror)>
+  Your thought: "Her kind loves games, the cat said."   <only if you chose "What should I do?" (Dawn on the steps)>
+  Your thought: "You said you would run. They kissed you all the same."   <not if you chose "*I hold the coldest hand.* I'll win you back too. I promise." (Behind the mirror) or you chose "Fine. I'll free you, if I can." (Behind the mirror)>
+  [on screen: "End of Part Two · Look through the stone"]
+  [on screen: "Part Three is still being written"]

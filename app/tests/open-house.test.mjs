@@ -32,9 +32,9 @@ test('the cast, the house and the look stay as the book has them', () => {
   assert.ok(panel.includes('const calls = !!b.mark || (b.seen ?? said.includes("*"));') && panel.includes('if (calls && !arrived && !last && !pictured && shows >= 0) { pictured = true; void draw(shows, got, said); }'), 'a deed that changes the place is drawn unasked');
 });
 
-test('module 1: the four free stretches are open, with no beat limit and no lean', () => {
+test('module 1: the free stretches are open, with no beat limit and no lean (four in Part One, three in Part Two)', () => {
   const open = Object.values(book.scenes).filter((s) => s.imagine?.open);
-  assert.deepEqual(open.map((s) => s.id).sort(), ['1.1', '1.2', '2.1', '2.32']);
+  assert.deepEqual(open.map((s) => s.id).sort(), ['1.1', '1.2', '2.1', '2.32', '3.1', '3.5', '3.6']);
   for (const s of open) {
     assert.ok(s.imagine.roam.length > 1 && !s.imagine.leanFrom, s.id);
     assert.ok(Object.values(s.imagine.moves).some((m) => m.takes || m.ends), `${s.id}: her own acts can still reach a filmed moment`);

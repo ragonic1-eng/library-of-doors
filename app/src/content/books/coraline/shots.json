@@ -1518,6 +1518,723 @@
       "audited": false,
       "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
       "scale": "Scale: People and creatures: the black cat 0.25 m (at the shoulder, about 50 cm nose to rump). The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.0-plate": {
+      "kind": "still",
+      "scene": "3.0",
+      "cast": [],
+      "place": "kitchen",
+      "keyframe": "Close on the kitchen table in grey morning light: a single white china plate with a thin gold rim, empty, set exactly in the middle of the white cloth; nothing else on the table.",
+      "staging": "Close shot from slightly above at seated eye level: no people; the plate centre; the kitchen window soft behind.",
+      "source": "Part Two script 3.0 (the bridge)",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. By day and ordinary: a microwave on the counter, a kettle, a row of key hooks high beside the doorframe, cardboard moving boxes on the floor.",
+      "scale": "Scale: The ceiling about 2.7 m; the table 75 cm high; the key hooks about 2 m up, out of easy reach; the window about 1.6 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the morning after: her own kitchen"
+    },
+    "cor-3.0-cat": {
+      "kind": "still",
+      "scene": "3.0",
+      "cast": [],
+      "place": "bedroom",
+      "keyframe": "The black cat asleep in a curl across the foot of her bed on the patchwork quilt, morning light from the window, one green eye half open.",
+      "staging": "Medium shot at bed height: no people; the cat centre on the quilt; the window behind.",
+      "source": "Part Two script 3.0 (the bridge)",
+      "why": "",
+      "audited": false,
+      "location": "A bedroom in an old English flat: a single iron bed with a patchwork quilt in the middle, a tall dark wardrobe on the left wall, a painted toybox at the right with a shelf above it, and a window beside the bed. Plain: cream walls, cardboard moving boxes, a bedside lamp.",
+      "scale": "Scale: The bed 50 cm high; the wardrobe about 2 m tall; the window about 1.4 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.0-note": {
+      "kind": "still",
+      "scene": "3.0",
+      "cast": [],
+      "place": "kitchen",
+      "keyframe": "Close on the fridge door: a small yellow paper note held by a magnet, handwritten in blue ink, the words too small to read; grey morning light.",
+      "staging": "Close shot at eye level: no people; the note centre on the white fridge door.",
+      "source": "Part Two script 3.0 (the bridge)",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. By day and ordinary: a microwave on the counter, a kettle, a row of key hooks high beside the doorframe, cardboard moving boxes on the floor.",
+      "scale": "Scale: The ceiling about 2.7 m; the table 75 cm high; the key hooks about 2 m up, out of easy reach; the window about 1.6 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.0-hooks": {
+      "kind": "still",
+      "scene": "3.0",
+      "cast": [],
+      "place": "kitchen",
+      "keyframe": "Close on the row of old iron key hooks high beside the kitchen doorframe: the big black key hanging back on its hook among the others.",
+      "staging": "Close shot looking up from standing eye level: no people; the black key centre among the hooks.",
+      "source": "Part Two script 3.0 (the bridge)",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. By day and ordinary: a microwave on the counter, a kettle, a row of key hooks high beside the doorframe, cardboard moving boxes on the floor.",
+      "scale": "Scale: The ceiling about 2.7 m; the table 75 cm high; the key hooks about 2 m up, out of easy reach; the window about 1.6 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.0-kitchen": {
+      "kind": "still",
+      "scene": "3.0",
+      "cast": [
+        "aurie"
+      ],
+      "place": "kitchen",
+      "lookKey": "jumper",
+      "keyframe": "Wide in the silent kitchen in grey morning light: Aurie in her cream jumper and dark jeans stands alone in the middle of the room, seen from behind, her face not seen, looking at two coats hanging on pegs by the door.",
+      "staging": "Wide shot at eye level from behind Aurie: Aurie centre foreground, back to camera; the coats on pegs at the far wall; the table between.",
+      "source": "Part Two script 3.0 (the bridge)",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. By day and ordinary: a microwave on the counter, a kettle, a row of key hooks high beside the doorframe, cardboard moving boxes on the floor.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.7 m; the table 75 cm high; the key hooks about 2 m up, out of easy reach; the window about 1.6 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.1-alone-v": {
+      "kind": "clip",
+      "scene": "3.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "kitchen",
+      "lookKey": "jumper",
+      "keyframe": "Medium in the kitchen: Aurie in her cream jumper and dark jeans sits alone at the table, seen from behind, her face not seen, a plate of toast in front of her, a small television on the counter flickering to nobody.",
+      "staging": "Medium shot from behind at seated eye level: Aurie centre, back to camera; the television on the counter right.",
+      "motion": "Aurie slowly lowers a half-eaten slice of toast to the plate; the television light flickers on the wall. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.1; novel chapter 5",
+      "why": "Two days alone is a stretch of time: video shows it pass.",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. By day and ordinary: a microwave on the counter, a kettle, a row of key hooks high beside the doorframe, cardboard moving boxes on the floor.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The ceiling about 2.7 m; the table 75 cm high; the key hooks about 2 m up, out of easy reach; the window about 1.6 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.1-bed": {
+      "kind": "still",
+      "scene": "3.1",
+      "cast": [],
+      "place": "parents-room",
+      "keyframe": "Her parents' bedroom by day: the double bed made, smooth and not slept in, two dressing gowns on the back of the door, her mother's hairbrush on the dressing table.",
+      "staging": "Wide shot from the doorway at eye level: no people; the bed centre; the dressing table left; the door with the gowns right.",
+      "source": "Part Two script 3.1; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "Her parents' bedroom in the real flat: a double bed with a plain cover, made and not slept in, her mother's dressing table with a mirror and a hairbrush, her father's books in a pile on the bedside table, two dressing gowns on the back of the door, curtains half drawn on a grey window.",
+      "scale": "Scale: The bed 50 cm high; the dressing table 75 cm; the door an ordinary 2 m door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "her parents' room"
+    },
+    "cor-3.1-cry-v": {
+      "kind": "clip",
+      "scene": "3.1",
+      "cast": [
+        "aurie"
+      ],
+      "place": "parents-room",
+      "lookKey": "night clothes",
+      "keyframe": "At night in her parents' bedroom: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) lies curled on her side on top of her parents' made bed, seen from behind, her face not seen, her shoulders shaking, the bedside clock glowing 3:12.",
+      "staging": "Medium shot from behind at bed height: Aurie centre, curled, back to camera; the glowing bedside clock right.",
+      "motion": "Her shoulders shake once, twice, then go still as she falls asleep; the clock does not change. Bodies keep their true proportions in every frame.",
+      "seconds": 6,
+      "source": "Part Two script 3.1; novel chapter 5",
+      "why": "Grief at 3:12 a.m., quiet and alone: a moving moment, not a still.",
+      "audited": false,
+      "location": "Her parents' bedroom in the real flat: a double bed with a plain cover, made and not slept in, her mother's dressing table with a mirror and a hairbrush, her father's books in a pile on the bedside table, two dressing gowns on the back of the door, curtains half drawn on a grey window.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The bed 50 cm high; the dressing table 75 cm; the door an ordinary 2 m door. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.11-cat": {
+      "kind": "still",
+      "scene": "3.11",
+      "cast": [],
+      "place": "bedroom",
+      "keyframe": "At night, from her pillow: the black cat stands on the bed close over the camera, nose almost touching, green eyes huge, one cold paw raised.",
+      "staging": "POV close-up from the pillow: no people; the cat fills the upper frame, looking down into the camera.",
+      "source": "Part Two script 3.11; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "A bedroom in an old English flat: a single iron bed with a patchwork quilt in the middle, a tall dark wardrobe on the left wall, a painted toybox at the right with a shelf above it, and a window beside the bed. Plain: cream walls, cardboard moving boxes, a bedside lamp.",
+      "scale": "Scale: The bed 50 cm high; the wardrobe about 2 m tall; the window about 1.4 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "her bedroom, in the night"
+    },
+    "cor-3.11-hall": {
+      "kind": "still",
+      "scene": "3.11",
+      "cast": [
+        "aurie"
+      ],
+      "place": "hall",
+      "lookKey": "night clothes",
+      "keyframe": "Down the dark hall at night: the black cat trots ahead toward the tall mirror on the left wall; Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) follows, seen from behind, her face not seen.",
+      "staging": "Wide shot from behind at eye level: Aurie centre foreground, back to camera; the cat ahead on the boards; the mirror left in the middle distance.",
+      "source": "Part Two script 3.11; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. At night: dark, one doorway lit from inside, cardboard moving boxes against the wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.11-parents-v": {
+      "kind": "clip",
+      "scene": "3.11",
+      "cast": [
+        "mother",
+        "father"
+      ],
+      "place": "hall",
+      "keyframe": "The tall hall mirror at night: inside the glass, instead of the hall, Aurie's mother and Aurie's father stand close together in grey light, pale and sad, looking out.",
+      "staging": "Medium shot at eye level square on to the mirror: the mother left and the father right inside the glass; the dark frame around them.",
+      "motion": "Inside the glass the mother and father lift their hands and wave, slowly and sadly, then let them fall. Bodies keep their true proportions in every frame.",
+      "seconds": 6,
+      "source": "Part Two script 3.11; novel chapter 5",
+      "why": "Her parents trapped in the mirror is the turn of Part Two: it must move.",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. At night: dark, one doorway lit from inside, cardboard moving boxes against the wall.",
+      "scale": "Scale: People and creatures: Aurie's mother 1.6 m; Aurie's father 1.72 m, about half a head taller than Aurie's mother. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.11-glass": {
+      "kind": "still",
+      "scene": "3.11",
+      "cast": [
+        "mother"
+      ],
+      "place": "hall",
+      "keyframe": "Close on the hall mirror at night: inside the glass Aurie's mother has breathed a patch of fog and written two words in it with her finger; her face is just behind the writing.",
+      "staging": "Close shot at eye level square on to the glass: the mother centre behind the fog patch; the writing in the middle of the frame; Aurie herself is not in the frame, her face not seen.",
+      "source": "Part Two script 3.11; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. At night: dark, one doorway lit from inside, cardboard moving boxes against the wall.",
+      "scale": "Scale: People and creatures: Aurie's mother 1.6 m. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.11-empty": {
+      "kind": "still",
+      "scene": "3.11",
+      "cast": [
+        "aurie"
+      ],
+      "place": "hall",
+      "lookKey": "night clothes",
+      "keyframe": "The hall mirror at night, empty of her parents: only Aurie's own reflection in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms), seen from behind, her face not seen to the camera as she faces the glass, and the black cat sitting at her feet.",
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera, facing the mirror; her reflection small and dim in the glass; the cat at her feet.",
+      "source": "Part Two script 3.11; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. At night: dark, one doorway lit from inside, cardboard moving boxes against the wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.12-phone": {
+      "kind": "still",
+      "scene": "3.12",
+      "cast": [
+        "aurie"
+      ],
+      "place": "hall",
+      "lookKey": "night clothes",
+      "keyframe": "In the dark hall: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) stands at an old telephone on a little table, seen from behind, her face not seen, the receiver at her ear, one hand on the cord.",
+      "staging": "Medium shot from behind at eye level: Aurie centre, back to camera; the telephone table left; the dark hall beyond.",
+      "source": "Part Two script 3.12; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. At night: dark, one doorway lit from inside, cardboard moving boxes against the wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.2-candle": {
+      "kind": "still",
+      "scene": "3.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "drawing-room",
+      "lookKey": "night clothes",
+      "keyframe": "The drawing room at night: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms), a lit candle in a saucer in her hand, seen from behind, her face not seen, stands facing the small pale blue door in the corner; the black cat sits beside her.",
+      "staging": "Wide shot from behind at eye level: Aurie centre, back to camera, the candle glow around her; the door in the far corner; the cat at her feet.",
+      "source": "Part Two script 3.2; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the drawing room, at night"
+    },
+    "cor-3.2-key": {
+      "kind": "still",
+      "scene": "3.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "drawing-room",
+      "lookKey": "night clothes",
+      "keyframe": "Close on Aurie's hand: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) holds the big black key in the lock of the small pale blue door, not yet turned; candlelight; an apple shows in her dressing-gown pocket.",
+      "staging": "Close shot over her shoulder at eye level: Aurie's hand and sleeve in the foreground on the key; the door filling the frame; her face not seen.",
+      "source": "Part Two script 3.2; novel chapter 5",
+      "why": "",
+      "audited": false,
+      "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.2-wasps-v": {
+      "kind": "clip",
+      "scene": "3.2",
+      "cast": [
+        "young-father"
+      ],
+      "place": "wasteland",
+      "keyframe": "From a small child's own eyes, low: in a summer wasteland of dumped cookers, Her father, young, turns toward the camera with one arm flung out, shouting, wasps rising round him from a rusted cooker.",
+      "staging": "POV medium shot from a child's height: the young father centre, turning to camera; the wasteland and the wasps behind.",
+      "motion": "He shouts Run, waving the camera back with his arm as wasps swarm round his head and shoulders; his glasses slip. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.2; novel chapter 5",
+      "why": "Her father's courage is the heart of Part Two: shown, not told.",
+      "audited": false,
+      "location": "A wasteland at the edge of a town in summer, thirty years ago: dry weeds and dust, dumped cookers and fridges, an old mattress, a broken pram, a low brick wall; heat haze; a wasps' nest in a rusted cooker. A real full-size place photographed from a standing adult's eye height with deep focus, never a miniature, a model or a tilt-shift look.",
+      "scale": "Scale: People and creatures: Her father, young 1.72 m. The cookers about 90 cm tall; the brick wall 1 m; the man 1.72 m. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "a memory: the wasteland"
+    },
+    "cor-3.2-door-v": {
+      "kind": "clip",
+      "scene": "3.2",
+      "cast": [
+        "aurie"
+      ],
+      "place": "drawing-room",
+      "lookKey": "night clothes",
+      "keyframe": "Over the shoulder of Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms), seen from behind, her face not seen: her hand on the black key in the small pale blue door, candlelight.",
+      "staging": "Over-the-shoulder close shot at eye level: Aurie's shoulder and hand foreground; the door fills the frame.",
+      "motion": "Her hand turns the key; the door swings open on black passage, the candle flame streams sideways in the cold air. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.2; novel chapter 5",
+      "why": "Going back is her choice made visible.",
+      "audited": false,
+      "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.29-candle-v": {
+      "kind": "clip",
+      "scene": "3.29",
+      "cast": [
+        "aurie"
+      ],
+      "place": "drawing-room",
+      "lookKey": "night clothes",
+      "keyframe": "The drawing room at night: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) sits in the armchair facing the locked small door, seen from behind, her face not seen, a candle burning low on the table beside her.",
+      "staging": "Wide shot from behind at eye level: Aurie in the armchair centre, back to camera; the candle on the table; the door in the corner.",
+      "motion": "The candle burns down and gutters out; grey dawn light creeps across the floor; Aurie does not move. Bodies keep their true proportions in every frame.",
+      "seconds": 6,
+      "source": "Part Two script 3.2 (the door stays shut)",
+      "why": "The dead end shows waiting turn to nothing, on video, before she goes back.",
+      "audited": false,
+      "location": "The drawing room of the flat, kept for best: grandmother's heavy dark furniture, a low table with carved lion feet, a painting of a bowl of fruit, a heavy glass ashtray, a leather armchair near a tall window on the left, and in the far right corner a small pale blue painted panel door, its paint flaking, the same door as on the library wall.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The pale blue door a small door, about 1.7 m tall; the ceiling about 3 m; the lion-footed table knee-high; the armchair's seat 45 cm high; the window about 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.3-candle-v": {
+      "kind": "clip",
+      "scene": "3.3",
+      "cast": [
+        "aurie"
+      ],
+      "place": "passage",
+      "lookKey": "night clothes",
+      "keyframe": "In the dark passage: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) walks away from the camera, seen from behind, her face not seen, a candle held up; far ahead a small lit doorway.",
+      "staging": "Wide shot from behind at eye level down the passage: Aurie centre, back to camera, the candle glow round her; the lit doorway far ahead.",
+      "motion": "The candle flame bends and is pinched out as if by a hand; dark; only the lit doorway far ahead. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.3; novel chapter 6",
+      "why": "The candle snuffed like a hand is a fright only motion can give.",
+      "audited": false,
+      "location": "The passage behind the pale blue door: a narrow dark corridor of old brick and something much older, its far end lost in black, cold air moving in it, and far off the small lit doorway of a room.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. About 1 m wide and 2.2 m high: one person nearly fills its width. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the passage again"
+    },
+    "cor-3.3-light": {
+      "kind": "still",
+      "scene": "3.3",
+      "cast": [
+        "other-mother"
+      ],
+      "place": "passage",
+      "keyframe": "At the end of the dark passage: the other mother stands in a lit doorway, tall and thin, arms opening, button eyes shining.",
+      "staging": "Wide shot at eye level from far down the passage: the other mother small and centre in the bright doorway.",
+      "source": "Part Two script 3.3; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "The passage behind the pale blue door: a narrow dark corridor of old brick and something much older, its far end lost in black, cold air moving in it, and far off the small lit doorway of a room.",
+      "scale": "Scale: People and creatures: the other mother 1.8 m. About 1 m wide and 2.2 m high: one person nearly fills its width. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.3-arms": {
+      "kind": "still",
+      "scene": "3.3",
+      "cast": [
+        "aurie",
+        "other-mother"
+      ],
+      "place": "other-kitchen",
+      "lookKey": "night clothes",
+      "keyframe": "In the warm other kitchen: the other mother holds Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) in a long, too-tight embrace; Aurie is seen from behind, her face not seen, the other mother's long fingers spread on her back, the button eyes over her shoulder.",
+      "staging": "Medium shot at eye level: Aurie centre, back to camera, held; the other mother facing camera over Aurie's shoulder.",
+      "source": "Part Two script 3.3; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. In the other mother's copy of it, at night: too warm and too perfect, a frying pan and a kettle on the stove, the table laid for three with a golden roast chicken, fried potatoes and tiny peas, one chair pulled out, and nothing at all outside the black window.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the other mother 1.8 m, about half a head taller than Aurie. The ceiling about 2.7 m; the table 75 cm high; the window about 1.6 m tall; the china plate 25 cm across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the other kitchen"
+    },
+    "cor-3.31-mirror": {
+      "kind": "still",
+      "scene": "3.31",
+      "cast": [
+        "aurie",
+        "mother",
+        "father"
+      ],
+      "place": "other-hall",
+      "lookKey": "night clothes",
+      "keyframe": "In the other hall: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) stands seen from behind, her face not seen before the tall mirror; in the glass Aurie's mother and Aurie's father, suntanned in holiday clothes, laugh together with suitcases.",
+      "staging": "Medium shot from behind at eye level: Aurie centre foreground, back to camera; the mother and father laughing inside the mirror.",
+      "source": "Part Two script 3.3; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. In the other mother's copy of it: warmly lit, no boxes, and the boy in the picture looks as if he means to do something nasty to the bubbles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; Aurie's mother 1.6 m, about the same height as Aurie; Aurie's father 1.72 m, about half a head taller than Aurie. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the other hall"
+    },
+    "cor-3.32-rat": {
+      "kind": "still",
+      "scene": "3.32",
+      "cast": [
+        "rats",
+        "other-mother"
+      ],
+      "place": "other-hall",
+      "keyframe": "Low on the floor of the other hall: one of the rats, large and black, holds the big black key in its mouth and offers it up; the other mother's long hand reaches down to take it.",
+      "staging": "Close shot at floor level: the rat centre with the key; the other mother's hand entering from the top of the frame.",
+      "source": "Part Two script 3.3; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. In the other mother's copy of it: warmly lit, no boxes, and the boy in the picture looks as if he means to do something nasty to the bubbles.",
+      "scale": "Scale: People and creatures: the rats 0.2 m (each, nose to rump); the other mother 1.8 m. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.32-pocket": {
+      "kind": "still",
+      "scene": "3.32",
+      "cast": [
+        "aurie",
+        "other-mother"
+      ],
+      "place": "other-hall",
+      "lookKey": "night clothes",
+      "keyframe": "In the other hall: the other mother slides the black key into her apron pocket and pats it; Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) watches, seen from behind, her face not seen.",
+      "staging": "Medium shot at eye level: Aurie left foreground, back to camera; the other mother centre, facing camera, hand on her apron pocket.",
+      "source": "Part Two script 3.3; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. In the other mother's copy of it: warmly lit, no boxes, and the boy in the picture looks as if he means to do something nasty to the bubbles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the other mother 1.8 m, about half a head taller than Aurie. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.4-steps": {
+      "kind": "still",
+      "scene": "3.4",
+      "cast": [
+        "aurie"
+      ],
+      "place": "other-garden",
+      "lookKey": "night clothes",
+      "keyframe": "Grey dawn at the other house: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) sits hunched on the stone outside steps, seen from behind, her face not seen, mist on the lawn below.",
+      "staging": "Wide shot from behind and above at eye level: Aurie centre on the steps, back to camera; the misty garden beyond.",
+      "source": "Part Two script 3.4; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the steps of the other house, at dawn"
+    },
+    "cor-3.4-cat-v": {
+      "kind": "clip",
+      "scene": "3.4",
+      "cast": [
+        "cat"
+      ],
+      "place": "other-garden",
+      "keyframe": "Close on the stone step at dawn: the black cat comes and pushes its head against a hand resting on the step.",
+      "staging": "Close shot at step level: the cat centre; the hand at the left edge of the frame.",
+      "motion": "The cat butts its head into the hand and leans its whole flank against it, eyes half closed. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.4; novel chapter 6",
+      "why": "A small, warm moment of trust on a cold morning: the cat's touch needs motion.",
+      "audited": false,
+      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+      "scale": "Scale: People and creatures: the black cat 0.25 m (at the shoulder, about 50 cm nose to rump). The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.5-butterfly": {
+      "kind": "still",
+      "scene": "3.5",
+      "cast": [
+        "aurie"
+      ],
+      "place": "other-bedroom",
+      "lookKey": "night clothes",
+      "keyframe": "Morning in the other bedroom: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) lies on the bed seen from behind, her face not seen, looking up at a paper butterfly beating against the ceiling.",
+      "staging": "Medium shot from behind at bed height: Aurie centre, back to camera, looking up; the butterfly near the ceiling top right.",
+      "source": "Part Two script 3.5; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "A bedroom in an old English flat: a single iron bed with a patchwork quilt in the middle, a tall dark wardrobe on the left wall, a painted toybox at the right with a shelf above it, and a window beside the bed. In the other mother's copy of it, at night: walls an odd green and a peculiar pink, small clockwork tin angels fluttering near the ceiling, picture books and a row of little dinosaur skulls on the shelf, the toybox lid ajar with a glow inside, a huge moon in the window, and many small red eyes in the dark under the bed.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The bed 50 cm high; the wardrobe about 2 m tall; each tin angel the size of a sparrow; the window about 1.4 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the other bedroom, by day"
+    },
+    "cor-3.5-father-v": {
+      "kind": "clip",
+      "scene": "3.5",
+      "cast": [
+        "other-father"
+      ],
+      "place": "other-study",
+      "keyframe": "In the other study by day: the other father sits at the desk doing nothing, hands loose on a keyboard with no letters, his round face slack.",
+      "staging": "Medium shot at eye level from the doorway: the other father centre, side-on, at the desk.",
+      "motion": "His face slowly smooths and softens like rising dough, the features blurring, until he starts and they snap back. Bodies keep their true proportions in every frame.",
+      "seconds": 6,
+      "source": "Part Two script 3.5; novel chapter 6",
+      "why": "His face losing its shape is the uncanny of the other world: only video shows it.",
+      "audited": false,
+      "location": "A small study in an old English flat, seen from its doorway: a desk against the far wall with a computer keyboard and a screen, a swivel chair with its back to the door, shelves of files and books, one window on the left. In the other mother's copy of it: too tidy, the screen dark, and the keys of the keyboard have no letters on them.",
+      "scale": "Scale: People and creatures: the other father 1.72 m. The desk 75 cm high; the doorway an ordinary 2 m door; the room about 3 m across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the other father's study"
+    },
+    "cor-3.5-mantel": {
+      "kind": "still",
+      "scene": "3.5",
+      "cast": [],
+      "place": "other-drawing-room",
+      "keyframe": "The mantelpiece of the other drawing room by day: a carriage clock, two china dogs, and on the right a glass snow globe on a small black base.",
+      "staging": "Medium shot at eye level square on to the mantelpiece: no people; the snow globe right of centre.",
+      "source": "Part Two script 3.5; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "The drawing room of the other flat, the same as the real one and too bright: grandmother's heavy dark furniture, the low table with carved lion feet, the painting of a bowl of fruit, the mantelpiece with a carriage clock and, new, a glass snow globe; the small door in the corner locked fast.",
+      "scale": "Scale: The mantelpiece about 1.2 m high; the snow globe the size of an orange; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the other drawing room"
+    },
+    "cor-3.5-globe": {
+      "kind": "still",
+      "scene": "3.5",
+      "cast": [
+        "aurie"
+      ],
+      "place": "other-drawing-room",
+      "lookKey": "night clothes",
+      "keyframe": "Close over the shoulder of Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms), seen from behind, her face not seen: she holds the glass snow globe up; inside, snow swirls round two tiny figures, a man and a woman, too small to see their faces.",
+      "staging": "Over-the-shoulder close shot at eye level: Aurie's shoulder and hands foreground; the snow globe centre.",
+      "source": "Part Two script 3.5; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "The drawing room of the other flat, the same as the real one and too bright: grandmother's heavy dark furniture, the low table with carved lion feet, the painting of a bowl of fruit, the mantelpiece with a carriage clock and, new, a glass snow globe; the small door in the corner locked fast.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The mantelpiece about 1.2 m high; the snow globe the size of an orange; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.6-trees": {
+      "kind": "still",
+      "scene": "3.6",
+      "cast": [
+        "aurie"
+      ],
+      "place": "edge",
+      "lookKey": "night clothes",
+      "keyframe": "Past the other garden: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) walks away seen from behind, her face not seen among a few grey trees that thin into faint outlines and then into flat white.",
+      "staging": "Wide shot from behind at eye level: Aurie centre, back to camera; the trees fading into white ahead.",
+      "source": "Part Two script 3.6; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "Past the other garden: a few trees that thin into the idea of trees, pale grey outlines, then nothing but flat featureless white, with no horizon, no ground line, no shadows, no light source.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The nearest trees about 15 m tall and fading; nothing beyond them to measure by. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "past the garden"
+    },
+    "cor-3.6-white-v": {
+      "kind": "clip",
+      "scene": "3.6",
+      "cast": [
+        "aurie"
+      ],
+      "place": "edge",
+      "lookKey": "night clothes",
+      "keyframe": "Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms), seen from behind, her face not seen, stands in flat featureless white: no ground line, no horizon, no shadows.",
+      "staging": "Wide shot from behind at eye level: Aurie small and centre, back to camera, in pure white.",
+      "motion": "Aurie turns slowly round on the spot, looking for anything at all; the white does not change. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.6; novel chapter 6",
+      "why": "Nothingness is felt as she turns in it.",
+      "audited": false,
+      "location": "Past the other garden: a few trees that thin into the idea of trees, pale grey outlines, then nothing but flat featureless white, with no horizon, no ground line, no shadows, no light source.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. The nearest trees about 15 m tall and fading; nothing beyond them to measure by. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.6-edge": {
+      "kind": "still",
+      "scene": "3.6",
+      "cast": [
+        "cat"
+      ],
+      "place": "edge",
+      "keyframe": "At the edge of the white: the black cat crouches low, fur standing on end, tail down, ears back, staring into the nothing.",
+      "staging": "Medium shot at cat height: the cat centre, side-on, facing the white at right.",
+      "source": "Part Two script 3.6; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "Past the other garden: a few trees that thin into the idea of trees, pale grey outlines, then nothing but flat featureless white, with no horizon, no ground line, no shadows, no light source.",
+      "scale": "Scale: People and creatures: the black cat 0.25 m (at the shoulder, about 50 cm nose to rump). The nearest trees about 15 m tall and fading; nothing beyond them to measure by. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.6-house": {
+      "kind": "still",
+      "scene": "3.6",
+      "cast": [],
+      "place": "other-front",
+      "keyframe": "The other house looming out of flat white nothing: the same old brick house, too bright, too still, with no street and no fields round it.",
+      "staging": "Establishing wide shot at eye level: no people; the house centre, white all round.",
+      "source": "Part Two script 3.6; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it, looming out of flat white nothing that stands where the street and the fields should be: too bright, too still, colours a little too rich.",
+      "scale": "Scale: The front door about 2.1 m high; the outside steps a metre wide with a waist-high rail. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "the house again, from the other side"
+    },
+    "cor-3.6-rat": {
+      "kind": "still",
+      "scene": "3.6",
+      "cast": [
+        "cat",
+        "rats"
+      ],
+      "place": "other-garden",
+      "keyframe": "On the gravel at the foot of the outside steps: the black cat pins one of the rats, struggling, under one paw, playful and cruel.",
+      "staging": "Close shot at ground level: the cat and the rat centre.",
+      "source": "Part Two script 3.6; novel chapter 6",
+      "why": "",
+      "audited": false,
+      "location": "A very old English manor house of dark red brick, split into flats: tall chimneys, ivy, a main front door up two steps, a basement door down four steps below and to the left of it, and a flight of stone outside steps with an iron rail climbing the right side of the house to the attic flat; in front, a gravel path, a lawn, a low mossy brick garden wall and one huge old beech tree. In the other mother's copy of it: a bright, still afternoon with colours a little too rich, and the basement door ringed with flashing blue and red light bulbs that spell ASTOUNDING! A THEATRICAL TRIUMPH!!!",
+      "scale": "Scale: People and creatures: the black cat 0.25 m (at the shoulder, about 50 cm nose to rump); the rats 0.2 m (each, nose to rump). The front door about 2.1 m high; the garden wall about 1.2 m, chest-high; the beech about 20 m tall; each light bulb the size of a fist. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.7-hand": {
+      "kind": "still",
+      "scene": "3.7",
+      "cast": [
+        "aurie",
+        "other-mother"
+      ],
+      "place": "other-kitchen",
+      "lookKey": "night clothes",
+      "keyframe": "In the other kitchen: the other mother's long white hand with dark-red nails rests on the shoulder of Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms), who stands seen from behind, her face not seen; the other mother bends close.",
+      "staging": "Medium shot at eye level: Aurie centre, back to camera; the other mother behind her, facing camera, her hand on Aurie's shoulder.",
+      "source": "Part Two script 3.7; novel chapter 7",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. In the other mother's copy of it, at night: too warm and too perfect, a frying pan and a kettle on the stove, the table laid for three with a golden roast chicken, fried potatoes and tiny peas, one chair pulled out, and nothing at all outside the black window.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the other mother 1.8 m, about half a head taller than Aurie. The ceiling about 2.7 m; the table 75 cm high; the window about 1.6 m tall; the china plate 25 cm across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.7-beetles": {
+      "kind": "still",
+      "scene": "3.7",
+      "cast": [
+        "other-mother"
+      ],
+      "place": "other-kitchen",
+      "keyframe": "At the kitchen table: the other mother holds a shiny black beetle between finger and thumb over a heavy glass ashtray, a brown paper bag beside it, about to eat.",
+      "staging": "Medium close shot at seated eye level: the other mother centre, facing camera, the beetle raised.",
+      "source": "Part Two script 3.7; novel chapter 7",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. In the other mother's copy of it, at night: too warm and too perfect, a frying pan and a kettle on the stove, the table laid for three with a golden roast chicken, fried potatoes and tiny peas, one chair pulled out, and nothing at all outside the black window.",
+      "scale": "Scale: People and creatures: the other mother 1.8 m. The ceiling about 2.7 m; the table 75 cm high; the window about 1.6 m tall; the china plate 25 cm across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.71-tall": {
+      "kind": "still",
+      "scene": "3.71",
+      "cast": [
+        "other-mother"
+      ],
+      "place": "other-kitchen",
+      "keyframe": "From low down: the other mother rises from her chair and keeps rising, far too tall for the kitchen, her head near the ceiling light, button eyes gleaming.",
+      "staging": "Low-angle wide shot from seated height: the other mother centre, towering.",
+      "source": "Part Two script 3.7; novel chapter 7",
+      "why": "",
+      "audited": false,
+      "location": "A kitchen in an old English flat: an old gas stove on the left wall, a wooden table with a white cloth in the middle of the room, a tall sash window on the right, a door at the back standing open on a small study with a desk and a keyboard, and one lamp hanging over the table. In the other mother's copy of it, at night: too warm and too perfect, a frying pan and a kettle on the stove, the table laid for three with a golden roast chicken, fried potatoes and tiny peas, one chair pulled out, and nothing at all outside the black window.",
+      "scale": "Scale: People and creatures: the other mother 1.8 m. The ceiling about 2.7 m; the table 75 cm high; the window about 1.6 m tall; the china plate 25 cm across. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.71-mirror-v": {
+      "kind": "clip",
+      "scene": "3.71",
+      "cast": [
+        "aurie",
+        "other-mother"
+      ],
+      "place": "other-hall",
+      "lookKey": "night clothes",
+      "keyframe": "In the other hall: the other mother twists a tiny silver key into the edge of the tall mirror; Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) stands beside it, seen from behind, her face not seen.",
+      "staging": "Medium shot at eye level: the other mother right with the key at the mirror's edge; Aurie left, back to camera.",
+      "motion": "The mirror swings open like a door on pitch dark; the other mother's hand pushes Aurie gently toward it. Bodies keep their true proportions in every frame.",
+      "seconds": 5,
+      "source": "Part Two script 3.7; novel chapter 7",
+      "why": "The mirror opening like a door is the trap closing.",
+      "audited": false,
+      "location": "The long hall of an old English flat, seen down its length: bare floorboards, a tall mirror that was once a wardrobe door on the left wall near the camera, an old framed picture of a boy blowing bubbles further along the same wall, the kitchen doorway at the far end, and the front door with a glass panel in the right wall. In the other mother's copy of it: warmly lit, no boxes, and the boy in the picture looks as if he means to do something nasty to the bubbles.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the other mother 1.8 m, about half a head taller than Aurie. The hall about 1.2 m wide and 8 m long; the mirror 1.8 m tall; doors an ordinary 2 m high. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.8-dark": {
+      "kind": "still",
+      "scene": "3.8",
+      "cast": [
+        "aurie"
+      ],
+      "place": "cupboard",
+      "lookKey": "night clothes",
+      "keyframe": "Almost black: the narrow cupboard behind the mirror, faint grey light through the glass wall; Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) sits curled against the boards, seen from behind, her face not seen.",
+      "staging": "Medium shot from behind at sitting eye level: Aurie centre, back to camera, dim; the faint glass wall beyond.",
+      "source": "Part Two script 3.8; novel chapter 7",
+      "why": "",
+      "audited": false,
+      "location": "A narrow broom cupboard in pitch dark behind a mirror: bare boards, cobwebs, an old broom and a tin bucket, one wall the cold back of the mirror glass with the faintest grey light through it.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. About 1 m wide and 1.5 m deep; the ceiling 2.2 m; the glass 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise.",
+      "newPlace": "behind the mirror"
+    },
+    "cor-3.8-ghosts": {
+      "kind": "still",
+      "scene": "3.8",
+      "cast": [
+        "ghosts"
+      ],
+      "place": "cupboard",
+      "keyframe": "In the dark of the cupboard: the three ghosts, pale and faintly glowing, stand close together as in their sheet, looking down toward the camera with tired, kind eyes.",
+      "staging": "Medium-wide shot at sitting eye level, looking up: the three ghosts side by side, the governess left, the tulip woman centre, the young man right.",
+      "source": "Part Two script 3.8; novel chapter 7",
+      "why": "",
+      "audited": false,
+      "location": "A narrow broom cupboard in pitch dark behind a mirror: bare boards, cobwebs, an old broom and a tin bucket, one wall the cold back of the mirror glass with the faintest grey light through it.",
+      "scale": "Scale: People and creatures: the three ghosts 1.65 m (the governess 1.62 m, the tulip woman 1.55 m, the young man 1.70 m). About 1 m wide and 1.5 m deep; the ceiling 2.2 m; the glass 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.99-sleep": {
+      "kind": "still",
+      "scene": "3.99",
+      "cast": [
+        "aurie"
+      ],
+      "place": "cupboard",
+      "lookKey": "night clothes",
+      "keyframe": "In the dark cupboard: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) asleep, curled on the boards, seen from behind, her face not seen, an apple core beside her hand.",
+      "staging": "Medium shot from behind at floor level: Aurie centre, back to camera, asleep.",
+      "source": "Part Two script 3.8; novel chapter 7",
+      "why": "",
+      "audited": false,
+      "location": "A narrow broom cupboard in pitch dark behind a mirror: bare boards, cobwebs, an old broom and a tin bucket, one wall the cold back of the mirror glass with the faintest grey light through it.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m. About 1 m wide and 1.5 m deep; the ceiling 2.2 m; the glass 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
+    },
+    "cor-3.99-kiss-v": {
+      "kind": "clip",
+      "scene": "3.99",
+      "cast": [
+        "aurie",
+        "ghosts"
+      ],
+      "place": "cupboard",
+      "lookKey": "night clothes",
+      "keyframe": "In the dark cupboard, the same moment and the same pose as the sleep still before it: Aurie in her night clothes (a blue towelling dressing gown over a long T-shirt and pyjama bottoms) lies asleep on her side on the boards with her BACK TO THE CAMERA, facing away from us toward the far end of the cupboard; we see only the back of her blue dressing gown, her bare heels and the back of her head, her long black hair spread over the boards; her face is turned away and hidden, not one feature of it seen. Beyond her head, at the far end, the three ghosts kneel, pale and faint, facing the camera; the tulip woman bends low over the far side of Aurie's head, toward the cheek we cannot see.",
+      "staging": "Medium shot from behind at floor level, exactly as the sleep still: Aurie in the foreground lying away from camera, back to camera, the back of her head nearest the ghosts; the three ghosts at the far end facing camera; the tulip woman leaning down over her head from the far side.",
+      "motion": "Aurie does not move and never turns toward the camera: her back stays to us, her face hidden the whole time. The tulip woman bends lower and kisses the far side of Aurie's face, hidden from us behind her head; a faint mist breathes from her lips; the three ghosts fade slowly to nothing. The camera does not move; no cut. Bodies keep their true proportions in every frame.",
+      "seconds": 6,
+      "source": "Part Two script 3.8; novel chapter 7",
+      "why": "The ghost's kiss and its message close Part Two.",
+      "audited": false,
+      "location": "A narrow broom cupboard in pitch dark behind a mirror: bare boards, cobwebs, an old broom and a tin bucket, one wall the cold back of the mirror glass with the faintest grey light through it.",
+      "scale": "Scale: People and creatures: Aurie 1.65 m; the three ghosts 1.65 m (the governess 1.62 m, the tulip woman 1.55 m, the young man 1.70 m), about the same height as Aurie. About 1 m wide and 1.5 m deep; the ceiling 2.2 m; the glass 1.8 m tall. Every person at true adult proportions (head about one-eighth of height); camera at adult eye level unless the shot says otherwise."
     }
   }
 }

@@ -1,0 +1,1577 @@
+
+=== 0.1 · The library between  (Prologue · The umbrella)  [pov 3P] next:0.2 batch:A
+  [CARD] The Library of Doors
+  - The Dreaming is still mending around her, but the library stands. [UNLESS sandman:@end-A,sandman:@end-B,sandman:@end-C,sandman:@end-R]  {pic:nw-0.1-library}
+  - On its far wall, one of the three new doors has begun to rattle. [UNLESS sandman:@end-A,sandman:@end-B,sandman:@end-C,sandman:@end-R]
+  - As if someone were knocking from the other side. [UNLESS sandman:@end-A,sandman:@end-B,sandman:@end-C,sandman:@end-R]
+  - At her wake they sang the oldest song for the dead. [IF sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-0.1-wake}
+  - If ever thou gavest hosen or shoon, the fire shall never make thee shrink. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - The Dreaming kept her anyway. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - It keeps every dream it is not ready to lose. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - Daniel, the new Dream, in white, finds her among the shelves. [IF sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-0.1-daniel}
+  - You always wanted to know, he says, what it is like to be one of them. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - One life. No idea how it ends. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - Her realm is ash, and she has forever. [IF sandman:last=end-B|end-A|end-C|end-R]  {pic:nw-0.1-ash-v}
+  - The nightmares she can no longer hold drift out into the waking world. [IF sandman:last=end-B|end-A|end-C|end-R]
+  - One of them has found a sleeper in London. [IF sandman:last=end-B|end-A|end-C|end-R]
+  - She walked away from the Dreaming years ago, and has a life now. [IF sandman:last=end-C|end-A|end-B|end-R]  {pic:nw-0.1-flat}
+  - A flat over a bakery. An office off the Strand. [IF sandman:last=end-C|end-A|end-B|end-R]
+  - A fiancée called Jessica, and a name nobody questions. [IF sandman:last=end-C|end-A|end-B|end-R]
+  - Some nights she dreams of a library, and a door. [IF sandman:last=end-C|end-A|end-B|end-R]
+  - She keeps everything, and she will never change. [IF sandman:last=end-R|end-A|end-B|end-C]  {pic:nw-0.1-throne}
+  - So Lucienne brings her the only new thing in the Dreaming. [IF sandman:last=end-R|end-A|end-B|end-C]
+  - A door that was not on the wall yesterday. [IF sandman:last=end-R|end-A|end-B|end-C]
+  - A queen who will never change, Lucienne says, can still read. [IF sandman:last=end-R|end-A|end-B|end-C]
+  - Lucienne's report: a dream has come in from the waking world. [UNLESS sandman:last=end-C|end-A|end-B|end-R]  {pic:nw-2.1-beast-dream-v}
+  - It belongs to no one here. [UNLESS sandman:last=end-C|end-A|end-B|end-R]
+  - A sewer. A boar the size of an ox. [UNLESS sandman:last=end-C|end-A|end-B|end-R]
+  - A spear, in a hand that is not quite a hand. [UNLESS sandman:last=end-C|end-A|end-B|end-R]
+  - In the dream, a librarian she half remembers reads her a report. [IF sandman:last=end-C|end-A|end-B|end-R]  {pic:nw-2.1-beast-dream-v}
+  - A sewer, and a boar the size of an ox. [IF sandman:last=end-C|end-A|end-B|end-R]
+  - A spear, in a hand that is not quite a hand. [IF sandman:last=end-C|end-A|end-B|end-R]
+  - Someone in London dreams it every night, and never reaches the end. 
+  - A dream that nobody finishes becomes a door.   {pic:nw-0.1-newdoor}
+  - It is her nightmare. She will have to go in and fetch it back. [IF sandman:last=end-B|end-A|end-C|end-R]
+
+=== 0.2 · The Neverwhere door  [pov POV] next: batch:A
+  - Among the carved doors stands a plain London street door.   {pic:nw-0.2-door}
+  - Peeling black paint, a brass letterbox, the Underground roundel worn into the wood.   {pic:nw-0.2-letterbox}
+  - To walk a dream from the inside, the Queen of Dreams must become its dreamer. [UNLESS sandman:last=end-C|end-A|end-B|end-R]  {pic:nw-0.2-becoming}
+  - One woman, one life, an office off the Strand, and a name: Aurie Mayhew. [UNLESS sandman:last=end-C|end-A|end-B|end-R]
+  - She will not remember being anything else until the story ends. [UNLESS sandman:last=end-C|end-A|end-B|end-R]
+  - She does not have to become anyone. She already is Aurie Mayhew. [IF sandman:last=end-C|end-A|end-B|end-R]  {pic:nw-0.2-becoming}
+  - She has only to remember to open the door. [IF sandman:last=end-C|end-A|end-B|end-R]
+  - Lucienne’s raven, Matthew, has flown in ahead of her. 
+  - He hides in the pictures. Find him, and keep his feather. 
+  [TALK with lucienne; opening: Mind the stairs, my lady. They move. And if it goes wrong in there, you will only wake. Your sister will see to that.]
+    canon: ["Lucienne keeps the library and loves her queen; she worries and hides it in courtesy.","Behind the door is a dream someone in London has every night and never finishes.","If it goes wrong inside, Aurie only wakes; her sister Death will see to that."]
+    exits: {"0.2.A":"Aurie asks what waits on the other side.","0.2.B":"Aurie opens the door."}
+  > 0.2.A: Ask what waits on the other side.  requires:{} effects:{} next:0.3
+      · A city under a city, Lucienne says. And a girl who opens doors. 
+      · The door opens, and the rain comes in, and the warm noise of a pub. 
+  > 0.2.B: Open the door.  requires:{} effects:{} next:0.3
+      · The door opens, and the rain comes in, and the warm noise of a pub. 
+
+=== 0.3 · The umbrella  [pov 3P] next: batch:A
+  [CARD] A small Scottish town · the night before London
+  - Through the steamed pub window, her leaving party roars on without her.   {pic:nw-0.3-window}
+  - Aurie sits shivering on the kerb outside, sick, a rolled-up white umbrella in her arms.   {pic:nw-0.3-alone}
+  - Her friends chipped in for it: the whole London Underground, printed on the cloth.   {pic:nw-0.3-umbrella}
+  - A cracked old voice: you want to keep an eye out. They'll move you on.   {pic:nw-0.3-kerb}
+  - The old woman takes her hand, turns the palm to the light, and blinks.   {pic:nw-0.3-palm}
+  [TALK with oldwoman; opening: Not any London I know, dearie. Not any London I know. It starts with doors.]
+    canon: ["She reads Aurie's palm and sees a London she does not know: it starts with doors.","She is old, poor, soaked and proud; she will not take money.","She never says what she is, and leaves into the rain either way."]
+    exits: {"0.3.A":"Aurie runs after her and gives her the umbrella.","0.3.B":"Aurie goes back inside to the party."}
+  > 0.3.A: Run after her with the umbrella.  requires:{} effects:{"traits":{"loyalty":1},"flags":{"UMBRELLA_GIVEN":true}} next:1.1
+      · She clicks the umbrella open; it blossoms into the whole Underground, every line a colour. 
+      · A good heart is sometimes enough, the old woman says, and wraps herself round it. 
+      · She wobbles off into the rain, a round white shape spelling Earl's Court, Blackfriars, Angel. 
+      · In the morning she takes the train south to London, feeling like death. 
+  > 0.3.B: Go back inside.  requires:{} effects:{} next:1.1
+      · Aurie goes back inside to the noise. When she looks out again, the street is empty. 
+      · In the morning she takes the train south to London, feeling like death. 
+
+=== 1.1 · Cutaway · The canary  (Chapter 1 · Door on the pavement)  [pov 3P] next:1.2 batch:A
+  [CARD] Three years later · under London
+  - Under London, a girl has run for four days.   {pic:nw-1.1-burrow}
+  - At last she sleeps, in a burrow of stone. 
+  - Somewhere behind her, two gentlemen in elegant black suits send their canary ahead.   {pic:nw-1.1-tunnels}
+  - Their canary is Mr Ross. Huge, hairless, and very fond of hurting things.   {pic:nw-1.1-ross}
+  - A rat crosses the tunnel. Mr Vandemar's knife pins it, thirty feet away.   {pic:nw-1.1-throw-v}
+  - He eats it head first. Mr Croup slaps it from his hand.   {pic:nw-1.1-rat-v}
+  - People to damage, Mr Vandemar. 
+  - Far ahead, their canary has followed her scent to the burrow where she sleeps.   {pic:nw-1.1-grab-v}
+  - He pulls the rags off her, and stabs at her heart.   {pic:nw-1.1-ross-tear}
+  - She rolls. The blade catches her arm. 
+  - She lays her hand on his chest, and opens him.   {pic:nw-1.1-ross-v}
+  - She knees Mr Croup as she passes, and runs, bleeding.   {pic:nw-1.1-knee}
+  - Cornered at a blank wall, she prays: the Temple, the Arch, anyone. Somewhere safe.   {pic:nw-1.1-wall-v}
+
+=== 1.2 · Door on the pavement  [pov 3P] next: batch:A
+  - Friday, half past six, an office off the Strand. The Wandsworth report is late.   {pic:nw-1.2-office}
+  - Gary from the next desk picks up one of her little Eeyore toys.   {pic:nw-1.2-gary}
+  - Going anywhere nice tonight? 
+  - A yellow Post-it on Jessica's photo says: tonight.   {pic:nw-1.2-postit}
+  - Dinner with her boss. Aurie forgot. 
+  - She runs home to change.   {pic:nw-1.2-run-v}
+  - She drops her keys on the hall table, so as not to forget them.   {pic:nw-1.2-keys}
+  - And runs out again. 
+  - Jessica is waiting on the corner, beautiful and furious, already planning the evening.   {pic:nw-1.2-jessica}
+  - On the way, Aurie drops a coin to an old man in a doorway.   {pic:nw-1.2-coin}
+  - There isn't time, says Jessica. 
+  - Ahead of them, a door opens in a high brick wall where there was no door.   {pic:nw-1.2-fall-v}
+  - A girl steps out, sways for one long moment, and folds onto the pavement. 
+  - Jessica steps over her.   {pic:nw-1.2-step}
+  - Aurie kneels. There is blood on her fingertips.   {pic:nw-1.2-blood}
+  - The girl's eyes open, white in a smudge of dust and blood.   {pic:nw-1.2-eyes}
+  - Not a hospital. They'll find me.   {pic:nw-1.2-plea}
+  [TALK with jessica; opening: Dial 999, don't give your name, and come on, Aurie. We'll be late.]
+    canon: ["Jessica wants to get to dinner with Mr Stockton; the girl is someone else's problem.","She offers a compromise: dial 999, give no name, and come.","If Aurie picks the girl up, Jessica ends the engagement on the spot."]
+    exits: {"1.2.A":"Aurie carries the girl home.","1.2.B":"Aurie dials 999 and goes to dinner."}
+  > 1.2.A: Carry her home.  requires:{} effects:{"traits":{"loyalty":3}} next:2.1
+      · Aurie lifts her. She is surprisingly light. 
+      · Put that girl down, says Jessica, or this engagement is at an end. 
+      · Aurie walks on, and leaves Jessica on the pavement, in tears. 
+      · At the flat, the keys are locked inside. 
+      · The girl touches the door, and it swings open. 
+  > 1.2.B: Dial 999 and go to dinner.  requires:{} effects:{"traits":{"loyalty":-1},"vars":{"DOOR_BOND":-1}} next:1.3
+      · Aurie dials, gives no name, and lets Jessica take her arm. 
+
+=== 1.3 · Midnight  [pov 3P] next:2.1 batch:A
+  - Dinner with Mr Stockton. Aurie hears none of it.   {pic:nw-1.3-dinner}
+  - The ambulance never came. At midnight the girl still lies there, seen by no one.   {pic:nw-1.3-midnight}
+  - Aurie carries her home after all.   {pic:nw-1.3-carry}
+
+=== 2.1 · Whose barony is this?  (Chapter 2 · Two gentlemen at the door)  [pov 3P] next: batch:A
+  - That night, the first Beast dream: a sewer, and a boar the size of an ox.   {pic:nw-2.1-beast-dream-v}
+  - The dream from the library. Aurie does not remember the library. 
+  - A spear in her hand. A hand furred and clawed.   {pic:nw-2.1-claw}
+  - The charge. Face down in bloody water. 
+  - She wakes on the sofa, gasping. The girl is asleep in her bed.   {pic:nw-2.1-wake}
+  - Morning. The girl stares out at the red buses: I'm in London Above.   {pic:nw-2.1-window}
+  - They bandage her arm at the sink. Most of the blood was someone else's.   {pic:nw-2.1-flat-morning}
+  [TALK with door; opening: London Above. I asked for somewhere safe.]
+    canon: ["Door is hurt, grateful and guarded; she will not go to a hospital or the police.","Most of the blood was someone else's.","Nothing here reveals who she is beyond her first name, which she gives only after the two gentlemen have been."]
+    exits: {"2.1.A":"Aurie helps without asking who she is.","2.1.B":"Aurie insists on a doctor and the police.","2.1.C":"Aurie makes a joke of the whole thing."}
+  > 2.1.A: Just help. Ask nothing.  requires:{} effects:{"traits":{"loyalty":1},"vars":{"DOOR_BOND":1}} next:2.2
+  > 2.1.B: You need a doctor. And the police.  requires:{} effects:{"vars":{"DOOR_BOND":-1}} next:2.2
+  > 2.1.C: Make a joke of it.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:2.2
+
+=== 2.2 · Two gentlemen at the door  [pov POV] next: batch:A
+  - A knock at the door.   {pic:nw-2.2-knock}
+  - Two gentlemen in black suits cut two centuries wrong.   {pic:nw-2.2-doorway}
+  - They hold up a poster: HAVE YOU SEEN THIS GIRL?   {pic:nw-2.2-poster}
+  - Mr Croup, small and orange-haired, smiles a fraction late. Mr Vandemar, huge, says nothing.   {pic:nw-2.2-croup}
+  [TALK with croup-vandemar; opening: CROUP: Good morning, madam. We are looking for our sister. Doreen. A troubled child.]
+    canon: ["They want the girl, alive. They are polite until they are not.","Croup cuts the phone line whatever Aurie says.","The girl is hiding and can hear everything."]
+    exits: {"2.2.A":"Aurie says she has not seen her.","2.2.B":"Aurie threatens them with the police.","2.2.C":"Aurie glances at the bathroom and gives the girl away."}
+  > 2.2.A: I haven't seen her.  requires:{} effects:{"traits":{"loyalty":2}} next:2.3
+      · Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty. 
+      · Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty. [IF sandman:ALEX_CURSED]
+      · They thank her for her time, and leave. 
+      · The phone rings once, and dies in her hand. 
+      · The cord hangs in two pieces. 
+      · From the answering machine, Jessica's voice. 
+      · You embarrassed me very deeply last night, Aurie. 
+      · Our engagement is at an end. 
+      · I shan't be returning the ring. Bye. 
+      · Friday's dinner. The girl on the pavement. 
+      · Aurie puts the dead receiver down very carefully. 
+      · The girl is in the kitchen, making tea. I'm Door, she says. 
+      · Where were you? Here all along, says Door. 
+      · They just didn't see me. 
+  > 2.2.B: I'm calling the police.  requires:{} effects:{"traits":{"loyalty":1}} next:2.3
+      · Vandemar sniffs, and walks straight past her to the bathroom. It is spotlessly empty. 
+      · Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty. [IF sandman:ALEX_CURSED]
+      · They thank her for her time, smiling, and leave. 
+      · The phone rings once, and dies in her hand. 
+      · The cord hangs in two pieces. 
+      · From the answering machine, Jessica's voice. 
+      · You embarrassed me very deeply last night, Aurie. 
+      · Our engagement is at an end. 
+      · I shan't be returning the ring. Bye. 
+      · Friday's dinner. The girl on the pavement. 
+      · Aurie puts the dead receiver down very carefully. 
+      · The girl is in the kitchen, making tea. I'm Door, she says. 
+      · Where were you? Here all along, says Door. 
+      · They just didn't see me. 
+  > 2.2.C: She was here. In the bathroom.  requires:{} effects:{"traits":{"loyalty":-4},"vars":{"DOOR_BOND":-2},"flags":{"TOLD_CV":true,"GAVE_HER_AWAY":true}} next:2.3
+      · Vandemar walks straight to the bathroom. It is spotlessly empty. 
+      · Vandemar, sniffing the air: we heard of a man who dreams of waking. Nasty. [IF sandman:ALEX_CURSED]
+      · They find nothing, and leave. 
+      · The phone rings once, and dies in her hand. 
+      · The cord hangs in two pieces. 
+      · From the answering machine, Jessica's voice. 
+      · You embarrassed me very deeply last night, Aurie. 
+      · Our engagement is at an end. 
+      · I shan't be returning the ring. Bye. 
+      · Friday's dinner. The girl on the pavement. 
+      · Aurie puts the dead receiver down very carefully. 
+      · The girl is simply there in the kitchen, making tea. 
+      · She does not look at Aurie for a long time. 
+      · I'm Door. 
+      · Where were you? Here all along, says Door. 
+      · They just didn't see me. 
+
+=== 2.3 · Breadcrumbs  [pov 3P] next: batch:A
+  - Door ties a note to a pigeon's leg with Aurie's blue rubber band.   {pic:nw-2.3-pigeon}
+  - To the marquis de Carabas, it says. From Door.   {pic:nw-2.3-note}
+  - The pigeon goes out over the rooftops.   {pic:nw-2.3-pigeon-v}
+  - Something bigger than a mouse darts from the videotapes. Aurie flings the remote.   {pic:nw-2.3-remote}
+  - Door whistles it back: a rat, a brown-paper reply under the same blue band.   {pic:nw-2.3-rat}
+  - Orme Passage, after dark, the reply says. Turn three times. 
+  [TALK with door; opening: You threw a remote at a messenger. Rats remember, you know.]
+    canon: ["The rat is a messenger from London Below, and rats remember an insult.","Door is tired and trying to be patient with an Upworlder.","The reply says the marquis will meet Aurie at Orme Passage."]
+    exits: {"2.3.A":"Aurie apologises to the rat, with dignity.","2.3.B":"Aurie says it's only a rat."}
+  > 2.3.A: Apologise to the rat. With dignity.  requires:{} effects:{"traits":{"loyalty":1},"flags":{"RAT_RESPECT":true}} next:3.1
+  > 2.3.B: It's a rat.  requires:{} effects:{"vars":{"DOOR_BOND":-1}} next:3.1
+
+=== 3.1 · Orme Passage  (Chapter 3 · The marquis de Carabas)  [pov 3P] next: batch:A
+  [CARD] Sunday
+  - Sunday. Jessica's machine is off, and so is her mobile.   {pic:nw-3.1-sunday}
+  - Aurie plays the message again and again, waiting for warmth in it. 
+  - There is none. 
+  - What is real is the rat's reply, in the girl's hand.   {pic:nw-3.1-note}
+  - Orme Passage, after dark. The marquis will meet her there. 
+  - Turn three times. 
+  - Orme Passage: an alley that should not exist, under one gas jet.   {pic:nw-3.1-alley}
+  - She turns three times widdershins, feeling foolish.   {pic:nw-3.1-turn}
+  - She tosses the note at a bin.   {pic:nw-3.1-rags-v}
+  - A pile of rags stands up, and catches it. 
+  - The marquis de Carabas: a huge black coat, high boots, rags beneath, eyes burning white.   {pic:nw-3.1-marquis}
+  - De Carabas, at your service. 
+  [TALK with marquis; opening: And what, exactly, is the Lady Door offering me?]
+    canon: ["The marquis trades in favours and never answers a question directly.","He will help Door for a favour; what Aurie offers shapes how much he trusts her.","He shoves Aurie down onto the cobbles first and asks the questions himself.","Door's family have been killed; Door wants an escort home and a bodyguard."]
+    exits: {"3.1.A":"A favour. A really big one.","3.1.B":"She'll owe you. So will I.","3.1.C":"Aurie bluffs that Door can pay."}
+  > 3.1.A: A favour. A really big one.  requires:{} effects:{"vars":{"MARQUIS_TRUST":1}} next:3.2
+  > 3.1.B: She'll owe you. So will I.  requires:{} effects:{"traits":{"loyalty":1}} next:3.2
+  > 3.1.C: She can pay. Whatever you want.  requires:{} effects:{"vars":{"MARQUIS_TRUST":-1}} next:3.2
+
+=== 3.2 · The ladder  [pov POV] next: batch:A
+  - He lifts a manhole with a little metal key and lights a scarlet flare.   {pic:nw-3.2-flare-v}
+  - Door is waiting at your flat? he asks. 
+  - Then we go the long way. 
+  - No questions, no buts: he will hide Door until the Floating Market, two days from now.   {pic:nw-3.2-rules}
+  - The Floating Market: a market of London Below that never meets twice in one place. 
+  - Rusted rungs, down into total darkness.   {pic:nw-3.2-down-v}
+  - Then daylight: the same ladder climbs the outside of a tower a thousand feet up.   {pic:nw-3.2-ladder-v}
+  - Above her, the marquis lets go with both hands, and waggles his fingers.   {pic:nw-3.2-fingers}
+  > 3.2.A: Climb.  requires:{} effects:{"traits":{"courage":1}} next:3.3
+      · On the roof, Old Bailey offers starling stew. 
+      · The marquis forces a little silver box on him: keep it safe for me. 
+      · A broom cupboard lets them out into Aurie's own stairwell. 
+      · Door is waiting upstairs. 
+  > 3.2.B: Ask him for help.  requires:{} effects:{} next:3.3
+      · He gives no help, but he waits. 
+      · On the roof, Old Bailey offers starling stew. 
+      · The marquis forces a little silver box on him: keep it safe for me. 
+      · A broom cupboard lets them out into Aurie's own stairwell. 
+      · Door is waiting upstairs. 
+
+=== 3.3 · Goodbye  [pov 3P] next: batch:A
+  - Door has washed. Her short hair shines dark auburn and copper.   {pic:nw-3.3-washed}
+  - The marquis kneels to her: my lady.   {pic:nw-3.3-kneel}
+  - Forget me, if you can, says Door. My world sticks to people. 
+  [TALK with door; opening: I'm sorry. I really am. You've been kind, and kindness gets people hurt down there.]
+    canon: ["Door is leaving with the marquis to hide until the Floating Market.","She is sorry Aurie got pulled in, and cannot say so properly.","She will not take Aurie with her; London Below would kill her."]
+    exits: {"3.3.A":"Aurie asks her to stay.","3.3.B":"Aurie lets her go."}
+  > 3.3.A: Ask her to stay.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:4.1
+      · I can't, Door says, and almost smiles. 
+      · She kisses Aurie's cheek, as friends do. When Aurie looks up, nobody is there. 
+  > 3.3.B: Let her go.  requires:{} effects:{} next:4.1
+      · She kisses Aurie's cheek, as friends do. When Aurie looks up, nobody is there. 
+
+=== 4.1 · The Monday nobody sees  (Chapter 4 · Fallen through the cracks)  [pov 3P] next: batch:B
+  [CARD] Monday
+  - Monday. The flat is quiet, and nobody's but hers.   {pic:nw-4.1-morning}
+  - She puts on the suit and goes to work. 
+  - That is what Mondays are for. 
+  - A taxi slides past her raised hand. Then another. 
+  - At the station, her coins fall straight through the ticket machine.   {pic:nw-4.1-coins}
+  - The Tube is packed.   {pic:nw-4.1-platform}
+  - Her coat sleeve catches in the closing doors.   {pic:nw-4.1-sleeve}
+  - The train drags her along the platform until the cloth tears, and she falls.   {pic:nw-4.1-fall}
+  - Nobody looks.   {pic:nw-4.1-nobody}
+  - At the office, two men are carrying her desk away.   {pic:nw-4.1-office}
+  - Sylvia from accounts asks politely: and you are?   {pic:nw-4.1-sylvia}
+  - Gary looks round, as if he heard something.   {pic:nw-4.1-gary}
+  - She slams a hand on his phone. 
+  - He smiles up at her. 
+  - I'm Gary Perunu. Can I help? 
+  - Not a joke, then. Nobody is playing. 
+  - Only one man in London looks straight at her. [IF sandman:HOB_FRIEND]  {pic:nw-4.1-hob}
+  - Hob Gadling, in the window of the White Horse. [IF sandman:HOB_FRIEND]
+  - He raises his glass, puzzled. [IF sandman:HOB_FRIEND]
+  - I know you, he says. From somewhere. [IF sandman:HOB_FRIEND]
+  - She runs to Jessica's mirrored tower, under posters for Angels over England.   {pic:nw-4.1-tower}
+  - In the mirrored lift she sees herself: coat torn, hand grazed, hair a mess.   {pic:nw-4.1-lift}
+  - Jessica looks at her politely, as at a stranger.   {pic:nw-4.1-jessica}
+  [TALK with jessica; opening: I'm so sorry. I have the most dreadful memory for faces. Have we met?]
+    canon: ["Jessica does not remember Aurie at all; she is polite and a little embarrassed.","Something nags at her, and she cannot say what.","She is busy with the Angels over England exhibition."]
+    exits: {"4.1.A":"Aurie tells her it's okay and to forget it.","4.1.B":"Aurie says she is sorry she upset her, but would stop for the girl again."}
+  > 4.1.A: It's okay. Forget it.  requires:{} effects:{} next:4.2
+      · As the lift doors close, Jessica calls after her: Aurie... Maybury? 
+      · Mayhew, she says to the closing doors. Whatever this is, it is real. 
+  > 4.1.B: I'm sorry I upset you. I'd stop for her again.  requires:{} effects:{"traits":{"loyalty":1}} next:4.2
+      · As the lift doors close, Jessica calls after her: Aurie... Maybury? 
+      · Mayhew, she says to the closing doors. Whatever this is, it is real. 
+
+=== 4.2 · The flat is let  [pov POV] next: batch:B
+  - Home. Her key still turns.   {pic:nw-4.2-agent}
+  - Inside, an estate agent is showing a couple round her flat. 
+  - Her books, her mugs, her coat on the hook.   {pic:nw-4.2-things}
+  - The last tenant? Gone, says the agent.   {pic:nw-4.2-shrug}
+  - Just gone, apparently. People do. 
+  - She hides in the bath, absurdly, and listens.   {pic:nw-4.2-bath}
+  - The woman runs a finger along the sink. We'll take it.   {pic:nw-4.2-sink}
+  - Since Sunday, she thinks, in the bath. 
+  - Since the girl walked out of here, nobody in London has seen me. 
+  - When they have gone, the phone rings.   {pic:nw-4.2-phone}
+  - Through the static, a small oily voice: Mistress Mayhew. 
+  [TALK with croup; opening: Do you know what your own liver tastes like, Mistress Mayhew? Because it's one of the things we could find out together.]
+    canon: ["Croup knows she does not know where Door is; he rings to threaten her: they know where she lives, and they make a promise.","The operator cannot hear Aurie if she dials the police."]
+    exits: {"4.2.A":"Aurie says she does not know where Door is.","4.2.B":"Aurie offers to help them find Door.","4.2.C":"Aurie says she is calling the police."}
+  > 4.2.A: I don't know where she is.  requires:{} effects:{"traits":{"loyalty":1}} next:4.4
+  > 4.2.B: If I help you find her, will you leave me alone?  requires:{} effects:{"traits":{"loyalty":-3},"flags":{"TOLD_CV":true}} next:4.4 branch:[{"requires":{"flags":["GAVE_HER_AWAY"]},"next":"4.3"}]
+  > 4.2.C: I'm calling the police.  requires:{} effects:{} next:4.4
+
+=== 4.3 · Dead end · Disposed of  [pov POV] next: batch:B
+  - Croup, delighted: twice helpful, Mistress Mayhew.   {pic:nw-4.3-door-v}
+  - Vandemar: we don't need the other one.   {pic:nw-4.3-vandemar}
+  - The line goes dead. The flat door opens on its own.   {pic:nw-4.3-door}
+  - Her sister is waiting, in black, a silver ankh at her throat.   {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - Giving her away once was weakness. 
+  - Twice was a contract, and they collect. 
+  - The story goes back to the two gentlemen at the door. 
+
+=== 4.4 · The cash machine  [pov 3P] next: batch:B
+  - Jeans, trainers, her thick black sweater.   {pic:nw-4.4-dress}
+  - Into a black sports bag: socks, passport, wallet, fruit from the bowl.   {pic:nw-4.4-packing}
+  - Door was the last person who saw her.   {pic:nw-4.4-door}
+  - She is the only one who might undo this. 
+  - At the cash machine, her card is rejected.   {pic:nw-4.4-atm}
+  - She offers the card to a short old homeless man.   {pic:nw-4.4-iliaster}
+  - There's fifteen hundred on it, she says, if you can use it. 
+  - He hands it back. He can see her. 
+  - He says his name is Iliaster. 
+  - A yellow-grey beard. She gave him a coin once.   {pic:nw-1.2-coin}
+  [TALK with iliaster; opening: You shouldn't be able to see me, girl. And I shouldn't see you.]
+    canon: ["Iliaster is from London Below; he should not be able to see her, and she should not see him.","He is frightened of the Floating Market talk in the open street, and of who might be listening.","He remembers her coin."]
+    exits: {"4.4.A":"Aurie says she is sorry she troubled him.","4.4.B":"Aurie grabs his sleeve and demands the Floating Market."}
+  > 4.4.A: I'm sorry I troubled you.  requires:{} effects:{"traits":{"mercy":1}} next:5.1
+      · For the coin, he mutters. Not here in the street. 
+      · Iliaster leads her down the basement steps. 
+      · A match flares in the dark; he lights an old railwayman's lamp. 
+  > 4.4.B: Grab his sleeve. Where is the Floating Market?  requires:{} effects:{"traits":{"loyalty":-1}} next:4.5
+      · He tears his sleeve free and runs. 
+
+=== 4.5 · The bench  [pov 3P] next:5.1 batch:B
+  - Aurie sleeps on a bench, her bag under her head.   {pic:nw-4.5-bench}
+  - Near dawn a rat sits watching her, then leads her to a basement door. [IF RAT_RESPECT]  {pic:nw-4.5-rat}
+  - Near dawn Iliaster comes back, grumbling, and leads her to the basement door after all. [UNLESS RAT_RESPECT]  {pic:nw-4.4-steps}
+
+=== 5.1 · Cutaway · The closed hospital  (Chapter 5 · The Rat-speakers)  [pov 3P] next:5.2 batch:B
+  - Under a closed Victorian hospital, two gentlemen keep house in the cellar.   {pic:nw-5.1-hospital}
+  - Vandemar drives his knife through his own hand, into the plaster. That's how it's done.   {pic:nw-5.1-cellar-v}
+  - Croup takes a call on a Bakelite phone, and cringes: the employer wants the girl alive.   {pic:nw-5.1-phone}
+  - Vandemar spits on the wound, and it closes.   {pic:nw-5.1-hand-v}
+  - If you cut us, do we not bleed? 
+  - Vandemar thinks about it in the dark. No.   {pic:nw-5.1-thinks}
+
+=== 5.2 · The Lord Rat-speaker  [pov POV] next: batch:B
+  - Down the basement steps, through tunnels, into a vaulted hall of greasy fires and spits.   {pic:nw-5.2-arrive}
+  - A glass dagger at her throat.   {pic:nw-5.2-hall}
+  - An Upworlder, in the rat-speakers' hall. Nobody comes here uninvited. 
+  - A thin girl tips out her bag onto the floor.   {pic:nw-5.2-bag}
+  - Across the hall, people drop flat.   {pic:nw-5.2-longtail}
+  - A large old brown rat comes out of the wall. 
+  - The one she threw the remote at. It seems to wink.   {pic:nw-5.2-wink}
+  [TALK with ratspeaker; opening: Upworlder. You are in the hall of the Rat-speakers, and you will explain yourself to Master Longtail, or you will not.]
+    canon: ["The Rat-speaker serves Master Longtail and will do what the rat decides.","Aurie's bag is taken whatever she does; a girl is ordered to guide her to the market."]
+    exits: {"5.2.A":"Aurie greets the rat and asks it about Door.","5.2.B":"Aurie kneels with everyone and waits.","5.2.C":"Aurie grabs for the glass dagger."}
+  > 5.2.A: Hello, Ratty. Do you know where Door is?  requires:{} effects:{"flags":{"RAT_RESPECT":true}} next:5.4
+      · Horror in the room, amusement in the rat. 
+      · The bag is taken. A thin girl is told to guide her to the market. 
+  > 5.2.B: Kneel with everyone and wait.  requires:{} effects:{} next:5.4
+      · Longtail hesitates a moment too long. [UNLESS RAT_RESPECT]
+      · The glass leaves a thin red line under her jaw. [UNLESS RAT_RESPECT]
+      · The bag is taken. A thin girl is told to guide her to the market. 
+  > 5.2.C: Grab for the glass.  requires:{} effects:{} next:5.4 branch:[{"requires":{"notFlags":["RAT_RESPECT"]},"next":"5.3"}]
+      · A cut on the neck before Longtail stops it. 
+      · The bag is taken. A thin girl is told to guide her to the market. 
+
+=== 5.3 · Dead end · The glass dagger  [pov POV] next: batch:B
+  - Her hand closes on the glass. The Rat-speaker's closes first.   {pic:nw-5.3-hall-v}
+  - Master Longtail does not stop him. 
+  - No one here has ever seen her be polite to a rat. 
+  - Her sister is waiting, in black, a silver ankh at her throat.   {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - The story goes back to the cash machine. 
+
+=== 5.4 · Cutaway · The House Without Doors  [pov 3P] next:6.1 batch:B
+  - Before dawn, a boarded door in a misty court. 
+  - Door takes the marquis's hand, and it falls into darkness. 
+  - Inside: a white hall hung with pictures of rooms.   {pic:nw-5.4-hall}
+  - The walls remember. Her brother, floating face down in a Victorian pool.   {pic:nw-5.4-brother-v}
+  - Her mother and sister watering plants, until Mr Croup steps in.   {pic:nw-5.4-mother}
+  - Her whole family killed, but for a little sister who was never found. 
+  - Her father's study. The marquis pockets a small obsidian beast from the desk.   {pic:nw-5.4-study}
+  - Croup and Vandemar are only hands, the marquis says.   {pic:nw-5.4-hands}
+  - Somebody's head ordered this, and it wants her dead. 
+  - He snaps open Lord Portico's gold watch. He's not using it any more.   {pic:nw-5.4-watch}
+  - The journal machine: a cabinet of walnut, brass and prisms.   {pic:nw-5.4-journal-v}
+  - Her father, Lord Portico, bleeding, on its little screen.   {pic:nw-5.4-portico}
+  - Go to Islington. Trust Islington. 
+  - Avenge us. 
+  - He steps out of frame, and blood arcs across the white wall. 
+  - Elsewhere, Croup and Vandemar hire Varney by pulling his morning-star apart, link by link.   {pic:nw-5.4-varney}
+  - He is to become Door's bodyguard, and their spy. 
+
+=== 6.1 · Anaesthesia  (Chapter 6 · Night's Bridge)  [pov 3P] next: batch:B
+  - By the hall's spits, the thin girl finishes Aurie's last banana.   {pic:nw-6.1-hall}
+  - A stained badge on her rags reads I AM 11.   {pic:nw-6.1-badge}
+  - Her name, she says, is Anaesthesia. 
+  - Do you like cat? Thigh or breast? 
+  - Then up through a grating, onto the Embankment at night.   {pic:nw-6.1-embankment}
+  - The Albert Bridge is strung with tiny white lights, doubled in the Thames.   {pic:nw-6.1-bridge}
+  - The way to the market crosses a bad place, the girl whispers. 
+  - Knightsbridge. 
+  - Aurie laughs. Knightsbridge is all posh shops. 
+  - The girl turns away.   {pic:nw-6.1-turnaway}
+  - I said you'd laugh. 
+  [TALK with anaesthesia; opening: You don't eat much, do you? I ate your fruit. Was that wrong?]
+    canon: ["Anaesthesia tells her own history in her own words, over a still two-shot; nothing is shown.","She is taking Aurie to the Floating Market by way of Night's Bridge."]
+    exits: {"6.1.A":"Aurie asks about her, and listens.","6.1.B":"Aurie talks about her own job and fiancée.","6.1.C":"Aurie promises to get her back up here one day."}
+  > 6.1.A: Tell me about you. I'm listening.  requires:{} effects:{"traits":{"loyalty":2},"flags":{"ANA_HEARD":true}} next:6.2
+  > 6.1.B: Talk about your job and your fiancée.  requires:{} effects:{} next:6.2
+  > 6.1.C: I'll get you back up here one day. I promise.  requires:{} effects:{"traits":{"loyalty":1},"flags":{"ANA_HEARD":true}} next:6.2
+
+=== 6.2 · Night's Bridge  [pov POV] next: batch:B
+  - At the bridge, Varney's gang shoves Aurie to the stones.   {pic:nw-6.2-varney}
+  - Anaesthesia hisses like a cornered rat.   {pic:nw-6.2-hiss}
+  - Varney spits at her shoes, and leads his gang over first. 
+  - A tall woman in mottled leather steps out of the dark.   {pic:nw-6.2-hunter-v}
+  - She falls in beside Aurie and the girl, without a word. 
+  - Anaesthesia puts the candle-lamp in Aurie's hand, and holds the other.   {pic:nw-6.2-candle}
+  - A stone bridge over a void. No sky, no water.   {pic:nw-6.2-dark-v}
+  - Not Knightsbridge. Night's Bridge. 
+  - The dark is turned up until it touches the skin.   {pic:nw-6.2-dark}
+  - Jessica's contempt. A labyrinth.   {pic:nw-6.2-vision}
+  - A spear. 
+  - The Beast, charging slowly out of the black.   {pic:nw-6.2-beast}
+  - Anaesthesia's hand shakes in hers. The candle flares so bright it hurts. 
+  - From somewhere, a song she cannot place. 
+  - From Brig o' Dread when thou may'st pass, every night and all. 
+  - They sang it at her wake. She does not know how she knows that. [IF sandman:last=end-A|end-B|end-C|end-R]
+  > 6.2.A: Hold her hand tighter and keep walking.  requires:{} effects:{"traits":{"loyalty":1}} next:6.3
+      · She grips the small hand until her own hurts. 
+  > 6.2.B: Let go to shield your face.  requires:{} effects:{"traits":{"loyalty":-1},"flags":{"LET_GO":true}} next:6.3
+      · She lets go, just for a second, to shield her eyes. 
+  > 6.2.C: Call her name into the dark.  requires:{} effects:{"traits":{"loyalty":1,"courage":1}} next:6.3
+      · She calls the girl's name. The dark swallows it. 
+
+=== 6.3 · The beads  [pov POV] next: batch:B
+  - The small hand slips out of hers, into the dark.   {pic:nw-6.3-gone-v}
+  - Nobody is holding her hand.   {pic:nw-6.3-empty}
+  - Beads patter down the bridge.   {pic:nw-6.3-beads-v}
+  - Anaesthesia is gone. 
+  [TALK with hunter; opening: The bridge takes its toll. It always has.]
+    canon: ["Hunter never lies; she withholds.","The dark took Anaesthesia; nobody comes back from Night's Bridge once it takes them.","Hunter is a stranger on her way to the market; she gives no name, and she will not let Aurie throw her life away on the bridge."]
+    exits: {"6.3.A":"Aurie keeps one bead.","6.3.B":"Aurie tries to go back onto the bridge for her.","6.3.C":"Aurie walks on without looking."}
+  > 6.3.A: Keep one bead.  requires:{} effects:{"flags":{"BEAD_KEPT":true}} next:7.1
+      · She picks up one bead, and keeps it. 
+      · The woman in leather walks her the rest of the way, saying nothing. 
+  > 6.3.B: Go back onto the bridge for her.  requires:{} effects:{"traits":{"loyalty":2}} next:7.1
+      · The woman hauls her back by the collar; the beads roll into the dark. 
+      · The woman in leather walks her the rest of the way, saying nothing. 
+  > 6.3.C: Walk on without looking.  requires:{} effects:{"traits":{"loyalty":-2}} next:7.1 branch:[{"requires":{"flags":["LET_GO"]},"next":"6.4"}]
+      · She walks on, and does not look back. 
+      · The woman in leather walks her the rest of the way, saying nothing. 
+
+=== 6.4 · Dead end · The bridge's toll  [pov POV] next: batch:B
+  - She let go in the dark, and would not look back for the beads.   {pic:nw-6.4-bridge-v}
+  - The bridge takes its toll, and tonight it takes two. 
+  - The woman in leather walks on alone.   {pic:nw-6.4-alone}
+  - Her sister is waiting, in black, a silver ankh at her throat.   {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - The story goes back to the Embankment, and Anaesthesia. 
+
+=== 7.1 · Harrods after dark  (Chapter 7 · The Floating Market)  [pov 3P] next: batch:C
+  - Knightsbridge, after closing. Every light in Harrods is burning.   {pic:nw-7.1-harrods}
+  - Harrods? Only for tonight, says the woman in leather.   {pic:nw-7.1-hunter}
+  - The Floating Market. Tonight, it is here. 
+  - What is it you do? Aurie asks. 
+  - Personal physical services, says the woman. 
+  - Aurie decides not to ask more. 
+  - Her watch stopped somewhere on Night's Bridge.   {pic:nw-7.1-watch}
+  - She drops it in a bin, and does not look back. 
+  - The Egyptian Room is full of strangeness.   {pic:nw-7.1-market}
+  - Dream sellers, and a knight selling lost property.   {pic:nw-7.1-knight}
+  - A dentist with a hand drill.   {pic:nw-7.1-dentist}
+  - Fare you well, says the woman, and she is gone.   {pic:nw-7.1-gone}
+  - Aurie is alone among a thousand strangers. 
+  - No money, no map, and no idea where Door is. 
+  - A hand-painted sign: OLD BAILEY'S BIRDS AND INFORMATION.   {pic:nw-7.1-bailey}
+  - You need a bird, miss? It is the old man from the roof. 
+  [TALK with oldbailey; opening: Rooks, ravens, starlings, and information, miss. You wants it, I knows it. What you got to trade?]
+    canon: ["Old Bailey sells birds and information at the Floating Market; nothing is given for nothing.","He knows where the Lady Door is: at the bodyguard auditions in the Food Halls.","He met Aurie on his roof with the marquis, and liked her, a little."]
+    exits: {"7.1.A":"Aurie gives him her handkerchief, a present from her Aunt Maude.","7.1.B":"Aurie offers Anaesthesia's quartz bead.","7.1.C":"Aurie offers nothing and goes to find them herself."}
+  > 7.1.A: My handkerchief. Aunt Maude gave it to me.  requires:{} effects:{"flags":{"OLD_BAILEY_FRIEND":true}} next:7.2
+      · He waves the handkerchief over his head like a flag. 
+      · Food Halls, miss. They're auditioning bodyguards. 
+  > 7.1.B: Anaesthesia's bead.  requires:{"flags":["BEAD_KEPT"]} effects:{"traits":{"loyalty":-2}} next:7.2
+      · He rolls the quartz bead in his palm, and gives it back. 
+      · Some things you keep, miss. Food Halls. 
+  > 7.1.C: Nothing. I'll find them myself.  requires:{} effects:{"flags":{"MARKET_LATE":true}} next:7.2
+      · Nothing for nothing, he says. She finds the way herself, too late for the first bouts. 
+
+=== 7.2 · The Velvets  [pov 3P] next: batch:C
+  - Five pale sisters sweep past in heavy velvet.   {pic:nw-7.2-velvets}
+  - Dark green, chocolate, royal blue, blood. 
+  - They make no sound but a sigh of cloth. 
+  - The last and palest, in thin white linen, turns her head.   {pic:nw-7.2-smile}
+  - She smiles at Aurie, as if she has been waiting for her.   {pic:nw-7.2-lamia}
+  - Something in the smile is cold. Something in Aurie wants it anyway. 
+  > 7.2.A: Smile back.  requires:{} effects:{"flags":{"LAMIA_NOTICED":true}} next:7.3
+      · She smiles back. The pale woman's eyes stay on her until the crowd closes between them. 
+  > 7.2.B: Look away.  requires:{} effects:{} next:7.3
+      · She looks away. When she looks again, the sisters are gone. 
+
+=== 7.3 · The auditions  [pov 3P] next: batch:C
+  - The Fish and Meat Hall. Sawdust on marble.   {pic:nw-7.3-hall}
+  - The marquis judges the bodyguard auditions. Door watches beside him. 
+  - Ruislip, huge and placid, stares at the Fop With No Name. [UNLESS MARKET_LATE]  {pic:nw-7.3-ruislip-v}
+  - The Fop flies backwards as if hit by a wall. [UNLESS MARKET_LATE]
+  - Then Varney. Teeth like a ruined graveyard, a belt of knives. [UNLESS MARKET_LATE]  {pic:nw-7.3-varney}
+  - He fights dirty, and he wins. [UNLESS MARKET_LATE]
+  - The marquis nods. [UNLESS MARKET_LATE]
+  - Aurie pushes through the crowd to the ringside. [UNLESS MARKET_LATE]  {pic:nw-7.3-late}
+  - Late, she pushes into the ring just as a bout ends. [IF MARKET_LATE]  {pic:nw-7.3-late}
+  - Varney, grinning, has won it. [IF MARKET_LATE]
+  - A thrown Ruislip comes catapulting over the crowd and lands squarely on top of her.   {pic:nw-7.3-landed}
+  - She opens her eyes on fire-opal eyes, in a pale, furious face.   {pic:nw-7.3-door}
+  - Temple and Arch. What are you doing here? 
+  [TALK with door; opening: Why did you have to come here? Why couldn't you just stay where you were safe?]
+    canon: ["Door is angry because Aurie is in danger because of her; she is kneeling over Aurie on the sawdust.","The bodyguard auditions are still going on; Hunter has not arrived yet. The marquis is here."]
+    exits: {"7.3.A":"Aurie says she did not have much choice.","7.3.B":"Aurie says she came to find her.","7.3.C":"Aurie says Door knew this would happen to her."}
+  > 7.3.A: I didn't really have much choice.  requires:{} effects:{} next:8.1
+      · She tells Door about Anaesthesia, and the bridge, and the beads. 
+      · Door's anger goes out of her all at once. 
+  > 7.3.B: I came to find you.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:8.1
+      · She tells Door about Anaesthesia, and the bridge, and the beads. 
+      · Door's anger goes out of her all at once. 
+  > 7.3.C: You knew this would happen to me.  requires:{} effects:{"vars":{"DOOR_BOND":-1}} next:8.1
+      · She tells Door about Anaesthesia, and the bridge, and the beads. 
+      · Door's anger goes out of her all at once. 
+
+=== 8.1 · The bell  (Chapter 8 · Are you coming?)  [pov 3P] next: batch:C
+  - A woman in mottled leather steps into the ring.   {pic:nw-8.1-hunter}
+  - I heard you put out a call for bodyguards. 
+  - Not for enthusiastic amateurs. 
+  - That's her, Aurie whispers. From the bridge.   {pic:nw-8.1-whisper}
+  - Varney sneers. Varney is the best in the Underside.   {pic:nw-8.1-sneer}
+  - Seconds later he is flat on his back, his own knife at his throat.   {pic:nw-8.1-down}
+  - I'm called Hunter, she says. 
+  - The Hunter? The whisper goes round the crowd.   {pic:nw-8.1-crowd}
+  - Door's eyes go wide. I'm back, says Hunter. 
+  - Varney snatches up the crowbar with his mind, and hurls it at her head.   {pic:nw-8.1-crowbar-v}
+  - She simply reaches out and catches it. 
+  - Market Truce, says Hunter. Try that again and I'll have your eyes.   {pic:nw-8.1-truce}
+  - He apologises, and runs. 
+  - You're dead! he shouts, from far away. 
+  - Door, very quietly: can you stop people from killing me?   {pic:nw-8.1-hire}
+  - I can, says Hunter. She takes the job. 
+  - A Black Friar tolls a brass bell. The market packs itself away.   {pic:nw-8.1-bell}
+  - They come out into a wet, empty street. 
+  - For a moment she thinks she could hail a taxi, and simply go home. 
+  - But no taxi would see her. 
+  - She follows them down a ladder into the sewers.   {pic:nw-8.1-ladder}
+  - At the bottom, the marquis turns, and raises a hand. 
+  - London Below, he calls it. The city under the city, for people who fall through. 
+  [TALK with marquis; opening: London Above, and London Below. You have fallen through the cracks between them, my dear. It happens. Good night.]
+    canon: ["There are two Londons, Above and Below; Aurie has fallen through the cracks and London Above no longer sees her.","The marquis owes Door, not Aurie; he will not take a stray into danger.","Door will not look at Aurie; she feels guilty and says nothing."]
+    exits: {"8.1.A":"Aurie sits down where she is, alone.","8.1.B":"Aurie follows them at a distance anyway."}
+  > 8.1.A: Sit down where you are.  requires:{} effects:{} next:8.3
+      · They simply walk away into the dark. 
+      · The water rushes on toward East London. 
+      · Alone, for the first time since her father died, Aurie cries. 
+  > 8.1.B: Follow them at a distance.  requires:{} effects:{"traits":{"loyalty":1},"vars":{"MARQUIS_TRUST":-1}} next:8.2
+
+=== 8.2 · At a distance  [pov 3P] next:8.3 batch:C
+  - She keeps their lamp in sight through two tunnels.   {pic:nw-8.2-lamp}
+  - Then she loses it at a fork, and sits down in the dark. 
+
+=== 8.3 · Cutaway · 259 stairs  [pov 3P] next:8.4 batch:C
+  - Varney flees down a spiral stair. Two hundred and fifty-nine steps.   {pic:nw-8.3-stairs-v}
+  - An empty station, where no one could follow. 
+  - The lift doors open with magnificent slowness.   {pic:nw-8.3-lift}
+  - Mr Vandemar sits on the bottom step, paring his nails with a machete. 
+  - You told the Lady Door you were the best, says Croup, from above. 
+  - And you weren't. Liar. 
+  - He falls on him.   {pic:nw-8.3-fall}
+  - In a tunnel, Door stops dead. We can't leave her back there.   {pic:nw-8.3-turn}
+  - Of course we can, says the marquis. We did. 
+  - She saved my life.   {pic:nw-8.3-door}
+  - She could have left me on the pavement. She didn't. 
+  - Then, too tired for patience: you are working for me, aren't you? 
+  - The marquis bows, and they turn back.   {pic:nw-8.3-bow}
+
+=== 8.4 · Are you coming?  [pov POV] next: batch:C
+  - A ledge above a storm drain. The water roars toward East London.   {pic:nw-8.4-drain}
+  - A lamp comes round the corner. 
+  - Door stands over her.   {pic:nw-8.4-ledge}
+  - You wouldn't be in this mess if it weren't for me. 
+  - And you won't be safer with us. 
+  [TALK with door; opening: I'm sorry. I shouldn't have left you. Are you coming?]
+    canon: ["Door came back for her against the marquis's advice.","They are looking for Islington; Door does not explain, and Aurie takes it for the district.","Door can promise to try to get Aurie home, not more."]
+    exits: {"8.4.A":"Aurie says she has nowhere else to be.","8.4.B":"Aurie will come only if Door gets her home.","8.4.C":"Aurie says no, and Door sits beside her in silence until she asks again."}
+  > 8.4.A: I don't have anywhere else to be. Why not?  requires:{} effects:{"vars":{"DOOR_BOND":1},"flags":{"DOOR_PROMISE":true}} next:8.5
+      · She hugs her, and promises to try to get her home. 
+      · They are looking for Islington. 
+      · Her father's last words: go to Islington. Trust Islington. 
+      · Aurie laughs until it echoes. 
+  > 8.4.B: Only if you get me home.  requires:{} effects:{"flags":{"DOOR_PROMISE":true}} next:8.5
+      · She promises, carefully. They are looking for an angel. 
+      · Her father's last words: go to Islington. Trust Islington. 
+      · Aurie laughs until it echoes. 
+  > 8.4.C: No.  requires:{} effects:{"flags":{"DOOR_PROMISE":true}} next:8.5
+      · Door sits beside her in silence. 
+      · After a while she asks again. This time, Aurie gets up. 
+      · They are looking for Islington, Door says. 
+      · Her father's last words: go to Islington. Trust Islington. 
+
+=== 8.5 · Cutaway · The angel  [pov 3P] next:9.1 batch:C
+  - Far below, a rock hall. Iron pillars, a waterfall, a pool.   {pic:nw-8.5-candles-v}
+  - And a great black door of flint and silver. 
+  - The candles light by themselves as a figure in white walks past them, barefoot. 
+  - It kneels at the pool and drinks.   {pic:nw-8.5-angel}
+  - No wings. But there is no mistaking it. 
+  - The angel Islington.   {pic:nw-8.5-face}
+
+=== 9.1 · No such things as angels  (Chapter 9 · Earl's Court)  [pov 3P] next: batch:C
+  - Morning, somewhere under the City. They walk toward Bank station.   {pic:nw-9.1-walk}
+  - Islington, says the marquis. A good place to start looking. 
+  - He taps Angel on the Tube map: Islington. Aurie has heard enough about angels.   {pic:nw-9.1-map}
+  [TALK with marquis; opening: Islington. Angel station, you see? You live in a city full of names, and you have never once asked what they were named for.]
+    canon: ["The marquis is looking for the Angel Islington, and is amused that Aurie thinks he means the district.","There are angels in London Below; there are shepherds in Shepherd's Bush, and you pray you never meet them.","He will not explain anything he does not have to."]
+    exits: {"9.1.A":"Aurie says there are no such things as angels.","9.1.B":"Aurie dares him to show her one."}
+  > 9.1.A: There are no such things as angels.  requires:{} effects:{"traits":{"faith":-1}} next:9.2
+      · Hunter, quietly: there are shepherds in Shepherd's Bush. Pray you never meet them. 
+      · In the passage at Bank, a very tall busker called Lear plays. 
+      · His coat holds three coins, all his own. 
+      · The marquis trades him a tune for a train schedule. 
+      · A pennywhistle reel, and coins rain onto the coat. 
+      · Don't overuse it, the marquis says. 
+  > 9.1.B: All right. Show me one.  requires:{} effects:{"traits":{"faith":1}} next:9.2
+      · The marquis only smiles: you will, my dear. You will. 
+      · In the passage at Bank, a very tall busker called Lear plays. 
+      · His coat holds three coins, all his own. 
+      · The marquis trades him a tune for a train schedule. 
+      · A pennywhistle reel, and coins rain onto the coat. 
+      · Don't overuse it, the marquis says. 
+
+=== 9.2 · Mind the gap  [pov POV] next: batch:C
+  - A Central Line platform. The recorded voice says: mind the gap.   {pic:nw-9.2-platform}
+  - Nobody listens to it any more. Hunter does.   {pic:nw-9.2-hunter}
+  - Stand back, by the wall, says Hunter.   {pic:nw-9.2-gap-v}
+  - Black smoke wells up over the edge of the platform, reaching. 
+  > 9.2.A: Step back when Hunter warns you.  requires:{} effects:{"vars":{"DOOR_BOND":1},"flags":{"HEEDED_HUNTER":true}} next:9.3
+      · The smoke snaps at nothing. Door holds her hand while she shakes. 
+  > 9.2.B: Look at her, puzzled.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:9.3
+      · It wraps her ankle. Hunter beats it off. 
+      · Her jeans bleach where it touched. Purple welts rise. 
+      · Door holds her hand while she shakes. 
+
+=== 9.3 · Cutaway · Scarecrows  [pov 3P] next:9.4 batch:C
+  - In the hospital cellar, Croup is furious.   {pic:nw-9.3-rage}
+  - Varney is dead. The girl has hired the Hunter. 
+  - Nothing is going properly. 
+  - The telephone rings. Croup listens, and shrinks.   {pic:nw-9.3-phone}
+  - Scare the girl. Don't kill her. 
+  - And leave the Upworlder alone. 
+  - He puts the receiver down very gently.   {pic:nw-9.3-receiver}
+  - Scare her, he says to Vandemar. We can do scaring.   {pic:nw-9.3-scare}
+
+=== 9.4 · The court on the train  [pov 3P] next: batch:C
+  - Earl's Court. The marquis leans close to Door.   {pic:nw-9.4-warn}
+  - There's something I should perhaps have mentioned. 
+  - The earl may not be pleased to see me. 
+  - One carriage stands dark and locked. The marquis knocks.   {pic:nw-9.4-carriage-v}
+  - The door slides open six inches, on firelight and smoke. 
+  - Inside: straw, chickens, a wolfhound, and a log fire.   {pic:nw-9.4-court}
+  - Old men-at-arms in knitted mail.   {pic:nw-9.4-guards}
+  - A jester called Tooley leads in a huge one-eyed earl. 
+  - I am the Lady Door. The Lord Portico was my father.   {pic:nw-9.4-door}
+  - The earl brightens. Come-come-come. 
+  - Let me look at you. 
+  - The marquis bows, and gives his name.   {pic:nw-9.4-tooley}
+  - The jester blinks. The thief? 
+  - The bodysnatcher? The traitor? 
+  - The earl surges up, his head brushing the roof.   {pic:nw-9.4-seized}
+  - Two ancient guards level crossbows at the marquis. 
+  [TALK with earl; opening: I know you, de Carabas. I may be old, but I haven't forgotten. Who brought him into my court?]
+    canon: ["The earl holds an old grudge against the marquis (the White City retreat, his eye).","Door can invoke her house; the marquis leaves at the next station either way.","Tooley the jester calls Aurie a mooncalf; the earl does not."]
+    exits: {"9.4.A":"Aurie lets Door handle it.","9.4.B":"Aurie speaks up for the marquis.","9.4.C":"Aurie agrees the marquis seems dodgy."}
+  > 9.4.A: Say nothing. Let Door handle it.  requires:{} effects:{} next:9.5
+      · Door raises her chin. 
+      · Violence against my companion is aggression against my house. 
+      · The earl subsides, muttering. 
+      · But the earl will not ride with him, whatever Door says. 
+      · The marquis bows, and steps off at the next stop. 
+      · The next market, he calls back, and is gone. 
+      · At a stop, a man-at-arms raps a vending machine. 
+      · Orders from the earl. Choc'lits. 
+      · Chocolate bars pour into his helmet. 
+      · The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course. 
+  > 9.4.B: He's with us. Leave him be.  requires:{} effects:{"traits":{"loyalty":1},"vars":{"MARQUIS_TRUST":1}} next:9.5
+      · The earl peers at Aurie, baffled. 
+      · Then Door speaks for him too, and the crossbows come down. 
+      · But the earl will not ride with him, whatever Door says. 
+      · The marquis bows, and steps off at the next stop. 
+      · The next market, he calls back, and is gone. 
+      · At a stop, a man-at-arms raps a vending machine. 
+      · Orders from the earl. Choc'lits. 
+      · Chocolate bars pour into his helmet. 
+      · The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course. 
+  > 9.4.C: He does seem a bit dodgy.  requires:{} effects:{"vars":{"MARQUIS_TRUST":-2,"DOOR_BOND":-1}} next:9.5
+      · Door's look could cut glass. Then she speaks for him anyway, and the crossbows come down. 
+      · But the earl will not ride with him, whatever Door says. 
+      · The marquis bows, and steps off at the next stop. 
+      · The next market, he calls back, and is gone. 
+      · At a stop, a man-at-arms raps a vending machine. 
+      · Orders from the earl. Choc'lits. 
+      · Chocolate bars pour into his helmet. 
+      · The earl rules the whole Underground, his man says proudly. Except the Underside Line, of course. 
+
+=== 9.5 · The library of lost things  [pov 3P] next: batch:C
+  - Behind the throne, a stone library of everything London ever lost.   {pic:nw-9.5-library}
+  - Umbrellas, dentures, a wooden leg, four garden gnomes.   {pic:nw-9.5-shelf}
+  - Portico asked me about change, the earl mumbles. Things getting better.   {pic:nw-9.5-mumble}
+  - I told him: Islington. 
+  - Pretty thing. Stay with me, and keep an old man warm.   {pic:nw-9.5-hair}
+  - He strokes Door's hair. 
+  - Hunter steps forward. 
+  - Door's small hand says: not yet. 
+  > 9.5.A: Let Door ask again.  requires:{} effects:{} next:9.6
+      · Your Grace, says Door again, patiently. How do I get to the Angel Islington? 
+      · He gives Door a scroll. The Angelus, the quick way to Islington. 
+      · It works only once, and only for an opener. 
+      · The Angelus is in the British Museum, the earl says. 
+      · The train stops at BRITISH MUSEUM. 
+      · There isn't a British Museum station, says Aurie. 
+      · Then be very careful getting off, booms the earl. 
+  > 9.5.B: Your Grace. The Angel Islington?  requires:{} effects:{"traits":{"loyalty":1},"vars":{"DOOR_BOND":1}} next:9.6
+      · Your Grace, says Aurie. The Angel Islington? 
+      · The earl blinks, and remembers. 
+      · He gives Door a scroll. The Angelus, the quick way to Islington. 
+      · It works only once, and only for an opener. 
+      · The Angelus is in the British Museum, the earl says. 
+      · The train stops at BRITISH MUSEUM. 
+      · There isn't a British Museum station, says Aurie. 
+      · Then be very careful getting off, booms the earl. 
+
+=== 9.6 · Cutaway · The Great Beast of London  [pov 3P] next:10.1 batch:C
+  - At Bank, Lear is bleeding.   {pic:nw-9.6-lear}
+  - A blank-eyed mob forces money on him, and kicks his coat to rags. 
+  - The marquis plays the counter-charm. The mob wanders off.   {pic:nw-9.6-charm}
+  - Now you owe me, he tells Lear.   {pic:nw-9.6-owe}
+  - One T'ang horse, from the museum. 
+  - Old Bailey's roof, facing St Paul's.   {pic:nw-9.6-roof}
+  - The marquis shows him a small figure of black glass. A boar. 
+  - The Great Beast of London, says Old Bailey. 
+  - A butcher's animal that got into the Fleet Ditch.   {pic:nw-9.6-legend}
+  - It ate the sewers, and it grew.   {pic:nw-9.6-beast}
+  - It is the beast in Aurie's dreams. 
+  - The marquis drops off the roof.   {pic:nw-9.6-drop}
+  - Keep the box till this is over, he calls.   {pic:nw-9.6-box}
+  - The rats will tell you what to do. 
+
+=== 10.1 · British Museum Station  (Chapter 10 · Angels over England)  [pov 3P] next: batch:D
+  - BRITISH MUSEUM: a sealed platform, posters for malted drinks from the nineteen-thirties, dust lying like snow.   {pic:nw-10.1-station}
+  - Door crouches. A brown rat, Miss Whiskers, steps into the light.   {pic:nw-10.1-whiskers}
+  - Door listens, and smiles. I'm glad you aren't dead, too. 
+  - Aurie wants to ask the rat something. 
+  - Then ask her yourself, says Door. She understands. 
+  > 10.1.A: Ask Miss Whiskers about Anaesthesia.  requires:{} effects:{"traits":{"loyalty":1},"vars":{"ANA_ASKED":1}} next:10.2
+      · The rats don't blame her, Miss Whiskers says. 
+      · Anaesthesia was taken by the night, as tribute. 
+      · Sometimes they come back. 
+  > 10.1.B: Say nothing.  requires:{} effects:{} next:10.2
+      · Aurie says nothing. Miss Whiskers looks at her for a long moment, then is gone. 
+
+=== 10.2 · Hunter stays Below  [pov 3P] next: batch:D
+  - A rusted iron door. Door lays her hand on it.   {pic:nw-10.2-door}
+  - My family are openers. It's our Talent. 
+  - It crashes open, on stairs going up.   {pic:nw-10.2-stairs}
+  - At the foot of the stairs, Hunter stops.   {pic:nw-10.2-hunter}
+  - I am your bodyguard in London Below, my lady. 
+  - I cannot go with you Above. 
+  - For the first time, Hunter looks afraid.   {pic:nw-10.2-afraid}
+  - A curse, she admits at last. Like an embarrassing illness. 
+  [TALK with hunter; opening: Don't ask me why, my lady. I cannot follow you up there. I will be here when you come down.]
+    canon: ["Hunter will not go up into London Above; she calls it a curse and will not explain it.","She is Door's bodyguard below and will wait at the foot of the stairs.","Hunter never lies; she withholds."]
+    exits: {"10.2.A":"Aurie tells her not to be silly.","10.2.B":"Aurie tells her to wait; they will come back for her.","10.2.C":"Aurie asks what happens to her up there."}
+  > 10.2.A: Don't be silly.  requires:{} effects:{} next:10.3
+      · Hunter only shakes her head, and sits down on the bottom step. 
+  > 10.2.B: Then wait. We'll come back for you.  requires:{} effects:{"traits":{"loyalty":1}} next:10.3
+      · Hunter almost smiles. I'll be here. 
+  > 10.2.C: What happens to you up there?  requires:{} effects:{"vars":{"HUNTER_SUSPECT":1}} next:10.3
+      · Things, says Hunter. Bad things. 
+      · She will not say another word. 
+
+=== 10.3 · The storeroom  [pov 3P] next: batch:D
+  - Close your eyes, says Door. Nothing to it.   {pic:nw-10.3-eyes}
+  - A breeze. The sound of a much bigger room. 
+  - A storeroom of museum junk. Egyptian cats, broken urns, plaster saints.   {pic:nw-10.3-open}
+  - When people say nothing to it in films, Aurie says, something awful happens. 
+  - Round a corner, on two plinths like exhibits: Mr Croup and Mr Vandemar, perfectly still.   {pic:nw-10.3-plinths}
+  - Croup steps down, and thanks Mistress Mayhew most warmly. [IF TOLD_CV]  {pic:nw-10.3-thanks}
+  - For her earlier help. Right in front of Door. [IF TOLD_CV]
+  [TALK with croup-vandemar; opening: CROUP: So paint me grey and call me a dire wolf: two little lost lambs out on their own. VANDEMAR: You could call me a wolf too, Mister Croup.]
+    canon: ["They are here to frighten Door, not to kill her.","If TOLD_CV is set, Croup has just thanked Aurie for her earlier help, in front of Door. Croup's 'traitor in your nest' comes at the end, to Door alone, and is what makes them run."]
+    exits: {"10.3.A":"Aurie puts herself between them and Door.","10.3.B":"Aurie grabs Door's hand and runs."}
+  > 10.3.A: If you want to hurt her, you'll have to kill me first.  requires:{} effects:{"traits":{"loyalty":2},"vars":{"DOOR_BOND":1}} next:10.4
+      · Vandemar, pleased: all right. Thanks. 
+      · Croup leans close to Door: there's a traitor in your nest. 
+      · A cuckoo. They run. 
+  > 10.3.B: Grab her hand and run.  requires:{} effects:{} next:10.4
+      · Croup leans close to Door: there's a traitor in your nest. 
+      · A cuckoo. They run. 
+
+=== 10.4 · A traitor?  [pov 3P] next: batch:D
+  - Out into Great Russell Street, running.   {pic:nw-10.4-street}
+  - Behind them a cuckoo calls, and something howls like a wolf. 
+  - The side gate will not open for her.   {pic:nw-10.4-gate}
+  - Door has gone grey. She has opened too many doors today. 
+  - So they climb the museum steps among the furs and dinner jackets.   {pic:nw-10.4-steps}
+  - Nobody sees them at all. 
+  - A traitor, says Aurie, on the steps. What did he mean, a cuckoo in your nest? 
+  - Door looks at Aurie a long moment before she answers. [IF TOLD_CV]
+  [TALK with door; opening: Croup lies the way other people breathe. But he never lies for nothing. Who would sell me?]
+    canon: ["Door does not know who the traitor is, if there is one; Croup lies the way other people breathe.","She trusts the marquis because her father did, and Hunter because Hunter saved them.","She is exhausted: every door she opens costs her."]
+    exits: {"10.4.A":"Aurie says the marquis.","10.4.B":"Aurie says Hunter.","10.4.C":"Aurie says they are only winding her up."}
+  > 10.4.A: The marquis.  requires:{} effects:{"vars":{"MARQUIS_TRUST":-1}} next:10.5
+      · Door shakes her head. 
+      · My father trusted him. So do I. 
+      · Across the road, Croup fumes. Scare her, he mutters. 
+      · That we should be brought to this. 
+      · Vandemar feeds the pigeons. Then he eats one. 
+  > 10.4.B: Hunter.  requires:{} effects:{"vars":{"HUNTER_SUSPECT":1}} next:10.5
+      · Door frowns. 
+      · Hunter has kept us alive. 
+      · Across the road, Croup fumes. Scare her, he mutters. 
+      · That we should be brought to this. 
+      · Vandemar feeds the pigeons. Then he eats one. 
+  > 10.4.C: They're winding us up.  requires:{} effects:{} next:10.5
+      · Door nods, unconvinced. Maybe. 
+      · Across the road, Croup fumes. Scare her, he mutters. 
+      · That we should be brought to this. 
+      · Vandemar feeds the pigeons. Then he eats one. 
+
+=== 10.5 · Angels over England  [pov 3P] next: batch:D
+  - Door leads her through the dark Egyptian rooms, reading the scroll.   {pic:nw-10.5-search}
+  - The Angelus has an angel on it. That's all it says. 
+  - A guard's torch sweeps straight across them, and on.   {pic:nw-10.5-guard}
+  - London Above forgets us, Door says, unless we speak. 
+  - But I saw you. Isn't that odd?   {pic:nw-10.5-odd}
+  - Under a banner, ANGELS OVER ENGLAND: a string quartet, champagne, a room crowded with angels.   {pic:nw-10.5-gallery}
+  - And Jessica, in green silk, running the whole night.   {pic:nw-10.5-jessfar}
+  - That's her, Aurie says. That's Jessica. 
+  - Door looks for a long time.   {pic:nw-10.5-doorlooks}
+  - She's very... clean. 
+  - Jessica notices them across the room.   {pic:nw-10.5-jessica}
+  - She cannot think why they seem familiar. 
+  - Journalists, her assistant guesses.   {pic:nw-10.5-clarence}
+  [TALK with jessica; opening: You won't believe this, but my assistant didn't note which paper you're from. You are with the media?]
+    canon: ["Jessica cannot remember Aurie but feels she should.","Reminding her, gently or cheekily, ends with her sending for security; saying nothing does not.","They were engaged eighteen months; Jessica ended it on the Friday. Her birthday is the twenty-third of April; she hums 'I'm a Believer'."]
+    exits: {"10.5.A":"Aurie tells her who she was, gently.","10.5.B":"Aurie tells her cheekily: her birthday, the song she hums.","10.5.C":"Aurie says nothing and walks away."}
+  > 10.5.A: Jess, we've been engaged eighteen months. You dumped me on Friday.  requires:{} effects:{"flags":{"SECURITY":true}} next:10.6
+      · Jessica laughs, too brightly, and signals to a guard. 
+  > 10.5.B: Your birthday's April the twenty-third. And you hum 'I'm a Believer' when you're happy.  requires:{} effects:{"flags":{"SECURITY":true}} next:10.6
+      · Jessica goes very pale. Then she signals to a guard. 
+  > 10.5.C: Say nothing. Walk away.  requires:{} effects:{} next:10.6
+      · Aurie walks away. 
+      · Jessica watches her go, and does not know why it hurts. 
+
+=== 10.6 · The Angelus  [pov 3P] next: batch:D
+  - Mr Stockton arrives, enormous and late.   {pic:nw-10.6-stockton}
+  - He talks about the angel he loved when he was a poor boy. 
+  - He pulls the rope. A cathedral door, twice a man's height.   {pic:nw-10.6-angelus}
+  - Carved with an angel in red, white and gold.   {pic:nw-10.6-carving}
+  - That's it! says Door.   {pic:nw-10.6-itsit}
+  - Guards grip Aurie's arms. Door, on the stage, screams into the microphone like a power drill. [IF SECURITY]  {pic:nw-10.6-guards}
+  - Nobody stops them. Door lays her hand on the carved door. [UNLESS SECURITY]  {pic:nw-10.6-light-v}
+  - It swings in, and light pours out like fireworks. [UNLESS SECURITY]
+  > 10.6.A: Tear free.  requires:{"flags":["SECURITY"]} effects:{} next:11.1
+      · Wrong London, says Aurie, and tears free. 
+      · Door's hand on the carved door, and light pours out like fireworks. 
+      · They walk into it. The room agrees it never happened. 
+  > 10.6.B: Go without me!  requires:{"flags":["SECURITY"]} effects:{"traits":{"loyalty":1},"vars":{"DOOR_BOND":1}} next:11.1
+      · Door will not go without her. 
+      · The scream has frozen the room. Aurie pulls free, and takes her hand. 
+      · They walk into the light. 
+  > 10.6.C: Walk into the light with her.  requires:{"notFlags":["SECURITY"]} effects:{} next:11.1
+      · The door swings in on light like fireworks; they walk into it and are gone. 
+
+=== 11.1 · The Angel Islington  (Chapter 11 · The Angel Islington)  [pov POV] next: batch:D
+  - Dark, and cold. A vast rock hall.   {pic:nw-11.1-arrive}
+  - Candles flicker alight, one by one. 
+  - Someone walks toward them through the candles. 
+  - I am the Angel Islington.   {pic:nw-11.1-greet}
+  - You are welcome here, Lady Door. And you, Aurie Mayhew. 
+  - The angel pours wine from Atlantis. It glows like sunlight on a swimming pool.   {pic:nw-11.1-wine}
+  - The way you came works once for each traveller. 
+  - Your father was a good man, Door, and my friend. 
+  - Who had them killed? asks Door.   {pic:nw-11.1-doorasks}
+  - The angel does not know. 
+  [TALK with islington; opening: And you, Aurie Mayhew? What is it that you want?]
+    canon: ["Islington is gentle, patient and gives no hint of what it wants beyond the key.","It asks Aurie what she wants; the answer is remembered.","Door asks who ordered her family killed; Islington does not know, but will help. London Below is the second city Islington has cared for; the first sank."]
+    exits: {"11.1.A":"Aurie asks for her life back.","11.1.B":"Aurie asks only that Door be helped.","11.1.C":"Aurie asks why an angel lives under London."}
+  > 11.1.A: My life back. My flat. My job.  requires:{} effects:{"flags":{"BARGAIN_SELF":true}} next:11.2
+      · That can happen, says the angel. 
+      · Aurie looks into eyes as old as stardust, and believes it. 
+      · A black Beast statuette for Door, to bring her safely back. 
+      · And a task. Bring me the key the Black Friars keep. 
+      · Then light, and the hall is gone. 
+  > 11.1.B: Help Door. That's all.  requires:{} effects:{"traits":{"loyalty":2},"flags":{"BARGAIN_DOOR":true}} next:11.2
+      · The angel smiles. Then help her you shall. 
+      · A black Beast statuette for Door, to bring her safely back. 
+      · And a task. Bring me the key the Black Friars keep. 
+      · Then light, and the hall is gone. 
+  > 11.1.C: Why does an angel live under London?  requires:{} effects:{"flags":{"BARGAIN_ATLANTIS":true}} next:11.2
+      · London Below is the second city I have cared for, it says. 
+      · The first sank beneath the waves. 
+      · A black Beast statuette for Door, to bring her safely back. 
+      · And a task. Bring me the key the Black Friars keep. 
+      · Then light, and the hall is gone. 
+
+=== 11.2 · The steps  [pov 3P] next: batch:D
+  - Dawn. They wake beneath the Angelus, the party long over.   {pic:nw-11.2-wake}
+  - Door turns the black statuette over. My father had one of these. 
+  - The Black Friars? Aurie asks. 
+  - People, says Door, and pockets it. 
+  - Outside, the museum's stone steps run down to Great Russell Street. 
+  - The wine is still in them. 
+  > 11.2.A: Dance down the steps.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:11.3
+      · Aurie soft-shoes down the steps. Door giggles, and joins in. 
+      · Door dances better. They tumble together at the bottom. 
+      · Door pulls away first. 
+      · Back down through the iron door, Hunter is exactly where they left her. 
+      · You have been gone eight hours. 
+      · Door giggles, and folds up asleep. 
+  > 11.2.B: Walk down with dignity.  requires:{} effects:{} next:11.3
+      · Dignity lasts eleven steps. 
+      · Back down through the iron door, Hunter is exactly where they left her. 
+      · You have been gone eight hours. 
+      · Door giggles, and folds up asleep. 
+
+=== 11.3 · Cutaway · Three questions  [pov 3P] next:12.1 batch:D
+  - The marquis walks into the gentlemen's cellar.   {pic:nw-11.3-enter}
+  - He sweeps the razor blades off a chair, sits, and waits. 
+  - Hello, boys. 
+  - He wants to know who is really behind all this. 
+  - He holds a hammer over a stolen T'ang horse. Three answers, or it's dust.   {pic:nw-11.3-hammer}
+  - Why not kill the girl? She's the only one who can open the door.   {pic:nw-11.3-croupasks}
+  - Why does he protect her? Her father saved his life. 
+  - And the Upworlder? Sentimentality, says the marquis.   {pic:nw-11.3-thinks}
+  - He wonders, as he says it, whether that is the whole truth. 
+  - Croup takes the figurine, grins far too wide, and bites its head off.   {pic:nw-11.3-figurine-v}
+  - Croup promised him an hour's start.   {pic:nw-11.3-sends}
+  - After six minutes, he sends Vandemar. 
+  - Thirty-five minutes later, on tunnel steps past Marble Arch.   {pic:nw-11.3-marble-arch}
+  - Vandemar sits picking his nails. Is it an hour yet? 
+  - A knife hilt to the temple. They drag the marquis back down into the dark.   {pic:nw-11.3-drag}
+
+=== 12.1 · Serpentine's house  (Chapter 12 · Serpentine)  [pov 3P] next: batch:E
+  [CARD] Dreams
+  - They sleep where they fall. Hunter sleeps standing up, and dreams.   {pic:nw-12.1-weasel}
+  - Beneath Bangkok, she circles the Great Weasel in the dark. 
+  - Door dreams of her father, teaching her to open a padlock.   {pic:nw-12.1-padlock}
+  - All things want to open, he tells her. 
+  - In the dream she wonders who hid his journal, and why. 
+  - Aurie dreams the Beast again. Bigger now, and bristling with old spears.   {pic:nw-12.1-beast}
+  - Before dawn, Hunter carries them both somewhere safer. 
+  - Cold water in the face.   {pic:nw-12.1-bucket}
+  - A stable, and straw. 
+  - Her head is splitting. 
+  - On the wall, an S like a snake, ringed by seven stars.   {pic:nw-12.1-mark}
+  - Door has gone white. Serpentine, she whispers.   {pic:nw-12.1-white}
+  - Of the Seven Sisters. 
+  - Hunter served her once, long ago.   {pic:nw-12.1-hunter}
+  - Breakfast on a narrow platform. Trains roar past an arm's length away.   {pic:nw-12.1-breakfast}
+  - Serpentine towers over them, in a corset and a shredded wedding dress.   {pic:nw-12.1-serpentine}
+  - How is your father? He's dead.   {pic:nw-12.1-dead}
+  - Serpentine shrugs. 
+  - He wanted London Below united. A fool's dream. 
+  - She nods at Aurie. Your hero can't hold her wine.   {pic:nw-12.1-wine}
+  - She's not my hero, says Door. I'm afraid she is.   {pic:nw-12.1-hero}
+  - Then, to Hunter, over the herrings: you'll need the spear, of course.   {pic:nw-12.1-spear}
+  > 12.1.A: Ask Hunter what she meant by the spear.  requires:{} effects:{"vars":{"HUNTER_SUSPECT":1}} next:12.2
+      · What spear? Aurie asks. 
+      · Hunter goes back to her herrings. Eat your breakfast. 
+  > 12.1.B: Take Door's trembling hand under the table.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:12.2
+      · Under the table, Aurie takes Door's hand. 
+      · Door's fingers are ice. She does not let go. 
+  > 12.1.C: Eat your breakfast and let it pass.  requires:{} effects:{} next:12.2
+      · Aurie eats. The herring is very good. 
+      · Nobody says anything else about spears. 
+
+=== 12.2 · The river and the fog  [pov 3P] next: batch:E
+  - On a roof far above, Old Bailey's silver box begins to throb. Red, like a heartbeat.   {pic:nw-12.2-box}
+  - He's in trouble, says Old Bailey. It's the marquis. 
+  - In the hospital cellar, the marquis lies barely breathing.   {pic:nw-12.2-broken}
+  - I think I broke him, says Vandemar.   {pic:nw-12.2-vandemar}
+  - Be more careful with your toys, says Croup. 
+  - Which way to the Black Friars? Door says: by the river.   {pic:nw-12.2-river}
+  - Along a slippery bank, past a black lake, Hunter talks.   {pic:nw-12.2-lake}
+  - The blind white alligator king under New York. She killed him. 
+  - The bear under Berlin. It whispered as it died. 
+  - The black tiger under Calcutta. White shapes seem to move in the mist.   {pic:nw-12.2-mist}
+  [TALK with hunter; opening: The Beast of London. I will kill it, or die in the trying. Those are the only two ways it ends.]
+    canon: ["Hunter never lies; she withholds.","She hunts the Beast of London above everything."]
+    exits: {"12.2.A":"Aurie says nothing.","12.2.B":"Aurie asks what she would give for her chance at it.","12.2.C":"Aurie tells her she dreams about the Beast."}
+  > 12.2.A: Say nothing.  requires:{} effects:{} next:13.1
+      · Aurie says nothing. The water laps at the stones. 
+  > 12.2.B: What would you give for your chance at it?  requires:{} effects:{"vars":{"HUNTER_SUSPECT":1}} next:13.1
+      · She stops talking for a mile. 
+  > 12.2.C: I dream about it.  requires:{} effects:{"flags":{"BEAST_SHARED":true}} next:13.1
+      · Then perhaps it dreams of you. 
+
+=== 13.1 · The bridge of the Black Friars  (Chapter 13 · The Black Friars)  [pov 3P] next: batch:E
+  - A bell, three times, across the water.   {pic:nw-13.1-bell}
+  - Then a yellow fog that tastes of soot. A London Particular, says Hunter.   {pic:nw-13.1-fog}
+  - They stopped years ago, says Aurie. Not here, says Hunter. 
+  - In the abbey, a blind old abbot hears the bell. He hopes for a clean death.   {pic:nw-13.1-abbotwaits}
+  - The last pilgrim lasted a whole year, screaming. 
+  - A bridge rises out of the marsh. A tall friar bars it.   {pic:nw-13.1-sable}
+  - Your names, and your stations. 
+  - The Lady Door, of the House of the Arch. Hunter, her bodyguard.   {pic:nw-13.1-names}
+  - Aurie Mayhew, says Aurie. Wet. 
+  - His staff knocks Aurie into the mud. Hunter takes him on.   {pic:nw-13.1-quarterstaff-v}
+  - A faked stumble, then her staff across the backs of his knees. 
+  - A second friar, Brother Fuliginous, with a camera, poses a riddle.   {pic:nw-13.1-riddle}
+  - I turn my head and you may go. Again, and you stay till you rot. 
+  - I live or die by my crooked teeth. Who am I? 
+  - Door smiles. A key.   {pic:nw-13.1-answer}
+  - The fog lifts on a ring of crossbows.   {pic:nw-13.1-crossbows}
+  - The blind abbot comes out of the fog. We are holy men, he says.   {pic:nw-13.1-abbot}
+  - It is the Ordeal that kills you. 
+  - The key passes only to one who proves worthy. 
+  - The last test falls to the one who neither fought nor answered.   {pic:nw-13.1-lasttest}
+  [TALK with abbot; opening: The last test is yours, child. Will you take it?]
+    canon: ["The Ordeal falls to Aurie and cannot be bargained away.","The abbot will not say what the Ordeal is."]
+    exits: {"13.1.A":"Aurie asks how much of an ordeal it is, and goes.","13.1.B":"Aurie asks if he could just hand the key over, then goes.","13.1.C":"Aurie asks Door whether she wants her to."}
+  > 13.1.A: How much of an ordeal is it?  requires:{} effects:{"traits":{"courage":1,"loyalty":1}} next:13.2
+  > 13.1.B: It's for an angel. Couldn't you just hand it over?  requires:{} effects:{"traits":{"courage":1}} next:13.2
+  > 13.1.C: Door. Do you want me to?  requires:{} effects:{"traits":{"loyalty":2},"vars":{"DOOR_BOND":1}} next:13.2
+      · No. Then I'll do it for you. 
+
+=== 13.2 · The wall of those who failed  [pov 3P] next:13.3 batch:E
+  - Smile! A Polaroid flash in a crypt.   {pic:nw-13.2-flash}
+  - Her picture goes up on a long wall of faces.   {pic:nw-13.2-wall}
+  - Everyone who ever failed. Polaroids, then sepia, then pencil sketches and miniatures. 
+  - So that none of them is forgotten, says the abbot. 
+  - The first part of the Ordeal is a nice cup of tea.   {pic:nw-13.2-tea}
+  - Do you take sugar? 
+  - Lead on, Macduff, says Aurie, and steps through the door.   {pic:nw-13.2-bolt}
+  - The bolts slam behind her like gunshots. 
+  - It's lay on, the abbot says sadly. He hadn't the heart to correct her. 
+
+=== 13.3 · Cutaway · The butterfly house  [pov 3P] next:14.1 batch:E
+  - On the bridge, Door remembers being five. The butterfly house at Kew.   {pic:nw-13.3-butterflies}
+  - Her father points to a dark man in a big coat. 
+  - A fraud, he says, and a cheat. 
+  - Perhaps a monster. 
+  - But if you are ever in trouble, go to him. He has to protect you.   {pic:nw-13.3-portico}
+  - The man looks across, and winks at her.   {pic:nw-13.3-man}
+  - Far away, that man hangs on an X of nailed pallets.   {pic:nw-13.3-cross}
+  - He spits blood in Vandemar's face. 
+
+=== 14.1 · The Ordeal  (Chapter 14 · The Ordeal)  [pov POV] next: batch:E
+  - BLACKFRIARS. An empty platform.   {pic:nw-14.1-platform-v}
+  - She cannot remember why she is here. 
+  - Newspaper pages skitter onto the rails. 
+  - A mother hurries her child past. People like that haven't the guts to end it.   {pic:nw-14.1-mother}
+  - Gary sits down beside her. You all right?   {pic:nw-14.1-gary}
+  - Gary? You can see me? 
+  - I'm not really here, he says. I'm you.   {pic:nw-14.1-you}
+  - His face runs like warm putty, into her own.   {pic:nw-14.1-putty}
+  - Then noise and light, like a bottle in the face. Rush hour.   {pic:nw-14.1-rush}
+  - In the train window: a filthy street sleeper with a black eye. Her.   {pic:nw-14.1-window}
+  - Jessica holds her hand. You had a breakdown, darling.   {pic:nw-14.1-jessica}
+  - Weeks ago. 
+  - I broke it off. You went into the streets. 
+  - But I'm still you, she says, and lets go. 
+  - Gary tosses her the little Eeyore toy from her old desk.   {pic:nw-14.1-troll}
+  - It falls straight through her hands.   {pic:nw-14.1-through}
+  - She crawls after it through the crowd. Someone stamps on her fingers.   {pic:nw-14.1-crawl}
+  - A foot knocks it into the gap. It lies by the third rail.   {pic:nw-14.1-gap}
+  - The posters across the tracks change. END IT ALL.   {pic:nw-14.1-posters}
+  - Aurie takes a step toward the edge.   {pic:nw-14.1-edge}
+  - Her hand finds the bead, and she hears Anaesthesia: Aurie. Hold on. [IF BEAD_KEPT]  {pic:nw-14.1-bead}
+  - In the dark she hears Anaesthesia's voice, small and clear: you let go. [IF LET_GO] [UNLESS BEAD_KEPT]  {pic:nw-14.1-dark}
+  - Hunter's voice, from somewhere: mind the gap. [IF HEEDED_HUNTER] [UNLESS BEAD_KEPT]  {pic:nw-14.1-dark}
+  - An old woman's voice: you've a good heart. [IF UMBRELLA_GIVEN] [UNLESS BEAD_KEPT,HEEDED_HUNTER]  {pic:nw-14.1-dark}
+  [TALK with other-aurie; opening: Leave it, love. It's only a toy. You had a breakdown; you've been sleeping rough. Come on. Come home.]
+    canon: ["The other Aurie insists she has had a breakdown and has been wandering; she is persuasive.","The train that comes carries the lost from the wall of faces.","Climbing down after the Eeyore toy is the end."]
+    exits: {"14.1.A":"Aurie holds on and steps onto the train when the doors open.","14.1.B":"Aurie climbs down onto the track after the Eeyore toy."}
+  > 14.1.A: Hold on. Step onto the train.  requires:{} effects:{} next:14.3
+      · She closes her hand on the bead, and steps back from the edge. [IF BEAD_KEPT]
+      · She steps back from the edge. [UNLESS BEAD_KEPT]
+      · Headlights glare out of the tunnel. 
+      · The doors hiss open on grey, still passengers: the lost from the wall. 
+      · She steps in, and every light goes out. 
+  > 14.1.B: Climb down for the Eeyore toy.  requires:{} effects:{} next:14.2
+
+=== 14.2 · Ending E · The wall of those who failed  [pov 3P] next: batch:E
+  - A poor creature is lifted from the shrine floor.   {pic:nw-14.2-polaroid-v}
+  - Her Polaroid stays on the wall of those who failed. 
+  - Door and Hunter are walked away into the fog. 
+  - Her sister is waiting, in black, a silver ankh at her throat. [UNLESS sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Her sister is waiting, in black, a silver ankh at her throat. [IF sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-shared-death-v}
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - The story goes back to the bridge of the Black Friars. 
+
+=== 14.3 · The key  [pov 3P] next: batch:E
+  - Bolts crash back. A small shrine.   {pic:nw-14.3-key-v}
+  - A silver key turns slowly on a thread. 
+  - Take the body, says the abbot.   {pic:nw-14.3-abbot}
+  - But Father, she's not dead. 
+  - One of those, then. A poor creature. 
+  - Aurie gets to her feet. I am not a poor creature.   {pic:nw-14.3-stand}
+  - Take the key, Fuliginous reminds her. She remembers the riddle.   {pic:nw-14.3-keyhand}
+  - Out of the fog, beside the abbot, she walks back to them.   {pic:nw-14.3-return}
+  - She stands lower now, and steadier. 
+  - Hunter sees it at once. She has begun to grow up.   {pic:nw-14.3-hunter}
+  > 14.3.A: Toss the key to Door.  requires:{} effects:{"traits":{"loyalty":1},"vars":{"DOOR_BOND":1}} next:15.1
+      · She tosses the key to Door. Door catches it, and flings her arms round her. 
+      · Behind them the abbot murmurs: we have lost the key. God help us all. 
+  > 14.3.B: Keep it. It's my ticket home.  requires:{} effects:{"traits":{"loyalty":-2},"vars":{"DOOR_BOND":-1},"flags":{"KEY_TAKEN":true}} next:15.1
+      · She keeps it. It's her ticket home. 
+      · Door says nothing at all. 
+      · The abbot murmurs: we have lost the key. God help us all. 
+
+=== 15.1 · The painted caves  (Chapter 15 · HMS Belfast)  [pov 3P] next: batch:F
+  - Morning, in a maze of limestone caves.   {pic:nw-15.1-caves}
+  - Ochre paintings on the walls. Mammoths, then lorries, then cats.   {pic:nw-15.1-wall}
+  - Door ties the key on a string around her neck. [UNLESS KEY_TAKEN]  {pic:nw-15.1-string}
+  - Aurie ties the key on a string around her neck. [IF KEY_TAKEN]  {pic:nw-15.1-string-a}
+  - That won't be safe, says Aurie. We'll get a chain at the market. [UNLESS KEY_TAKEN]
+  - That won't be safe, says Door. We'll get a chain at the market. [IF KEY_TAKEN]
+  - Hunter catches a small boy by the ear, a wet paintbrush in his hand.   {pic:nw-15.1-boy}
+  - Hunter lets him scamper off. 
+  - The palest of the velvet sisters from the market steps into the lamplight.   {pic:nw-15.1-lamia}
+  - Any idea when the next market is? she asks. 
+  - Tonight, says Hunter. Belfast. 
+  - I'll see you there, she says, looking at Aurie. [IF LAMIA_NOTICED]
+  - I'll see you there, she says, looking at Door. [UNLESS LAMIA_NOTICED]
+  - On the wall, still wet: a fresh, unflattering painting of the three of them.   {pic:nw-15.1-painting}
+  - And still no sign of the marquis.   {pic:nw-15.1-nosign}
+  > 15.1.A: The marquis? He'll turn up. Like a bad penny.  requires:{} effects:{"vars":{"MARQUIS_TRUST":1}} next:15.2
+      · Door almost smiles. 
+  > 15.1.B: He's probably sold us out.  requires:{} effects:{"vars":{"MARQUIS_TRUST":-1}} next:15.2
+      · He won't let us down, says Door. 
+
+=== 15.2 · Cutaway · A call, and a body  [pov 3P] next:15.3 batch:F
+  - In the gentlemen's cellar the Bakelite telephone rings. Croup answers, and bows to it.   {pic:nw-15.2-call}
+  - They have the key now, says a soft voice. Keep the girl safe. 
+  - And the marquis? Do as you like with him. 
+  - Vandemar wheels the marquis's body through the drains in a squeaking trolley.   {pic:nw-15.2-trolley}
+  - He tips it into the sewer. The marquis's throat has been cut.   {pic:nw-15.2-tip}
+  - The body drifts east, face down. A brown rat rides it, and looks at the face.   {pic:nw-15.2-float}
+  - The rat swims away to tell the others. 
+  - On his roof, a rat squeals at Old Bailey. Slower, slower, he says.   {pic:nw-15.2-ratbailey}
+  - He takes his toasting fork, a coal shovel, and the silver box.   {pic:nw-15.2-pack}
+  - Downstream, the Sewer Folk wait with nets, in silence.   {pic:nw-15.2-sewerfolk}
+  - They fish the marquis out, and strip his coat, his boots and his watch.   {pic:nw-15.2-strip}
+
+=== 15.3 · HMS Belfast  [pov 3P] next: batch:F
+  - That night the market fills an old grey warship on the Thames: HMS Belfast.   {pic:nw-15.3-belfast}
+  - A bearded mountain of a man looks up from his anvil and roars. Lady Door!   {pic:nw-15.3-deck}
+  - Hammersmith swings her up seven feet onto his booth, as if she weighed nothing. 
+  - He hammers glowing metal into a perfect little black rose.   {pic:nw-15.3-rose}
+  - And he blushes, every time he looks at Hunter.   {pic:nw-15.3-blush}
+  - Can I have the key? Door asks Aurie. [IF KEY_TAKEN]  {pic:nw-15.3-ask}
+  - I want a chain for it. [IF KEY_TAKEN]
+  - Door sends Aurie and Hunter off to find food. 
+  > 15.3.A: Give it to her.  requires:{"flags":["KEY_TAKEN"]} effects:{"traits":{"loyalty":2},"vars":{"DOOR_BOND":1}} next:15.5
+      · Aurie hands it over. Door kisses her cheek. 
+      · Behind them, Door asks Hammersmith for a chain, and his discretion. 
+      · Hammersmith turns the key over in his huge hands, for a long time. 
+  > 15.3.B: I'll keep it, thanks.  requires:{"flags":["KEY_TAKEN"]} effects:{"traits":{"loyalty":-2},"flags":{"NO_COPY":true}} next:15.5
+      · I'll keep it, thanks. Door's face closes like a door. 
+  > 15.3.C: Go and find the curry stall.  requires:{"notFlags":["KEY_TAKEN"]} effects:{} next:15.5
+      · Behind them, Door asks Hammersmith for a chain, and his discretion. 
+      · Hammersmith turns the key over in his huge hands, for a long time. 
+
+=== 15.4 · Curry and Lamia  [pov 3P] next: batch:F
+  - In the curry queue, Hunter tells of the last man to break Market Truce.   {pic:nw-15.4-queue}
+  - Three hundred years ago. 
+  - He's still alive, more or less. He wishes he weren't. 
+  - The pale woman from the caves. Here for curry?   {pic:nw-15.4-curry}
+  - I do not eat... curry. 
+  - She laughs. Lamia, a Velvet. 
+  - A guide to all the Underside. 
+  - Hunter, arms folded: she's not yours.   {pic:nw-15.4-notyours}
+  - Back at the booth, Door hugs Aurie hard, and pats her bottom. [UNLESS NO_COPY]  {pic:nw-15.4-hug}
+  - Back at the booth, Door barely looks at Aurie. [IF NO_COPY]
+  - The angel is at the end of Down Street, says Lamia. It isn't safe.   {pic:nw-15.4-warn}
+  - We can't afford a guide, says Door. I'll take payment from her, says Lamia.   {pic:nw-15.4-pay}
+  [TALK with lamia; opening: You need a guide, and I know the way. I'll take my payment from you, not from the child.]
+    canon: ["Lamia offers to guide them to Down Street for a payment she will take from Aurie.","Door does not trust her; Hunter does not like her."]
+    exits: {"15.4.A":"Aurie insists on hiring her.","15.4.B":"Aurie says it is Door's call."}
+  > 15.4.A: You just don't like me figuring things out.  requires:{} effects:{"traits":{"loyalty":-1},"flags":{"LAMIA_GUIDE":true}} next:16.1
+      · Lamia smiles, and leads the way. 
+  > 15.4.B: It's Door's call.  requires:{} effects:{"vars":{"DOOR_BOND":1}} next:16.1
+      · Lamia follows anyway, for free. 
+
+=== 15.5 · Cutaway · Old Bailey's bargain  [pov 3P] next:15.4 batch:F
+  - At the Sewer Folk's stall, far down the deck, Old Bailey haggles over a corpse.   {pic:nw-15.5-bargain}
+  - One bottle of Chanel No. 5, and it's his. 
+  - He drags it on a pram base over Tower Bridge, up onto the Roman wall.   {pic:nw-15.2-egg}
+  - In the silver box: a duck's egg.   {pic:nw-15.5-egg}
+  - He brings the toasting fork down. One second of stillness.   {pic:nw-15.2-egg-v}
+  - Then wind from everywhere. Leaves, newspaper and feathers whirl round the wall.   {pic:nw-15.5-wind}
+  - The marquis coughs up sewer water. I think my throat's been cut.   {pic:nw-15.2-alive}
+  - Being dead, he says, is very dark and very cold. 
+  - He let them kill him, to learn what this was really about. 
+  - Now he owes Old Bailey a favour.   {pic:nw-15.5-favour}
+  - Old Bailey hands back what he kept for him: a crossbow, and a little black boar. 
+  - Old Bailey mutters about the lass with the little flag. [IF OLD_BAILEY_FRIEND]
+
+=== 16.1 · Down Street  (Chapter 16 · Down Street)  [pov POV] next: batch:F
+  - Minutes later, the marquis reaches the market, barefoot, a rag at his throat.   {pic:nw-16.1-late}
+  - They have gone. 
+  - A brass plate on a black door: DOWN STREET. PLEASE KNOCK.   {pic:nw-16.1-door}
+  - The street is in the house, says Lamia. 
+  - A sleepy footman in a crooked wig leads them down four flights of stairs.   {pic:nw-16.1-footman}
+  - Each flight shabbier than the last. At the bottom, a lift: OUT OF ORDER.   {pic:nw-16.1-lift}
+  - The lift opens over nothing: an inside-out Tower of Babel.   {pic:nw-16.1-well}
+  - A spiral road winds down round a bottomless well. Tiny fires burn far below.   {pic:nw-16.1-spiral}
+  - Twenty feet of plank lead to the road. 
+  - The others cross. Behind Aurie, the lift slams shut and rises.   {pic:nw-16.1-plank-v}
+  - She sinks to her hands and knees on the plank.   {pic:nw-16.1-knees}
+  > 16.1.A: Let Hunter talk you across.  requires:{} effects:{} next:16.3
+      · Hunter strokes her white knuckles, and talks her on, inch by inch. 
+      · She lifts her onto rock. 
+      · Aurie thanks her twice, and laughs until she cries. Safe. 
+  > 16.1.B: Shut your eyes and crawl alone.  requires:{} effects:{"traits":{"courage":1},"flags":{"CRAWLED_ALONE":true}} next:16.2 branch:[{"requires":{"traits":{"courage":3}},"next":"16.3"}]
+      · Eyes shut, cheek to the wood, she inches out alone. 
+      · A few thousand feet of nothing below her. 
+
+=== 16.2 · Dead end · The bottomless well  [pov POV] next: batch:F
+  - Eyes shut, alone, she puts a hand where the plank is not.   {pic:nw-16.2-fall-v}
+  - Hunter's shout follows her down a long way. 
+  - Her sister is waiting, in black, a silver ankh at her throat.   {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - Courage is earned earlier than it is needed. 
+  - The story goes back to the curry stall. 
+
+=== 16.3 · The kiss of the Velvet  [pov 3P] next: batch:F
+  - She crawls the last yards blind. Hunter's hands find her, and set her on rock. [IF CRAWLED_ALONE]  {pic:nw-16.3-rock}
+  - Lamia lets the others go ahead. She runs a cold finger down Aurie's cheek.   {pic:nw-16.3-lamia}
+  - You're so warm. 
+  - Aurie's breath steams. Lamia's doesn't.   {pic:nw-16.3-breath}
+  - Would she give a little of that heat? As payment. 
+  - You hired me, she says. You did promise. [IF LAMIA_GUIDE]
+  [TALK with lamia; opening: You're so warm. Would you give me a little of it? As payment. You did promise.]
+    canon: ["Lamia wants Aurie's warmth; she will try to take it whether or not Aurie agrees.","The marquis, alive again, is about to arrive."]
+    exits: {"16.3.A":"Aurie says yes.","16.3.B":"Aurie says no."}
+  > 16.3.A: Yes.  requires:{} effects:{"vars":{"MARQUIS_TRUST":2},"flags":{"KISSED":true}} next:16.4 branch:[{"requires":{"vars":{"MARQUIS_TRUST":1}},"next":"17.1"}]
+      · The cold kiss. Frost creeps over her skin. 
+      · Her eyes freeze open. 
+  > 16.3.B: No.  requires:{} effects:{"traits":{"courage":1},"vars":{"MARQUIS_TRUST":1}} next:17.1
+      · Lamia tries anyway. Aurie pulls back. 
+      · A hand seizes Lamia by the neck: the marquis, barefoot, a cloth round his throat. 
+      · Lamia hisses, and is gone. 
+      · You look like death, says Aurie. They killed me, he says. 
+
+=== 16.4 · Dead end · Frost  [pov 3P] next: batch:F
+  - The cold kiss. Frost over her skin, her eyes frozen open.   {pic:nw-16.4-frost-v}
+  - No hand closes on Lamia's neck. 
+  - The marquis, doubted once too often, is a minute late. 
+  - Her sister is waiting, in black, a silver ankh at her throat.   {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - The story goes back to the curry stall. 
+
+=== 17.1 · The trap  (Chapter 17 · Hunter's choice)  [pov POV] next: batch:F
+  - A hand closes on Lamia's neck. The marquis, barefoot, in a blanket. [IF KISSED]  {pic:nw-17.1-rescue}
+  - Give her back her life. [IF KISSED]
+  - Lamia breathes the warmth back, spits ice at him, and runs. [IF KISSED]  {pic:nw-17.1-warmth}
+  - You look like death, says Aurie. They killed me, he says. [IF KISSED]
+  - Across the well, below: Door and Hunter. And two shadows, waiting.   {pic:nw-17.1-across}
+  - A trap. Aurie runs down the spiral.   {pic:nw-17.1-runs}
+  - Two killers below, and Door with only Hunter beside her. 
+  > 17.1.A: Shout for Hunter.  requires:{} effects:{} next:17.2
+      · Hunter! Aurie shouts. 
+  > 17.1.B: Door! Watch Hunter!  requires:{"vars":{"HUNTER_SUSPECT":2}} effects:{"traits":{"loyalty":1},"vars":{"DOOR_BOND":1},"flags":{"WARNED":true}} next:17.2
+      · Door, watch Hunter! The shout rings round the well. 
+
+=== 17.2 · Hunter's choice  [pov 3P] next: batch:F
+  - Croup and Vandemar step out from behind a pillar, and bind Door.   {pic:nw-17.2-bound}
+  - Door spins to face Hunter, and sees it in her eyes. [IF WARNED]  {pic:nw-17.2-remember}
+  - Hunter's kick, balletic, folds her in half.   {pic:nw-17.2-kick-v}
+  - I'm afraid so, says Hunter. No hard feelings.   {pic:nw-17.2-sorry}
+  - She worked for our principal before she ever worked for you, Croup beams.   {pic:nw-17.2-explain}
+  - We told you there was a traitor. Vandemar howls like a wolf.   {pic:nw-17.2-howl}
+  - I thought you meant the marquis, says Door. [UNLESS WARNED]
+  - You were right, Door tells Aurie, very quietly. I didn't listen. [IF WARNED]
+  [TALK with croup-vandemar; opening: CROUP: Now then. Which of you has the key? VANDEMAR: The key.]
+    canon: ["Croup asks who has the key.","Hunter has betrayed them for the spear and her chance at the Beast.","If WARNED, Aurie shouted a warning about Hunter a moment before; Door heard it, too late to run."]
+    exits: {"17.2.A":"Aurie claims the key herself, offering her old front-door key.","17.2.B":"Aurie says nothing.","17.2.C":"Aurie says Door has it."}
+  > 17.2.A: I do. Search me.  requires:{} effects:{"traits":{"loyalty":2}} next:17.3
+      · Her old front-door key. Something hard in her back pocket; no time to look. 
+      · Vandemar crushes the front-door key like foil. 
+      · Then he shows her where to kick. Knee, shoulder, ribs. 
+      · Croup tugs the string from her collar: the silver key, the real one. [IF NO_COPY]
+  > 17.2.B: Say nothing.  requires:{} effects:{} next:17.3
+      · Door answers for her: I have the key. 
+      · Aurie is kicked anyway, a little less. 
+      · Croup tugs the string from her collar: the silver key, the real one. [IF NO_COPY]
+  > 17.2.C: She has it.  requires:{} effects:{"traits":{"loyalty":-4},"vars":{"DOOR_BOND":-2}} next:17.4
+
+=== 17.3 · Islington  [pov 3P] next: batch:F
+  - Croup takes the obsidian Beast token from Door's pocket.   {pic:nw-17.3-token}
+  - Where's my payment? says Hunter. 
+  - Croup tosses her a fishing-rod case. 
+  - Inside: a bronze spear, little faces carved on its haft. She loves it on sight.   {pic:nw-17.3-spear}
+  - They lead Door away, down the spiral.   {pic:nw-17.3-led}
+  - I have bigger game to kill, says Hunter.   {pic:nw-17.3-game}
+  - A crossbow at her back: the marquis, barefoot, implacable.   {pic:nw-17.3-crossbow}
+  - Tell her, Hunter. 
+  > 17.3.A: Who's behind this?  requires:{} effects:{} next:18.1
+      · Hunter, at crossbow point: Islington. 
+      · Aurie picks up the spear, and leans on it to stand. 
+      · They go down, with Hunter walking in front. 
+  > 17.3.B: Kill her.  requires:{} effects:{"traits":{"mercy":-1}} next:18.1
+      · Hunter, at crossbow point: Islington. 
+      · Death is so final, says the marquis. He brings her. 
+      · Aurie picks up the spear, and leans on it to stand. 
+      · They go down, with Hunter walking in front. 
+  > 17.3.C: Bring her.  requires:{} effects:{"traits":{"mercy":1}} next:18.1
+      · Hunter, at crossbow point: Islington. 
+      · Aurie picks up the spear, and leans on it to stand. 
+      · They go down, with Hunter walking in front. 
+
+=== 17.4 · Dead end · We don't need you  [pov 3P] next: batch:F
+  - How very helpful, says Croup. Then we don't need her, says Vandemar.   {pic:nw-17.4-well-v}
+  - He is quick, and it does not hurt for long. 
+  - Door's scream is the last thing in the well. 
+  - Her sister is waiting, in black, a silver ankh at her throat.   {pic:nw-shared-death-v}
+  - You don't die in a dream, little sister, Death says. You wake. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]
+  - You did this properly once, Death says. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]
+  - The story goes back to Down Street. 
+
+=== 18.1 · The giants' gate  (Chapter 18 · The labyrinth)  [pov 3P] next: batch:G
+  - A Cyclopean gate of rough stone, its doors rusted to fragments, one hinge taller than a man. Beyond, a labyrinth of lanes from every century that fell through the cracks. When angels go bad, they go worse than anyone; Lucifer was an angel. Far off, a bellow.   {pic:nw-18.1-gate}
+  - Without the angel's token you'd never find your way, Hunter sneers. The marquis lifts a little obsidian beast from under his blanket: taken from Portico's desk.   {pic:nw-18.1-token}
+  > 18.1.A: I'm not turning back. They've got Door.  requires:{} effects:{"traits":{"loyalty":2}} next:18.3
+  > 18.1.B: I'll wait here.  requires:{} effects:{"traits":{"loyalty":-2}} next:18.2
+
+=== 18.2 · Alone at the gate  [pov 3P] next:18.3 batch:G
+  - Alone, she hears a distant shout echo through the tunnels. She runs after it.   {pic:nw-18.2-alone}
+
+=== 18.3 · The Fleet Marsh  [pov 3P] next: batch:G
+  - The Fleet Marsh: knee-deep stink, huge mosquitoes, leathery corpses. Aurie leads with the flare and Hunter's spear; the marquis keeps his crossbow on Hunter, who says: and I saved your life. Many times.   {pic:nw-18.3-marsh}
+  > 18.3.A: Look away.  requires:{} effects:{} next:18.4
+      · The marquis treads on a rib cage; the token plops into the bog. Aurie kneels, lets her eyes drift, sees it glint, and a belch of marsh gas swallows it. Then, out of the dark, a bellow: too late. 
+  > 18.3.B: I know. That's why it hurts.  requires:{} effects:{"traits":{"mercy":1}} next:18.4
+      · The marquis treads on a rib cage; the token plops into the bog. Aurie kneels, lets her eyes drift, sees it glint, and a belch of marsh gas swallows it. Then, out of the dark, a bellow: too late. 
+
+=== 18.4 · Cutaway · The door with the mirror  [pov 3P] next:19.1 batch:G
+  - Croup and Vandemar march Door through the labyrinth. You're afraid, aren't you? Croup only chuckles, and Door knows the angel is not her friend. She shouts for the Beast; Vandemar gags her. An oak door with an oval mirror in a granite cliff; the angel's face in it: enter.   {pic:nw-18.4-mirror-door}
+
+=== 19.1 · The Beast  (Chapter 19 · The Beast)  [pov POV] next: batch:G
+  - By flare light it comes so slowly she thinks it sick, until she sees the ground it covers: a boar the size of an elephant, broken spears bristling from its hide. Yes, Hunter breathes. At last. She is a fraction late; the spear tumbles from her numbed hands, a tusk opens her side, and the Beast is gone into the dark.   {pic:nw-19.1-beast-v}
+  - Broken, Hunter asks if she has ever used a spear: hold it at the blunt end. She hauls herself up, hums until the labyrinth rings, and calls it out. The framing of the dream, but the hand on the spear is Aurie's own.   {pic:nw-19.1-spear-pov}
+  > 19.1.A: Strike. Under and up.  requires:{} effects:{"flags":{"WARRIOR":true}} next:19.3
+      · She drives the spear under and up; the Beast rears over her, and falls. 
+  > 19.1.B: Throw the spear, as in the dream.  requires:{"notFlags":["BEAST_SHARED"]} effects:{} next:19.2
+  > 19.1.C: Drop the spear and drag Hunter clear.  requires:{} effects:{"traits":{"loyalty":2,"mercy":1},"flags":{"LATE":true,"BEAST_LIVES":true}} next:19.3
+      · The Beast thunders off, wounded. 
+
+=== 19.2 · Dead end · The dream comes true  [pov POV] next: batch:G
+  - The throw glances off. The charge, the drops of water hanging in the air, face down in bloody water: the dream from the night she brought Door home, every detail kept.   {pic:nw-19.2-charge-v}
+  - Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-shared-death-v}
+  - Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-shared-death-v}
+  - Hunter told her: hold it at the blunt end. The story goes back to the Fleet Marsh. 
+
+=== 19.3 · Hunter's last words  [pov 3P] next: batch:G
+  - Aurie shoulders the dead Beast half off her, like push-starting a tank. [IF WARRIOR]  {pic:nw-19.3-carcass}
+  - Blind now, she laughs: the greatest hunter in London Below. The Warrior. [IF WARRIOR]  {pic:nw-19.3-hunter}
+  - Blind now, she laughs: it got away from me. Again. [IF BEAST_LIVES]  {pic:nw-19.3-hunter}
+  - Take the knife. She's yours.   {pic:nw-19.3-knife}
+  > 19.3.A: Take the knife.  requires:{} effects:{"flags":{"KNIFE":true}} next:19.4
+      · Clean her blood off it. A hunter looks after her weapons. 
+  > 19.3.B: Refuse it. Twice.  requires:{} effects:{} next:19.4
+
+=== 19.4 · Forgiveness  [pov 3P] next: batch:G
+  - Hunter's fingers, suddenly small, lie cold in hers.   {pic:nw-19.3-hunter}
+  > 19.4.A: I forgive you.  requires:{} effects:{"traits":{"mercy":1,"loyalty":1},"flags":{"HUNTER_FORGIVEN":true}} next:19.5
+  > 19.4.B: Hold her hand in silence.  requires:{} effects:{} next:19.5
+
+=== 19.5 · The Beast's blood  [pov 3P] next: batch:G
+  - Touch the Beast's blood to your eyes and tongue, Hunter says. The marquis: do it. [UNLESS BEAST_LIVES]  {pic:nw-19.5-blood}
+  - Its blood is on the spear point. Touch it to your eyes and tongue, Hunter says. The marquis: do it. [IF BEAST_LIVES]  {pic:nw-19.5-spear}
+  > 19.5.A: Do it.  requires:{} effects:{} next:20.1
+      · It tastes like an ocean. The marquis closes Hunter's eyes; we'll come back for the body later, he says, and he will follow. Aurie runs straight through the labyrinth alone, the old dirge in her head: fire and fleet and candlelight. 
+  > 19.5.B: Refuse.  requires:{} effects:{"flags":{"LATE":true}} next:20.1
+      · They find the way the slow way. 
+
+=== 20.1 · Into the hall  (Chapter 20 · The angel's hall)  [pov 3P] next:20.3 batch:G
+  [SCENE BRANCH] [{"requires":{"flags":["LATE","NO_COPY"]},"next":"20.7"},{"requires":{"flags":["LATE"]},"next":"20.2"}]
+  - Alone, through high oak doors with a boiling quicksilver mirror, a path of burning candles leads Aurie to the octagon of iron pillars and the black flint door.   {pic:nw-20.1-approach}
+
+=== 20.2 · The empty hall  [pov 3P] next: batch:G
+  - A dark, silent hall. Door alone, one wrist chained, a candle. It is done, without them.   {pic:nw-20.2-alone}
+  > 20.2.A: Hold her.  requires:{} effects:{"vars":{"DOOR_BOND":-1}} next:21.1
+
+=== 20.3 · The angel's hall  [pov POV] next: batch:G
+  - Door chained spread-eagled, a bruise on her cheek. Come in, Aurie Mayhew. You do look a mess.   {pic:nw-20.3-chained}
+  - Croup's fist; then Vandemar bends back Aurie's little finger until it snaps. Croup brings in the marquis: you told me he was dead. He was. The mask slips.   {pic:nw-20.3-finger}
+  - Lucifer was an idiot, it says. Atlantis drowning, four million voices; Islington waking and calling Croup through the rock pool.   {pic:nw-20.3-atlantis}
+  - They deserved it, she screams, and for one moment the sweet face is something else entirely. Then, mildly: just one of those things.   {pic:nw-20.3-scream-v}
+  - Key, door and opener, the angel explains, must be the three. Portico laughed at it, so it had him killed. Then, mildly: not all of you, of course. 
+  - Vandemar recites Portico's real words in his voice: Door, child, fear Islington. A blade under Aurie's ear.   {pic:nw-20.3-blade}
+  - You asked nothing for yourself, it says. Then your pain is your gift to Door. [IF BARGAIN_DOOR]  {pic:nw-20.3-blade}
+  [TALK with islington; opening: Tell her to open it, Aurie Mayhew. And I keep my word: your life back. Every bit of it.]
+    canon: ["Islington wants Door to open the flint door; it will hurt Aurie to make her.","If BARGAIN_SELF: it offers Aurie her life back if Aurie tells Door to open it. If BARGAIN_DOOR: it mocks that Aurie's pain is her gift to Door. If BARGAIN_ATLANTIS: it knows Aurie knows about the city.","It never raises its voice until it screams that they deserved it."]
+    exits: {"20.3.A":"Aurie tells Door not to open it; they don't matter.","20.3.B":"Aurie begs Door to open it.","20.3.C":"Aurie accuses it of sinking a city and calling it unfortunate."}
+  > 20.3.A: Don't do it, Door. We don't matter.  requires:{} effects:{"traits":{"loyalty":3}} next:20.4
+      · The marquis, on his knees: actually, I matter very much. 
+  > 20.3.B: Door, please. Do it.  requires:{"flags":["BARGAIN_SELF"]} effects:{"traits":{"loyalty":-4},"vars":{"DOOR_BOND":-2}} next:20.4
+  > 20.3.C: You sank a city and called it unfortunate.  requires:{"flags":["BARGAIN_ATLANTIS"]} effects:{"traits":{"loyalty":1}} next:20.4
+
+=== 20.4 · Jam tomorrow  [pov POV] next: batch:G
+  - Door: stop them, I'll open it. Her palm on the flint until a keyhole appears, throwing laser-white light. The angel whispers to the killers: when I am gone, kill them all, howsoever you wish.   {pic:nw-20.4-keyhole}
+  > 20.4.A: To the killers: you don't think you'll ever see her again, do you?  requires:{} effects:{"flags":{"GOADED":true}} next:20.5 branch:[{"requires":{"flags":["NO_COPY"],"traits":{"loyalty":4},"vars":{"DOOR_BOND":2}},"next":"20.6"},{"requires":{"flags":["NO_COPY"]},"next":"20.7"}]
+      · Jam tomorrow. 
+  > 20.4.C: I've sat across a table from Lucifer. I've met better angels than you. Worse ones too.  requires:{"flags":["sandman:@2.6"]} effects:{"flags":{"GOADED":true}} next:20.5 branch:[{"requires":{"flags":["NO_COPY"],"traits":{"loyalty":4},"vars":{"DOOR_BOND":2}},"next":"20.6"},{"requires":{"flags":["NO_COPY"]},"next":"20.7"}]
+      · Croup and Vandemar look at the angel, then at each other. 
+  > 20.4.B: Stay silent.  requires:{} effects:{} next:20.5 branch:[{"requires":{"flags":["NO_COPY"]},"next":"20.7"}]
+
+=== 20.5 · The false door  [pov 3P] next:21.1 batch:G
+  - The door opens on churning orange and purple; candles, then the table, fly into it. Gravity, not wind. That's not Heaven. What have you done?   {pic:nw-20.5-door-v}
+  - It was Hammersmith's copy; she opened a door as far and hard away as she could. Islington offers news of her living sister, and falls into the light.   {pic:nw-20.5-fall}
+  - Croup climbs Vandemar's back, boasting that he killed her family; the old suit tears. Bye-bye, says Vandemar, and lets go. The door slams.   {pic:nw-20.5-croup}
+  - Somewhere a long way down, two gentlemen in black suits go to collect, in full, with interest and meat hooks. [IF GOADED]  {pic:nw-20.5-fall}
+  - Darkness. Door frees them; Aurie holds her; the marquis, afraid of sleep now, sleeps last.   {pic:nw-20.5-dark}
+
+=== 20.6 · The true door  [pov 3P] next: batch:G
+  - The real key opens on quiet gold light. Islington steps forward. The killers seize its robe for their pay.   {pic:nw-20.6-gold}
+  > 20.6.A: Door, shut it!  requires:{} effects:{"flags":{"CV_LOOSE":true}} next:21.1
+      · She slams the true door on the struggle. Islington stays imprisoned. 
+      · Unpaid, Croup and Vandemar spit at the angel's feet and walk out. Islington sits alone among her candles, a prisoner again, until the friars come with lanterns. 
+
+=== 20.7 · Ending D · Jam tomorrow  [pov 3P] next: batch:G
+  - Behind her, Vandemar draws his knife: kill them all, howsoever you wish. The angel walks into true light, promising to reward the worthy and cast down the hateful. The abbot: we have lost the key; God help us all.   {pic:nw-20.7-light-v}
+  - Her sister is waiting, in black, a silver ankh at her throat. You don't die in a dream, little sister, Death says. You wake. Go back, and choose better. [UNLESS sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-shared-death-v}
+  - Her sister is waiting, in black, a silver ankh at her throat. You did this properly once, Death says. This isn't that. Go back. [IF sandman:last=end-A|end-B|end-C|end-R]  {pic:nw-shared-death-v}
+  - In Lucienne's library a locked door shivers. The story goes back to the market on HMS Belfast, where the key could still have been lent. 
+
+=== 21.1 · The friars' table  (Chapter 21 · Lady of the Underside)  [pov 3P] next: batch:H
+  - In the labyrinth, a towering woman in white boots and a torn lace train lifts Hunter's body and the spear, and carries them away.   {pic:nw-21.1-serpentine}
+  - Aurie wakes in a grey robe, finger splinted, ear stitched. Door in a robe far too big, reading Mansfield Park; the marquis wheeled in like a swashbuckler. Hunter? There was no body. [UNLESS LATE]  {pic:nw-21.1-robe}
+  - Aurie wakes in a grey robe. Door in a robe far too big, reading Mansfield Park; the marquis wheeled in like a swashbuckler. Hunter? There was no body. [IF LATE]  {pic:nw-21.1-robe}
+  - You are the Warrior, the abbot says. [IF WARRIOR]
+  - She slipped the real key into Aurie's pocket at the market. The abbot: you are all very stupid people. The key is the key to all reality; Aurie is its master until she returns it; it will take her home. [UNLESS NO_COPY]  {pic:nw-21.1-key}
+  - The friars took the real key back from the hall. The abbot: you are all very stupid people. You held it; you are its master until you return it; it will take you home. [IF NO_COPY]  {pic:nw-21.1-key}
+  [TALK with abbot; opening: You are all very stupid people. And you are the master of the key, until you give it back. Well?]
+    canon: ["The key will take Aurie home; whoever turns it, she remains its master until she returns it.","Door and the marquis are at the table and may speak."]
+    exits: {"21.1.A":"Aurie asks when they could do this.","21.1.B":"Aurie asks what happens to London Below first.","21.1.C":"Aurie gives the key back and says she is staying."}
+  > 21.1.A: When could we do this?  requires:{} effects:{} next:21.2
+  > 21.1.B: Not yet. What happens to London Below?  requires:{} effects:{"traits":{"loyalty":1}} next:21.2
+  > 21.1.C: Take it back. I'm staying.  requires:{} effects:{"traits":{"loyalty":3},"flags":{"KEY_RETURNED":true}} next:21.2
+
+=== 21.2 · Nightingale Lane  [pov 3P] next: batch:H
+  - She has said she is staying; Door sends her to be honoured all the same. [IF KEY_RETURNED]
+  - A ghost station reached from the friars' bell tower. Old Bailey waves Aurie's own handkerchief on a stick, me little flag, and gives her a black feather bound with red thread. [IF OLD_BAILEY_FRIEND]  {pic:nw-21.2-flag}
+  - The feather, Old Bailey says, came off a talking bird who works for a lady who dreams. [IF sandman:MATTHEW_RAVEN]
+  - A ghost station reached from the friars' bell tower. Old Bailey gives her a black feather bound with red thread. [UNLESS OLD_BAILEY_FRIEND]  {pic:nw-21.2-feather}
+  - The earl's train, a ragged fanfare: thought you'd be taller. Knighted with Hunter's knife: Lady Aurie of Maybury, the freedom of the Underside. [IF KNIFE,WARRIOR]  {pic:nw-21.2-knighted}
+  - The earl's train. Tooley: the one who was with the Hunter. Knighted all the same, with Hunter's knife. [IF KNIFE] [UNLESS WARRIOR]  {pic:nw-21.2-knighted}
+  - The earl's train. Knighted with Tooley's bauble, which is what there is. [UNLESS KNIFE]  {pic:nw-21.2-knighted}
+  - Somewhere below, two gentlemen in black suits walk away unpaid. [IF CV_LOOSE]  {pic:nw-21.2-unpaid}
+  - At a gloaming terminus the Lord Rat-speaker returns the bag: no hard feelings about Anaesthesia; the rats are your friends.   {pic:nw-21.2-ratspeaker}
+  - In an underpass the Velvets watch from the shadows, and Lamia blows her a kiss.   {pic:nw-21.2-velvets}
+  > 21.2.A: Walk off without a word.  requires:{} effects:{} next:21.3
+  > 21.2.B: Did she ever come back?  requires:{} effects:{"traits":{"loyalty":1},"vars":{"ANA_ASKED":1}} next:21.3
+      · Sometimes they do. 
+  > 21.2.C: Thank you.  requires:{} effects:{} next:21.3
+
+=== 21.3 · The island of Westminster  [pov 3P] next: batch:H
+  - A frosted hill at dawn above a wide clean river, two smaller rivers running into it: London three thousand years ago. Door in new brocade under the old jacket. There's sorting out to do and only her to do it; her sister may be alive. Please don't go.   {pic:nw-21.3-hill}
+  - I promised to get you home, she says. I keep my promises. [IF DOOR_PROMISE]  {pic:nw-21.3-hill}
+  [TALK with door; opening: Please don't go. I mean, I know you have to. But please don't.]
+    canon: ["Door asks Aurie to stay; she will turn the key for her if she goes.","If KEY_RETURNED, Aurie has already given the key back and said she is staying."]
+    exits: {"21.3.A":"Aurie says she has to go home.","21.3.B":"Aurie stays (earned by loyalty and their bond).","21.3.B2":"Aurie stays, as she already said at the friars' table.","21.3.C":"Aurie takes the key and turns it herself."}
+  > 21.3.A: I have to go home.  requires:{"notFlags":["KEY_RETURNED"]} effects:{"relic":"angel_key"} next:22.1
+      · She turns the key in the air: just walk, don't look back. Aurie looks back; Door's cheeks are wet. 
+  > 21.3.B: I'll stay.  requires:{"traits":{"loyalty":8},"vars":{"DOOR_BOND":3}} effects:{"relic":"angel_key"} next:23.3
+  > 21.3.B2: I said I'm staying. I meant it.  requires:{"flags":["KEY_RETURNED"]} effects:{"relic":"angel_key"} next:23.3
+  > 21.3.C: Take the key and turn it yourself.  requires:{"flags":["NO_COPY"]} effects:{"traits":{"loyalty":-2},"vars":{"DOOR_BOND":-2},"flags":{"TURNED_SELF":true},"relic":"angel_key"} next:22.1
+      · Then go. 
+
+=== 22.1 · London Above  (Chapter 22 · London Above)  [pov 3P] next: batch:H
+  - Trafalgar Square, an October morning: a sticky child says this woman is bothering her. Aurie grins and runs through the pigeons, and they burst up around her.   {pic:nw-22.1-pigeons-v}
+  - The cash machine works; a taxi stops; A. MAYHEW, JUNIOR PARTNER on a door; the penthouse of unpacked cases. Nights at the dark window.   {pic:nw-22.1-penthouse}
+  - Hunter's knife on the mantelpiece. [IF KNIFE]
+  - Jessica, with the ring: perhaps one day Aurie would give it back to her.   {pic:nw-22.1-jessica}
+  > 22.1.A: You keep it. I'm sorry. I've just changed.  requires:{} effects:{} next:22.2
+  > 22.1.B: Take the ring.  requires:{} effects:{"flags":{"ABOVE_ANCHOR":true}} next:22.2
+
+=== 22.2 · A rat on the bins  [pov 3P] next: batch:H
+  - A brown rat on the bins behind Newton Mansions, cleaning its whiskers as if it owns the world. Across the road the couple who took her old flat watch her.   {pic:nw-22.2-rat}
+  > 22.2.A: Talk to the rat.  requires:{} effects:{"traits":{"loyalty":1}} next:22.3
+  > 22.2.B: Walk on.  requires:{} effects:{} next:22.3
+
+=== 22.3 · Are you coming?  [pov 3P] next: batch:H
+  - A Friday night out with the new girl from Computer Services; Aurie sees the rest of her life laid out: wedding, children, Croydon. Not a bad life.   {pic:nw-22.3-feather}
+  - A Friday in the pub, then Gary finds her outside; in a greasy spoon she tells him everything. The people who fall through the cracks freeze in doorways on the Strand, he says.   {pic:nw-22.4-cafe}
+  - On Windmill Street, the black feather in her pocket.   {pic:nw-22.3-feather}
+  > 22.3.A: Drop the feather in the gutter.  requires:{} effects:{} next:22.4
+  > 22.3.B: Keep it.  requires:{} effects:{"flags":{"KEPT_FEATHER":true}} next:22.4
+
+=== 22.4 · The wall  [pov 3P] next: batch:H
+  - Gary flags down a taxi for her: this is reality; get used to it.   {pic:nw-22.4-taxi}
+  [TALK with gary; opening: So. London Below. Rat-speakers. An angel. You do know how that sounds, right? Get in the taxi, Aurie.]
+    canon: ["Gary believes she has been ill; he is kind about it.","Nothing he says changes the exits, which are taken alone at the wall."]
+    exits: {"22.4.A":"Aurie cuts a door in the brick with Hunter's knife and hammers on it.","22.4.B":"Aurie takes the next taxi home."}
+  > 22.4.A: Cut a door in the brick with Hunter's knife. One across, two down.  requires:{"flags":["KNIFE"]} effects:{"flags":{"CUT_DOOR":true}} next:23.4 branch:[{"requires":{"traits":{"loyalty":6},"vars":{"MARQUIS_TRUST":1}},"next":"23.1"},{"requires":{"traits":{"loyalty":6},"vars":{"DOOR_BOND":3},"notFlags":["TURNED_SELF"]},"next":"23.2"},{"requires":{"traits":{"loyalty":4},"vars":{"MARQUIS_TRUST":1},"notFlags":["ABOVE_ANCHOR"]},"next":"23.1"},{"requires":{"traits":{"loyalty":4},"vars":{"DOOR_BOND":3},"notFlags":["ABOVE_ANCHOR","TURNED_SELF"]},"next":"23.2"}]
+      · She gets out at the next corner, and walks back. 
+      · When she walks back, the feather is gone from the gutter. [UNLESS KEPT_FEATHER]
+      · Ten pounds to an old woman asleep in a doorway, a once-white umbrella tied to her wrist; the faded Tube lines still show. [IF UMBRELLA_GIVEN]
+      · Ten pounds to an old woman asleep in a doorway, a dirty umbrella tied to her wrist. [UNLESS UMBRELLA_GIVEN]
+      · If this is all there is, she doesn't want to be sane. She draws Hunter's knife at a brick wall off Brewer Street. [IF KNIFE]
+  > 22.4.B: Take the next taxi home.  requires:{} effects:{} next:23.4
+      · She stays in the taxi, and lets it take her home. 
+
+=== 23.1 · Ending A · Are you coming?  (Chapter 23 · The endings)  [pov 3P] next:23.5 batch:H
+  - The outline becomes a hole in the wall. The marquis, arms folded, yawns. Well? Are you coming?   {pic:nw-23.1-marquis}
+  - She touches the feather in her pocket, and goes. [IF KEPT_FEATHER]  {pic:nw-23.1-marquis}
+  - They walk through, leaving not even the doorway.   {pic:nw-23.1-through-v}
+
+=== 23.2 · Ending A · The opener  [pov 3P] next:23.5 batch:H
+  - The bricks swing open from the other side: Door, chin up, asks the same question. The marquis lurks behind her.   {pic:nw-23.2-door}
+  - She touches the feather in her pocket, and goes. [IF KEPT_FEATHER]  {pic:nw-23.2-door}
+  - They walk through, leaving not even the doorway.   {pic:nw-23.2-through-v}
+
+=== 23.3 · Ending B · Lady of the Underside  [pov 3P] next:23.5 batch:H
+  - She never goes up. The next Floating Market: Aurie helping Door broker peace between baronies.   {pic:nw-23.3-market-v}
+  - Old Bailey waves his little flag at her across the market. [IF OLD_BAILEY_FRIEND]
+  - At the edge of the crowd, a rat-speaker girl who might be Anaesthesia. [IF ANA_HEARD]  {pic:nw-23.3-girl}
+  - Hunter's name, carved on the giants' gate. [IF HUNTER_FORGIVEN]  {pic:nw-23.3-gate}
+
+=== 23.4 · Ending C · Get used to it  [pov 3P] next:23.5 batch:H
+  - Nothing opens. Dawn on the pavement. [IF CUT_DOOR]  {pic:nw-23.4-dawn}
+  - The penthouse; the cases unpacked at last, the girl from Computer Services helping.   {pic:nw-23.4-penthouse-v}
+  - The knife in a drawer. [IF KNIFE]
+  - Lucienne: it is not a bad life. It is just not hers.   {pic:nw-23.4-library}
+
+=== 23.5 · Neverwhere · credits  [pov 3P] next: batch:H
+  - Aurie wakes in the reading chair. In her hand, a silver key on a thread.   {pic:nw-23.5-library}
+  - Lucienne shelves the book beside the Sandman. There is room on the shelf for two more.   {pic:nw-23.5-shelf}
+  - You forgave the one who sold you, Lucienne says. That was very like you, my lady. [IF HUNTER_FORGIVEN]
+  - Daniel is waiting by the shelf. He wants to hear all of it. [IF sandman:last=end-A|end-B|end-C|end-R]
+  [CARD] Neverwhere · for Aurie · Charmaine Lim

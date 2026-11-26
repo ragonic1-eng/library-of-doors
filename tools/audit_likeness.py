@@ -54,7 +54,7 @@ def people(pid, cast):
     ids = set(s.get("identity") or [])
     txt = ((s.get("keyframe") or {}).get("prompt") or s.get("prompt") or "") + " " + (s.get("motion") or "")
     who = {}
-    if any(i.startswith("aurie") for i in ids) or "aurie" in cast or re.search(r"(^|-)aurie(-|$)", pid) or re.search(r"\bAurie\b(?!'s (palace|realm|prison|throne|sphere))", txt):
+    if any(i.startswith("aurie") for i in ids) or "aurie" in cast or re.search(r"(^|-)aurie(-|$)", pid) or re.search(r"\bAurie\b(?!'s (palace|realm|prison|throne|sphere|mother|father|parents))", txt):
         who["aurie"] = bool(re.search(r"\bAurie\b[^.]*?" + BACK, txt, re.I))
     child = re.search(r"characters/alex-child", json.dumps(s)) or re.search(r"\b(small boy|little boy|a boy|child|pyjamas)\b", txt, re.I)
     if any(i in ("alex-1970s", "alex-1988") for i in ids) or any(c.startswith("alex") and c != "alex-child" for c in cast) or (re.search(r"\bAlex\b", txt) and not child):

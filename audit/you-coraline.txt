@@ -1,6 +1,23 @@
-coraline: 1 lines change in 23 scenes; 1 to look at by hand (marked ??)
+coraline: 6 lines change in 8 scenes; 6 to look at by hand (marked ??)
 
-== 0.1  The library between
-?? the punctuation changed; the second writer has: A lady with a barony can still be fetched by a cat.
-- A lady with a barony can still be fetched by a cat.
-+ You, a lady with a barony, can still be fetched by a cat.
+== 3.31  The mirror trick
+?? the second writer has: Glad to be rid of her, says your mother in the glass. Free at last.
+- Glad to be rid of her, says your mother in the glass. Free at last.
++ Glad to be rid of you, says your mother in the glass. Free at last.
+?? the second writer has: Maybe it's true. Then real anger crosses her face, and you know.
+- Maybe it's true. Then real anger crosses her face, and you know.
++ Maybe it's true. Then real anger crosses your face, and you know.
+
+== 3.32  One key, one door
+?? the second writer has: One key, one door. She locks it.
+- One key, one door. She locks it.
++ One key, one door. You lock it.
+?? the second writer has: The key goes into her apron pocket.
+- The key goes into her apron pocket.
++ The key goes into your apron pocket.
+?? the second writer has: The way home is locked, and she has the key.
+- The way home is locked, and she has the key.
++ The way home is locked, and you have the key.
+?? the second writer has: One key, one door. It went into her apron pocket.
+- One key, one door. It went into her apron pocket.
++ One key, one door. It went into your apron pocket.

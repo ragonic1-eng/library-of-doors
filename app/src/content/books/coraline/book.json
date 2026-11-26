@@ -5,14 +5,15 @@
   "trait": "courage",
   "relic": "button_key",
   "start": "0.1",
-  "replyWaiver": "2026-11-26T03:25:30.203Z+32f2076d31baf992",
+  "replyWaiver": "2026-11-26T03:25:30.203Z+d3741a83e99db9e1",
   "replyRules": 2,
   "_plan": [
     "PART ONE (2026-11-12, owner: \"build coraline\"): the library, the small door, Episode 1 (1.1 to 1.5, with the dream 1.31) and Episode 2 (2.1 to 2.6, with exploring 2.32, the little dog 2.51, the buttons dead end 2.69, cutaways 2.31 and 2.62). 2.99 closes Part One; Part Two is not written yet.",
     "Part One's words were signed off by the owner on 2026-11-13 (\"2-4 approved\", item 4). On 2026-11-16 the narrator was put into the second person with the rest of the library (owner: \"You everywhere\"; scripts/you-rewrite.mjs, you-apply.mjs) and recorded in the narrator's voice of Books One and Two.",
     "THE DOOR STAYS SHUT FOR ONE REASON (2026-11-16, owner: \"Get it playable for me now\"): everything else is made (pictures, clips, sound, the narrator recorded, two talking loops), but the reply check failed (23 problems in 213 replies), and a book on the second reply rules ships only with a passing one. So status planning stays, the library says \"Not yet written\", and the owner plays it by the Developer menu or at /play/coraline?from=0.1. To open it: pass scripts/check-replies.mjs, or the owner says to open it anyway; then remove \"status\". Every character sheet of Part One is approved. Part One ends at 2.96 to 2.99; Part Two is not written yet.",
     "Scene ids follow story-map-coraline.md; 1.31, 2.32, 2.51, 2.62 and 2.69 are scenes the map folds into its numbered ones. Find spots and tappable things were set from the drawn pictures on 2026-11-13 (the theatre's wait for its stills).",
-    "LED OPEN PLAY (2026-11-14, owner: \"the game can be leading but the player gets to generate its subsequent scene... more endings but fixed ones\"): seven stretches she steers (1.1 the garden and 1.2 the wet evening in the real house, the dream, 2.2, 2.3, 2.32, 2.5), up to 39 beats in all, each with a goal; her own play can arrive at a scene's choices (a move that takes one) or leave 2.32 three ways (the garden, the theatre first, or home). Part One has four fixed endings (2.99 The door locked, 2.96 The plate kept warm, 2.97 The cat's road, 2.98 Home early) and the dead end 2.69."
+    "LED OPEN PLAY (2026-11-14, owner: \"the game can be leading but the player gets to generate its subsequent scene... more endings but fixed ones\"): seven stretches she steers (1.1 the garden and 1.2 the wet evening in the real house, the dream, 2.2, 2.3, 2.32, 2.5), up to 39 beats in all, each with a goal; her own play can arrive at a scene's choices (a move that takes one) or leave 2.32 three ways (the garden, the theatre first, or home). Part One has four fixed endings (2.99 The door locked, 2.96 The plate kept warm, 2.97 The cat's road, 2.98 Home early) and the dead end 2.69.",
+    "PART TWO (2026-11-24, owner: \"Build part 2\", script approved): 3.0 the morning after (one line from each Part One close), 3.1 alone (open free play in the house), 3.11 the mirror, 3.12 the police, 3.2 the wasps (3.29 the door stays shut: a dead end back to 3.2), 3.3 to 3.32 the other mother and the key, 3.4 dawn with the cat, 3.5 the other flat by day (open), 3.6 the edge (open), 3.7 and 3.71 the beetles and the mirror, 3.8 the ghosts, 3.99 closes Part Two. production/coraline-part-two-script.md."
   ],
   "sounds": {
     "music": [
@@ -4039,11 +4040,9 @@
         },
         {
           "card": "Ending · The plate kept warm"
-        },
-        {
-          "card": "Part Two is still being written"
         }
-      ]
+      ],
+      "next": "3.0"
     },
     "2.97": {
       "id": "2.97",
@@ -4112,11 +4111,9 @@
         },
         {
           "card": "Ending · The cat's road"
-        },
-        {
-          "card": "Part Two is still being written"
         }
-      ]
+      ],
+      "next": "3.0"
     },
     "2.98": {
       "id": "2.98",
@@ -4183,11 +4180,9 @@
         },
         {
           "card": "Ending · Home early"
-        },
-        {
-          "card": "Part Two is still being written"
         }
-      ]
+      ],
+      "next": "3.0"
     },
     "2.99": {
       "id": "2.99",
@@ -4197,7 +4192,7 @@
       "fx": "dust",
       "music": "rain-day",
       "ambience": "old-house-day",
-      "source": "plan-coraline.md; Part Two is not written yet",
+      "source": "plan-coraline.md; Part Two follows from 3.0",
       "beats": [
         {
           "text": "You reach your own drawing room and shut the door behind you.",
@@ -4257,9 +4252,1464 @@
         },
         {
           "card": "Ending · The door locked"
+        }
+      ],
+      "next": "3.0"
+    },
+    "3.0": {
+      "id": "3.0",
+      "title": "The morning after",
+      "episodeTitle": "Chapter 5 · Going back",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "old-house-day",
+      "source": "production/coraline-part-two-script.md 3.0",
+      "where": "the kitchen of the real flat",
+      "recap": "You woke in the real flat. Nobody had come home.",
+      "summary": "The morning after Aurie came back from the other flat. Her parents have not come home: their coats are on the pegs, their car is in the drive, and the flat is silent.",
+      "beats": [
+        {
+          "text": "The china plate is on your kitchen table. Empty. Warm to the touch.",
+          "still": "cor-3.0-plate",
+          "cast": [],
+          "if": [
+            "coraline:last=2.96|2.97|2.98|2.99"
+          ]
         },
         {
-          "card": "Part Two is still being written"
+          "text": "The cat is still across your feet. It does not go, that day or the next.",
+          "still": "cor-3.0-cat",
+          "cast": [],
+          "if": [
+            "coraline:last=2.97|2.96|2.98|2.99"
+          ]
+        },
+        {
+          "text": "On the fridge, a note in your mother's hand: Back soon. It was not there last night.",
+          "still": "cor-3.0-note",
+          "cast": [],
+          "if": [
+            "coraline:last=2.98|2.96|2.97|2.99"
+          ]
+        },
+        {
+          "text": "The black key hangs on its hook again. You are sure you kept it.",
+          "still": "cor-3.0-hooks",
+          "cast": [],
+          "if": [
+            "coraline:last=2.99|2.96|2.97|2.98"
+          ]
+        },
+        {
+          "text": "Morning. Nobody has come home.",
+          "still": "cor-3.0-kitchen",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Their coats hang on the pegs. Their car sits in the drive."
+        },
+        {
+          "text": "You call out. The flat swallows it.",
+          "sfx": "long-creak"
+        }
+      ],
+      "next": "3.1"
+    },
+    "3.1": {
+      "id": "3.1",
+      "title": "A single child family",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "rain-day",
+      "ambience": "old-house-day",
+      "source": "production/coraline-part-two-script.md 3.1",
+      "where": "the real flat and the house",
+      "recap": "Two days alone. Nobody believed you, kindly. At 3:12 in the morning you cried, and slept in their bed.",
+      "summary": "Aurie has been alone in the real flat for two days. Her parents are gone without a word. She eats toast and frozen pizza and watches television, and the neighbours are kind and do not believe anything is wrong.",
+      "beats": [
+        {
+          "text": "A day of toast. A day of frozen pizza. The television, talking to nobody.",
+          "clip": "cor-3.1-alone-v",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Two days, you tell the fridge. I am now a single child family.",
+          "who": "dream"
+        },
+        {
+          "text": "Their bed is made. Nobody has slept in it.",
+          "still": "cor-3.1-bed",
+          "cast": []
+        }
+      ],
+      "imagine": {
+        "where": "real",
+        "prompt": "The flat is yours, and so is the house. Two days, and nobody has come home. What do you do?",
+        "place": "The real flat and the old house, with Aurie's parents gone two days: the yellow kitchen with their coats on the pegs, her father's study with the keyboard and the screen, her parents' bedroom with the bed made and not slept in, the actresses' flat below smelling of dog and furniture polish, and Mr Bobo on the outside steps with his mice. The house is ordinary: nothing here is magic and nobody has button eyes. The neighbours are kind and do not believe her: the actresses think her parents have gone to Tunbridge Wells, and offer limeade that tastes bright green; Mr Bobo says the mice told him her parents are stuck. If she sits at her father's computer and types, what she types stays on the screen.",
+        "cast": [
+          "spink",
+          "forcible",
+          "bobo"
+        ],
+        "offers": [
+          "*I go down and tell the actresses my parents are gone.*",
+          "*I sit at my father's computer and type.*",
+          "*I search every room for a sign they left me.*"
+        ],
+        "things": [
+          {
+            "id": "keyboard",
+            "label": "the keyboard",
+            "line": "*I sit at my father's keyboard and type a story.*",
+            "x": 0.5,
+            "y": 0.6,
+            "r": 0.09
+          },
+          {
+            "id": "pillow",
+            "label": "the pillow",
+            "line": "*I press my face into my mother's pillow.*",
+            "x": 0.35,
+            "y": 0.45,
+            "r": 0.09
+          },
+          {
+            "id": "phone",
+            "label": "the phone",
+            "line": "*I pick up the phone.*",
+            "x": 0.8,
+            "y": 0.5,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "the hum of the fridge",
+          "her mother's perfume, faint on the pillow",
+          "rain on the windows",
+          "the cold of the empty rooms",
+          "the television murmuring to nobody"
+        ],
+        "maxBeats": 14,
+        "goal": "Two days in the empty house, as long as she likes. It ends when night falls and she goes to bed, in her parents' bed in the end, or when she walks on.",
+        "roam": [
+          "kitchen",
+          "study",
+          "parents-room",
+          "actresses-flat",
+          "top-steps",
+          "house-front"
+        ],
+        "away": [
+          "mother",
+          "father"
+        ],
+        "open": true,
+        "back": [
+          {
+            "text": "Night comes, the second night."
+          },
+          {
+            "text": "At 3:12 in the morning you are crying, quietly, all on your own.",
+            "clip": "cor-3.1-cry-v",
+            "cast": [
+              "aurie"
+            ]
+          },
+          {
+            "text": "You fall asleep in their bed, in the smell of them."
+          }
+        ],
+        "moves": {
+          "TOLD_SOMEONE": {
+            "when": "Aurie tells a neighbour that her parents have vanished.",
+            "trust": 1,
+            "ripple": "They are kind. They do not believe a word of it."
+          },
+          "TYPED_STORY": {
+            "when": "Aurie types something of her own on her father's computer.",
+            "effects": {
+              "traits": {
+                "courage": 1
+              }
+            },
+            "ripple": "The words stay on the screen, lit, in the dark study."
+          },
+          "TO_BED": {
+            "when": "Aurie goes to bed, or lies down to sleep, or lets the night come.",
+            "ends": true
+          }
+        }
+      },
+      "next": "3.11"
+    },
+    "3.11": {
+      "id": "3.11",
+      "title": "The mirror",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "hall-night",
+      "ambience": "night-room",
+      "source": "production/coraline-part-two-script.md 3.11",
+      "where": "the hall of the real flat, at night",
+      "recap": "The cat woke you and showed you the hall mirror. Your parents were inside it. Your mother wrote HELP US on the glass.",
+      "summary": "In the night the black cat wakes Aurie with its cold paws and leads her to the hall mirror. Her parents are inside the glass, waving slowly and sadly. Her mother writes HELP US on the fogged glass, then they fade.",
+      "beats": [
+        {
+          "text": "Cold paws on your face.",
+          "still": "cor-3.11-cat",
+          "cast": [],
+          "haptic": "tap"
+        },
+        {
+          "text": "The black cat from the garden wall. However it got in, it is in.",
+          "unless": [
+            "coraline:last=2.97|2.96|2.98|2.99"
+          ]
+        },
+        {
+          "text": "The cat. It wants you to follow.",
+          "still": "cor-3.11-hall",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Down the hall, to the tall mirror that was once a wardrobe door."
+        },
+        {
+          "text": "Your parents are inside the glass. They wave, slowly, sadly.",
+          "clip": "cor-3.11-parents-v",
+          "cast": [
+            "mother",
+            "father"
+          ]
+        },
+        {
+          "text": "Your mother breathes on the inside of the glass, and writes.",
+          "still": "cor-3.11-glass",
+          "cast": [
+            "mother"
+          ],
+          "gesture": {
+            "kind": "find",
+            "prompt": "Read what she writes.",
+            "spot": {
+              "x": 0.5,
+              "y": 0.42,
+              "r": 0.14
+            },
+            "done": "HELP US"
+          }
+        },
+        {
+          "text": "Then they are gone. Only you in the glass, and the cat.",
+          "still": "cor-3.11-empty",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The cat looks at the mirror, then at you, as if it were obvious.",
+          "who": "dream"
+        }
+      ],
+      "next": "3.12"
+    },
+    "3.12": {
+      "id": "3.12",
+      "title": "The police",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "hall-night",
+      "ambience": "night-room",
+      "source": "production/coraline-part-two-script.md 3.12",
+      "where": "the hall of the real flat, at the telephone",
+      "recap": "You rang the police. The officer was very kind. Nobody came.",
+      "summary": "In the middle of the night Aurie telephones the police. A tired, kind night-shift officer answers. He thinks it is a nightmare and a lonely evening.",
+      "beats": [
+        {
+          "text": "Grown-ups first. You pick up the telephone in the dark hall.",
+          "still": "cor-3.12-phone",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "light-switch"
+        }
+      ],
+      "conversation": {
+        "character": "officer",
+        "maxTurns": 5,
+        "canon": [
+          "He is on the night shift at the police station, alone at the desk.",
+          "He believes her parents have gone away for a night or two, as parents do.",
+          "He never sends anyone, and never says so unkindly."
+        ],
+        "opening": "Police, Ashton Road. What's the trouble, love?",
+        "exits": {
+          "3.12.A": "Aurie reports it calmly, as a crime: her parents are missing.",
+          "3.12.B": "Aurie begs him to send someone now.",
+          "3.12.C": "Aurie apologises and hangs up."
+        },
+        "possibilities": [
+          "If she says they are in the mirror: he goes quiet, kind, and suggests a cup of hot chocolate and some sleep.",
+          "If she is calm and precise: he takes her name and says to ring again tomorrow if they are not back."
+        ],
+        "suggestions": [
+          "My parents have been taken.",
+          "They're trapped in the mirror.",
+          "Can you send someone tonight?"
+        ],
+        "senses": [
+          "the cold hall floor under her feet",
+          "the hiss of the line",
+          "his chair creaking at the far end",
+          "the tick of the hall clock"
+        ]
+      },
+      "choices": [
+        {
+          "id": "3.12.A",
+          "text": "My parents are missing. I want to report it.",
+          "aftermath": [
+            {
+              "text": "He writes it down. He is very kind about it."
+            }
+          ],
+          "next": "3.2"
+        },
+        {
+          "id": "3.12.B",
+          "text": "Please. Send someone tonight.",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "He says they will turn up. Parents do."
+            }
+          ],
+          "next": "3.2"
+        },
+        {
+          "id": "3.12.C",
+          "text": "Sorry. It's nothing. *I hang up.*",
+          "aftermath": [
+            {
+              "text": "You put the phone down before he can be kind again."
+            }
+          ],
+          "next": "3.2"
+        }
+      ]
+    },
+    "3.2": {
+      "id": "3.2",
+      "title": "The wasps",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "hall-night",
+      "ambience": "night-room",
+      "source": "production/coraline-part-two-script.md 3.2",
+      "where": "the drawing room of the real flat, at night",
+      "recap": "You told the cat about your father and the wasps. Going back, when you're scared: that is brave.",
+      "summary": "Night. Aurie, in her dressing gown and slippers, with a candle and an apple in each pocket, has put the black key in the lock of the small door in the drawing room and not turned it. She tells the cat a story from when she was small: her father in a wasteland of dumped cookers, shouting Run, stung thirty-nine times to her one, and walking back alone that afternoon for the glasses he had dropped. Standing there was not brave, he said. Going back, when you are scared: that was brave.",
+      "beats": [
+        {
+          "text": "Nobody is coming. Then you will go and fetch them yourself.",
+          "still": "cor-3.2-candle",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Dressing gown. Slippers. A candle; the torch is dead.",
+          "still": "cor-3.2-candle",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "An apple in each pocket. You put the black key in the lock, and do not turn it.",
+          "still": "cor-3.2-key",
+          "cast": [
+            "aurie"
+          ],
+          "sfx": "key-cold-clink"
+        },
+        {
+          "text": "And the stone with the hole in it. Good for bad things, sometimes.",
+          "if": [
+            "STONE_HELD"
+          ]
+        },
+        {
+          "text": "On the mat outside your door, a stone with a hole in it. Miss Spink has left it after all. It goes in your pocket.",
+          "unless": [
+            "STONE_HELD"
+          ]
+        },
+        {
+          "text": "Your hand will not turn the key. You tell the cat a story, because it is there."
+        },
+        {
+          "text": "You are small. A wasteland of dumped cookers. Your father turns, and shouts Run.",
+          "clip": "cor-3.2-wasps-v",
+          "cast": [
+            "young-father"
+          ]
+        },
+        {
+          "text": "One sting for you. Thirty-nine for him."
+        },
+        {
+          "text": "That afternoon he walked back alone, for the glasses he dropped."
+        },
+        {
+          "text": "It wasn't brave, standing there, he said. Going back, scared: that was brave.",
+          "who": "dream"
+        },
+        {
+          "text": "With the key in the lock, the other place is close. Close enough, tonight, for the cat to answer."
+        }
+      ],
+      "conversation": {
+        "character": "cat",
+        "maxTurns": 4,
+        "canon": [
+          "The cat listens to her story and says nothing kind.",
+          "Its tail twitches at the word brave.",
+          "It will not go through the door first."
+        ],
+        "opening": "Well. Are you going to turn it, or tell me another story?",
+        "exits": {
+          "3.2.A": "Aurie turns the key and opens the door.",
+          "3.2.B": "Aurie takes the key out of the lock and decides to wait for the grown-ups."
+        },
+        "possibilities": [
+          "If she asks whether it would go: it would not. It is a cat.",
+          "If she asks if she is brave: it washes a paw."
+        ],
+        "suggestions": [
+          "Would you go back?",
+          "Am I being brave or stupid?",
+          "Will you wait for me?"
+        ],
+        "senses": [
+          "the candle's small heat",
+          "the cold iron key under her fingers",
+          "the draught from under the small door",
+          "the smell of wax and old furniture"
+        ]
+      },
+      "choices": [
+        {
+          "id": "3.2.A",
+          "text": "*I turn the key.*",
+          "effects": {
+            "traits": {
+              "courage": 2,
+              "loyalty": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "The key turns.",
+              "clip": "cor-3.2-door-v",
+              "cast": [
+                "aurie"
+              ],
+              "sfx": "key-turn-clunk"
+            },
+            {
+              "text": "The door opens on the dark passage, and cold air."
+            }
+          ],
+          "next": "3.3"
+        },
+        {
+          "id": "3.2.B",
+          "text": "*I take the key out, and wait for the grown-ups.*",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "next": "3.29"
+        }
+      ]
+    },
+    "3.29": {
+      "id": "3.29",
+      "title": "Evening · The door stays shut",
+      "type": "end",
+      "retryFrom": "3.2",
+      "pov": "3P",
+      "fx": "dust",
+      "music": "hall-night",
+      "ambience": "night-room",
+      "source": "production/coraline-part-two-script.md 3.2 (was Ending E)",
+      "recap": "You waited for the grown-ups. Nobody came.",
+      "beats": [
+        {
+          "text": "You wait for the grown-ups.",
+          "clip": "cor-3.29-candle-v",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The candle burns down. Morning comes. Then another."
+        },
+        {
+          "text": "Nobody comes. Nobody was ever going to."
+        },
+        {
+          "text": "Going back, scared: that was brave. You go back to the door.",
+          "who": "dream"
+        }
+      ]
+    },
+    "3.3": {
+      "id": "3.3",
+      "title": "You don't frighten me",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "beldam",
+      "ambience": "passage",
+      "source": "production/coraline-part-two-script.md 3.3",
+      "where": "the other kitchen",
+      "recap": "In the other kitchen the other mother held you, too long, and offered you hot chocolate.",
+      "summary": "Aurie walks down the dark passage. Something snuffs her candle, like a hand. A woman calls Darling from the light at the end, and Aurie runs to the voice before she can stop. The other mother holds her in cold, too-long arms, and offers her a midnight snack.",
+      "beats": [
+        {
+          "text": "The passage. Something snuffs the candle, like a hand.",
+          "clip": "cor-3.3-candle-v",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A cobweb across your face."
+        },
+        {
+          "text": "At the end, a woman in the light. Darling.",
+          "still": "cor-3.3-light",
+          "cast": [
+            "other-mother"
+          ]
+        },
+        {
+          "text": "You run to the voice before you can stop.",
+          "sfx": "cold-air"
+        },
+        {
+          "text": "Cold arms. Too long.",
+          "still": "cor-3.3-arms",
+          "cast": [
+            "aurie",
+            "other-mother"
+          ],
+          "haptic": "shiver"
+        }
+      ],
+      "conversation": {
+        "character": "other-mother",
+        "maxTurns": 5,
+        "canon": [
+          "She knew Aurie would come back.",
+          "She never lets go of the key; it goes into her apron pocket.",
+          "She is all warmth on the surface and hungry underneath."
+        ],
+        "opening": "I knew you'd come back, darling. Hot chocolate? There's a snack for midnight.",
+        "exits": {
+          "3.3.A": "Aurie bites into her own apple and says the other mother does not frighten her.",
+          "3.3.B": "Aurie takes the hot chocolate.",
+          "3.3.C": "Aurie runs back down the passage."
+        },
+        "possibilities": [
+          "If she asks where her parents are: the other mother smiles, and offers to show her.",
+          "If she is rude: the smile stays; the hands tighten."
+        ],
+        "suggestions": [
+          "Where are my parents?",
+          "Let go of me.",
+          "Why do you want me so much?"
+        ],
+        "senses": [
+          "the smell of hot chocolate",
+          "the cold of the other mother's hands",
+          "the click of button eyes",
+          "the warm, too-perfect kitchen"
+        ]
+      },
+      "choices": [
+        {
+          "id": "3.3.A",
+          "text": "*I bite my own apple.* You don't frighten me.",
+          "effects": {
+            "traits": {
+              "courage": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "You don't frighten me, you say. She frightens you very much."
+            }
+          ],
+          "next": "3.31"
+        },
+        {
+          "id": "3.3.B",
+          "text": "*I take the hot chocolate.*",
+          "effects": {
+            "vars": {
+              "fog": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "It is the best you have ever tasted. That is the trouble."
+            }
+          ],
+          "next": "3.31"
+        },
+        {
+          "id": "3.3.C",
+          "text": "*I run back down the passage.*",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "You run. The passage only leads back to her kitchen."
+            }
+          ],
+          "next": "3.31"
+        }
+      ]
+    },
+    "3.31": {
+      "id": "3.31",
+      "title": "The mirror trick",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "beldam",
+      "ambience": "other-kitchen",
+      "source": "production/coraline-part-two-script.md 3.3 (the mirror trick)",
+      "where": "the other hall",
+      "recap": "She showed you your parents in a mirror, glad to be rid of you. A rat took the black key.",
+      "summary": "The other mother shows Aurie her parents in the hall mirror, home from a holiday, laughing, glad to be rid of her. Then a rat brings the black key in its mouth; the other mother locks the door and puts the key in her apron pocket.",
+      "beats": [
+        {
+          "text": "In the hall mirror: your parents, back from a holiday, laughing.",
+          "still": "cor-3.31-mirror",
+          "cast": [
+            "aurie",
+            "mother",
+            "father"
+          ]
+        },
+        {
+          "text": "Glad to be rid of you, says your mother in the glass. Free at last."
+        }
+      ],
+      "choices": [
+        {
+          "id": "3.31.A",
+          "text": "I don't believe it.",
+          "aftermath": [
+            {
+              "text": "You don't. Not one word."
+            }
+          ],
+          "next": "3.32"
+        },
+        {
+          "id": "3.31.B",
+          "text": "*I let the doubt in.*",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "Maybe it's true. Then real anger crosses her face, and you know."
+            }
+          ],
+          "next": "3.32"
+        }
+      ]
+    },
+    "3.32": {
+      "id": "3.32",
+      "title": "One key, one door",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "beldam",
+      "ambience": "other-kitchen",
+      "source": "production/coraline-part-two-script.md 3.3",
+      "where": "the other hall",
+      "recap": "One key, one door. It went into her apron pocket.",
+      "beats": [
+        {
+          "text": "A rat brings the black key in its mouth.",
+          "still": "cor-3.32-rat",
+          "cast": [
+            "rats",
+            "other-mother"
+          ],
+          "sfx": "rats-pour"
+        },
+        {
+          "text": "One key, one door. She locks it.",
+          "sfx": "key-turn-clunk"
+        },
+        {
+          "text": "The key goes into her apron pocket.",
+          "still": "cor-3.32-pocket",
+          "cast": [
+            "aurie",
+            "other-mother"
+          ]
+        },
+        {
+          "text": "The way home is locked, and she has the key."
+        }
+      ],
+      "next": "3.4"
+    },
+    "3.4": {
+      "id": "3.4",
+      "title": "Dawn on the steps",
+      "pov": "3P",
+      "fx": "mist",
+      "music": "cat",
+      "ambience": "other-garden",
+      "source": "production/coraline-part-two-script.md 3.4",
+      "where": "the outside steps of the other house, at dawn",
+      "recap": "At dawn on the steps the cat sat with you. Her kind loves games, it said.",
+      "summary": "Grey dawn. Aurie sits on the outside steps of the other house. The black cat pushes against her. Calling cats is overrated, it says; Dinner! works.",
+      "beats": [
+        {
+          "text": "You will not sleep under her roof. You sit on the outside steps until the sky goes grey.",
+          "still": "cor-3.4-steps",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The cat pushes its head against your hand.",
+          "clip": "cor-3.4-cat-v",
+          "cast": [
+            "cat"
+          ]
+        }
+      ],
+      "conversation": {
+        "character": "cat",
+        "maxTurns": 5,
+        "canon": [
+          "Calling cats is overrated; Dinner! works.",
+          "The other mother wants something to love that is not her, and maybe something to eat.",
+          "There are ways out she does not know about, and not for Aurie yet."
+        ],
+        "opening": "Calling cats is overrated. Dinner! works. Well?",
+        "exits": {
+          "3.4.A": "Aurie asks the cat for its advice.",
+          "3.4.B": "Aurie asks what the other mother is.",
+          "3.4.C": "Aurie asks the cat for a way out."
+        },
+        "possibilities": [
+          "If she asks why the other mother wants her: something to love that isn't her. Maybe something to eat.",
+          "If she strokes it: it allows this, briefly."
+        ],
+        "suggestions": [
+          "Why does she want me?",
+          "Can you get me out?",
+          "What would you do, in my place?"
+        ],
+        "senses": [
+          "the cold stone of the step",
+          "the grey dawn light",
+          "the cat's warm flank against her",
+          "dew on the grass"
+        ]
+      },
+      "choices": [
+        {
+          "id": "3.4.A",
+          "text": "What should I do?",
+          "effects": {
+            "vars": {
+              "cat": 1
+            },
+            "flags": {
+              "CHALLENGE_IDEA": true
+            }
+          },
+          "remembered": "Her kind loves games, the cat said.",
+          "aftermath": [
+            {
+              "text": "Challenge her, says the cat. Her kind loves games. Mind, she may not play fair."
+            }
+          ],
+          "next": "3.5"
+        },
+        {
+          "id": "3.4.B",
+          "text": "What is she?",
+          "aftermath": [
+            {
+              "text": "The cat looks away, and says nothing at all."
+            }
+          ],
+          "next": "3.5"
+        },
+        {
+          "id": "3.4.C",
+          "text": "Is there a way out?",
+          "aftermath": [
+            {
+              "text": "There are ways, says the cat. Not for you. Not yet."
+            }
+          ],
+          "next": "3.5"
+        }
+      ]
+    },
+    "3.5": {
+      "id": "3.5",
+      "title": "Morning in her world",
+      "pov": "POV",
+      "fx": "dust",
+      "music": "other-welcome",
+      "ambience": "other-bedroom",
+      "source": "production/coraline-part-two-script.md 3.5",
+      "where": "the other flat, by day",
+      "recap": "A day in the other flat. The other father said too much. On the mantelpiece, a snow globe with two little people in it.",
+      "summary": "Morning in the other flat. A paper butterfly beats against the ceiling of the other bedroom; in a drawer are velvet jeans the colour of night, a smoke-grey sweater with stars and orange boots. The other mother is out fixing doors. The other father sits at his desk doing nothing, his face smoothing like rising dough until Aurie speaks. The drawing-room door is locked fast. On the mantelpiece, something new: a snow globe with two little people inside.",
+      "beats": [
+        {
+          "text": "Morning. There is nowhere to go but back in. In the other bedroom, a paper butterfly beats against the ceiling.",
+          "still": "cor-3.5-butterfly",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "In a drawer: velvet jeans like night, a grey sweater with stars, orange boots."
+        },
+        {
+          "text": "The other father sits at his desk, doing nothing. His face smooths, like rising dough.",
+          "clip": "cor-3.5-father-v",
+          "cast": [
+            "other-father"
+          ]
+        },
+        {
+          "text": "On the mantelpiece, something new.",
+          "still": "cor-3.5-mantel",
+          "cast": [],
+          "gesture": {
+            "kind": "find",
+            "prompt": "Find what is new.",
+            "spot": {
+              "x": 0.62,
+              "y": 0.4,
+              "r": 0.1
+            },
+            "done": "A snow globe, with two little people in it."
+          }
+        },
+        {
+          "text": "Two little people in the snow. Their faces are too small to see.",
+          "still": "cor-3.5-globe",
+          "cast": [
+            "aurie"
+          ]
+        }
+      ],
+      "imagine": {
+        "where": "other",
+        "prompt": "The other flat by day. The other mother is out, fixing doors. What do you do?",
+        "place": "The other flat by day, almost Aurie's own and too bright: the other bedroom with its paper butterfly and the clothes laid out for her, the other kitchen, the other father's study where he sits at a keyboard with no letters doing nothing, the hall with its mirror, and the drawing room, its door locked fast, a snow globe with two tiny people on the mantelpiece. The other mother is out fixing the doors. The other father must not talk, but he is lonely and weak; if she gets him talking he lets slip that the other mother made the house, the grounds and the people, and waited, then puts a finger to his lips, too late. The rats watch from the skirting boards. It is warm and too quiet: no clock ticks, and the only sound is the dry rustle of the rats behind the skirting boards.",
+        "cast": [
+          "other-father",
+          "rats"
+        ],
+        "offers": [
+          "*I try the drawing-room door.*",
+          "*I sit down with the other father and get him talking.*",
+          "*I put on the clothes in the drawer.*"
+        ],
+        "things": [
+          {
+            "id": "globe",
+            "label": "the snow globe",
+            "line": "*I pick up the snow globe and look closely.*",
+            "x": 0.62,
+            "y": 0.4,
+            "r": 0.08
+          },
+          {
+            "id": "door",
+            "label": "the locked door",
+            "line": "*I try the drawing-room door.*",
+            "x": 0.2,
+            "y": 0.5,
+            "r": 0.09
+          }
+        ],
+        "senses": [
+          "the smell of too-sweet baking",
+          "the papery beat of the butterfly",
+          "the warm floorboards",
+          "the faint scratch of rats in the walls",
+          "the snow globe, cold and heavy"
+        ],
+        "maxBeats": 14,
+        "goal": "The other flat is hers by day, as long as she likes. It ends when she goes outside to explore beyond the garden, or when she walks on.",
+        "roam": [
+          "other-hall",
+          "other-bedroom",
+          "other-study",
+          "other-kitchen",
+          "other-drawing-room"
+        ],
+        "away": [
+          "other-mother"
+        ],
+        "open": true,
+        "back": [
+          {
+            "text": "Outside, the morning is too bright and too still."
+          },
+          {
+            "text": "You go out, to see how far her world goes."
+          }
+        ],
+        "moves": {
+          "OF_TALKED": {
+            "when": "Aurie gets the other father talking about how the house was made.",
+            "who": [
+              "other-father"
+            ],
+            "fear": 1,
+            "ripple": "He puts a finger to his lips. Too late."
+          },
+          "WORE_THEM": {
+            "when": "Aurie puts on the clothes laid out for her.",
+            "effects": {
+              "vars": {
+                "fog": 1
+              }
+            },
+            "ripple": "They fit as if they were made for you. They were."
+          },
+          "GOES_OUT": {
+            "when": "Aurie leaves the flat and walks out past the garden to explore, or gives up on the flat.",
+            "ends": true
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "3.5.A",
+          "text": "*I shake the snow globe, and put it back.*",
+          "next": "3.6"
+        },
+        {
+          "id": "3.5.B",
+          "text": "*I put the snow globe in my pocket.*",
+          "effects": {
+            "flags": {
+              "GLOBE_POCKET": true
+            }
+          },
+          "remembered": "She will notice it is gone.",
+          "next": "3.6"
+        },
+        {
+          "id": "3.5.C",
+          "text": "*I leave it where it is.*",
+          "next": "3.6"
+        }
+      ]
+    },
+    "3.6": {
+      "id": "3.6",
+      "title": "The edge of the world",
+      "pov": "POV",
+      "fx": "mist",
+      "music": "meanwhile",
+      "ambience": "fog-garden",
+      "source": "production/coraline-part-two-script.md 3.6",
+      "where": "the edge of the other world",
+      "recap": "Past the garden the trees thinned into white nothing. It's a small world, said the cat.",
+      "summary": "Aurie walks out past the other garden. The trees thin to the idea of trees, then to white nothing: no warmth, no smell, no ground. The cat, fur on end, says this is the part she has not bothered to make. Walk on and the house looms out of the white again. The cat pins a rat, one of her spies, and plays with it.",
+      "beats": [
+        {
+          "text": "Past the garden, the trees thin to the idea of trees.",
+          "still": "cor-3.6-trees",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "Then white. No warmth. No smell. No ground.",
+          "clip": "cor-3.6-white-v",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "The part she hasn't bothered to make, says the cat, fur on end.",
+          "still": "cor-3.6-edge",
+          "cast": [
+            "cat"
+          ]
+        }
+      ],
+      "imagine": {
+        "where": "other",
+        "prompt": "White in every direction. What do you do?",
+        "place": "The edge of the other mother's world: past the garden, trees thin into the idea of trees, then into white nothing with no warmth, no smell and no ground underfoot. Walk on into the white and the house looms out of it again, the same house, from the other side: it is a small world. The black cat is with her, fur on end, tail down; it does not like it here.",
+        "cast": [
+          "cat"
+        ],
+        "offers": [
+          "*I keep walking into the white.*",
+          "*I ask the cat what is out there.*",
+          "*I turn back toward the house.*"
+        ],
+        "things": [
+          {
+            "id": "white",
+            "label": "the white",
+            "line": "*I put my hand out into the white.*",
+            "x": 0.5,
+            "y": 0.45,
+            "r": 0.12
+          },
+          {
+            "id": "cat",
+            "label": "the cat",
+            "line": "*I crouch beside the cat.*",
+            "x": 0.3,
+            "y": 0.75,
+            "r": 0.08
+          }
+        ],
+        "senses": [
+          "no smell at all",
+          "no warmth, no cold",
+          "the muffled silence",
+          "the cat's fur, bristling under her hand"
+        ],
+        "maxBeats": 10,
+        "goal": "The edge is hers to test for as long as she likes. It ends when she turns back, or walks on through the white until the house looms up again.",
+        "roam": [
+          "edge",
+          "other-front"
+        ],
+        "open": true,
+        "back": [
+          {
+            "text": "It's a small world, says the cat."
+          },
+          {
+            "text": "The house looms out of the white. The same house, from the other side.",
+            "still": "cor-3.6-house",
+            "cast": []
+          },
+          {
+            "text": "At the foot of the steps, the cat pins a rat. One of her spies.",
+            "still": "cor-3.6-rat",
+            "cast": [
+              "cat",
+              "rats"
+            ]
+          }
+        ],
+        "moves": {
+          "TESTED_EDGE": {
+            "when": "Aurie walks into the white or touches it, to see how far the world goes.",
+            "effects": {
+              "traits": {
+                "courage": 1
+              }
+            },
+            "ripple": "The house looms out of the white ahead of you."
+          },
+          "TURNS_BACK": {
+            "when": "Aurie turns back, or walks on through the white until she reaches the house again.",
+            "ends": true
+          }
+        }
+      },
+      "choices": [
+        {
+          "id": "3.6.A",
+          "text": "Stop it. Let it go.",
+          "effects": {
+            "traits": {
+              "mercy": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "How often does your dinner get away? asks the cat. It lets go."
+            }
+          ],
+          "next": "3.7"
+        },
+        {
+          "id": "3.6.B",
+          "text": "*I watch.*",
+          "aftermath": [
+            {
+              "text": "The rat runs. The cat lets it, then pins it again."
+            }
+          ],
+          "next": "3.7"
+        },
+        {
+          "id": "3.6.C",
+          "text": "Finish it. It's her spy.",
+          "effects": {
+            "traits": {
+              "mercy": -1
+            },
+            "vars": {
+              "cat": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "The cat does, neatly. It looks pleased with you."
+            }
+          ],
+          "next": "3.7"
+        }
+      ]
+    },
+    "3.7": {
+      "id": "3.7",
+      "title": "Beetles",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "beldam",
+      "ambience": "other-kitchen",
+      "source": "production/coraline-part-two-script.md 3.7",
+      "where": "the other kitchen",
+      "recap": "Beetles from a paper bag. You stood up to her. She shut you behind the mirror.",
+      "summary": "Back in the other flat, a hand falls on Aurie's shoulder: mirrors are never to be trusted, says the other mother. She wants to play Happy Families. Aurie wants to go home. The other mother takes shiny black beetles from a paper bag, pulls off their legs and eats them, crunching.",
+      "beats": [
+        {
+          "text": "A hand on your shoulder. Mirrors are never to be trusted.",
+          "still": "cor-3.7-hand",
+          "cast": [
+            "aurie",
+            "other-mother"
+          ],
+          "haptic": "shiver"
+        },
+        {
+          "text": "The snow globe is not on the mantelpiece. She knows it.",
+          "if": [
+            "GLOBE_POCKET"
+          ]
+        },
+        {
+          "text": "The other father is not at the table.",
+          "if": [
+            "C_OF_TALKED"
+          ]
+        },
+        {
+          "text": "A paper bag of shiny black beetles. Legs pulled off. Crunch.",
+          "still": "cor-3.7-beetles",
+          "cast": [
+            "other-mother"
+          ],
+          "sfx": "hand-scuttle"
+        }
+      ],
+      "conversation": {
+        "character": "other-mother",
+        "maxTurns": 5,
+        "canon": [
+          "She wants to play Happy Families.",
+          "She can break the proudest spirit with love, she says.",
+          "The black key is in her apron pocket, where it went last night."
+        ],
+        "opening": "Happy Families, darling? Or are you going to sulk?",
+        "exits": {
+          "3.7.A": "Aurie tells her she is not her mother.",
+          "3.7.B": "Aurie eats a beetle to show her.",
+          "3.7.C": "Aurie lunges for the black key in her apron pocket."
+        },
+        "possibilities": [
+          "If she asks to go home: she is home.",
+          "If she is rude: the other mother grows, and grows."
+        ],
+        "suggestions": [
+          "I want to go home.",
+          "Where are my parents?",
+          "I'm not playing."
+        ],
+        "senses": [
+          "the crunch of beetle shells",
+          "the warm, too-sweet kitchen",
+          "the paper bag rustling",
+          "the cold of the hand on her shoulder"
+        ]
+      },
+      "choices": [
+        {
+          "id": "3.7.A",
+          "text": "You aren't my mother.",
+          "next": "3.71"
+        },
+        {
+          "id": "3.7.B",
+          "text": "*I eat a beetle, to show her.*",
+          "effects": {
+            "vars": {
+              "fog": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "Stubborn, not brave. It crunches all the same.",
+              "who": "dream"
+            }
+          ],
+          "next": "3.71"
+        },
+        {
+          "id": "3.7.C",
+          "text": "*I lunge for the key in her apron pocket.*",
+          "effects": {
+            "traits": {
+              "courage": 1
+            }
+          },
+          "aftermath": [
+            {
+              "text": "Her hand is there first. It always is."
+            }
+          ],
+          "next": "3.71"
+        }
+      ]
+    },
+    "3.71": {
+      "id": "3.71",
+      "title": "Out when you've learned manners",
+      "pov": "POV",
+      "fx": "flicker",
+      "music": "beldam",
+      "ambience": "other-kitchen",
+      "source": "production/coraline-part-two-script.md 3.7",
+      "where": "the other hall",
+      "recap": "A tiny silver key, and the mirror opened like a door. Dark.",
+      "beats": [
+        {
+          "text": "She stands up, and up, and up.",
+          "still": "cor-3.71-tall",
+          "cast": [
+            "other-mother"
+          ]
+        },
+        {
+          "text": "A tiny silver key twists into the glass. The mirror opens like a door.",
+          "clip": "cor-3.71-mirror-v",
+          "cast": [
+            "aurie",
+            "other-mother"
+          ]
+        },
+        {
+          "text": "Out when you've learned some manners.",
+          "who": "other-mother"
+        },
+        {
+          "text": "A fragment of beetle on her lip. Then dark."
+        }
+      ],
+      "next": "3.8"
+    },
+    "3.8": {
+      "id": "3.8",
+      "title": "Behind the mirror",
+      "pov": "POV",
+      "fx": "mist",
+      "music": "death",
+      "ambience": "night-room",
+      "source": "production/coraline-part-two-script.md 3.8",
+      "where": "the cupboard behind the mirror",
+      "recap": "Behind the mirror, three ghosts. What you promised them, you will have to keep.",
+      "summary": "Aurie is shut in a cupboard of dark behind the mirror; one wall is cold glass. A sob, stopped. Three pale ghosts are there: a governess, a young woman from the time of the tulips, a young man who has nearly forgotten his name. The other mother stole their lives and hearts long ago, and they are hollow. They whisper: hush, the beldam may be listening.",
+      "beats": [
+        {
+          "text": "A cupboard of dark. One wall is cold glass.",
+          "still": "cor-3.8-dark",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A sob, stopped. Something cold brushes your cheek."
+        },
+        {
+          "text": "Three pale shapes, faint as a daytime moon.",
+          "still": "cor-3.8-ghosts",
+          "cast": [
+            "ghosts"
+          ]
+        },
+        {
+          "text": "Hush. The beldam may be listening. She who shut you in.",
+          "who": "ghosts"
+        }
+      ],
+      "conversation": {
+        "character": "ghosts",
+        "maxTurns": 6,
+        "canon": [
+          "They are three: a governess, a young woman from the time of the tulips, a young man who has nearly lost his name.",
+          "The other mother stole their hearts and lives long ago and fed on them; they are hollow.",
+          "They cannot leave; she keeps their souls somewhere in her world.",
+          "Look through a stone with a hole and you see what is true."
+        ],
+        "opening": "Another one. Oh, my dear.",
+        "exits": {
+          "3.8.A": "Aurie refuses to run, promises to win back their souls too, and holds the coldest hand.",
+          "3.8.B": "Aurie promises to free them, briskly, as a bargain.",
+          "3.8.C": "Aurie agrees to flee alone."
+        },
+        "possibilities": [
+          "If she asks who they are: each tells a little, in turn, and the young man cannot find his name.",
+          "If she asks how to win: a game, they say; she loves games, and she loves to win them."
+        ],
+        "suggestions": [
+          "Who are you?",
+          "How do I get out?",
+          "I'll get you out too."
+        ],
+        "senses": [
+          "cold glass against her back",
+          "dust and old wood",
+          "their voices, faint as moths",
+          "the coldest small hand"
+        ]
+      },
+      "choices": [
+        {
+          "id": "3.8.A",
+          "text": "*I hold the coldest hand.* I'll win you back too. I promise.",
+          "effects": {
+            "traits": {
+              "courage": 1,
+              "loyalty": 1
+            },
+            "flags": {
+              "GHOST_PROMISE": true
+            }
+          },
+          "remembered": "You promised them.",
+          "next": "3.99"
+        },
+        {
+          "id": "3.8.B",
+          "text": "Fine. I'll free you, if I can.",
+          "effects": {
+            "flags": {
+              "GHOST_PROMISE": true
+            }
+          },
+          "remembered": "You promised them.",
+          "next": "3.99"
+        },
+        {
+          "id": "3.8.C",
+          "text": "I'll run. I'm sorry.",
+          "effects": {
+            "traits": {
+              "courage": -1
+            }
+          },
+          "next": "3.99"
+        }
+      ]
+    },
+    "3.99": {
+      "id": "3.99",
+      "title": "End of Part Two · Look through the stone",
+      "type": "end",
+      "pov": "3P",
+      "fx": "mist",
+      "music": "death",
+      "ambience": "night-room",
+      "source": "production/coraline-part-two-script.md 3.8",
+      "recap": "You slept behind the mirror. A ghost kissed your cheek: look through the stone.",
+      "beats": [
+        {
+          "text": "You eat your last apple in the dark, and sleep.",
+          "still": "cor-3.99-sleep",
+          "cast": [
+            "aurie"
+          ]
+        },
+        {
+          "text": "A kiss on your cheek, cold as dew.",
+          "clip": "cor-3.99-kiss-v",
+          "cast": [
+            "aurie",
+            "ghosts"
+          ]
+        },
+        {
+          "text": "Look through the stone.",
+          "who": "ghosts"
+        },
+        {
+          "text": "You promised them. You will have to keep it.",
+          "who": "dream",
+          "if": [
+            "GHOST_PROMISE"
+          ]
+        },
+        {
+          "text": "Her kind loves games, the cat said.",
+          "who": "dream",
+          "if": [
+            "CHALLENGE_IDEA"
+          ]
+        },
+        {
+          "text": "You said you would run. They kissed you all the same.",
+          "who": "dream",
+          "unless": [
+            "GHOST_PROMISE"
+          ]
+        },
+        {
+          "card": "End of Part Two · Look through the stone"
+        },
+        {
+          "card": "Part Three is still being written"
         }
       ]
     }
@@ -4381,6 +5831,27 @@
       "still": "cor-2.1-door",
       "people": [],
       "describe": "The drawing room of the other flat, almost hers: grandmother's heavy furniture, the painting of fruit, and in the corner the small pale blue door standing open on the cold dark passage home."
+    },
+    "parents-room": {
+      "name": "her parents' bedroom",
+      "where": "real",
+      "still": "cor-3.1-bed",
+      "people": [],
+      "describe": "Her parents' bedroom in the real flat: the double bed made and not slept in, her mother's dressing table, her father's books in a pile, their smell still in the room."
+    },
+    "edge": {
+      "name": "the edge of her world",
+      "where": "other",
+      "still": "cor-3.6-edge",
+      "people": [],
+      "describe": "Past the other garden: trees thinning to the idea of trees, then white nothing with no warmth, no smell and no ground."
+    },
+    "other-front": {
+      "name": "the other house, from outside",
+      "where": "other",
+      "still": "cor-3.6-house",
+      "people": [],
+      "describe": "The other house looming out of the white, the same house from the other side, too bright and too still."
     }
   }
 }
