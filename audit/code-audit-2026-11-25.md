@@ -39,6 +39,7 @@ choice has a condition have conditions that cover each other, so she can never b
 1. **Replaying an earlier book resets what later books earned.** "Play again" on the Sandman puts mercy, relics,
    relations and memory back to how they stood when the Sandman began, although the dialog says "Your other books are
    kept." Decision needed: should replaying an old book ever touch what she is in the newer ones?
+   **Fixed 2026-11-26** (owner: no, it should not): with a newer book begun, what she is stays; only the old book's own pages go.
 2. **A reload between a choice and the next scene applies the choice twice.** Its effects are saved at the tap, her
    place only when the next scene begins; "Update now" or a discarded tab in between replays the scene. Fix: keep her
    state as it was on arriving at a scene and restore it on resume. Medium-sized change to the save.
