@@ -444,7 +444,7 @@ export async function POST(req: Request) {
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].join("; ");
     const vp = [
       pov, roles, ` Show: ${doing.slice(0, 380)}`,
-      bare.length ? ` ${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them).` : "",
+      bare.length ? ` ${bare.map((k) => withSheets.find((p) => p.key === k)?.card.name ?? k).join(" and ")} wear${bare.length > 1 ? "" : "s"} no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
       withSheets.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${withSheets.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
       words.length ? ` Also there: ${words.join("; ").slice(0, 160)}.` : "",
       things ? ` In the frame, as before: ${things.slice(0, 220)}.` : "",
@@ -456,13 +456,16 @@ export async function POST(req: Request) {
     // Never shown even on the second try: her in it, anyone twice, the wrong person, a sexual act, or a picture the gate
     // could not see (Venice's filter is off, so an unseen picture is not shown: owner's play, 2026-11-25).
     const HARD = ["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"];
-    const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looks, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
+    // Whoever the story has undressed is judged on face, age, hair and build alone (live test, 2026-11-26 23:42: both
+    // gate models failed Miss Forcible, naked as the story had her, for not wearing the gown her description names).
+    const looksNow = withSheets.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ");
+    const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) after(() => chargeVenice());
     const first = v ? await faults(v) : [];
     if (v && first.length) {
       console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
-      const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looks).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
+      const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looksNow).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
       const again = Date.now() - T0 < 52_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
       if (again) after(() => chargeVenice());
       const second = again && Date.now() - T0 < 68_000 ? await faults(again) : [];
