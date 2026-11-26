@@ -1,0 +1,4176 @@
+{
+ "player": {
+  "MUSIC_VOLUME": 0.38,
+  "DUCK_VOLUME": 0.12,
+  "AMB_VOLUME": 0.55,
+  "AMB_DUCK": 0.25,
+  "SFX_VOLUME": 0.6
+ },
+ "books": {
+  "sandman": {
+   "narration_lufs": -20.4,
+   "narration_spread": [
+    -20.6,
+    -20.1
+   ],
+   "music_median": -20.4,
+   "ambience_median": -28.4,
+   "files": {
+    "music": {
+     "cellar-dread": {
+      "lufs": -20.4,
+      "loudest_1s": -8.5,
+      "seconds": 65.7
+     },
+     "cellar-wait": {
+      "lufs": -20.4,
+      "loudest_1s": -13.4,
+      "seconds": 65.7
+     },
+     "corinthian": {
+      "lufs": -20.4,
+      "loudest_1s": -15.4,
+      "seconds": 65.7
+     },
+     "danger": {
+      "lufs": -20.3,
+      "loudest_1s": -16.6,
+      "seconds": 67.7
+     },
+     "death": {
+      "lufs": -20.4,
+      "loudest_1s": -14.5,
+      "seconds": 65.7
+     },
+     "delirium": {
+      "lufs": -20.2,
+      "loudest_1s": -15.4,
+      "seconds": 65.7
+     },
+     "desire": {
+      "lufs": -20.5,
+      "loudest_1s": -13.3,
+      "seconds": 65.7
+     },
+     "despair": {
+      "lufs": -20.3,
+      "loudest_1s": -14.8,
+      "seconds": 65.7
+     },
+     "destruction": {
+      "lufs": -20.4,
+      "loudest_1s": -13.0,
+      "seconds": 65.7
+     },
+     "endless": {
+      "lufs": -20.4,
+      "loudest_1s": -16.1,
+      "seconds": 65.7
+     },
+     "escape": {
+      "lufs": -20.0,
+      "loudest_1s": -13.0,
+      "seconds": 65.7
+     },
+     "faerie": {
+      "lufs": -19.7,
+      "loudest_1s": -15.2,
+      "seconds": 65.7
+     },
+     "finale": {
+      "lufs": -20.4,
+      "loudest_1s": -13.7,
+      "seconds": 65.7
+     },
+     "forties": {
+      "lufs": -20.1,
+      "loudest_1s": -15.5,
+      "seconds": 65.7
+     },
+     "greek-lament": {
+      "lufs": -20.5,
+      "loudest_1s": -15.4,
+      "seconds": 65.7
+     },
+     "greek-lyre": {
+      "lufs": -20.1,
+      "loudest_1s": -16.5,
+      "seconds": 65.7
+     },
+     "hell-v1": {
+      "lufs": -20.4,
+      "loudest_1s": -16.9,
+      "seconds": 60.0
+     },
+     "keepers-son": {
+      "lufs": -20.2,
+      "loudest_1s": -15.9,
+      "seconds": 65.7
+     },
+     "kindly-ones": {
+      "lufs": -20.4,
+      "loudest_1s": -14.2,
+      "seconds": 65.7
+     },
+     "library": {
+      "lufs": -20.4,
+      "loudest_1s": -14.8,
+      "seconds": 65.7
+     },
+     "lucifer": {
+      "lufs": -20.4,
+      "loudest_1s": -13.1,
+      "seconds": 65.7
+     },
+     "lullaby": {
+      "lufs": -20.4,
+      "loudest_1s": -16.0,
+      "seconds": 65.7
+     },
+     "ruby": {
+      "lufs": -20.4,
+      "loudest_1s": -14.4,
+      "seconds": 65.7
+     },
+     "tavern": {
+      "lufs": -20.4,
+      "loudest_1s": -15.2,
+      "seconds": 65.7
+     },
+     "the-game": {
+      "lufs": -20.4,
+      "loudest_1s": -12.2,
+      "seconds": 67.7
+     },
+     "the-three": {
+      "lufs": -20.2,
+      "loudest_1s": -14.4,
+      "seconds": 67.7
+     },
+     "the-years": {
+      "lufs": -20.4,
+      "loudest_1s": -19.1,
+      "seconds": 65.7
+     },
+     "thessaly": {
+      "lufs": -20.4,
+      "loudest_1s": -11.2,
+      "seconds": 67.7
+     },
+     "throne": {
+      "lufs": -20.4,
+      "loudest_1s": -13.3,
+      "seconds": 65.7
+     },
+     "wake": {
+      "lufs": -20.4,
+      "loudest_1s": -14.9,
+      "seconds": 65.7
+     },
+     "wings": {
+      "lufs": -20.4,
+      "loudest_1s": -16.2,
+      "seconds": 65.7
+     }
+    },
+    "ambience": {
+     "banquet": {
+      "lufs": -28.4,
+      "loudest_1s": -27.8,
+      "seconds": 8.5
+     },
+     "cellar": {
+      "lufs": -28.5,
+      "loudest_1s": -24.6,
+      "seconds": 8.5
+     },
+     "convocation": {
+      "lufs": -28.9,
+      "loudest_1s": -27.6,
+      "seconds": 8.5
+     },
+     "crowd": {
+      "lufs": -28.5,
+      "loudest_1s": -27.2,
+      "seconds": 8.5
+     },
+     "desert": {
+      "lufs": -28.4,
+      "loudest_1s": -22.5,
+      "seconds": 8.5
+     },
+     "desire": {
+      "lufs": -28.5,
+      "loudest_1s": -22.3,
+      "seconds": 8.5
+     },
+     "despair": {
+      "lufs": -28.9,
+      "loudest_1s": -26.7,
+      "seconds": 8.5
+     },
+     "diner": {
+      "lufs": -28.4,
+      "loudest_1s": -26.4,
+      "seconds": 8.5
+     },
+     "dreaming": {
+      "lufs": -28.4,
+      "loudest_1s": -25.4,
+      "seconds": 8.5
+     },
+     "faerie": {
+      "lufs": -28.4,
+      "loudest_1s": -27.6,
+      "seconds": 8.5
+     },
+     "greek-grove": {
+      "lufs": -28.4,
+      "loudest_1s": -31.9,
+      "seconds": 8.5
+     },
+     "hell-empty": {
+      "lufs": -28.4,
+      "loudest_1s": -26.8,
+      "seconds": 8.5
+     },
+     "hell": {
+      "lufs": -28.4,
+      "loudest_1s": -26.0,
+      "seconds": 8.5
+     },
+     "ice": {
+      "lufs": -28.9,
+      "loudest_1s": -27.5,
+      "seconds": 8.5
+     },
+     "meadow": {
+      "lufs": -28.4,
+      "loudest_1s": -29.8,
+      "seconds": 8.5
+     },
+     "night-forest": {
+      "lufs": -28.4,
+      "loudest_1s": -31.7,
+      "seconds": 8.5
+     },
+     "night-room": {
+      "lufs": -28.4,
+      "loudest_1s": -22.3,
+      "seconds": 8.5
+     },
+     "park": {
+      "lufs": -28.4,
+      "loudest_1s": -28.7,
+      "seconds": 8.5
+     },
+     "rain": {
+      "lufs": -28.9,
+      "loudest_1s": -30.9,
+      "seconds": 8.5
+     },
+     "sea-cave": {
+      "lufs": -28.4,
+      "loudest_1s": -25.2,
+      "seconds": 8.5
+     },
+     "sea": {
+      "lufs": -28.4,
+      "loudest_1s": -25.9,
+      "seconds": 8.5
+     },
+     "siege": {
+      "lufs": -28.4,
+      "loudest_1s": -21.6,
+      "seconds": 8.5
+     },
+     "stream": {
+      "lufs": -28.4,
+      "loudest_1s": -30.5,
+      "seconds": 8.5
+     },
+     "tavern": {
+      "lufs": -28.4,
+      "loudest_1s": -26.7,
+      "seconds": 8.5
+     },
+     "underworld": {
+      "lufs": -28.5,
+      "loudest_1s": -26.2,
+      "seconds": 8.5
+     },
+     "vortex": {
+      "lufs": -28.4,
+      "loudest_1s": -23.6,
+      "seconds": 8.5
+     },
+     "wake": {
+      "lufs": -28.9,
+      "loudest_1s": -26.5,
+      "seconds": 8.5
+     }
+    },
+    "sfx": {
+     "arena-roar": {
+      "lufs": -19.7,
+      "loudest_1s": -20.5,
+      "seconds": 5.0
+     },
+     "church-bell": {
+      "lufs": -19.7,
+      "loudest_1s": -19.4,
+      "seconds": 6.0
+     },
+     "collapse": {
+      "lufs": -21.5,
+      "loudest_1s": -17.1,
+      "seconds": 5.6
+     },
+     "dog-bark": {
+      "lufs": -18.3,
+      "loudest_1s": -18.3,
+      "seconds": 0.9
+     },
+     "door-creak": {
+      "lufs": -16.1,
+      "loudest_1s": -18.1,
+      "seconds": 3.9
+     },
+     "door-slam": {
+      "lufs": -22.0,
+      "loudest_1s": -19.6,
+      "seconds": 3.0
+     },
+     "frog": {
+      "lufs": -18.3,
+      "loudest_1s": -21.1,
+      "seconds": 4.0
+     },
+     "glass-break": {
+      "lufs": -23.1,
+      "loudest_1s": -20.2,
+      "seconds": 4.0
+     },
+     "hell-gates": {
+      "lufs": -23.9,
+      "loudest_1s": -22.3,
+      "seconds": 6.0
+     },
+     "ice-creak": {
+      "lufs": -21.4,
+      "loudest_1s": -20.2,
+      "seconds": 5.0
+     },
+     "knock": {
+      "lufs": -24.4,
+      "loudest_1s": -22.9,
+      "seconds": 3.0
+     },
+     "page-turn": {
+      "lufs": -30.5,
+      "loudest_1s": -32.4,
+      "seconds": 3.0
+     },
+     "pigeons": {
+      "lufs": -22.9,
+      "loudest_1s": -19.7,
+      "seconds": 4.0
+     },
+     "raven": {
+      "lufs": -24.7,
+      "loudest_1s": -20.3,
+      "seconds": 4.0
+     },
+     "ruby-shatter": {
+      "lufs": -22.9,
+      "loudest_1s": -20.6,
+      "seconds": 4.0
+     },
+     "sand-magic": {
+      "lufs": -17.4,
+      "loudest_1s": -20.8,
+      "seconds": 4.0
+     },
+     "tavern-laughter": {
+      "lufs": -20.4,
+      "loudest_1s": -19.3,
+      "seconds": 5.0
+     },
+     "thunder": {
+      "lufs": -20.2,
+      "loudest_1s": -19.9,
+      "seconds": 6.0
+     },
+     "wall-scratch": {
+      "lufs": -16.1,
+      "loudest_1s": -18.8,
+      "seconds": 4.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "rule": "S1",
+     "file": "music/cellar-dread",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/cellar-dread",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/cellar-dread",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/cellar-dread",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/cellar-wait",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/cellar-wait",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/cellar-wait",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/cellar-wait",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/corinthian",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/corinthian",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/corinthian",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/corinthian",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "under a voice 18.3 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "between lines 8.3 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "-20.3 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/death",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/death",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/death",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/death",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/delirium",
+     "ok": true,
+     "detail": "under a voice 18.2 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/delirium",
+     "ok": true,
+     "detail": "between lines 8.2 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/delirium",
+     "ok": true,
+     "detail": "-20.2 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/delirium",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/desire",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/desire",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/desire",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/desire",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/despair",
+     "ok": true,
+     "detail": "under a voice 18.3 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/despair",
+     "ok": true,
+     "detail": "between lines 8.3 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/despair",
+     "ok": true,
+     "detail": "-20.3 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/despair",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/destruction",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/destruction",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/destruction",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/destruction",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/endless",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/endless",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/endless",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/endless",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/escape",
+     "ok": true,
+     "detail": "under a voice 18.0 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/escape",
+     "ok": true,
+     "detail": "between lines 8.0 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/escape",
+     "ok": true,
+     "detail": "-20.0 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/escape",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/faerie",
+     "ok": true,
+     "detail": "under a voice 17.7 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/faerie",
+     "ok": true,
+     "detail": "between lines 7.7 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/faerie",
+     "ok": true,
+     "detail": "-19.7 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/faerie",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/finale",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/finale",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/finale",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/finale",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/forties",
+     "ok": true,
+     "detail": "under a voice 18.1 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/forties",
+     "ok": true,
+     "detail": "between lines 8.1 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/forties",
+     "ok": true,
+     "detail": "-20.1 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/forties",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/greek-lament",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/greek-lament",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/greek-lament",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/greek-lament",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/greek-lyre",
+     "ok": true,
+     "detail": "under a voice 18.1 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/greek-lyre",
+     "ok": true,
+     "detail": "between lines 8.1 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/greek-lyre",
+     "ok": true,
+     "detail": "-20.1 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/greek-lyre",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/hell-v1",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/hell-v1",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/hell-v1",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/hell-v1",
+     "ok": true,
+     "detail": "60.0 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/keepers-son",
+     "ok": true,
+     "detail": "under a voice 18.2 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/keepers-son",
+     "ok": true,
+     "detail": "between lines 8.2 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/keepers-son",
+     "ok": true,
+     "detail": "-20.2 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/keepers-son",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/kindly-ones",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/kindly-ones",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/kindly-ones",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/kindly-ones",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/library",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/library",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/library",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/library",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/lucifer",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/lucifer",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/lucifer",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/lucifer",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/lullaby",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/lullaby",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/lullaby",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/lullaby",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/ruby",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/ruby",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/ruby",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/ruby",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/the-game",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/the-game",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/the-game",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/the-game",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/the-three",
+     "ok": true,
+     "detail": "under a voice 18.2 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/the-three",
+     "ok": true,
+     "detail": "between lines 8.2 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/the-three",
+     "ok": true,
+     "detail": "-20.2 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/the-three",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/the-years",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/the-years",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/the-years",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/the-years",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/thessaly",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/thessaly",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/thessaly",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/thessaly",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/throne",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/throne",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/throne",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/throne",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/wake",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/wake",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/wake",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/wake",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/wings",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/wings",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/wings",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/wings",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/banquet",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/banquet",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/cellar",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/cellar",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/convocation",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/convocation",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/crowd",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/crowd",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/desert",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/desert",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/desire",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/desire",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/despair",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/despair",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/diner",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/diner",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/dreaming",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/dreaming",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/faerie",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/faerie",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/greek-grove",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/greek-grove",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/hell-empty",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/hell-empty",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/hell",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/hell",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/ice",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/ice",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/meadow",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/meadow",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/night-forest",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/night-forest",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/night-room",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/night-room",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/park",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/park",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/rain",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/rain",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/sea-cave",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/sea-cave",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/sea",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/sea",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/siege",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/siege",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/stream",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/stream",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/tavern",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/tavern",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/underworld",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/underworld",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/vortex",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/vortex",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/wake",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/wake",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/arena-roar",
+     "ok": true,
+     "detail": "loudest second -4.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/church-bell",
+     "ok": true,
+     "detail": "loudest second -3.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/collapse",
+     "ok": true,
+     "detail": "loudest second -1.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/dog-bark",
+     "ok": true,
+     "detail": "loudest second -2.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/door-creak",
+     "ok": true,
+     "detail": "loudest second -2.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/door-slam",
+     "ok": true,
+     "detail": "loudest second -3.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/frog",
+     "ok": true,
+     "detail": "loudest second -5.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/glass-break",
+     "ok": true,
+     "detail": "loudest second -4.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/hell-gates",
+     "ok": true,
+     "detail": "loudest second -6.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/ice-creak",
+     "ok": true,
+     "detail": "loudest second -4.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/knock",
+     "ok": true,
+     "detail": "loudest second -6.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/page-turn",
+     "ok": true,
+     "detail": "loudest second -16.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/pigeons",
+     "ok": true,
+     "detail": "loudest second -3.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/raven",
+     "ok": true,
+     "detail": "loudest second -4.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/ruby-shatter",
+     "ok": true,
+     "detail": "loudest second -4.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/sand-magic",
+     "ok": true,
+     "detail": "loudest second -4.8 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/tavern-laughter",
+     "ok": true,
+     "detail": "loudest second -3.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/thunder",
+     "ok": true,
+     "detail": "loudest second -3.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/wall-scratch",
+     "ok": true,
+     "detail": "loudest second -2.8 LU vs the narration"
+    }
+   ]
+  },
+  "neverwhere": {
+   "narration_lufs": -20.4,
+   "narration_spread": [
+    -21.5,
+    -19.3
+   ],
+   "music_median": -20.4,
+   "ambience_median": -28.4,
+   "files": {
+    "music": {
+     "above": {
+      "lufs": -20.4,
+      "loudest_1s": -15.5,
+      "seconds": 65.7
+     },
+     "angel": {
+      "lufs": -20.5,
+      "loudest_1s": -12.3,
+      "seconds": 65.7
+     },
+     "beast": {
+      "lufs": -20.4,
+      "loudest_1s": -16.1,
+      "seconds": 65.7
+     },
+     "below": {
+      "lufs": -20.4,
+      "loudest_1s": -11.5,
+      "seconds": 65.7
+     },
+     "bridge": {
+      "lufs": -19.9,
+      "loudest_1s": -13.2,
+      "seconds": 65.7
+     },
+     "danger": {
+      "lufs": -20.3,
+      "loudest_1s": -16.6,
+      "seconds": 67.7
+     },
+     "death": {
+      "lufs": -19.9,
+      "loudest_1s": -14.5,
+      "seconds": 65.7
+     },
+     "door": {
+      "lufs": -20.5,
+      "loudest_1s": -15.9,
+      "seconds": 65.7
+     },
+     "earl": {
+      "lufs": -20.4,
+      "loudest_1s": -16.7,
+      "seconds": 65.7
+     },
+     "fallen-angel": {
+      "lufs": -19.9,
+      "loudest_1s": -12.6,
+      "seconds": 65.7
+     },
+     "farewell": {
+      "lufs": -20.4,
+      "loudest_1s": -15.6,
+      "seconds": 67.7
+     },
+     "friars": {
+      "lufs": -20.5,
+      "loudest_1s": -13.2,
+      "seconds": 67.7
+     },
+     "gala": {
+      "lufs": -20.4,
+      "loudest_1s": -14.6,
+      "seconds": 65.7
+     },
+     "gentlemen": {
+      "lufs": -20.4,
+      "loudest_1s": -14.9,
+      "seconds": 65.7
+     },
+     "hunter": {
+      "lufs": -20.4,
+      "loudest_1s": -16.1,
+      "seconds": 65.7
+     },
+     "library": {
+      "lufs": -20.5,
+      "loudest_1s": -14.9,
+      "seconds": 65.7
+     },
+     "london": {
+      "lufs": -20.4,
+      "loudest_1s": -15.7,
+      "seconds": 65.7
+     },
+     "market": {
+      "lufs": -20.4,
+      "loudest_1s": -18.4,
+      "seconds": 65.7
+     },
+     "marquis": {
+      "lufs": -20.4,
+      "loudest_1s": -16.4,
+      "seconds": 65.7
+     },
+     "rats": {
+      "lufs": -20.4,
+      "loudest_1s": -8.9,
+      "seconds": 65.7
+     },
+     "serpentine": {
+      "lufs": -20.2,
+      "loudest_1s": -15.5,
+      "seconds": 67.7
+     },
+     "tavern": {
+      "lufs": -20.4,
+      "loudest_1s": -15.1,
+      "seconds": 65.7
+     },
+     "velvets": {
+      "lufs": -20.4,
+      "loudest_1s": -14.6,
+      "seconds": 67.7
+     }
+    },
+    "ambience": {
+     "angel-hall": {
+      "lufs": -28.4,
+      "loudest_1s": -30.3,
+      "seconds": 8.5
+     },
+     "cellar": {
+      "lufs": -28.5,
+      "loudest_1s": -24.6,
+      "seconds": 8.5
+     },
+     "court": {
+      "lufs": -28.5,
+      "loudest_1s": -27.3,
+      "seconds": 8.5
+     },
+     "crowd": {
+      "lufs": -28.5,
+      "loudest_1s": -27.2,
+      "seconds": 8.5
+     },
+     "drain": {
+      "lufs": -28.4,
+      "loudest_1s": -31.0,
+      "seconds": 8.5
+     },
+     "dreaming": {
+      "lufs": -28.4,
+      "loudest_1s": -25.4,
+      "seconds": 8.5
+     },
+     "fires": {
+      "lufs": -28.4,
+      "loudest_1s": -30.4,
+      "seconds": 8.5
+     },
+     "ghost-station": {
+      "lufs": -28.4,
+      "loudest_1s": -24.3,
+      "seconds": 8.5
+     },
+     "island-dawn": {
+      "lufs": -28.5,
+      "loudest_1s": -28.3,
+      "seconds": 8.5
+     },
+     "labyrinth": {
+      "lufs": -29.0,
+      "loudest_1s": -26.4,
+      "seconds": 8.5
+     },
+     "maelstrom": {
+      "lufs": -28.4,
+      "loudest_1s": -23.6,
+      "seconds": 8.5
+     },
+     "marsh": {
+      "lufs": -28.4,
+      "loudest_1s": -31.5,
+      "seconds": 8.5
+     },
+     "night-room": {
+      "lufs": -28.4,
+      "loudest_1s": -22.3,
+      "seconds": 8.5
+     },
+     "office": {
+      "lufs": -28.4,
+      "loudest_1s": -25.8,
+      "seconds": 8.5
+     },
+     "park": {
+      "lufs": -28.4,
+      "loudest_1s": -28.7,
+      "seconds": 8.5
+     },
+     "pub": {
+      "lufs": -28.4,
+      "loudest_1s": -27.2,
+      "seconds": 8.5
+     },
+     "rain": {
+      "lufs": -28.9,
+      "loudest_1s": -30.9,
+      "seconds": 8.5
+     },
+     "river": {
+      "lufs": -28.4,
+      "loudest_1s": -29.0,
+      "seconds": 8.5
+     },
+     "square": {
+      "lufs": -28.4,
+      "loudest_1s": -27.5,
+      "seconds": 8.5
+     },
+     "tube": {
+      "lufs": -28.4,
+      "loudest_1s": -26.4,
+      "seconds": 8.5
+     },
+     "tunnels": {
+      "lufs": -28.4,
+      "loudest_1s": -29.5,
+      "seconds": 8.5
+     },
+     "void": {
+      "lufs": -28.4,
+      "loudest_1s": -22.7,
+      "seconds": 8.5
+     },
+     "well": {
+      "lufs": -28.4,
+      "loudest_1s": -26.5,
+      "seconds": 8.5
+     }
+    },
+    "sfx": {
+     "atm": {
+      "lufs": -24.1,
+      "loudest_1s": -20.7,
+      "seconds": 4.0
+     },
+     "beads": {
+      "lufs": -27.0,
+      "loudest_1s": -28.7,
+      "seconds": 4.0
+     },
+     "beast-bellow": {
+      "lufs": -21.6,
+      "loudest_1s": -20.3,
+      "seconds": 5.0
+     },
+     "beast-charge": {
+      "lufs": -22.9,
+      "loudest_1s": -17.7,
+      "seconds": 5.0
+     },
+     "bell-three": {
+      "lufs": -21.3,
+      "loudest_1s": -17.7,
+      "seconds": 8.0
+     },
+     "body-slam": {
+      "lufs": -25.1,
+      "loudest_1s": -25.1,
+      "seconds": 0.8
+     },
+     "bolts-slam": {
+      "lufs": -23.2,
+      "loudest_1s": -19.3,
+      "seconds": 4.0
+     },
+     "bone-crack": {
+      "lufs": -27.2,
+      "loudest_1s": -28.8,
+      "seconds": 2.0
+     },
+     "camera": {
+      "lufs": -22.6,
+      "loudest_1s": -25.9,
+      "seconds": 3.0
+     },
+     "chains": {
+      "lufs": -21.9,
+      "loudest_1s": -23.2,
+      "seconds": 3.0
+     },
+     "coins": {
+      "lufs": -28.6,
+      "loudest_1s": -31.7,
+      "seconds": 3.0
+     },
+     "crowbar": {
+      "lufs": -16.6,
+      "loudest_1s": -22.0,
+      "seconds": 1.0
+     },
+     "crunch": {
+      "lufs": -23.8,
+      "loudest_1s": -27.2,
+      "seconds": 1.2
+     },
+     "cuckoo": {
+      "lufs": -17.5,
+      "loudest_1s": -18.9,
+      "seconds": 3.0
+     },
+     "door-creak": {
+      "lufs": -22.0,
+      "loudest_1s": -24.4,
+      "seconds": 4.0
+     },
+     "door-slam": {
+      "lufs": -22.0,
+      "loudest_1s": -19.6,
+      "seconds": 3.0
+     },
+     "feedback": {
+      "lufs": -32.7,
+      "loudest_1s": -26.6,
+      "seconds": 3.0
+     },
+     "flare": {
+      "lufs": -12.1,
+      "loudest_1s": -15.3,
+      "seconds": 4.0
+     },
+     "glass-dagger": {
+      "lufs": -17.6,
+      "loudest_1s": -20.4,
+      "seconds": 2.0
+     },
+     "hammering": {
+      "lufs": -17.4,
+      "loudest_1s": -19.2,
+      "seconds": 5.0
+     },
+     "handbell": {
+      "lufs": -20.5,
+      "loudest_1s": -19.7,
+      "seconds": 4.0
+     },
+     "howl": {
+      "lufs": -20.6,
+      "loudest_1s": -17.8,
+      "seconds": 4.0
+     },
+     "iron-door": {
+      "lufs": -22.8,
+      "loudest_1s": -19.5,
+      "seconds": 4.0
+     },
+     "key-turn": {
+      "lufs": -21.8,
+      "loudest_1s": -23.1,
+      "seconds": 3.0
+     },
+     "knife-stab": {
+      "lufs": -24.3,
+      "loudest_1s": -27.9,
+      "seconds": 3.0
+     },
+     "knock": {
+      "lufs": -24.4,
+      "loudest_1s": -22.9,
+      "seconds": 3.0
+     },
+     "lift-doors": {
+      "lufs": -21.4,
+      "loudest_1s": -19.9,
+      "seconds": 5.0
+     },
+     "light-burst": {
+      "lufs": -16.4,
+      "loudest_1s": -17.5,
+      "seconds": 2.4
+     },
+     "marsh-belch": {
+      "lufs": -25.6,
+      "loudest_1s": -25.4,
+      "seconds": 3.0
+     },
+     "match": {
+      "lufs": -35.2,
+      "loudest_1s": -35.1,
+      "seconds": 3.0
+     },
+     "phone-ring": {
+      "lufs": -15.4,
+      "loudest_1s": -17.9,
+      "seconds": 4.0
+     },
+     "pigeons": {
+      "lufs": -20.5,
+      "loudest_1s": -17.9,
+      "seconds": 4.0
+     },
+     "punch": {
+      "lufs": -32.1,
+      "loudest_1s": -28.2,
+      "seconds": 3.0
+     },
+     "rat": {
+      "lufs": -34.1,
+      "loudest_1s": -34.8,
+      "seconds": 2.0
+     },
+     "splash": {
+      "lufs": -20.9,
+      "loudest_1s": -19.5,
+      "seconds": 2.0
+     },
+     "stone-door": {
+      "lufs": -21.3,
+      "loudest_1s": -19.7,
+      "seconds": 5.0
+     },
+     "tavern-laughter": {
+      "lufs": -20.4,
+      "loudest_1s": -19.3,
+      "seconds": 5.0
+     },
+     "taxi": {
+      "lufs": -24.2,
+      "loudest_1s": -20.7,
+      "seconds": 4.0
+     },
+     "train-arrive": {
+      "lufs": -21.6,
+      "loudest_1s": -15.4,
+      "seconds": 6.0
+     },
+     "train-pass": {
+      "lufs": -21.3,
+      "loudest_1s": -20.3,
+      "seconds": 5.0
+     },
+     "umbrella": {
+      "lufs": -21.3,
+      "loudest_1s": -23.4,
+      "seconds": 2.0
+     },
+     "vending": {
+      "lufs": -23.8,
+      "loudest_1s": -20.7,
+      "seconds": 4.0
+     },
+     "wall-hammer": {
+      "lufs": -26.7,
+      "loudest_1s": -26.5,
+      "seconds": 4.0
+     },
+     "wall-scratch": {
+      "lufs": -16.1,
+      "loudest_1s": -18.8,
+      "seconds": 4.0
+     },
+     "wind-gust": {
+      "lufs": -21.7,
+      "loudest_1s": -19.3,
+      "seconds": 5.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "rule": "S1",
+     "file": "music/above",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/above",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/above",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/above",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/angel",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/angel",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/angel",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/angel",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/beast",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/beast",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/beast",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/beast",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/below",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/below",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/below",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/below",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/bridge",
+     "ok": true,
+     "detail": "under a voice 17.9 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/bridge",
+     "ok": true,
+     "detail": "between lines 7.9 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/bridge",
+     "ok": true,
+     "detail": "-19.9 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/bridge",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "under a voice 18.3 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "between lines 8.3 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "-20.3 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/danger",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/death",
+     "ok": true,
+     "detail": "under a voice 17.9 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/death",
+     "ok": true,
+     "detail": "between lines 7.9 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/death",
+     "ok": true,
+     "detail": "-19.9 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/death",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/door",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/door",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/door",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/door",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/earl",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/earl",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/earl",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/earl",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/fallen-angel",
+     "ok": true,
+     "detail": "under a voice 17.9 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/fallen-angel",
+     "ok": true,
+     "detail": "between lines 7.9 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/fallen-angel",
+     "ok": true,
+     "detail": "-19.9 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/fallen-angel",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/farewell",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/farewell",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/farewell",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/farewell",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/friars",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/friars",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/friars",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/friars",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/gala",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/gala",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/gala",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/gala",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/gentlemen",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/gentlemen",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/gentlemen",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/gentlemen",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/hunter",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/hunter",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/hunter",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/hunter",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/library",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/library",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/library",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/library",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/london",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/london",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/london",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/london",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/market",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/market",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/market",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/market",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/marquis",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/marquis",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/marquis",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/marquis",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/rats",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/rats",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/rats",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/rats",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/serpentine",
+     "ok": true,
+     "detail": "under a voice 18.2 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/serpentine",
+     "ok": true,
+     "detail": "between lines 8.2 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/serpentine",
+     "ok": true,
+     "detail": "-20.2 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/serpentine",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/tavern",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/velvets",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/velvets",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/velvets",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/velvets",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/angel-hall",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/angel-hall",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/cellar",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/cellar",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/court",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/court",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/crowd",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/crowd",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/drain",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/drain",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/dreaming",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/dreaming",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/fires",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/fires",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/ghost-station",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/ghost-station",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/island-dawn",
+     "ok": true,
+     "detail": "under a voice 20.1 LU, between lines 13.3 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/island-dawn",
+     "ok": true,
+     "detail": "-28.5 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/labyrinth",
+     "ok": true,
+     "detail": "under a voice 20.6 LU, between lines 13.8 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/labyrinth",
+     "ok": true,
+     "detail": "-29.0 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/maelstrom",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/maelstrom",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/marsh",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/marsh",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/night-room",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/night-room",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/office",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/office",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/park",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/park",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/pub",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/pub",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/rain",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/rain",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/river",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/river",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/square",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/square",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/tube",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/tube",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/tunnels",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/tunnels",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/void",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/void",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/well",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/well",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.4"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/atm",
+     "ok": true,
+     "detail": "loudest second -4.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/beads",
+     "ok": true,
+     "detail": "loudest second -12.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/beast-bellow",
+     "ok": true,
+     "detail": "loudest second -4.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/beast-charge",
+     "ok": true,
+     "detail": "loudest second -1.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/bell-three",
+     "ok": true,
+     "detail": "loudest second -1.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/body-slam",
+     "ok": true,
+     "detail": "loudest second -9.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/bolts-slam",
+     "ok": true,
+     "detail": "loudest second -3.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/bone-crack",
+     "ok": true,
+     "detail": "loudest second -12.8 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/camera",
+     "ok": true,
+     "detail": "loudest second -9.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/chains",
+     "ok": true,
+     "detail": "loudest second -7.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/coins",
+     "ok": true,
+     "detail": "loudest second -15.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/crowbar",
+     "ok": true,
+     "detail": "loudest second -6.0 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/crunch",
+     "ok": true,
+     "detail": "loudest second -11.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/cuckoo",
+     "ok": true,
+     "detail": "loudest second -2.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/door-creak",
+     "ok": true,
+     "detail": "loudest second -8.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/door-slam",
+     "ok": true,
+     "detail": "loudest second -3.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/feedback",
+     "ok": true,
+     "detail": "loudest second -10.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/flare",
+     "ok": true,
+     "detail": "loudest second +0.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/glass-dagger",
+     "ok": true,
+     "detail": "loudest second -4.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/hammering",
+     "ok": true,
+     "detail": "loudest second -3.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/handbell",
+     "ok": true,
+     "detail": "loudest second -3.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/howl",
+     "ok": true,
+     "detail": "loudest second -1.8 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/iron-door",
+     "ok": true,
+     "detail": "loudest second -3.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/key-turn",
+     "ok": true,
+     "detail": "loudest second -7.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/knife-stab",
+     "ok": true,
+     "detail": "loudest second -11.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/knock",
+     "ok": true,
+     "detail": "loudest second -6.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/lift-doors",
+     "ok": true,
+     "detail": "loudest second -3.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/light-burst",
+     "ok": true,
+     "detail": "loudest second -1.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/marsh-belch",
+     "ok": true,
+     "detail": "loudest second -9.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/match",
+     "ok": true,
+     "detail": "loudest second -19.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/phone-ring",
+     "ok": true,
+     "detail": "loudest second -1.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/pigeons",
+     "ok": true,
+     "detail": "loudest second -1.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/punch",
+     "ok": true,
+     "detail": "loudest second -12.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/rat",
+     "ok": true,
+     "detail": "loudest second -18.8 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/splash",
+     "ok": true,
+     "detail": "loudest second -3.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/stone-door",
+     "ok": true,
+     "detail": "loudest second -3.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/tavern-laughter",
+     "ok": true,
+     "detail": "loudest second -3.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/taxi",
+     "ok": true,
+     "detail": "loudest second -4.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/train-arrive",
+     "ok": true,
+     "detail": "loudest second +0.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/train-pass",
+     "ok": true,
+     "detail": "loudest second -4.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/umbrella",
+     "ok": true,
+     "detail": "loudest second -7.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/vending",
+     "ok": true,
+     "detail": "loudest second -4.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/wall-hammer",
+     "ok": true,
+     "detail": "loudest second -10.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/wall-scratch",
+     "ok": true,
+     "detail": "loudest second -2.8 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/wind-gust",
+     "ok": true,
+     "detail": "loudest second -3.3 LU vs the narration"
+    }
+   ]
+  },
+  "coraline": {
+   "narration_lufs": -20.4,
+   "narration_spread": [
+    -20.6,
+    -19.8
+   ],
+   "music_median": -20.4,
+   "ambience_median": -28.9,
+   "files": {
+    "music": {
+     "beldam": {
+      "lufs": -20.4,
+      "loudest_1s": -17.9,
+      "seconds": 67.7
+     },
+     "buttons": {
+      "lufs": -20.4,
+      "loudest_1s": -15.9,
+      "seconds": 67.7
+     },
+     "cat": {
+      "lufs": -20.6,
+      "loudest_1s": -19.6,
+      "seconds": 67.7
+     },
+     "death": {
+      "lufs": -20.4,
+      "loudest_1s": -14.5,
+      "seconds": 65.7
+     },
+     "fog": {
+      "lufs": -20.4,
+      "loudest_1s": -14.6,
+      "seconds": 67.7
+     },
+     "hall-night": {
+      "lufs": -20.4,
+      "loudest_1s": -12.5,
+      "seconds": 67.7
+     },
+     "library": {
+      "lufs": -20.4,
+      "loudest_1s": -14.8,
+      "seconds": 65.7
+     },
+     "meanwhile": {
+      "lufs": -20.5,
+      "loudest_1s": -17.1,
+      "seconds": 67.7
+     },
+     "other-welcome": {
+      "lufs": -20.4,
+      "loudest_1s": -15.7,
+      "seconds": 67.7
+     },
+     "parlour-waltz": {
+      "lufs": -20.1,
+      "loudest_1s": -17.1,
+      "seconds": 67.7
+     },
+     "rain-day": {
+      "lufs": -20.4,
+      "loudest_1s": -14.2,
+      "seconds": 67.7
+     },
+     "rats-dream": {
+      "lufs": -20.4,
+      "loudest_1s": -19.5,
+      "seconds": 67.7
+     },
+     "theatre": {
+      "lufs": -20.4,
+      "loudest_1s": -15.8,
+      "seconds": 67.7
+     }
+    },
+    "ambience": {
+     "dreaming": {
+      "lufs": -28.4,
+      "loudest_1s": -25.4,
+      "seconds": 8.5
+     },
+     "fog-garden": {
+      "lufs": -29.6,
+      "loudest_1s": -31.1,
+      "seconds": 8.5
+     },
+     "night-room": {
+      "lufs": -28.4,
+      "loudest_1s": -22.3,
+      "seconds": 8.5
+     },
+     "old-house-day": {
+      "lufs": -29.0,
+      "loudest_1s": -24.1,
+      "seconds": 8.5
+     },
+     "other-bedroom": {
+      "lufs": -28.9,
+      "loudest_1s": -31.2,
+      "seconds": 8.5
+     },
+     "other-garden": {
+      "lufs": -28.9,
+      "loudest_1s": -32.3,
+      "seconds": 8.5
+     },
+     "other-kitchen": {
+      "lufs": -29.0,
+      "loudest_1s": -30.3,
+      "seconds": 8.5
+     },
+     "parlour": {
+      "lufs": -30.9,
+      "loudest_1s": -30.3,
+      "seconds": 8.5
+     },
+     "passage": {
+      "lufs": -28.2,
+      "loudest_1s": -26.5,
+      "seconds": 8.5
+     },
+     "rain": {
+      "lufs": -28.9,
+      "loudest_1s": -30.9,
+      "seconds": 8.5
+     },
+     "store": {
+      "lufs": -28.9,
+      "loudest_1s": -28.1,
+      "seconds": 8.5
+     },
+     "theatre-house": {
+      "lufs": -29.2,
+      "loudest_1s": -27.5,
+      "seconds": 8.5
+     }
+    },
+    "sfx": {
+     "armchair-settle": {
+      "lufs": -23.3,
+      "loudest_1s": -19.4,
+      "seconds": 2.0
+     },
+     "boots-wet-steps": {
+      "lufs": -27.2,
+      "loudest_1s": -28.1,
+      "seconds": 3.0
+     },
+     "bricks": {
+      "lufs": -17.0,
+      "loudest_1s": -20.3,
+      "seconds": 2.0
+     },
+     "bulbs-buzz": {
+      "lufs": -17.1,
+      "loudest_1s": -20.9,
+      "seconds": 4.0
+     },
+     "buttons-click": {
+      "lufs": -27.2,
+      "loudest_1s": -27.2,
+      "seconds": 0.6
+     },
+     "buttons-on-china": {
+      "lufs": -26.1,
+      "loudest_1s": -26.1,
+      "seconds": 0.6
+     },
+     "cat-drop-wall": {
+      "lufs": -21.9,
+      "loudest_1s": -26.1,
+      "seconds": 2.0
+     },
+     "cat-land": {
+      "lufs": -31.1,
+      "loudest_1s": -29.2,
+      "seconds": 2.0
+     },
+     "chair-drag": {
+      "lufs": -19.4,
+      "loudest_1s": -20.0,
+      "seconds": 2.0
+     },
+     "chair-scrape": {
+      "lufs": -18.2,
+      "loudest_1s": -20.3,
+      "seconds": 1.2
+     },
+     "chocolate-box": {
+      "lufs": -30.5,
+      "loudest_1s": -32.4,
+      "seconds": 2.0
+     },
+     "cold-air": {
+      "lufs": -24.5,
+      "loudest_1s": -18.4,
+      "seconds": 3.0
+     },
+     "dogs-applause": {
+      "lufs": -19.1,
+      "loudest_1s": -20.0,
+      "seconds": 4.0
+     },
+     "door-creak-old": {
+      "lufs": -21.5,
+      "loudest_1s": -23.9,
+      "seconds": 3.0
+     },
+     "hand-scuttle": {
+      "lufs": -28.4,
+      "loudest_1s": -30.4,
+      "seconds": 3.0
+     },
+     "heartbeat": {
+      "lufs": -22.9,
+      "loudest_1s": -19.6,
+      "seconds": 4.0
+     },
+     "key-clink-doorframe": {
+      "lufs": -22.0,
+      "loudest_1s": -26.1,
+      "seconds": 2.0
+     },
+     "key-cold-clink": {
+      "lufs": -23.2,
+      "loudest_1s": -26.4,
+      "seconds": 2.0
+     },
+     "key-turn-clunk": {
+      "lufs": -22.3,
+      "loudest_1s": -28.5,
+      "seconds": 2.0
+     },
+     "knife-thud-board": {
+      "lufs": -25.6,
+      "loudest_1s": -25.6,
+      "seconds": 0.5
+     },
+     "light-switch": {
+      "lufs": -25.9,
+      "loudest_1s": -25.9,
+      "seconds": 1.0
+     },
+     "long-creak": {
+      "lufs": -22.2,
+      "loudest_1s": -20.5,
+      "seconds": 3.0
+     },
+     "long-grass": {
+      "lufs": -21.7,
+      "loudest_1s": -24.1,
+      "seconds": 3.0
+     },
+     "mice-feet": {
+      "lufs": -28.0,
+      "loudest_1s": -28.9,
+      "seconds": 3.0
+     },
+     "needle-ting": {
+      "lufs": -19.5,
+      "loudest_1s": -19.5,
+      "seconds": 1.0
+     },
+     "pan-sizzle": {
+      "lufs": -17.2,
+      "loudest_1s": -20.9,
+      "seconds": 4.0
+     },
+     "pebble-plop-well": {
+      "lufs": -17.1,
+      "loudest_1s": -20.6,
+      "seconds": 4.0
+     },
+     "rain-on-pane": {
+      "lufs": -19.1,
+      "loudest_1s": -19.7,
+      "seconds": 4.0
+     },
+     "rats-pour": {
+      "lufs": -22.1,
+      "loudest_1s": -24.5,
+      "seconds": 4.0
+     },
+     "scuttle-ttt": {
+      "lufs": -23.8,
+      "loudest_1s": -19.9,
+      "seconds": 3.0
+     },
+     "skulls-chatter": {
+      "lufs": -31.5,
+      "loudest_1s": -33.5,
+      "seconds": 3.0
+     },
+     "stone-in-palm": {
+      "lufs": -25.8,
+      "loudest_1s": -25.7,
+      "seconds": 2.0
+     },
+     "teacup-china": {
+      "lufs": -19.7,
+      "loudest_1s": -19.7,
+      "seconds": 0.6
+     },
+     "torch-click": {
+      "lufs": -24.7,
+      "loudest_1s": -24.7,
+      "seconds": 1.0
+     },
+     "typing-keys": {
+      "lufs": -27.0,
+      "loudest_1s": -29.3,
+      "seconds": 4.0
+     },
+     "unicycle": {
+      "lufs": -17.5,
+      "loudest_1s": -20.3,
+      "seconds": 3.0
+     },
+     "windup-angels": {
+      "lufs": -17.2,
+      "loudest_1s": -20.2,
+      "seconds": 4.0
+     }
+    }
+   },
+   "checks": [
+    {
+     "rule": "S1",
+     "file": "music/beldam",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/beldam",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/beldam",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/beldam",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/buttons",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/buttons",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/buttons",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/buttons",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/cat",
+     "ok": true,
+     "detail": "under a voice 18.6 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/cat",
+     "ok": true,
+     "detail": "between lines 8.6 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/cat",
+     "ok": true,
+     "detail": "-20.6 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/cat",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/death",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/death",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/death",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/death",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/fog",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/fog",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/fog",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/fog",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/hall-night",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/hall-night",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/hall-night",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/hall-night",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/library",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/library",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/library",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/library",
+     "ok": true,
+     "detail": "65.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/meanwhile",
+     "ok": true,
+     "detail": "under a voice 18.5 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/meanwhile",
+     "ok": true,
+     "detail": "between lines 8.5 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/meanwhile",
+     "ok": true,
+     "detail": "-20.5 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/meanwhile",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/other-welcome",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/other-welcome",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/other-welcome",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/other-welcome",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/parlour-waltz",
+     "ok": true,
+     "detail": "under a voice 18.1 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/parlour-waltz",
+     "ok": true,
+     "detail": "between lines 8.1 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/parlour-waltz",
+     "ok": true,
+     "detail": "-20.1 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/parlour-waltz",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/rain-day",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/rain-day",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/rain-day",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/rain-day",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/rats-dream",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/rats-dream",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/rats-dream",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/rats-dream",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S1",
+     "file": "music/theatre",
+     "ok": true,
+     "detail": "under a voice 18.4 LU below the narration"
+    },
+    {
+     "rule": "S2",
+     "file": "music/theatre",
+     "ok": true,
+     "detail": "between lines 8.4 LU below the narration"
+    },
+    {
+     "rule": "S5",
+     "file": "music/theatre",
+     "ok": true,
+     "detail": "-20.4 LUFS vs median -20.4"
+    },
+    {
+     "rule": "S6",
+     "file": "music/theatre",
+     "ok": true,
+     "detail": "67.7 s long"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/dreaming",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/dreaming",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/fog-garden",
+     "ok": true,
+     "detail": "under a voice 21.2 LU, between lines 14.4 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/fog-garden",
+     "ok": true,
+     "detail": "-29.6 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/night-room",
+     "ok": true,
+     "detail": "under a voice 20.0 LU, between lines 13.2 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/night-room",
+     "ok": true,
+     "detail": "-28.4 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/old-house-day",
+     "ok": true,
+     "detail": "under a voice 20.6 LU, between lines 13.8 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/old-house-day",
+     "ok": true,
+     "detail": "-29.0 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/other-bedroom",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/other-bedroom",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/other-garden",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/other-garden",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/other-kitchen",
+     "ok": true,
+     "detail": "under a voice 20.6 LU, between lines 13.8 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/other-kitchen",
+     "ok": true,
+     "detail": "-29.0 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/parlour",
+     "ok": true,
+     "detail": "under a voice 22.5 LU, between lines 15.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/parlour",
+     "ok": true,
+     "detail": "-30.9 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/passage",
+     "ok": true,
+     "detail": "under a voice 19.8 LU, between lines 13.0 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/passage",
+     "ok": true,
+     "detail": "-28.2 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/rain",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/rain",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/store",
+     "ok": true,
+     "detail": "under a voice 20.5 LU, between lines 13.7 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/store",
+     "ok": true,
+     "detail": "-28.9 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S3",
+     "file": "ambience/theatre-house",
+     "ok": true,
+     "detail": "under a voice 20.8 LU, between lines 14.0 LU below"
+    },
+    {
+     "rule": "S5",
+     "file": "ambience/theatre-house",
+     "ok": true,
+     "detail": "-29.2 LUFS vs median -28.9"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/armchair-settle",
+     "ok": true,
+     "detail": "loudest second -3.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/boots-wet-steps",
+     "ok": true,
+     "detail": "loudest second -12.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/bricks",
+     "ok": true,
+     "detail": "loudest second -4.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/bulbs-buzz",
+     "ok": true,
+     "detail": "loudest second -4.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/buttons-click",
+     "ok": true,
+     "detail": "loudest second -11.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/buttons-on-china",
+     "ok": true,
+     "detail": "loudest second -10.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/cat-drop-wall",
+     "ok": true,
+     "detail": "loudest second -10.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/cat-land",
+     "ok": true,
+     "detail": "loudest second -13.2 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/chair-drag",
+     "ok": true,
+     "detail": "loudest second -4.0 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/chair-scrape",
+     "ok": true,
+     "detail": "loudest second -4.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/chocolate-box",
+     "ok": true,
+     "detail": "loudest second -16.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/cold-air",
+     "ok": true,
+     "detail": "loudest second -2.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/dogs-applause",
+     "ok": true,
+     "detail": "loudest second -4.0 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/door-creak-old",
+     "ok": true,
+     "detail": "loudest second -7.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/hand-scuttle",
+     "ok": true,
+     "detail": "loudest second -14.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/heartbeat",
+     "ok": true,
+     "detail": "loudest second -3.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/key-clink-doorframe",
+     "ok": true,
+     "detail": "loudest second -10.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/key-cold-clink",
+     "ok": true,
+     "detail": "loudest second -10.4 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/key-turn-clunk",
+     "ok": true,
+     "detail": "loudest second -12.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/knife-thud-board",
+     "ok": true,
+     "detail": "loudest second -9.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/light-switch",
+     "ok": true,
+     "detail": "loudest second -9.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/long-creak",
+     "ok": true,
+     "detail": "loudest second -4.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/long-grass",
+     "ok": true,
+     "detail": "loudest second -8.1 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/mice-feet",
+     "ok": true,
+     "detail": "loudest second -12.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/needle-ting",
+     "ok": true,
+     "detail": "loudest second -3.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/pan-sizzle",
+     "ok": true,
+     "detail": "loudest second -4.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/pebble-plop-well",
+     "ok": true,
+     "detail": "loudest second -4.6 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/rain-on-pane",
+     "ok": true,
+     "detail": "loudest second -3.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/rats-pour",
+     "ok": true,
+     "detail": "loudest second -8.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/scuttle-ttt",
+     "ok": true,
+     "detail": "loudest second -3.9 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/skulls-chatter",
+     "ok": true,
+     "detail": "loudest second -17.5 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/stone-in-palm",
+     "ok": true,
+     "detail": "loudest second -9.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/teacup-china",
+     "ok": true,
+     "detail": "loudest second -3.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/torch-click",
+     "ok": true,
+     "detail": "loudest second -8.7 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/typing-keys",
+     "ok": true,
+     "detail": "loudest second -13.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/unicycle",
+     "ok": true,
+     "detail": "loudest second -4.3 LU vs the narration"
+    },
+    {
+     "rule": "S4",
+     "file": "sfx/windup-angels",
+     "ok": true,
+     "detail": "loudest second -4.2 LU vs the narration"
+    }
+   ]
+  }
+ }
+}

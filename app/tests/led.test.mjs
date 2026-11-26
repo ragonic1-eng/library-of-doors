@@ -26,11 +26,11 @@ function walk(from, p) {
 const after = (sceneId, tag, p = newProfile()) => applyConsequence(p, 'coraline', S[sceneId].imagine.cast[0], tag, S[sceneId].imagine.moves[tag]);
 
 // Mostly hers (owner, 2026-11-18): ten stretches, 80 beats, and the scenes cut back to their fixed moments.
-test('most of Part One is hers to steer: ten stretches, each long one says where it leads', () => {
-  assert.equal(stretches.length, 10);
+test('most of the book is hers to steer: thirteen stretches (ten in Part One, three in Part Two), each long one says where it leads', () => {
+  assert.equal(stretches.length, 13);
   assert.ok(stretches.reduce((n, s) => n + s.imagine.maxBeats, 0) >= 80, 'at least 80 beats of her own');
   for (const s of stretches) if (s.imagine.maxBeats > 3) assert.ok(s.imagine.goal, `${s.id} says where the story is leading her`);
-  assert.deepEqual(stretches.filter((s) => s.imagine.where === 'real').map((s) => s.id), ['1.1', '1.2', '1.3', '1.4', '2.1'], 'the real house is hers to steer too');
+  assert.deepEqual(stretches.filter((s) => s.imagine.where === 'real').map((s) => s.id), ['1.1', '1.2', '1.3', '1.4', '2.1', '3.1'], 'the real house is hers to steer too');
 });
 
 test('her own play can arrive at a scene\'s fixed moments: every "takes" names a choice of its scene', () => {
@@ -51,7 +51,8 @@ test('exploring the other flat has three ways out, and each leads somewhere diff
 });
 
 test('Part One has four fixed endings and a dead end, each with its video', () => {
-  const ends = Object.values(S).filter((s) => s.type === 'end');
+  const ends = Object.values(S).filter((s) => s.type === 'end' && !s.id.startsWith('3.')); // Part Two closes on 3.99, checked below
+  assert.ok(S['3.99'].type === 'end' && S['3.99'].beats.some((b) => b.clip), 'Part Two ends on video too');
   assert.deepEqual(ends.filter((s) => !s.retryFrom).map((s) => s.id).sort(), ['2.96', '2.97', '2.98', '2.99']);
   assert.deepEqual(ends.filter((s) => s.retryFrom).map((s) => s.id), ['2.69']);
   for (const s of ends) assert.ok(s.beats.some((b) => b.clip), `${s.id} plays on video`);

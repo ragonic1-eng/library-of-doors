@@ -1,41 +1,48 @@
 {
- "book": "coraline",
- "method": "production/sense-read.md",
- "chapters": {
-  "0.1": {
-   "hash": "fbc262853791b032",
-   "title": "Prologue · The library between",
-   "read": "2026-11-18",
-   "by": "fresh readers, player view only",
-   "note": "round 16 and the game-moment check (2026-11-18): Lucienne now says why she goes (lost dreamers are hers to find; bring the three children's dreams home; if nobody fetches them they never wake; whatever keeps them would keep her), read by three fresh readers in turn until the purpose read clearly on every path; the eyes now close and open in order; the cat find and the bed find no longer contradict their lines."
-  },
-  "1.1": {
-   "hash": "bc6f1ac316420e66",
-   "title": "Chapter 1 · The door that went nowhere",
-   "read": "2026-11-21",
-   "by": "four fresh readers in turn, player view only, after Coraline became free play (owner: \"Truly free play\")",
-   "note": "Round 15 (2026-11-21), one fresh reader, after her acts always happen and the open stretches (no turn limit, Walk on at any moment): CLEAN on every path; the call-backs work from any room at any moment."
-  },
-  "1.3": {
-   "hash": "62714e3eae895eba",
-   "title": "Chapter 2 · Tea leaves",
-   "read": "2026-11-21",
-   "by": "two fresh readers, player view only, after the freeze-frame choice (owner: \"Hesitating is a choice\")",
-   "note": "round 16: both freezes fair, clear and tense, hesitating reads naturally into its road; nothing jarring; older minor points (morning before the rat dream, the rain line, the supper-to-bedroom move, whose eyes, the bubbles picture) carried to the next round (audit/coraline-readers-fixes.md)"
-  },
-  "2.1": {
-   "hash": "67ed82ea105ec11e",
-   "title": "Chapter 3 · The other mother",
-   "read": "2026-11-21",
-   "by": "two fresh readers, player view only, after the freeze-frame choice (owner: \"Hesitating is a choice\")",
-   "note": "round 16: both freezes fair, clear and tense, hesitating reads naturally into its road; nothing jarring; older minor points (morning before the rat dream, the rain line, the supper-to-bedroom move, whose eyes, the bubbles picture) carried to the next round (audit/coraline-readers-fixes.md)"
-  },
-  "2.4": {
-   "hash": "40ee294af4bb9b24",
-   "title": "Chapter 4 · Buttons",
-   "read": "2026-11-21",
-   "by": "two fresh readers, then a third after the two lines the owner approved (\"She did not say no\", \"And I did not say no\")",
-   "note": "round 16/16b: the theatre and buttons freezes fair and tense; both hesitation roads true to the end; nothing jarring; older minor points and the soft-refusal edge carried to the next round (audit/coraline-readers-fixes.md)"
+  "book": "coraline",
+  "method": "production/sense-read.md",
+  "chapters": {
+    "0.1": {
+      "hash": "fbc262853791b032",
+      "title": "Prologue · The library between",
+      "read": "2026-11-18",
+      "by": "fresh readers, player view only",
+      "note": "round 16 and the game-moment check (2026-11-18): Lucienne now says why she goes (lost dreamers are hers to find; bring the three children's dreams home; if nobody fetches them they never wake; whatever keeps them would keep her), read by three fresh readers in turn until the purpose read clearly on every path; the eyes now close and open in order; the cat find and the bed find no longer contradict their lines."
+    },
+    "1.1": {
+      "hash": "bc6f1ac316420e66",
+      "title": "Chapter 1 · The door that went nowhere",
+      "read": "2026-11-21",
+      "by": "four fresh readers in turn, player view only, after Coraline became free play (owner: \"Truly free play\")",
+      "note": "Round 15 (2026-11-21), one fresh reader, after her acts always happen and the open stretches (no turn limit, Walk on at any moment): CLEAN on every path; the call-backs work from any room at any moment."
+    },
+    "1.3": {
+      "hash": "62714e3eae895eba",
+      "title": "Chapter 2 · Tea leaves",
+      "read": "2026-11-21",
+      "by": "two fresh readers, player view only, after the freeze-frame choice (owner: \"Hesitating is a choice\")",
+      "note": "round 16: both freezes fair, clear and tense, hesitating reads naturally into its road; nothing jarring; older minor points (morning before the rat dream, the rain line, the supper-to-bedroom move, whose eyes, the bubbles picture) carried to the next round (audit/coraline-readers-fixes.md)"
+    },
+    "2.1": {
+      "hash": "67ed82ea105ec11e",
+      "title": "Chapter 3 · The other mother",
+      "read": "2026-11-21",
+      "by": "two fresh readers, player view only, after the freeze-frame choice (owner: \"Hesitating is a choice\")",
+      "note": "round 16: both freezes fair, clear and tense, hesitating reads naturally into its road; nothing jarring; older minor points (morning before the rat dream, the rain line, the supper-to-bedroom move, whose eyes, the bubbles picture) carried to the next round (audit/coraline-readers-fixes.md)"
+    },
+    "2.4": {
+      "hash": "1a783fca79adda6f",
+      "title": "Chapter 4 · Buttons",
+      "read": "2026-11-27",
+      "by": "fresh readers, player view only",
+      "note": "round 16/16b: the theatre and buttons freezes fair and tense; both hesitation roads true to the end; nothing jarring; older minor points and the soft-refusal edge carried to the next round (audit/coraline-readers-fixes.md) | 2026-11-27: the four endings now lead on into Part Two (the \"Part Two is still being written\" card is gone); read with chapter 5 by two fresh readers, no finding in this chapter."
+    },
+    "3.0": {
+      "hash": "da657dee48855ca2",
+      "title": "Chapter 5 · Going back",
+      "read": "2026-11-27",
+      "by": "fresh readers, player view only",
+      "note": "Part Two, first reads (2026-11-27). Round 1: 3 serious (the stone never named in chapter 5 and missing on two roads; no bridge from the locked door to the steps at dawn and back indoors; the cat in the flat with no arrival on three of four endings) and one near-serious (no reason said for going to the door); fixed with lines on the scenes own pictures, plus the key kept in her apron (it was a handbag in 3.7), two spoken lines that held narration, the dead-end choice, the beldam named. Round 2 (a second fresh reader): 0 serious, 8 minor; fixed the key put in the lock; left as they are: the globe and the ghosts kept a mystery on purpose, choices that change later lines only, the cat on the other side of a locked door (cats come and go there). After the read, one word: the mother in the glass says \"Glad to be rid of you\" (it read \"her\")."
+    }
   }
- }
 }

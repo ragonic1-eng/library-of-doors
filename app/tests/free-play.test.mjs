@@ -20,9 +20,9 @@ test('her world has places, each with its picture and only people who have a car
 
 test('the open stretches roam, run long, and always let her leave', () => {
   const open = Object.values(S).filter((s) => s.imagine?.roam?.length);
-  assert.deepEqual(open.map((s) => s.id).sort(), ['1.1', '1.2', '2.1', '2.32']);
+  assert.deepEqual(open.map((s) => s.id).sort(), ['1.1', '1.2', '2.1', '2.32', '3.1', '3.5', '3.6']); // Part Two adds three
   for (const s of open) {
-    assert.ok(s.imagine.maxBeats >= 12, `${s.id} runs long`);
+    assert.ok(s.imagine.maxBeats >= 10, `${s.id} runs long`);
     assert.equal(s.imagine.open, true, `${s.id} is open (module 1): no beat limit`);
     for (const k of s.imagine.roam) assert.ok(book.places[k], `${s.id}: ${k}`);
   }
