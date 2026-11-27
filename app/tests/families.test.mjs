@@ -41,3 +41,10 @@ test('the deploy family: a deploy never goes on past a failing test', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.match(pkg.scripts.deploy, /check-story\.mjs && .*check-models\.mjs && vercel deploy/);
 });
+
+test('the blind-check family: the model check looks Venice models up on Venice, so it can pass and be trusted', () => {
+  // Since 2026-11-24 it looked for Venice's models on the gateway, failed every deploy, and was ignored.
+  const s = read('scripts/check-models.mjs');
+  assert.match(s, /const VENICE_LINES = new Set\(\["MODEL_IMAGE_UNCENSORED", "MODEL_IMAGE_UNCENSORED_NEW", "MODEL_IMAGE_MULTI"\]\);/);
+  assert.match(s, /fetch\(`https:\/\/api\.venice\.ai\/api\/v1\/models\?type=\$\{type\}`/);
+});
