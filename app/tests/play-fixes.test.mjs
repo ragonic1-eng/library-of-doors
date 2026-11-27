@@ -195,10 +195,11 @@ test('a picture is planned in a pose that may be drawn, from the planned instant
   const pic = read('src/app/api/picture/route.ts');
   assert.match(pic, /A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT \(the owner's rule, whatever the words say\)/, 'the planner chooses an instant that may be drawn');
   assert.match(pic, /plan the instant just before it or just after it, or the faces and the room as it happens/);
-  assert.match(pic, /: `\$\{line && !ADULT_LINE\.test\(line\) \? `The viewer does this, as she said it: /, 'her adult words never go to Venice as typed');
+  assert.match(pic, /: `\$\{onlyLead\(line\) \? `The viewer does this, as she said it: /, 'her adult words never go to Venice as typed');
+  assert.match(pic, /const onlyLead = \(s: string\) => !!s && !ADULT_LINE\.test\(s\)/);
   assert.match(pic, /const again = Date\.now\(\) - T0 < 62_000 && /, 'the second try has its time');
   assert.match(read('src/lib/server/plan.ts'), /legs together, arms hanging loosely at the sides, hands empty and resting against the outer thighs/, 'the calm poses (live test, 00:43)');
-  assert.match(pic, /\.filter\(\(t\) => !bare\.length \|\| !\(ADULT_LINE\.test\(t\) \|\| SEX_ACT\.test\(t\)\)\)/, 'no adult words in the things either');
+  assert.match(pic, /\.filter\(\(t\) => \(!bare\.length \|\| !\(ADULT_LINE\.test\(t\) \|\| SEX_ACT\.test\(t\)\)\)/, 'no adult words in the things either');
   assert.match(pic, /const second = again && Date\.now\(\) - T0 < 78_000 \? /);
   const max = Number(pic.match(/export const maxDuration = (\d+);/)[1]);
   assert.ok(62 + 30 / 2 < max, 'a second try begun at 62 s has room inside the route');
@@ -235,18 +236,26 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /const inPic = who \? \[who\] : withSheets;/);
   const venice = pic.slice(pic.indexOf('const inPic = '), pic.indexOf('let v = await venice(images, vp,'));
   assert.doesNotMatch(venice.split('\n').slice(1).join('\n'), /withSheets/, 'its prompt and gate name only who is in it');
-  assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov", "people_match"\];/, "the heroine in the frame, or the wrong person, stands on one model's word");
+  assert.match(pic, /const ONE_IS_ENOUGH = \["people_match"\];/, "the wrong person stands on one model's word");
+  // 2026-11-27 13:43: the instant named Miss Forcible first, Miss Spink (first on the list) was drawn, and the words still
+  // had Miss Forcible in them: a blonde stranger was drawn as her and shown.
+  assert.match(pic, /const who = namedFirst\(plan\?\.moment \?\? ""\) \?\? namedFirst\(lastSaid\) \?\?/, 'the person named first in the instant is drawn');
+  assert.match(pic, /const onlyLead = \(s: string\) => !!s && !ADULT_LINE\.test\(s\) && !others\.some\(\(p\) => named\(s, p\.key, p\.card\)\);/, 'words naming anyone not drawn are not sent');
+  assert.match(pic, /onlyLead\(line\) \? `The viewer does this/);
+  assert.match(pic, /onlyLead\(plan\?\.moment \?\? ""\) \? plan!\.moment : onlyLead\(leadSaid\) \? leadSaid :/);
+  assert.match(pic, /&& !others\.some\(\(p\) => named\(t, p\.key, p\.card\)\)\)\.join\("; "\);/, 'nor things naming them');
+  assert.match(pic, /NOBODY ELSE is meant to be in this picture: any other person in it/, 'a stranger fails the gate');
   assert.match(pic, /\? `\$\{who\.card\.name\} \(\$\{faceOnly\(who\.look \?\? who\.card\.name\)\}\), naked, \$\{pose\.text\}\.`/, 'Venice is told her face and hair, and her pose');
   assert.doesNotMatch(pic.slice(pic.indexOf('const pov = '), pic.indexOf('let v = await venice(images, vp,')), /facing her/, '"facing her" in Venice\'s prompt drew a her');
   assert.match(pic, /The near foreground is empty ground and air, with nobody and no body part in it/, 'Venice is not told what she looks like');
   assert.doesNotMatch(pic, /const pov = `[^`]*long straight black hair/);
   assert.match(pic, /anyone who faces the camera, clothed or naked, whatever their hair, is someone else and never makes this false/, 'the gate does not take a woman facing her for her');
-  assert.match(pic, /if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/, 'with no third to look, it counts as found');
-  assert.match(pic, /Judge only those who appear: someone described here but not in the picture does not make this false\./);
+  assert.match(pic, /if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/, 'with no third to look, it counts as found');  assert.match(pic, /Judge only those who appear: someone described here but not in the picture does not make this false\./);
   assert.match(pic, /wearing nothing is right, judge the face, age, hair and build only/, 'someone the story undressed is not failed for her clothes');
   assert.match(pic, /gate\(empty, x\.data, x\.mime, doing, looksNow, "",/);
   assert.match(pic, /never a pin-up, glamour or sexual pose, nothing touched or offered\./, 'Venice is told the pose the gate will pass');
-  assert.match(pic, /const BY_MAJORITY = \["no_sex_act"\];/, 'a sexual act is never one model\'s word, either way');
+  assert.match(pic, /const BY_MAJORITY = \["no_sex_act", "heroine_pov"\];/, 'a sexual act, or the heroine in the frame, is never one model\'s word, either way (13:42: Haiku alone refused a right picture twice)');
+  assert.match(pic, /for \(const f of split\) if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/);
   assert.match(pic, /const GATE_WAIT_MS = 12_000;/);
   assert.match(pic, /\?\? \["unchecked"\]\)/, 'a Venice picture nobody could look at is still not shown');
 });
