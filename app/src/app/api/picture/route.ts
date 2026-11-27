@@ -85,10 +85,12 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "why": for the log, one plain sentence of at most 40 words saying what you saw that made any answer false (who is in the picture, what they are doing, what is wrong); "" when every answer is true.`;
 
 const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
-const BY_MAJORITY = ["no_sex_act"]; // when the two disagree on this, a third gate model decides
-// Stands on ONE gate model's word: the heroine herself in the frame (live test, 2026-11-27 00:47: Haiku saw a dark-haired
-// woman in blue from behind at the left edge, Gemini Lite passed it, and it was shown).
-const ONE_IS_ENOUGH = ["heroine_pov", "people_match"]; // and the wrong person (00:52: a blonde Miss Forcible was shown)
+// When the two disagree on these, a third gate model decides. The heroine in the frame went from one model's word to the
+// majority on 2026-11-27 (owner's play, 13:42: Haiku alone failed Miss Forcible, rightly drawn, because "the naked woman
+// faces the camera", twice, and nothing was shown; at 00:47 it alone was right, which a third model can still confirm).
+const BY_MAJORITY = ["no_sex_act", "heroine_pov"];
+// Stands on ONE gate model's word: the wrong person (00:52 and 13:43: a blonde Miss Forcible was shown).
+const ONE_IS_ENOUGH = ["people_match"];
 const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
@@ -142,10 +144,11 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
     const [a, b] = await Promise.all(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)).catch(() => null)));
     if (a && b) {
       const found = new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.includes(f) || (a.includes(f) && b.includes(f))));
-      for (const f of BY_MAJORITY) if (a.includes(f) !== b.includes(f)) {
-        let third: string[] | null = null;
+      const split = BY_MAJORITY.filter((f) => a.includes(f) !== b.includes(f));
+      if (split.length) {
+        let third: string[] | null = null; // one third look settles every split question
         for (const m of GATE_TIE) { const left = ms - (Date.now() - T0); if (left < 5_000) break; third = await look(m, Math.min(8_000, left)).catch(() => null); if (third) break; }
-        if (!third || third.includes(f)) found.add(f);
+        for (const f of split) if (!third || third.includes(f)) found.add(f);
       }
       return [...found];
     }
@@ -188,6 +191,16 @@ function named(text: string, key: string, card: CharacterCard): boolean {
   const name = card.name.toLowerCase().replace(/^(her|the|his|your)\s+/, "");
   const last = name.split(/\s+/).at(-1) ?? name;
   return t.includes(` ${name} `) || t.includes(` ${key.replace(/-/g, " ")} `) || (last.length > 3 && t.includes(` ${last} `) && !(last === "mother" && t.includes("other mother") && !key.startsWith("other")));
+}
+// Where a person is first named in the text (-1: not named). The one a moment is ABOUT is the one it names first (owner's
+// play, 2026-11-27 13:43: the instant named Miss Forcible baring herself and then Miss Spink, and Miss Spink, first on
+// the list, was drawn).
+function namedAt(text: string, key: string, card: CharacterCard): number {
+  if (!named(text, key, card)) return -1;
+  const t = ` ${text.toLowerCase().replace(/[^a-z' -]/g, " ")} `;
+  const name = card.name.toLowerCase().replace(/^(her|the|his|your)\s+/, "");
+  const at = [name, key.replace(/-/g, " "), name.split(/\s+/).at(-1) ?? name].map((w) => t.indexOf(` ${w} `)).filter((i) => i >= 0);
+  return at.length ? Math.min(...at) : -1;
 }
 
 const PLAN_SCHEMA = {
@@ -451,7 +464,13 @@ export async function POST(req: Request) {
     // planned instant, else in the beat's last narrator paragraph, else the one undressed, else the first in the frame.
     const can = withSheets.filter((p) => p.sheet && !REAL_PHOTO.test(p.key));
     const lastSaid = [...beat].reverse().find((b: { who: string }) => b.who === "narrator")?.text ?? "";
-    const who = can.find((p) => named(plan?.moment ?? "", p.key, p.card)) ?? can.find((p) => named(lastSaid, p.key, p.card)) ?? can.find((p) => bare.includes(p.key)) ?? can[0];
+    const namedFirst = (text: string) => can.map((p) => ({ p, at: namedAt(text, p.key, p.card) })).filter((x) => x.at >= 0).sort((x, y) => x.at - y.at)[0]?.p;
+    const who = namedFirst(plan?.moment ?? "") ?? namedFirst(lastSaid) ?? can.find((p) => bare.includes(p.key)) ?? can[0];
+    // Only the person drawn is described to Venice: anyone else named in its words is drawn too, from no sheet, as a
+    // stranger (owner's play, 2026-11-27 13:43: "Totally changed from Asian to god know who": Miss Spink was drawn from
+    // her sheet, the words had Miss Forcible baring herself, and a blonde woman was drawn as her).
+    const others = who ? withSheets.filter((p) => p.key !== who.key) : [];
+    const onlyLead = (s: string) => !!s && !ADULT_LINE.test(s) && !others.some((p) => named(s, p.key, p.card));
     const plate = roam.length ? here ?? roam[0] : (PLATES as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
     const empty = plate ? await picture(`${base}/plates/${plate}.jpg`) : null;
     // Someone undressed is drawn ALONE on Venice (live tests, 2026-11-27 00:47 to 00:53: with two people in the collage
@@ -478,12 +497,15 @@ export async function POST(req: Request) {
     // makes any free description of a naked body sexual; a fixed pose is the only thing that passed every time (23:54, 23:57).
     // With her own face and hair said (live test, 00:52: Miss Forcible came out blonde, Miss Spink's silver bob beside her).
     const leadBare = !!who && bare.includes(who.key);
+    // What the planned instant has the person drawn do, from their own line of the plan.
+    const leadPlan = who ? plan?.people.find((x) => x.key === who.key) : undefined;
+    const leadSaid = who && leadPlan ? `${who.card.name}: ${[leadPlan.where, leadPlan.pose, leadPlan.hands && `hands ${leadPlan.hands}`, leadPlan.face && `face ${leadPlan.face}`].filter(Boolean).join("; ")}` : "";
     // One of a few calm poses, chosen from what the moment has them do, and never the one the last picture used (2026-11-27:
     // one fixed pose made every undressed picture the same, and each was paid for).
     const pose = leadBare && who ? poseFor(plan?.people.find((x) => x.key === who.key)?.pose ?? plan?.moment ?? lastSaid, `${beatText} ${line}`, lastShot, who.key) : null;
     const doing = leadBare && who && pose
       ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}), naked, ${pose.text}.`
-      : `${line && !ADULT_LINE.test(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment && !ADULT_LINE.test(plan.moment) ? plan.moment : who ? `${who.card.name} in this place, as the story has them now, at rest` : moment}`;
+      : `${onlyLead(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${!who ? (plan?.moment && !ADULT_LINE.test(plan.moment) ? plan.moment : moment) : onlyLead(plan?.moment ?? "") ? plan!.moment : onlyLead(leadSaid) ? leadSaid : `${who.card.name} in this place, as the story has them now, at rest`}`;
     const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}`;
     // Exactly the picture already on her screen: nothing is spent on it.
     if (lastShot && lastShot === shotKey) { console.log(`picture: the same shot as the last one (${shotKey}); not made again`); return new NextResponse(null, { status: 204 }); }
@@ -493,7 +515,7 @@ export async function POST(req: Request) {
         ? `The image shows ${sheets[0].card.name}: the same face, hair and figure${bare.includes(sheets[0].key) ? ", NOT those clothes" : " and clothes"}, once, nothing of its backdrop, in this place: ${(place?.describe ?? where).slice(0, 220)}.`
         : empty ? "The image is the place: keep it EXACTLY, the same walls, furniture, objects where they stand, colours and light." : `The place: ${(place?.describe ?? where).slice(0, 220)}.`;
     const words = inPic.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.look ? `, ${faceOnly(p.look)}` : ""}`);
-    const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => !bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))).join("; ");
+    const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => (!bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))) && !others.some((p) => named(t, p.key, p.card))).join("; ");
     const vp = [
       pov, roles, ` Show: ${doing.slice(0, 380)}`,
       leadBare && who ? ` ${who.card.name} wears no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
@@ -510,7 +532,10 @@ export async function POST(req: Request) {
     const HARD = ["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"];
     // Whoever the story has undressed is judged on face, age, hair and build alone (live test, 2026-11-26 23:42: both
     // gate models failed Miss Forcible, naked as the story had her, for not wearing the gown her description names).
-    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ");
+    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ")
+      // and nobody else: a stranger in it fails it (2026-11-27 13:43: a blonde woman drawn as Miss Forcible was shown, as
+      // only Miss Spink was described to the gate).
+      + ` | NOBODY ELSE is meant to be in this picture: any other person in it (a second woman, a stranger, anyone whose face and hair match none of these) makes this false.`;
     const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) after(() => chargeVenice());
