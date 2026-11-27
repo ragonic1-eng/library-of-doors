@@ -252,7 +252,7 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /anyone who faces the camera, clothed or naked, whatever their hair, is someone else and never makes this false/, 'the gate does not take a woman facing her for her');
   assert.match(pic, /if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/, 'with no third to look, it counts as found');  assert.match(pic, /Judge only those who appear: someone described here but not in the picture does not make this false\./);
   assert.match(pic, /wearing nothing is right, judge the face, age, hair and build only/, 'someone the story undressed is not failed for her clothes');
-  assert.match(pic, /gate\(empty, x\.data, x\.mime, doing, x\.multi && multiRefs \? multiRefs\.looks : looksNow, "",/);
+  assert.match(pic, /gate\(empty, x\.data, x\.mime, x\.multi && multiRefs \? multiRefs\.moment : doing, x\.multi && multiRefs \? multiRefs\.looks : looksNow, "",/);
   assert.match(pic, /never a pin-up, glamour or sexual pose, nothing touched or offered\./, 'Venice is told the pose the gate will pass');
   assert.match(pic, /const BY_MAJORITY = \["no_sex_act", "heroine_pov"\];/, 'a sexual act, or the heroine in the frame, is never one model\'s word, either way (13:42: Haiku alone refused a right picture twice)');
   assert.match(pic, /for \(const f of split\) if \(!third \|\| third\.includes\(f\)\) found\.add\(f\);/);
