@@ -136,7 +136,7 @@ test('her adult line is said again last to the writer, who does not think the an
   assert.match(imagine, /not the same kind of ending as before\.\]\$\{ADULT_LINE\.test\(did\) \? `\\n\\n\[\$\{ADULT_NOW\}\]` : ""\}`;/, 'free play: under her own line, the last thing read');
   assert.match(imagine, /max_tokens: max, \.\.\.noThinking\(model\) \}, wait\);/, 'a writer that thinks first wrote nothing in its 2400 tokens');
   assert.match(dialogue, /const adultNudge = body\.mode === "talk" && ADULT_LINE\.test\(body\.playerLine \?\? ""\) && !YOUNG\.test\(/, 'a talk: never to someone young');
-  assert.match(dialogue, /body\.playerLine! \+ worldNudge \+ adultNudge/);
+  assert.match(dialogue, /body\.playerLine! \+ meantBlock\(body\.profile\.name, meant\) \+ worldNudge \+ adultNudge/);
 });
 
 test('a hung or refused sheet voice never eats the line: the other voices get their time', () => {

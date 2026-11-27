@@ -5,7 +5,7 @@ import { misnamed } from "@/lib/story/misname";
 import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, meantBlock, portraitBlock, portraitOf, readHer } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
@@ -257,11 +257,15 @@ export async function POST(req: Request) {
   const nevers = (alone ? Object.keys(cast) : near).filter((k) => cast[k]?.redLines?.length).map((k) => `${cast[k].name}: ${cast[k].redLines.join(" ")}`).join(" | ");
   const nudge = `\n\n[The storyteller's reminder, not her words: the one she spoke to answers her FIRST, in the first paragraph (no weather, place, sound or hands before it); the length follows her line (a short line, a short reply); answer what ${body.profile.name} feels beneath this, not only what she did; a physical sign or a sense only if it adds something new, never one from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone (or says she wants to see of them, clothes off included), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again (it holds for where they look and what they do, in the narration too)${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing of hers (not her feet, not what she carries); nobody takes her going away as a yes; leave her something to answer, not the same kind of ending as before.]${ADULT_LINE.test(did) ? `\n\n[${ADULT_NOW}]` : ""}`;
   // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
-  const heard = mockMode || !did ? null : await lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] });
+  // And what she means, read once before anything is written (lib/server/understand.ts, readHer), at the same time.
+  const [heard, meant] = await Promise.all([
+    mockMode || !did ? null : lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] }),
+    mockMode || !did || body.steer ? null : readHer(did, { name: body.profile.name, people: near.map((k) => cast[k]?.name ?? k), last: body.turns.filter((t) => t.role === "story").at(-1)?.text ?? "" }),
+  ]);
   const messages = [
     { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf, heard, memo: body.memo, told: body.turns.filter((t) => t.role === "story").map((t) => t.text) }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, feet, face, body or clothes, or say what she is about to do.)`) + nudge },
+    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, feet, face, body or clothes, or say what she is about to do.)`) + meantBlock(body.profile.name, meant) + nudge },
   ];
   // Which model writes the beats is a measured choice (MODEL_IMAGINE); on the owner's computer a request may name one,
   // to compare them on the same beat.
@@ -287,6 +291,7 @@ export async function POST(req: Request) {
     async start(ctrl) {
       const put = (o: unknown) => { try { ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch { /* she moved on */ } };
       const T0 = Date.now();
+      if (meant) put({ meant }); // her phone sends it on with a picture she asks for (api/picture)
       if (mockMode) {
         const who = im.cast[0];
         const paragraphs = [

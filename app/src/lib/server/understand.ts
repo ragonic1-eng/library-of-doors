@@ -61,6 +61,35 @@ const json = (t: string | null): Record<string, unknown> | null => {
   try { return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch { return null; }
 };
 
+// ---------- reading what she means ----------
+// Owner, 2026-11-27: "Is there a way to build skill for the game AI to read and understand what the user wants before
+// replying and generating scenes?" Before a beat or a talk is written, a quick model reads her line once and says
+// plainly what she means: to whom, what she says and does, what she wants to happen or see (her typos read
+// generously, and what she narrates others doing taken as what she wants), and her tone. The writer and the picture
+// planner both get the same reading. It is a note, never an order: her own words win where they differ.
+export type Meant = { to: string; says: string; does: string; wants: string; tone: string; see: boolean };
+const meantCache = new Map<string, Meant | null>();
+// 5 s: measured 2026-11-27 on her lines, gpt-4.1-mini, gpt-5.4-mini, Haiku, GLM and Qwen each read one in 1.5 to 2.5 s
+// (at 3 s, with the long prompt, two in eight readings ran out); two race, so it is mostly about 2 s, beside the look-up.
+export async function readHer(line: string, ctx: { name: string; people: string[]; last: string }, budgetMs = 5_000): Promise<Meant | null> {
+  const t = line.replace(/\s+/g, " ").trim();
+  if (wordsIn(t) < 2) return null; // one word ("yes", "hi") says itself
+  const k = `${ctx.people.join(",")}|${ctx.last.slice(-200)}|${t}`;
+  if (meantCache.has(k)) return meantCache.get(k)!;
+  const system = `You read one line a player typed in an interactive story and say plainly what she means, so the storyteller and the picture-maker get it right. She is ${ctx.name}, and her line is typed fast on a phone: read typos, missing words and shorthand generously ("2hat" is "what", "ur" is "your"). Words in *asterisks*, or about herself in the third person, are what she does; the rest she says aloud. When she narrates what someone ELSE does ("she starts to take her dress off"), she is directing the scene: that is what she wants to happen. Take her at her word: "why not X?", "will you X?", "go on, X" and "I want to see X" ask for X itself, so "wants" names that concrete thing, never a softer one (not "to tease" when she asks for something); "you" or "you both" with two people there means both. Say what she means, not what you think of it, adult wishes included, in plain words. Reply with ONLY this JSON:
+{"to": "who she speaks to or acts on: one of the people here, \\"everyone\\" or \\"nobody\\"", "says": "what she says aloud, in clean words (\\"\\" if nothing)", "does": "what she herself does (\\"\\" if nothing)", "wants": "what she wants to happen next or to see, in one plain sentence", "tone": "one or two words (playful, teasing, tender, curious, scared, angry, bold, flirting, explicit, serious ...)", "see": true if what she wants or does would change what is seen on screen, else false}`;
+  const user = `People here: ${ctx.people.join(", ") || "nobody"}.\nThe story just said: ${ctx.last.replace(/\s+/g, " ").slice(-500) || "(nothing yet)"}\nHer line: ${t}`;
+  const got = await fastest(adultFirst(READER, t), budgetMs, () => ({ max_tokens: 260, temperature: 0, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), (text) => {
+    const j = json(text);
+    if (!j || typeof j.wants !== "string" || !j.wants.trim()) return null;
+    return { to: clip(j.to, 60), says: clip(j.says, 240), does: clip(j.does, 240), wants: clip(j.wants, 240), tone: clip(j.tone, 40), see: j.see === true };
+  });
+  return keep(meantCache, k, got); // a fraction of a beat's price, not counted apart (as the record's fold)
+}
+/** The reading in one line; and as the writer gets it, after her line and before the storyteller's reminder. */
+export const meantSaid = (m: Meant) => `to ${m.to || "nobody in particular"}${m.says ? `; she says: ${m.says}` : ""}${m.does ? `; she does: ${m.does}` : ""}; she wants: ${m.wants}${m.tone ? `; her tone: ${m.tone}` : ""}`;
+export const meantBlock = (name: string, m: Meant | null) => !m ? "" : `\n\n[How ${name}'s line reads (a quick reader's note, not her words; where it differs from her words, her words win): ${meantSaid(m)}.]`;
+
 // ---------- looking up what she named ----------
 const looked = new Map<string, { query: string; note: string } | null>(); // her line -> what was found (this instance)
 const keep = <K, V>(m: Map<K, V>, k: K, v: V) => { m.set(k, v); if (m.size > 300) m.delete(m.keys().next().value as K); return v; };

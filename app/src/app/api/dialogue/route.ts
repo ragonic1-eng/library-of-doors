@@ -6,7 +6,7 @@ import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voi
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
-import { adultFirst, lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { adultFirst, lookUp, lookupBlock, meantBlock, portraitBlock, readHer as readMeaning } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW_TALK, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
@@ -190,7 +190,12 @@ export async function POST(req: Request) {
   // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
   // A line written ahead for an offer is the game's own words, and is not. At most 6 s, so that with the reply and its
   // voice (BUDGET_MS) she never waits past what her phone allows.
-  const heard = body.mode === "talk" && !body.prefetch && body.playerLine?.trim() ? await lookUp(body.playerLine, { id: book.id, known: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], sources: () => [book, card] }, 6_000) : null;
+  // And what she means, read at the same time (lib/server/understand.ts, readHer).
+  const live = body.mode === "talk" && !body.prefetch && !!body.playerLine?.trim();
+  const [heard, meant] = await Promise.all([
+    live ? lookUp(body.playerLine!, { id: book.id, known: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], sources: () => [book, card] }, 6_000) : null,
+    live ? readMeaning(body.playerLine!, { name: body.profile.name, people: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], last: lastCharacterLine }) : null,
+  ]);
   const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, heard });
 
   // The second, narrow reading of her line (lib/story/ending.ts), made while the character's reply is being written,
@@ -210,7 +215,7 @@ export async function POST(req: Request) {
   const messages = [
     { role: "system", content: system },
     ...body.history.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + worldNudge + adultNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
+    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + meantBlock(body.profile.name, meant) + worldNudge + adultNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
     // A full stop or nothing at all is silence, and is said so in words (reply check, 2026-11-18: "Quiet, good.")
   ];
 

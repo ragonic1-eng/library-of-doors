@@ -26,8 +26,8 @@ test('when unsure, the game looks it up on the web, with a backup, and costs not
   assert.match(mind, /en\.wikipedia\.org/, 'Wikipedia is the last resort');
   assert.match(mind, /familiar\(said, vocabOf\(book\.id, book\.sources\)\)/, 'a line in the game\'s own words is never read for a look-up');
   assert.match(mind, /"User-Agent": "LibraryOfDoors\/1\.0 \(story game\)"/, 'a plain name for the game, nothing of hers');
-  assert.match(imagine, /await lookUp\(did, /);
-  assert.match(dialogue, /await lookUp\(body\.playerLine, /);
+  assert.match(imagine, /: lookUp\(did, /);
+  assert.match(dialogue, /live \? lookUp\(body\.playerLine!, /);
   assert.match(imagine, /lookupBlock\(/);
   assert.match(dialogue, /lookupBlock\(/);
   assert.match(budget, /lookup: 0\.1/, 'a look-up is counted against the cap');
@@ -66,4 +66,22 @@ test('the slips of the 2026-11-21 reply check are guarded', () => {
   assert.match(dialogue, /It is her deed: never speak of it as yours or anyone else's/);
   assert.match(imagine, /< 20\) && more\(i\)\)/, 'an empty beat goes to the backup writer; a short reply to a short line is right (2026-11-27)');
   assert.match(replies, /Words are not a deed: if she only spoke, asked or wished aloud/, 'the judge no longer reads a wish as a refused deed');
+});
+
+// Owner, 2026-11-27: "Is there a way to build skill for the game AI to read and understand what the user wants before
+// replying and generating scenes?" — "build the reader".
+test('her line is read for what she means before a beat, a talk or a picture is made', () => {
+  const pic = read('src/app/api/picture/route.ts');
+  assert.match(mind, /export async function readHer\(line: string, ctx: \{ name: string; people: string\[\]; last: string \}, budgetMs = 5_000\)/);
+  assert.match(mind, /fastest\(adultFirst\(READER, t\), budgetMs,/, 'two quick readers race; an adult line goes to those that read it');
+  assert.match(mind, /Take her at her word: "why not X\?", "will you X\?", "go on, X" and "I want to see X" ask for X itself/, '"why not go naked?" was read as "to tease"');
+  assert.match(mind, /When she narrates what someone ELSE does/, 'her directing the scene is what she wants');
+  assert.match(mind, /where it differs from her words, her words win/, 'a note, never an order');
+  assert.match(imagine, /const \[heard, meant\] = await Promise\.all\(\[/, 'read beside the look-up, not after it');
+  assert.match(imagine, /\+ meantBlock\(body\.profile\.name, meant\) \+ nudge \}/);
+  assert.match(imagine, /if \(meant\) put\(\{ meant \}\);/);
+  assert.match(dialogue, /\+ meantBlock\(body\.profile\.name, meant\) \+ worldNudge \+ adultNudge/);
+  assert.match(panel, /if \(l\.meant\) meant\.current = l\.meant;/);
+  assert.match(panel, /meant: \(line && meant\.current\) \|\| undefined,/, 'the picture she asks for carries the reading');
+  assert.match(pic, /WHAT SHE MEANS, AS A QUICK READER READ IT \(her own words win where they differ\)/, 'the shot planner gets it too');
 });
