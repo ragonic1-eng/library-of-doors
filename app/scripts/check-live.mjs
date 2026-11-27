@@ -39,6 +39,13 @@ try {
   r.ok && /audio/.test(type) && size > 5000 ? ok(`a character speaks (${Math.round(size / 1024)} KB of voice)`) : fail(`no character voice (${r.status}): every voice model refused, so live replies are silent. Run  node --env-file=.env.local scripts/check-voices.mjs  to see which models the gateway still serves`);
 } catch (e) { fail(`voice check could not run: ${e}`); }
 
+// 2c. The backup voice (2026-11-27: the gateway's voice models left or lost their channel, and every live reply was
+// silent for twenty minutes): Venice must speak, in a character's Gemini voice and in the plain one.
+try {
+  const v = (await (await fetch(`${SITE}/api/tts?venice=1`, { signal: AbortSignal.timeout(60_000) })).json()).venice ?? {};
+  /^ok/.test(v.gemini ?? "") ? ok(`the backup voice speaks at Venice (Gemini voices: ${v.gemini}; plain: ${v.plain})`) : fail(`the backup voice at Venice does not speak (Gemini voices: ${v.gemini ?? "?"}; plain: ${v.plain ?? "?"}): when the gateway's voices are down, replies will be silent`);
+} catch (e) { fail(`backup voice check could not run: ${e}`); }
+
 // 3. Recorded media come from the media store named in the built page, and play as audio.
 try {
   const html = await (await get("/play/sandman")).text();

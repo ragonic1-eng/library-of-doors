@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { mockMode, models } from "@/lib/server/gateway";
-import { streamLine, synthLine, voiceSource } from "@/lib/server/voice";
+import { streamLine, synthLine, veniceProbe, voiceSource } from "@/lib/server/voice";
 import { cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { getBook, getCharacter } from "@/lib/story/load";
 
@@ -11,7 +11,9 @@ export const maxDuration = 60;
 
 /** Warm-up ping from the start gate. Reading the request keeps it a live call (not prerendered at build). */
 export async function GET(req: Request) {
-  void new URL(req.url);
+  const url = new URL(req.url);
+  // `?venice=1`: can the backup voice speak (Venice, the Gemini voices and the plain one)? One word, kept ten minutes.
+  if (url.searchParams.get("venice") === "1" && !mockMode) return NextResponse.json({ ok: true, venice: await veniceProbe() });
   return NextResponse.json({ ok: true, model: models.tts, mock: mockMode });
 }
 

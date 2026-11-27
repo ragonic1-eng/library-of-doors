@@ -151,7 +151,7 @@ test('a hung or refused sheet voice never eats the line: the other voices get th
   assert.match(g, /const GOOGLE_KEY = process\.env\.GEMINI_API_KEY \?\? "";/);
   assert.match(g, /https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\/\$\{name\}:generateContent/);
   assert.match(g, /export const voiceKey = process\.env\.INFISTAR_VOICE_KEY \|\| undefined;/);
-  assert.match(v, /const sheetUp = \(\) => Date\.now\(\) >= sheetDown \|\| googleUp\(\);/, 'with Google to ask, a resting gateway does not silence the sheet voice');
+  assert.match(v, /const sheetUp = \(\) => Date\.now\(\) >= sheetDown \|\| googleUp\(\) \|\| veniceUp\(\);/, 'with Google or Venice to ask, a resting gateway does not silence the sheet voice');
   assert.match(v, /return await googleNative<G>\(model, body, Math\.max\(5_000, timeoutMs - \(Date\.now\(\) - began\)\)\);/);
   assert.equal((v.match(/voiceKey[,)]/g) ?? []).length, 3, 'all three gateway voice calls take the voice key');
   assert.doesNotMatch(v + g, /AIza|sk-[A-Za-z0-9]{20}/, 'no key in the code');

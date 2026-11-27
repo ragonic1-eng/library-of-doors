@@ -2,8 +2,9 @@
 import { faithful } from "@/lib/server/faithful";
 import { decode, flaw, measure, measurePcm, onlyPadded } from "@/lib/server/mp3";
 import { getCharacter } from "@/lib/story/load";
-import { gatewayEvents, gatewayJson, gatewayNative, googleNative, googleVoice, modelOrder, models, reportModel, voiceKey } from "@/lib/server/gateway";
+import { gatewayEvents, gatewayJson, gatewayNative, googleNative, googleVoice, modelOrder, models, reportModel, veniceSpeech, veniceVoice, voiceKey } from "@/lib/server/gateway";
 import SHEET from "@/content/voices.json";
+import { pcm24 } from "@/lib/server/wav";
 
 /** How each mood should colour the delivery. */
 const DELIVERY: Record<string, string> = {
@@ -43,33 +44,86 @@ const TTS_BUDGET_MS = 40_000; // the most one line may take from its first try: 
 // again (2026-11-26: the channel hung, each line waited 25 s and then 20 s more on it, which is the server's whole
 // 45 s, so the line died with a 504 while gpt-audio would have spoken it in 2 s).
 const SHEET_REST_MS = 3 * 60_000, SHEET_WAIT_MS = 15_000;
-let sheetDown = 0, googleDown = 0;
+let sheetDown = 0, googleDown = 0, veniceDown = 0;
 const googleUp = () => googleVoice && Date.now() >= googleDown;
-const sheetUp = () => Date.now() >= sheetDown || googleUp();
+const veniceUp = () => veniceVoice && Date.now() >= veniceDown;
+const sheetUp = () => Date.now() >= sheetDown || googleUp() || veniceUp();
 /** The Gemini voice: through the gateway, and straight from Google (the owner's own key) when the gateway's channel is
  *  resting or fails, so the same voice still speaks (2026-11-26: every voice model had left the gateway). With Google
  *  to fall back on, the gateway gets 8 s at most, so a hang still leaves Google time inside the piece's wait. */
 async function geminiSpeech<G>(model: string, body: unknown, timeoutMs: number): Promise<G> {
-  const began = Date.now();
+  const began = Date.now(), elsewhere = () => googleUp() || veniceUp();
   if (Date.now() >= sheetDown) {
     try {
-      const data = await gatewayNative<G>(`/models/${model}:generateContent`, body, googleUp() ? Math.min(timeoutMs, 8_000) : timeoutMs);
+      const data = await gatewayNative<G>(`/models/${model}:generateContent`, body, elsewhere() ? Math.min(timeoutMs, 8_000) : timeoutMs);
       sheetDown = 0;
       return data;
     } catch (e) {
       reportModel(model, false, e);
       sheetDown = Date.now() + SHEET_REST_MS;
-      if (!googleUp()) throw e;
-      console.error(`tts: ${model} failed at the gateway, asking Google:`, (e as Error).message.slice(0, 120));
+      if (!elsewhere()) throw e;
+      console.error(`tts: ${model} failed at the gateway, asking ${googleUp() ? "Google" : "Venice"}:`, (e as Error).message.slice(0, 120));
     }
   }
-  if (!googleUp()) throw new Error("no channel for the Gemini voice");
+  if (googleUp()) {
+    try {
+      return await googleNative<G>(model, body, Math.max(5_000, timeoutMs - (Date.now() - began)));
+    } catch (e) {
+      googleDown = Date.now() + SHEET_REST_MS;
+      if (!veniceUp()) throw e;
+    }
+  }
+  if (!veniceUp()) throw new Error("no channel for the Gemini voice");
+  return veniceGemini<G>(body, Math.max(5_000, timeoutMs - (Date.now() - began)));
+}
+
+/** The Gemini voice from Venice: the same voice name, the words under TRANSCRIPT (Venice reads its input aloud, so the
+ *  director's notes stay out), answered in the shape Google answers: 24 kHz 16-bit PCM. */
+async function veniceGemini<G>(body: unknown, timeoutMs: number): Promise<G> {
+  const b = body as { contents?: { parts?: { text?: string }[] }[]; generationConfig?: { speechConfig?: { voiceConfig?: { prebuiltVoiceConfig?: { voiceName?: string } } } } };
+  const text = b.contents?.[0]?.parts?.[0]?.text ?? "", voice = b.generationConfig?.speechConfig?.voiceConfig?.prebuiltVoiceConfig?.voiceName ?? "Kore";
+  const words = text.includes("## TRANSCRIPT\n") ? text.split("## TRANSCRIPT\n").pop()!.trim() : text.trim();
   try {
-    return await googleNative<G>(model, body, Math.max(5_000, timeoutMs - (Date.now() - began)));
+    const pcm = pcm24(await veniceSpeech(VENICE_GEMINI, words, voice, timeoutMs));
+    if (!pcm) throw new Error("venice: not 16-bit WAV");
+    veniceDown = 0;
+    return { candidates: [{ content: { parts: [{ inlineData: { mimeType: "audio/L16;codec=pcm;rate=24000", data: pcm.toString("base64") } }] } }] } as G;
   } catch (e) {
-    googleDown = Date.now() + SHEET_REST_MS;
+    veniceDown = Date.now() + SHEET_REST_MS;
+    console.error("tts: the Gemini voice failed at Venice too:", (e as Error).message.slice(0, 120));
     throw e;
   }
+}
+const VENICE_GEMINI = process.env.VENICE_TTS_GEMINI ?? "tts-gemini-3-1-flash", VENICE_PLAIN = process.env.VENICE_TTS_PLAIN ?? "tts-kokoro";
+
+/** The plainest voice, for when no character voice answers anywhere: Kokoro at Venice, a British man or woman by the
+ *  character's Gemini voice, so she still hears the line rather than silence. */
+const GEMINI_MEN = new Set(["Achird", "Algenib", "Algieba", "Alnilam", "Charon", "Enceladus", "Fenrir", "Iapetus", "Orus", "Puck", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Umbriel", "Zubenelgenubi"]);
+async function plainTake(script: string, geminiVoice: string | undefined, timeoutMs: number): Promise<Buffer | null> {
+  if (!veniceVoice) return null;
+  try {
+    const file = await veniceSpeech(VENICE_PLAIN, script, geminiVoice && GEMINI_MEN.has(geminiVoice) ? "bm_george" : "bf_emma", timeoutMs);
+    const pcm = pcm24(file);
+    return pcm && pcm.length > 24000 * 0.3 * 2 ? wav(pcm, 24000) : null;
+  } catch (e) {
+    console.error(`tts: the plain voice failed at Venice:`, (e as Error).message.slice(0, 120));
+    return null;
+  }
+}
+
+/** For the live check: can Venice speak, in a character's Gemini voice and in the plain one? One short word, kept ten
+ *  minutes, so the check costs next to nothing. */
+let probed: { at: number; result: Record<string, string> } | null = null;
+export async function veniceProbe(): Promise<Record<string, string>> {
+  if (probed && Date.now() - probed.at < 10 * 60_000) return probed.result;
+  const result: Record<string, string> = {};
+  for (const [name, model, voice] of [["gemini", VENICE_GEMINI, "Kore"], ["plain", VENICE_PLAIN, "bf_emma"]] as const) {
+    const t0 = Date.now();
+    try { const pcm = pcm24(await veniceSpeech(model, "Ready.", voice, 20_000)); result[name] = pcm && pcm.length > 2000 ? `ok ${Date.now() - t0} ms` : "no usable audio"; }
+    catch (e) { result[name] = (e as Error).message.slice(0, 120); }
+  }
+  probed = { at: Date.now(), result };
+  return result;
 }
 const BACKUP_RESERVE_MS = 10_000; // kept back so the other provider's voice can still be tried
 
@@ -395,6 +449,9 @@ export async function synthLine(bookId: string, character: string, text: string,
     const last = await stepTake(script, voice, direction, Math.min(12_000, left()));
     if (last) { voiceSource.set(last, "backup"); return last; }
   }
+  // Nothing spoke in a character's voice anywhere: the plain voice, so the line is never silent.
+  const plain = left() > 2_000 ? await plainTake(script, sheet?.voice ?? GEMINI_VOICE[voice], Math.min(15_000, left())) : null;
+  if (plain) { voiceSource.set(plain, "backup"); return plain; }
   return null;
 }
 
