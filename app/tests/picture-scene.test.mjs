@@ -29,3 +29,16 @@ test('in a talk, the world\'s answer joins the talk instead of floating over the
   // "Burgess orders the wards doubled" was drawn over Burgess's own line.
   assert.match(player, /if \(c\.ripple\) \{ const said = c\.ripple; setHistory\(\(h\) => \[\.\.\.h, \{ role: "narration", text: said \}\]\); \}/);
 });
+
+test('naked figures the moment calls for never undress the person named beside them', () => {
+  // "Roderick Burgess: Naked... women?" was cut at the dots into a sentence naming him, and Venice drew him naked.
+  const BARE = new Function('return ' + route.match(/const BARE = (\/.*\/i);/)[1])();
+  const OTHERS = new Function('return ' + route.match(/const BARE_OTHERS = (\/.*\/gi);/)[1])();
+  const bareSentences = (t) => t.split(/(?<=[^.…][.!?])\s+|\n+/).map((x) => x.replace(OTHERS, ' ')).filter((x) => BARE.test(x));
+  assert.deepEqual(bareSentences('Roderick Burgess: Naked... women? Demons in my own dream... no.'), []);
+  assert.deepEqual(bareSentences('I casted a spell bring him in to dream instantly being held back by demonic naked ladies'), []);
+  assert.deepEqual(bareSentences('I have turn your minions into hot naked women! Go enjoy lucifer its all yours'), []);
+  assert.equal(bareSentences('Miss Forcible strips naked on the lawn as if answering a cue.').length, 1, 'she still is');
+  assert.match(route, /split\(\/\(\?<=\[\^\.…\]\[\.!\?\]\)\s\+\|\n\+\/\)\.map\(\(x\) => x\.replace\(BARE_OTHERS, " "\)\)/);
+  assert.match(route, /if \(madeUp && \(bare\.length \|\| extrasBare\)\) \{ const r = await onVenice\(\); if \(r\) return r; \}/, 'naked extras go to Venice');
+});
