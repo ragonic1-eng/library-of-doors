@@ -397,7 +397,12 @@ export async function POST(req: Request) {
   const near = roam.length && im ? presentAt(book, im, here) : cast;
   // Anyone of the book her words or the beat bring in may be drawn, even outside their own scene (owner's play,
   // 2026-11-27: "that is mr bobo at the window looking at you" in the parlour drew a dog, as he was not of that scene).
-  const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? []), ...characterKeys(book.id).filter((k) => named(story, k, getCharacter(book.id, k)!))])];
+  // Never a card that is several people, and a name that only holds a shorter one ("Young Miss Forcible" holds "Miss
+  // Forcible") only when it is said in full (live, 2026-11-27 20:20: "Miss Forcible" brought in her young double).
+  const namedHere = characterKeys(book.id).filter((k) => { const c = getCharacter(book.id, k)!; return !c.speakers && named(story, k, c); });
+  const said = story.toLowerCase(), nameLow = (k: string) => getCharacter(book.id, k)!.name.toLowerCase();
+  const broughtIn = namedHere.filter((k) => said.includes(nameLow(k)) || !namedHere.some((j) => j !== k && nameLow(k).includes(nameLow(j))));
+  const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? []), ...broughtIn])];
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator").map((p) => ({ ...p, look: p.card.look ?? looks0[p.key] }));

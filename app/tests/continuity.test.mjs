@@ -27,7 +27,8 @@ test('who is undressed stays so until the story dresses them, for every later pi
 });
 
 test('anyone her words bring in may be drawn, even outside their scene', () => {
-  assert.match(route, /\.\.\.characterKeys\(book\.id\)\.filter\(\(k\) => named\(story, k, getCharacter\(book\.id, k\)!\)\)/, 'Mr Bobo at the parlour window');
+  assert.match(route, /const broughtIn = namedHere\.filter\(\(k\) => said\.includes\(nameLow\(k\)\) \|\| !namedHere\.some/, 'Mr Bobo at the parlour window; "Miss Forcible" never brings her young double');
+  assert.match(route, /return !c\.speakers && named\(story, k, c\);/, 'never a card that is several people');
 });
 
 test('Venice draws everyone of the moment from their own sheets, each face given up close, before the old single picture', () => {
