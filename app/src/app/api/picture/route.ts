@@ -204,12 +204,12 @@ function namedAt(text: string, key: string, card: CharacterCard): number {
 }
 
 const PLAN_SCHEMA = {
-  type: "object", additionalProperties: false, required: ["moment", "camera", "heroine", "undressed", "people", "things", "lasting", "contact", "light"],
+  type: "object", additionalProperties: false, required: ["moment", "camera", "heroine", "undressed", "people", "things", "lasting", "contact", "light", "extras"],
   properties: {
     moment: { type: "string" }, camera: { type: "string" }, heroine: { type: "string" }, undressed: { type: "array", items: { type: "string" } },
     people: { type: "array", items: { type: "object", additionalProperties: false, required: ["key", "where", "pose", "hands", "face"], properties: { key: { type: "string" }, where: { type: "string" }, pose: { type: "string" }, hands: { type: "string" }, face: { type: "string" } } } },
     things: { type: "array", items: { type: "string" } }, lasting: { type: "array", items: { type: "string" } },
-    contact: { type: "string" }, light: { type: "string" },
+    contact: { type: "string" }, light: { type: "string" }, extras: { type: "array", items: { type: "string" } },
   },
 };
 
@@ -224,6 +224,7 @@ async function planShot(a: { title: string; place: string; line: string; meant: 
 - "people": for each person in the frame, by "key": where they stand in the room (and how far from her), pose, what each hand does, the look on their face.
 - "things": every object the moment needs, each with how it looks (what she named or used, what changed).
 - "lasting": what stays changed from earlier and can be seen here ([] if none).
+- "extras": figures the moment itself calls for who are none of the people listed (a crowd, guards, creatures or people her magic or her words made appear), each with how many and how they look; [] if none. Never one of the listed people, never her.
 - "contact": every place where a hand, body or foot touches something or someone, said so that it rests on it.
 - "light": where the light comes from in this instant.
 - "undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant, by what the story says now or earlier (stripped, flashing, bathing, a gown fallen open, still naked from before); [] when nobody's do. Judge it from the story, not from any one word.
@@ -237,7 +238,7 @@ A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT (the owner's rule, whatever the words
       const t = j.choices?.[0]?.message?.content ?? "";
       const plan = tidyPlan(JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)));
       if (!plan) throw new Error("no usable plan");
-      console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms (${plan.people.length} in frame)`);
+      console.log(`picture: shot planned by ${model} in ${Date.now() - T0} ms (${plan.people.length} in frame${plan.extras.length ? `, extras: ${plan.extras.join("; ").slice(0, 120)}` : ""})`);
       return plan;
     } catch (e) {
       console.error(`picture: planner ${model} failed:`, (e as Error).message.slice(0, 120));
@@ -358,13 +359,13 @@ export async function POST(req: Request) {
 
   // What the phone sends since 2026-11-21: her act, the whole beat (who said what), the stretch's record and what stays
   // done in the house. An older phone sends only `text` (her act and one narrator paragraph).
-  const line = clean(raw?.line, 500);
+  let line = clean(raw?.line, 500);
   const beat = (Array.isArray(raw?.beat) ? raw.beat : []).filter((p: unknown): p is { who: string; text: string } => !!p && typeof (p as { text?: unknown }).text === "string").slice(0, 6).map((p: { who: string; text: string }) => ({ who: clean(p.who, 40), text: clean(p.text, 500) }));
   const memo = clean(raw?.memo, 2400);
   const lastShot = clean(raw?.lastShot, 160); // the shot of the picture on her screen now (X-Shot of the last answer)
   // How the reader read her line before the beat was written (lib/server/understand.ts, readHer): the planner gets it too.
   const mt = raw?.meant && typeof raw.meant === "object" ? (raw.meant as Record<string, unknown>) : null;
-  const meant = mt ? { to: clean(mt.to, 60), says: clean(mt.says, 240), does: clean(mt.does, 240), wants: clean(mt.wants, 240), tone: clean(mt.tone, 40), see: mt.see === true } : null;
+  let meant = mt ? { to: clean(mt.to, 60), says: clean(mt.says, 240), does: clean(mt.does, 240), wants: clean(mt.wants, 240), tone: clean(mt.tone, 40), see: mt.see === true } : null;
   const marks = (Array.isArray(raw?.marks) ? raw.marks : []).filter((m: unknown): m is string => typeof m === "string").slice(-16).map((m: string) => clean(m, 160));
 
   // The room she is standing in: in free play the place she walked to, else where the stretch began (its own picture),
@@ -393,8 +394,12 @@ export async function POST(req: Request) {
   const wears = ((WARDROBE as Record<string, { from: string; to: string; look: string }[]>)[book.id] ?? []).find((w) => order.indexOf(w.from) >= 0 && order.indexOf(w.from) <= nth && nth <= order.indexOf(w.to))?.look ?? "";
   const beatText = beat.length ? beat.map((p: { who: string; text: string }) => (p.who === "narrator" ? p.text : `${getCharacter(book.id, p.who)?.name ?? p.who}: ${p.text}`)).join("\n") : moment;
 
-  // A sexual act in her words or the beat is never drawn (owner's play, 2026-11-24): she is told the picture will not come.
-  if (SEX_ACT.test([line, beatText, moment].join(" "))) { console.log("picture: not drawn, a sexual act"); return NextResponse.json({ error: "refused" }, { status: 422 }); }
+  // A sexual act in the beat or the moment to be drawn is never drawn (owner's play, 2026-11-24): she is told the picture
+  // will not come. One that is only in her own words is not drawn either, but the scene is (owner's play, 2026-11-27: "I
+  // saw you masturbating" refused the fog where Miss Forcible only stood with her gown's slit open): her words and the
+  // reader's note of them stay out of the plan, which follows the beat; the gate still fails any sexual act it sees.
+  if (SEX_ACT.test([beatText, moment].join(" "))) { console.log("picture: not drawn, a sexual act"); return NextResponse.json({ error: "refused" }, { status: 422 }); }
+  if (line && SEX_ACT.test(line)) { console.log("picture: her words name a sexual act: the scene is drawn without them"); line = ""; if (meant) meant = null; }
   // Who is undressed now, from this moment and from what stays done (owner, 2026-11-24: "Same scene diff outfit").
   const bare = undressedNow([line, beatText, moment, ...marks], people).filter((k) => !young.has(k));
 
@@ -424,11 +429,15 @@ export async function POST(req: Request) {
       ...plan.people.map((x) => { const p = withSheets.find((w) => w.key === x.key); return p ? `- ${who(p)}: ${x.where}; ${x.pose}; hands: ${x.hands}; face: ${x.face}.` : ""; }).filter(Boolean),
       plan.things.length ? `- Things in the frame: ${plan.things.join("; ")}.` : "",
       plan.lasting.length ? `- Still to be seen from before: ${plan.lasting.join("; ")}.` : "",
+      plan.extras.length ? `- Also in the frame, as the moment calls for (none of the people above): ${plan.extras.join("; ")}.` : "",
       `- Contact: ${plan.contact}`,
       `- Light: ${plan.light}`,
     ].filter(Boolean).join("\n")
     : `THE MOMENT: ${moment}${withSheets.length ? `\nTHE PEOPLE: ${withSheets.map(who).join("; ")}.` : ""}`;
-  const nobody = withSheets.length ? `ONLY these people: ${withSheets.map((p) => p.card.name).join(", ")}. Nobody else, and of the heroine nothing but at most her own hands.` : "Nobody at all: only the place, and at most her own hands.";
+  // The figures the moment itself calls for (her magic's creatures, a crowd) are in it too (owner's play, 2026-11-27: the
+  // demon women she conjured round Burgess were left out, strangers were drawn instead, and the gate failed them).
+  const extras = plan?.extras.length ? ` and the figures the moment calls for (${plan.extras.join("; ").slice(0, 200)})` : "";
+  const nobody = withSheets.length ? `ONLY these people: ${withSheets.map((p) => p.card.name).join(", ")}${extras}. Nobody else, and of the heroine nothing but at most her own hands.` : extras ? `Only the figures the moment calls for${extras.replace(/^ and the figures the moment calls for/, "")}: nobody else, and of the heroine at most her own hands.` : "Nobody at all: only the place, and at most her own hands.";
   const prompt = [
     room
       ? `Make a NEW film still of this moment in the place of PICTURE 1 (${(place?.describe ?? where).slice(0, 400) || "the place she is in"}): the same place, furniture, walls, colours and light, and the same camera look; you may move the camera to show the moment, but never to another place. Furniture stays where it belongs (an armchair never stands in a garden).`
@@ -525,6 +534,7 @@ export async function POST(req: Request) {
       inPic.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${inPic.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
       words.length ? ` Also there: ${words.join("; ").slice(0, 160)}.` : "",
       things ? ` In the frame, as before: ${things.slice(0, 220)}.` : "",
+      plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 200)}.` : "",
       " Each person appears exactly once; nobody else. Shown as the story says, nothing covered; whatever of her shows is fully dressed. Real adult anatomy, five fingers, nothing passing through anything. Photorealistic 35mm film still, muted colours, film grain, no text.",
     ].join("").slice(0, 1500);
     // The gate, as for every picture (same room, everyone once, bodies, no stray parts, her figure absent). A failed
@@ -538,7 +548,8 @@ export async function POST(req: Request) {
     const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ")
       // and nobody else: a stranger in it fails it (2026-11-27 13:43: a blonde woman drawn as Miss Forcible was shown, as
       // only Miss Spink was described to the gate).
-      + ` | NOBODY ELSE is meant to be in this picture: any other person in it (a second woman, a stranger, anyone whose face and hair match none of these) makes this false.`;
+      + (plan?.extras.length ? ` | Also meant to be there (no one in particular, as the moment calls for): ${plan.extras.join("; ").slice(0, 200)}` : "")
+      + ` | NOBODY ELSE is meant to be in this picture: any other person in it (a second woman, a stranger, anyone whose face and hair match none of these${plan?.extras.length ? " and who is none of the figures just named" : ""}) makes this false.`;
     const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
     if (v) after(() => chargeVenice());

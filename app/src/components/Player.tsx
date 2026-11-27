@@ -1574,7 +1574,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         const c = sc.conversation.consequences?.[tag];
         if (!c) continue;
         p = applyConsequence(p, book.id, who, tag, c);
-        showRipple(c.ripple);
+        // In a talk the world's answer joins the talk itself, under the line that caused it (owner's play, 2026-11-27:
+        // floating at the top, "Burgess orders the wards doubled" was drawn over Burgess's own words).
+        if (c.ripple) { const said = c.ripple; setHistory((h) => [...h, { role: "narration", text: said }]); }
       }
       p = adjustRelation(p, who, reply.trust_delta ?? 0, reply.fear_delta ?? 0);
       p = remember(p, reply.memory_note);
