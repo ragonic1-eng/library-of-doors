@@ -5,7 +5,7 @@ import { misnamed } from "@/lib/story/misname";
 import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, meantBlock, portraitBlock, portraitOf, readHer } from "@/lib/server/understand";
+import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, meantBlock, whoIs, portraitBlock, portraitOf, readHer } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
@@ -260,7 +260,7 @@ export async function POST(req: Request) {
   // And what she means, read once before anything is written (lib/server/understand.ts, readHer), at the same time.
   const [heard, meant] = await Promise.all([
     mockMode || !did ? null : lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] }),
-    mockMode || !did || body.steer ? null : readHer(did, { name: body.profile.name, people: near.map((k) => cast[k]?.name ?? k), last: body.turns.filter((t) => t.role === "story").at(-1)?.text ?? "" }),
+    mockMode || !did || body.steer ? null : readHer(did, { name: body.profile.name, people: near.map((k) => whoIs(cast[k], k)), last: body.turns.filter((t) => t.role === "story").at(-1)?.text ?? "", before: body.turns.filter((t) => t.role === "player").at(-1)?.text }),
   ]);
   const messages = [
     { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf, heard, memo: body.memo, told: body.turns.filter((t) => t.role === "story").map((t) => t.text) }) },

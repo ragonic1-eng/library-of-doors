@@ -6,7 +6,7 @@ import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voi
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
-import { adultFirst, lookUp, lookupBlock, meantBlock, portraitBlock, readHer as readMeaning } from "@/lib/server/understand";
+import { adultFirst, lookUp, lookupBlock, meantBlock, portraitBlock, readHer as readMeaning, whoIs } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW_TALK, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
@@ -194,7 +194,7 @@ export async function POST(req: Request) {
   const live = body.mode === "talk" && !body.prefetch && !!body.playerLine?.trim();
   const [heard, meant] = await Promise.all([
     live ? lookUp(body.playerLine!, { id: book.id, known: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], sources: () => [book, card] }, 6_000) : null,
-    live ? readMeaning(body.playerLine!, { name: body.profile.name, people: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], last: lastCharacterLine }) : null,
+    live ? readMeaning(body.playerLine!, { name: body.profile.name, people: [whoIs(card, card.name), ...(scene.conversation?.watchers ?? []).map((w) => whoIs(getCharacter(book.id, w), w))], last: lastCharacterLine, before: body.history.filter((t) => t.role === "player").at(-1)?.text }) : null,
   ]);
   const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, heard });
 

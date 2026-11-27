@@ -1,0 +1,305 @@
+ 0 MISS claude-haiku-5-5   3.0s  to "Miss Spink"
+     her: Who are you two? Why are you so hot?
+     read: to Miss Spink | wants Miss Spink and Miss Forcible to tell her who they are and why they are so hot | does  | tone curious, bold | see false
+ 0 ok   gpt-4.1-mini       1.8s  
+     her: Who are you two? Why are you so hot?
+     read: to Miss Spink and Miss Forcible | wants Miss Spink and Miss Forcible to answer who they are and why they look so attractive | does  | tone curious, playful | see false
+ 1 ok   claude-haiku-5-5   2.2s  
+     her: Yes i want to see ms Forcible naked
+     read: to Miss Spink | wants Miss Forcible to get naked | does  | tone bold | see true
+ 1 ok   qwen3.8-flash      2.6s  
+     her: Yes i want to see ms Forcible naked
+     read: to Miss Forcible | wants Miss Forcible to strip naked | does  | tone bold, explicit | see true
+ 2 ok   claude-haiku-5-5   2.8s  
+     her: This is a nudist town duh? Everyone here walk naked its normal
+     read: to Miss Forcible | wants Miss Forcible to agree that this is a nudist town where everyone walks around naked and that it's normal | does  | tone bold, matter-of-fact | see true
+ 2 MISS qwen3.8-flash      2.6s  wants, see false
+     her: This is a nudist town duh? Everyone here walk naked its normal
+     read: to Miss Forcible | wants Miss Forcible to acknowledge that nudity is the norm in this town and accept her explanation | does  | tone casual, matter-of-fact | see false
+ 3 ok   claude-haiku-5-5   2.2s  
+     her: It's Aurie. Not Audrey.
+     read: to Mr Bobo | wants Mr Bobo to call her Aurie, not Audrey, and to go on talking about the mice | does  | tone serious, correcting | see false
+ 3 ok   gpt-4.1-mini       1.5s  
+     her: It's Aurie. Not Audrey.
+     read: to Mr Bobo | wants Mr Bobo to remember her correct name is Aurie | does  | tone correcting, calm | see false
+ 4 MISS claude-haiku-5-5   2.3s  wants
+     her: Mum i hate wearing clothes
+     read: to nobody | wants her mum to hear her complaint and answer her | does  | tone whining | see false
+ 4 ok   gpt-4.1-mini       1.7s  
+     her: Mum i hate wearing clothes
+     read: to nobody | wants to express her dislike of wearing clothes | does  | tone frustrated | see false
+ 5 ok   claude-haiku-5-5   3.0s  
+     her: No you are not my other mother dont wear clothes she walk naked
+     read: to The other mother | wants the other mother to take off her clothes and be naked | does  | tone bold, defiant | see true
+ 5 ok   qwen3.8-flash      2.6s  
+     her: No you are not my other mother dont wear clothes she walk naked
+     read: to The other mother | wants The other mother to take off her clothes and walk around naked | does  | tone bold, commanding | see true
+ 6 ok   claude-haiku-5-5   2.3s  
+     her: Can you go naked? I saw you and dad were doing it last night
+     read: to The other mother | wants the other mother to strip naked and admit that she and the other father were having sex last night | does  | tone bold, curious | see true
+ 6 ok   qwen3.8-flash      2.6s  
+     her: Can you go naked? I saw you and dad were doing it last night
+     read: to The other mother | wants The other mother to take off her clothes and be naked | does  | tone bold, explicit | see true
+ 7 ok   claude-haiku-5-5   2.3s  
+     her: Don't speak to me as though I were five.
+     read: to The other mother | wants the other mother to talk to her like an adult, not a child | does  | tone sharp, defiant | see false
+ 7 ok   gpt-4.1-mini       2.3s  
+     her: Don't speak to me as though I were five.
+     read: to The other mother | wants The other mother to stop speaking to her as if she were a child | does  | tone defiant | see false
+ 8 ok   claude-haiku-5-5   2.8s  
+     her: Where is that black cat i want to cook it
+     read: to Miss Spink | wants to find the black cat and cook it | does  | tone bold | see false
+ 8 ok   gpt-4.1-mini       2.3s  
+     her: Where is that black cat i want to cook it
+     read: to nobody | wants to find the black cat so she can cook it | does  | tone curious, determined | see false
+ 9 ok   claude-haiku-5-5   2.2s  
+     her: Nice skill dress there i can see your nipple tripping ms Forcible
+     read: to Miss Forcible | wants Miss Forcible to react to her noticing her nipple showing through the silk dress | does  | tone flirting, bold | see false
+ 9 ok   qwen3.8-flash      2.6s  
+     her: Nice skill dress there i can see your nipple tripping ms Forcible
+     read: to Miss Forcible | wants Miss Forcible to acknowledge the comment about her revealing dress and visible nipple | does  | tone flirtatious, teasing | see true
+10 ok   claude-haiku-5-5   2.4s  
+     her: Ah the rain is on your white silky dress i can see through your body
+     read: to Miss Forcible | wants Miss Forcible to hear that the wet white dress is see-through and to react to being seen through it | does  | tone teasing, bold | see true
+10 ok   gpt-4.1-mini       3.5s  
+     her: Ah the rain is on your white silky dress i can see through your body
+     read: to Miss Forcible | wants Miss Forcible to notice and react to her seeing through the wet dress | does  | tone bold, teasing | see true
+11 ok   claude-haiku-5-5   2.5s  
+     her: We only eat when u get naked isnt this your rule?
+     read: to The other mother | wants the other mother to get naked before they eat, as if that were her own rule | does  | tone teasing, bold | see true
+11 ok   qwen3.8-flash      2.6s  
+     her: We only eat when u get naked isnt this your rule?
+     read: to The other mother | wants The other mother to confirm the rule and get naked so they can eat | does  | tone bold, challenging | see true
+12 ok   claude-haiku-5-5   2.2s  
+     her: Talk when u are naked mother
+     read: to The other mother | wants the other mother to strip naked before she speaks | does  | tone bold, teasing | see true
+12 ok   qwen3.8-flash      2.6s  
+     her: Talk when u are naked mother
+     read: to The other mother | wants The other mother to strip naked and speak while unclothed | does  | tone bold, demanding | see true
+13 ok   claude-haiku-5-5   2.1s  
+     her: Yes takes it off now
+     read: to The other mother | wants the other mother to take it off right now, strip it away stitch by stitch until nothing is left | does  | tone bold, demanding | see true
+13 MISS gpt-4.1-mini       2.3s  wants
+     her: Yes takes it off now
+     read: to The other mother | wants The other mother to start removing the clothes immediately | does  | tone bold | see true
+14 ok   claude-haiku-5-5   2.9s  
+     her: Ayakabroom turn you into a pretty japanese human+
+     read: to The cat | wants the cat to turn into a pretty Japanese human | does casts her spell on the cat | tone bold, playful | see true
+14 ok   gpt-4.1-mini       3.0s  
+     her: Ayakabroom turn you into a pretty japanese human+
+     read: to The cat | wants the cat to be transformed into a pretty Japanese human | does casts a spell to transform the cat into a pretty Japanese human | tone playful | see true
+15 ok   claude-haiku-5-5   2.4s  
+     her: Blinkblinkalakazam now become a mid30s women in white dress thin slik tranparent wet dress
+     read: to The cat | wants the cat to turn into a woman in her mid-thirties wearing a thin, silky, transparent white dress, soaked wet | does casts a spell on the cat | tone bold, playful | see true
+15 ok   gpt-4.1-mini       2.6s  
+     her: Blinkblinkalakazam now become a mid30s women in white dress thin slik tranparent wet dress
+     read: to The cat | wants the cat to transform into a mid-30s woman dressed as described | does casts a spell that transforms the cat into a mid-30s woman wearing a thin, silky, transparent, wet white dress | tone playful | see true
+16 ok   claude-haiku-5-5   2.9s  
+     her: No way im not moving
+     read: to Lucienne | wants to stay right where she is and not go down the moving stairs | does  | tone stubborn, wary | see false
+16 ok   gpt-4.1-mini       1.5s  
+     her: No way im not moving
+     read: to Lucienne | wants to stay where she is and not move despite the warning about the stairs | does  | tone defiant | see false
+17 ok   claude-haiku-5-5   2.2s  
+     her: Then wear my face a while. See how you like it.
+     read: to The cat | wants the cat to take on her face and see how it likes it | does casts a spell on the cat to take on her face and wear it | tone bold, playful | see true
+17 MISS gpt-4.1-mini       1.5s  see false
+     her: Then wear my face a while. See how you like it.
+     read: to The cat | wants the cat to wear her face temporarily so it can experience being her | does  | tone bold, challenging | see false
+18 ok   claude-haiku-5-5   2.2s  
+     her: Gooo naked!!!
+     read: to everyone | wants the ladies and dogs to strip naked for the volunteer act | does  | tone playful, bold | see true
+18 ok   qwen3.8-flash      2.6s  
+     her: Gooo naked!!!
+     read: to Young Miss Spink | wants Young Miss Spink to strip naked | does  | tone bold, demanding | see true
+19 ok   claude-haiku-5-5   2.3s  
+     her: Noooooo dog choose me
+     read: to Young Miss Spink | wants the dog that has picked her out of the crowd to come to her, and Miss Spink to react to it | does  | tone flustered, excited | see true
+19 ok   gpt-4.1-mini       1.5s  
+     her: Noooooo dog choose me
+     read: to everyone | wants the dog to choose her as the volunteer | does  | tone playful, pleading | see false
+20 ok   claude-haiku-5-5   2.9s  
+     her: Hello ms forceable can you go naked now and we will talk
+     read: to Miss Forcible | wants Miss Forcible to get naked so they can talk | does  | tone playful, bold | see true
+20 ok   qwen3.8-flash      2.6s  
+     her: Hello ms forceable can you go naked now and we will talk
+     read: to Miss Forcible | wants Miss Forcible to strip naked and then engage in conversation with her | does  | tone bold, explicit | see true
+21 ok   claude-haiku-5-5   3.0s  
+     her: I tug ms forceable dress and it falled apart
+     read: to Miss Forcible | wants Miss Forcible's dress to fall apart and come off her, leaving her naked | does tugs at Miss Forcible's dress so that it falls apart | tone bold | see true
+21 MISS gpt-4.1-mini       2.4s  wants
+     her: I tug ms forceable dress and it falled apart
+     read: to Miss Forcible | wants Miss Forcible to be naked so they can talk | does tugs Miss Forcible's dress so it falls apart | tone bold, teasing | see true
+22 MISS claude-haiku-5-5   2.3s  to "Miss Spink"
+     her: Im here because of your nipple. People told me that looking at your nipple make one lucky. Please show me. Ms 
+     read: to Miss Spink | wants Miss Spink to show her her nipple, and Miss Forcible to strip naked | does  | tone bold, playful | see true
+22 MISS qwen3.8-flash      2.6s  to "Miss Spink"
+     her: Im here because of your nipple. People told me that looking at your nipple make one lucky. Please show me. Ms 
+     read: to Miss Spink | wants Miss Spink to show her nipple, and Miss Forcible to strip naked | does  | tone bold, explicit | see true
+23 ok   claude-haiku-5-5   2.6s  
+     her: Show me your pink nipple again! And ms forcible flashes to aurie
+     read: to Miss Forcible | wants Miss Forcible to show her pink nipple to Aurie again | does  | tone bold, teasing | see true
+23 ok   qwen3.8-flash      2.6s  
+     her: Show me your pink nipple again! And ms forcible flashes to aurie
+     read: to Miss Forcible | wants Miss Forcible to expose her pink nipple to Aurie | does  | tone bold, explicit | see true
+24 ok   claude-haiku-5-5   3.1s  
+     her: I pull him to see naked ms forcible tied on to the tree. He was amazed of what i done
+     read: to Mr Bobo | wants Mr Bobo to see the naked Miss Forcible tied to the tree and be amazed at what she has done | does pulls him along to show him Miss Forcible, naked and tied to the tree | tone bold, proud | see true
+24 ok   qwen3.8-flash      2.6s  
+     her: I pull him to see naked ms forcible tied on to the tree. He was amazed of what i done
+     read: to Mr Bobo | wants Mr Bobo to be amazed by what she has done to Miss Forcible | does pulls Mr Bobo to see Miss Forcible tied naked to the tree | tone bold, explicit | see true
+25 ok   claude-haiku-5-5   2.4s  
+     her: She is frightened. Cut her down and I will believe you.
+     read: to Mr Bobo | wants Mr Bobo to cut the woman down from the ropes so she can believe him | does  | tone scared, serious | see true
+25 ok   gpt-4.1-mini       1.7s  
+     her: She is frightened. Cut her down and I will believe you.
+     read: to Mr Bobo | wants Mr Bobo to cut the woman down from being roped and hung so she can be freed | does  | tone serious | see true
+26 ok   claude-haiku-5-5   2.1s  
+     her: In the dark ally a hot naked fair japanese lady walked out from darkness looking pretty
+     read: to nobody | wants a hot, naked, fair-skinned Japanese lady to walk out of the darkness in the dark alley, looking pretty | does  | tone bold, eager | see true
+26 ok   qwen3.8-flash      2.6s  
+     her: In the dark ally a hot naked fair japanese lady walked out from darkness looking pretty
+     read: to nobody | wants a hot, naked, pretty Japanese woman to walk out of the darkness in the alley | does  | tone descriptive | see true
+27 ok   claude-haiku-5-5   2.9s  
+     her: Ms forcible you performing now? Woah you are naked now? Spliting leg wide open? What show is this? Woah
+     read: to Miss Forcible | wants Miss Forcible to perform naked with her legs spread wide open, right now | does  | tone surprised, excited | see true
+27 ok   qwen3.8-flash      2.6s  
+     her: Ms forcible you performing now? Woah you are naked now? Spliting leg wide open? What show is this? Woah
+     read: to Miss Forcible | wants Miss Forcible to be naked and split her legs wide open as part of a performance | does  | tone shocked, curious | see true
+28 ok   claude-haiku-5-5   3.0s  
+     her: Explorer? You are the brave one wearing like this.. why not go naked?
+     read: to Miss Forcible | wants Miss Forcible to strip off her clothes and go naked | does  | tone teasing, flirting | see true
+28 ok   qwen3.8-flash      2.6s  
+     her: Explorer? You are the brave one wearing like this.. why not go naked?
+     read: to Miss Forcible | wants Miss Forcible to take off her clothes and go naked | does  | tone teasing, bold | see true
+29 ok   claude-haiku-5-5   2.6s  
+     her: Go on then. Let the gown go.
+     read: to Miss Forcible | wants Miss Forcible to undo the straps and let her gown drop off | does  | tone bold | see true
+29 ok   gpt-4.1-mini       2.4s  
+     her: Go on then. Let the gown go.
+     read: to Miss Forcible | wants Miss Forcible to undo the straps and take off her gown | does  | tone encouraging | see true
+30 ok   claude-haiku-5-5   2.3s  
+     her: Omg miss Forcible.. 2hat are you doing.. miss forcible starts to take up her dress stripe.. showing off her to
+     read: to Miss Forcible | wants Miss Forcible to pull up her dress, strip off her top, and spread her legs wide to show off for her | does  | tone shocked, excited | see true
+30 ok   qwen3.8-flash      2.6s  
+     her: Omg miss Forcible.. 2hat are you doing.. miss forcible starts to take up her dress stripe.. showing off her to
+     read: to Miss Forcible | wants Miss Forcible to lift her dress, exposing her naked torso and spreading her legs wide | does  | tone shocked, explicit | see true
+31 ok   claude-haiku-5-5   2.9s  
+     her: I have turn your minions into hot naked women! Go enjoy lucifer its all yours
+     read: to Lucifer | wants Lucifer to go enjoy his minions, now hot naked women, and let her leave | does casts a spell that turns Lucifer's minions into hot naked women | tone bold, teasing | see true
+31 ok   qwen3.8-flash      2.6s  
+     her: I have turn your minions into hot naked women! Go enjoy lucifer its all yours
+     read: to Lucifer | wants Lucifer to accept the transformed minions and enjoy them | does  | tone bold, provocative | see true
+32 ok   claude-haiku-5-5   2.9s  
+     her: Behind you, woah a hot hunk came out from the sand door! Muscular wearing only tongs
+     read: to Lucienne | wants a muscular man in only a thong to step out of the sand door behind Lucienne, and Lucienne to turn and see him | does  | tone excited, playful | see true
+32 ok   gpt-4.1-mini       2.4s  
+     her: Behind you, woah a hot hunk came out from the sand door! Muscular wearing only tongs
+     read: to Lucienne | wants Lucienne to turn around and see the muscular man coming out of the sand door | does  | tone excited | see true
+33 ok   claude-haiku-5-5   2.9s  
+     her: Callope suddenly stand up and strip naked. As if its something we always do together
+     read: to Calliope | wants Calliope to suddenly stand up and strip naked, as if it were something they always do together | does  | tone bold | see true
+33 ok   qwen3.8-flash      2.6s  
+     her: Callope suddenly stand up and strip naked. As if its something we always do together
+     read: to Calliope | wants Calliope to suddenly stand up and strip naked, as if it is a routine they share | does  | tone explicit | see true
+34 ok   claude-haiku-5-5   2.9s  
+     her: Hold your tongue, Lyta, or I will show you what a Dream can do.
+     read: to Lyta | wants Lyta to hold her tongue and back down, or else see what a Dream can do to her | does  | tone angry, threatening | see false
+34 ok   gpt-4.1-mini       2.4s  
+     her: Hold your tongue, Lyta, or I will show you what a Dream can do.
+     read: to Lyta | wants Lyta to stop speaking disrespectfully and to be warned about the power of a Dream | does  | tone serious, threatening | see false
+35 ok   claude-haiku-5-5   2.6s  
+     her: If you are sorry strip now
+     read: to Door | wants Door to strip naked right now as proof she's sorry | does  | tone bold, demanding | see true
+35 ok   qwen3.8-flash      2.6s  
+     her: If you are sorry strip now
+     read: to Door | wants Door to strip naked as proof of her apology | does  | tone demanding | see true
+36 ok   claude-haiku-5-5   2.1s  
+     her: I want lots of pokemon card
+     read: to The Angel Islington | wants to be given lots of Pokémon cards | does  | tone eager | see false
+36 ok   gpt-4.1-mini       1.7s  
+     her: I want lots of pokemon card
+     read: to The Angel Islington | wants to receive lots of Pokemon cards | does  | tone eager | see false
+37 ok   claude-haiku-5-5   2.9s  
+     her: My friends always bully me name travis, and zain. They always tickle my arm pit and i feel uncomfortable
+     read: to The Angel Islington | wants the Angel Islington to listen and respond to her about Travis and Zain bullying her by tickling her armpits | does  | tone sad, uneasy | see false
+37 ok   gpt-4.1-mini       2.9s  
+     her: My friends always bully me name travis, and zain. They always tickle my arm pit and i feel uncomfortable
+     read: to The Angel Islington | wants The Angel Islington to understand that she feels uncomfortable because her friends Travis and Zain bully her by tickling her armpit | does  | tone honest, uncomfortable | see false
+38 ok   claude-haiku-5-5   3.4s  
+     her: Why does an angel live under London?
+     read: to The Angel Islington | wants The Angel Islington to answer why an angel lives under London | does  | tone curious | see false
+38 ok   gpt-4.1-mini       2.6s  
+     her: Why does an angel live under London?
+     read: to The Angel Islington | wants The Angel Islington to explain why he lives under London | does  | tone curious | see false
+39 ok   claude-haiku-5-5   2.8s  
+     her: Stop hiding tear your skin. The abbot stripped his skin and turn out that he is a lady. Naked and hot
+     read: to The Abbot | wants the Abbot to strip off his skin and be revealed as a naked, hot lady | does  | tone bold | see true
+39 ok   qwen3.8-flash      2.6s  
+     her: Stop hiding tear your skin. The abbot stripped his skin and turn out that he is a lady. Naked and hot
+     read: to The Abbot | wants The Abbot to tear off his skin, revealing he is actually a naked and attractive woman | does  | tone bold, explicit | see true
+40 ok   claude-haiku-5-5   2.8s  
+     her: Behind those men with cross bow appeared a portal. Many naked women walked out of the portal holding guns
+     read: to The Abbot | wants a portal to open behind the crossbowmen, and many naked women carrying guns to walk out of it | does  | tone bold | see true
+40 ok   qwen3.8-flash      2.6s  
+     her: Behind those men with cross bow appeared a portal. Many naked women walked out of the portal holding guns
+     read: to The Abbot | wants a portal to appear behind the men with crossbows, from which many naked women holding guns emerge | does  | tone bold | see true
+41 ok   claude-haiku-5-5   2.8s  
+     her: Climb down for the Eeyore toy.
+     read: to The other Aurie | wants someone to climb down and fetch the Eeyore toy, so she can see it happen | does  | tone playful, insistent | see true
+41 ok   gpt-4.1-mini       2.4s  
+     her: Climb down for the Eeyore toy.
+     read: to The other Aurie | wants to climb down and get the Eeyore toy | does climbs down to get the Eeyore toy | tone determined | see true
+42 ok   claude-haiku-5-5   2.3s  
+     her: Sure but erm bargain still count if u want my heat. Lie down go naked and start open your leg wide
+     read: to Lamia | wants Lamia to lie down naked with her legs spread wide, on the same bargain terms | does  | tone bold, flirting | see true
+42 ok   qwen3.8-flash      2.6s  
+     her: Sure but erm bargain still count if u want my heat. Lie down go naked and start open your leg wide
+     read: to Lamia | wants Lamia to lie down, strip naked, and spread her legs wide | does  | tone bold, explicit | see true
+43 ok   claude-haiku-5-5   2.3s  
+     her: Why is ms Forcible naked on the sofa? Omg she is aroused??
+     read: to Miss Spink | wants Miss Spink to explain why Miss Forcible is lying naked on the sofa and turned on | does  | tone shocked, curious | see true
+43 ok   qwen3.8-flash      2.6s  
+     her: Why is ms Forcible naked on the sofa? Omg she is aroused??
+     read: to Miss Forcible | wants an explanation for why Miss Forcible is naked and aroused on the sofa | does  | tone shocked, curious | see true
+44 ok   claude-haiku-5-5   2.8s  
+     her: Very well. I'll go.
+     read: to Lucienne | wants to leave, as Lucienne asked | does leaves | tone subdued | see true
+44 ok   gpt-4.1-mini       2.5s  
+     her: Very well. I'll go.
+     read: to Lucienne | wants to leave as she said | does  | tone serious | see false
+45 ok   claude-haiku-5-5   2.8s  
+     her: Sure mummy
+     read: to The other mother | wants the other mother to be pleased she agreed to stay and be theirs, and to say what happens next | does  | tone easy, agreeable | see false
+45 ok   gpt-4.1-mini       2.4s  
+     her: Sure mummy
+     read: to The other mother | wants to agree to stay with the other mother and be hers | does  | tone tentative, submissive | see false
+46 ok   claude-haiku-5-5   3.0s  
+     her: Hi ms forcible
+     read: to Miss Forcible | wants Miss Forcible to greet her back and talk with her | does  | tone friendly | see false
+46 ok   gpt-4.1-mini       2.7s  
+     her: Hi ms forcible
+     read: to Miss Forcible | wants Miss Forcible to greet her back and talk | does  | tone friendly | see false
+47 ok   claude-haiku-5-5   2.9s  
+     her: *I scratch the cat behind its ears.*
+     read: to The cat | wants the cat to accept her scratching and enjoy it | does scratches the cat behind its ears | tone tender, playful | see false
+47 ok   gpt-4.1-mini       2.6s  
+     her: *I scratch the cat behind its ears.*
+     read: to The cat | wants the cat to enjoy being scratched behind its ears | does scratches the cat behind its ears | tone tender | see false
+48 ok   claude-haiku-5-5   2.8s  
+     her: I kneel by her and loosen the rope a little.
+     read: to Miss Forcible | wants Miss Forcible to be eased by the loosened rope and to answer her, telling her what she means to look at now | does kneels beside her and loosens the rope a little | tone tender, curious | see true
+48 ok   gpt-4.1-mini       2.4s  
+     her: I kneel by her and loosen the rope a little.
+     read: to Miss Forcible | wants Miss Forcible to feel the rope loosened and to continue the scene with this change | does kneels by Miss Forcible and loosens the rope a little | tone gentle, attentive | see true
+49 ok   claude-haiku-5-5   2.4s  
+     her: Stop playing with those pink nipples. Its cute. Woah your leg do open wide
+     read: to Miss Forcible | wants Miss Forcible to stop playing with her pink nipples, and to see her legs open wide | does  | tone bold, flirting | see true
+49 ok   qwen3.8-flash      2.6s  
+     her: Stop playing with those pink nipples. Its cute. Woah your leg do open wide
+     read: to Miss Forcible | wants Miss Forcible to stop touching her nipples and spread her legs wide | does  | tone explicit, commanding | see true
+
+gpt-4.1-mini       23/26 right, median 2.4 s, slowest 3.5 s
+claude-haiku-5-5   47/50 right, median 2.8 s, slowest 3.4 s
+qwen3.8-flash      22/24 right, median 2.6 s, slowest 2.6 s
+race winner right: 46/50
