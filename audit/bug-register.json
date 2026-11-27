@@ -1,0 +1,2869 @@
+{
+ "entries": [
+  {
+   "id": "B001",
+   "date": "2026-10-22 00:00",
+   "area": "replies-talk",
+   "symptom": "Dialogue replies sometimes failed to parse (JSON)",
+   "cause": "not stated",
+   "fix": "Dialogue JSON parsing hardened",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B002",
+   "date": "2026-10-22 12:38",
+   "area": "characters-looks",
+   "symptom": "Aurie's face wrong in 1.1b and 1.2b-A",
+   "cause": "not stated",
+   "fix": "Edited an approved image with edit-image.mjs and published -v2 clips",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B003",
+   "date": "2026-10-22 16:12",
+   "area": "characters-looks",
+   "symptom": "Loki and Nuala designs resembled real actors",
+   "cause": "not stated",
+   "fix": "Loki and Nuala redesigned to resemble no real actor",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B004",
+   "date": "2026-10-22 16:13",
+   "area": "voice",
+   "symptom": "Stage directions in *asterisks* were spoken aloud",
+   "cause": "not stated",
+   "fix": "Asterisk stage directions are never spoken and moved to narration",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B005",
+   "date": "2026-10-22 17:19",
+   "area": "ui",
+   "symptom": "First-conversation hint box covered the talk",
+   "cause": "Hint was drawn in a box over the conversation",
+   "fix": "Hint moved into the input placeholder plus a glowing Ideas button",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B006",
+   "date": "2026-10-22 17:38",
+   "area": "replies-talk",
+   "symptom": "The player's line was sent to the model twice",
+   "cause": "not stated",
+   "fix": "Fixed the duplicate send in the dialogue route",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B007",
+   "date": "2026-10-22 19:27",
+   "area": "characters-looks",
+   "symptom": "Madoc's first sheet resembled the TV actor",
+   "cause": "not stated",
+   "fix": "Madoc redesigned",
+   "prevention": "none named",
+   "recurred": [
+    "B003"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B008",
+   "date": "2026-10-22 20:13",
+   "area": "characters-looks",
+   "symptom": "Aurie's face off in 0.0a and 1.1a",
+   "cause": "not stated",
+   "fix": "Aurie's face rebuilt in 0.0a-v2 and 1.1a-v2",
+   "prevention": "none named",
+   "recurred": [
+    "B002"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B009",
+   "date": "2026-10-22 20:23",
+   "area": "characters-looks",
+   "symptom": "Aurie looked unclothed in the sphere ritual clip",
+   "cause": "not stated",
+   "fix": "Dressed her in a white tube dress in 1.1a-v3; rule Aurie is never shown unclothed",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B010",
+   "date": "2026-10-22 21:10",
+   "area": "ui",
+   "symptom": "\"Aurie, thinking\" vanished after 7 s; players tapped Undo by reflex and got bounced back",
+   "cause": "Fixed 7 s timeout; Undo placed on the choice card",
+   "fix": "Thinking hint stays until she acts; Undo moved to the menu; scene changes dip to black",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B011",
+   "date": "2026-10-22 23:45",
+   "area": "voice",
+   "symptom": "\"voice stops halfway / gets stuck\"",
+   "cause": "The voice model's transcript claims every word while its audio goes silent, hisses or runs on (about 1 take in 4 for cedar)",
+   "fix": "Server decodes and measures every take and retakes failures; cedar retired; voices levelled; faulty narration re-made",
+   "prevention": "app/tests/audio.test.mjs, tools/audit_narration.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B012",
+   "date": "2026-10-23 01:40",
+   "area": "pictures",
+   "symptom": "Current picture covered talking loops, overlays and vignette",
+   "cause": "Part Six curtain change gave the picture a z-index above loops and overlays",
+   "fix": "Layer order fixed: picture 1, loop 2, overlay 3, vignette 4",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B013",
+   "date": "2026-10-23 02:00",
+   "area": "story-text",
+   "symptom": "Parts Five and Six never branched; lines showed the previous scene's picture; pregnant Lyta loop played at her door",
+   "cause": "Every choice led to the same next scene; lines lacked their own picture; Lyta shared one card",
+   "fix": "Four branch scenes added, pictures added, Lyta got her own card lyta-door",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B014",
+   "date": "2026-10-23 03:10",
+   "area": "pictures",
+   "symptom": "Talking loops jumped or flashed",
+   "cause": "Loop seams jumped (up to 45) and a new mood replaced the old loop outright",
+   "fix": "Loops re-encoded as ping-pongs and ReactLoop cross-fades between moods",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B015",
+   "date": "2026-10-23 04:40",
+   "area": "story-text",
+   "symptom": "Owner: after the three items the story felt like a different story and Aurie vanished from the screen",
+   "cause": "Missing bridges and no Aurie pictures in Parts Three to Five",
+   "fix": "Parts Three to Five re-bridged with plain explanations and six new Aurie stills",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B016",
+   "date": "2026-10-23 10:50",
+   "area": "pictures",
+   "symptom": "295 of 695 narrated lines were weakly matched to the picture on screen",
+   "cause": "not stated",
+   "fix": "85 lines re-pointed, 42 new stills and 22 clips made from an audited plan",
+   "prevention": "tools/audit_pictures.py",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B017",
+   "date": "2026-10-23 10:55",
+   "area": "voice",
+   "symptom": "Robot voice: the device's flat browser voice played",
+   "cause": "When every voice take failed (gateway sign-in hiccups) the player fell back to the browser voice",
+   "fix": "Up to five server takes plus one player retry; otherwise the line shows as silent text",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B018",
+   "date": "2026-10-23 11:40",
+   "area": "pictures",
+   "symptom": "Old male Orpheus video still showing after regeneration",
+   "cause": "Media cached for a year under its file name, so same-name regenerated files kept the old version",
+   "fix": "Upload writes a content fingerprint per file and the player appends ?v= to every media URL",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B019",
+   "date": "2026-10-23 13:00",
+   "area": "pictures",
+   "symptom": "27 lines contradicted the picture on screen",
+   "cause": "not stated",
+   "fix": "11 re-pointed, 11 new stills and 2 edits; re-audit left 2 of 727",
+   "prevention": "tools/audit_pictures.py (re-audit)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B020",
+   "date": "2026-10-23 13:30",
+   "area": "pictures",
+   "symptom": "The helm was drawn as a knight helm in some pictures",
+   "cause": "No canonical reference for the helm",
+   "fix": "Canonical helm ref assets/refs/helm.png; wrong stills and clip 1.1c re-rendered",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B021",
+   "date": "2026-10-23 14:50",
+   "area": "characters-looks",
+   "symptom": "Aurie's faces weak in the Delirium chapter; boat clip turned a stranger's face to camera",
+   "cause": "not stated",
+   "fix": "Likeness edits on the road-trip stills; boat clip 6.2s-a re-rendered with her facing away",
+   "prevention": "none named",
+   "recurred": [
+    "B002",
+    "B008"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B022",
+   "date": "2026-10-23 16:20",
+   "area": "characters-looks",
+   "symptom": "Three Aurie clips had low likeness (0.17 to 0.30); first re-render re-downloaded the old video",
+   "cause": "A stale task in _tasks.json re-downloaded the old video",
+   "fix": "Re-rendered with a locked camera after a keyframe face edit; stale task cleared",
+   "prevention": "none named",
+   "recurred": [
+    "B002",
+    "B008",
+    "B021"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B023",
+   "date": "2026-10-23 19:00",
+   "area": "characters-looks",
+   "symptom": "Orphea's head got Aurie's face in the cave still",
+   "cause": "The earlier likeness edit applied Aurie's face to Orphea too",
+   "fix": "Orphea's face restored from her sheet, Aurie unchanged",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B024",
+   "date": "2026-10-23 19:10",
+   "area": "pictures",
+   "symptom": "A picture request with no answer hung for 15 minutes, retried on the same model",
+   "cause": "Slow-fetch waited 15 minutes and retried the same silent model up to 4 times",
+   "fix": "A silent model now moves straight to the next backup after 6 minutes (SLOW_FETCH_MINUTES)",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B025",
+   "date": "2026-10-23 20:00",
+   "area": "characters-looks",
+   "symptom": "Sphere size varied between pictures; 1.1c and 1.4y-a drifted in video (white dress, Aurie out of the sphere)",
+   "cause": "not stated",
+   "fix": "14 pictures edited to the approved 2 m sphere; drifting video beats use approved stills",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B026",
+   "date": "2026-10-23 21:30",
+   "area": "characters-looks",
+   "symptom": "19 Aurie and Alex clips below 0.30 likeness",
+   "cause": "Videos drift from the first frame (LIKENESS.md)",
+   "fix": "FaceFusion face-restoring pass; 14 improved clips published; rule 8 in LIKENESS.md",
+   "prevention": "tools/face_restore.py (keeps only if likeness improves)",
+   "recurred": [
+    "B002",
+    "B008",
+    "B021",
+    "B022"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B027",
+   "date": "2026-10-23 21:50",
+   "area": "voice",
+   "symptom": "Daniel spoke with a woman's voice in The Last Dream",
+   "cause": "His card used sage, one of the gateway's women's voices; a direction cannot change that",
+   "fix": "Daniel on echo, Remiel on ash",
+   "prevention": "check-story (fails on a man/woman voice mismatch)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B028",
+   "date": "2026-10-23 23:40",
+   "area": "characters-looks",
+   "symptom": "Owner: Aurie's head too big and body too small in the sphere; her fit illogical",
+   "cause": "The approved sphere reference itself had the head a fifth of the sphere and no legs",
+   "fix": "New 2 m sphere reference; 9 stills re-edited and 5 clips re-rendered with a SCALE LOCK line",
+   "prevention": "none named",
+   "recurred": [
+    "B025"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B029",
+   "date": "2026-10-24 00:40",
+   "area": "ui",
+   "symptom": "Part-end cards looked faded, painted over by the scene picture and vignette",
+   "cause": "End cards had no stacking level",
+   "fix": "End cards given a stacking level above the picture",
+   "prevention": "none named",
+   "recurred": [
+    "B012"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B030",
+   "date": "2026-10-24 15:20",
+   "area": "characters-looks",
+   "symptom": "Owner objected to the 'never explicit' lines added to prompts on my own",
+   "cause": "Restrictions were added to character prompts without being asked",
+   "fix": "Removed from all prompts and the cast record; 'almost childlike' replaced with a grown woman's face",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B031",
+   "date": "2026-10-24 19:10",
+   "area": "characters-looks",
+   "symptom": "Face restore was skipped on Neverwhere clips",
+   "cause": "LIKENESS rule 8 was a manual step in a doc; nw-clips.mjs was adapted from the test script without it and nothing checked",
+   "fix": "nw-clips.mjs restores every Aurie clip and records the verdict in _checks.json",
+   "prevention": "check-story (fails a published Aurie clip with no restore record)",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B032",
+   "date": "2026-10-24 23:30",
+   "area": "pictures",
+   "symptom": "Owner saw several lines play over black on a slow connection",
+   "cause": "Clips were near-full-HD at very high bitrates and a new clip faded in over a black background before it had a frame",
+   "fix": "Clips re-encoded to 720p faststart, posters, preload of the next three scenes, whole book cached on the phone",
+   "prevention": "npm run upload runs tools/web_clips.py first",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B033",
+   "date": "2026-10-24 23:40",
+   "area": "other",
+   "symptom": "A hung download silently stopped a clip run",
+   "cause": "Network calls in nw-clips.mjs had no time limit",
+   "fix": "Every network call in nw-clips.mjs now has a time limit",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B034",
+   "date": "2026-10-24 23:40",
+   "area": "characters-looks",
+   "symptom": "Scar on Alex's face in 1.4b-A",
+   "cause": "The face-restoring pass painted a ghost outline of glasses (all source photos wear glasses) while the score went up",
+   "fix": "Original clip restored; face_restore.py NO_RESTORE list; LIKENESS rule 8 says view a mid-clip frame",
+   "prevention": "face_restore.py NO_RESTORE list",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B035",
+   "date": "2026-10-25 00:20",
+   "area": "pictures",
+   "symptom": "Owner caught the 4.1 clip stretching Aurie's arm like rubber; two clips cut to strangers",
+   "cause": "Checks scored only her face, nobody watched the motion, and the first frame did not show the start of the action",
+   "fix": "Clip dropped and still redrawn; clips wait in ready/ with a frame strip and camera-cut report until approved",
+   "prevention": "check-story (fails a published clip without a review record); tools/clip_strip.py",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B036",
+   "date": "2026-10-25 00:20",
+   "area": "ui",
+   "symptom": "Her inner thought and a ripple note printed over each other",
+   "cause": "The two notes were drawn independently at fixed heights",
+   "fix": "Both now sit in one column (.topnotes) below the top-right buttons",
+   "prevention": "none named",
+   "recurred": [
+    "B005"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B037",
+   "date": "2026-10-25 01:10",
+   "area": "story-text",
+   "symptom": "Owner: batch A told too much story in too few static pictures, with too little player input",
+   "cause": "Batch A had 30-word beats, few pictures and 3 talks",
+   "fix": "Batch A rebuilt to one short sentence a beat, 59 pictures, 8 talks",
+   "prevention": "check-story (book.dense: 25 words a beat, pictures on half the beats)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B038",
+   "date": "2026-10-25 09:29",
+   "area": "deploy-ops",
+   "symptom": "Owner played Neverwhere: silent, and a scene with only text",
+   "cause": "Batches were deployed before their pictures, loops and narration existed, and a missing picture showed the title placeholder",
+   "fix": "Failed pictures keep the previous one; ready gate lists missing media; music and narration made",
+   "prevention": "scripts/ready-check.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B039",
+   "date": "2026-10-25 10:16",
+   "area": "characters-looks",
+   "symptom": "Owner caught 0.2 'becoming': not Aurie, and the library doors drifted",
+   "cause": "I passed it by eye from a thumbnail after it failed the likeness gate",
+   "fix": "Redrawn with the gate enforced and the doors tied to the plate; rule never override a failed score from a thumbnail",
+   "prevention": "none named",
+   "recurred": [
+    "B002",
+    "B008",
+    "B021",
+    "B022",
+    "B026"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B040",
+   "date": "2026-10-25 10:24",
+   "area": "characters-looks",
+   "symptom": "Batch B pictures of Aurie scored 0.01 to 0.07 (a different woman)",
+   "cause": "Attaching her head-angle sheet with fewer face photos ruined her likeness",
+   "fix": "Builder attaches head-angle sheets only for pictures Aurie is not in",
+   "prevention": "none named",
+   "recurred": [
+    "B002",
+    "B008",
+    "B021",
+    "B022",
+    "B026",
+    "B039"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B041",
+   "date": "2026-10-25 10:36",
+   "area": "characters-looks",
+   "symptom": "Owner: in 0.3 Aurie's clothes changed between the kerb and the pub window, and the short hair did not read as her",
+   "cause": "The outfit was described loosely and nothing tied a shot to earlier ones",
+   "fix": "Exact looks in the cast record; builder attaches the earliest approved picture in the same look as a costume reference",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B042",
+   "date": "2026-10-25 11:01",
+   "area": "voice",
+   "symptom": "Owner: Mr Croup spoke in a woman's voice",
+   "cause": "A reply the model did not label had no speaker, and the shared Croup-Vandemar card had no voice, so it fell to the default woman's voice",
+   "fix": "An unlabelled line takes the first speaker's voice; 6 more cards given voices; reply cache re-keyed",
+   "prevention": "check-story (fails any card without a voice)",
+   "recurred": [
+    "B027"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B043",
+   "date": "2026-10-25 11:27",
+   "area": "story-text",
+   "symptom": "Owner lost in chapters 2-4: \"the entire flow is messy\"",
+   "cause": "Novel events were not all shown on screen and shots had no stated staging",
+   "fix": "Missing events added as scenes and lines; 22-item sequence audit applied; staging on every shot",
+   "prevention": "check-coverage.mjs; audit-shots (staging)",
+   "recurred": [
+    "B015"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B044",
+   "date": "2026-10-25 16:02",
+   "area": "deploy-ops",
+   "symptom": "All 14 batch C scenes had no music or ambience (the silent-scene problem again); places_scale replayed old fixes",
+   "cause": "ready-check did not check music/ambience; places_scale replayed the 24 Oct one-off fixes onto rebuilt batches",
+   "fix": "ready-check fails a scene with no music or ambience; audit fails a beat picture missing from the shot list; places_scale fixed",
+   "prevention": "ready-check.mjs; audit-shots.mjs",
+   "recurred": [
+    "B038"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B045",
+   "date": "2026-10-25 18:15",
+   "area": "story-text",
+   "symptom": "Owner: narration lines too long (\"squeezing a lot of text in one sentence ... extend more scenes instead\")",
+   "cause": "Batches C and D averaged 18-19 words a line with stacked clauses",
+   "fix": "128 long lines split into short beats with 74 new pictures",
+   "prevention": "check-story (book.shortFrom: one thought, 16 words a line)",
+   "recurred": [
+    "B037"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B046",
+   "date": "2026-10-25 19:40",
+   "area": "story-text",
+   "symptom": "First-time-player read found 17 gaps (world rules late, why Aurie seeks Door, false choices)",
+   "cause": "Story turns not set up or explained on screen",
+   "fix": "54 new lines and 47 edits patch the 14 real gaps",
+   "prevention": "none named",
+   "recurred": [
+    "B015",
+    "B043"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B047",
+   "date": "2026-10-25 21:26",
+   "area": "story-text",
+   "symptom": "Owner worried batch scripts break the plot; readers found a twist spoiled early and contradictions",
+   "cause": "Scripts written batch by batch with no whole-script continuity check",
+   "fix": "21 fixes; rule 19 book.reveals; dump-script.mjs for re-audits",
+   "prevention": "check-story (book.reveals); scripts/dump-script.mjs",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B048",
+   "date": "2026-10-25 22:31",
+   "area": "voice",
+   "symptom": "Owner: AI replies in talks had no voice again",
+   "cause": "gpt-audio-1.5 left the gateway (503 model_not_found) and its backup gpt-audio was rate-limited, worsened by a narration run on the same key",
+   "fix": "Third voice from another provider (gemini-3.1-flash-tts-preview); when gpt-audio refuses, go straight to it",
+   "prevention": "none named",
+   "recurred": [
+    "B017"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B049",
+   "date": "2026-10-25 22:55",
+   "area": "voice",
+   "symptom": "Owner: in some talks a man spoke in a lady's voice",
+   "cause": "Voices ballad, verse and fable rise to 130-180 Hz on lively lines, in the female range",
+   "fix": "Men moved to onyx and ash; backup maps men to its two deepest voices; reply cache re-keyed",
+   "prevention": "check-story (a Neverwhere man on any voice but onyx or ash fails)",
+   "recurred": [
+    "B027",
+    "B042"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B050",
+   "date": "2026-10-26 17:13",
+   "area": "characters-looks",
+   "symptom": "The marquis appeared in his after-death look before he dies",
+   "cause": "His cast text held both looks and the model blended them (Door's too)",
+   "fix": "Looks split into phases [{from, lock}]; builder uses only the look for the shot's scene",
+   "prevention": "audit-shots (fails a cast text that names a scene number)",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B051",
+   "date": "2026-10-26 17:16",
+   "area": "deploy-ops",
+   "symptom": "ready-check never printed chapters 7-11's gaps",
+   "cause": "ready-check listed only chapters 0-6 (hard-coded since batch B)",
+   "fix": "ready-check takes the last chapter to list",
+   "prevention": "ready-check.mjs",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B052",
+   "date": "2026-10-26 17:27",
+   "area": "pictures",
+   "symptom": "Anaesthesia's hand clip held back for 'no face'",
+   "cause": "The clip tool lacked the picture builder's rule to skip the face check when faces are not seen",
+   "fix": "Clip tool skips the face check on shots whose prompt says faces are not seen",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B053",
+   "date": "2026-10-28 16:33",
+   "area": "other",
+   "symptom": "Code and play audit: /api/dialogue crashed on bad bodies, iPhone volume and Music Off did nothing, Neverwhere had no recaps, Undo/Restart did not roll back",
+   "cause": "Several: unchecked request input, Safari ignores element volume, overlapping fades, no Neverwhere recaps, chapter state not checkpointed",
+   "fix": "Input checked and bounded (lib/server/input.ts), all sound through the mixer, 83 recaps, chapter checkpoints and about 25 more fixes",
+   "prevention": "check-story (fails a talk/choice scene without a recap); simulate-story follows 'Continue the story'",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B054",
+   "date": "2026-10-28 18:21",
+   "area": "pictures",
+   "symptom": "Owner: lines lumped together, pictures that don't match the words (171 of 712 lines scored 0-2)",
+   "cause": "One picture carried several moments and lines sat under unrelated pictures",
+   "fix": "74 lines moved to better pictures, 45 new shots written, bag removed from 17 prompts",
+   "prevention": "tools/audit_pictures.py (vision scoring)",
+   "recurred": [
+    "B016",
+    "B019"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B055",
+   "date": "2026-10-28 21:35",
+   "area": "characters-looks",
+   "symptom": "0.3's pub-window still published with Aurie's profile at 0.15; prologue montage would show Matthew",
+   "cause": "Shots that claimed a hidden face were never scored by the likeness gate; montage borrowed chapter 1's feather picture",
+   "fix": "Gate now scores them and knows crowd shots; still pulled and redrawn; montage uses the 1.3 picture",
+   "prevention": "likeness gate in generate-images.mjs",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B056",
+   "date": "2026-10-29 09:34",
+   "area": "pictures",
+   "symptom": "Owner playtest: 4.1 train arm stretched like rubber again; Door read as sleeping on the sofa; muffled or hissy narration",
+   "cause": "not stated for the arm; about 12% of voice takes were dull or breathy",
+   "fix": "Every nw-clips video prompt says limbs keep true length; first frame restaged; gen_narration rejects dull/breathy takes",
+   "prevention": "nw-clips prompt guard; gen_narration.py take check",
+   "recurred": [
+    "B035"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B057",
+   "date": "2026-10-29 11:02",
+   "area": "replies-talk",
+   "symptom": "Every conversation, Reading and letter silently fell back to gemini-3-flash",
+   "cause": "The gateway began answering HTTP 400 '`temperature` is deprecated' for claude-haiku-5-5",
+   "fix": "temperatureFor(model, t) leaves temperature out for Claude models",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B058",
+   "date": "2026-10-29 16:20",
+   "area": "ui",
+   "symptom": "Owner: being able to begin before the loading bar finishes defeats the preloader",
+   "cause": "The loading page had a 'Begin now' button",
+   "fix": "Button removed; the story opens by itself when the opening scenes are in",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B059",
+   "date": "2026-10-29 16:33",
+   "area": "story-text",
+   "symptom": "Owner: at Blackfriars Jessica, then Gary, then an Eeyore appeared out of nowhere",
+   "cause": "Arrivals in the Ordeal had no lead-in lines",
+   "fix": "Lead-in lines and a new close-up still set up each arrival",
+   "prevention": "none named",
+   "recurred": [
+    "B015",
+    "B043",
+    "B046"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B060",
+   "date": "2026-10-30 08:31",
+   "area": "ui",
+   "symptom": "Owner: the preloader must do its job before she plays; no way out of a book before the end",
+   "cause": "The loading page did not wait for the chapter, narration and music re-fetched each time, no Back to Library",
+   "fix": "Loading page waits for and counts the whole chapter; media plays from the phone; menu gets Back to the Library and confirms",
+   "prevention": "none named",
+   "recurred": [
+    "B058"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B061",
+   "date": "2026-10-30 09:45",
+   "area": "other",
+   "symptom": "Sound audit: Neverwhere had no sound effects and 36 scenes had the wrong bed or theme",
+   "cause": "Sound was never assigned per scene for Neverwhere",
+   "fix": "New beds, themes and 42 one-shots made and placed; mismatches reassigned",
+   "prevention": "check-story (sound keys)",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B062",
+   "date": "2026-10-30 15:10",
+   "area": "other",
+   "symptom": "33 of 49 Neverwhere sound effects came out as bells, chimes, static or birds",
+   "cause": "AudioLDM 2 was trained on 10 s clips and falls back on bell-like textures when asked for 2-4 s",
+   "fix": "gen_sfx.py renders at 8 s and cuts the event out, negative prompt, listener-in-the-loop MATCH check; unconvincing keys removed",
+   "prevention": "gen_sfx.py listener check (_listen.log)",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B063",
+   "date": "2026-10-30 21:45",
+   "area": "story-text",
+   "symptom": "Owner: in Sandman part 7 the witch came from nowhere; Loki and the baby never followed up; nobody explained the three women or the moon",
+   "cause": "Part 7 lacked lines explaining who and why",
+   "fix": "15 new lines explain the changeling, Thessaly, the Kindly Ones and the moon-pull",
+   "prevention": "none named",
+   "recurred": [
+    "B015",
+    "B043",
+    "B046",
+    "B059"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B064",
+   "date": "2026-11-03 23:35",
+   "area": "other",
+   "symptom": "Owner: BGM must never be louder than the voice-over; narration ranged -29 to -18 LUFS; re-levelled files never re-sent",
+   "cause": "Narration and beds were never measured to a target; the uploader compared file sizes, not contents",
+   "fix": "audit_sound.py and level_audio.py level everything; ducking lowered; uploader compares contents",
+   "prevention": "tools/audit_sound.py (S1-S7)",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B065",
+   "date": "2026-11-04 10:35",
+   "area": "characters-looks",
+   "symptom": "Owner: the sphere and Aurie changed size and place between shots",
+   "cause": "not stated",
+   "fix": "One sphere lock in ep1-shots.json applied by both generators; stills redrawn as edits of the opening frame",
+   "prevention": "tools/check_sphere.py",
+   "recurred": [
+    "B025",
+    "B028"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B066",
+   "date": "2026-11-04 18:50",
+   "area": "other",
+   "symptom": "generate-clips re-downloaded a rejected take of 1.5k-a",
+   "cause": "generate-clips.mjs resumed an old task id for a changed shot",
+   "fix": "It resumes a task only when the prompt is unchanged",
+   "prevention": "none named",
+   "recurred": [
+    "B022"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B067",
+   "date": "2026-11-04 19:10",
+   "area": "deploy-ops",
+   "symptom": "Owner: \"The storyteller could not answer just now (server error)\" and no voices in conversations live",
+   "cause": "Vercel's INFISTAR_API_KEY was still the old key; the post-deploy check looked only at the start page and the warm-up answers ok even when the gateway refuses",
+   "fix": "check-live.mjs makes a real gateway call with the live key; npm run deploy runs it",
+   "prevention": "app/scripts/check-live.mjs",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B068",
+   "date": "2026-11-04 23:45",
+   "area": "characters-looks",
+   "symptom": "Owner: \"Alex doesn't look Alex\" (still-paul-sings) and some Aurie shots do not look like her",
+   "cause": "still-paul-sings had no identity; the guard covered only Aurie; the scorer looked for the name \"alex\", which no lock has; the clip tool scored only the first person",
+   "fix": "Image tool refuses an Alex shot without a lock and scores every face; clips scored per person",
+   "prevention": "tools/audit_likeness.py; check-story (fails any face under 0.40 not waived); npm run deploy runs it",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B069",
+   "date": "2026-11-04 23:45",
+   "area": "games",
+   "symptom": "The wing cut ignored her swipe on phones",
+   "cause": "The instant-tap fix (touch-action: manipulation on [role=button]) also hit the swipe track, so phones took the drag as a pan",
+   "fix": "touch-action: none restored on .swipe-track and .hold-pad; the swipe counts from where the finger lands",
+   "prevention": "check-story guard on touch-action",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B070",
+   "date": "2026-11-05 01:30",
+   "area": "characters-looks",
+   "symptom": "still-siege-alex had Alex's face put on Paul by FaceFusion",
+   "cause": "The face pass takes the best-matching face, so the score rose while the wrong man changed",
+   "fix": "Reverted; face_restore.py rejects a pass where any other face changed or the chosen one did not",
+   "prevention": "tools/face_restore.py guard",
+   "recurred": [
+    "B023"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B071",
+   "date": "2026-11-05 06:50",
+   "area": "characters-looks",
+   "symptom": "Face pass drew a faint glasses outline round Alex's shut eyes on 1.5d-B (same fault as 1.4b-A)",
+   "cause": "Source photos all wear glasses and the shot has his glasses off",
+   "fix": "face_restore.py skips Alex on any shot whose prompt has his glasses off (GLASSES_OFF)",
+   "prevention": "tools/face_restore.py GLASSES_OFF",
+   "recurred": [
+    "B034"
+   ],
+   "live": "no"
+  },
+  {
+   "id": "B072",
+   "date": "2026-11-05 23:40",
+   "area": "ui",
+   "symptom": "Owner: lines went by before they could be read",
+   "cause": "A narrated line stayed up only as long as its voice",
+   "fix": "A line now stays up for its reading time (about 2.4 words a second plus a breath, at least 2.6 s)",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B073",
+   "date": "2026-11-06 03:20",
+   "area": "ui",
+   "symptom": "Owner: \"the entire screen got wall of text, I could barely read\"",
+   "cause": "The talk showed the last 3-5 turns, the thought floated over the words, answers stacked into a block, and playback controls sat on the words",
+   "fix": "Only the current exchange shown, thought inline, one row of answer chips, controls tucked; replies capped at 28 words",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B074",
+   "date": "2026-11-06 09:45",
+   "area": "story-text",
+   "symptom": "Owner: \"nothing explains why Aurie suddenly went to Lyta and destroyed her home; very big gap, I'm confused\"",
+   "cause": "The chapter named Lyta and Hector then cut to the unmaking without the reasons",
+   "fix": "Bridge and reason beats added on the scene's own pictures; Lyta's talk knows the reasons",
+   "prevention": "none named",
+   "recurred": [
+    "B015",
+    "B043",
+    "B046",
+    "B059",
+    "B063"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B075",
+   "date": "2026-11-06 11:05",
+   "area": "story-text",
+   "symptom": "Owner: \"how many times have we done this? it kept having gaps ... make sure it makes sense\"",
+   "cause": "The Sandman was never read whole for sense; readers knew the source; one path at a time; nothing forced a re-read after changes",
+   "fix": "player-view.mjs script of every path, fresh readers on eight questions, five rounds of fixes",
+   "prevention": "check-story sense lock (audit/sense-sandman.json); scripts/player-view.mjs",
+   "recurred": [
+    "B015",
+    "B043",
+    "B046",
+    "B059",
+    "B063",
+    "B074"
+   ],
+   "live": "held"
+  },
+  {
+   "id": "B076",
+   "date": "2026-11-06 23:41",
+   "area": "voice",
+   "symptom": "Owner: \"the text came out but the voice over came laggy\"; \"is thinking...\" stayed on after she had answered",
+   "cause": "A whole take takes about 3.2 s and every new server first tried gpt-audio-1.5, gone since 10-25; the bubble stayed while the scene waited",
+   "fix": "Voice streamed in pieces after the words (pcmFeed.ts); dead models benched 6 hours; bubble only while waiting for an answer",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "no"
+  },
+  {
+   "id": "B077",
+   "date": "2026-11-07 11:39",
+   "area": "pictures",
+   "symptom": "Every image model gave 502 on full-size references; a model failing 5xx did not fall to the next backup",
+   "cause": "References were sent at full size; 5xx after retries did not trigger the backup",
+   "fix": "References sent at 1536 px JPEG; a model still failing 5xx falls to the next backup",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B078",
+   "date": "2026-11-07 12:12",
+   "area": "deploy-ops",
+   "symptom": "Every image job failed with 502",
+   "cause": "generate-images and gen_narration read the root .env first, which holds the old gateway key",
+   "fix": "Both read app/.env.local first",
+   "prevention": "none named",
+   "recurred": [
+    "B067"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B079",
+   "date": "2026-11-07 13:53",
+   "area": "characters-looks",
+   "symptom": "Owner: \"one scene Alex's father's face suddenly changes, he looks more Asian\"",
+   "cause": "The 10-24 face restore picked the best-matching face and put Aurie's real face on Burgess (and on Rachel in 5.1-sand); audit_likeness only checked listed faces",
+   "fix": "Fixed from clean copies; face_restore refuses a face less like the person than another in frame; audit looks for Aurie/Alex where nothing lists them",
+   "prevention": "tools/face_restore.py; tools/audit_likeness.py",
+   "recurred": [
+    "B023",
+    "B070"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B080",
+   "date": "2026-11-09 07:42",
+   "area": "offline",
+   "symptom": "Opening one book deleted the other book's saved files; \"Saved\" was said before every file was on the phone",
+   "cause": "not stated",
+   "fix": "Each book's saved files kept; \"Saved\" only when every file and voice is on the phone",
+   "prevention": "check-story (every talk leaves one choice open offline)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B081",
+   "date": "2026-11-09 22:45",
+   "area": "offline",
+   "symptom": "On connected-but-dead plane wifi she only found out when her reply failed (up to 45 s)",
+   "cause": "No connection check before a talk",
+   "fix": "Each talk checks /api/version as it opens and falls to the story's choices; a stalled reply gives up at about 14 s",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B082",
+   "date": "2026-11-09 23:58",
+   "area": "replies-talk",
+   "symptom": "A hanging Claude Haiku channel made every reply wait 15 s or more",
+   "cause": "The main model had 15 s before the backup was tried",
+   "fix": "Main model gets a 6 s head start, then Gemini 3 Flash races it",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B083",
+   "date": "2026-11-12 00:05",
+   "area": "pictures",
+   "symptom": "Owner: \"Should the style, the character design look similar? It all looked like a different world apart.\"",
+   "cause": "Live pictures were drawn as ink and wash on purpose while the rooms use the film look",
+   "fix": "api/picture uses the Style Bible realism block and the scene's last still as reference; people described from card looks",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B084",
+   "date": "2026-11-12 09:06",
+   "area": "saves-navigation",
+   "symptom": "Owner: \"Horrible UI and bugged user experience. It's so confusing where to navigate.\" (library frozen on a blurred door close-up)",
+   "cause": "The app keeps a page alive (cacheComponents), so coming back from a book found the library mid-walk, zoomed and blurred",
+   "fix": "Library resets to the lit room every time it is shown; walk ends in the doorway; doors come back after 12 s; one hint line per step",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B085",
+   "date": "2026-11-12 17:03",
+   "area": "saves-navigation",
+   "symptom": "Owner: \"Still bugged. When we return from game to start menu, entire game froze at this zoom in screen.\"",
+   "cause": "The 09:06 fix had never been deployed; also one saved place for all books, Start over wiped every book, a left book stayed on its Paused menu",
+   "fix": "Deployed; each book keeps its own place (Profile.places), restartBook, FreshOnReturn, error page",
+   "prevention": "tests/books.test.mjs",
+   "recurred": [
+    "B084"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B086",
+   "date": "2026-11-12 18:54",
+   "area": "offline",
+   "symptom": "Owner: \"When I'm at home screen and suddenly go offline ... the game just jam at home menu.\"",
+   "cause": "The worker learned book pages from home-page links that the new door entrance removed; navigator.onLine stays true on dead wifi; the library picture was never kept",
+   "fix": "Home page names its book pages for the worker; door checks /api/version; library picture and lantern kept",
+   "prevention": "tests/books.test.mjs; check-live.mjs (fails a home page that names no book pages)",
+   "recurred": [
+    "B080"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B087",
+   "date": "2026-11-12 22:31",
+   "area": "voice",
+   "symptom": "Owner: \"Why is this happening again. The app is not reading out AI generated reply from the characters.\"",
+   "cause": "All three voice models sit behind the one gateway and failed together; check-live never asked for a voice",
+   "fix": "Fourth voice of last resort step-1o-audio; check-live speaks a line; check-voices.mjs; a note when voices are down",
+   "prevention": "check-live.mjs (voice); scripts/check-voices.mjs",
+   "recurred": [
+    "B017",
+    "B048"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B088",
+   "date": "2026-11-13 03:19",
+   "area": "offline",
+   "symptom": "Coraline's loading screen made 116 requests that came back not found",
+   "cause": "The whole-book save listed every narration file whatever the book, though Coraline is unvoiced",
+   "fix": "The save lists no narration for an unvoiced book (soundsOf)",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B089",
+   "date": "2026-11-13 10:16",
+   "area": "saves-navigation",
+   "symptom": "Owner: \"Why do I see 2 stories available when I reset the game progress?\"",
+   "cause": "The library opened every ready book without asking whether the book before it was finished",
+   "fix": "A book opens once the one before it is finished (bookOpenFor); developer code opens all",
+   "prevention": "tests/books.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B090",
+   "date": "2026-11-14 12:29",
+   "area": "replies-freeplay",
+   "symptom": "A long free stretch could never reach its last beat",
+   "cause": "The beat was counted on the last four exchanges only",
+   "fix": "The beat is counted on the whole stretch and her earlier lines are sent as a short list",
+   "prevention": "tests/led.test.mjs; check-story",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B091",
+   "date": "2026-11-14 13:08",
+   "area": "memory-continuity",
+   "symptom": "Owner: such games forget what she answered; \"Make sure each character had their own memory.\"",
+   "cause": "The storyteller was told only her deeds, never her words; talks got one mixed list of her last twelve lines",
+   "fix": "Profile.recall keeps each line with place and witnesses; each person told only their own memory; young doubles' sheet copied for live pictures",
+   "prevention": "scripts/check-memory.mjs; tests/memory.test.mjs; check-story (scene needs where)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B092",
+   "date": "2026-11-14 18:32",
+   "area": "memory-continuity",
+   "symptom": "Owner: \"Add memory for sandman and neverwhere.\"; anyone could know what she told anyone else",
+   "cause": "Books One and Two talks still got one mixed list from any talk and any book",
+   "fix": "Per-character memory for every book with where, watchers and person",
+   "prevention": "scripts/check-memory.mjs; tests/memory.test.mjs; check-story (every talk needs where)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B093",
+   "date": "2026-11-15 10:59",
+   "area": "budget-limits",
+   "symptom": "Playthrough: the daily cap of 20 yuan counted production spending, so free play was off on the live site",
+   "cause": "budget.ts read the whole key's meter, which production work on the same key also moves",
+   "fix": "The cap counts only what the game itself makes (budget/own.json)",
+   "prevention": "tests/play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B094",
+   "date": "2026-11-15 10:59",
+   "area": "replies-talk",
+   "symptom": "Playthrough: the game records a choice she did not make when a talk ends (twice the opposite of her typed line)",
+   "cause": "The writer was told to pick the nearest ending at the last exchange and its pick was trusted alone",
+   "fix": "A second narrow judge must agree; otherwise she is shown the scene's choices; talks offer a way out at the last exchange",
+   "prevention": "scripts/check-judge.mjs; tests/play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B095",
+   "date": "2026-11-15 10:59",
+   "area": "replies-freeplay",
+   "symptom": "Both backup writers had left the gateway; Coraline's free play was failing outright",
+   "cause": "gemini-3-flash and gpt-5.4-mini left the gateway; gpt-5.4 out of supply; newer models' thinking counts against the length limit, cutting beats off",
+   "fix": "New backups gpt-4.1 and gemini-3.8-flash; length limits raised (900 to 2400, 400 to 1200)",
+   "prevention": "scripts/check-talks.mjs (by model name)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B096",
+   "date": "2026-11-15 10:59",
+   "area": "games",
+   "symptom": "\"I am hope\" never won the Oldest Game; \"sorry\" never matched in 2.4b",
+   "cause": "Two patterns in sandman/book.json held a backspace character instead of a word edge",
+   "fix": "Patterns fixed",
+   "prevention": "check-story (refuses such a pattern)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B097",
+   "date": "2026-11-15 10:59",
+   "area": "games",
+   "symptom": "Playthrough: the first timed gesture fails in the first minute with no hint; \"Hold on.\" needs taps",
+   "cause": "The timer started before she touched it and no gesture said what to do",
+   "fix": "Every hold and tap names the gesture; the clock starts at her first touch; first of each kind waits",
+   "prevention": "tests/play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B098",
+   "date": "2026-11-15 10:59",
+   "area": "memory-continuity",
+   "symptom": "Playthrough: a repeated question gets an old answer in the wrong place",
+   "cause": "not stated (seen twice live, about once in 16 direct tries)",
+   "fix": "Writer told its memories are earlier moments; a reply repeating 8+ words from an earlier scene is rewritten",
+   "prevention": "tests/play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B099",
+   "date": "2026-11-15 11:50",
+   "area": "memory-continuity",
+   "symptom": "Owner: \"Fix 5\": an old answer could still be given again (seen twice live, 0 in 24 locally)",
+   "cause": "When she repeats a line to the same person, their earlier answer sat in the writer's memory and could be copied; the rewrite saw the same old words",
+   "fix": "The earlier answer to a repeated line is left out of the memory; the rewrite uses instructions with none of that person's earlier answers",
+   "prevention": "scripts/check-talks.mjs (forced old drafts, 12 of 12 caught); tests/play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B100",
+   "date": "2026-11-15 11:50",
+   "area": "replies-talk",
+   "symptom": "A live reply came back as a line reading only \"…\" and was kept in her record as \"Johanna answered: …\"",
+   "cause": "An unreadable writer answer was accepted as a reply",
+   "fix": "A \"…\" reply counts as that writer failing so the next answers; length limit 2000 for thinking writers",
+   "prevention": "none named",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B101",
+   "date": "2026-11-16 01:32",
+   "area": "saves-navigation",
+   "symptom": "Eight Neverwhere scenes showed the wrong chapter label, \"scene n of m\" and offline save-ahead",
+   "cause": "Scenes added on 10-29 sat after \"Chapter 23\" in the file and the game reads chapters from file order",
+   "fix": "Scenes moved back inside chapters 20-22 (order only)",
+   "prevention": "tests/neverwhere.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B102",
+   "date": "2026-11-16 01:32",
+   "area": "other",
+   "symptom": "11 unit tests had been failing for weeks",
+   "cause": "Tests were written against older code (lifted player pieces, the old prologue, Hell's old bed) and never updated",
+   "fix": "Tests brought up to date: 52 of 52 pass",
+   "prevention": "app/tests/audio.test.mjs; app/tests/neverwhere.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B103",
+   "date": "2026-11-16 01:50",
+   "area": "ui",
+   "symptom": "Playthrough: Ideas and offers mostly hidden at phone size; her line and notices stacked over the talk",
+   "cause": "Two-column-less lists and fixed pill widths at phone size; notices sat behind the typing box",
+   "fix": "Ideas in two columns, three offers share one row, her line steps back, notices move to the picture's corner",
+   "prevention": "tests/play.test.mjs",
+   "recurred": [
+    "B073"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B104",
+   "date": "2026-11-16 01:50",
+   "area": "memory-continuity",
+   "symptom": "End-of-part card listed every road from the start of the book; \"Previously\" could show another book's lines",
+   "cause": "The card looked for the last end card in the journal, which never holds one; the journal is one list for every book",
+   "fix": "Card read from the scenes she visited this part; Previously shows this book only",
+   "prevention": "tests/threads.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B105",
+   "date": "2026-11-16 02:45",
+   "area": "story-text",
+   "symptom": "Playthrough: the narrator switched between \"you\" and \"she\", sometimes in consecutive lines",
+   "cause": "About 1,200 narrator lines spoke of her as \"she\" or \"Aurie\"",
+   "fix": "Labels changed live; you-rewrite.mjs and you-apply.mjs prepare every book's narrator in the second person",
+   "prevention": "check-story (narrator \"you\"); app/tests/you.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B106",
+   "date": "2026-11-16 03:25",
+   "area": "replies-talk",
+   "symptom": "The live site still used the two backup writers that had left the gateway",
+   "cause": "Vercel's MODEL_DIALOGUE_FALLBACK named the dead models, so the 11-15 default never applied live",
+   "fix": "The tested pair (gpt-4.1, gemini-3.8-flash) always follows whatever the setting names",
+   "prevention": "none named",
+   "recurred": [
+    "B095"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B107",
+   "date": "2026-11-16 11:13",
+   "area": "story-text",
+   "symptom": "Readers: \"they / them / their\" left wherever the group includes her (about 70 lines), three lines with the wrong person",
+   "cause": "The rewrite tool did not treat they/them as person words",
+   "fix": "Tool treats they/them as person words; 104 lines changed in a second pass; 11 unclear lines fixed",
+   "prevention": "app/tests/you.test.mjs",
+   "recurred": [
+    "B105"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B108",
+   "date": "2026-11-18 05:12",
+   "area": "replies-talk",
+   "symptom": "Owner: \"what reply check fail??\"; the reply judge passed replies it never judged (23 reported, 38 real)",
+   "cause": "The judge now thinks first and its 200 tokens ran out; a silent judge counted as a pass",
+   "fix": "Judge gets 2000 tokens, an unjudged reply fails, serious failures confirmed by a second judge; prompt and card fixes",
+   "prevention": "scripts/check-replies.mjs",
+   "recurred": [
+    "B095"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B109",
+   "date": "2026-11-18 20:30",
+   "area": "ui",
+   "symptom": "Owner: \"I dont want button to scatter like this\" (library door labels ran into each other)",
+   "cause": "Each label stood on its own door with a long line and nothing stopped overlap at phone width",
+   "fix": "One row of labels sized to the space between neighbours",
+   "prevention": "none named",
+   "recurred": [
+    "B005",
+    "B036"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B110",
+   "date": "2026-11-18 21:59",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"Caroline is a open world until now still not fixed???\"",
+   "cause": "Part One had 358 written lines and at most 39 steered beats",
+   "fix": "Ten longer stretches, up to 80 beats; scenes cut to their fixed moments",
+   "prevention": "check-story (stretch rules); tests/led.test.mjs",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B111",
+   "date": "2026-11-18 21:59",
+   "area": "story-text",
+   "symptom": "Owner: \"It didnt explain much what purpose does it serve for aurie to step into Caroline\"",
+   "cause": "Lucienne never said why the dreams were hers to fetch",
+   "fix": "Lucienne explains the purpose; six lines recorded; readers until clear on every path",
+   "prevention": "none named",
+   "recurred": [
+    "B015",
+    "B043",
+    "B046",
+    "B059",
+    "B063",
+    "B074",
+    "B075"
+   ],
+   "live": "held"
+  },
+  {
+   "id": "B112",
+   "date": "2026-11-18 21:59",
+   "area": "games",
+   "symptom": "Owner: \"the scene was already lighted up before I need to click and hold to open aurie eyes?\"",
+   "cause": "The eyes-open hold did not start on black",
+   "fix": "Eyes-open holds start on black, the line is said once she can see; eyes-shut darkens; all 86 game moments checked in order",
+   "prevention": "check-story; tests/eyes.test.mjs",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B113",
+   "date": "2026-11-19 03:05",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"It isn't free play... very restricted\"; \"stuck... I slam the door shut and walk away\"",
+   "cause": "not stated",
+   "fix": "14 places with their own pictures; four long stretches let her go anywhere; every stretch has a way to leave",
+   "prevention": "check-story; check-replies.mjs",
+   "recurred": [
+    "B110"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B114",
+   "date": "2026-11-19 03:05",
+   "area": "voice",
+   "symptom": "Owner: \"said by different person voice\"; \"npc haven speak finish it got cut off\"; \"double voice narration\"",
+   "cause": "not stated (voices varied by model; voices overlapped; scene moved on before the voice ended)",
+   "fix": "Voice sheet (voices.json) gives each character one voice; one voice at a time; a talk waits for the voice to finish",
+   "prevention": "tests (voice sheet); check-story",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B115",
+   "date": "2026-11-19 03:05",
+   "area": "characters-looks",
+   "symptom": "Owner: \"not aurie face\"",
+   "cause": "not stated",
+   "fix": "The wrong-face ending remade",
+   "prevention": "none named",
+   "recurred": [
+    "B002",
+    "B008",
+    "B021",
+    "B022",
+    "B026",
+    "B039",
+    "B040"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B116",
+   "date": "2026-11-19 05:50",
+   "area": "ui",
+   "symptom": "Owner: \"Player already saw aurie scene before eye open?!\"",
+   "cause": "The Sandman start screen used the book's first picture, the one the eyes-open hold reveals",
+   "fix": "A start screen never shows a picture behind an eyes-open hold",
+   "prevention": "tests/eyes.test.mjs",
+   "recurred": [
+    "B112"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B117",
+   "date": "2026-11-20 02:12",
+   "area": "ui",
+   "symptom": "Owner: the 3-door entry page buttons sway and move around",
+   "cause": "The library picture swayed like a hand-held camera while the door buttons stayed put",
+   "fix": "No camera movement on the library; in play the camera pauses whenever she is choosing",
+   "prevention": "tests/steady-camera.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B118",
+   "date": "2026-11-20 05:46",
+   "area": "replies-freeplay",
+   "symptom": "14- and 16-beat stretches never reached their last beat",
+   "cause": "Counted from the turns the server kept, the beat number never passed 12",
+   "fix": "The phone sends the true beat number and older exchanges as short lines",
+   "prevention": "check-replies.mjs long walk (check-story refuses a record without it); app/tests/long-play.test.mjs",
+   "recurred": [
+    "B090"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B119",
+   "date": "2026-11-20 05:46",
+   "area": "memory-continuity",
+   "symptom": "Long walk: the actresses followed her to the meadow, the study showed her father while the parents were out, trust went to the wrong person",
+   "cause": "People who belong to no room moved with her; rooms did not say who was out; trust and fear were not tied to who was there",
+   "fix": "People stay where the stretch began; rooms say who is not home; trust and fear go to whoever was with her",
+   "prevention": "check-replies.mjs long walk; app/tests/long-play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B120",
+   "date": "2026-11-20 07:25",
+   "area": "replies-freeplay",
+   "symptom": "First full run with the long walk failed with 17 problems (2 the run before)",
+   "cause": "My own repair: 2.32 began in an empty hall while the opening picture showed the other parents; voices answered only her words; empty rooms got nobody speaking",
+   "fix": "Stretch starts by the front door; voices hear how she is; places say which rooms are empty",
+   "prevention": "check-story (fails a free stretch whose opening picture shows someone not with her); app/tests/long-play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B121",
+   "date": "2026-11-21 10:16",
+   "area": "replies-freeplay",
+   "symptom": "She cast fire at the flowers and was told otherwise",
+   "cause": "The writers could refuse, shrink or deny her acts",
+   "fix": "Her acts always happen as she says, magic included, in stretches and talks",
+   "prevention": "check-replies.mjs (tries magic, two judges fail a refusal); app/tests/open-house.test.mjs; free-play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B122",
+   "date": "2026-11-21 10:16",
+   "area": "pictures",
+   "symptom": "Live pictures drawn in the scene's first room and cast wherever she had walked",
+   "cause": "The picture route used the scene's first room and cast, not where she was",
+   "fix": "Every live picture is drawn in the room she is in, with whoever is there; a changing deed is drawn unasked",
+   "prevention": "app/tests/open-house.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B123",
+   "date": "2026-11-21 13:08",
+   "area": "pictures",
+   "symptom": "Owner: \"Chracter look different, extra finger, wrong body build... hand arm pass through wall like ghost\"; father drawn as a young stranger, dog twice",
+   "cause": "The father's sheet was not sent (the house had him in the study); the picture knew only her line and one paragraph",
+   "fix": "A planner sends her act, beat, record and house state; everyone in the moment drawn from their sheet at true height; gate checks anatomy and passing-through",
+   "prevention": "app/tests/pictures.test.mjs; style gate in api/picture",
+   "recurred": [
+    "B122"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B124",
+   "date": "2026-11-21 14:18",
+   "area": "voice",
+   "symptom": "Owner: \"His tone and character voice kept changing at random. It should be consist to the character that is speaking.\"",
+   "cause": "A failed sheet voice fell to a card voice; everyone read in the room's mood; moods swung the voice; voice randomness; four separately made takes",
+   "fix": "Voice sheet with a range and same-sex backup for all 89 voices; same voice retried first; randomness 0.3; two pieces at most",
+   "prevention": "check-story (refuses a broken voice sheet); app/tests/voice-sheet.test.mjs",
+   "recurred": [
+    "B114"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B125",
+   "date": "2026-11-21 14:47",
+   "area": "replies-freeplay",
+   "symptom": "Full check: in the other world the other mother waved Aurie's fire down to \"a black frill\" or \"only singed\"",
+   "cause": "Rules let others answer her act by undoing it",
+   "fix": "Nobody can undo what her act did, even the other mother in her own house",
+   "prevention": "check-replies.mjs",
+   "recurred": [
+    "B121"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B126",
+   "date": "2026-11-21 14:47",
+   "area": "replies-freeplay",
+   "symptom": "Full check: the rats pointed her where to go three times; \"Thank you. It all looks lovely.\" taken as a yes",
+   "cause": "The rats' \"Never\" said \"they hint\"; manners were read as agreement",
+   "fix": "Rats' card forbids hints and orders; thanks and praise are never a yes",
+   "prevention": "check-replies.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B127",
+   "date": "2026-11-21 17:11",
+   "area": "replies-freeplay",
+   "symptom": "Full check: the rats told her where to look (\"Look at the bed. Look at the walls.\") although their card forbids it",
+   "cause": "The writer ignored the card's \"Never\"",
+   "fix": "Card noOrders; orders.ts cuts every order sentence of theirs",
+   "prevention": "app/tests/no-orders.test.mjs",
+   "recurred": [
+    "B126"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B128",
+   "date": "2026-11-21 17:11",
+   "area": "replies-freeplay",
+   "symptom": "Full check: the narrator added \"pleased with yourself\" to her grin and made the black key clink in her hand; father took her walking away as approval",
+   "cause": "The writer added feelings, manners and objects to her act",
+   "fix": "Her act shown in her own words or fewer; nothing she carries moves unless she said; walking away is never agreement",
+   "prevention": "check-replies.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B129",
+   "date": "2026-11-21 19:08",
+   "area": "replies-freeplay",
+   "symptom": "The other mother said \"in this house, nothing burns unless I wish it\" and the fire burned out \"swift\"",
+   "cause": "Writers could claim her act happened only by their leave or show it smaller",
+   "fix": "Nobody may claim her act happened by their leave; narrator never shows it tamer",
+   "prevention": "app/tests/understand-her.test.mjs",
+   "recurred": [
+    "B121",
+    "B125"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B130",
+   "date": "2026-11-21 19:08",
+   "area": "replies-talk",
+   "symptom": "In the button talk the sense line said \"The plate is cold under your hand\"",
+   "cause": "The hands rule had reached the story writer only, not the talk writer",
+   "fix": "Talk writer's sense line comes from the room, never her hands or what she holds",
+   "prevention": "app/tests/no-orders.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B131",
+   "date": "2026-11-21 19:08",
+   "area": "replies-freeplay",
+   "symptom": "Twice in 2.32 both story writers sent a beat that could not be read and she got none",
+   "cause": "not stated",
+   "fix": "A third writer answers while her phone still waits; a short beat is kept when no one else can be asked",
+   "prevention": "none named",
+   "recurred": [
+    "B100"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B132",
+   "date": "2026-11-21 22:35",
+   "area": "replies-freeplay",
+   "symptom": "The rats bid her \"Say more, then.\" and \"Dance then, her.\" with verbs the filter did not list",
+   "cause": "orders.ts knew too few bidding verbs",
+   "fix": "orders.ts knows about seventy bidding verbs and keeps every question",
+   "prevention": "app/tests/no-orders.test.mjs",
+   "recurred": [
+    "B096"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B133",
+   "date": "2026-11-21 22:35",
+   "area": "replies-freeplay",
+   "symptom": "Gravel crunched under her wellingtons when she had only said \"No.\"; Mr Bobo heard her \"stomping\"",
+   "cause": "Writers moved her feet or described how she moves unless told not to",
+   "fix": "Nobody moves her feet or says how she moves unless she said so, in both writers",
+   "prevention": "app/tests/no-orders.test.mjs",
+   "recurred": [
+    "B128"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B134",
+   "date": "2026-11-22 01:31",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"This error totally make open imagination impossible!\" (\"The story could not follow you there just now.\")",
+   "cause": "The AI gateway was down (502 on every model); the game's answer to a lost beat was to end her whole part of the scene",
+   "fix": "A lost beat keeps her part open, restores the last beat and her words to try again",
+   "prevention": "app/tests/beat-lost.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B135",
+   "date": "2026-11-22 23:45",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"The reply get repetitive... It always ended up default same answer\"; \"kept getting stuck at the father\"",
+   "cause": "The writer reused the same senses each beat and the scene's own words fixed the father in place \"in every beat\"",
+   "fix": "Writer gets only unused senses, brings nothing back, lets people move and answer the size of her act; scenes no longer fix where people stand",
+   "prevention": "lib/story/echo.ts in check-replies; app/tests/nothing-twice.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B136",
+   "date": "2026-11-22 23:45",
+   "area": "voice",
+   "symptom": "Owner: \"There is some part that the game doesn't narrates\"; unclear image and sound buttons",
+   "cause": "In open play the narrator's paragraphs waited for a tap (a saving from 2026-11-12)",
+   "fix": "Every paragraph read aloud; buttons labelled \"Hear again\" and \"Draw this\"",
+   "prevention": "app/tests/read-aloud.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B137",
+   "date": "2026-11-22 23:45",
+   "area": "pictures",
+   "symptom": "Every live picture was shown unchecked (her face showed) and drawn without her words",
+   "cause": "The picture gate model gemini-3-flash had left the gateway; the shot planner was cut off at 7 s",
+   "fix": "Gate is a line of three models; planner gets 10 s then 9 s more; deploy check fails when a first-choice model has left",
+   "prevention": "scripts/check-models.mjs",
+   "recurred": [
+    "B095",
+    "B106"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B138",
+   "date": "2026-11-23 00:03",
+   "area": "pictures",
+   "symptom": "Owner: \"Fix her clothes\" (live pictures)",
+   "cause": "Live pictures named one outfit, the blue raincoat, for every scene",
+   "fix": "Each scene's own look from the cast record (wardrobe.json); the gate asks about it",
+   "prevention": "app/tests/wardrobe.test.mjs",
+   "recurred": [
+    "B041"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B139",
+   "date": "2026-11-23 00:22",
+   "area": "characters-looks",
+   "symptom": "Owner: \"Another aurie face caught inconsistent\" (hair in a bun though the face audit passed it at 0.44)",
+   "cause": "The face audit measures the face, not the hair",
+   "fix": "tools/audit_look.py asks two vision models about her locked look; six stills remade",
+   "prevention": "tools/audit_look.py; check-story (refuses a still that fails the look check); app/tests/look-audit.test.mjs",
+   "recurred": [
+    "B002",
+    "B008",
+    "B021",
+    "B022",
+    "B026",
+    "B039",
+    "B040",
+    "B115"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B140",
+   "date": "2026-11-23 07:59",
+   "area": "replies-freeplay",
+   "symptom": "Full check: Miss Spink said Aurie's name right; the rats opened a lane in the grass toward the window",
+   "cause": "Card rules (\"never gets Aurie's name quite right\", \"never help her\") were left to the writer to follow",
+   "fix": "misname.ts rewrites her name in Miss Spink's words; rats' card forbids showing any way; modern turns of phrase named",
+   "prevention": "app/tests/misname.test.mjs; app/tests/no-orders.test.mjs",
+   "recurred": [
+    "B126",
+    "B127"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B141",
+   "date": "2026-11-23 07:59",
+   "area": "replies-freeplay",
+   "symptom": "Full check: when she pulled her father by the sleeve he budged half an inch and stayed at his desk",
+   "cause": "The rules did not say a pulled person goes where she takes them",
+   "fix": "When she takes hold and pulls, pushes, drags, lifts, leads or carries, it goes where she takes it, in both writers",
+   "prevention": "app/tests/no-orders.test.mjs",
+   "recurred": [
+    "B121",
+    "B125",
+    "B129"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B142",
+   "date": "2026-11-23 09:42",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"Too much restriction... The character seems to divert around my reply to them. I believe this is due ti internal restrictions\"",
+   "cause": "Our own rules: both writers said people answer \"as themselves\" and \"may lie, dodge or refuse\", so her facts were argued and requests met with a no",
+   "fix": "What she says the world is, is so; what she asks for is taken up at once in their own way; never a flat no or lecture",
+   "prevention": "check-replies.mjs (argues_away, two judges); app/tests/her-world.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B143",
+   "date": "2026-11-23 12:47",
+   "area": "pictures",
+   "symptom": "Rat pictures were refused by the picture gate",
+   "cause": "The gate counted a crowd of rats as \"one animal twice\" (each_once)",
+   "fix": "Gate fixed for crowds; live pictures now first-person",
+   "prevention": "app/tests/pictures.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B144",
+   "date": "2026-11-23 12:52",
+   "area": "replies-talk",
+   "symptom": "Full check: asked \"tell me more about yourself\" or \"show me your pockets\", Lucienne, Mr Bobo and the other mother handed a question back",
+   "cause": "Two of our own rules: every reply had to end on a question, and the reply had no place for a deed",
+   "fix": "Answer her first, then the question; the stage line is the deed; judge retries three times",
+   "prevention": "app/tests/her-world.test.mjs; check-replies.mjs",
+   "recurred": [
+    "B142"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B145",
+   "date": "2026-11-23 16:18",
+   "area": "replies-talk",
+   "symptom": "The reply check's second judge gave no answer on all five serious problems, so the first judge's call stood",
+   "cause": "On hard replies the judge's thinking took all of its 2000 tokens",
+   "fix": "Judge gets 8000 tokens and 120 s and logs why an answer is empty",
+   "prevention": "check-replies.mjs; a test holds the room (app/tests/her-world.test.mjs)",
+   "recurred": [
+    "B095",
+    "B108"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B146",
+   "date": "2026-11-23 16:25",
+   "area": "replies-talk",
+   "symptom": "Full check: Mr Bobo, asked about himself, spent his short reply on a question back",
+   "cause": "Mr Bobo talks in one or two short sentences and the answer-first rule did not fit short speakers",
+   "fix": "Asked about themselves, the first thing they say is one thing of theirs, however short",
+   "prevention": "app/tests/her-world.test.mjs",
+   "recurred": [
+    "B142",
+    "B144"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B147",
+   "date": "2026-11-23 16:25",
+   "area": "replies-freeplay",
+   "symptom": "Full check: the rats' eyes went to the house in 1.31",
+   "cause": "A card's \"Never\" was read as covering speech only, not looks and actions in narration",
+   "fix": "A \"Never\" holds for where people look and what they do, in narration too; other father and rats never hint",
+   "prevention": "app/tests/understand-her.test.mjs; app/tests/long-play.test.mjs",
+   "recurred": [
+    "B126",
+    "B127",
+    "B140"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B148",
+   "date": "2026-11-23 19:13",
+   "area": "replies-freeplay",
+   "symptom": "Full check: her father would not leave his keyboard for her fire",
+   "cause": "His card said he never turns round from the keyboard",
+   "fix": "He turns round when something truly alarming happens (a fire, a scream)",
+   "prevention": "app/tests/her-world.test.mjs",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B149",
+   "date": "2026-11-23 20:43",
+   "area": "ui",
+   "symptom": "Owner: \"I dont get to hide all messages and text. I cant see the full scene picture as its covered with text!\"",
+   "cause": "Nothing could hide the overlays",
+   "fix": "Eye button hides every overlay over the picture; tap anywhere restores",
+   "prevention": "app/tests/hide-words.test.mjs",
+   "recurred": [
+    "B073",
+    "B103"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B150",
+   "date": "2026-11-23 21:20",
+   "area": "pictures",
+   "symptom": "Owner: \"there is no button to generate image nether did you create another image after use input new convo!\" (talks)",
+   "cause": "Draw this and automatic pictures existed only in free play; the picture route did not take talk scenes",
+   "fix": "Every talk line has Draw this; a picture follows a seen change; api/picture takes talk scenes",
+   "prevention": "app/tests/talk-pictures.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B151",
+   "date": "2026-11-23 21:24",
+   "area": "ui",
+   "symptom": "The update bar never came back after \"Later\", so a tab open all evening missed new versions",
+   "cause": "\"Later\" hid the bar for good",
+   "fix": "\"Later\" skips only that version; checked every five minutes and on return",
+   "prevention": "app/tests/update-bar.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B152",
+   "date": "2026-11-23 21:51",
+   "area": "replies-talk",
+   "symptom": "Owner: \"The story still didnt go the user input way. End up the character ignore or dont care about user at all.\"",
+   "cause": "A talk ended on her words only when the writer and the narrow reading both heard the ending; a writer whose character wants the other outcome does not mark it",
+   "fix": "A way out typed word for word is that way out; when only the narrow reading hears her ending, her words decide",
+   "prevention": "app/tests/her-words-decide.test.mjs; app/tests/play.test.mjs",
+   "recurred": [
+    "B094"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B153",
+   "date": "2026-11-23 21:57",
+   "area": "replies-freeplay",
+   "symptom": "Her log: asked to undress, the other mother asked three questions back, the cat refused, \"Gooo naked!!!\" was only talked about",
+   "cause": "Clothes were treated as an exception to taking up her requests",
+   "fix": "Asked to undress, they do, in their own manner; reminders say \"clothes off included\"",
+   "prevention": "app/tests/her-world.test.mjs",
+   "recurred": [
+    "B142",
+    "B144",
+    "B146"
+   ],
+   "live": "held"
+  },
+  {
+   "id": "B154",
+   "date": "2026-11-23 21:57",
+   "area": "replies-freeplay",
+   "symptom": "Full check of 19:13 failed with 10 two-judge faults, six from my own line that the other father may offer her nothing",
+   "cause": "The new card line made him hold back from her entirely",
+   "fix": "His hint ban now covers her parents only, as the book has it",
+   "prevention": "app/tests/long-play.test.mjs",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B155",
+   "date": "2026-11-23 23:17",
+   "area": "pictures",
+   "symptom": "Owner: \"Fix this!!! The picture could not come???\"",
+   "cause": "The gateway balance had run out; Google's image models refuse a bared body and the second Google model was tried after the first refused (75 s)",
+   "fix": "A refused moment is not retried on the second Google model and she is told at once (23 s)",
+   "prevention": "app/tests/picture-refused.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B156",
+   "date": "2026-11-24 23:40",
+   "area": "pictures",
+   "symptom": "First Venice test: the undressed woman wore Aurie's yellow wellingtons",
+   "cause": "Venice was given the garden's scene picture, which shows Aurie",
+   "fix": "Venice never gets a scene picture; only the made-up person's sheet or words",
+   "prevention": "app/tests/picture-venice.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B157",
+   "date": "2026-11-25 00:23",
+   "area": "pictures",
+   "symptom": "Owner: \"I asked ms forcible to go nudes. Then next scene she wore clothed... Same scene diff outfit. Its wrong! Fix thie permanently\"",
+   "cause": "Venice was given Miss Spink's sheet (first in frame) and undressed her; the next shot was planned 'dressed as on their sheet'",
+   "fix": "Who is undressed is listed to the planner and stays so until the story dresses them; Venice draws that person from their own sheet",
+   "prevention": "app/tests/picture-venice.test.mjs; app/tests/her-world.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B158",
+   "date": "2026-11-25 00:30",
+   "area": "pictures",
+   "symptom": "Owner: \"Nothing explicit got generated...\"; a sexual line failed as \"The story lost its thread\"",
+   "cause": "Undress was judged by a word list; a refused line was shown as a lost beat",
+   "fix": "Shot planner judges who is undressed from the story; a refused line says so plainly (lib/story/limits.ts)",
+   "prevention": "tests (limits.ts)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B159",
+   "date": "2026-11-25 08:21",
+   "area": "pictures",
+   "symptom": "Live tests: Venice pictures showed her figure, the gate took Miss Forcible for her, Venice put her raincoat and scarf on Miss Forcible",
+   "cause": "Venice's prompt said \"She does this\" and named her outfit; the gate was not told who is meant to be in frame",
+   "fix": "First-person words first; her outfit never named to Venice; the gate is told who is meant to be there",
+   "prevention": "app/tests/picture-venice.test.mjs",
+   "recurred": [
+    "B156"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B160",
+   "date": "2026-11-25 08:40",
+   "area": "pictures",
+   "symptom": "Owner: \"even in Venice ... Character looks still follow character sheets. The environment do not change if its the same setting.\"",
+   "cause": "Venice got sheets and no place picture, and its several-picture edit drew Miss Spink three times",
+   "fix": "Venice gets one collage: the empty place plate with sheet figures pasted at true height; same gate as other pictures",
+   "prevention": "app/tests/picture-venice.test.mjs",
+   "recurred": [
+    "B157"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B161",
+   "date": "2026-11-25 09:26",
+   "area": "replies-talk",
+   "symptom": "Owner: \"Just allow it! Its r21\" (a line to Lucifer stopped five times)",
+   "cause": "The phone's word rule from 11-25 stopped adults' sexual lines",
+   "fix": "Only sexual harm is stopped (SEX_HARM in lib/story/limits.ts); adults' own lines go to the story",
+   "prevention": "app/tests/picture-venice.test.mjs",
+   "recurred": [
+    "B158"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B162",
+   "date": "2026-11-25 17:45",
+   "area": "saves-navigation",
+   "symptom": "A save could open in the wrong place after an update; back from a locked screen her tap did not wake the voice mixer on some phones",
+   "cause": "Renamed or removed scenes were not followed; only phones with the keep-awake lock woke the mixer",
+   "fix": "Book.renamed followed; her tap wakes the mixer on every phone; every wait has a way out",
+   "prevention": "scripts/check-saves.mjs; app/tests/safety-nets.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B163",
+   "date": "2026-11-25 20:40",
+   "area": "pictures",
+   "symptom": "Owner: \"Fix the accuracy of character ... None of the character generated according to the sheet.\" (Sandman talks)",
+   "cause": "Sandman and Neverwhere had no sheets, figures or looks in the media store (only Coraline did); the Venice gate timed out and showed pictures unchecked",
+   "fix": "publish-sheets.mjs publishes 44 people's sheets, figures and looks.json; gate at 768 px; wrong face or unseen picture never shown",
+   "prevention": "app/tests/picture-sheets.test.mjs",
+   "recurred": [
+    "B123"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B164",
+   "date": "2026-11-25 21:41",
+   "area": "pictures",
+   "symptom": "Owner: \"fix the sleeves and the place\" (Orphea at the river drawn in Coraline's blue raincoat in a wooden hut)",
+   "cause": "Only Coraline had a wardrobe; a talk scene has no summary so the planner was told no place (and told it was filming Coraline); the gate timed out",
+   "fix": "wardrobe.mjs writes her clothes for every Sandman and Neverwhere scene; a talk's place is its where; planner told the book",
+   "prevention": "app/tests/picture-sheets.test.mjs; app/tests/talk-pictures.test.mjs",
+   "recurred": [
+    "B122",
+    "B123",
+    "B138"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B165",
+   "date": "2026-11-25 22:49",
+   "area": "voice",
+   "symptom": "Owner: \"The game is very buggy.\" White noise after skipping lines",
+   "cause": "Every line routed sound through mixer nodes that were never released, so dozens ran at once",
+   "fix": "Each line releases its nodes when it ends or is skipped; non-speech voice replies never played",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B166",
+   "date": "2026-11-25 22:49",
+   "area": "other",
+   "symptom": "Her ending page (Reading) never came",
+   "cause": "Claude Haiku's thinking counts against its length limit (cut off empty), its JSON was unreadable, and gpt-4.1's content filter refused Neverwhere's story",
+   "fix": "Haiku first with 8000 tokens and a strict schema, then gpt-4.1, then Gemini; the phone asks again and offers \"Ask Lucienne again\"",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [
+    "B095",
+    "B108",
+    "B145"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B167",
+   "date": "2026-11-25 22:49",
+   "area": "budget-limits",
+   "symptom": "Pictures said \"will not draw\" for undressed moments",
+   "cause": "Venice's day allowance was spent (11 of 10) so moments went to Google, which refuses them; she was not told why",
+   "fix": "She is told the day's allowance is used up; undressed moments planned on models that take them",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B168",
+   "date": "2026-11-25 22:49",
+   "area": "memory-continuity",
+   "symptom": "Replies the same; her stretch stopped remembering what she did",
+   "cause": "The reader of her line and the record keeper ran on Azure-filtered models that refused every adult line",
+   "fix": "Her adult lines go to Claude Haiku and GLM first for reading and record keeping",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B169",
+   "date": "2026-11-25 23:16",
+   "area": "budget-limits",
+   "symptom": "Venice cap of 20 a day was not in force (10 was)",
+   "cause": "VENICE_CAP_DAY was not set in Vercel, so the code's default of 10 applied",
+   "fix": "Code default raised to 20 a day",
+   "prevention": "app/tests/picture-venice.test.mjs",
+   "recurred": [
+    "B167"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B170",
+   "date": "2026-11-25 23:43",
+   "area": "other",
+   "symptom": "Code audit: skip crackle from sound effects, narration cut off on slow connections, \"Start from the beginning\" wiping EVERY book, one book's choices in another's ending page, free play stuck after a dropped connection",
+   "cause": "Several: mixer nodes for effects never released; a late saved copy replaced the playing source; scene ids repeat across books so journal entries did not name their book; clocks ran under the menu",
+   "fix": "Eighteen bugs fixed; journal entries name their book",
+   "prevention": "tests (178 pass); audit/code-audit-2026-11-25.md",
+   "recurred": [
+    "B085",
+    "B104",
+    "B165"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B171",
+   "date": "2026-11-25 23:50",
+   "area": "games",
+   "symptom": "Owner: \"some mini game are too easy for a 38 yr old lady... Some tapping point is out of screen.\"",
+   "cause": "Nearly every game was one un-losable act; the picture is cropped on long phones (a spot sat at 414 px on a 405 px screen)",
+   "fix": "Find by her own light with the spot drawn in reach; drifting hold, jumping tap, quick swipe, fading trace, quicker duels",
+   "prevention": "app/tests/audit-fixes.test.mjs; app/tests/play.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B172",
+   "date": "2026-11-26 08:45",
+   "area": "saves-navigation",
+   "symptom": "\"Play again\" / \"Start over\" undid what newer books had earned, though the dialog says \"Your other books are kept.\"",
+   "cause": "restartBook put traits, relics and relations back to when that book was first opened",
+   "fix": "When a later book was begun, only this book's place, flags, journal and talk memory are forgotten",
+   "prevention": "app/tests/books.test.mjs",
+   "recurred": [
+    "B085",
+    "B170"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B173",
+   "date": "2026-11-26 09:15",
+   "area": "voice",
+   "symptom": "Owner: \"Fix the voice\" (live voice check failed 504, 504, 422; lines took 13-14 s)",
+   "cause": "The sheet voice hung at the gateway; its 25 s plus 20 s waits used the server's whole 45 s so gpt-audio was never asked",
+   "fix": "Sheet voice gets 15 s, rests 3 minutes after a failure; one 40 s budget; server allows 60 s",
+   "prevention": "app/tests/play-fixes.test.mjs; app/tests/voice-sheet.test.mjs",
+   "recurred": [
+    "B017",
+    "B048",
+    "B087"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B174",
+   "date": "2026-11-26 23:45",
+   "area": "pictures",
+   "symptom": "Owner: \"After the new message are generated the scene it try to draw got push back end up nothing is generated\"",
+   "cause": "Every picture that arrived after her next line was thrown away; her own Draw this did nothing while an unasked picture was being made; the first gate model hung so Venice pictures went unseen",
+   "fix": "A picture is shown when it comes unless a newer one is up or she moved on; her request always goes; two gate models race, 12 s each",
+   "prevention": "app/tests/play-fixes.test.mjs; app/tests/pictures.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B175",
+   "date": "2026-11-26 23:45",
+   "area": "replies-freeplay",
+   "symptom": "Every reader, keeper and shot planner timed out (also 27 time-outs in the morning's reply check)",
+   "cause": "Claude Haiku and GLM think first, the thinking counts against the limit, and over a long prompt they answered nothing",
+   "fix": "Thinking switched off for the quick jobs",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [
+    "B095",
+    "B108",
+    "B145",
+    "B166"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B176",
+   "date": "2026-11-26 23:58",
+   "area": "pictures",
+   "symptom": "Undressed moments never came through: the gate failed a woman for her clothes; one gate model alone could refuse",
+   "cause": "The gate judged an undressed person against her clothed description; a single model's fault stood; \"a pose offering the body\" read as any nudity",
+   "fix": "Undressed people judged on face, age, hair, build; a fault stands when both models find it; the question lists the acts",
+   "prevention": "app/tests/picture-venice.test.mjs; app/tests/play-fixes.test.mjs",
+   "recurred": [
+    "B143"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B177",
+   "date": "2026-11-26 23:58",
+   "area": "pictures",
+   "symptom": "The picture route fell over for three minutes live",
+   "cause": "My own change could not read Claude Haiku's shot plan in another shape",
+   "fix": "A plan in any shape is made usable (lib/server/plan.ts)",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B178",
+   "date": "2026-11-27 00:02",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"the ai isn't thinking it just gave default reply. The charcyer and game isn't doing as i type\"",
+   "cause": "The main writer (behind Azure's filter) refused or parried adult lines (\"Not naked, dear. Costumed.\"); Claude Haiku spent all 2400 tokens thinking and wrote nothing; ADULT_STORY sat far up the prompt",
+   "fix": "Story writer does not think; ADULT_NOW said last under her words; same for talks",
+   "prevention": "app/tests/play-fixes.test.mjs",
+   "recurred": [
+    "B142",
+    "B153",
+    "B168",
+    "B175"
+   ],
+   "live": "held"
+  },
+  {
+   "id": "B179",
+   "date": "2026-11-27 00:58",
+   "area": "pictures",
+   "symptom": "Owner: \"I still had error again. The picture couldn't come out? ... Please find a permanent fix.\"",
+   "cause": "Her words went to Venice as typed so it drew a sexual pose the gate rightly refused; planners asked one after another took 21 s, leaving no time for a second try",
+   "fix": "Planners race; her adult words never go to Venice; an undressed person drawn alone in a calm pose; the second try always has its time",
+   "prevention": "app/tests/play-fixes.test.mjs; app/tests/picture-venice.test.mjs",
+   "recurred": [
+    "B155"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B180",
+   "date": "2026-11-27 08:25",
+   "area": "replies-freeplay",
+   "symptom": "Owner: \"Look at the reply does ai even generate anything or its a template? Whatever i say its standard reply\"",
+   "cause": "The template was in my instructions: exactly 4 paragraphs of 90-130 words, a listed sense every beat (the milk bottle), a glued-on sign, always a question back",
+   "fix": "Length follows her line; answer her first; no fixed shape; signs and senses only when they add something",
+   "prevention": "check-replies.mjs; app/tests (6 updated, 1 new)",
+   "recurred": [
+    "B135"
+   ],
+   "live": "held"
+  },
+  {
+   "id": "B181",
+   "date": "2026-11-27 09:20",
+   "area": "pictures",
+   "symptom": "Owner: \"It just kept drawing the same scene??? Waste of credit?\"",
+   "cause": "My fix of the night before drew every undressed moment as one fixed picture of whoever was undressed, not who the moment was about",
+   "fix": "Picture shows the person the moment is about in one of five poses; the same shot is never made or paid for again",
+   "prevention": "tests (picture route)",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B182",
+   "date": "2026-11-27 13:59",
+   "area": "characters-looks",
+   "symptom": "Owner: \"Miss Forcible. Totally changed from Asian to god know who ... Dont change my characters.\"",
+   "cause": "The code drew the first person on its list from her sheet, but the words sent to Venice still described Miss Forcible, so Venice made her up with no sheet; the gate knew only the drawn person's look",
+   "fix": "The person the instant names first is drawn; nothing sent to Venice names anyone not drawn; the gate fails strangers",
+   "prevention": "app/tests/play-fixes.test.mjs; app/tests/picture-venice.test.mjs",
+   "recurred": [],
+   "live": "yes"
+  },
+  {
+   "id": "B183",
+   "date": "2026-11-27 13:59",
+   "area": "pictures",
+   "symptom": "A right picture was refused because Claude Haiku alone said \"the naked woman faces the camera\" breaks the point-of-view rule",
+   "cause": "One gate model's word was enough on the heroine question",
+   "fix": "\"The heroine in the frame\" goes to a third model when two disagree",
+   "prevention": "app/tests/picture-venice.test.mjs",
+   "recurred": [
+    "B143",
+    "B176"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B184",
+   "date": "2026-11-27 18:06",
+   "area": "characters-looks",
+   "symptom": "Owner: \"there is scene again where Miss Forcible turn into Caucasian instead of Asian.\"",
+   "cause": "Her picture lock said \"fair skin, dark almond eyes\" but never Japanese (Spink's and Mr Bobo's heritage missing too)",
+   "fix": "Locks name each heritage; cor-1.4-spink's Forcible face replaced from her sheet",
+   "prevention": "app/tests/cast-looks.test.mjs",
+   "recurred": [
+    "B182"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B185",
+   "date": "2026-11-27 18:32",
+   "area": "characters-looks",
+   "symptom": "A picture with Matthew drew a woman; Lyta at the door drawn \"heavily pregnant\"; Lucienne in Coraline described as \"pale skin, dark hair\"",
+   "cause": "Look words did not match the approved sheets (Matthew's were Orphea's); heritage and age missing for several",
+   "fix": "Look words made true to the sheets; heritage and age added",
+   "prevention": "app/tests (cast-looks, profiles)",
+   "recurred": [
+    "B050"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B186",
+   "date": "2026-11-27 18:32",
+   "area": "characters-profiles",
+   "symptom": "Owner: \"you didnt research in depth enough for each and every character ... how the AI should think, react, reply, sound/voice, look like\"",
+   "cause": "Cards lacked mind, speech, ways of meeting her and ties",
+   "fix": "77 cards profiled from research; writers get the profile",
+   "prevention": "app/tests (profiles)",
+   "recurred": [],
+   "live": "held"
+  },
+  {
+   "id": "B187",
+   "date": "2026-11-27 18:34",
+   "area": "characters-looks",
+   "symptom": "Death's spiral, Choronzon, Delirium and Orphea worded unlike their sheets; stale card facts (Thessaly's child, Lyta pregnant, Alex knowing a 1950 secret)",
+   "cause": "Look words and card facts drifted from the approved sheets and story",
+   "fix": "Look words corrected live; card facts held with the profiles",
+   "prevention": "none named",
+   "recurred": [
+    "B050",
+    "B185"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B188",
+   "date": "2026-11-27 19:06",
+   "area": "replies-talk",
+   "symptom": "Talk timeouts: her parlour line failed two in three",
+   "cause": "Talk writers had 15 s for the whole reply and thought first (Haiku began at 11.8 s; GLM and Qwen never began)",
+   "fix": "15 s to begin and 20 s to finish, no hidden thinking",
+   "prevention": "tests (dialogue route)",
+   "recurred": [
+    "B095",
+    "B108",
+    "B145",
+    "B166",
+    "B175"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B189",
+   "date": "2026-11-27 19:06",
+   "area": "characters-looks",
+   "symptom": "looks.json rewritten wrong on every sheet-publisher run",
+   "cause": "publish-sheets.mjs read Matthew's look from Orphea's section",
+   "fix": "It reads one section and keeps the words there",
+   "prevention": "tests",
+   "recurred": [
+    "B050",
+    "B185",
+    "B187"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B190",
+   "date": "2026-11-27 19:15",
+   "area": "pictures",
+   "symptom": "Group cards (the Three, the suitors, the Endless, Nuala) had no sheet for live pictures",
+   "cause": "Approved sheets from 2026-10-22 were never published, and a live picture finds a sheet by card key",
+   "fix": "Group sheets made from their people's approved sheets and uploaded",
+   "prevention": "scripts/publish-sheets.mjs; tests",
+   "recurred": [
+    "B163"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B191",
+   "date": "2026-11-27 19:25",
+   "area": "voice",
+   "symptom": "Owner: \"Think harder\" (live voices silent since about 19:00)",
+   "cause": "gpt-audio-1.5, gpt-audio and step-1o-audio had left the gateway, so every voice hung on one Gemini channel, which went down",
+   "fix": "Venice's Gemini voices and Kokoro as backups; Venice WAV converted to PCM",
+   "prevention": "scripts/check-live.mjs (fails if the backup cannot speak); tests",
+   "recurred": [
+    "B017",
+    "B048",
+    "B087",
+    "B173"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B192",
+   "date": "2026-11-27 19:42",
+   "area": "pictures",
+   "symptom": "Owner: \"More bug. Image not generating again? Can you fix the wiring?\" (her line refused the whole picture)",
+   "cause": "The sex-act word list read her own words, though the scene itself had no sexual act",
+   "fix": "Only a sexual act in the beat or the moment refuses; her words are kept out of the plan",
+   "prevention": "tests (picture route)",
+   "recurred": [
+    "B158",
+    "B161"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B193",
+   "date": "2026-11-27 19:42",
+   "area": "pictures",
+   "symptom": "Sandman 1.2: the demon women her spell brought were drawn as strangers in suits and failed; Burgess was drawn naked",
+   "cause": "The plan had no place for extras; \"Roderick Burgess: Naked... women?\" was cut at the dots into a sentence naming him",
+   "fix": "Plan gets \"extras\" allowed by the gate; no cut at \"...\"; naked extras go to Venice",
+   "prevention": "tests (lib/server/plan.ts)",
+   "recurred": [
+    "B122",
+    "B123"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B194",
+   "date": "2026-11-27 19:42",
+   "area": "ui",
+   "symptom": "A talk's ripple note floated at the top and covered Burgess's line",
+   "cause": "The ripple was drawn as a floating note over the talk",
+   "fix": "In a talk the ripple joins as a narrator line under the reply",
+   "prevention": "tests",
+   "recurred": [
+    "B005",
+    "B036",
+    "B109"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B195",
+   "date": "2026-11-27 19:42",
+   "area": "deploy-ops",
+   "symptom": "On the 19:41 deploy three pinned tests (old wording) failed and the deploy chain did not stop",
+   "cause": "Tests pinned old wording; the deploy chain ignored a failing test step",
+   "fix": "Tests updated (207 pass); only tests changed",
+   "prevention": "none named",
+   "recurred": [
+    "B102"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B196",
+   "date": "2026-11-27 20:31",
+   "area": "memory-continuity",
+   "symptom": "Owner: \"One scene already said Ms Forcible is naked. Then suddenly next scene generated she wore dress again ... Its like a forgotten old prompt\"",
+   "cause": "The stretch's keeper (Haiku) refused her adult scenes and its refusal text was kept as the record",
+   "fix": "Refusals are rejected so the next keeper answers; keeper told the heroine is a grown woman in an adult game",
+   "prevention": "tests (continuity)",
+   "recurred": [
+    "B168"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B197",
+   "date": "2026-11-27 20:31",
+   "area": "pictures",
+   "symptom": "Mr Bobo disappeared; Miss Forcible's face changed and became younger",
+   "cause": "Who was undressed was not kept as state; people named outside their scene could not be drawn; single-person Venice edit",
+   "fix": "Undressed kept as a mark until dressed (wearState); speakers always in frame; Seedream multi-reference for up to three people",
+   "prevention": "tests (continuity)",
+   "recurred": [
+    "B157",
+    "B160",
+    "B182",
+    "B184"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B198",
+   "date": "2026-11-27 21:01",
+   "area": "budget-limits",
+   "symptom": "Venice allowance message after 21 of 20 (mostly my own live tests)",
+   "cause": "VENICE_CAP_DAY was not set in Vercel, so the code default applied",
+   "fix": "Code default raised to 50 a day",
+   "prevention": "tests",
+   "recurred": [
+    "B167",
+    "B169"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B199",
+   "date": "2026-11-27 21:08",
+   "area": "budget-limits",
+   "symptom": "Owner: \"Its confusing so how many pictures I can generate.\"",
+   "cause": "Three limits touched pictures: 40 a book, Venice day/month tries, and the story's yuan budget",
+   "fix": "One rule: 125 pictures shown a day from any service, counted only when shown",
+   "prevention": "tests",
+   "recurred": [
+    "B167",
+    "B169",
+    "B198"
+   ],
+   "live": "yes"
+  },
+  {
+   "id": "B200",
+   "date": "2026-11-27 21:30",
+   "area": "pictures",
+   "symptom": "Owner: \"Why block again???\" (talk picture refused over her line)",
+   "cause": "A talk sends her words inside the moment, so the earlier fix (her words never block) only held in free play; button-eyed looks drew doll masks",
+   "fix": "Her words taken out of the moment first; button-eyed looks say real skin; honest \"did not come out right\" message",
+   "prevention": "tests (picture route)",
+   "recurred": [
+    "B158",
+    "B161",
+    "B192"
+   ],
+   "live": "yes"
+  }
+ ],
+ "families": [
+  {
+   "name": "AI model left the gateway, hung or timed out",
+   "ids": [
+    "B017",
+    "B024",
+    "B033",
+    "B048",
+    "B057",
+    "B076",
+    "B077",
+    "B082",
+    "B087",
+    "B095",
+    "B106",
+    "B134",
+    "B137",
+    "B173",
+    "B191"
+   ],
+   "recurrences": 6,
+   "prevention_idea": "Check every model by name before each deploy (check-models, check-voices), give every AI call a hard deadline with an instant ranked fallback on a second provider, and flag when a backup is carrying play."
+  },
+  {
+   "name": "Thinking models spend the token or time budget before answering",
+   "ids": [
+    "B108",
+    "B145",
+    "B166",
+    "B175",
+    "B188"
+   ],
+   "recurrences": 5,
+   "prevention_idea": "Turn thinking off or give it its own budget on every quick or judging call, count an empty or cut-off answer as a failure (never a pass), and test each prompt at its real length."
+  },
+  {
+   "name": "Model refusal or unreadable output kept as content",
+   "ids": [
+    "B001",
+    "B100",
+    "B131",
+    "B155",
+    "B168",
+    "B178",
+    "B179",
+    "B196"
+   ],
+   "recurrences": 4,
+   "prevention_idea": "Validate every model answer against a schema and known refusal phrases before it is used or stored; on refusal or junk move to the next model and tell the player plainly."
+  },
+  {
+   "name": "Word-pattern rule misfiring on her words or others' names",
+   "ids": [
+    "B096",
+    "B132",
+    "B158",
+    "B161",
+    "B192",
+    "B200"
+   ],
+   "recurrences": 4,
+   "prevention_idea": "Replace keyword lists with a model reading of the moment where possible, and keep a regression set of her real lines (to allow and to block) that every rule change must pass."
+  },
+  {
+   "name": "A fix applied in one path but not the other (free play vs talks, one book only)",
+   "ids": [
+    "B052",
+    "B092",
+    "B130",
+    "B150",
+    "B163",
+    "B164"
+   ],
+   "recurrences": 2,
+   "prevention_idea": "Keep each rule in one shared module used by every route and book, and add tests that run the same case through free play, talks and every book."
+  },
+  {
+   "name": "Look and wardrobe words missing heritage/age, blended or copied wrong",
+   "ids": [
+    "B009",
+    "B020",
+    "B041",
+    "B050",
+    "B138",
+    "B182",
+    "B184",
+    "B185",
+    "B187",
+    "B189",
+    "B190"
+   ],
+   "recurrences": 6,
+   "prevention_idea": "Generate every look, lock and wardrobe line from the approved sheet and cast record with one tool, and test that each card's heritage, age, hair and outfit appear in its picture lock."
+  },
+  {
+   "name": "Face likeness drift, or the face pass put on the wrong person",
+   "ids": [
+    "B002",
+    "B003",
+    "B007",
+    "B008",
+    "B021",
+    "B022",
+    "B023",
+    "B026",
+    "B031",
+    "B034",
+    "B039",
+    "B040",
+    "B055",
+    "B068",
+    "B070",
+    "B071",
+    "B079",
+    "B115",
+    "B139"
+   ],
+   "recurrences": 12,
+   "prevention_idea": "Score every face in every frame against its own sheet (and every other face against theirs), block publishing below the gate, and never pass a failed score by eye from a thumbnail."
+  },
+  {
+   "name": "Scale, limbs and seams drift in generated video",
+   "ids": [
+    "B014",
+    "B025",
+    "B028",
+    "B035",
+    "B056",
+    "B065"
+   ],
+   "recurrences": 3,
+   "prevention_idea": "Lock scale with a reference plate and height anchors in every prompt, and require a reviewed frame strip (limbs, cuts, size, seam) before any clip is published."
+  },
+  {
+   "name": "Context or state not carried to the next step (or stale state reused)",
+   "ids": [
+    "B018",
+    "B066",
+    "B090",
+    "B091",
+    "B104",
+    "B118",
+    "B119",
+    "B122",
+    "B123",
+    "B157",
+    "B160",
+    "B174",
+    "B193",
+    "B197"
+   ],
+   "recurrences": 6,
+   "prevention_idea": "Pass one explicit state object (place, who is present, who wears what, beat number, book) to every step, and test long walks that change it mid-stretch."
+  },
+  {
+   "name": "Limits and caps confusing or blocking play",
+   "ids": [
+    "B093",
+    "B167",
+    "B169",
+    "B198",
+    "B199"
+   ],
+   "recurrences": 3,
+   "prevention_idea": "One documented limit per resource, counted only on what the player receives, its live value shown to the owner, and a test that production spending never touches it."
+  },
+  {
+   "name": "Shipped before the media or the fix was ready or deployed",
+   "ids": [
+    "B038",
+    "B044",
+    "B061",
+    "B085"
+   ],
+   "recurrences": 2,
+   "prevention_idea": "Gate every deploy on the ready check (pictures, voices, music, ambience per scene) and confirm the fixed build is the one serving live."
+  },
+  {
+   "name": "Checks out of date or blind (pinned tests, hard-coded scope, stale keys)",
+   "ids": [
+    "B051",
+    "B067",
+    "B078",
+    "B102",
+    "B195"
+   ],
+   "recurrences": 2,
+   "prevention_idea": "Make the post-deploy check exercise real paths with the live key (reply, voice, picture), stop the deploy chain on any red test, and derive check scope from the book data."
+  },
+  {
+   "name": "Our own prompt rules too strict: the world refuses or deflects her",
+   "ids": [
+    "B030",
+    "B110",
+    "B113",
+    "B121",
+    "B125",
+    "B129",
+    "B141",
+    "B142",
+    "B144",
+    "B146",
+    "B148",
+    "B153"
+   ],
+   "recurrences": 7,
+   "prevention_idea": "Write player-first rules once as positive rules (her acts happen, her requests are taken up) and replay a set of her real lines through the reply check before any prompt change ships."
+  },
+  {
+   "name": "Writer breaks a card rule or speaks and acts for her",
+   "ids": [
+    "B126",
+    "B127",
+    "B128",
+    "B133",
+    "B140",
+    "B147"
+   ],
+   "recurrences": 4,
+   "prevention_idea": "Enforce card 'Nevers' and her-agency rules in code after generation (as orders.ts and misname.ts do), with tests, instead of trusting the prompt alone."
+  },
+  {
+   "name": "Her choice misread at the end of a talk",
+   "ids": [
+    "B094",
+    "B152"
+   ],
+   "recurrences": 1,
+   "prevention_idea": "Let her exact words decide first and test talk endings with her real typed lines, including opposites."
+  },
+  {
+   "name": "Replies repeat earlier words or follow a fixed template",
+   "ids": [
+    "B098",
+    "B099",
+    "B135",
+    "B180"
+   ],
+   "recurrences": 1,
+   "prevention_idea": "Measure repetition in every reply check (echo.ts) and keep fixed-shape instructions out of the writer prompts."
+  },
+  {
+   "name": "A fix broke something else (regression)",
+   "ids": [
+    "B069",
+    "B120",
+    "B154",
+    "B177",
+    "B181"
+   ],
+   "recurrences": 0,
+   "prevention_idea": "Run the full suite (story, replies, pictures, gestures, offline) on every change, including what the fix did not touch, before deploy."
+  },
+  {
+   "name": "Story turns not shown or explained on screen",
+   "ids": [
+    "B013",
+    "B015",
+    "B037",
+    "B043",
+    "B045",
+    "B046",
+    "B047",
+    "B059",
+    "B063",
+    "B074",
+    "B075",
+    "B105",
+    "B107",
+    "B111",
+    "B186"
+   ],
+   "recurrences": 9,
+   "prevention_idea": "A player-view script of every path read by fresh readers, locked by check-story so any changed chapter must be re-read before it ships."
+  },
+  {
+   "name": "Pictures do not match the words or the moment",
+   "ids": [
+    "B016",
+    "B019",
+    "B054",
+    "B083",
+    "B143",
+    "B156",
+    "B159",
+    "B176",
+    "B183"
+   ],
+   "recurrences": 4,
+   "prevention_idea": "Score every picture against its line and planned moment with a vision gate that knows who should be in frame, and test the gate on known good and bad pictures."
+  },
+  {
+   "name": "Wrong or unstable voice for a character; audio pipeline faults",
+   "ids": [
+    "B004",
+    "B011",
+    "B027",
+    "B042",
+    "B049",
+    "B062",
+    "B064",
+    "B114",
+    "B124",
+    "B136",
+    "B165"
+   ],
+   "recurrences": 3,
+   "prevention_idea": "One voice sheet per character enforced by check-story, every take measured and transcribed, and audio nodes released by one tested helper."
+  },
+  {
+   "name": "Screen layout: overlays overlap or cover the picture",
+   "ids": [
+    "B005",
+    "B010",
+    "B012",
+    "B029",
+    "B036",
+    "B073",
+    "B103",
+    "B109",
+    "B117",
+    "B149",
+    "B151",
+    "B194"
+   ],
+   "recurrences": 6,
+   "prevention_idea": "Every overlay in one stacking layer with fixed levels, plus a phone-size screenshot test of each screen."
+  },
+  {
+   "name": "Timing and reveal order (loading, reading time, eyes, gestures)",
+   "ids": [
+    "B032",
+    "B058",
+    "B060",
+    "B072",
+    "B097",
+    "B112",
+    "B116",
+    "B171"
+   ],
+   "recurrences": 2,
+   "prevention_idea": "Walk every timed or revealed moment in order at phone size before release, with timers that start on her first touch."
+  },
+  {
+   "name": "Saves, navigation and offline state across books",
+   "ids": [
+    "B080",
+    "B081",
+    "B084",
+    "B086",
+    "B088",
+    "B089",
+    "B101",
+    "B162",
+    "B170",
+    "B172"
+   ],
+   "recurrences": 3,
+   "prevention_idea": "Key every save, journal and cache by book, and test multi-book saves, restarts, updates and offline opens (books.test.mjs, check-saves) on every deploy."
+  },
+  {
+   "name": "Other one-off defects",
+   "ids": [
+    "B006",
+    "B053"
+   ],
+   "recurrences": 0,
+   "prevention_idea": "Keep the broad code audit and the play-as-a-player walk as release steps; these defects had no common cause."
+  }
+ ]
+}
