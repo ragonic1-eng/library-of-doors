@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Book, Imagine as ImagineT, PlayerModel, Profile, Scene, StoryBeat } from "@/lib/story/types";
-import { applyBeat, applyEffect, lean, stretchSent } from "@/lib/state/profile";
+import { applyBeat, applyEffect, lean, namesIn, stretchSent, wearState } from "@/lib/state/profile";
 import type { PcmFeed } from "@/lib/story/pcmFeed";
 import { pictureBox } from "@/components/Gestures";
 import { keepLine } from "@/lib/state/playlog";
@@ -171,7 +171,8 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       showPicture(picture);
       setDrawn(true);
       keepLine(book.id, scene.id, "(game)", `picture drawn for: ${(line ?? seen).slice(0, 160)}`);
-      save(applyEffect(latest.current, book.id, { vars: { pictures: 1 } }));
+      // who the picture found undressed (or dressed again) stays so for the next picture and the writer
+      save(wearState(applyEffect(latest.current, book.id, { vars: { pictures: 1 } }), book.id, namesIn(res.headers.get("X-Undressed")), namesIn(res.headers.get("X-Dressed"))));
     } catch {
       if (t === token.current) await spare(t);
     } finally {

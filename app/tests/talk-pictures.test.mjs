@@ -31,6 +31,6 @@ test('every line of a talk has Draw this, counted with free play, and a drawn pi
   assert.match(player, /import Imagine, \{ PICTURES \} from "@\/components\/Imagine";/);
   assert.match(player, /onClick=\{\(\) => void drawTalk\(history, lastMine, false, i\)\}/);
   assert.match(player, /<span>\{drawingTalk === i \? "Drawing…" : "Draw this"\}<\/span>/);
-  assert.match(player, /commit\(applyEffect\(profileRef\.current \?\? p, book\.id, \{ vars: \{ pictures: 1 \} \}\)\);/);
+  assert.match(player, /commit\(wearState\(applyEffect\(profileRef\.current \?\? p, book\.id, \{ vars: \{ pictures: 1 \} \}\), book\.id, namesIn\(/);
   assert.match(player, /const talker = phase === "talk" && !layers\[layers\.length - 1\]\?\.drawn \? scene\.conversation\?\.character : undefined;/);
 });

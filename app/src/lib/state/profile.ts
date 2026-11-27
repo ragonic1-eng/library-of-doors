@@ -129,6 +129,18 @@ export function presentAt(book: Pick<Book, "places">, im: Imagine, at: string | 
   return [...new Set([...book.places![here].people.filter((w) => !away.includes(w)), ...stay])];
 }
 
+/** Who is undressed, kept as a lasting mark ("Miss Forcible is naked") from the moment a picture finds it until the story
+ *  dresses them again (owner's play, 2026-11-27: she was naked in the garden, and the next picture drew her in her gown,
+ *  because the marks said only "sits spread open on the wet lawn"). Names come from the picture's answer. */
+export function wearState(p: Profile, bookId: string, undressed: string[], dressed: string[]): Profile {
+  const naked = (n: string) => `${n} is naked`;
+  let marks = (p.marks?.[bookId] ?? []).filter((m) => !dressed.some((n) => m.what === naked(n)));
+  for (const n of undressed) if (!marks.some((m) => m.what === naked(n))) marks = [...marks, { what: naked(n), later: "" }];
+  return marks === p.marks?.[bookId] ? p : { ...p, marks: { ...(p.marks ?? {}), [bookId]: marks.slice(-12) } };
+}
+/** The names a picture's answer gives (X-Undressed / X-Dressed: names joined by "|", URI-encoded). */
+export const namesIn = (h: string | null) => (h ? decodeURIComponent(h).split("|").map((s) => s.trim()).filter(Boolean) : []);
+
 /** What a written beat of free play changes in her story: the moves her act earned, the mark it leaves, and the memory
  *  of it for whoever was there. A move's trust and fear go to whoever was with her, or to those of them it names
  *  (`who`): until 2026-11-20 they went to the first of the stretch's cast wherever she was. The game and the reply

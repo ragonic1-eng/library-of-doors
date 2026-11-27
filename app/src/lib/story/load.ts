@@ -75,6 +75,11 @@ export function getCharacter(bookId: string, key: string): CharacterCard | undef
   const cast = Object.hasOwn(casts, bookId) ? casts[bookId] : undefined;
   return cast && Object.hasOwn(cast, key) ? cast[key] : undefined;
 }
+/** Every person's key in a book (not the narrator, not notes such as "_plan"). */
+export function characterKeys(bookId: string): string[] {
+  const cast = Object.hasOwn(casts, bookId) ? casts[bookId] : {};
+  return Object.entries(cast).filter(([k, c]) => !k.startsWith("_") && k !== "narrator" && !!(c as CharacterCard)?.name).map(([k]) => k);
+}
 
 /** A planned video or still: the audited prompt it will be made from. */
 export interface Shot { kind?: "clip" | "still"; scene?: string; cast?: string[]; place?: string; location?: string; scale?: string; keyframe?: string; motion?: string; seconds?: number; source?: string; audited?: boolean; why?: string }

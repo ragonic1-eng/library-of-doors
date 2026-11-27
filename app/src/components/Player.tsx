@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { lean, adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
+import { lean, namesIn, wearState, adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
 import { lineFile, lineId } from "@/lib/story/lines";
 import { eraseLines, keepSaid, loadBacklog, loadHeard, saveBacklog, saveHeard, type Said } from "@/lib/state/backlog";
 import { threadsOf } from "@/lib/story/threads";
@@ -1528,7 +1528,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       talkShot.current = res.headers.get("X-Shot") ?? "";
       showPicture(picture);
       keepLine(book.id, sc.id, "(game)", `talk picture ${auto ? "drawn after the answer" : "asked for"}: ${(line || seen).slice(0, 160)}`);
-      commit(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }));
+      commit(wearState(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }), book.id, namesIn(res.headers.get("X-Undressed")), namesIn(res.headers.get("X-Dressed"))));
     } catch {
       if (!auto && token === runRef.current) softNote("The picture would not come. The talk carries on.");
     } finally {
