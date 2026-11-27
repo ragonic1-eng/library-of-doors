@@ -43,7 +43,9 @@ test('the Sandman and Neverwhere look words are true to the approved sheets', ()
   assert.match(L.neverwhere.lucienne, /Black woman/);
   // the media files are not in git: checked where they were cut (a deploy worktree has no public/clips)
   for (const b of ['sandman', 'neverwhere']) for (const f of existsSync(new URL(`../public/clips/${b}/sheets`, import.meta.url)) ? readdirSync(new URL(`../public/clips/${b}/sheets`, import.meta.url)) : []) {
-    const k = f.replace(/\.jpg$/, ''); assert.ok(L[b][k], `${b}/${k} has a sheet but no look words`);
+    const k = f.replace(/\.jpg$/, ''), card = read(`src/content/characters/${b}.json`)[k];
+    if (card?.speakers) continue; // a group card's sheet is its people's approved sheets side by side (2026-11-27)
+    assert.ok(L[b][k], `${b}/${k} has a sheet but no look words`);
   }
 });
 
