@@ -66,7 +66,34 @@ for (const book of ["sandman", "neverwhere"]) {
   }
 }
 writeFileSync(LOOKS_FILE, JSON.stringify(looks, null, 1) + "\n");
-console.log(`${made.length / 2} people; looks for ${Object.values(looks).reduce((n, b) => n + Object.keys(b).length, 0)}`);
+
+// The cards that are several people, and Nuala, from their sheets approved on 2026-10-22 (owner, 2026-11-27: "Use the
+// approved ones"). A live picture finds a sheet by card key, so a group card gets one sheet: its people's approved
+// sheets side by side. Nuala is the right half of the faerie sheet (Cluracan left, Nuala right).
+const half = async (src, side) => { const m = await sharp(src).metadata(), w = Math.floor(m.width / 2); return sharp(src).extract({ left: side === "left" ? 0 : m.width - w, top: 0, width: w, height: m.height }).toBuffer(); };
+const GROUP = {
+  sandman: {
+    fates: [["fates"]],
+    suitors: [["norse"], ["azazel"], ["faerie", "left"], ["angels", "left"]], // Odin, Thor, Loki; Azazel; Cluracan; Remiel
+    endless: [["destiny"], ["death"], ["desire"], ["despair"], ["delirium"]],
+  },
+};
+for (const [book, groups] of Object.entries(GROUP)) for (const [key, parts] of Object.entries(groups)) {
+  const cols = parts.length <= 2 ? parts.length : parts.length <= 4 ? 2 : 3, rows = Math.ceil(parts.length / cols);
+  const W = 1376, tw = Math.floor(W / cols), th = Math.round(tw * 768 / 1376);
+  const tiles = await Promise.all(parts.map(async ([who, side]) => { const src = join(ROOT, "characters", who, "sheet.png"); return sharp(side ? await half(src, side) : src).resize({ width: tw, height: th, fit: "contain", background: "#2b2b2b" }).toBuffer(); }));
+  const out = join(APP, "public", "clips", book, "sheets", `${key}.jpg`);
+  await sharp({ create: { width: W, height: th * rows, channels: 3, background: "#2b2b2b" } }).composite(tiles.map((input, i) => ({ input, left: (i % cols) * tw, top: Math.floor(i / cols) * th }))).jpeg({ quality: 88 }).toFile(out);
+  made.push(`clips/${book}/sheets/${key}.jpg`);
+  console.log(`  ok        ${book}/${key} (group of ${parts.length})`);
+}
+{
+  const src = join(ROOT, "characters", "faerie", "sheet.png"), nuala = await half(src, "right");
+  for (const d of ["sheets", "figures"]) await sharp(nuala).resize({ height: 768 }).jpeg({ quality: 88 }).toFile(join(APP, "public", "clips", "sandman", d, "nuala.jpg"));
+  made.push("clips/sandman/sheets/nuala.jpg", "clips/sandman/figures/nuala.jpg");
+  console.log("  ok        sandman/nuala (right half of the faerie sheet)");
+}
+console.log(`${made.filter((p) => p.includes("/sheets/")).length} sheets; looks for ${Object.values(looks).reduce((n, b) => n + Object.keys(b).length, 0)}`);
 
 if (process.argv.includes("--upload")) {
   const { put } = await import("@vercel/blob");
