@@ -48,7 +48,7 @@ suggestion is first. Answer by number, e.g. "1 yes, 2 yes, 5 she".
 19. **Daniel shares Alex's voice** (Enceladus). *Suggest: give Daniel his own.*
 
 ## Already fixed (no decision needed)
-- Pictures (live 18:31): Matthew's words were Orphea's; Lyta at the door was "heavily pregnant"; Lucienne in Coraline
+- Pictures (live 18:31 and 18:34): Matthew's words were Orphea's; Lyta at the door was "heavily pregnant"; Lucienne in Coraline
   was "pale, dark hair" (a Black woman with silver hair); heritage added where the words had none (the ghosts, five
   Alexes, six of Neverwhere); words written for Nada, Hob 1889, Nuala, old Unity, Croup and Vandemar; Death's spiral
   on the left eye as on her sheet; Choronzon, Delirium and Orphea's head in the cave as their sheets show.
