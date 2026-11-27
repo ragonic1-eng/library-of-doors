@@ -538,6 +538,7 @@ async function readEnding(name: string, scene: Scene, exits: Record<string, stri
         model,
         messages: judgeMessages({ name, exits, examples, said, line }),
         ...temperatureFor(model, 0),
+        ...noThinking(model), // 400 tokens in 4.5 s: no room to think first (bug register, the thinking family)
         max_tokens: 400,
         response_format: { type: "json_schema", json_schema: { name: "ending", strict: true, schema: judgeSchema(ids) } },
       }, Math.min(left, 4_500));

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBook, getCharacter } from "@/lib/story/load";
-import { gatewayJson, mockMode, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, readJson } from "@/lib/server/input";
 import { journalOf } from "@/lib/state/profile";
 
@@ -39,7 +39,8 @@ Answer with JSON only: {"text": "..."}`;
   for (const model of modelOrder(models.dialogue, models.dialogueFallbacks)) {
     try {
       const j = await gatewayJson<{ choices: { message: { content: string } }[] }>("/chat/completions", {
-        model, ...temperatureFor(model, 0.85), max_tokens: 300, response_format: { type: "json_object" },
+        // No hidden thinking first: it would spend the 300 (bug register, the thinking family: 5 of 5 came back).
+        model, ...temperatureFor(model, 0.85), ...noThinking(model), max_tokens: 300, response_format: { type: "json_object" },
         messages: [{ role: "system", content: system }, { role: "user", content: `What she has done lately:\n${story}` }],
       }, 15_000);
       reportModel(model, true);

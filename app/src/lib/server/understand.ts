@@ -183,7 +183,9 @@ export async function lookUp(line: string, book: { id: string; known: string[]; 
   const T0 = Date.now();
   const query = await needsLookup(said, book.known, Math.min(3_000, budgetMs / 2.5));
   if (!query) return keep(looked, k, null);
-  const note = await search(query, said, budgetMs - (Date.now() - T0));
+  const found = await search(query, said, budgetMs - (Date.now() - T0));
+  // A searcher that declines is not a finding (bug register, the refusal family: the record kept a refusal as fact).
+  const note = found && !REFUSAL.test(found) ? found : null;
   void charge("lookup").catch(() => {}); // counted against the cap (lib/server/budget.ts), found or not
   console.log(`understand: looked up "${query}" in ${Date.now() - T0} ms: ${note ? "found" : "nothing"}`);
   return note ? keep(looked, k, { query, note }) : null; // nothing found is not kept: next time may find it
