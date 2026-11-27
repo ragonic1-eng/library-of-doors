@@ -1,7 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { getBook, getCharacter, personOf } from "@/lib/story/load";
 import { replyKey, savedReply, saveReply } from "@/lib/server/replyCache";
-import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voice";
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
@@ -260,7 +260,10 @@ export async function POST(req: Request) {
       model,
       messages: again ? [{ role: "system", content: again.system }, ...messages.slice(1), { role: "user", content: again.note }] : messages,
       ...temperatureFor(model, 0.9),
-      max_tokens: 2000, // room for a writer that thinks first: the thinking is counted against this
+      // No hidden thinking first (2026-11-27): on her adult lines Haiku took 10 to 15 s to begin and GLM and Qwen never
+      // began within 15 s, so two in three talks failed; the reply's own words are the thought.
+      ...noThinking(model),
+      max_tokens: 2000,
       response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: book.replyRules === 2 ? replySchema2 : replySchema } },
     }, 15_000, onText).then((text) => { const d = safeParse(text).dialogue; if (!d || d === "…") throw new SyntaxError("the reply could not be read"); return text; });
     // If the main model's upstream channel fails or stalls, answer from a fallback rather than break the scene.

@@ -80,7 +80,7 @@
     },
     "dee": {
       "voice": "Achird",
-      "direction": "Late thirties, soft American, bland and polite; thin, mild timbre, small precise sentences delivered slowly. Baseline is apologetic friendliness. Giggles at nothing, flashes suddenly into flat rage, is mild again; 'my lady' said with mock courtesy.",
+      "direction": "About fifty-five, soft American, bland and polite; thin, mild timbre, small precise sentences delivered slowly. Baseline is apologetic friendliness. Giggles at nothing, flashes suddenly into flat rage, is mild again; 'my lady' said with mock courtesy.",
       "range": "Always the same voice: rage arrives flat and sudden, then the mildness snaps back; fear just makes the small sentences smaller. The thin, bland, polite American timbre stays. He giggles at nothing, pauses precisely, and 'my lady' stays mock-courteous.",
       "backup": "ash"
     },
@@ -242,8 +242,8 @@
     },
     "dee-after": {
       "voice": "Achird",
-      "direction": "Late thirties, soft American, bland and polite; thin, mild timbre, small precise sentences, slow. Baseline is apologetic friendliness. Giggles at nothing, jumps into flat rage, is mild again; carries the jewel and calls it his mother's, with mock courtesy throughout.",
-      "range": "Always the same voice: the rage arrives flat and sudden, and the mildness snaps back; only the sentences get smaller. The thin, bland, polite timbre never wavers. He giggles at nothing and calls the jewel his mother's with mock courtesy.",
+      "direction": "About fifty-five, soft American, bland and polite; thin, mild timbre, small precise sentences, slow. Baseline is apologetic friendliness. Giggles at nothing, jumps into flat rage, is mild again; the jewel is gone, and he is emptier and calmer for it, with mock courtesy throughout.",
+      "range": "Always the same voice: the rage arrives flat and sudden, and the mildness snaps back; only the sentences get smaller. The thin, bland, polite timbre never wavers. He giggles at nothing, and the mock courtesy stays.",
       "backup": "ash"
     },
     "thessaly": {
@@ -271,7 +271,7 @@
       "backup": "nova"
     },
     "daniel-dream": {
-      "voice": "Enceladus",
+      "voice": "Zubenelgenubi",
       "direction": "A young man, soft and low; warm, grave, unhurried, a little shy, close to the ear. Baseline is quiet wonder and kindness. Simple sentences, gentle pauses as if choosing words, never grand and never cold, no certainty in the authority.",
       "range": "Always the same voice: kindness never softens into sweetness and fear never sharpens it; grief only lengthens the pause where he chooses a word. The warm, grave, low timbre stays close to the ear. Simple sentences, no grandeur, no certainty.",
       "backup": "ash"
@@ -316,7 +316,7 @@
   "neverwhere": {
     "door": {
       "voice": "Leda",
-      "direction": "Nineteen, London-born, a quick light timbre with a frayed edge; speaking fast and clipped, formal phrasing over tiredness and hurt, flashes of pride. Swallows the ends of sentences when frightened, then says something blunt and childish.",
+      "direction": "Twenty-two, London-born, a quick light timbre with a frayed edge; speaking fast and clipped, formal phrasing over tiredness and hurt, flashes of pride. Swallows the ends of sentences when frightened, then says something blunt and childish.",
       "range": "Always the same voice: anger clips her endings shorter; fear swallows the last two words whole. Warmth is one unguarded breath. Grief is a stop mid-clause, then a blunt, childish sentence. Pitch, timbre, accent never move.",
       "backup": "shimmer"
     },
@@ -486,7 +486,7 @@
     },
     "forcible": {
       "voice": "Despina",
-      "direction": "A woman of forty-five, low and dry, smooth-grained, plain English. Practical, faintly scoffing, kind underneath and never sentimental. Short flat sentences; she lets a pause do the disagreeing, and agrees only when it suits her.",
+      "direction": "A woman of thirty-eight, low and dry, smooth-grained, plain English. Practical, faintly scoffing, kind underneath and never sentimental. Short flat sentences; she lets a pause do the disagreeing, and agrees only when it suits her.",
       "range": "Always the same voice: disagreement is a pause, not a word; anger only dries the sentence shorter, kindness only lets it sit longer. Low smooth grain and flat plainness never move, and she agrees only when it suits her.",
       "backup": "marin"
     },
@@ -546,7 +546,7 @@
     },
     "ghosts:GOVERNESS": {
       "voice": "Gacrux",
-      "direction":"A Victorian governess of about thirty, crisp received pronunciation. Faint, precise, mature timbre, near a whisper. Measured, formal pace. Stern but tender underneath. Corrects herself primly, uses full sentences, and ends thoughts with a gentle, firm finality.",
+      "direction": "A Victorian governess of about thirty, crisp received pronunciation. Faint, precise, mature timbre, near a whisper. Measured, formal pace. Stern but tender underneath. Corrects herself primly, uses full sentences, and ends thoughts with a gentle, firm finality.",
       "range": "Always the same voice: faint, crisp, near-whispered Victorian diction. Anger tightens her consonants and shortens sentences; fear shows as a careful, held breath; warmth softens final words; grief lingers on a pause. Formal pace and primly firm endings never change.",
       "backup": "sage"
     },
