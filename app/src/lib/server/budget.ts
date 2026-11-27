@@ -80,10 +80,10 @@ export async function charge(what: keyof typeof PRICE): Promise<void> {
 }
 
 // Venice has its own count as well (owner, 2026-11-24, on topping it up: "make sure we spend carefully"): a number of
-// pictures a day and a month, from Vercel's settings: VENICE_CAP_DAY (default 20, about $0.80; owner, 2026-11-25: "cap at
+// pictures a day and a month, from Vercel's settings: VENICE_CAP_DAY (default 50, about $2; owner, 2026-11-27: "Max 50 a day"; before that, 2026-11-25: "cap at
 // 20", after a night that spent 11 of 10) and VENICE_CAP_MONTH
 // (default 150, about $6). Past it, the moment goes to the usual pictures (which may refuse it).
-const VCAP_DAY = Number(process.env.VENICE_CAP_DAY ?? 20), VCAP_MONTH = Number(process.env.VENICE_CAP_MONTH ?? 150);
+const VCAP_DAY = Number(process.env.VENICE_CAP_DAY ?? 50), VCAP_MONTH = Number(process.env.VENICE_CAP_MONTH ?? 150);
 const VPATH = "budget/venice.json";
 async function readVenice(): Promise<Partial<Ledger> | null> {
   try {
