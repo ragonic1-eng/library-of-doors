@@ -42,3 +42,14 @@ test('naked figures the moment calls for never undress the person named beside t
   assert.ok(route.includes('t.split(/(?<=[^.…][.!?])\\s+|\\n+/)).map((x) => x.replace(BARE_OTHERS, " "))'), 'not cut at "...", others\' nakedness taken out');
   assert.match(route, /if \(madeUp && \(bare\.length \|\| extrasBare\)\) \{ const r = await onVenice\(\); if \(r\) return r; \}/, 'naked extras go to Venice');
 });
+
+test('in a talk her words are taken out of the moment before the sexual-act check', () => {
+  // "Why are you touching clit?" refused the other mother at her table three times: a talk sends her words inside the moment.
+  assert.ok(route.includes(String.raw`if (line && SEX_ACT.test(line)) moment = moment.replace(` + '`She has just done or said this: ${line.replace(' + String.raw`/\*/g, "")} ` + '`, "").replace(line, "").trim() || beatText;'));
+});
+
+test('a button-eyed face is a real face, never a doll mask', () => {
+  const cards = JSON.parse(read('src/content/characters/coraline.json'));
+  for (const k of ['other-mother', 'other-father', 'young-spink', 'young-forcible']) assert.match(cards[k].look, /only the eyes are buttons, never a mask, a doll or porcelain/, k);
+  assert.doesNotMatch(cards.lucienne.look, /only the eyes are buttons/, 'her coat is buttoned, her eyes are not');
+});
