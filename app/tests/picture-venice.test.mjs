@@ -13,7 +13,8 @@ test('a moment Google will not draw is made on Venice, from the room still, filt
   // Live, 2026-11-24: refused once; the next time drawn dressed and failed the gate, and Venice was never asked.
   assert.ok(route.indexOf('if (madeUp && bare.length)') < route.indexOf('for (const model of MODELS)'), 'an undressed moment goes to Venice first');
   assert.ok(route.indexOf('if (!kept && madeUp && !tried)') < route.lastIndexOf('return NextResponse.json({ error: "refused" }'), 'and Venice is the last try whenever nothing came');
-  const BARE = new RegExp(route.match(/const BARE = \/(.+)\/i;/)[1], 'i');
+  const words = readFileSync(new URL('../src/lib/story/words.ts', import.meta.url), 'utf8'); // the word rules moved there (2026-11-27)
+  const BARE = new RegExp(words.match(/const BARE = \/(.+)\/i;/)[1], 'i');
   for (const t of ['Miss Forcible stands bare in the garden', 'she lets her gown fall', 'they undress', 'go naked']) assert.ok(BARE.test(t), t);
   for (const t of ['she walks barefoot', 'barely a whisper']) assert.ok(!BARE.test(t), t);
 });

@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 // Owner's play, 2026-11-27 (three screenshots: "More bug. Image not generating again? Can you fix the wiring?").
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const route = read('src/app/api/picture/route.ts'), plan = read('src/lib/server/plan.ts'), player = read('src/components/Player.tsx');
+const wordsSrc = read('src/lib/story/words.ts'); // the word rules moved there (2026-11-27)
 
 test('a sexual act only in her words does not stop the scene being drawn; one in the scene does', () => {
   // "I saw you masturbating..." refused the fog where Miss Forcible only stood with her gown's slit open.
@@ -32,14 +33,14 @@ test('in a talk, the world\'s answer joins the talk instead of floating over the
 
 test('naked figures the moment calls for never undress the person named beside them', () => {
   // "Roderick Burgess: Naked... women?" was cut at the dots into a sentence naming him, and Venice drew him naked.
-  const BARE = new Function('return ' + route.match(/const BARE = (\/.*\/i);/)[1])();
-  const OTHERS = new Function('return ' + route.match(/const BARE_OTHERS = (\/.*\/gi);/)[1])();
+  const BARE = new Function('return ' + wordsSrc.match(/const BARE = (\/.*\/i);/)[1])();
+  const OTHERS = new Function('return ' + wordsSrc.match(/const BARE_OTHERS = (\/.*\/gi);/)[1])();
   const bareSentences = (t) => t.split(/(?<=[^.…][.!?])\s+|\n+/).map((x) => x.replace(OTHERS, ' ')).filter((x) => BARE.test(x));
   assert.deepEqual(bareSentences('Roderick Burgess: Naked... women? Demons in my own dream... no.'), []);
   assert.deepEqual(bareSentences('I casted a spell bring him in to dream instantly being held back by demonic naked ladies'), []);
   assert.deepEqual(bareSentences('I have turn your minions into hot naked women! Go enjoy lucifer its all yours'), []);
   assert.equal(bareSentences('Miss Forcible strips naked on the lawn as if answering a cue.').length, 1, 'she still is');
-  assert.ok(route.includes('t.split(/(?<=[^.…][.!?])\\s+|\\n+/)).map((x) => x.replace(BARE_OTHERS, " "))'), 'not cut at "...", others\' nakedness taken out');
+  assert.ok(wordsSrc.includes('t.split(/(?<=[^.…][.!?])\\s+|\\n+/)).map((x) => x.replace(BARE_OTHERS, " "))'), 'not cut at "...", others\' nakedness taken out');
   assert.match(route, /if \(madeUp && \(bare\.length \|\| extrasBare\)\) \{ const r = await onVenice\(\); if \(r\) return r; \}/, 'naked extras go to Venice');
 });
 
