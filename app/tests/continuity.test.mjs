@@ -38,3 +38,10 @@ test('Venice draws everyone of the moment from their own sheets, each face given
   assert.match(route, /let v = await venice\(images, vp, Math\.min\(45_000, 85_000 - \(Date\.now\(\) - T0\)\), multiRefs\);/);
   assert.match(route, /x\.multi && multiRefs \? multiRefs\.looks : looksNow/, 'the gate knows everyone meant to be there');
 });
+
+test('whoever speaks in the beat, or is named in her line, is always in the picture', () => {
+  // The plan that answered first had only Miss Forcible; Miss Spink, speaking beside her, vanished again.
+  assert.ok(route.includes('const inFrame = plan ? people.filter((p) => !p.card.speakers && (plan.people.some((x) => x.key === p.key) || speaks(p)))'));
+  assert.ok(route.includes('Object.values(getCharacter(book.id, b.who)?.speakers ?? {}).some((s) => s.name === p.card.name)'), 'each actress of the two-person talk counts as speaking');
+  assert.ok(route.includes('moment: `${doing}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`'), 'the check is told the whole group');
+});

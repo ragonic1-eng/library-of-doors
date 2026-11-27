@@ -434,7 +434,10 @@ export async function POST(req: Request) {
   // What the phone keeps from this picture: who is undressed now, and who dressed again (lib/state/profile.ts, wearState).
   const nameOfKey = (k: string) => people.find((p) => p.key === k)?.card.name ?? k;
   const wear = { "X-Undressed": encodeURIComponent(bare.map(nameOfKey).join("|")), "X-Dressed": encodeURIComponent(dressedNow.map(nameOfKey).join("|")) };
-  const inFrame = plan ? people.filter((p) => plan.people.some((x) => x.key === p.key)) : people.filter((p) => named(story, p.key, p.card) || beat.some((b: { who: string }) => b.who === p.key));
+  // The plan's people, and always whoever speaks in this beat or is named in her line (live, 2026-11-27 20:24: the plan
+  // that answered first had only Miss Forcible, and Miss Spink, speaking beside her, vanished from the picture again).
+  const speaks = (p: { key: string; card: CharacterCard }) => beat.some((b: { who: string }) => b.who === p.key || Object.values(getCharacter(book.id, b.who)?.speakers ?? {}).some((s) => s.name === p.card.name)) || (!!line && named(line, p.key, p.card));
+  const inFrame = plan ? people.filter((p) => !p.card.speakers && (plan.people.some((x) => x.key === p.key) || speaks(p))) : people.filter((p) => named(story, p.key, p.card) || speaks(p));
   if (inFrame.some((p) => young.has(p.key))) bare.length = 0;
   const withSheets = await Promise.all(inFrame.slice(0, SHEETS_MAX).map(async (p) => ({ ...p, sheet: await picture(`${base}/sheets/${p.key}.jpg`) })));
 
