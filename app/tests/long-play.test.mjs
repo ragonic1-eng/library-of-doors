@@ -67,8 +67,8 @@ test('who is with her is one reckoning for the writer, her memory and the check 
 });
 
 test('the last thing the writer reads before each beat is the rules that slip in long play', () => {
-  assert.match(route, /const nudge = `\\n\\n\[The storyteller's reminder, not her words: answer what/);
-  assert.match(route, /let one physical sign show what someone hides, a new one, never a sign, smell or sound from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone \(or says she wants to see of them, clothes off included\), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again \(it holds for where they look and what they do, in the narration too\)/);
+  assert.match(route, /const nudge = `\\n\\n\[The storyteller's reminder, not her words: the one she spoke to answers her FIRST/);
+  assert.match(route, /a physical sign or a sense only if it adds something new, never one from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone \(or says she wants to see of them, clothes off included\), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again \(it holds for where they look and what they do, in the narration too\)/);
   assert.match(route, /\+ nudge \}/, 'added to her turn, the last message');
   assert.doesNotMatch(panel, /im\.cast\[0\], tag/, 'the panel no longer gives every move to the first of the cast');
   assert.match(story, /is felt by "\$\{w\}", who is never with her in this stretch/);

@@ -28,12 +28,12 @@ test('the measure finds what a beat says again, and lets a place be named', () =
 
 test('the writer is given only the senses not yet used, and told to bring nothing back', () => {
   assert.match(route, /const worn = im\.senses\.filter\(/);
-  assert.match(route, /5\. THE SENSES\. Use ONE of these, plainly, where she would meet it: \$\{fresh\.join\("; "\)\}\./);
+  assert.match(route, /5\. THE SENSES\. Only when it belongs to what is happening and is new, at most one, never as the opening and never the same one twice in this stretch; most beats need none\. If one is wanted, from these: \$\{fresh\.join\("; "\)\}\./);
   assert.match(route, /Every sense listed for this place has been used in this stretch/);
   assert.match(route, /NOTHING TWICE: read your earlier beats below before you write, and bring nothing of them back/);
   assert.match(route, /SOMETHING CHANGES: each beat leaves the place, the people or the trouble different/);
   assert.match(route, /people do not stay where the place first put them/);
-  assert.match(route, /a different thing every beat and never one already used in this stretch: not twice a hand or a glass that stops/);
+  assert.match(route, /many beats need none\), through something physical the narrator notices, never one already used in this stretch: not twice a hand or a glass that stops/);
   assert.match(route, /told: body\.turns\.filter\(\(t\) => t\.role === "story"\)\.map\(\(t\) => t\.text\)/, 'from the beats her phone sends');
 });
 

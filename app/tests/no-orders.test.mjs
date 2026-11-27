@@ -25,7 +25,7 @@ test('her act gains no feeling, her hands stay hers, and walking away is never a
   assert.match(route, /with no feeling or manner added \(she grins: "you grin", never "you grin, pleased with yourself"\)/);
   assert.match(route, /nothing she carries moves, sounds or rests anywhere unless she said so/);
   assert.match(route, /A question, a kindness, a silence or her walking away is never agreement, not even as a joke/);
-  assert.match(route, /nobody takes her going away as a yes; the last paragraph ends on something aimed at her and left open\.\]/);
+  assert.match(route, /nobody takes her going away as a yes; leave her something to answer, not the same kind of ending as before\.\]/);
   assert.match(cards.forcible.redLines[0], /never backs her up or repeats her point/);
 });
 
@@ -62,5 +62,5 @@ test('a third writer answers when two fail, while her phone still waits', () => 
   assert.match(route, /const order = asked \? \[asked\] : \[\.\.\.two, \.\.\.line\.filter\(\(m\) => !two\.includes\(m\)\)\]\.slice\(0, 3\);/);
   assert.match(route, /const more = \(i: number\) => i < order\.length - 1 && \(i === 0 \|\| 50_000 - \(Date\.now\(\) - T_REQ\) >= 12_000\);/);
   assert.match(route, /if \(i > 1 && !more\(i - 1\)\) break;/);
-  assert.match(route, /< 75\) && more\(i\)\) throw new Error\("no paragraphs"\);/, 'a short beat is kept when no one else can be asked');
+  assert.match(route, /< 20\) && more\(i\)\) throw new Error\("no paragraphs"\);/, 'a short beat is kept when no one else can be asked');
 });
