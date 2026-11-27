@@ -386,7 +386,7 @@ export async function POST(req: Request) {
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator").map((p) => ({ ...p, look: p.card.look ?? looks0[p.key] }));
-  const young = new Set(people.filter((p) => YOUNG.test(`${p.card.name} ${p.card.voice ?? ""} ${p.look ?? ""}`)).map((p) => p.key));
+  const young = new Set(people.filter((p) => p.card.young || YOUNG.test(`${p.card.name} ${p.card.voice ?? ""} ${p.look ?? ""}`)).map((p) => p.key));
   const heroineHeight = heights?.aurie ?? 1.65;
   // Her clothes in this scene: the look whose scenes (first to last, in the book's order) hold this one.
   const order = Object.keys(book.scenes), nth = order.indexOf(scene.id);

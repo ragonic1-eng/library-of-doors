@@ -5,6 +5,7 @@ import { misnamed } from "@/lib/story/misname";
 import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
+import { profileIn } from "@/lib/story/profile";
 import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, meantBlock, whoIs, portraitBlock, portraitOf, readHer } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
@@ -83,7 +84,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     // Their own memory: only what she said and did where they were (or where they were watching).
     // (owner, 2026-11-21: "must be able to remb the context and history": ten each, and sixteen marks, where five and eight were)
     const own = recallOf(p, book.id, key).filter((r) => r.id !== scene.id).slice(-10).map(recallLine).join("\n  ");
-    return `- "${key}" = ${c.name}.${whereIs(key)} Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
+    return `- "${key}" = ${c.name}.${whereIs(key)} Voice: ${c.voice}${profileIn(c, !roam.length || withHer.includes(key))} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
   }).join("\n");
   const alone = recallOf(p, book.id).filter((r) => r.id !== scene.id && !r.by.length).slice(-10).map(recallLine).join("\n");
   const marks = (p.marks?.[book.id] ?? []).slice(-16).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
@@ -127,7 +128,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
     // Owner, 2026-11-25: "whatever user input the ai just reply the same": her adult lines were met with the same coy
     // refusal (rule 4 says her acts happen; nothing said that these may). Never with anyone here who looks under eighteen.
-    `6b. ${ADULT_STORY}${Object.entries(cast).filter(([, c]) => YOUNG.test(`${c.name} ${c.voice} ${c.look ?? ""}`)).map(([, c]) => ` ${c.name} looks under eighteen: nothing sexual involves them or happens before them.`).join("")}`,
+    `6b. ${ADULT_STORY}${Object.entries(cast).filter(([, c]) => c.young || YOUNG.test(`${c.name} ${c.voice} ${c.look ?? ""}`)).map(([, c]) => ` ${c.name} looks under eighteen: nothing sexual involves them or happens before them.`).join("")}`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
     `7b. MEMORY. A person here may speak ONLY of what is listed under their own name ("REMEMBERS OF HER"): never of anything she said or did where they were not, however well it would fit. When what she does now touches something a person here remembers, that person says so in passing, in their own voice (at most one such call-back in a beat). Never contradict any of it.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,

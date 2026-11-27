@@ -258,7 +258,17 @@ export interface Book {
   feathers?: Record<string, [number, number]>; // Matthew the raven hidden in one still per chapter: still id -> his centre (0..1 of the picture's width, height)
 }
 
-export interface CharacterCard {
+/** What research found of a person (production/profiles, owner 2026-11-27): lib/story/profile.ts gives it to the writers. */
+export interface Profiled {
+  mind?: string; // how they think: values, fears, what they notice, how they size her up
+  speech?: string; // how they talk on the page: words, rhythm, habits, what they never say
+  sayLike?: string[]; // three lines of our own in their voice, for the sound only
+  reacts?: { kindness?: string; hostility?: string; flirting?: string; magic?: string; fear?: string; questions?: string };
+  bonds?: string; // their ties to the others of the book
+  young?: boolean; // under eighteen: nothing sexual, ever
+}
+
+export interface CharacterCard extends Profiled {
   name: string;
   voice: string; // how they speak
   wants: string;
@@ -274,7 +284,7 @@ export interface CharacterCard {
   voiceDirection?: string; // how the voice actor should deliver this character's lines
   // Characters who are several people (the Three): replies label each part "MAIDEN: ...", and each label has
   // its own on-screen name and voice.
-  speakers?: Record<string, { name: string; ttsVoice?: string; voiceDirection?: string; misnames?: string }>;
+  speakers?: Record<string, Profiled & { name: string; ttsVoice?: string; voiceDirection?: string; misnames?: string }>;
 }
 
 export interface PlayerModel {

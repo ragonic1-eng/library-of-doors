@@ -10,6 +10,7 @@ import { adultFirst, lookUp, lookupBlock, meantBlock, portraitBlock, readHer as 
 import { ADULT_LINE, ADULT_NOW_TALK, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
+import { profileSections } from "@/lib/story/profile";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
 interface Turn {
@@ -211,7 +212,7 @@ export async function POST(req: Request) {
   // Owner's play, 2026-11-23 ("The character seems to divert around my reply to them"): HER WORLD, said again last.
   const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you (clothes off included), you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, the first thing you say is one thing of yours (a memory, a habit or a secret), however short you speak, and only after it may you react to her words or ask: never a flat no, a lecture or a question that hands it back.]" : "";
   // Her adult line, said again last (lib/story/limits.ts, ADULT_NOW_TALK); never to someone who looks under eighteen.
-  const adultNudge = body.mode === "talk" && ADULT_LINE.test(body.playerLine ?? "") && !YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey ?? ""] ?? ""}`) ? `\n\n[${ADULT_NOW_TALK}]` : "";
+  const adultNudge = body.mode === "talk" && ADULT_LINE.test(body.playerLine ?? "") && !card.young && !YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey ?? ""] ?? ""}`) ? `\n\n[${ADULT_NOW_TALK}]` : "";
   const messages = [
     { role: "system", content: system },
     ...body.history.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
@@ -470,6 +471,7 @@ function buildSystem(args: {
     `SCENE: ${scene.title}. What the audience has just seen: ${summary}`,
     `CANON (never contradict):\n${(scene.conversation?.canon ?? []).map((c) => `- ${c}`).join("\n")}`,
     `CHARACTER VOICE: ${card.voice}`,
+    ...profileSections(card),
     `WANTS: ${card.wants}`,
     `KNOWS:\n${card.knows.map((k) => `- ${k}`).join("\n")}`,
     `SECRETS (reveal only when earned, more readily the more you trust her):\n${card.secrets.map((k) => `- ${k}`).join("\n")}`,
@@ -506,7 +508,7 @@ function buildSystem(args: {
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
     // Owner, 2026-11-25: "whatever user input the ai just reply the same": with no word that her adult lines belong to
     // the story, every writer met each advance with the same refusal. Never for someone who looks under eighteen.
-    YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey] ?? ""}`)
+    card.young || YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey] ?? ""}`)
       ? "YOU ARE YOUNG: nothing sexual is ever part of what you say or do; if she says something of the kind, you do not understand it, or you leave."
       : ADULT_STORY,
   ].filter(Boolean).join("\n\n");

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 // Owner, 2026-11-27: "there is scene again where Miss Forcible turn into Caucasian instead of Asian". Her picture
 // lock (what the still maker is told with her sheet) never said she is Japanese, and the fog still drew her, small at
@@ -18,6 +18,32 @@ test('every Coraline picture lock names the heritage the card gives', () => {
     checked++;
   }
   assert.ok(checked >= 5, `only ${checked} locks checked`);
+});
+
+test('and every card names the heritage its picture lock gives (live pictures are drawn from the card words)', () => {
+  const cards = read('src/content/characters/coraline.json'), cast = read('../production/coraline-cast.json').characters;
+  for (const [key, c] of Object.entries(cast)) {
+    const named = [...new Set(c?.lock?.match(HERITAGE) ?? [])];
+    if (!cards[key]?.look) continue;
+    for (const h of named) assert.match(cards[key].look, new RegExp(h), `${key}: the picture lock says ${h}, the card's look does not`);
+  }
+  // Lucienne's Coraline card said "pale skin, dark hair"; her approved sheet is a Black woman with silver hair.
+  assert.match(cards.lucienne.look, /Black woman of great age with deep warm brown skin, silver-grey hair/);
+  assert.doesNotMatch(cards.lucienne.look, /pale skin/);
+});
+
+// The character research (production/profiles, 2026-11-27) found more words that would draw someone else.
+test('the Sandman and Neverwhere look words are true to the approved sheets', () => {
+  const L = read('src/content/looks.json');
+  assert.match(L.sandman.matthew, /a large common raven/, 'Matthew\'s words were Orphea\'s: a picture with the raven drew a woman');
+  assert.doesNotMatch(L.sandman['lyta-door'], /pregnant\b(?! *[,.])|heavily pregnant|eight months/i, 'Lyta at the door has lost her son; her still is not pregnant');
+  assert.match(L.sandman['lyta-door'], /NOT pregnant/);
+  for (const k of ['alex', 'alex-old', 'alex-child', 'alex-1947', 'alex-freer']) assert.match(L.sandman[k], /Chinese/, `${k}: Alex's heritage`);
+  for (const k of ['ratspeaker', 'earl', 'oldwoman', 'iliaster', 'oldbailey']) assert.match(L.neverwhere[k], /\bwhite\b/, `${k}: no heritage named`);
+  assert.match(L.neverwhere.lucienne, /Black woman/);
+  for (const b of ['sandman', 'neverwhere']) for (const f of readdirSync(new URL(`../public/clips/${b}/sheets`, import.meta.url))) {
+    const k = f.replace(/\.jpg$/, ''); assert.ok(L[b][k], `${b}/${k} has a sheet but no look words`);
+  }
 });
 
 test('the actresses are drawn with Japanese faces, however small in the frame', () => {
