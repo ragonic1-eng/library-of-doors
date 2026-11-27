@@ -287,9 +287,12 @@ const REAL_PHOTO = /(^|-)(aurie|alex)(-|$)|^dream$/;
 // SEX_ACT: lib/story/limits.ts (the phone checks her line with the same pattern before it is sent).
 /** Who is undressed now: anyone named in a sentence that has them bare, in this moment or in what stays done. */
 function undressedNow(texts: string[], people: { key: string; card: CharacterCard }[]): string[] {
-  const sentences = texts.flatMap((t) => t.split(/(?<=[.!?])\s+|\n+/)).filter((x) => BARE.test(x));
+  // Not cut at "..." (2026-11-27: "Roderick Burgess: Naked... women?" became a sentence of its own naming him, and he
+  // was drawn naked), and "naked women", "naked ladies", "naked demons" are those figures, not the person named nearby.
+  const sentences = texts.flatMap((t) => t.split(/(?<=[^.…][.!?])\s+|\n+/)).map((x) => x.replace(BARE_OTHERS, " ")).filter((x) => BARE.test(x));
   return people.filter((p) => sentences.some((x) => named(x, p.key, p.card))).map((p) => p.key);
 }
+const BARE_OTHERS = /\b(?:naked|nude|topless|bare|unclothed)\b[\s.,…!?-]{1,6}(?:[a-z]+\s+){0,2}(?:women|woman|ladies|lady|men|man|girls?|boys?|demons?|demonesses|figures?|shapes?|bodies|body|dancers?|crowds?|people|soldiers?|minions?|creatures?|nymphs?|spirits?|ghosts?|legions?|hordes?|succubi|succubus|servants?|maidens?|witches)\b/gi;
 const BARE = /\b(naked|nude|nudes?|undress\w*|unclothed|topless|bottomless|strips?|stripped|bared?|clothes off|gown (?:falls?|off)|nipples?|breasts?|boobs?|tits?|flash(?:es|ed|ing)?|knickers off|bra off|skinny-dip\w*)\b/i;
 /** One picture for Venice: the empty place with each person's front view pasted in, left to right, standing at the
  *  bottom (owner, 2026-11-25: the place, the faces and the objects must stay; Venice's several-picture edit drew one woman
@@ -530,11 +533,11 @@ export async function POST(req: Request) {
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => (!bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))) && !others.some((p) => named(t, p.key, p.card))).join("; ");
     const vp = [
       pov, roles, ` Show: ${doing.slice(0, 380)}`,
+      plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 200)}.` : "",
       leadBare && who ? ` ${who.card.name} wears no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
       inPic.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${inPic.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
       words.length ? ` Also there: ${words.join("; ").slice(0, 160)}.` : "",
       things ? ` In the frame, as before: ${things.slice(0, 220)}.` : "",
-      plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 200)}.` : "",
       " Each person appears exactly once; nobody else. Shown as the story says, nothing covered; whatever of her shows is fully dressed. Real adult anatomy, five fingers, nothing passing through anything. Photorealistic 35mm film still, muted colours, film grain, no text.",
     ].join("").slice(0, 1500);
     // The gate, as for every picture (same room, everyone once, bodies, no stray parts, her figure absent). A failed
@@ -569,7 +572,9 @@ export async function POST(req: Request) {
     }
     return null;
   };
-  if (madeUp && bare.length) { const r = await onVenice(); if (r) return r; }
+  // Naked figures the moment calls for (her magic's demon women) are drawn by Venice too: Gemini refuses them.
+  const extrasBare = (plan?.extras ?? []).some((x) => BARE.test(x));
+  if (madeUp && (bare.length || extrasBare)) { const r = await onVenice(); if (r) return r; }
   for (const model of MODELS) {
     if (Date.now() - T0 > 55_000) break; // no time left for another picture and its gate inside her wait
     try {
