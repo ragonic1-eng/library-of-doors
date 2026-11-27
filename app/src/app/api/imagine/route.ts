@@ -5,7 +5,8 @@ import { misnamed } from "@/lib/story/misname";
 import { gatewayJson, mockMode, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { charge, spend } from "@/lib/server/budget";
-import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, portraitBlock, portraitOf } from "@/lib/server/understand";
+import { profileIn } from "@/lib/story/profile";
+import { adultFirst, foldMemo, herLines, lookUp, lookupBlock, meantBlock, whoIs, portraitBlock, portraitOf, readHer } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import { consequenceFlag, meets, presentAt, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import type { Book, CharacterCard, Consequence, Imagine, Profile, Scene, StoryBeat } from "@/lib/story/types";
@@ -83,7 +84,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     // Their own memory: only what she said and did where they were (or where they were watching).
     // (owner, 2026-11-21: "must be able to remb the context and history": ten each, and sixteen marks, where five and eight were)
     const own = recallOf(p, book.id, key).filter((r) => r.id !== scene.id).slice(-10).map(recallLine).join("\n  ");
-    return `- "${key}" = ${c.name}.${whereIs(key)} Voice: ${c.voice} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
+    return `- "${key}" = ${c.name}.${whereIs(key)} Voice: ${c.voice}${profileIn(c, !roam.length || withHer.includes(key))} Wants: ${c.wants} Never: ${c.redLines.join("; ")} Calls her "${c.address}". Trust in her ${rel.trust}, fear of her ${rel.fear} (-5 to 5).${c.look ? ` Looks, always: ${c.look}.` : ""}${own ? `\n  REMEMBERS OF HER (was there for it):\n  ${own}` : ""}`;
   }).join("\n");
   const alone = recallOf(p, book.id).filter((r) => r.id !== scene.id && !r.by.length).slice(-10).map(recallLine).join("\n");
   const marks = (p.marks?.[book.id] ?? []).slice(-16).map((m) => `- ${m.what}`).join("\n") || "- (nothing yet)";
@@ -127,7 +128,7 @@ function tellSystem(args: { book: Book; scene: Scene; im: Imagine; cast: Record<
     `6. TONE. Plain words. Short sentences. Dry. Fairy-tale horror by implication, never gore; a dark joke is welcome. Adult, literary.`,
     // Owner, 2026-11-25: "whatever user input the ai just reply the same": her adult lines were met with the same coy
     // refusal (rule 4 says her acts happen; nothing said that these may). Never with anyone here who looks under eighteen.
-    `6b. ${ADULT_STORY}${Object.entries(cast).filter(([, c]) => YOUNG.test(`${c.name} ${c.voice} ${c.look ?? ""}`)).map(([, c]) => ` ${c.name} looks under eighteen: nothing sexual involves them or happens before them.`).join("")}`,
+    `6b. ${ADULT_STORY}${Object.entries(cast).filter(([, c]) => c.young || YOUNG.test(`${c.name} ${c.voice} ${c.look ?? ""}`)).map(([, c]) => ` ${c.name} looks under eighteen: nothing sexual involves them or happens before them.`).join("")}`,
     `7. GROUNDED. Turn one word or thing she used back to her. Keep every fact above. Everyone looks and dresses exactly as their "Looks, always" says, and the place stays as described, unless SHE has changed it.`,
     `7b. MEMORY. A person here may speak ONLY of what is listed under their own name ("REMEMBERS OF HER"): never of anything she said or did where they were not, however well it would fit. When what she does now touches something a person here remembers, that person says so in passing, in their own voice (at most one such call-back in a beat). Never contradict any of it.`,
     `8. POWER. Track who has the upper hand. When she defies them and it lands, the room shows it: something goes quiet, someone looks at her differently, someone wants her more for it.`,
@@ -257,11 +258,15 @@ export async function POST(req: Request) {
   const nevers = (alone ? Object.keys(cast) : near).filter((k) => cast[k]?.redLines?.length).map((k) => `${cast[k].name}: ${cast[k].redLines.join(" ")}`).join(" | ");
   const nudge = `\n\n[The storyteller's reminder, not her words: the one she spoke to answers her FIRST, in the first paragraph (no weather, place, sound or hands before it); the length follows her line (a short line, a short reply); answer what ${body.profile.name} feels beneath this, not only what she did; a physical sign or a sense only if it adds something new, never one from an earlier beat; they answer the size of what she did, in what they do; what she says this place or these people are, is so, and they live by it; what she asks of someone (or says she wants to see of them, clothes off included), they do something with now, where she can see it, never a flat no, a lecture or a question that hands it back; before anyone speaks, moves or looks, read their "Never" again (it holds for where they look and what they do, in the narration too)${nevers ? ` (${nevers})` : ""}; ${alone ? "nobody is with her, so two voices are heard from elsewhere in the house, and what they hide is in how they sound" : "only those with her speak"}; add nothing she did not do, say or feel, and move nothing of hers (not her feet, not what she carries); nobody takes her going away as a yes; leave her something to answer, not the same kind of ending as before.]${ADULT_LINE.test(did) ? `\n\n[${ADULT_NOW}]` : ""}`;
   // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
-  const heard = mockMode || !did ? null : await lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] });
+  // And what she means, read once before anything is written (lib/server/understand.ts, readHer), at the same time.
+  const [heard, meant] = await Promise.all([
+    mockMode || !did ? null : lookUp(did, { id: book.id, known: [...Object.values(cast).map((c) => c.name), ...roam.map((k) => book.places![k].name)], sources: () => [book, ...Object.values(cast)] }),
+    mockMode || !did || body.steer ? null : readHer(did, { name: body.profile.name, people: near.map((k) => whoIs(cast[k], k)), last: body.turns.filter((t) => t.role === "story").at(-1)?.text ?? "", before: body.turns.filter((t) => t.role === "player").at(-1)?.text }),
+  ]);
   const messages = [
     { role: "system", content: tellSystem({ book, scene, im, cast, profile: body.profile, beatNo, steer: body.steer, earlier, here, peopleOf, heard, memo: body.memo, told: body.turns.filter((t) => t.role === "story").map((t) => t.text) }) },
     ...body.turns.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, feet, face, body or clothes, or say what she is about to do.)`) + nudge },
+    { role: "user", content: (body.steer ? `(Not like that. Again, ${body.steer}.)` : did.replace(/[\s.…!?,-]/g, "") ? did : `(${body.profile.name} does nothing, and says nothing. Her silence is neither yes nor no. Nobody may describe her hands, feet, face, body or clothes, or say what she is about to do.)`) + meantBlock(body.profile.name, meant) + nudge },
   ];
   // Which model writes the beats is a measured choice (MODEL_IMAGINE); on the owner's computer a request may name one,
   // to compare them on the same beat.
@@ -287,6 +292,7 @@ export async function POST(req: Request) {
     async start(ctrl) {
       const put = (o: unknown) => { try { ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n")); } catch { /* she moved on */ } };
       const T0 = Date.now();
+      if (meant) put({ meant }); // her phone sends it on with a picture she asks for (api/picture)
       if (mockMode) {
         const who = im.cast[0];
         const paragraphs = [

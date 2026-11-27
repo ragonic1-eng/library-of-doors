@@ -6,7 +6,7 @@ import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget"
 import { cleanString, readJson } from "@/lib/server/input";
 import { presentAt } from "@/lib/state/profile";
 import { ADULT_LINE, SEX_ACT, YOUNG } from "@/lib/story/limits";
-import { adultFirst } from "@/lib/server/understand";
+import { adultFirst, meantSaid } from "@/lib/server/understand";
 import HEIGHTS from "@/content/heights.json";
 import WARDROBE from "@/content/wardrobe.json";
 // Sandman's and Neverwhere's cards carry no look (their stills were made from character-prompts.md and the cast
@@ -215,7 +215,7 @@ const PLAN_SCHEMA = {
 
 /** The frame, studied like a director's shot (production/directing-method.md: one beat, one picture; blocking and
  *  camera named; true heights). Null when no planner answered: the picture is then made from the words alone. */
-async function planShot(a: { title: string; place: string; line: string; beat: string; memo: string; marks: string[]; people: { key: string; card: CharacterCard; height?: number; look?: string }[]; heroineHeight: number; bare: string[] }): Promise<Plan | null> {
+async function planShot(a: { title: string; place: string; line: string; meant: string; beat: string; memo: string; marks: string[]; people: { key: string; card: CharacterCard; height?: number; look?: string }[]; heroineHeight: number; bare: string[] }): Promise<Plan | null> {
   const T0 = Date.now();
   const system = `You are the director of a photorealistic film of Neil Gaiman's ${a.title}, planning ONE frame of the moment the player has just made. Study what she did and what came of it, and plan the single instant that shows it most clearly, as a real camera would see it in this real place. The camera is the heroine's own eyes (the player sees through them): she is never in the frame, and at most her own hands and forearms reach in from the bottom edge. Keep every person at their true height, every hand and foot on something solid, and nothing passing through anything. Show what she did as it is, nothing softened. Everyone is dressed as on their sheet, except anyone listed under UNDRESSED NOW: the story has undressed them, in this moment or earlier, and they stay so until the story dresses them again (owner, 2026-11-24: Miss Forcible was tied naked to the beech, and the next picture had her dressed). Where the story has someone undressed, show them as the story has them: nothing covered or cut away. Draw only people from the list, and only those the moment needs; a person not in "people" is not in the frame. Things from earlier that stay true in this place (a burned bush, a broken cup) are seen if the camera would see them. Whoever holds a dog's lead has the dog on it, in the frame (list it in "things"). Keep every detail of what she said she does exactly: which hand, from behind or in front, one foot or two, both palms, kneeling or standing (2026-11-21: "hug from behind" came out a hug from the front, "on one foot" on two). Reply with ONLY the JSON object:
 - "moment": one sentence, the exact instant shown (her act at its most visible, or its result).
@@ -228,7 +228,7 @@ async function planShot(a: { title: string; place: string; line: string; beat: s
 - "light": where the light comes from in this instant.
 - "undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant, by what the story says now or earlier (stripped, flashing, bathing, a gown fallen open, still naked from before); [] when nobody's do. Judge it from the story, not from any one word.
 A PICTURE NEVER SHOWS A SEXUAL POSE OR ACT (the owner's rule, whatever the words say): nudity is shown plainly, but every body in the frame is at rest or in an ordinary movement, standing, sitting, kneeling, lying or walking, legs together or in a natural stride, hands away from breasts and groin. When the moment itself is a sexual display or act (legs spread or raised, touching, a pose offering the body), plan the instant just before it or just after it, or the faces and the room as it happens, never the act or display itself, and never say it in "moment", "people" or "contact".`;
-  const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.look ? `: ${faceOnly(p.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}\n\nUNDRESSED NOW (they stay undressed in this frame): ${a.bare.map((k) => a.people.find((p) => p.key === k)?.card.name ?? k).join(", ") || "nobody"}`;
+  const user = `THE PLACE: ${a.place}\n\nTHE PEOPLE WHO MAY BE IN IT (key: name, true height, look):\n${a.people.map((p) => `- ${p.key}: ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m` : ""}${p.look ? `: ${faceOnly(p.look)}` : ""}`).join("\n") || "- nobody but her"}\n- the heroine: ${a.heroineHeight.toFixed(2)} m (her eyes, the camera, at ${eyes(a.heroineHeight)} m when she stands)\n\nWHAT SHE DID: ${a.line || "(see the beat)"}${a.meant ? `\n\nWHAT SHE MEANS, AS A QUICK READER READ IT (her own words win where they differ): ${a.meant}` : ""}\n\nTHE BEAT THAT ANSWERED IT:\n${a.beat}\n\n${a.memo ? `THIS STRETCH SO FAR:\n${a.memo}\n\n` : ""}WHAT STAYS DONE IN THIS HOUSE:\n${a.marks.map((m) => `- ${m}`).join("\n") || "- (nothing yet)"}\n\nUNDRESSED NOW (they stay undressed in this frame): ${a.bare.map((k) => a.people.find((p) => p.key === k)?.card.name ?? k).join(", ") || "nobody"}`;
   // All the planners at once, each up to PLAN_WAIT_MS: the first usable plan wins (owner's play, 2026-11-27 00:22: asked
   // one after another, two hung and the third answered at 21 s, which left the picture no time for its second try).
   const one = async (model: string): Promise<Plan> => {
@@ -362,6 +362,9 @@ export async function POST(req: Request) {
   const beat = (Array.isArray(raw?.beat) ? raw.beat : []).filter((p: unknown): p is { who: string; text: string } => !!p && typeof (p as { text?: unknown }).text === "string").slice(0, 6).map((p: { who: string; text: string }) => ({ who: clean(p.who, 40), text: clean(p.text, 500) }));
   const memo = clean(raw?.memo, 2400);
   const lastShot = clean(raw?.lastShot, 160); // the shot of the picture on her screen now (X-Shot of the last answer)
+  // How the reader read her line before the beat was written (lib/server/understand.ts, readHer): the planner gets it too.
+  const mt = raw?.meant && typeof raw.meant === "object" ? (raw.meant as Record<string, unknown>) : null;
+  const meant = mt ? { to: clean(mt.to, 60), says: clean(mt.says, 240), does: clean(mt.does, 240), wants: clean(mt.wants, 240), tone: clean(mt.tone, 40), see: mt.see === true } : null;
   const marks = (Array.isArray(raw?.marks) ? raw.marks : []).filter((m: unknown): m is string => typeof m === "string").slice(-16).map((m: string) => clean(m, 160));
 
   // The room she is standing in: in free play the place she walked to, else where the stretch began (its own picture),
@@ -383,7 +386,7 @@ export async function POST(req: Request) {
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator").map((p) => ({ ...p, look: p.card.look ?? looks0[p.key] }));
-  const young = new Set(people.filter((p) => YOUNG.test(`${p.card.name} ${p.card.voice ?? ""} ${p.look ?? ""}`)).map((p) => p.key));
+  const young = new Set(people.filter((p) => p.card.young || YOUNG.test(`${p.card.name} ${p.card.voice ?? ""} ${p.look ?? ""}`)).map((p) => p.key));
   const heroineHeight = heights?.aurie ?? 1.65;
   // Her clothes in this scene: the look whose scenes (first to last, in the book's order) hold this one.
   const order = Object.keys(book.scenes), nth = order.indexOf(scene.id);
@@ -399,7 +402,7 @@ export async function POST(req: Request) {
   if (raw?.auto === true && !(await worthDrawing(line, beatText))) return new NextResponse(null, { status: 204 });
 
   // 1. The shot, studied.
-  const plan = await planShot({ title: book.title ?? "Coraline", place: place?.describe ?? where, line: line || moment, beat: beatText, memo, marks, people, heroineHeight, bare });
+  const plan = await planShot({ title: book.title ?? "Coraline", place: place?.describe ?? where, line: line || moment, meant: meant?.wants ? meantSaid(meant) : "", beat: beatText, memo, marks, people, heroineHeight, bare });
   for (const k of plan?.undressed ?? []) if (people.some((p) => p.key === k) && !bare.includes(k) && !young.has(k)) bare.push(k);
   const inFrame = plan ? people.filter((p) => plan.people.some((x) => x.key === p.key)) : people.filter((p) => named(story, p.key, p.card) || beat.some((b: { who: string }) => b.who === p.key));
   if (inFrame.some((p) => young.has(p.key))) bare.length = 0;

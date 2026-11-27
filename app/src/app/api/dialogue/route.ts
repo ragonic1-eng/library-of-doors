@@ -1,15 +1,16 @@
 import { after, NextResponse } from "next/server";
 import { getBook, getCharacter, personOf } from "@/lib/story/load";
 import { replyKey, savedReply, saveReply } from "@/lib/server/replyCache";
-import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, reportModel, temperatureFor } from "@/lib/server/gateway";
+import { gatewayJson, gatewayStream, mockMode, modelHealth, modelOrder, models, noThinking, reportModel, temperatureFor } from "@/lib/server/gateway";
 import { splitParts, streamedWav, streamLine, synthLine } from "@/lib/server/voice";
 import { cleanHistory, cleanProfile, cleanString, LIMITS, readJson } from "@/lib/server/input";
 import { consequenceFlag, meets, recallLine, recallOf, relationOf } from "@/lib/state/profile";
 import { judgeAnswer, judgeMessages, judgeSchema, memoryLines, repeats, settle } from "@/lib/story/ending";
-import { adultFirst, lookUp, lookupBlock, portraitBlock } from "@/lib/server/understand";
+import { adultFirst, lookUp, lookupBlock, meantBlock, portraitBlock, readHer as readMeaning, whoIs } from "@/lib/server/understand";
 import { ADULT_LINE, ADULT_NOW_TALK, ADULT_STORY, YOUNG } from "@/lib/story/limits";
 import LOOKS from "@/content/looks.json";
 import { misnamed, misnamedLabelled } from "@/lib/story/misname";
+import { profileSections } from "@/lib/story/profile";
 import type { Consequence, DialogueReply, Profile, Scene } from "@/lib/story/types";
 
 interface Turn {
@@ -190,7 +191,12 @@ export async function POST(req: Request) {
   // Her line, understood (lib/server/understand.ts): something she named from outside the story is looked up first.
   // A line written ahead for an offer is the game's own words, and is not. At most 6 s, so that with the reply and its
   // voice (BUDGET_MS) she never waits past what her phone allows.
-  const heard = body.mode === "talk" && !body.prefetch && body.playerLine?.trim() ? await lookUp(body.playerLine, { id: book.id, known: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], sources: () => [book, card] }, 6_000) : null;
+  // And what she means, read at the same time (lib/server/understand.ts, readHer).
+  const live = body.mode === "talk" && !body.prefetch && !!body.playerLine?.trim();
+  const [heard, meant] = await Promise.all([
+    live ? lookUp(body.playerLine!, { id: book.id, known: [card.name, ...(scene.conversation?.watchers ?? []).map((w) => getCharacter(book.id, w)?.name ?? w)], sources: () => [book, card] }, 6_000) : null,
+    live ? readMeaning(body.playerLine!, { name: body.profile.name, people: [whoIs(card, card.name), ...(scene.conversation?.watchers ?? []).map((w) => whoIs(getCharacter(book.id, w), w))], last: lastCharacterLine, before: body.history.filter((t) => t.role === "player").at(-1)?.text }) : null,
+  ]);
   const system = buildSystem({ body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, heard });
 
   // The second, narrow reading of her line (lib/story/ending.ts), made while the character's reply is being written,
@@ -206,11 +212,11 @@ export async function POST(req: Request) {
   // Owner's play, 2026-11-23 ("The character seems to divert around my reply to them"): HER WORLD, said again last.
   const worldNudge = book?.replyRules === 2 && body.mode === "talk" ? "\n\n[Not her words: if she has said what this place or these people are, it is so, and you live by it; if she asks you for something, or says she wants to see something of you (clothes off included), you do something with it now, in your own way, and \"leak\" shows you doing it; if she asks you to tell her about yourself, the first thing you say is one thing of yours (a memory, a habit or a secret), however short you speak, and only after it may you react to her words or ask: never a flat no, a lecture or a question that hands it back.]" : "";
   // Her adult line, said again last (lib/story/limits.ts, ADULT_NOW_TALK); never to someone who looks under eighteen.
-  const adultNudge = body.mode === "talk" && ADULT_LINE.test(body.playerLine ?? "") && !YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey ?? ""] ?? ""}`) ? `\n\n[${ADULT_NOW_TALK}]` : "";
+  const adultNudge = body.mode === "talk" && ADULT_LINE.test(body.playerLine ?? "") && !card.young && !YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey ?? ""] ?? ""}`) ? `\n\n[${ADULT_NOW_TALK}]` : "";
   const messages = [
     { role: "system", content: system },
     ...body.history.map((t) => ({ role: t.role === "player" ? "user" : "assistant", content: t.text })),
-    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + worldNudge + adultNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
+    { role: "user", content: body.mode === "inner" ? "(Aurie pauses before deciding. Give her private thought.)" : (body.playerLine ?? "").replace(/[\s.…!?,-]/g, "") ? body.playerLine! + meantBlock(body.profile.name, meant) + worldNudge + adultNudge : `(Aurie says nothing. Her silence is neither yes nor no. Nobody may describe her hands, face or body, or say what she is about to do.)` },
     // A full stop or nothing at all is silence, and is said so in words (reply check, 2026-11-18: "Quiet, good.")
   ];
 
@@ -254,7 +260,10 @@ export async function POST(req: Request) {
       model,
       messages: again ? [{ role: "system", content: again.system }, ...messages.slice(1), { role: "user", content: again.note }] : messages,
       ...temperatureFor(model, 0.9),
-      max_tokens: 2000, // room for a writer that thinks first: the thinking is counted against this
+      // No hidden thinking first (2026-11-27): on her adult lines Haiku took 10 to 15 s to begin and GLM and Qwen never
+      // began within 15 s, so two in three talks failed; the reply's own words are the thought.
+      ...noThinking(model),
+      max_tokens: 2000,
       response_format: { type: "json_schema", json_schema: { name: "reply", strict: true, schema: book.replyRules === 2 ? replySchema2 : replySchema } },
     }, 15_000, onText).then((text) => { const d = safeParse(text).dialogue; if (!d || d === "…") throw new SyntaxError("the reply could not be read"); return text; });
     // If the main model's upstream channel fails or stalls, answer from a fallback rather than break the scene.
@@ -465,6 +474,7 @@ function buildSystem(args: {
     `SCENE: ${scene.title}. What the audience has just seen: ${summary}`,
     `CANON (never contradict):\n${(scene.conversation?.canon ?? []).map((c) => `- ${c}`).join("\n")}`,
     `CHARACTER VOICE: ${card.voice}`,
+    ...profileSections(card),
     `WANTS: ${card.wants}`,
     `KNOWS:\n${card.knows.map((k) => `- ${k}`).join("\n")}`,
     `SECRETS (reveal only when earned, more readily the more you trust her):\n${card.secrets.map((k) => `- ${k}`).join("\n")}`,
@@ -501,7 +511,7 @@ function buildSystem(args: {
     `TONE: adult, literary, Gaiman register; horror and menace allowed; no modern slang.`,
     // Owner, 2026-11-25: "whatever user input the ai just reply the same": with no word that her adult lines belong to
     // the story, every writer met each advance with the same refusal. Never for someone who looks under eighteen.
-    YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey] ?? ""}`)
+    card.young || YOUNG.test(`${card.name} ${card.voice} ${card.look ?? ""} ${(LOOKS as Record<string, Record<string, string>>)[body.bookId]?.[charKey] ?? ""}`)
       ? "YOU ARE YOUNG: nothing sexual is ever part of what you say or do; if she says something of the kind, you do not understand it, or you leave."
       : ADULT_STORY,
   ].filter(Boolean).join("\n\n");

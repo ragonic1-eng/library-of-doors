@@ -12,7 +12,8 @@ const REAL = eval(src);
 const { YOUNG } = await import('../src/lib/story/limits.ts');
 
 test('every made-up person who can be drawn in Sandman and Neverwhere has a sheet, a front view and a written look', () => {
-  const skip = new Set(['unity-old', 'hob-1889', 'fates', 'endless', 'suitors', 'croup-vandemar', 'nada', 'nuala']);
+  // "unity" is the girl of ten, drawn from words; her old self has the approved sheet (owner's choice, 2026-11-27).
+  const skip = new Set(['unity', 'hob-1889', 'fates', 'endless', 'suitors', 'croup-vandemar', 'nada', 'nuala']);
   for (const id of ['sandman', 'neverwhere']) {
     const book = JSON.parse(readFileSync(new URL(`../src/content/books/${id}/book.json`, import.meta.url), 'utf8'));
     const keys = new Set();

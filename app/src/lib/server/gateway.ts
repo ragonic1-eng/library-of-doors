@@ -170,9 +170,14 @@ export async function gatewayEvents(path: string, body: Record<string, unknown>,
 }
 
 /** A streamed chat completion: calls onText with the text so far as it arrives; resolves with the whole text. */
-export async function gatewayStream(path: string, body: Record<string, unknown>, timeoutMs: number, onText: (soFar: string) => void): Promise<string> {
+// `timeoutMs` is the time a writer has to BEGIN; once its words flow it has `finishMs` more to end. (2026-11-27: one cap
+// for the whole reply cut Haiku off at 15 s with 1,178 characters written, after it took 11.8 s to begin on an adult
+// line; two in three of her parlour lines came back "dialogue unavailable".)
+export async function gatewayStream(path: string, body: Record<string, unknown>, timeoutMs: number, onText: (soFar: string) => void, finishMs = 20_000): Promise<string> {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  let timer = setTimeout(() => ctrl.abort(), timeoutMs), begun = false;
+  const flowing = onText;
+  onText = (soFar) => { if (!begun) { begun = true; clearTimeout(timer); timer = setTimeout(() => ctrl.abort(), finishMs); } flowing(soFar); };
   try {
     const res = await fetch(`${BASE}${path}`, {
       method: "POST",

@@ -21,7 +21,7 @@ export const adultFirst = (order: string[], text: string) => ADULT_LINE.test(tex
 
 const list = (v: string | undefined, d: string) => (v ?? d).split(",").map((m) => m.trim()).filter(Boolean);
 // The reader of her line: quick, cheap, three makers (the same three the ending reader trusts, measured 2026-11-15).
-const READER = list(process.env.MODEL_READER, "gpt-4.1-mini,claude-haiku-5-5,glm-5.3-flash");
+const READER = list(process.env.MODEL_READER, "gpt-4.1-mini,claude-haiku-5-5,qwen3.8-flash");
 // The keeper of the record and of her portrait, at work while she reads. Measured 2026-11-21 on twenty exchanges with
 // ten facts: gpt-5.4-mini kept all ten (2.8 s a fold), gpt-4.1-mini lost three, Gemini Flash Lite two; Haiku ran out of room.
 const KEEPER = list(process.env.MODEL_KEEPER, "gpt-5.4-mini,gpt-4.1-mini,glm-5.3-flash");
@@ -60,6 +60,50 @@ const json = (t: string | null): Record<string, unknown> | null => {
   if (!t) return null;
   try { return JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch { return null; }
 };
+
+// ---------- reading what she means ----------
+// Owner, 2026-11-27: "Is there a way to build skill for the game AI to read and understand what the user wants before
+// replying and generating scenes?" Before a beat or a talk is written, a quick model reads her line once and says
+// plainly what she means: to whom, what she says and does, what she wants to happen or see (her typos read
+// generously, and what she narrates others doing taken as what she wants), and her tone. The writer and the picture
+// planner both get the same reading. It is a note, never an order: her own words win where they differ.
+export type Meant = { to: string; says: string; does: string; wants: string; tone: string; see: boolean };
+const meantCache = new Map<string, Meant | null>();
+// 5 s: measured 2026-11-27 on her lines, gpt-4.1-mini, gpt-5.4-mini, Haiku, GLM and Qwen each read one in 1.5 to 2.5 s
+// (at 3 s, with the long prompt, two in eight readings ran out); two race, so it is mostly about 2 s, beside the look-up.
+export async function readHer(line: string, ctx: { name: string; people: string[]; last: string; before?: string }, budgetMs = 5_000): Promise<Meant | null> {
+  const t = line.replace(/\s+/g, " ").trim();
+  if (wordsIn(t) < 2) return null; // one word ("yes", "hi") says itself
+  const k = `${ctx.people.join(",")}|${ctx.last.slice(-200)}|${ctx.before ?? ""}|${t}`;
+  if (meantCache.has(k)) return meantCache.get(k)!;
+  const system = `You read one line a player typed in an interactive story and say plainly what she means, so the storyteller and the picture-maker get it right. She is ${ctx.name}, and her line is typed fast on a phone: read typos, missing words and shorthand generously ("2hat" is "what", "ur" is "your"). Words in *asterisks*, or about herself in the third person, are what she does; the rest she says aloud. When she narrates what someone ELSE does ("she starts to take her dress off"), she is directing the scene: that is what she wants to happen. Take her at her word: "why not X?", "will you X?", "go on, X" and "I want to see X" ask for X itself, so "wants" names that concrete thing, never a softer one (not "to tease" when she asks for something). Say what she means, not what you think of it, adult wishes included, in plain words.
+WHO: a person she names anywhere in her line ("ms forcible") is the one; else "you" and "your" are the person who spoke to her last; "you two", "you both" or "everyone" is all of them; the person she touches or acts on is the one. Never answer "everyone" when one person is meant. A made-up magic word ("Ayakabroom", "alakazam") is her spell, not a person: she casts it on the one she speaks to, and "does" says what the spell does (her magic works). "I'll go" or "I'm leaving" means she herself goes. Ages and looks are in brackets where known: "young" means younger, never a child unless the bracket says so.
+WANTS is never empty: a greeting wants that person to greet her back and talk; a deed of hers wants it done and the world to answer it; a question wants its answer from the one asked.
+SEE is true when anyone's body, clothes, face or shape would change, someone or something appears or leaves, or she moves to another place; it is false for talk alone.
+Examples (other lines, other scenes):
+People: Miss Spink, Miss Forcible. Story: "Then it slips away." Her line: "Heloo forceible! Wow its been so long. Stilll love to go topless? Love it" -> {"to": "Miss Forcible", "says": "Hello, Forcible! It's been so long. Do you still love going topless? I love it.", "does": "", "wants": "Miss Forcible to greet her back and tell her she still loves going topless", "tone": "playful, flirting", "see": false}
+People: The marquis de Carabas. Story: "The marquis: Well? Do something useful." Her line: "Abracadoodle! u r a fox now" -> {"to": "The marquis de Carabas", "says": "Abracadoodle! You are a fox now.", "does": "casts a spell that turns the marquis into a fox", "wants": "the marquis to turn into a fox", "tone": "playful", "see": true}
+People: Door. Story: "Door: Rats remember, you know." Her line: "Door stripped naked with her leg spread open like she got pocessed" -> {"to": "Door", "says": "", "does": "", "wants": "Door to strip naked and spread her legs, as if possessed", "tone": "explicit", "see": true}
+People: Lucienne. Story: "Lucienne: Will you go?" Her line: "Look behind u! a tiger walk out of the fog" -> {"to": "Lucienne", "says": "Look behind you!", "does": "", "wants": "a tiger to walk out of the fog behind Lucienne, and Lucienne to turn and see it", "tone": "excited", "see": true}
+People: The Angel Islington. Story: "The Angel Islington: Do you want them to keep, or to trade?" Her line: "Ahh i want to keep. Every cards" -> {"to": "The Angel Islington", "says": "I want to keep them. Every card.", "does": "", "wants": "to keep every card, not trade them", "tone": "eager", "see": false}
+Reply with ONLY this JSON:
+{"to": "who she speaks to or acts on: one of the people here (the name only), \\"everyone\\" or \\"nobody\\"", "says": "what she says aloud, in clean words (\\"\\" if nothing)", "does": "what she herself does (\\"\\" if nothing)", "wants": "what she wants to happen next or to see, in one plain sentence", "tone": "one or two words (playful, teasing, tender, curious, scared, angry, bold, flirting, explicit, serious ...)", "see": true or false}`;
+  const user = `People here: ${ctx.people.join(", ") || "nobody"}.${ctx.before?.trim() ? `\nHer line before this one: ${ctx.before.replace(/\s+/g, " ").slice(0, 300)}` : ""}\nThe story just said: ${ctx.last.replace(/\s+/g, " ").slice(-500) || "(nothing yet)"}\nHer line: ${t}`;
+  const got = await fastest(adultFirst(READER, t), budgetMs, () => ({ max_tokens: 260, temperature: 0, messages: [{ role: "system", content: system }, { role: "user", content: user }] }), (text) => {
+    const j = json(text);
+    if (!j || typeof j.wants !== "string" || !j.wants.trim()) return null;
+    return { to: clip(j.to, 60), says: clip(j.says, 240), does: clip(j.does, 240), wants: clip(j.wants, 240), tone: clip(j.tone, 40), see: j.see === true };
+  });
+  return keep(meantCache, k, got); // a fraction of a beat's price, not counted apart (as the record's fold)
+}
+/** A person as the reader is told of them: the name, and from the card's look how old and what they are (2026-11-27:
+ *  "Young Miss Spink" alone was read as a child, and Haiku would not read her line). */
+export const whoIs = (c: { name: string; look?: string } | undefined, key: string) => !c ? key : c.look ? `${c.name} (${c.look.split(/ with |[;.]/)[0].slice(0, 90).trim()})` : c.name;
+/** The reading in one line; and as the writer gets it, after her line and before the storyteller's reminder. */
+export const meantSaid = (m: Meant) => `to ${m.to || "nobody in particular"}${m.says ? `; she says: ${m.says}` : ""}${m.does ? `; she does: ${m.does}` : ""}; she wants: ${m.wants}${m.tone ? `; her tone: ${m.tone}` : ""}`;
+// 2026-11-27, her lines replayed: free play answered nine in ten, but the cat in a talk turned her spell and her
+// question aside with a quip ("A broom is for floors"). The note now ends by saying the reply begins with her line.
+export const meantBlock = (name: string, m: Meant | null) => !m ? "" : `\n\n[How ${name}'s line reads (a quick reader's note, not her words; where it differs from her words, her words win): ${meantSaid(m)}. So the first thing in the reply takes it up, in the voice of whoever she spoke to (their "Never" still holds): what she does or casts happens, what she asks for is done or given in their own way, a question gets its answer; no turning it aside with a flat no, a quip, a riddle or a question back.]`;
 
 // ---------- looking up what she named ----------
 const looked = new Map<string, { query: string; note: string } | null>(); // her line -> what was found (this instance)
