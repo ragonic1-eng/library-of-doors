@@ -666,7 +666,9 @@ export async function POST(req: Request) {
   // Refused by Google because Venice, which would draw it, has used today's allowance (owner's play, 2026-11-25: told
   // "will not draw this moment" when the truth was the day's count): she is told so.
   if (!kept && refused && capped) return NextResponse.json({ error: "capped", reason: "venice" }, { status: 429 });
-  if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
+  // Venice drew it but no drawing passed the check: not a refusal, so she is told to try again (owner's play, 2026-11-27
+  // 21:23: "Why block again???" when the pictures had only come out wrong).
+  if (!kept && refused && !tried) return NextResponse.json({ error: "refused" }, { status: 422 });
   if (kept) {
     console.log(`picture: shown with minor faults (${kept.failed.join(", ")}) at ${Date.now() - T0} ms`);
     after(() => countPicture());

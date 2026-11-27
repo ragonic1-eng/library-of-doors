@@ -1530,7 +1530,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       keepLine(book.id, sc.id, "(game)", `talk picture ${auto ? "drawn after the answer" : "asked for"}: ${(line || seen).slice(0, 160)}`);
       commit(wearState(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }), book.id, namesIn(res.headers.get("X-Undressed")), namesIn(res.headers.get("X-Dressed"))));
     } catch {
-      if (!auto && token === runRef.current) softNote("The picture would not come. The talk carries on.");
+      if (!auto && token === runRef.current) softNote("The picture did not come out right. Tap Draw this to try again.");
     } finally {
       drawingRef.current--;
       if (!auto) setDrawingTalk(null);
