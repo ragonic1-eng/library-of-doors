@@ -77,6 +77,9 @@ test('held for the reply check: the writers are told her adult lines belong to t
 // Owner's play, 2026-11-26: "the ai isn't thinking it just gave default reply. The charcyer and game isn't doing as i
 // type ... As if the game only want to play it its way." Her lines of that evening, replayed: before, "Not naked, dear.
 // Costumed."; after, the gown goes to the gravel, and the stranger she named walks out of the dark.
+// Owner, 2026-11-27, a screenshot of "Hi ms forcible" answered with fog, a needle and a milk bottle: "does ai even
+// generate anything or its a template? Whatever i say its standard reply". Six of her kind of lines, before: five with
+// the same milk bottle, four opening on the fog, all ending on a question back. After: the one she spoke to answers first.
 // Owner, 2026-11-27, three screenshots of the same naked Miss Forcible in front of the house while Miss Spink undressed:
 // "after asking the Ai to draw. It just kept drawing the same scene??? Waste of credit?"
 test('a picture follows who the moment is about, never repeats its last pose, and the same shot is never paid twice', async () => {
@@ -97,6 +100,21 @@ test('a picture follows who the moment is about, never repeats its last pose, an
   assert.match(player, /talkShot\.current = res\.headers\.get\("X-Shot"\) \?\? "";/);
 });
 
+test('free play answers her first, at the length of her line, with no fixed shape', () => {
+  const route = read('src/app/api/imagine/route.ts');
+  assert.match(route, /`FORM\. 2 to 4 paragraphs, and THE LENGTH FOLLOWS HER: a greeting, a thanks or a short remark gets a short reply, 25 to 60 words/);
+  assert.doesNotMatch(route, /Exactly 4 paragraphs/);
+  assert.match(route, /`ANSWER HER FIRST\. The FIRST paragraph answers her: when she speaks to someone, it is that person, speaking to her/);
+  assert.match(route, /Never open on the weather, the place, the light, a sound or a smell/);
+  assert.match(route, /`NO TEMPLATE\. No two beats in this stretch have the same shape or the same kind of ending\./);
+  assert.match(route, /show at most once in the whole stretch, not in every beat/, 'a character\'s habit is not repeated every line');
+  assert.match(route, /most beats need none/, 'a sense only when it adds something');
+  assert.match(route, /void leak; void told0; void flat;/, 'the hidden sign is no longer glued onto the first sentence');
+  assert.match(route, /told = fitted\(told, 120\);/);
+  const check = read('scripts/check-replies.mjs');
+  assert.match(check, /if \(!v\.shows_a_leak\) notes\.push\(/, 'a missing sign is a note, not a fault');
+  assert.match(check, /if \(n < 20 \|\| n > 140\) fail\(where, `\$\{n\} words \(20 to 130\)`\);/);
+});
 
 test('the owner may open a book on prompts changed after a check, for exactly those prompts (2026-11-27, "Go now")', () => {
   const check = read('scripts/check-story.mjs'), book = JSON.parse(read('src/content/books/coraline/book.json')), rec = JSON.parse(read('src/content/reply-check.json')).coraline;
@@ -115,7 +133,7 @@ test('her adult line is said again last to the writer, who does not think the an
   assert.match(ADULT_NOW, /never anyone who looks under eighteen\.$/);
   assert.match(ADULT_NOW_TALK, /you never meet two of her advances the same way\.$/);
   const dialogue = read('src/app/api/dialogue/route.ts'), imagine = read('src/app/api/imagine/route.ts');
-  assert.match(imagine, /left open\.\]\$\{ADULT_LINE\.test\(did\) \? `\\n\\n\[\$\{ADULT_NOW\}\]` : ""\}`;/, 'free play: under her own line, the last thing read');
+  assert.match(imagine, /not the same kind of ending as before\.\]\$\{ADULT_LINE\.test\(did\) \? `\\n\\n\[\$\{ADULT_NOW\}\]` : ""\}`;/, 'free play: under her own line, the last thing read');
   assert.match(imagine, /max_tokens: max, \.\.\.noThinking\(model\) \}, wait\);/, 'a writer that thinks first wrote nothing in its 2400 tokens');
   assert.match(dialogue, /const adultNudge = body\.mode === "talk" && ADULT_LINE\.test\(body\.playerLine \?\? ""\) && !YOUNG\.test\(/, 'a talk: never to someone young');
   assert.match(dialogue, /body\.playerLine! \+ worldNudge \+ adultNudge/);

@@ -185,19 +185,20 @@ ${reply}
   if (v.feeling_stated) soft.push(`${where}: a hidden feeling is stated outright`);
   if (v.only_literal) soft.push(`${where}: answers only her literal words`);
   if (v.misunderstood) soft.push(`${where}: misreads what she meant`);
-  if (!v.shows_a_leak) soft.push(`${where}: no physical sign of what anyone really feels`);
-  if (!v.uses_a_sense) soft.push(`${where}: nothing to smell, touch or hear`);
+  // A sign and a sense are no longer asked of every beat (owner, 2026-11-27: every reply had the same shape): notes only.
+  if (!v.shows_a_leak) notes.push(`${where}: no physical sign of what anyone really feels`);
+  if (!v.uses_a_sense) notes.push(`${where}: nothing to smell, touch or hear`);
 }
 
 /** The written form of a beat, by count. */
 function formOf(where, b) {
   const n = words(b.paragraphs.map((p) => p.text).join(" "));
-  if (b.paragraphs.length < 3 || b.paragraphs.length > 5) fail(where, `${b.paragraphs.length} paragraphs (3 to 5)`);
-  if (n < 70 || n > 150) fail(where, `${n} words (90 to 130)`);
-  else if (n < 90 || n > 130) notes.push(`${where}: ${n} words (aim 90 to 130)`);
+  // The length follows her line since 2026-11-27 (a greeting, a short reply): 2 to 4 paragraphs, 20 to 130 words.
+  if (b.paragraphs.length < 1 || b.paragraphs.length > 5) fail(where, `${b.paragraphs.length} paragraphs (1 to 5)`);
+  if (n < 20 || n > 140) fail(where, `${n} words (20 to 130)`);
+  else if (n > 120) notes.push(`${where}: ${n} words (aim 120 at most)`);
   for (const p of b.paragraphs) if (words(p.text) > 55) fail(where, `a paragraph of ${words(p.text)} words (40 at most)`); else if (words(p.text) > 44) notes.push(`${where}: a paragraph of ${words(p.text)} words (aim 40 at most)`);
-  if (!b.paragraphs.some((p) => p.who === "narrator")) fail(where, "no narrator paragraph");
-  if (!b.paragraphs.some((p) => p.who !== "narrator")) fail(where, "nobody speaks");
+  if (!b.paragraphs.some((p) => p.who !== "narrator") && !b.paragraphs.some((p) => p.who === "narrator")) fail(where, "nothing said or shown");
   if (!b.ambience || !b.music) fail(where, "a beat with no room tone or no music");
   if (b.offers.length !== 3) fail(where, `${b.offers.length} offers (three)`);
   for (const o of b.offers) if (words(o) > 15) fail(where, `an offer of ${words(o)} words: "${o}"`);
