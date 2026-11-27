@@ -76,6 +76,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   // arrived. A picture asked for is shown when it comes, unless a newer one is already up, she has walked to another
   // place, or the stretch is over.
   const asked = useRef(0), up = useRef(0), gone = useRef(false);
+  const shot = useRef(""); // the shot of the picture on screen (api/picture X-Shot): the same shot is never paid for twice
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
   const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
@@ -157,13 +158,15 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       // beat as written (who said what), the stretch's record, and what stays done in the house. The picture now has a
       // second try when the first fails its check, so the wait may run to about 85 s.
       const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
-      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, lastShot: shot.current || undefined, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
+      if (res.status === 204) { if (t === token.current) softNote("The picture already shows this moment.", 4000); return; }
       if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (t === token.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The story carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (t === token.current) softNote("The picture service will not draw this moment. The story carries on.", 7000); return; }
       if (!res.ok) { if (t === token.current) await spare(t); return; }
       const picture = await res.blob();
       if (gone.current || where !== at.current || n < up.current) return;
       up.current = n;
+      shot.current = res.headers.get("X-Shot") ?? "";
       showPicture(picture);
       setDrawn(true);
       keepLine(book.id, scene.id, "(game)", `picture drawn for: ${(line ?? seen).slice(0, 160)}`);

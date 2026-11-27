@@ -1502,7 +1502,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   const [drawingTalk, setDrawingTalk] = useState<number | null>(null);
   // Owner's play, 2026-11-26: a picture being made after her last answer swallowed her own "Draw this" (nothing
   // happened), so her own request always goes; whichever was asked for last is the one that stays up.
-  const drawingRef = useRef(0), talkAsked = useRef(0), talkUp = useRef(0);
+  const drawingRef = useRef(0), talkAsked = useRef(0), talkUp = useRef(0), talkShot = useRef("");
   async function drawTalk(turns: Turn[], line: string, auto: boolean, at = -1) {
     const p = profileRef.current, sc = scene;
     if (!p || !sc.conversation || (auto && drawingRef.current > 0)) return;
@@ -1517,7 +1517,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     if (!auto) setDrawingTalk(at); // a sure picture shows its wait; the reader's quick no would only flash it
     try {
       const marks = (p.marks?.[book.id] ?? []).map((m) => m.what);
-      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: sc.id, auto, line: line || undefined, beat, marks, text: `${line ? `She has just done or said this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
+      const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: sc.id, auto, line: line || undefined, beat, marks, lastShot: talkShot.current || undefined, text: `${line ? `She has just done or said this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
       if (res.status === 204) return; // nothing new to see: the picture stays
       if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (token === runRef.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The talk carries on." : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (!auto && token === runRef.current) softNote("The picture service will not draw this moment. The talk carries on.", 7000); return; }
@@ -1525,6 +1525,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       const picture = await res.blob();
       if (token !== runRef.current || n < talkUp.current) return;
       talkUp.current = n;
+      talkShot.current = res.headers.get("X-Shot") ?? "";
       showPicture(picture);
       keepLine(book.id, sc.id, "(game)", `talk picture ${auto ? "drawn after the answer" : "asked for"}: ${(line || seen).slice(0, 160)}`);
       commit(applyEffect(profileRef.current ?? p, book.id, { vars: { pictures: 1 } }));
