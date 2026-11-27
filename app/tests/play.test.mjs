@@ -24,7 +24,7 @@ test('A1: the cap counts only what the game itself makes, never the key\'s whole
   assert.equal(rolled(l, '2026-12-01').monthSpent, 0, 'a new month starts again');
   assert.equal(rolled({ day: '2026-11-15', dayStart: 354.7 }, '2026-11-15').daySpent, 0, 'the old meter ledger is not misread as spending');
   assert.match(src('app/api/imagine/route.ts'), /charge\("beat"\)/);
-  assert.match(src('app/api/picture/route.ts'), /charge\("picture"\)/);
+  assert.match(src('app/api/picture/route.ts'), /after\(\(\) => countPicture\(\)\);/); // counted when shown (owner, 2026-11-27: 125 a day)
 });
 
 test('A2: a talk never records a choice she did not make', () => {

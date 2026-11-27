@@ -22,7 +22,7 @@ interface Para { who: string; text: string; sfx?: string | null }
 type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; mind?: { memo?: string | null; portrait?: PlayerModel | null }; meant?: Record<string, unknown>; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
-export const PICTURES = 40; // pictures drawn for her in a book: twelve until 2026-11-22, when a picture began to follow each act of hers (about 0.02 yuan each; the day's cap in lib/server/budget.ts still holds)
+export const PICTURES = Number.POSITIVE_INFINITY; // no count per book since 2026-11-27: the only picture limit is the day's 125 shown (owner: "I want to cap with image instead max 1 day can generate 125 images"; lib/server/budget.ts)
 const REDO_MS = 9000; // how long "Not like that" stays after a beat
 const REDOS = 2; // rewrites in one stretch (each costs a beat)
 // Every paragraph is read aloud unasked, the narrator's too (owner, 2026-11-22: "There is some part that the game
@@ -161,7 +161,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
       const marks = (latest.current.marks?.[book.id] ?? []).map((m) => m.what);
       const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: scene.id, at: at.current ?? undefined, line: line ?? undefined, beat: list.map(({ who, text }) => ({ who, text })), memo: memo.current || undefined, marks, lastShot: shot.current || undefined, meant: (line && meant.current) || undefined, text: `${line ? `She has just done this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
       if (res.status === 204) { if (t === token.current) softNote("The picture already shows this moment.", 4000); return; }
-      if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (t === token.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The story carries on." : "No more pictures today. The story carries on.", 7000); return; }
+      if (res.status === 429) { const why = await res.json().catch(() => ({})); if (t === token.current) softNote(why.reason === "pictures" ? `Today's ${why.cap ?? 125} pictures are all drawn; more come tomorrow. The story carries on.` : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (t === token.current) softNote("The picture service will not draw this moment. The story carries on.", 7000); return; }
       if (!res.ok) { if (t === token.current) await spare(t); return; }
       const picture = await res.blob();

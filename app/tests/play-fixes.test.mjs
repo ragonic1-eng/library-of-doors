@@ -63,7 +63,7 @@ test('a picture Venice would draw but its day is spent says so, not "will not dr
   const route = read('src/app/api/picture/route.ts');
   assert.match(route, /if \(!kept && refused && capped\) return NextResponse\.json\(\{ error: "capped", reason: "venice" \}, \{ status: 429 \}\);/);
   assert.match(route, /adultFirst\(PLANNERS, /, 'the shot is planned by a writer that takes an undressed moment');
-  for (const f of ['src/components/Player.tsx', 'src/components/Imagine.tsx']) assert.match(read(f), /why === "venice" \? "Today's allowance for this kind of picture is used up; it comes back tomorrow\./, f);
+  for (const f of ['src/components/Player.tsx', 'src/components/Imagine.tsx']) assert.ok(read(f).includes('why.reason === "pictures" ? `Today\'s ${why.cap ?? 125} pictures are all drawn; more come tomorrow.'), f);
 });
 
 test('held for the reply check: the writers are told her adult lines belong to the story, and get them first', () => {

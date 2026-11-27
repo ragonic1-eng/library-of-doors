@@ -41,5 +41,5 @@ test('a picture is drawn unasked only for an action or a change to be seen', () 
   assert.ok(panel.includes('const calls = !!b.mark || (b.seen ?? said.includes("*"));'), 'the writer\'s word, else an act in asterisks');
   assert.ok(panel.includes('if (calls && !arrived && !last && !pictured && shows >= 0)'), 'never on a beat the story\'s own film follows');
   assert.doesNotMatch(panel, /The first beat of a stretch is drawn unasked/, 'talk alone on the first beat draws nothing');
-  assert.match(panel, /const PICTURES = 40;/);
+  assert.match(panel, /const PICTURES = Number\.POSITIVE_INFINITY;/);
 });
