@@ -77,6 +77,26 @@ test('held for the reply check: the writers are told her adult lines belong to t
 // Owner's play, 2026-11-26: "the ai isn't thinking it just gave default reply. The charcyer and game isn't doing as i
 // type ... As if the game only want to play it its way." Her lines of that evening, replayed: before, "Not naked, dear.
 // Costumed."; after, the gown goes to the gravel, and the stranger she named walks out of the dark.
+// Owner, 2026-11-27, three screenshots of the same naked Miss Forcible in front of the house while Miss Spink undressed:
+// "after asking the Ai to draw. It just kept drawing the same scene??? Waste of credit?"
+test('a picture follows who the moment is about, never repeats its last pose, and the same shot is never paid twice', async () => {
+  const { poseFor } = await import('../src/lib/server/plan.ts');
+  assert.equal(poseFor('She sits on the low wall', 'x', '', 'forcible').name, 'sit', 'the moment\'s own words pick the pose');
+  assert.equal(poseFor('She walks across the lawn', 'x', '', 'forcible').name, 'walk');
+  assert.notEqual(poseFor('She sits on the low wall', 'x', 'garden|forcible|sit', 'forcible').name, 'sit', 'never the pose the last picture used');
+  assert.notEqual(poseFor('', 'beat a', 'garden|forcible|stand', 'forcible').name, 'stand');
+  assert.equal(poseFor('She sits', 'x', 'garden|spink|sit', 'forcible').name, 'sit', 'another person\'s last pose is no bar');
+  for (let i = 0; i < 40; i++) assert.match(poseFor('', `beat ${i}`, '', 'k').name, /^(sit|walk|back|lean|stand)$/);
+  const pic = read('src/app/api/picture/route.ts');
+  assert.match(pic, /if \(lastShot && lastShot === shotKey\) \{ console\.log\(`picture: the same shot as the last one/, 'the same shot again costs nothing');
+  assert.match(pic, /"X-Shot": shotKey/);
+  const imagine = read('src/components/Imagine.tsx'), player = read('src/components/Player.tsx');
+  assert.match(imagine, /lastShot: shot\.current \|\| undefined/);
+  assert.match(imagine, /if \(res\.status === 204\) \{ if \(t === token\.current\) softNote\("The picture already shows this moment\.", 4000\); return; \}/);
+  assert.match(player, /lastShot: talkShot\.current \|\| undefined/);
+  assert.match(player, /talkShot\.current = res\.headers\.get\("X-Shot"\) \?\? "";/);
+});
+
 test('the owner may open a book on prompts changed after a check, for exactly those prompts (2026-11-27, "Go now")', () => {
   const check = read('scripts/check-story.mjs'), book = JSON.parse(read('src/content/books/coraline/book.json')), rec = JSON.parse(read('src/content/reply-check.json')).coraline;
   assert.match(check, /else if \(rec\.fingerprint !== now && book\.replyWaiver === `\$\{rec\.at\}\+\$\{now\}`\) warn\(/, 'named by the record and the fingerprint of the prompts as they are');
@@ -158,8 +178,7 @@ test('a picture is planned in a pose that may be drawn, from the planned instant
   assert.match(pic, /plan the instant just before it or just after it, or the faces and the room as it happens/);
   assert.match(pic, /: `\$\{line && !ADULT_LINE\.test\(line\) \? `The viewer does this, as she said it: /, 'her adult words never go to Venice as typed');
   assert.match(pic, /const again = Date\.now\(\) - T0 < 62_000 && /, 'the second try has its time');
-  assert.match(pic, /"stands"\} naked at rest a few steps from the camera, facing the camera, \$\{CALM\}/, 'anyone undressed is drawn in one calm pose (live test, 00:43)');
-  assert.match(pic, /const CALM = "standing straight and relaxed, weight on both feet, legs together, arms hanging loosely at the sides/);
+  assert.match(read('src/lib/server/plan.ts'), /legs together, arms hanging loosely at the sides, hands empty and resting against the outer thighs/, 'the calm poses (live test, 00:43)');
   assert.match(pic, /\.filter\(\(t\) => !bare\.length \|\| !\(ADULT_LINE\.test\(t\) \|\| SEX_ACT\.test\(t\)\)\)/, 'no adult words in the things either');
   assert.match(pic, /const second = again && Date\.now\(\) - T0 < 78_000 \? /);
   const max = Number(pic.match(/export const maxDuration = (\d+);/)[1]);
@@ -193,13 +212,13 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /MODEL_PICTURE_GATE \?\? "claude-haiku-5-5,gemini-3\.1-flash-lite,/, 'two makers look first');
   assert.match(pic, /await Promise\.all\(GATE_MODELS\.slice\(0, 2\)\.map\(\(m\) => look\(m, Math\.min\(GATE_WAIT_MS, ms\)\)\.catch\(\(\) => null\)\)\)/, 'at once: one that hangs costs nothing');
   assert.match(pic, /const found = new Set\(\[\.\.\.a, \.\.\.b\]\.filter\(\(f\) => ONE_IS_ENOUGH\.includes\(f\) \|\| \(a\.includes\(f\) && b\.includes\(f\)\)\)\);/, 'a fault stands when both found it');
-  assert.match(pic, /const sheets = \(who \? \[who\] : others\)\.filter\(/, 'someone undressed is drawn alone on Venice (00:53: two people were merged or doubled)');
+  assert.match(pic, /const sheets = who \? \[who\] : \[\];/, 'one person alone on Venice (00:53: two people were merged or doubled)');
   assert.match(pic, /const inPic = who \? \[who\] : withSheets;/);
   const venice = pic.slice(pic.indexOf('const inPic = '), pic.indexOf('let v = await venice(images, vp,'));
   assert.doesNotMatch(venice.split('\n').slice(1).join('\n'), /withSheets/, 'its prompt and gate name only who is in it');
   assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov", "people_match"\];/, "the heroine in the frame, or the wrong person, stands on one model's word");
-  assert.match(pic, /return p \? `\$\{p\.card\.name\} \(\$\{faceOnly\(p\.look \?\? p\.card\.name\)\}\)` : k;/, 'Venice is told her face and hair');
-  assert.doesNotMatch(pic, /facing her, \$\{CALM\}/, '"facing her" drew a her');
+  assert.match(pic, /\? `\$\{who\.card\.name\} \(\$\{faceOnly\(who\.look \?\? who\.card\.name\)\}\), naked, \$\{pose\.text\}\.`/, 'Venice is told her face and hair, and her pose');
+  assert.doesNotMatch(pic.slice(pic.indexOf('const pov = '), pic.indexOf('let v = await venice(images, vp,')), /facing her/, '"facing her" in Venice's prompt drew a her');
   assert.match(pic, /The near foreground is empty ground and air, with nobody and no body part in it/, 'Venice is not told what she looks like');
   assert.doesNotMatch(pic, /const pov = `[^`]*long straight black hair/);
   assert.match(pic, /anyone who faces the camera, clothed or naked, whatever their hair, is someone else and never makes this false/, 'the gate does not take a woman facing her for her');

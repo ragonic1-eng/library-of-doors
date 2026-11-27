@@ -13,3 +13,21 @@ export function tidyPlan(j: unknown): Plan | null {
   const moment = planStr(o.moment);
   return moment ? { moment, camera: planStr(o.camera), heroine: planStr(o.heroine) || "none", undressed: planList(o.undressed), people, things: planList(o.things), lasting: planList(o.lasting), contact: planStr(o.contact), light: planStr(o.light) } : null;
 }
+
+// The calm poses an undressed person may be drawn in on Venice (owner's rule: nudity yes, a sexual pose or act never).
+// The one the moment's words point to, else one chosen from the beat, and never the pose the last picture used.
+const POSES: { name: string; when: RegExp; text: string }[] = [
+  { name: "sit", when: /\b(sit|sits|sat|seat|seated|perch\w*)\b/i, text: "sitting upright on something in the place (a low wall, a step, a chair) a few steps from the camera, knees together, hands resting in the lap, an ordinary calm expression" },
+  { name: "walk", when: /\b(walk\w*|cross\w*|stroll\w*|pac\w*|step\w* (?:away|across|forward))\b/i, text: "walking slowly across the place a few steps from the camera, seen from the side, mid-stride, arms loose, looking ahead" },
+  { name: "back", when: /\b(turn\w* away|looks? back|over (?:her|his|the) shoulder|back to)\b/i, text: "standing with the back half-turned to the camera a few steps away, looking back over one shoulder at it, arms loose at the sides" },
+  { name: "lean", when: /\b(lean\w*|rests? (?:a|one|her|his) hand)\b/i, text: "standing in three-quarter view a few steps away, one hand resting on something beside them (a wall, a tree, a chair back), legs together, looking towards the camera" },
+  { name: "stand", when: /\b(stand\w*|stood|wait\w*)\b/i, text: `a few steps from the camera, facing it, ${"standing straight and relaxed, weight on both feet, legs together, arms hanging loosely at the sides, hands empty and resting against the outer thighs, an ordinary calm expression"}` },
+];
+export function poseFor(words: string, beat: string, last: string, who: string): { name: string; text: string } {
+  const lastPose = last.split("|")[1] === who ? last.split("|")[2] : "";
+  const hinted = POSES.find((p) => p.when.test(words) && p.name !== lastPose);
+  if (hinted) return hinted;
+  let h = 0; for (const c of beat) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const free = POSES.filter((p) => p.name !== lastPose);
+  return free[h % free.length];
+}

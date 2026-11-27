@@ -46,7 +46,8 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
   assert.match(route, /const bare = undressedNow\(\[line, beatText, moment, \.\.\.marks\], people\)\.filter\(\(k\) => !young\.has\(k\)\);/, 'from this moment and from what stays done');
   assert.match(route, /UNDRESSED NOW \(they stay undressed in this frame\)/);
   assert.match(route, /except anyone listed under UNDRESSED NOW/);
-  assert.match(route, /const who = withSheets\.find\(\(p\) => p\.sheet && bare\.includes\(p\.key\) && !REAL_PHOTO\.test\(p\.key\)\);/);
+  // since 2026-11-27: the one the moment is ABOUT (the planned instant, then the last narration), then the undressed one
+  assert.match(route, /const who = can\.find\(\(p\) => named\(plan\?\.moment \?\? "", p\.key, p\.card\)\) \?\? can\.find\(\(p\) => named\(lastSaid, p\.key, p\.card\)\) \?\? can\.find\(\(p\) => bare\.includes\(p\.key\)\) \?\? can\[0\];/);
   assert.ok(route.includes('no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing'), 'Venice is told plainly they wear nothing');
   assert.ok(route.includes('is NOT in the clothes pasted: naked.'), 'the undressed are told plainly');
   assert.ok(route.includes('Each person appears exactly once; nobody else.'));
