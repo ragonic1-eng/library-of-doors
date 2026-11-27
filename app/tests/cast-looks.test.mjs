@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 // Owner, 2026-11-27: "there is scene again where Miss Forcible turn into Caucasian instead of Asian". Her picture
 // lock (what the still maker is told with her sheet) never said she is Japanese, and the fog still drew her, small at
@@ -41,7 +41,8 @@ test('the Sandman and Neverwhere look words are true to the approved sheets', ()
   for (const k of ['alex', 'alex-old', 'alex-child', 'alex-1947', 'alex-freer']) assert.match(L.sandman[k], /Chinese/, `${k}: Alex's heritage`);
   for (const k of ['ratspeaker', 'earl', 'oldwoman', 'iliaster', 'oldbailey']) assert.match(L.neverwhere[k], /\bwhite\b/, `${k}: no heritage named`);
   assert.match(L.neverwhere.lucienne, /Black woman/);
-  for (const b of ['sandman', 'neverwhere']) for (const f of readdirSync(new URL(`../public/clips/${b}/sheets`, import.meta.url))) {
+  // the media files are not in git: checked where they were cut (a deploy worktree has no public/clips)
+  for (const b of ['sandman', 'neverwhere']) for (const f of existsSync(new URL(`../public/clips/${b}/sheets`, import.meta.url)) ? readdirSync(new URL(`../public/clips/${b}/sheets`, import.meta.url)) : []) {
     const k = f.replace(/\.jpg$/, ''); assert.ok(L[b][k], `${b}/${k} has a sheet but no look words`);
   }
 });
