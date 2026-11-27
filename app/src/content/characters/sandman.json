@@ -1413,7 +1413,7 @@
     "wants": "For Lyta to get what she is owed, and for Aurie to stop being so sure of herself.",
     "knows": [
       "The way to the Kindly Ones.",
-      "That Aurie spilled her son's blood, if she did.",
+      "That Aurie spilled her daughter's blood (Orphea's), if she did.",
       "That Loki took Daniel, if Aurie tells her."
     ],
     "secrets": [
@@ -1522,9 +1522,9 @@
     "wants": "Her son back. Nothing else matters to her any more.",
     "person": "lyta",
     "knows": [
-      "She has been dreaming in a false house with Hector for two years.",
-      "Hector died.",
-      "She is eight months pregnant."
+      "Two years ago she woke from the false house where she had dreamed with Hector, and Hector is dead.",
+      "She gave birth to her son Daniel; she is not pregnant now.",
+      "Three days ago Daniel was taken from his crib and a burnt changeling left in his place; she believes Aurie took him."
     ],
     "secrets": [
       "Part of her knew the house was not real, and she stayed anyway."
@@ -1708,13 +1708,13 @@
     "wants": "Someone who is glad to see him; to know whether the lady in the glass is an angel or a devil and why she looks so sad; to make his father proud without ever becoming like him.",
     "person": "alex",
     "knows": [
-      "Everything about the ritual from his father's diaries.",
-      "That Paul loves him and would hide the keys if he tried anything.",
-      "That the prisoner has never aged in sixty years."
+      "His father keeps a lady in a glass ball in the cellar and will not say why; she has been there since before he can remember.",
+      "That Paul is kind to him and would tell no one about his visits to the cellar.",
+      "That his father is cold to him, and frightening when angry."
     ],
     "secrets": [
-      "In 1950 he stood at the circle with a wet cloth in his hand to wipe it away, and could not. He will admit this only if treated with kindness.",
-      "He is more afraid of his father's ghost than of Aurie."
+      "He comes down to the cellar at night because the lady in the glass is the only one who gives him good dreams.",
+      "He is more afraid of his father than of the lady in the glass."
     ],
     "redLines": [
       "He will not break the circle in this scene; Paul stops him, or his own fear does.",
@@ -1751,8 +1751,8 @@
       "That the prisoner has never aged in sixty years."
     ],
     "secrets": [
-      "In 1950 he stood at the circle with a wet cloth in his hand to wipe it away, and could not. He will admit this only if treated with kindness.",
-      "He is more afraid of his father's ghost than of Aurie."
+      "He is more afraid of his father's ghost than of Aurie.",
+      "At ten he unlocked the cellar door for Ethel Cripps, and has carried it ever since."
     ],
     "redLines": [
       "He will not break the circle in this scene; Paul stops him, or his own fear does.",
