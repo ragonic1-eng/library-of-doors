@@ -149,7 +149,7 @@
       "approved": true,
       "sheet": "characters/spink/sheet.png",
       "height": 1.72,
-      "lock": "Miss Spink exactly as in her approved sheet: a tall, slender, glamorous retired leading lady of about fifty-eight with a dancer's posture, a long fine-boned face, dark dramatic eyes, crimson lipstick, a sleek silver-white chin-length bob with a heavy fringe, black cat-eye glasses on a jewelled chain, a long burgundy velvet coat with a black fur collar worn open over a black silk blouse and wide black trousers, a long rope of pearls."
+      "lock": "Miss Spink exactly as in her approved sheet: a tall, slender, glamorous British Japanese retired leading lady of about fifty-eight with a dancer's posture, a long fine-boned face of Japanese descent as in her sheet (never a European one), dark dramatic eyes, crimson lipstick, a sleek silver-white chin-length bob with a heavy fringe, black cat-eye glasses on a jewelled chain, a long burgundy velvet coat with a black fur collar worn open over a black silk blouse and wide black trousers, a long rope of pearls."
     },
     "forcible": {
       "name": "Miss Forcible",
@@ -157,7 +157,7 @@
       "sheet": "characters/forcible/sheet.png",
       "height": 1.68,
       "model": "qwen-image-2.0-pro",
-      "lock": "Miss Forcible exactly as in her approved sheet: a strikingly beautiful actress with an hourglass figure, a soft oval face, fair skin, calm dark almond eyes, a small full deep-red mouth, long glossy black hair in loose waves over one shoulder, the floor-length ivory silk gown of her sheet with its deep V neckline, a fine gold chain at her throat; long steel knitting needles and scarlet knitting never far from her hands.",
+      "lock": "Miss Forcible exactly as in her approved sheet: a strikingly beautiful British Japanese actress of about thirty-eight with a Japanese face (never a European one, however small or far off she is in the frame), an hourglass figure, a soft oval face, fair skin, calm dark almond eyes, a small full deep-red mouth, long glossy black hair in loose waves over one shoulder, the floor-length ivory silk gown of her sheet with its deep V neckline, a fine gold chain at her throat; long steel knitting needles and scarlet knitting never far from her hands.",
       "notes": "Her sheet was drawn by qwen-image-2.0-pro; every shot with her in it is marked to use that model."
     },
     "bobo": {
@@ -165,7 +165,7 @@
       "approved": true,
       "sheet": "characters/bobo/sheet.png",
       "height": 1.7,
-      "lock": "Mr Bobo exactly as in his approved sheet: a very old, thin, stooped man with a long weathered face, twinkling deep-set eyes, a magnificent drooping white moustache waxed at the tips and a bald freckled head, a faded red velvet waistcoat with brass buttons over a collarless shirt, an old brown tweed jacket, baggy trousers, carpet slippers."
+      "lock": "Mr Bobo exactly as in his approved sheet: a very old, thin, stooped Eastern European man with a long weathered face, twinkling deep-set eyes, a magnificent drooping white moustache waxed at the tips and a bald freckled head, a faded red velvet waistcoat with brass buttons over a collarless shirt, an old brown tweed jacket, baggy trousers, carpet slippers."
     },
     "other-bobo": {
       "name": "The other Mr Bobo",
@@ -197,7 +197,7 @@
       "sheet": "characters/other-spink-forcible/sheet.png",
       "height": 1.72,
       "model": "qwen-image-2.0-pro",
-      "lock": "Young Miss Spink exactly as on the left of the young doubles' sheet: Miss Spink at about twenty-four, slim, very pretty, crimson lips, a glossy sharp black bob with a heavy fringe, black buttons sewn where her eyes should be, a sleeveless green velvet tunic with a scooped neckline and a brown leather belt, sheer green tights and glossy brown boots to the thigh. A real living woman, never a doll."
+      "lock": "Young Miss Spink exactly as on the left of the young doubles' sheet: Miss Spink at about twenty-four, her same British Japanese face, slim, very pretty, crimson lips, a glossy sharp black bob with a heavy fringe, black buttons sewn where her eyes should be, a sleeveless green velvet tunic with a scooped neckline and a brown leather belt, sheer green tights and glossy brown boots to the thigh. A real living woman, never a doll."
     },
     "young-forcible": {
       "name": "Young Miss Forcible",

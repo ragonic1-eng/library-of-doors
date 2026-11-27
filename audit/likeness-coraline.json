@@ -1108,7 +1108,7 @@
    "who": "aurie",
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-1.4-spink.jpg",
-   "stamp": "182143:1794508641",
+   "stamp": "182606:1795773740",
    "back": true,
    "identity": [
     "aurie"
@@ -1116,16 +1116,16 @@
    "where": [
     "1.4"
    ],
-   "score": 0.704,
+   "score": null,
    "worst": null,
-   "verdict": "seen from behind"
+   "verdict": "no readable face"
   },
   {
    "id": "cor-1.4-spink",
    "who": "alex",
    "kind": "still",
    "file": "app/public/clips/coraline/stills/cor-1.4-spink.jpg",
-   "stamp": "182143:1794508641",
+   "stamp": "182606:1795773740",
    "back": null,
    "identity": [
     "aurie"
@@ -1134,7 +1134,7 @@
     "1.4"
    ],
    "unlisted": true,
-   "score": 0.142,
+   "score": null,
    "worst": null,
    "verdict": "not in it"
   },
