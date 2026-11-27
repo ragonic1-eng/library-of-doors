@@ -83,7 +83,8 @@ export async function charge(what: keyof typeof PRICE): Promise<void> {
 // pictures a day and a month, from Vercel's settings: VENICE_CAP_DAY (default 50, about $2; owner, 2026-11-27: "Max 50 a day"; before that, 2026-11-25: "cap at
 // 20", after a night that spent 11 of 10) and VENICE_CAP_MONTH
 // (default 150, about $6). Past it, the moment goes to the usual pictures (which may refuse it).
-const VCAP_DAY = Number(process.env.VENICE_CAP_DAY ?? 50), VCAP_MONTH = Number(process.env.VENICE_CAP_MONTH ?? 150);
+// Since 2026-11-27 a safety ceiling only, above the picture rule: three tries for each of the day's 125 pictures.
+const VCAP_DAY = Number(process.env.VENICE_CAP_DAY ?? 375), VCAP_MONTH = Number(process.env.VENICE_CAP_MONTH ?? 375 * 31);
 const VPATH = "budget/venice.json";
 async function readVenice(): Promise<Partial<Ledger> | null> {
   try {
@@ -93,6 +94,37 @@ async function readVenice(): Promise<Partial<Ledger> | null> {
     return null;
   }
 }
+// THE PICTURE RULE (owner, 2026-11-27: "Its confusing so how many pictures I can generate. I want to cap with image
+// instead max 1 day can generate 125 images"): one count, of pictures she is SHOWN, from any service; retries and
+// refused tries are not counted. Pictures no longer count against the story's yuan budget, and Venice's own count is a
+// safety ceiling only (three tries for each of the 125), so this is the only limit she meets.
+const PCAP_DAY = Number(process.env.PICTURE_CAP_DAY ?? 125);
+const PPATH = "budget/pictures.json";
+async function readPictures(): Promise<Partial<Ledger> | null> {
+  try {
+    const r = await fetch(`${ORIGIN}/${PPATH}`, { cache: "no-store", signal: AbortSignal.timeout(2500) });
+    return r.ok ? ((await r.json()) as Partial<Ledger>) : null;
+  } catch {
+    return null;
+  }
+}
+/** May one more picture be shown today? */
+export async function pictureAllowed(): Promise<{ ok: boolean; shown: number; cap: number }> {
+  if (!ORIGIN) return { ok: true, shown: 0, cap: PCAP_DAY };
+  const shown = rolled(await readPictures(), today()).daySpent;
+  return { ok: shown < PCAP_DAY, shown, cap: PCAP_DAY };
+}
+/** Count one picture she was shown. */
+export async function countPicture(): Promise<void> {
+  if (!ORIGIN || !TOKEN) return;
+  try {
+    await put(PPATH, JSON.stringify(added(await readPictures(), today(), 1)), { access: "public", token: TOKEN, addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 0 });
+  } catch (e) {
+    console.error("budget: picture count not saved:", (e as Error).message.slice(0, 120));
+  }
+}
+export const PICTURE_CAP_DAY = PCAP_DAY;
+
 /** May one more Venice picture be made? Counted in pictures, not yuan. Without a Blob store (local play) it may. */
 export async function veniceAllowed(): Promise<boolean> {
   if (!ORIGIN) return true;
@@ -107,5 +139,4 @@ export async function chargeVenice(): Promise<void> {
   } catch (e) {
     console.error("budget: venice count not saved:", (e as Error).message.slice(0, 120));
   }
-  await charge("venice");
 }

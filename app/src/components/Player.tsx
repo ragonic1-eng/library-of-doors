@@ -1519,7 +1519,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
       const marks = (p.marks?.[book.id] ?? []).map((m) => m.what);
       const res = await fetch("/api/picture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookId: book.id, sceneId: sc.id, auto, line: line || undefined, beat, marks, lastShot: talkShot.current || undefined, text: `${line ? `She has just done or said this: ${line.replace(/\*/g, "")} ` : ""}${seen}` }), signal: AbortSignal.timeout(95_000) });
       if (res.status === 204) return; // nothing new to see: the picture stays
-      if (res.status === 429) { const why = (await res.json().catch(() => ({}))).reason; if (token === runRef.current) softNote(why === "venice" ? "Today's allowance for this kind of picture is used up; it comes back tomorrow. The talk carries on." : "No more pictures today. The story carries on.", 7000); return; }
+      if (res.status === 429) { const why = await res.json().catch(() => ({})); if (token === runRef.current) softNote(why.reason === "pictures" ? `Today's ${why.cap ?? 125} pictures are all drawn; more come tomorrow. The talk carries on.` : "No more pictures today. The story carries on.", 7000); return; }
       if (res.status === 422) { if (!auto && token === runRef.current) softNote("The picture service will not draw this moment. The talk carries on.", 7000); return; }
       if (!res.ok) throw new Error(String(res.status));
       const picture = await res.blob();

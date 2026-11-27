@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { characterKeys, getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, gatewayNative, mockMode, noThinking, temperatureFor } from "@/lib/server/gateway";
 import { after } from "next/server";
-import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget";
+import { chargeVenice, countPicture, pictureAllowed, veniceAllowed } from "@/lib/server/budget";
 import { cleanString, readJson } from "@/lib/server/input";
 import { presentAt } from "@/lib/state/profile";
 import { ADULT_LINE, SEX_ACT, YOUNG } from "@/lib/story/limits";
@@ -365,8 +365,9 @@ export async function POST(req: Request) {
   // summary the planner was told nothing, guessed a cave from the story, and Orphea's dark river was drawn a hut).
   const where = im?.place ?? ([scene.where, scene.summary, cv?.canon?.[0]].filter(Boolean).join(". ") || "");
   if (mockMode) return NextResponse.json({ error: "pictures offline" }, { status: 503 });
-  const budget = await spend();
-  if (budget.over) { console.log(`picture: not made, ${budget.reason}`); return NextResponse.json({ error: "capped", reason: budget.reason }, { status: 429 }); }
+  // The picture rule (owner, 2026-11-27): 125 pictures shown a day, from any service; nothing else stops a picture.
+  const allowed = await pictureAllowed();
+  if (!allowed.ok) { console.log(`picture: not made, today's ${allowed.cap} pictures are shown`); return NextResponse.json({ error: "capped", reason: "pictures", cap: allowed.cap }, { status: 429 }); }
   const T0 = Date.now();
 
   // What the phone sends since 2026-11-21: her act, the whole beat (who said what), the stretch's record and what stays
@@ -619,6 +620,7 @@ export async function POST(req: Request) {
     }
     if (v) {
       console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
+      after(() => countPicture());
       return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store", "X-Shot": shotKey, ...wear } });
     }
     return null;
@@ -638,7 +640,6 @@ export async function POST(req: Request) {
       if (!d?.data) throw new Error("no image returned");
       const mime = (d as { mimeType?: string; mime_type?: string }).mimeType ?? (d as { mime_type?: string }).mime_type ?? "image/png";
       const made = Date.now() - T0;
-      after(() => charge("picture")); // counted against the cap whether or not the gate lets it through
       const failed = await gate(room, d.data, mime, momentLine, looks, wears, Math.min(40_000, 84_000 - (Date.now() - T0)));
       if (failed?.length) {
         console.log(`picture: ${model} refused by the gate (${failed.join(", ")}) at ${Date.now() - T0} ms`);
@@ -648,6 +649,7 @@ export async function POST(req: Request) {
         continue;
       }
       console.log(`picture: ${model} in ${made} ms${room ? ", in her room" : ", no room picture"}, ${sheetNo.size} sheet(s), ${plan ? "shot planned" : "no plan"}, ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);
+      after(() => countPicture());
       return new Response(new Uint8Array(Buffer.from(d.data, "base64")), { headers: { "Content-Type": mime, "Cache-Control": "no-store", ...wear } });
     } catch (e) {
       const why = (e as Error).message;
@@ -664,6 +666,7 @@ export async function POST(req: Request) {
   if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
   if (kept) {
     console.log(`picture: shown with minor faults (${kept.failed.join(", ")}) at ${Date.now() - T0} ms`);
+    after(() => countPicture());
     return new Response(new Uint8Array(Buffer.from(kept.data, "base64")), { headers: { "Content-Type": kept.mime, "Cache-Control": "no-store", ...wear } });
   }
   return NextResponse.json({ error: "no picture" }, { status: 502 });
