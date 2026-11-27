@@ -52,7 +52,7 @@ test('whoever the story has undressed stays undressed, and Venice draws that per
   assert.ok(route.includes('is NOT in the clothes pasted: naked.'), 'the undressed are told plainly');
   assert.ok(route.includes('Each person appears exactly once; nobody else.'));
   assert.match(route, /Dressed as usual: /);
-  assert.match(route, /if \(madeUp && bare\.length\) \{ const r = await onVenice\(\); if \(r\) return r; \}/);
+  assert.match(route, /if \(madeUp && \(bare\.length \|\| extrasBare\)\) \{ const r = await onVenice\(\); if \(r\) return r; \}/);
   assert.match(route, /but undressed now, as the story has them/);
 });
 
