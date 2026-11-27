@@ -39,6 +39,6 @@ test('naked figures the moment calls for never undress the person named beside t
   assert.deepEqual(bareSentences('I casted a spell bring him in to dream instantly being held back by demonic naked ladies'), []);
   assert.deepEqual(bareSentences('I have turn your minions into hot naked women! Go enjoy lucifer its all yours'), []);
   assert.equal(bareSentences('Miss Forcible strips naked on the lawn as if answering a cue.').length, 1, 'she still is');
-  assert.match(route, /split\(\/\(\?<=\[\^\.…\]\[\.!\?\]\)\s\+\|\n\+\/\)\.map\(\(x\) => x\.replace\(BARE_OTHERS, " "\)\)/);
+  assert.ok(route.includes('t.split(/(?<=[^.…][.!?])\\s+|\\n+/)).map((x) => x.replace(BARE_OTHERS, " "))'), 'not cut at "...", others\' nakedness taken out');
   assert.match(route, /if \(madeUp && \(bare\.length \|\| extrasBare\)\) \{ const r = await onVenice\(\); if \(r\) return r; \}/, 'naked extras go to Venice');
 });

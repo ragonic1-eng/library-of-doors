@@ -38,7 +38,7 @@ test('the shot planner judges who is undressed, and that decides the picture ser
   assert.match(route, /"undressed": the "key" of everyone in the frame whose breasts, buttocks or sex show in this instant/);
   assert.match(route, /for \(const k of plan\?\.undressed \?\? \[\]\) if \(people\.some\(\(p\) => p\.key === k\) && !bare\.includes\(k\) && !young\.has\(k\)\) bare\.push\(k\);/);
   assert.match(route, /Where the story has someone undressed, show them as the story has them: nothing covered or cut away\./);
-  assert.ok(route.indexOf('bare.push(k)') < route.indexOf('if (madeUp && bare.length)'), 'judged before the service is chosen');
+  assert.ok(route.indexOf('bare.push(k)') < route.indexOf('if (madeUp && (bare.length || extrasBare))'), 'judged before the service is chosen');
 });
 
 // Reply check, 2026-11-23: asked "tell me more about yourself" or "show me your pockets", Lucienne, Mr Bobo and the
