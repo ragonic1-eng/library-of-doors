@@ -354,7 +354,7 @@ const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\
 export async function POST(req: Request) {
   const raw = await readJson(req);
   const bookId = cleanString(raw?.bookId, 40) ?? "", sceneId = cleanString(raw?.sceneId, 20) ?? "";
-  const moment = cleanString(raw?.text, 700)?.trim();
+  let moment = cleanString(raw?.text, 700)?.trim();
   const book = getBook(bookId);
   const scene = book && Object.hasOwn(book.scenes, sceneId) ? book.scenes[sceneId] : undefined;
   // Free play (scene.imagine) or a talk (scene.conversation, since 2026-11-23): whoever the talk is with is there.
@@ -418,6 +418,9 @@ export async function POST(req: Request) {
   // will not come. One that is only in her own words is not drawn either, but the scene is (owner's play, 2026-11-27: "I
   // saw you masturbating" refused the fog where Miss Forcible only stood with her gown's slit open): her words and the
   // reader's note of them stay out of the plan, which follows the beat; the gate still fails any sexual act it sees.
+  // A talk sends her words inside the moment ("She has just done or said this: ..."): they are taken out of it first
+  // (owner's play, 2026-11-27 21:23: "Why are you touching clit?" refused the other mother at her table three times).
+  if (line && SEX_ACT.test(line)) moment = moment.replace(`She has just done or said this: ${line.replace(/\*/g, "")} `, "").replace(line, "").trim() || beatText;
   if (SEX_ACT.test([beatText, moment].join(" "))) { console.log("picture: not drawn, a sexual act"); return NextResponse.json({ error: "refused" }, { status: 422 }); }
   if (line && SEX_ACT.test(line)) { console.log("picture: her words name a sexual act: the scene is drawn without them"); line = ""; if (meant) meant = null; }
   // Who is undressed now, from this moment and from what stays done (owner, 2026-11-24: "Same scene diff outfit").
