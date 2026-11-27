@@ -109,6 +109,26 @@ export async function gatewayJson<T>(path: string, body: unknown, timeoutMs = 60
   }
 }
 
+/** Speech from Venice (VENICE_API_KEY, the key the pictures already use): its "tts-gemini-3-1-flash" speaks with the
+ *  same thirty Gemini voices as the sheet, and "tts-kokoro" is the cheap plain last resort (2026-11-27: gpt-audio,
+ *  gpt-audio-1.5 and step-1o-audio left the gateway, and its Gemini channel went down for twenty minutes, so every
+ *  live voice fell silent). Answers WAV bytes; throws when there is no key or no audio. */
+export const veniceVoice = !!process.env.VENICE_API_KEY;
+export async function veniceSpeech(model: string, input: string, voice: string, timeoutMs = 20_000): Promise<Buffer> {
+  const key = process.env.VENICE_API_KEY;
+  if (!key) throw new Error("venice: no VENICE_API_KEY");
+  const res = await fetch("https://api.venice.ai/api/v1/audio/speech", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model, input: input.slice(0, 4000), voice, response_format: "wav" }),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`venice ${model} ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length < 2000) throw new Error(`venice ${model}: no audio (${buf.length} bytes)`);
+  return buf;
+}
+
 /** The same Gemini call made straight to Google with the owner's key (GEMINI_API_KEY); throws when there is none. */
 export async function googleNative<T>(model: string, body: unknown, timeoutMs = 30_000): Promise<T> {
   if (!GOOGLE_KEY) throw new Error("google: no GEMINI_API_KEY");
