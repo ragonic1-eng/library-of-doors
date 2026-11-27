@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getBook, getCharacter } from "@/lib/story/load";
+import { characterKeys, getBook, getCharacter } from "@/lib/story/load";
 import { gatewayJson, gatewayNative, mockMode, noThinking, temperatureFor } from "@/lib/server/gateway";
 import { after } from "next/server";
 import { charge, chargeVenice, spend, veniceAllowed } from "@/lib/server/budget";
@@ -292,6 +292,7 @@ function undressedNow(texts: string[], people: { key: string; card: CharacterCar
   const sentences = texts.flatMap((t) => t.split(/(?<=[^.…][.!?])\s+|\n+/)).map((x) => x.replace(BARE_OTHERS, " ")).filter((x) => BARE.test(x));
   return people.filter((p) => sentences.some((x) => named(x, p.key, p.card))).map((p) => p.key);
 }
+const DRESSED = /\b(?:dress(?:es|ed)? (?:again|herself|himself|themselves)|puts? (?:her|his|their) (?:\w+ )?(?:gown|dress|clothes|slip|robe|coat|shirt|top|jumper) (?:back )?on|pulls? (?:on|up) (?:her|his|their) (?:\w+ )?(?:gown|dress|clothes|slip|robe)|(?:is|are|was|were) dressed|covers? (?:herself|himself|themselves) (?:up|again)|back in (?:her|his|their) (?:gown|dress|clothes|slip|robe))\b/i;
 const BARE_OTHERS = /\b(?:naked|nude|topless|bare|unclothed)\b[\s.,…!?-]{1,6}(?:[a-z]+\s+){0,2}(?:women|woman|ladies|lady|men|man|girls?|boys?|demons?|demonesses|figures?|shapes?|bodies|body|dancers?|crowds?|people|soldiers?|minions?|creatures?|nymphs?|spirits?|ghosts?|legions?|hordes?|succubi|succubus|servants?|maidens?|witches)\b/gi;
 const BARE = /\b(naked|nude|nudes?|undress\w*|unclothed|topless|bottomless|strips?|stripped|bared?|clothes off|gown (?:falls?|off)|nipples?|breasts?|boobs?|tits?|flash(?:es|ed|ing)?|knickers off|bra off|skinny-dip\w*)\b/i;
 /** One picture for Venice: the empty place with each person's front view pasted in, left to right, standing at the
@@ -314,25 +315,33 @@ async function collage(place: string, people: { img: string; height?: number }[]
     return null;
   }
 }
-async function venice(images: string[], prompt: string, ms: number): Promise<{ data: string; mime: string } | null> {
+// The model made for several references (Venice's list, 2026-11-27: Seedream 5.5 edit takes ten pictures, $0.0255).
+const VENICE_MULTI = process.env.MODEL_IMAGE_MULTI ?? "seedream-v5-5-edit";
+async function venice(images: string[], prompt: string, ms: number, refs?: { images: string[]; prompt: string }): Promise<{ data: string; mime: string; multi: boolean } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
   const T = Date.now();
   const call = (url: string, body: object) => fetch(url, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(Math.max(5_000, ms - (Date.now() - T))) });
-  const tries: [string, object][] = images.length > 1
+  // A model made for several references goes first when it is given them: everyone's sheet in a collage, then each one's
+  // face up close (research, 2026-11-27: one approved reference per person, never the last picture; references as
+  // constraints, checked after). Refused or failed, the single-picture edit is asked as before.
+  const multi: [string, object][] = refs?.images.length ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_MULTI, images: refs.images.slice(0, 10), prompt: refs.prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]] : [];
+  const tries: [string, object][] = [...multi, ...((images.length > 1
     ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_EDIT, images: images.slice(0, 3), prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }],
        // if the multi-edit is refused, the person's own sheet alone (their face matters more than the room)
        ["https://api.venice.ai/api/v1/image/edit", { model: VENICE_EDIT, image: images[1], prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]]
     : images.length
       ? [["https://api.venice.ai/api/v1/image/edit", { model: VENICE_EDIT, image: images[0], prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]]
-      : [["https://api.venice.ai/api/v1/image/generate", { model: VENICE_MAKE, prompt: prompt.slice(0, 7400), width: 1280, height: 720, safe_mode: false, format: "jpeg", return_binary: true, hide_watermark: true }]];
+      : [["https://api.venice.ai/api/v1/image/generate", { model: VENICE_MAKE, prompt: prompt.slice(0, 7400), width: 1280, height: 720, safe_mode: false, format: "jpeg", return_binary: true, hide_watermark: true }]]) as [string, object][])];
   for (const [url, body] of tries) {
+    const isMulti = body === multi[0]?.[1];
+    if (isMulti && Date.now() - T > ms - 15_000) continue; // no time for it and the plain edit too
     try {
       const res = await call(url, body);
-      if (!res.ok) { console.error(`picture: venice ${url.split("/").pop()} ${res.status}`, (await res.text()).slice(0, 160)); continue; }
+      if (!res.ok) { console.error(`picture: venice ${isMulti ? VENICE_MULTI : url.split("/").pop()} ${res.status}`, (await res.text()).slice(0, 160)); continue; }
       const mime = res.headers.get("content-type")?.split(";")[0] ?? "image/jpeg";
       if (!mime.startsWith("image/")) continue;
-      return { data: Buffer.from(await res.arrayBuffer()).toString("base64"), mime };
+      return { data: Buffer.from(await res.arrayBuffer()).toString("base64"), mime, multi: isMulti };
     } catch (e) {
       console.error("picture: venice failed:", (e as Error).message.slice(0, 120));
     }
@@ -386,7 +395,9 @@ export async function POST(req: Request) {
   const heights = (HEIGHTS as Record<string, Record<string, number> | string>)[book.id] as Record<string, number> | undefined;
   const story = [line, ...beat.map((p: { text: string }) => p.text), moment].join(" ");
   const near = roam.length && im ? presentAt(book, im, here) : cast;
-  const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? [])])];
+  // Anyone of the book her words or the beat bring in may be drawn, even outside their own scene (owner's play,
+  // 2026-11-27: "that is mr bobo at the window looking at you" in the parlour drew a dog, as he was not of that scene).
+  const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? []), ...characterKeys(book.id).filter((k) => named(story, k, getCharacter(book.id, k)!))])];
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
   const people = keys.map((key) => ({ key, card: getCharacter(book.id, key)!, height: heights?.[key] })).filter((p) => p.card && p.key !== "narrator").map((p) => ({ ...p, look: p.card.look ?? looks0[p.key] }));
@@ -412,6 +423,12 @@ export async function POST(req: Request) {
   // 1. The shot, studied.
   const plan = await planShot({ title: book.title ?? "Coraline", place: place?.describe ?? where, line: line || moment, meant: meant?.wants ? meantSaid(meant) : "", beat: beatText, memo, marks, people, heroineHeight, bare });
   for (const k of plan?.undressed ?? []) if (people.some((p) => p.key === k) && !bare.includes(k) && !young.has(k)) bare.push(k);
+  // Dressed again in this very beat: no longer undressed, and her phone forgets the mark (owner's play, 2026-11-27).
+  const dressedNow = people.filter((p) => [beatText, moment].join(" ").split(/(?<=[^.…][.!?])\s+|\n+/).some((x) => DRESSED.test(x) && named(x, p.key, p.card))).map((p) => p.key);
+  for (const k of dressedNow) { const i = bare.indexOf(k); if (i >= 0) bare.splice(i, 1); }
+  // What the phone keeps from this picture: who is undressed now, and who dressed again (lib/state/profile.ts, wearState).
+  const nameOfKey = (k: string) => people.find((p) => p.key === k)?.card.name ?? k;
+  const wear = { "X-Undressed": encodeURIComponent(bare.map(nameOfKey).join("|")), "X-Dressed": encodeURIComponent(dressedNow.map(nameOfKey).join("|")) };
   const inFrame = plan ? people.filter((p) => plan.people.some((x) => x.key === p.key)) : people.filter((p) => named(story, p.key, p.card) || beat.some((b: { who: string }) => b.who === p.key));
   if (inFrame.some((p) => young.has(p.key))) bare.length = 0;
   const withSheets = await Promise.all(inFrame.slice(0, SHEETS_MAX).map(async (p) => ({ ...p, sheet: await picture(`${base}/sheets/${p.key}.jpg`) })));
@@ -553,14 +570,37 @@ export async function POST(req: Request) {
       // only Miss Spink was described to the gate).
       + (plan?.extras.length ? ` | Also meant to be there (no one in particular, as the moment calls for): ${plan.extras.join("; ").slice(0, 200)}` : "")
       + ` | NOBODY ELSE is meant to be in this picture: any other person in it (a second woman, a stranger, anyone whose face and hair match none of these${plan?.extras.length ? " and who is none of the figures just named" : ""}) makes this false.`;
-    const faults = async (x: { data: string; mime: string }) => ((await gate(empty, x.data, x.mime, doing, looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
-    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)));
+    // THE MULTI-REFERENCE PICTURE (owner's play, 2026-11-27: Miss Forcible's face turned younger, Miss Spink and Mr Bobo
+    // vanished because the one undressed was drawn alone). Everyone of the moment with a sheet (three at most) is pasted
+    // into the place, and each one's face up close goes with it, to a model made for several references.
+    const group = [...new Set([who, ...others].filter((p): p is NonNullable<typeof p> => !!p && !!p.sheet && !REAL_PHOTO.test(p.key)))].slice(0, 3);
+    const multiRefs = await (async () => {
+      if (!empty || !group.length) return undefined;
+      const bodies = await Promise.all(group.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
+      const glued3 = await collage(empty, bodies.map((img, n) => ({ img, height: group[n].height })));
+      // the sheet's left panel is the face up close
+      const heads = await Promise.all(group.map(async (p) => { try { const b = Buffer.from(p.sheet!, "base64"), m = await sharp(b).metadata(); return (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: m.height ?? 768 }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); } catch { return null; } }));
+      if (!glued3) return undefined;
+      const ageOf = (p: (typeof group)[number]) => (p.look ?? "").match(/\b(?:of )?about [a-z-]+(?: years old)?\b|\b(?:in (?:her|his) (?:early |late |mid-)?(?:twenties|thirties|forties|fifties|sixties))\b/)?.[0] ?? "the age of their reference";
+      const legend = group.map((p, i) => heads[i] ? ` IMAGE ${i + 2} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
+      const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them), in a calm ordinary pose.` : ` ${p.card.name} is dressed exactly as in their pasted figure.`).join("");
+      const prompt = [pov,
+        ` IMAGE 1 is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects, colours and light. The ${group.length > 1 ? `${group.length} people pasted in are` : "person pasted in is"} ${group.map((p) => p.card.name).join(", ")}: same faces, hair and builds, each once, standing or sitting where the moment puts them.`,
+        legend, ` Show: ${doing.slice(0, 300)}`, state,
+        plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
+        things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
+        " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
+      return { images: [glued3, ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
+    })();
+    const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, doing, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
+    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs);
+    if (v) console.log(`picture: venice drew it with ${v.multi ? `${VENICE_MULTI} (${group.length} people, faces as references)` : VENICE_EDIT}`);
     if (v) after(() => chargeVenice());
     const first = v ? await faults(v) : [];
     if (v && first.length) {
       console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
       const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looksNow).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
-      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0))) : null;
+      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0)), v.multi && multiRefs ? { images: multiRefs.images, prompt: `${pov}${told}${multiRefs.prompt.slice(pov.length)}`.slice(0, 2000) } : undefined) : null;
       if (again) after(() => chargeVenice());
       const second = again && Date.now() - T0 < 78_000 ? await faults(again) : [];
       v = again && !second.some((f) => HARD.includes(f)) ? again : first.some((f) => HARD.includes(f)) ? null : v;
@@ -568,7 +608,7 @@ export async function POST(req: Request) {
     }
     if (v) {
       console.log(`picture: made on venice, at ${Date.now() - T0} ms`);
-      return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store", "X-Shot": shotKey } });
+      return new Response(new Uint8Array(Buffer.from(v.data, "base64")), { headers: { "Content-Type": v.mime, "Cache-Control": "no-store", "X-Shot": shotKey, ...wear } });
     }
     return null;
   };
@@ -597,7 +637,7 @@ export async function POST(req: Request) {
         continue;
       }
       console.log(`picture: ${model} in ${made} ms${room ? ", in her room" : ", no room picture"}, ${sheetNo.size} sheet(s), ${plan ? "shot planned" : "no plan"}, ${failed ? "passed the gate" : "gate could not look"} at ${Date.now() - T0} ms`);
-      return new Response(new Uint8Array(Buffer.from(d.data, "base64")), { headers: { "Content-Type": mime, "Cache-Control": "no-store" } });
+      return new Response(new Uint8Array(Buffer.from(d.data, "base64")), { headers: { "Content-Type": mime, "Cache-Control": "no-store", ...wear } });
     } catch (e) {
       const why = (e as Error).message;
       console.error(`picture: ${model} failed:`, why.slice(0, 160));
@@ -613,7 +653,7 @@ export async function POST(req: Request) {
   if (!kept && refused) return NextResponse.json({ error: "refused" }, { status: 422 });
   if (kept) {
     console.log(`picture: shown with minor faults (${kept.failed.join(", ")}) at ${Date.now() - T0} ms`);
-    return new Response(new Uint8Array(Buffer.from(kept.data, "base64")), { headers: { "Content-Type": kept.mime, "Cache-Control": "no-store" } });
+    return new Response(new Uint8Array(Buffer.from(kept.data, "base64")), { headers: { "Content-Type": kept.mime, "Cache-Control": "no-store", ...wear } });
   }
   return NextResponse.json({ error: "no picture" }, { status: 502 });
 }
