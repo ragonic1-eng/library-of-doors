@@ -97,6 +97,7 @@ test('a picture follows who the moment is about, never repeats its last pose, an
   assert.match(player, /talkShot\.current = res\.headers\.get\("X-Shot"\) \?\? "";/);
 });
 
+
 test('the owner may open a book on prompts changed after a check, for exactly those prompts (2026-11-27, "Go now")', () => {
   const check = read('scripts/check-story.mjs'), book = JSON.parse(read('src/content/books/coraline/book.json')), rec = JSON.parse(read('src/content/reply-check.json')).coraline;
   assert.match(check, /else if \(rec\.fingerprint !== now && book\.replyWaiver === `\$\{rec\.at\}\+\$\{now\}`\) warn\(/, 'named by the record and the fingerprint of the prompts as they are');
@@ -145,7 +146,7 @@ test('a hung or refused sheet voice never eats the line: the other voices get th
 // is generated"; "in explicit scene ... the game doesnt generate any scene it just got block".
 test('a picture asked for is shown when it comes, though she has typed on; her own "Draw this" always goes', () => {
   const imagine = read('src/components/Imagine.tsx');
-  assert.match(imagine, /if \(gone\.current \|\| where !== at\.current \|\| n < up\.current\) return;\n\s+up\.current = n;\n\s+showPicture\(picture\);/, 'kept unless the stretch is over, she walked elsewhere, or a newer picture is up');
+  assert.match(imagine, /if \(gone\.current \|\| where !== at\.current \|\| n < up\.current\) return;\n\s+up\.current = n;\n\s+shot\.current = res\.headers\.get\("X-Shot"\) \?\? "";\n\s+showPicture\(picture\);/, 'kept unless the stretch is over, she walked elsewhere, or a newer picture is up');
   assert.doesNotMatch(imagine, /inFlight\.current\?\.ctl\.abort\(\)/, 'a new moment no longer throws away the picture being made');
   assert.doesNotMatch(imagine, /const picture = await res\.blob\(\);\n\s+if \(t !== token\.current\) return;/, 'never dropped only because she typed again');
   assert.match(player, /if \(!p \|\| !sc\.conversation \|\| \(auto && drawingRef\.current > 0\)\) return;/, 'in a talk only an unasked picture waits its turn');
@@ -218,7 +219,7 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.doesNotMatch(venice.split('\n').slice(1).join('\n'), /withSheets/, 'its prompt and gate name only who is in it');
   assert.match(pic, /const ONE_IS_ENOUGH = \["heroine_pov", "people_match"\];/, "the heroine in the frame, or the wrong person, stands on one model's word");
   assert.match(pic, /\? `\$\{who\.card\.name\} \(\$\{faceOnly\(who\.look \?\? who\.card\.name\)\}\), naked, \$\{pose\.text\}\.`/, 'Venice is told her face and hair, and her pose');
-  assert.doesNotMatch(pic.slice(pic.indexOf('const pov = '), pic.indexOf('let v = await venice(images, vp,')), /facing her/, '"facing her" in Venice's prompt drew a her');
+  assert.doesNotMatch(pic.slice(pic.indexOf('const pov = '), pic.indexOf('let v = await venice(images, vp,')), /facing her/, '"facing her" in Venice\'s prompt drew a her');
   assert.match(pic, /The near foreground is empty ground and air, with nobody and no body part in it/, 'Venice is not told what she looks like');
   assert.doesNotMatch(pic, /const pov = `[^`]*long straight black hair/);
   assert.match(pic, /anyone who faces the camera, clothed or naked, whatever their hair, is someone else and never makes this false/, 'the gate does not take a woman facing her for her');
