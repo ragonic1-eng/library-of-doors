@@ -1,0 +1,8 @@
+{
+  "name": "library",
+  "about": "The library: the doors of the three books and the footer (settings, music, full screen).",
+  "steps": [
+    { "wait": 3000 },
+    { "shot": "library" }
+  ]
+}

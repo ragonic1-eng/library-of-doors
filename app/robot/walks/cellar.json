@@ -1,0 +1,17 @@
+{
+  "name": "cellar",
+  "about": "Sandman 1.2: Burgess in the cellar; a talk with her spell (the magic family, the ripple joining the talk).",
+  "book": "sandman",
+  "scene": "1.2",
+  "steps": [
+    { "tap": "Continue", "after": 3000 },
+    { "tap": "Carry on upright anyway", "optional": true, "after": 1200 },
+    { "waitFor": "Ideas", "within": 150000 },
+    { "shot": "talk-open" },
+    { "fill": { "text": "You fool. I am not Death. I am Dream, her sister." } },
+    { "tap": "Say", "after": 2000 },
+    { "waitFor": "Burgess", "within": 60000 },
+    { "wait": 10000 },
+    { "shot": "after-reply" }
+  ]
+}

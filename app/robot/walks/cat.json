@@ -1,0 +1,13 @@
+{
+  "name": "cat",
+  "about": "Coraline 2.4: the search game before the cat's talk ('find spots always on screen'). Its talk needs the game played first (not yet).",
+  "book": "coraline",
+  "scene": "2.4",
+  "steps": [
+    { "tap": "Continue", "after": 3000 },
+    { "tap": "Carry on upright anyway", "optional": true, "after": 1200 },
+    { "waitFor": "search with your finger", "within": 90000 },
+    { "wait": 25000 },
+    { "shot": "search-game" }
+  ]
+}

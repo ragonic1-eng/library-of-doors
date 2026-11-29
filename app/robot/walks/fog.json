@@ -1,0 +1,49 @@
+{
+  "name": "fog",
+  "about": "Coraline 1.4: the fog, Miss Spink and Miss Forcible; her own line typed in free play (the stretch she plays most).",
+  "book": "coraline",
+  "scene": "1.4",
+  "steps": [
+    {
+      "shot": "title"
+    },
+    {
+      "tap": "Continue",
+      "after": 3000
+    },
+    {
+      "tap": "Carry on upright anyway",
+      "optional": true,
+      "after": 1200
+    },
+    {
+      "shot": "opening"
+    },
+    {
+      "waitFor": "Your turn",
+      "within": 90000
+    },
+    {
+      "shot": "your-turn"
+    },
+    {
+      "fill": {
+        "text": "Hi ms forcible, looking good today huh"
+      }
+    },
+    {
+      "tap": "Do it",
+      "after": 2000
+    },
+    {
+      "waitFor": "Forcible",
+      "within": 60000
+    },
+    {
+      "wait": 12000
+    },
+    {
+      "shot": "after-reply"
+    }
+  ]
+}
