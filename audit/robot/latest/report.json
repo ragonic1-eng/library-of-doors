@@ -1,0 +1,37 @@
+{
+ "at": "2026-11-29T14:06:43.626Z",
+ "site": "http://localhost:3001",
+ "record": false,
+ "results": [
+  {
+   "walk": "cellar",
+   "size": "sideways",
+   "problems": [],
+   "shots": [
+    {
+     "shot": "talk-open",
+     "changed": null
+    },
+    {
+     "shot": "after-reply",
+     "changed": null
+    }
+   ]
+  },
+  {
+   "walk": "cellar",
+   "size": "upright",
+   "problems": [],
+   "shots": [
+    {
+     "shot": "talk-open",
+     "changed": null
+    },
+    {
+     "shot": "after-reply",
+     "changed": null
+    }
+   ]
+  }
+ ]
+}

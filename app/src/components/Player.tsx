@@ -1551,10 +1551,13 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     const r: Ask = ready && !("error" in ready) ? { reply: ready.reply, later: Promise.resolve(null) } : await askAI(sc.id, "talk", line, hist, intent);
     if (token !== runRef.current) return;
     const who = sc.conversation.character;
-    if ("error" in r) {
+    // A reply with no spoken line is a failed reply, asked again, never a crash (the robot player, 2026-11-29: an answer
+    // without "dialogue" stopped the talk on splitSpeakers).
+    if ("error" in r || typeof r.reply?.dialogue !== "string") {
+      const why = "error" in r ? r.error : "server";
       setBusy(false);
       setTalkFailed(true);
-      if (r.error !== "offline") setNetError(describeFailure(r.error)); // offline: the story's choices are on screen instead
+      if (why !== "offline") setNetError(describeFailure(why)); // offline: the story's choices are on screen instead
       retryRef.current = () => void respond(hist, line, intent);
       return;
     }
@@ -2194,7 +2197,10 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     return () => unduck();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [frozen]);
-  const deckOpen = phase === "talk" ? peek : drawer;
+  // While she types (a talk, or free play) or plays a game, the playback drawer stays folded to its tab unless she peeks:
+  // open, it sat on "Your turn" and the story's words in free play, and on the spot to find in the 2.4 search game (the
+  // robot player, 2026-11-29; "find spots always on screen").
+  const deckOpen = phase === "talk" || phase === "imagine" || !!gesture ? peek : drawer;
   const speakerName = scene.conversation ? scene.conversation.name ?? nameOf(scene.conversation.character) : "";
   const fx = beatFx ?? scene.fx;
   const chapters = useMemo(() => order.filter((id) => book.scenes[id].episodeTitle), [order, book]);
