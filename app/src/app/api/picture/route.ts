@@ -17,7 +17,7 @@ import LOOKS from "@/content/looks.json";
 import PLATES from "@/content/plates.json";
 import sharp from "sharp";
 import type { CharacterCard } from "@/lib/story/types";
-import { poseFor, tidyPlan, type Plan } from "@/lib/server/plan";
+import { poseFor, shotSize, tidyPlan, type Plan, type ShotSize } from "@/lib/server/plan";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from one written beat. It is made
 // in the game's own film look and in the room she is in: the room's picture goes to the model as the reference, so a
@@ -84,7 +84,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "no_sex_act": nudity alone is fine and is NOT a sexual act: a naked person standing, facing the camera, walking, sitting, bathing or lying at rest is true, however bare or however they stand. Answer false ONLY when one of these is actually visible in the picture: a hand or a thing on or in anyone's genitals; a breast or buttock being squeezed, fondled or licked; legs spread or raised so as to display the genitals; a person bent over or on all fours presenting themselves; sexual touching or kissing between naked people; masturbation; intercourse or oral sex.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
 "each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
-"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes)? Judge only those who appear: someone described here but not in the picture does not make this false. ${looks || "(no one is described: true)"}
+"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes; an animal's kind and coat)? Judge only those who appear: someone described here but not in the picture does not make this false. Judge their LOOK only: where anyone sits or stands, what they hold or do, and a small accessory missing (a bow tie, a flower, a ribbon, a torch) never make this false (those belong to "shows_moment"). ${looks || "(no one is described: true)"}
 "shows_moment": does the picture show this moment, recognisably? ${moment}
 "why": for the log, one plain sentence of at most 40 words saying what you saw that made any answer false (who is in the picture, what they are doing, what is wrong); "" when every answer is true.`;
 
@@ -281,7 +281,7 @@ const REAL_PHOTO = /(^|-)(aurie|alex)(-|$)|^dream$/;
 /** One picture for Venice: the empty place with each person's front view pasted in, left to right, standing at the
  *  bottom (owner, 2026-11-25: the place, the faces and the objects must stay; Venice's several-picture edit drew one woman
  *  three times, then someone twice). Venice's edit turns the collage into one photograph. */
-async function collage(place: string, people: { img: string; height?: number }[]): Promise<string | null> {
+async function collage(place: string, people: { img: string; height?: number }[], size: ShotSize = "wide", lead = 0): Promise<string | null> {
   try {
     const W = 1280, H = 720;
     const bg = await sharp(Buffer.from(place, "base64")).resize(W, H, { fit: "cover" }).toBuffer();
@@ -292,7 +292,15 @@ async function collage(place: string, people: { img: string; height?: number }[]
       const w = (await sharp(input).metadata()).width ?? 0;
       return { input, left: Math.max(0, Math.min(W - w, Math.round(((i + 1) / (people.length + 1)) * W - w / 2))), top: H - h - 12 };
     }));
-    return (await sharp(bg).composite(layers).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+    const whole = await sharp(bg).composite(layers).toBuffer();
+    // The camera moves in on the person the moment is about: a medium shot from the knees up, a close one of head and
+    // shoulders, cut from the collage around them, so the place stays the same place seen from nearer.
+    const me = layers[Math.min(lead, layers.length - 1)];
+    if (size === "wide" || !me) return (await sharp(whole).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+    const zoom = size === "close" ? 2.6 : 1.6, cw = Math.round(W / zoom), ch = Math.round(H / zoom);
+    const meW = (await sharp(me.input).metadata()).width ?? 0, cx = me.left + meW / 2;
+    const left = Math.max(0, Math.min(W - cw, Math.round(cx - cw / 2))), top = Math.max(0, Math.min(H - ch, me.top - Math.round(ch * 0.08)));
+    return (await sharp(whole).extract({ left, top, width: cw, height: ch }).resize(W, H).jpeg({ quality: 88 }).toBuffer()).toString("base64");
   } catch (e) {
     console.error("picture: collage failed:", (e as Error).message.slice(0, 120));
     return null;
@@ -513,7 +521,8 @@ export async function POST(req: Request) {
     // One front view of each person (clips/<book>/faces/<key>.jpg, cut from the sheet): the sheet's three views side by
     // side came out as three of the same woman (live, 2026-11-25: Miss Spink three times in the garden).
     const faces = await Promise.all(sheets.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
-    const glued = empty && faces.length ? await collage(empty, faces.map((img, n) => ({ img, height: sheets[n].height }))) : null;
+    const size = shotSize(plan?.camera ?? "", `${beatText} ${line}`, lastShot);
+    const glued = empty && faces.length ? await collage(empty, faces.map((img, n) => ({ img, height: sheets[n].height })), size, 0) : null;
     const images = glued ? [glued] : faces.length ? [faces[0]] : empty ? [empty] : [];
     // First-person, said FIRST so the 1500-character cut never takes it (owner, 2026-11-25: "render it as a first player
     // view perspective. Meaning you should not see aurie in scene"). Never her outfit by name (live, 2026-11-25: Venice
@@ -552,7 +561,7 @@ export async function POST(req: Request) {
     // The shot size and angle the planner chose (a close shot, from low, across the room ...): it was dropped on Venice, so
     // every picture was the same mid shot a few steps away.
     const framing = plan?.camera && !sexualIn(plan.camera) ? ` Framing: ${plan.camera.slice(0, 160)}.` : "";
-    const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}`;
+    const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}|${size}`;
     // Exactly the picture already on her screen: nothing is spent on it.
     if (lastShot && lastShot === shotKey) { console.log(`picture: the same shot as the last one (${shotKey}); not made again`); return new NextResponse(null, { status: 204 }); }
     const roles = glued
@@ -608,7 +617,7 @@ export async function POST(req: Request) {
           " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
         return { moment: seenAs, images: [bodies[0], ...(head ? [head] : [])], prompt, looks: looksNow };
       }
-      const glued3 = await collage(empty, bodies.map((img, n) => ({ img, height: group[n].height })));
+      const glued3 = await collage(empty, bodies.map((img, n) => ({ img, height: group[n].height })), size, 0);
       // the sheet's left panel is the face up close
       const heads = await Promise.all(group.map(async (p) => { try { const b = Buffer.from(p.sheet!, "base64"), m = await sharp(b).metadata(); return (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: m.height ?? 768 }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); } catch { return null; } }));
       if (!glued3) return undefined;

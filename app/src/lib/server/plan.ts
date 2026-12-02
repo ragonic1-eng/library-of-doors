@@ -35,3 +35,16 @@ export function poseFor(words: string, beat: string, last: string, who: string):
   const free = POSES.filter((p) => p.name !== lastPose);
   return free[h % free.length];
 }
+
+/** How close the camera stands, from the planner's own words for it, else varied by the beat (owner, 2026-12-02: "They
+ *  are all replicated or similar": every picture on Venice was the whole place from where its plate was taken). */
+export type ShotSize = "wide" | "medium" | "close";
+export function shotSize(camera: string, beat: string, last: string): ShotSize {
+  if (/\b(close|tight|head|face|portrait|shoulders?)\b/i.test(camera)) return "close";
+  if (/\b(medium|mid|waist|knees?|cowboy|three-quarter)\b/i.test(camera)) return "medium";
+  if (/\b(wide|long|full|establishing|whole)\b/i.test(camera)) return "wide";
+  const was = last.split("|")[3] as ShotSize | undefined;
+  let h = 0; for (const c of beat) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const free = (["wide", "medium", "close"] as ShotSize[]).filter((x) => x !== was);
+  return free[h % free.length];
+}

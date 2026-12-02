@@ -52,3 +52,16 @@ test("an undressed person is drawn in the pose the story plans for them, not a m
   const names = new Set(Array.from({ length: 80 }, (_, i) => poseFor("", `beat ${i}`, "", "k").name));
   assert.ok(names.size >= 8, `the fallback reaches every pose (${[...names]})`);
 });
+
+test("the camera moves: wide, medium or close, from the plan, else never the size the last picture used", async () => {
+  const route = read("src/app/api/picture/route.ts");
+  const { shotSize } = await import("../src/lib/server/plan.ts");
+  assert.match(route, /const glued3 = await collage\(empty, bodies\.map\(\(img, n\) => \(\{ img, height: group\[n\]\.height \}\)\), size, 0\);/);
+  assert.match(route, /\|\$\{size\}`;/, "the size is part of the shot, so the next picture can differ");
+  assert.match(route, /never make this false \(those belong to "shows_moment"\)/, "a missing bow tie is not the wrong dog");
+  if (shotSize) {
+    assert.equal(shotSize("close shot of her face", "x", ""), "close");
+    assert.equal(shotSize("medium shot from the waist", "x", ""), "medium");
+    assert.notEqual(shotSize("", "beat", "theatre|young-forcible|stand|close"), "close");
+  }
+});
