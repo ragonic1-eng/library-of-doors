@@ -130,6 +130,11 @@ video.film { background: transparent; }
   padding: 1.25rem clamp(1rem, 6vw, 5rem) 1.5rem;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 70%, transparent);
 }
+/* The talk never grows up under the round buttons (play as her, 2026-12-02: two wait notes, a thought, three offers and
+   the text box pushed Burgess's line under the eye button): it stops below them and the lines scroll, newest in view. */
+.talk:not(.imagine) { max-height: calc(100dvh - 2.5dvh - 64px - env(safe-area-inset-top)); display: flex; flex-direction: column; }
+.talk:not(.imagine) > * { flex-shrink: 0; }
+.talk:not(.imagine) > .transcript { flex: 0 1 auto; min-height: 2.6em; overflow-y: auto; overscroll-behavior: contain; }
 .transcript p { margin: 0.35rem 0; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.45; text-shadow: 0 1px 4px #000; }
 .transcript .who { color: var(--accent); margin-right: 0.6em; font-variant: small-caps; letter-spacing: 0.05em; }
 /* A character's own line inside the film: their name, as in the talk, so she knows who is speaking. */

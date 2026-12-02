@@ -21,5 +21,6 @@ test("the robot, its walks and its stand-ins are in the project", () => {
   for (const w of walks) { const j = JSON.parse(readFileSync(`robot/walks/${w}`, "utf8")); assert.ok(j.name && Array.isArray(j.steps), w); }
   const run = readFileSync("scripts/robot/run.mjs", "utf8");
   assert.match(run, /keyOf/, "answers are kept under what was asked, not only their order");
-  assert.match(run, /hiddenUnder/, "words under a full-screen layer are not counted as shown");
+  assert.match(readFileSync("scripts/robot/checks.mjs", "utf8"), /hiddenUnder/, "words under a full-screen layer are not counted as shown");
+  for (const f of ["run.mjs", "her.mjs"]) assert.match(readFileSync(`scripts/robot/${f}`, "utf8"), /playlog\/\.test\(path\)\) return b\.send\("Fetch\.fulfillRequest"/, `${f}: robot games are never written into her play log`);
 });

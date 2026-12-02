@@ -16,7 +16,12 @@ const APP = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILES = ["src/lib/server/gateway.ts", "src/lib/server/understand.ts", "src/app/api/picture/route.ts", "src/app/api/dialogue/route.ts", "src/app/api/imagine/route.ts", "src/app/api/reading/route.ts", "src/app/api/letter/route.ts"];
 const NAME = /^[A-Za-z][\w.-]*-[\w.-]+$/; // a model name: letters, digits, dots and at least one hyphen
 // A gap that is known and told to the owner: said at every deploy, without stopping it. Remove the entry when filled.
-const KNOWN = { MODEL_TTS_LAST: "the third backup voice (StepFun) left the gateway (2026-11-22); since 2026-11-27 the last resort is Venice (the same Gemini voices, then Kokoro), which the live check tries; gpt-audio and gpt-audio-1.5 may be listed without a channel: check-voices says which speak" };
+const KNOWN = {
+  // 2026-12-02: gpt-audio has no channel since 2026-11-29; every voice already falls through to Gemini (ttsMain/ttsBackup),
+  // and Vercel's own MODEL_TTS setting, not this default, picks the narrator. Told to the owner; the voice is unchanged.
+  MODEL_TTS: "gpt-audio left the gateway (2026-11-29); the narrator speaks with the Gemini backup until the owner picks a first voice (Vercel's MODEL_TTS)",
+  MODEL_TTS_FALLBACK: "gpt-audio left the gateway (2026-11-29); the Gemini backup speaks instead",
+  MODEL_TTS_LAST: "the third backup voice (StepFun) left the gateway (2026-11-22); since 2026-11-27 the last resort is Venice (the same Gemini voices, then Kokoro), which the live check tries; gpt-audio and gpt-audio-1.5 may be listed without a channel: check-voices says which speak" };
 
 /** The lines of models a source file names: [where, [first, ...backups]]. */
 export function linesOf(file, text) {
