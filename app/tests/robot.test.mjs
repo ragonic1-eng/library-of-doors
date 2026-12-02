@@ -22,5 +22,5 @@ test("the robot, its walks and its stand-ins are in the project", () => {
   const run = readFileSync("scripts/robot/run.mjs", "utf8");
   assert.match(run, /keyOf/, "answers are kept under what was asked, not only their order");
   assert.match(readFileSync("scripts/robot/checks.mjs", "utf8"), /hiddenUnder/, "words under a full-screen layer are not counted as shown");
-  assert.match(run, /api\/playlog/, "robot games are never written into her play log");
+  for (const f of ["run.mjs", "her.mjs"]) assert.match(readFileSync(`scripts/robot/${f}`, "utf8"), /playlog\/\.test\(path\)\) return b\.send\("Fetch\.fulfillRequest"/, `${f}: robot games are never written into her play log`);
 });
