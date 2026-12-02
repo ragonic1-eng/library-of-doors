@@ -19,6 +19,9 @@ const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/,
 type Voice = Promise<Blob | PcmFeed | null>;
 interface Turn { role: "player" | "story"; text: string }
 interface Para { who: string; text: string; sfx?: string | null }
+// The stretch kept on her phone between visits (cleared when it ends or she leaves the scene: Player.tsx goTo).
+export const KEEP = "lod.stretch.";
+interface Kept { scene: string; paras: Para[]; her: string | null; offers: string[]; turns: Turn[]; told: number; memo: string; at: string | null }
 type Line = { head?: { mood: string; ambience: string | null; music: string | null; place?: string; still?: string; name?: string }; p?: Para; mind?: { memo?: string | null; portrait?: PlayerModel | null }; meant?: Record<string, unknown>; beat?: StoryBeat; error?: string };
 
 const NARRATOR = "narrator"; // the storyteller's card in the book's cast (a paragraph that is nobody's speech)
@@ -60,10 +63,13 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   ripple: (text?: string) => void;
   onDone: (taken?: string) => void; // taken: the choice of the scene her own play arrived at (Consequence.takes)
 }) {
-  const [paras, setParas] = useState<Para[]>([]); // the beat on screen, as far as it has been written
-  const [shown, setShown] = useState(0); // how many of them she has been shown
-  const [her, setHer] = useState<string | null>(null);
-  const [offers, setOffers] = useState<string[]>(im.offers);
+  // The stretch she was in when she left (play as her, 2026-12-02: each return to the fog started her talk with Miss
+  // Forcible over): its last beat on screen, its record and where she stood come back, and she carries on from there.
+  const [kept] = useState(() => { try { const k = JSON.parse(localStorage.getItem(`${KEEP}${book.id}`) ?? "null") as Kept | null; return k?.scene === scene.id && k.paras?.length ? k : null; } catch { return null; } });
+  const [paras, setParas] = useState<Para[]>(kept?.paras ?? []); // the beat on screen, as far as it has been written
+  const [shown, setShown] = useState(kept?.paras.length ?? 0); // how many of them she has been shown
+  const [her, setHer] = useState<string | null>(kept?.her ?? null);
+  const [offers, setOffers] = useState<string[]>(kept?.offers?.length === 3 ? kept.offers : im.offers);
   const [busy, setBusy] = useState(false); // her move is sent and nothing of the answer is on screen yet
   const [mine, setMine] = useState(true); // her turn: the offers, the things and the box are live
   const [redo, setRedo] = useState<"offer" | "pick" | null>(null);
@@ -79,15 +85,15 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   const shot = useRef(""); // the shot of the picture on screen (api/picture X-Shot): the same shot is never paid for twice
   const [drawn, setDrawn] = useState(false); // a picture of hers is up: the things of the first picture are no longer there to tap
   const [spots, setSpots] = useState<{ id: string; left: number; top: number }[]>([]);
-  const at = useRef<string | null>(im.roam?.[0] ?? null); // free play: the place she is in now
-  const [place, setPlace] = useState<string | null>(im.roam?.[0] ?? null); // the same, for the head of the panel
+  const at = useRef<string | null>(kept?.at ?? im.roam?.[0] ?? null); // free play: the place she is in now
+  const [place, setPlace] = useState<string | null>(kept?.at ?? im.roam?.[0] ?? null); // the same, for the head of the panel
   const token = useRef(0);
-  const turns = useRef<Turn[]>([]);
+  const turns = useRef<Turn[]>(kept?.turns ?? []);
   // The running record of this stretch (lib/server/understand.ts, foldMemo), and what it was before the beat on screen,
   // so a rewrite folds from the record without the beat it replaces.
-  const memo = useRef(""), memoWas = useRef("");
+  const memo = useRef(kept?.memo ?? ""), memoWas = useRef("");
   const meant = useRef<Record<string, unknown> | null>(null); // how the reader read her last line (api/imagine), sent on with its picture
-  const told = useRef(0);
+  const told = useRef(kept?.told ?? 0);
   const redone = useRef(0);
   const lost = useRef<string | null>(null); // her words that got no beat: tried again, they are not journalled twice
   const misses = useRef(0); // beats in a row that could not be written
@@ -105,6 +111,8 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
 
   // Leaving (the scene moves on, or she opens another chapter) silences whatever this stretch was saying.
   useEffect(() => { gone.current = false; return () => { token.current++; gone.current = true; }; }, []);
+  // Back where she was: the place she had walked to is shown again (its own still).
+  useEffect(() => { const s = kept?.at && kept.at !== im.roam?.[0] ? book.places?.[kept.at]?.still : undefined; if (s) showStill(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // The newest paragraph is the one in view.
   useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [shown, busy, drawing]);
   // Where the tappable things are on screen right now (the picture is fitted to the screen and slowly zooms). A thing
@@ -119,7 +127,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     return () => { clearTimeout(first); clearInterval(every); };
   }, [mine, drawn, im.things, paras.length]);
 
-  const finish = (taken?: string) => { token.current++; gone.current = true; stopVoices(); onDone(taken); };
+  const finish = (taken?: string) => { token.current++; gone.current = true; stopVoices(); try { localStorage.removeItem(`${KEEP}${book.id}`); } catch { /* private mode */ } onDone(taken); };
 
   /** What the beat changes in the story (lib/state/profile.ts, applyBeat), and the ripple of each move it earned. */
   const applied = (b: StoryBeat, base: Profile, line: string): Profile => {
@@ -316,6 +324,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     if (arrived || last) { await sleep(1600); if (t === token.current) finish(arrived?.takes); return; }
     setOffers(b.offers.length === 3 ? b.offers : im.offers);
     setMine(true);
+    try { localStorage.setItem(`${KEEP}${book.id}`, JSON.stringify({ scene: scene.id, paras: got, her: said, offers: b.offers, turns: turns.current.slice(-12), told: told.current, memo: memo.current, at: at.current } satisfies Kept)); } catch { /* private mode or full */ }
     if (redone.current < REDOS) { setRedo("offer"); setTimeout(() => { if (t === token.current) setRedo((r) => (r === "offer" ? null : r)); }, REDO_MS); }
   };
 

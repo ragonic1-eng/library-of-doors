@@ -466,6 +466,7 @@
         {
           "text": "The small blue door swings shut behind you. You are in a drawing room.",
           "clip": "cor-L.1-arrival-v",
+          "fx": "dust",
           "ambience": "old-house-day",
           "cast": [
             "aurie"
@@ -739,7 +740,8 @@
         {
           "who": "father",
           "text": "Go and count things, Aurie. Everything blue. The windows. The doors.",
-          "still": "cor-1.2-study"
+          "still": "cor-1.2-study",
+          "fx": "dust"
         },
         {
           "text": "One hundred and fifty-three blue things. Twenty-one windows.",

@@ -18,7 +18,7 @@ import ReactLoop from "@/components/ReactLoop";
 import RotatePrompt from "@/components/RotatePrompt";
 import DevMenu from "@/components/DevMenu";
 import Reading from "@/components/Reading";
-import Imagine, { PICTURES } from "@/components/Imagine";
+import Imagine, { KEEP as STRETCH_KEPT, PICTURES } from "@/components/Imagine";
 import { CrisisPad, DuelPad, FindPad, HoldPad, SwipePad, TapPad, TimeBar, TracePad, useClock } from "@/components/Gestures";
 import { buzz, canVibrate } from "@/lib/story/haptics";
 import { keepLine } from "@/lib/state/playlog";
@@ -1398,7 +1398,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   function goTo(next: string) {
     const token = ++runRef.current;
     keptTalk.current = null; // a kept talk is only for the scene she came back to, not a later visit
-    try { localStorage.removeItem(`lod.talk.${book.id}`); } catch { /* private mode */ }
+    try { localStorage.removeItem(`lod.talk.${book.id}`); localStorage.removeItem(`${STRETCH_KEPT}${book.id}`); } catch { /* private mode */ }
     setPhase("film"); // the old talk or choices go at once, so nothing can be sent into the next scene
     fadeOutSfx();
     undoRef.current = null; // the last choice can no longer be taken back once the next scene begins

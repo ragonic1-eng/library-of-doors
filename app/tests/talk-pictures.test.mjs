@@ -28,7 +28,7 @@ test('after each answer a reader decides whether there is something new to see; 
 test('every line of a talk has Draw this, counted with free play, and a drawn picture is not hidden by the loop', () => {
   const player = read('src/components/Player.tsx'), panel = read('src/components/Imagine.tsx');
   assert.match(panel, /export const PICTURES = Number\.POSITIVE_INFINITY;/);
-  assert.match(player, /import Imagine, \{ PICTURES \} from "@\/components\/Imagine";/);
+  assert.match(player, /import Imagine, \{[^}]*\bPICTURES\b[^}]*\} from "@\/components\/Imagine";/);
   assert.match(player, /onClick=\{\(\) => void drawTalk\(history, lastMine, false, i\)\}/);
   assert.match(player, /<span>\{drawingTalk === i \? "Drawing…" : "Draw this"\}<\/span>/);
   assert.match(player, /commit\(wearState\(applyEffect\(profileRef\.current \?\? p, book\.id, \{ vars: \{ pictures: 1 \} \}\), book\.id, namesIn\(/);

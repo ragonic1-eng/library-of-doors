@@ -1587,6 +1587,12 @@ button, a, .gate, .library, [role="button"] { touch-action: manipulation; }
 /* Trace: a faint sigil and its starting point; her finger leaves a line of gold light */
 .trace-pad { width: min(46vh, 62vw, 17rem); height: min(46vh, 62vw, 17rem); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair;
   background: radial-gradient(circle, rgba(201, 162, 74, 0.1), rgba(0, 0, 0, 0.5) 72%); border-radius: 50%; }
+/* Phone held sideways (playthrough C26, 2026-11-15: the pad was 180 px and sat over her face): bigger, and to the right,
+   off the faces in the middle of the picture. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .gesture.trace { align-self: flex-end; margin-right: max(5vw, env(safe-area-inset-right)); }
+  .trace-pad { width: min(62vh, 40vw, 18rem); height: min(62vh, 40vw, 18rem); }
+}
 .trace-guide { fill: none; stroke: rgba(232, 228, 220, 0.32); stroke-width: 1.4; stroke-dasharray: 2.2 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .trace-start { fill: var(--accent); filter: drop-shadow(0 0 3px var(--accent)); animation: flame 1.3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 .trace-ink { fill: none; stroke: #f3d98a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(243, 201, 106, 0.9)); }
