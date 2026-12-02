@@ -57,7 +57,7 @@ test("the camera moves: wide, medium or close, from the plan, else never the siz
   const route = read("src/app/api/picture/route.ts");
   const { shotSize } = await import("../src/lib/server/plan.ts");
   assert.match(route, /const glued3 = await collage\(empty, \[\], size, 0\);/, "the place alone, cut to the shot; the people are references, not pasted standing");
-  assert.match(route, /images: \[glued3, \.\.\.bodies, \.\.\.heads/);
+  assert.match(route, /images: \[glued3, \.\.\.group\.flatMap\(\(p, i\) => \(bare\.includes\(p\.key\) \? \[\] : \[bodies\[i\]\]\)\), \.\.\.heads/, "someone undressed gets no dressed figure to copy the gown from");
   assert.match(route, /for their LOOK ONLY \(face, hair, build/);
   assert.match(route, /\|\$\{size\}`;/, "the size is part of the shot, so the next picture can differ");
   assert.match(route, /never make this false \(those belong to "shows_moment"\)/, "a missing bow tie is not the wrong dog");
