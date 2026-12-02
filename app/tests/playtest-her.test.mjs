@@ -29,3 +29,25 @@ test("coming back to a scene: a heard lead-in plays only its last lines, and the
   assert.match(player, /if \(back\) \{ setHistory\(back\); return; \}/);
   assert.match(player, /keptTalk\.current = null; \/\/ a kept talk is only for the scene she came back to/);
 });
+
+test("free play comes back as she left it, and is let go when it ends or she leaves the scene", () => {
+  const im = readFileSync("src/components/Imagine.tsx", "utf8");
+  assert.match(im, /export const KEEP = "lod\.stretch\.";/);
+  assert.match(im, /k\?\.scene === scene\.id && k\.paras\?\.length \? k : null/);
+  assert.match(im, /localStorage\.setItem\(`\$\{KEEP\}\$\{book\.id\}`/);
+  assert.match(im, /const finish = [^\n]*localStorage\.removeItem\(`\$\{KEEP\}\$\{book\.id\}`\)/);
+  assert.match(player, /localStorage\.removeItem\(`\$\{STRETCH_KEPT\}\$\{book\.id\}`\)/);
+});
+
+test("playthrough C20, C26, C19 rain: Unity sleeps seventy years; the tracing pad is bigger and off the faces; no rain indoors", () => {
+  assert.doesNotMatch(readFileSync("src/content/books/sandman/book.json", "utf8"), /Unity[^"]{0,60}sixty years/);
+  assert.match(css, /\.gesture\.trace \{ align-self: flex-end;/);
+  assert.match(css, /\.trace-pad \{ width: min\(62vh, 40vw, 18rem\)/);
+  const cor = JSON.parse(readFileSync("src/content/books/coraline/book.json", "utf8"));
+  assert.equal(cor.scenes["L.1"].beats.find((b) => b.clip === "cor-L.1-arrival-v").fx, "dust", "the drawing room after the door: no rain");
+  assert.equal(cor.scenes["1.2"].beats.find((b) => b.still === "cor-1.2-study").fx, "dust", "rain only at the window");
+});
+
+test("the her-player times requests by their network id", () => {
+  assert.match(readFileSync("scripts/robot/her.mjs", "utf8"), /sent\.set\(e\.networkId \?\? e\.requestId/);
+});

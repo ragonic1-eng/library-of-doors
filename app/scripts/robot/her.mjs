@@ -70,7 +70,8 @@ b.on("Fetch.requestPaused", (e) => {
     if (++picturesAsked > PICTURES) { pictures.push({ at: Date.now(), held: true }); return b.send("Fetch.fulfillRequest", { requestId: e.requestId, responseCode: 502, responseHeaders: [{ name: "Content-Type", value: "application/json" }], body: Buffer.from('{"error":"robot: picture limit for this test"}').toString("base64") }); }
     pictures.push({ at: Date.now() });
   }
-  sent.set(e.requestId, { path, t: Date.now() });
+  // a paused request has its own id; the network events name it by networkId (2026-12-02: the slow list was always empty)
+  sent.set(e.networkId ?? e.requestId, { path, t: Date.now() });
   return b.send("Fetch.continueRequest", { requestId: e.requestId });
 });
 await b.send("Network.enable");
