@@ -383,7 +383,12 @@ export async function POST(req: Request) {
   // Forcible") only when it is said in full (live, 2026-11-27 20:20: "Miss Forcible" brought in her young double).
   const namedHere = characterKeys(book.id).filter((k) => { const c = getCharacter(book.id, k)!; return !c.speakers && named(story, k, c); });
   const said = story.toLowerCase(), nameLow = (k: string) => getCharacter(book.id, k)!.name.toLowerCase();
-  const broughtIn = namedHere.filter((k) => said.includes(nameLow(k)) || !namedHere.some((j) => j !== k && nameLow(k).includes(nameLow(j))));
+  // And a name that someone of this scene carries inside their own means them, not its other owner (owner's play,
+  // 2026-12-02: in the theatre "Miss Forcible" is Young Miss Forcible; the old one was drawn beside her as a third woman
+  // and every picture failed its check).
+  const ofScene = [...new Set([...near, ...cast])];
+  const broughtIn = namedHere.filter((k) => said.includes(nameLow(k)) || !namedHere.some((j) => j !== k && nameLow(k).includes(nameLow(j))))
+    .filter((k) => ofScene.includes(k) || !ofScene.some((j) => getCharacter(book.id, j)?.name.toLowerCase().includes(nameLow(k))));
   const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? []), ...broughtIn])];
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
