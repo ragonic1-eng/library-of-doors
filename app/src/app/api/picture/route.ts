@@ -503,7 +503,7 @@ export async function POST(req: Request) {
     // her sheet, the words had Miss Forcible baring herself, and a blonde woman was drawn as her).
     const others = who ? withSheets.filter((p) => p.key !== who.key) : [];
     const onlyLead = (s: string) => !!s && !ADULT_LINE.test(s) && !others.some((p) => named(s, p.key, p.card));
-    const plate = roam.length ? here ?? roam[0] : (PLATES as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
+    const plate = roam.length ? here ?? roam[0] : (PLATES as unknown as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
     const empty = plate ? await picture(`${base}/plates/${plate}.jpg`) : null;
     // Someone undressed is drawn ALONE on Venice (live tests, 2026-11-27 00:47 to 00:53: with two people in the collage
     // Venice swapped their hair, merged them or drew the undressed one twice; with one person it held). The others of
@@ -579,8 +579,25 @@ export async function POST(req: Request) {
     // into the place, and each one's face up close goes with it, to a model made for several references.
     const group = [...new Set([who, ...others].filter((p): p is NonNullable<typeof p> => !!p && !!p.sheet && !REAL_PHOTO.test(p.key)))].slice(0, 3);
     const multiRefs = await (async () => {
-      if (!empty || !group.length) return undefined;
+      if (!group.length) return undefined;
       const bodies = await Promise.all(group.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
+      // A SCENE WITH NO EMPTY PICTURE OF ITS PLACE (content/plates.json "_none"): the lead alone, from their figure and their
+      // face up close, set in the place by its words, on the model that undresses from references. Until 2026-12-02 such a
+      // scene went to the one-picture edit, which kept the pasted clothes on (the theatre, before its plate was named).
+      if (!empty) {
+        const lead = group[0];
+        let head: string | null = null;
+        try { const b = Buffer.from(lead.sheet!, "base64"), m = await sharp(b).metadata(); head = (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: m.height ?? 768 }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); } catch { /* the figure alone */ }
+        const isBare = bare.includes(lead.key);
+        const prompt = [pov,
+          ` IMAGE 1 shows ${lead.card.name} against a plain backdrop${head ? `, IMAGE 2 the same person's face up close` : ""}: draw exactly this person (the same face, hair, age and build), ONCE, in ONE seamless photorealistic photograph of this place, with nothing of the plain backdrop: ${(place?.describe ?? where).slice(0, 320)}.`,
+          ` Show: ${doing.slice(0, 300)}`,
+          isBare ? ` ${lead.card.name} is NOT in the clothes of IMAGE 1: completely naked (the story has undressed them), in a calm ordinary pose.` : ` ${lead.card.name} is dressed exactly as in IMAGE 1.`,
+          plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
+          things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
+          " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
+        return { moment: seenAs, images: [bodies[0], ...(head ? [head] : [])], prompt, looks: looksNow };
+      }
       const glued3 = await collage(empty, bodies.map((img, n) => ({ img, height: group[n].height })));
       // the sheet's left panel is the face up close
       const heads = await Promise.all(group.map(async (p) => { try { const b = Buffer.from(p.sheet!, "base64"), m = await sharp(b).metadata(); return (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: m.height ?? 768 }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); } catch { return null; } }));

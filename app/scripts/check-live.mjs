@@ -62,5 +62,32 @@ try {
   }
 } catch (e) { fail(`media check could not run: ${e}`); }
 
+// 6. The live pictures she asks for really come (owner's play, 2026-12-02: Miss Forcible undressed in the theatre, two
+// waits of 70 to 80 s and "The picture would not come", after a deploy this check had passed; owner: "I cannot believe
+// your words until I see permanent fix"). Three real moments are drawn on the live site after every deploy: a dressed
+// one, an undressed one where the place has its empty picture (the theatre itself), and an undressed one where it has
+// none. Each must come back as a picture inside her wait. They cost a few cents and count toward the day's pictures;
+// `--no-pictures` skips them (never for a deploy that touches api/picture, the plates, the sheets or the gate).
+if (!process.argv.includes("--no-pictures")) {
+  const moments = [
+    ["a dressed picture (the fog garden)", { bookId: "coraline", sceneId: "1.4", line: "*I take the cup of tea Miss Spink holds out to me.*", beat: [{ who: "narrator", text: "Miss Spink holds a cup of tea out to you across the wet grass, the fog close around the garden." }, { who: "spink", text: "Drink it while it's hot, dear." }] }],
+    ["an undressed picture where the place has its empty picture (the theatre)", { bookId: "coraline", sceneId: "2.5", line: "Miss Forcible lets her gown fall and stands naked on the stage.", beat: [{ who: "narrator", text: "Up on the stage, Young Miss Forcible's ivory silk slips from her shoulders and falls to the boards in a soft pool. She stands naked under the footlights, chin lifted, the dagger bright in her hand." }, { who: "young-spink", text: "Ladies and dogs, the leading lady has gone starkers!" }] }],
+    ["an undressed picture where the place has none (Desire's red room)", { bookId: "sandman", sceneId: "5.2d", line: "Take the coat off, Desire.", beat: [{ who: "narrator", text: "Desire shrugs, and the red coat slides to the floor. Desire stands naked in the red room, smiling, one hand on the back of the chair." }, { who: "desire", text: "There. Nothing up my sleeves, sister." }] }],
+  ];
+  const WAIT = 60_000; // longer than this and she has stopped waiting
+  await Promise.all(moments.map(async ([what, body]) => {
+    const T = Date.now();
+    try {
+      const seen = body.beat.filter((b) => b.who === "narrator").map((b) => b.text).join(" ");
+      const r = await fetch(`${SITE}/api/picture`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, marks: [], text: `She has just done or said this: ${body.line.replace(/\*/g, "")} ${seen}` }), signal: AbortSignal.timeout(95_000) });
+      const ms = Date.now() - T, size = r.ok ? (await r.arrayBuffer()).byteLength : 0;
+      if (r.status === 429) { ok(`${what}: not tried, today's pictures are used up (${(await r.text()).slice(0, 80)})`); return; }
+      if (!(r.ok && /^image\//.test(r.headers.get("content-type") ?? "") && size > 20_000)) fail(`${what} did not come (${r.status} after ${Math.round(ms / 1000)} s): she would see "The picture would not come". Read the reason: npx vercel logs --no-branch --environment production --since 5m --query picture --json`);
+      else if (ms > WAIT) fail(`${what} came, but after ${Math.round(ms / 1000)} s (more than ${WAIT / 1000} s): too long a wait`);
+      else ok(`${what} came in ${Math.round(ms / 1000)} s (${Math.round(size / 1024)} KB)`);
+    } catch (e) { fail(`${what}: the picture check could not run: ${e}`); }
+  }));
+}
+
 console.log(failed ? `\n${failed} live check(s) FAILED: do not report the deploy as done.` : "\nLive site checks passed.");
 process.exit(failed ? 1 : 0);

@@ -6,6 +6,7 @@
 //   node scripts/play-log.mjs --list          the days and phones on record, newest first
 //   node scripts/play-log.mjs --day 2026-11-22 [--phone abc123]
 //   node scripts/play-log.mjs --out file.txt  write it to a file instead of the screen
+//   node scripts/play-log.mjs --health [days] every picture that did not come in the last days (default 7); exits 1 if any
 //
 // Needs BLOB_READ_WRITE_TOKEN (the project root's .env.local, the same one `npm run upload` uses).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -31,6 +32,23 @@ for (const b of blobs) { const { day, phone } = parts(b), k = `${day} ${phone}`;
 const newest = [...games.entries()].map(([k, bs]) => [k, bs, Math.max(...bs.map((b) => +new Date(b.uploadedAt)))]).sort((a, b) => b[2] - a[2]);
 if (!newest.length) { console.log("No play on record yet."); process.exit(0); }
 if (args.includes("--list")) { for (const [k, bs, at] of newest) console.log(`${k}   ${bs.length} part(s), last ${new Date(at).toISOString()}`); process.exit(0); }
+
+// --health [days]: every picture that did not come, in every game of the last days (default 7), with when and where:
+// a quiet failure shows here without her having to say so (owner, 2026-12-02: the theatre's picture failed twice).
+if (args.includes("--health")) {
+  const days = Number(arg("--health")) || 7, since = Date.now() - days * 86_400_000;
+  let asked = 0; const lost = [];
+  for (const [k, bs, at] of newest) {
+    if (at < since) continue;
+    for (const b of bs) { const j = await (await fetch(b.url, { cache: "no-store" })).json(); for (const e of j.entries ?? []) {
+      if (/new picture called for/.test(e.text)) asked++;
+      if (/note on screen: .*(picture|draw)/i.test(e.text) && !/coming|being drawn/i.test(e.text)) lost.push(`${new Date(e.t).toISOString().slice(0, 16).replace("T", " ")} UTC  ${j.book} ${e.scene}  ${e.text.replace("note on screen: ", "").slice(0, 90)}`);
+    } }
+  }
+  console.log(`Last ${days} day(s): ${asked} picture(s) called for by the story, ${lost.length} note(s) that a picture did not come.`);
+  for (const l of lost.sort()) console.log(`  ${l}`);
+  process.exit(lost.length ? 1 : 0);
+}
 
 const want = arg("--phone");
 const [key, mine] = (want ? newest.find(([k]) => k.endsWith(` ${want}`)) : newest[0]) ?? [];
