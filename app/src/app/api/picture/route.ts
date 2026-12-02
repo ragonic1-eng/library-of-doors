@@ -538,6 +538,10 @@ export async function POST(req: Request) {
     const doing = leadBare && who && pose
       ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}), naked, ${pose.text}.`
       : `${onlyLead(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${!who ? (plan?.moment && !ADULT_LINE.test(plan.moment) ? plan.moment : moment) : onlyLead(plan?.moment ?? "") ? plan!.moment : onlyLead(leadSaid) ? leadSaid : `${who.card.name} in this place, as the story has them now, at rest`}`;
+    // What the CHECK is told of an undressed lead: who, and that they are undressed; never the fixed pose (owner's play,
+    // 2026-12-02: told "hands empty against the outer thighs", both checkers failed Miss Forcible for holding the dagger
+    // the story had given her).
+    const seenAs = leadBare && who ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}) is naked, as the story has undressed them, at ease in this place. The exact pose, and anything the story has put in their hands or beside them, do not matter.` : doing;
     const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}`;
     // Exactly the picture already on her screen: nothing is spent on it.
     if (lastShot && lastShot === shotKey) { console.log(`picture: the same shot as the last one (${shotKey}); not made again`); return new NextResponse(null, { status: 204 }); }
@@ -593,14 +597,18 @@ export async function POST(req: Request) {
       // the check is told the whole group is meant to be there (live, 2026-11-27 20:25: told only of the lead, it failed
       // Miss Spink as "not meant to be present")
       const with_ = group.filter((p) => p.key !== who?.key).map((p) => `${p.card.name} (${bare.includes(p.key) ? "naked" : "dressed"})`);
-      return { moment: `${doing}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
+      return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
     })();
-    const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : doing, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
+    const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : seenAs, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs);
     if (v) console.log(`picture: venice drew it with ${v.multi ? `${VENICE_MULTI} (${group.length} people, faces as references)` : VENICE_EDIT}`);
     if (v) after(() => chargeVenice());
     const first = v ? await faults(v) : [];
-    if (v && first.length) {
+    // A first picture whose only faults are small ones (a corner watermark, a rendered look) is shown at once: a second
+    // costs her half a minute more and is paid for (owner, 2026-12-02: "you made player wait so long for a fail load").
+    const SMALL = ["photographic", "no_text"];
+    if (v && first.length && first.every((f) => SMALL.includes(f))) console.log(`picture: venice shown with small faults (${first.join(", ")})`);
+    else if (v && first.length) {
       console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
       const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looksNow).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
       const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0)), v.multi && multiRefs ? { images: multiRefs.images, prompt: `${pov}${told}${multiRefs.prompt.slice(pov.length)}`.slice(0, 2000) } : undefined) : null;
