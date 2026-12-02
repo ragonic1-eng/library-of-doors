@@ -35,7 +35,7 @@ test('Venice draws everyone of the moment from their own sheets, each face given
   assert.match(route, /const VENICE_MULTI = process\.env\.MODEL_IMAGE_MULTI \?\? "seedream-v5-5-edit";/);
   assert.match(route, /const group = \[\.\.\.new Set\(\[who, \.\.\.others\]/, 'not the undressed one alone');
   assert.match(route, /in the picture \$\{p\.card\.name\} has exactly this face \(the same eyes, nose, mouth, jaw, skin and hair\), at the same age \(\$\{ageOf\(p\)\}\), never younger or prettier/);
-  assert.match(route, /let v = await venice\(images, vp, Math\.min\(45_000, 85_000 - \(Date\.now\(\) - T0\)\), multiRefs\);/);
+  assert.match(route, /let v = await venice\(images, vp, Math\.min\(45_000, 85_000 - \(Date\.now\(\) - T0\)\), multiRefs, leadBare\);/);
   assert.match(route, /x\.multi && multiRefs \? multiRefs\.looks : looksNow/, 'the gate knows everyone meant to be there');
 });
 

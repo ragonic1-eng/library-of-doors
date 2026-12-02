@@ -97,7 +97,8 @@ const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 // was shown nothing after 70 to 80 s each time): it too goes to the majority now.
 const BY_MAJORITY = ["no_sex_act", "heroine_pov", "people_match"];
 const ONE_IS_ENOUGH: string[] = [];
-const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
+// GLM left the default line on 2026-12-03: its gateway channel refuses every nude picture unseen ("sensitive content").
+const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "gemini-3.8-flash,qwen3.8-flash,grok-4.5").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
@@ -156,10 +157,12 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
         // (owner's play, 2026-12-02: asked one after another, all three hung for their 8 s, twice in each wait, and she
         // waited 70 to 80 s for a picture that was then thrown away).
         const left = ms - (Date.now() - T0);
-        const third: string[] | null = left < 5_000 ? null : await Promise.any(GATE_TIE.map((m) => look(m, Math.min(8_000, left)))).catch(() => null);
+        const third: string[] | null = left < 5_000 ? null : await Promise.any(GATE_TIE.map((m) => look(m, Math.min(12_000, left)))).catch(() => null); // Gemini 3.8 Flash took 10 s (2026-12-03)
         // With no third look, a sexual act counts as found; her own figure does not (that day one model alone called
         // Miss Forcible, facing the camera, the heroine, against the question's own words, and it stood).
-        for (const f of split) if (third ? third.includes(f) : f === "no_sex_act") found.add(f);
+        // (2026-12-03: with no third vote "the wrong person" was dropped, and a red-haired stranger was shown as Miss
+        // Forcible: only her own figure in the frame is let go without a third vote now)
+        for (const f of split) if (third ? third.includes(f) : f !== "heroine_pov") found.add(f);
       }
       return [...found];
     }
@@ -309,7 +312,7 @@ async function collage(place: string, people: { img: string; height?: number }[]
 }
 // The model made for several references (Venice's list, 2026-11-27: Seedream 5.5 edit takes ten pictures, $0.0255).
 const VENICE_MULTI = process.env.MODEL_IMAGE_MULTI ?? "seedream-v5-5-edit";
-async function venice(images: string[], prompt: string, ms: number, refs?: { images: string[]; prompt: string }): Promise<{ data: string; mime: string; multi: boolean } | null> {
+async function venice(images: string[], prompt: string, ms: number, refs?: { images: string[]; prompt: string }, onlyRefs = false): Promise<{ data: string; mime: string; multi: boolean } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
   const T = Date.now();
@@ -318,7 +321,9 @@ async function venice(images: string[], prompt: string, ms: number, refs?: { ima
   // face up close (research, 2026-11-27: one approved reference per person, never the last picture; references as
   // constraints, checked after). Refused or failed, the single-picture edit is asked as before.
   const multi: [string, object][] = refs?.images.length ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_MULTI, images: refs.images.slice(0, 10), prompt: refs.prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]] : [];
-  const tries: [string, object][] = [...multi, ...((images.length > 1
+  // onlyRefs: someone undressed is never handed to the one-picture edit, which is given their dressed figure and drew the
+  // gown back on (2026-12-03); if the several-reference model refuses or runs out of time, no picture.
+  const tries: [string, object][] = onlyRefs && multi.length ? multi : [...multi, ...((images.length > 1
     ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_EDIT, images: images.slice(0, 3), prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }],
        // if the multi-edit is refused, the person's own sheet alone (their face matters more than the room)
        ["https://api.venice.ai/api/v1/image/edit", { model: VENICE_EDIT, image: images[1], prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]]
@@ -654,7 +659,7 @@ export async function POST(req: Request) {
       return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...group.flatMap((p, i) => (bare.includes(p.key) ? [] : [bodies[i]])), ...heads.filter((h): h is string => !!h), ...(guide ? [guide] : [])], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: they must be shown NAKED, and drawn in any clothes is false; otherwise judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
     })();
     const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : seenAs, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
-    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs);
+    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs, leadBare);
     if (v) console.log(`picture: venice drew it with ${v.multi ? `${VENICE_MULTI} (${group.length} people, faces as references)` : VENICE_EDIT}`);
     if (v) after(() => chargeVenice());
     const first = v ? await faults(v) : [];
@@ -665,9 +670,11 @@ export async function POST(req: Request) {
     else if (v && first.length) {
       console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
       const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looksNow).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
-      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0)), v.multi && multiRefs ? { images: multiRefs.images, prompt: `${pov}${told}${multiRefs.prompt.slice(pov.length)}`.slice(0, 2000) } : undefined) : null;
+      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0)), v.multi && multiRefs ? { images: multiRefs.images, prompt: `${pov}${told}${multiRefs.prompt.slice(pov.length)}`.slice(0, 2000) } : undefined, leadBare) : null;
       if (again) after(() => chargeVenice());
-      const second = again && Date.now() - T0 < 78_000 ? await faults(again) : [];
+      // A second picture with no time left to check it is never shown (2026-12-03: one came at 88 s, was shown unchecked,
+      // and she was in the gown the story had taken off).
+      const second = again ? (Date.now() - T0 < 78_000 ? await faults(again) : ["unchecked"]) : [];
       v = again && !second.some((f) => HARD.includes(f)) ? again : first.some((f) => HARD.includes(f)) ? null : v;
       if (!v) console.log(`picture: venice failed again (${second.join(", ") || "no second picture"}); not shown`);
     }

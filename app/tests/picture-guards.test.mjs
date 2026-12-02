@@ -84,3 +84,12 @@ test("pose guides: the story's words pick a mannequin pose, which goes to the pi
   assert.match(route, /\.\.\.\(guide \? \[guide\] : \[\]\)\]/);
   assert.match(route, /IMAGE \$\{k\} is a POSE GUIDE only, a flat black silhouette/, "a shape, not a mannequin (from the mannequin the actresses came out doll-like, 2026-12-03)");
 });
+
+test("the checker holes of 2026-12-03: no third vote keeps 'wrong person'; an unchecked second picture is not shown; someone undressed never goes to the one-picture edit", () => {
+  const route = read("src/app/api/picture/route.ts");
+  assert.match(route, /for \(const f of split\) if \(third \? third\.includes\(f\) : f !== "heroine_pov"\) found\.add\(f\);/);
+  assert.match(route, /const second = again \? \(Date\.now\(\) - T0 < 78_000 \? await faults\(again\) : \["unchecked"\]\) : \[\];/);
+  assert.match(route, /const tries: \[string, object\]\[\] = onlyRefs && multi\.length \? multi :/);
+  assert.equal((route.match(/, leadBare\) : null;|multiRefs, leadBare\);/g) ?? []).length, 2, "both Venice calls");
+  assert.doesNotMatch(route, /MODEL_PICTURE_GATE_TIE \?\? "glm/, "GLM refuses nude pictures unseen");
+});
