@@ -59,11 +59,28 @@ test("the camera moves: wide, medium or close, from the plan, else never the siz
   assert.match(route, /const glued3 = await collage\(empty, \[\], size, 0\);/, "the place alone, cut to the shot; the people are references, not pasted standing");
   assert.match(route, /images: \[glued3, \.\.\.group\.flatMap\(\(p, i\) => \(bare\.includes\(p\.key\) \? \[\] : \[bodies\[i\]\]\)\), \.\.\.heads/, "someone undressed gets no dressed figure to copy the gown from");
   assert.match(route, /for their LOOK ONLY \(face, hair, build/);
-  assert.match(route, /\|\$\{size\}`;/, "the size is part of the shot, so the next picture can differ");
+  assert.match(route, /\|\$\{size\}\$\{guideName \? `\|\$\{guideName\}` : ""\}`;/, "the size and the pose guide are part of the shot, so the next picture can differ");
   assert.match(route, /never make this false \(those belong to "shows_moment"\)/, "a missing bow tie is not the wrong dog");
   if (shotSize) {
     assert.equal(shotSize("close shot of her face", "x", ""), "close");
     assert.equal(shotSize("medium shot from the waist", "x", ""), "medium");
     assert.notEqual(shotSize("", "beat", "theatre|young-forcible|stand|close"), "close");
   }
+});
+
+test("pose guides: the story's words pick a mannequin pose, which goes to the picture model beside the place and the faces", async () => {
+  const { guideFor } = await import("../src/lib/server/plan.ts");
+  const { GUIDES } = await import("../scripts/make-pose-guides.mjs");
+  assert.equal(guideFor("she sits on the edge of the stage with her legs dangling over the footlights"), "sit");
+  assert.equal(guideFor("holds the dagger high above her head"), "raise");
+  assert.equal(guideFor("sweeps into a deep theatrical bow"), "bow");
+  assert.equal(guideFor("walks down the little side steps"), "walk");
+  assert.equal(guideFor("she kneels by the hearth"), "kneel");
+  assert.equal(guideFor("lifts her chin and smiles"), null, "nothing to copy: the model poses them");
+  const plan = read("src/lib/server/plan.ts");
+  for (const name of plan.match(/\["([a-z]+)", \//g).map((m) => m.slice(2, -4))) assert.ok(GUIDES[name], `the guide "${name}" is drawn by make-pose-guides`);
+  const route = read("src/app/api/picture/route.ts");
+  assert.match(route, /guideFor\(\.\.\.\[lastSaid, leadSaid, plan\?\.moment \?\? ""\]\.filter\(\(t\) => !sexualIn\(t\)\)\)/, "never from sexual words");
+  assert.match(route, /\.\.\.\(guide \? \[guide\] : \[\]\)\]/);
+  assert.match(route, /IMAGE \$\{k\} is a POSE GUIDE only/);
 });

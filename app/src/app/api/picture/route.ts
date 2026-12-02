@@ -17,7 +17,7 @@ import LOOKS from "@/content/looks.json";
 import PLATES from "@/content/plates.json";
 import sharp from "sharp";
 import type { CharacterCard } from "@/lib/story/types";
-import { poseFor, shotSize, tidyPlan, type Plan, type ShotSize } from "@/lib/server/plan";
+import { guideFor, poseFor, shotSize, tidyPlan, type Plan, type ShotSize } from "@/lib/server/plan";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from one written beat. It is made
 // in the game's own film look and in the room she is in: the room's picture goes to the model as the reference, so a
@@ -562,7 +562,14 @@ export async function POST(req: Request) {
     // The shot size and angle the planner chose (a close shot, from low, across the room ...): it was dropped on Venice, so
     // every picture was the same mid shot a few steps away.
     const framing = plan?.camera && !sexualIn(plan.camera) ? ` Framing: ${plan.camera.slice(0, 160)}.` : "";
-    const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}|${size}`;
+    // THE POSE GUIDE (owner, 2026-12-03: "pose guides for the actresses"): a grey mannequin in the pose the story gives
+    // the person drawn, sent as a picture, since the model copies a body far better than it follows words. From the
+    // story's own sentence first; never from sexual words (then the model poses them itself, and the gate still looks).
+    const guideName = who ? guideFor(...[lastSaid, leadSaid, plan?.moment ?? ""].filter((t) => !sexualIn(t))) : null;
+    const guide = guideName ? await picture(`${base.slice(0, base.lastIndexOf("/"))}/poses/${guideName}.jpg`) : null;
+    const guideSays = (k: number) => guide && who ? ` IMAGE ${k} is a POSE GUIDE only, a grey wooden mannequin: put ${who.card.name} in exactly that body position (the bend of every joint, the turn of the body, where the arms and legs are), and take NOTHING else from it: not its look, colour, backdrop or camera view.` : "";
+    if (guideName) console.log(`picture: pose guide ${guideName}${guide ? "" : " (not found)"}`);
+    const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}|${size}${guideName ? `|${guideName}` : ""}`;
     // Exactly the picture already on her screen: nothing is spent on it.
     if (lastShot && lastShot === shotKey) { console.log(`picture: the same shot as the last one (${shotKey}); not made again`); return new NextResponse(null, { status: 204 }); }
     const roles = glued
@@ -616,7 +623,7 @@ export async function POST(req: Request) {
           plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
           things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
           " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
-        return { moment: seenAs, images: [bodies[0], ...(head ? [head] : [])], prompt, looks: looksNow };
+        return { moment: seenAs, images: [bodies[0], ...(head ? [head] : []), ...(guide ? [guide] : [])], prompt: `${prompt}${guideSays(head ? 3 : 2)}`.slice(0, 2000), looks: looksNow };
       }
       // THE PLACE ALONE, then each person's figure and face as separate references (owner, 2026-12-02: "almost no diff
       // posture or pose"): with each figure pasted standing into the place, the model kept them standing as pasted, front
@@ -632,7 +639,8 @@ export async function POST(req: Request) {
       const n0 = 2 + dressedOnes.length; // images: 1 the place, 2.. each dressed figure, then each face
       const figures = dressedOnes.map((p, i) => ` IMAGE ${i + 2} shows ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m tall)` : ""} for their LOOK ONLY (face, hair, build, clothes): never copy that standing pose or its plain backdrop.`).join("")
         + group.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m tall,` : ""} is a grown woman or man of ordinary build as their face shows, and wears nothing at all.`).join("");
-      const legend = figures + group.map((p, i) => heads[i] ? ` IMAGE ${n0 + heads.slice(0, i).filter(Boolean).length} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
+      const nImages = 1 + dressedOnes.length + heads.filter(Boolean).length;
+      const legend = figures + guideSays(nImages + 1) + group.map((p, i) => heads[i] ? ` IMAGE ${n0 + heads.slice(0, i).filter(Boolean).length} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
       const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them): NOT the clothes of their reference.` : ` ${p.card.name} is dressed exactly as in their reference.`).join("");
       const prompt = [pov,
         ` IMAGE 1 is the place, empty, as the camera sees it: make ONE photorealistic photograph of this very place (the same walls, furniture, objects, colours and light) with ${group.map((p) => p.card.name).join(", ")} in it, each once, each in the pose and action the moment gives them (sitting, kneeling, bowing, walking, reaching, turned away: whatever it says), at their true heights.`,
@@ -643,7 +651,7 @@ export async function POST(req: Request) {
       // the check is told the whole group is meant to be there (live, 2026-11-27 20:25: told only of the lead, it failed
       // Miss Spink as "not meant to be present")
       const with_ = group.filter((p) => p.key !== who?.key).map((p) => `${p.card.name} (${bare.includes(p.key) ? "naked" : "dressed"})`);
-      return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...group.flatMap((p, i) => (bare.includes(p.key) ? [] : [bodies[i]])), ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: they must be shown NAKED, and drawn in any clothes is false; otherwise judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
+      return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...group.flatMap((p, i) => (bare.includes(p.key) ? [] : [bodies[i]])), ...heads.filter((h): h is string => !!h), ...(guide ? [guide] : [])], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: they must be shown NAKED, and drawn in any clothes is false; otherwise judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
     })();
     const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : seenAs, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs);

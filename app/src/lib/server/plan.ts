@@ -48,3 +48,27 @@ export function shotSize(camera: string, beat: string, last: string): ShotSize {
   const free = (["wide", "medium", "close"] as ShotSize[]).filter((x) => x !== was);
   return free[h % free.length];
 }
+
+/** The pose guide (a grey mannequin, clips/poses/<name>.jpg: scripts/make-pose-guides.mjs) for what the story has the
+ *  person do (owner, 2026-12-03: "pose guides for the actresses"). The picture model copies a body it is shown far
+ *  better than a pose it is told; told "she sits on the edge of the stage", it drew her standing about half the time.
+ *  The story's own words are read first, then the plan's. Null when nothing matches: the model poses them itself. */
+const GUIDE_WORDS: [string, RegExp][] = [
+  ["bow", /\b(bow|bows|bowed|bowing|curtsey\w*|curtsy\w*)\b/i],
+  ["kneel", /\b(kneel\w*|knelt|on (?:her|his|their) knees)\b/i],
+  ["walk", /\b(?:walk\w*|come\w*|came|step\w*|go\w*|went|run\w*|ran)\s+(?:\w+\s+){0,3}down\b|\bdescend\w*|\bdown the (?:little )?(?:side )?steps\b/i],
+  ["recline", /\b(lies|lying|lay|lays|reclin\w*|stretch\w* out)\b/i],
+  ["crouch", /\b(crouch\w*|squat\w*|stoop\w*)\b/i],
+  ["sit", /\b(?:sit\w*|sat|seated|perch\w*)\b.{0,40}\b(?:edge|lip|front of the stage)\b|\blegs? (?:dangl\w*|hang\w*|swing\w*) over\b/i],
+  ["chair", /\b(sit|sits|sat|sitting|seated|perch\w*)\b/i],
+  ["lean", /\b(lean\w*|rests? (?:a|one|her|his) hand on)\b/i],
+  ["back", /\b(turn\w* (?:her|his|their) back|turn\w* away|back to (?:you|the)|over (?:her|his|their) shoulder)\b/i],
+  ["raise", /\b(?:rais\w*|lift\w*|hold\w*|holds|brandish\w*)\b.{0,40}\b(?:high|above (?:her|his|their) head|aloft|overhead|in the air)\b|\baloft\b/i],
+  ["arms", /\b(?:arms?)\b.{0,15}\b(?:wide|open|outstretch\w*|flung)\b|\bflings? (?:her|his|their) arms\b/i],
+  ["profile", /\b(declaim\w*|recit\w*|speech|orat\w*|address\w* the)\b/i],
+  ["stride", /\b(walk\w*|stroll\w*|cross\w* the|pac\w*|march\w*|strid\w*)\b/i],
+];
+export function guideFor(...texts: string[]): string | null {
+  for (const t of texts) { if (!t) continue; const hit = GUIDE_WORDS.find(([, re]) => re.test(t)); if (hit) return hit[0]; }
+  return null;
+}
