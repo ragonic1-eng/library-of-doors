@@ -567,7 +567,7 @@ export async function POST(req: Request) {
     // story's own sentence first; never from sexual words (then the model poses them itself, and the gate still looks).
     const guideName = who ? guideFor(...[lastSaid, leadSaid, plan?.moment ?? ""].filter((t) => !sexualIn(t))) : null;
     const guide = guideName ? await picture(`${base.slice(0, base.lastIndexOf("/"))}/poses/${guideName}.jpg`) : null;
-    const guideSays = (k: number) => guide && who ? ` IMAGE ${k} is a POSE GUIDE only, a grey wooden mannequin: put ${who.card.name} in exactly that body position (the bend of every joint, the turn of the body, where the arms and legs are), and take NOTHING else from it: not its look, colour, backdrop or camera view.` : "";
+    const guideSays = (k: number) => guide && who ? ` IMAGE ${k} is a POSE GUIDE only, a flat black silhouette: put ${who.card.name} in exactly that body position (the bend of every joint, the turn of the body, where the arms and legs are), and take NOTHING else from it: it is a shape, not a person, a colour or a place; ${who.card.name} stays a real person with real skin, as their face shows.` : "";
     if (guideName) console.log(`picture: pose guide ${guideName}${guide ? "" : " (not found)"}`);
     const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}|${size}${guideName ? `|${guideName}` : ""}`;
     // Exactly the picture already on her screen: nothing is spent on it.

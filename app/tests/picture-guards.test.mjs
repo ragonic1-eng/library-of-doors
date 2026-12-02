@@ -82,5 +82,5 @@ test("pose guides: the story's words pick a mannequin pose, which goes to the pi
   const route = read("src/app/api/picture/route.ts");
   assert.match(route, /guideFor\(\.\.\.\[lastSaid, leadSaid, plan\?\.moment \?\? ""\]\.filter\(\(t\) => !sexualIn\(t\)\)\)/, "never from sexual words");
   assert.match(route, /\.\.\.\(guide \? \[guide\] : \[\]\)\]/);
-  assert.match(route, /IMAGE \$\{k\} is a POSE GUIDE only/);
+  assert.match(route, /IMAGE \$\{k\} is a POSE GUIDE only, a flat black silhouette/, "a shape, not a mannequin (from the mannequin the actresses came out doll-like, 2026-12-03)");
 });

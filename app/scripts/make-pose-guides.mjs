@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const APP = join(ROOT, "app");
-const OUT = join(ROOT, "assets", "poses");
+const OUT = join(ROOT, "assets", "poses", "silhouette");
 // The poses (names match lib/server/plan.ts POSES): calm and theatrical, never a sexual or display pose.
 export const GUIDES = {
   sit: "sitting on the front edge of a low stage, legs hanging down over the edge, hands resting on the edge beside the hips, upright back, seen from a three-quarter front angle",
@@ -28,7 +28,9 @@ export const GUIDES = {
   crouch: "squatting down low with both knees bent and both feet flat on the floor, the back straight, one hand reaching forward to touch the floor in front of the feet, the head bowed looking at that hand, seen from a three-quarter front angle",
   arms: "standing with both arms flung wide open to the sides, palms up, head tipped back, as if receiving applause, seen from the front",
 };
-const prompt = (pose) => `A plain light-grey wooden artist's mannequin (a jointed drawing figure with a smooth featureless oval head, no face, no hair, no clothes, no anatomy, wooden ball joints), adult human proportions, ${pose}. The whole figure in frame with a little space around it, on a plain flat light-grey studio backdrop and floor, soft even light, no shadows to speak of, nothing else in the picture: no props except what the pose names, no text. Wide 16:9 picture.`;
+// A flat black silhouette, not a mannequin: from the grey wooden mannequin the picture model drew the actresses doll-like
+// with wooden joints, and every picture failed its check (live, 2026-12-03). A shape alone has no surface to copy.
+const prompt = (pose) => `A solid, flat, pure-black silhouette of a slim adult woman, ${pose}. Only the black shape on a pure white background: no face, no features, no texture, no shading, no highlights, no shadow, no floor line. Anything the pose names (a chair, steps, a stage edge, a stick) is a flat black shape too. The whole figure in frame with space around it. Wide 16:9 picture.`;
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const BASE = (process.env.INFISTAR_BASE_URL ?? "https://infistar.ai/v1").replace(/\/$/, ""), KEY = process.env.INFISTAR_API_KEY;
