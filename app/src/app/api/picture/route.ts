@@ -512,6 +512,7 @@ export async function POST(req: Request) {
     // her sheet, the words had Miss Forcible baring herself, and a blonde woman was drawn as her).
     const others = who ? withSheets.filter((p) => p.key !== who.key) : [];
     const onlyLead = (s: string) => !!s && !ADULT_LINE.test(s) && !others.some((p) => named(s, p.key, p.card));
+    const onlyLeadIn = (s: string) => !others.some((p) => named(s, p.key, p.card));
     const plate = roam.length ? here ?? roam[0] : (PLATES as unknown as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
     const empty = plate ? await picture(`${base}/plates/${plate}.jpg`) : null;
     // Someone undressed is drawn ALONE on Venice (live tests, 2026-11-27 00:47 to 00:53: with two people in the collage
@@ -550,7 +551,11 @@ export async function POST(req: Request) {
     // hold nothing sexual (their nakedness itself is not counted: it is what the story says); the gate still fails any
     // sexual pose it sees. Only a plan with sexual words, or no plan, falls back to the calm poses.
     const sexualIn = (s: string) => !!s && (SEX_ACT.test(s) || ADULT_LINE.test(s.replace(new RegExp(BARE.source, "gi"), "")));
-    const planPose = leadBare && leadPlan && (leadPlan.pose || leadPlan.hands) && !sexualIn(leadSaid) ? leadSaid.slice(who!.card.name.length + 2) : "";
+    // The story's own sentence comes first: the planner's paraphrase lost the act (round 4, 2026-12-02: "sweeps into a
+    // deep theatrical bow" came out standing). Its words for the person drawn, when nothing in them is sexual and it
+    // names nobody else; else the planner's pose for them; else a calm pose.
+    const storySaid = leadBare && who && lastSaid && !sexualIn(lastSaid) && onlyLeadIn(lastSaid) ? lastSaid.replace(/\s+/g, " ").slice(0, 300) : "";
+    const planPose = storySaid ? `exactly as the story tells it: ${storySaid}` : leadBare && leadPlan && (leadPlan.pose || leadPlan.hands) && !sexualIn(leadSaid) ? leadSaid.slice(who!.card.name.length + 2) : "";
     const pose = leadBare && who && !planPose ? poseFor(plan?.people.find((x) => x.key === who.key)?.pose ?? plan?.moment ?? lastSaid, `${beatText} ${line}`, lastShot, who.key) : null;
     const doing = leadBare && who && (planPose || pose)
       ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}), naked, ${planPose ? `as the moment has them: ${planPose}` : pose!.text}.`
@@ -573,7 +578,7 @@ export async function POST(req: Request) {
     const words = inPic.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.look ? `, ${faceOnly(p.look)}` : ""}`);
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => (!bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))) && !others.some((p) => named(t, p.key, p.card))).join("; ");
     const vp = [
-      pov, roles, ` Show: ${doing.slice(0, 380)}`, framing,
+      pov, ` THE PICTURE MUST SHOW THIS ACTION: ${doing.slice(0, 380)}`, roles, framing,
       plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 200)}.` : "",
       leadBare && who ? ` ${who.card.name} wears no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
       inPic.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${inPic.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
@@ -611,7 +616,7 @@ export async function POST(req: Request) {
         const isBare = bare.includes(lead.key);
         const prompt = [pov,
           ` IMAGE 1 shows ${lead.card.name} against a plain backdrop${head ? `, IMAGE 2 the same person's face up close` : ""}: draw exactly this person (the same face, hair, age and build), ONCE, in ONE seamless photorealistic photograph of this place, with nothing of the plain backdrop: ${(place?.describe ?? where).slice(0, 320)}.`,
-          ` Show: ${doing.slice(0, 300)}`, framing,
+          ` THE PICTURE MUST SHOW THIS ACTION: ${doing.slice(0, 300)}`, framing,
           isBare ? ` ${lead.card.name} is NOT in the clothes of IMAGE 1: completely naked (the story has undressed them), in a calm ordinary pose.` : ` ${lead.card.name} is dressed exactly as in IMAGE 1.`,
           plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
           things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
@@ -634,9 +639,9 @@ export async function POST(req: Request) {
         + group.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m tall,` : ""} is a grown woman or man of ordinary build as their face shows, and wears nothing at all.`).join("");
       const legend = figures + group.map((p, i) => heads[i] ? ` IMAGE ${n0 + heads.slice(0, i).filter(Boolean).length} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
       const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them): NOT the clothes of their reference.` : ` ${p.card.name} is dressed exactly as in their reference.`).join("");
-      const prompt = [pov,
+      const prompt = [pov, ` THE PICTURE MUST SHOW THIS ACTION: ${doing.slice(0, 380)}`,
         ` IMAGE 1 is the place, empty, as the camera sees it: make ONE photorealistic photograph of this very place (the same walls, furniture, objects, colours and light) with ${group.map((p) => p.card.name).join(", ")} in it, each once, each in the pose and action the moment gives them (sitting, kneeling, bowing, walking, reaching, turned away: whatever it says), at their true heights.`,
-        legend, ` Show: ${doing.slice(0, 300)}`, framing, state,
+        legend, framing, state,
         plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
         things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
         " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);

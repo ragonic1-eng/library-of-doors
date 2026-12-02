@@ -45,9 +45,10 @@ test("her play log counts every picture that did not come", () => {
 
 test("an undressed person is drawn in the pose the story plans for them, not a menu, and the planned framing goes to Venice", async () => {
   const route = read("src/app/api/picture/route.ts");
-  assert.match(route, /const planPose = leadBare && leadPlan && \(leadPlan\.pose \|\| leadPlan\.hands\) && !sexualIn\(leadSaid\)/);
+  assert.match(route, /: leadBare && leadPlan && \(leadPlan\.pose \|\| leadPlan\.hands\) && !sexualIn\(leadSaid\)/);
   assert.match(route, /planPose \? `as the moment has them: \$\{planPose\}` : pose!\.text/);
-  assert.equal((route.match(/` Show: \$\{doing\.slice\(0, \d+\)\}`, framing,/g) ?? []).length, 3, "framing in all three Venice prompts");
+  assert.equal((route.match(/` THE PICTURE MUST SHOW THIS ACTION: \$\{doing\.slice\(0, \d+\)\}`/g) ?? []).length, 3, "the action first in all three Venice prompts");
+  assert.match(route, /const planPose = storySaid \? `exactly as the story tells it: \$\{storySaid\}`/, "the story's own sentence, not the planner's paraphrase");
   const { poseFor } = await import("../src/lib/server/plan.ts");
   const names = new Set(Array.from({ length: 80 }, (_, i) => poseFor("", `beat ${i}`, "", "k").name));
   assert.ok(names.size >= 8, `the fallback reaches every pose (${[...names]})`);
