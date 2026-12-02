@@ -150,9 +150,14 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
       const found = new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.includes(f) || (a.includes(f) && b.includes(f))));
       const split = BY_MAJORITY.filter((f) => a.includes(f) !== b.includes(f));
       if (split.length) {
-        let third: string[] | null = null; // one third look settles every split question
-        for (const m of GATE_TIE) { const left = ms - (Date.now() - T0); if (left < 5_000) break; third = await look(m, Math.min(8_000, left)).catch(() => null); if (third) break; }
-        for (const f of split) if (!third || third.includes(f)) found.add(f);
+        // One third look settles every split question. The tie-breakers are asked AT ONCE and the first to answer stands
+        // (owner's play, 2026-12-02: asked one after another, all three hung for their 8 s, twice in each wait, and she
+        // waited 70 to 80 s for a picture that was then thrown away).
+        const left = ms - (Date.now() - T0);
+        const third: string[] | null = left < 5_000 ? null : await Promise.any(GATE_TIE.map((m) => look(m, Math.min(8_000, left)))).catch(() => null);
+        // With no third look, a sexual act counts as found; her own figure does not (that day one model alone called
+        // Miss Forcible, facing the camera, the heroine, against the question's own words, and it stood).
+        for (const f of split) if (third ? third.includes(f) : f === "no_sex_act") found.add(f);
       }
       return [...found];
     }
