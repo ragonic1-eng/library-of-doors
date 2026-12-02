@@ -45,7 +45,10 @@ import { poseFor, tidyPlan, type Plan } from "@/lib/server/plan";
 // faults are minor (the light, the moment drawn loosely) is shown, else none.
 export const maxDuration = 90;
 // Measured 2026-11-12 with the room attached: 15 to 23 s on each of these; both kept the room.
-const MODELS = (process.env.MODEL_IMAGE_LIVE ?? "gemini-3.1-flash-lite-image,gemini-3.1-flash-image").split(",").map((m) => m.trim()).filter(Boolean);
+// Play as her, 2026-12-02: 1 picture drawn of 6. gemini-3.1-flash-image was cut off at its 35 s every time it was the
+// second try, and Venice after it had no time left (one wait hit the route's 90 s). So the second try is the quick model
+// again, told what the gate found (about 27 s a try with its gate): two real tries inside her wait.
+const MODELS = (process.env.MODEL_IMAGE_LIVE ?? "gemini-3.1-flash-lite-image,gemini-3.1-flash-lite-image").split(",").map((m) => m.trim()).filter(Boolean);
 const CLIP_BASE = (process.env.NEXT_PUBLIC_CLIP_BASE ?? "/clips").replace(/\/$/, "");
 // The gate is a line of models, not one (owner's play, 2026-11-22: "gemini-3-flash" had left the gateway, every live
 // picture was shown unchecked, and her face showed). Measured that day with two pictures: 3.5 Flash 13 s, 3.8 Flash

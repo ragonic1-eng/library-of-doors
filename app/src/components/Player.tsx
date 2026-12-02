@@ -1008,6 +1008,12 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   };
   // A dead end sent her back to this scene: its lead-in is not played again line by line, only its last few lines.
   const retried = useRef<string | null>(null);
+  // The talk she was in when she left (its last lines), given back when she returns to that scene.
+  const keptTalk = useRef<{ scene: string; history: Turn[] } | null>(null);
+  useEffect(() => {
+    if (phase !== "talk" || !history.length) return;
+    try { localStorage.setItem(`lod.talk.${book.id}`, JSON.stringify({ scene: sceneId, history: history.slice(-12) })); } catch { /* private mode */ }
+  }, [phase, history, sceneId, book.id]);
 
   const passes = (b: Beat, p: Profile | null) => {
     const on = (f: string) => !!p && flagOn(p, book.id, f);
@@ -1302,6 +1308,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
         setTip(true); // first conversation: the hint lives in the input and on the Ideas button, never over the talk
         setTimeout(() => setTip(false), 25000);
       }
+      const back = keptTalk.current?.scene === sc.id ? keptTalk.current.history : null;
+      keptTalk.current = null;
+      if (back) { setHistory(back); return; }
       const opening = sc.conversation.opening;
       if (opening) {
         setBusy(true);
@@ -1388,6 +1397,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
 
   function goTo(next: string) {
     const token = ++runRef.current;
+    keptTalk.current = null; // a kept talk is only for the scene she came back to, not a later visit
+    try { localStorage.removeItem(`lod.talk.${book.id}`); } catch { /* private mode */ }
     setPhase("film"); // the old talk or choices go at once, so nothing can be sent into the next scene
     fadeOutSfx();
     undoRef.current = null; // the last choice can no longer be taken back once the next scene begins
@@ -1503,6 +1514,9 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // Owner's play, 2026-11-26: a picture being made after her last answer swallowed her own "Draw this" (nothing
   // happened), so her own request always goes; whichever was asked for last is the one that stays up.
   const drawingRef = useRef(0), talkAsked = useRef(0), talkUp = useRef(0), talkShot = useRef("");
+  // The talk's lines scroll inside it (globals.css, .talk:not(.imagine)): a new line or wait note brings the newest into view.
+  const transcriptRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = transcriptRef.current; if (el) el.scrollTop = el.scrollHeight; }, [history.length, busy, drawingTalk, voiceWait, inner]);
   async function drawTalk(turns: Turn[], line: string, auto: boolean, at = -1) {
     const p = profileRef.current, sc = scene;
     if (!p || !sc.conversation || (auto && drawingRef.current > 0)) return;
@@ -1852,6 +1866,16 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
     else setSceneId(resumeAt(p, book));
     // Heard lines; a save from before they were kept counts what she reached before as heard, all but where she is now.
     const kept = loadHeard(book.id);
+    // Coming back to the scene she left (play as her, 2026-12-02: the fog's opening twelve times in five days, and her
+    // talk with Miss Forcible gone each time): a lead-in she has heard to its end plays only its last few lines, as after
+    // a dead end, and the talk she was in comes back as she left it.
+    if (!from && kept) {
+      const here = resumeAt(p, book), sc = book.scenes[here];
+      // (a line that plays only on some roads, or a mark, may never have been heard: it does not count)
+      const always = sc?.beats.filter((b) => b.text && !b.if && !b.unless && !b.mark) ?? [];
+      if (always.length && always.every((b) => kept.has(lineId(b.text!)))) retried.current = here;
+      try { const t = JSON.parse(localStorage.getItem(`lod.talk.${book.id}`) ?? "null") as { scene?: string; history?: Turn[] } | null; if (t?.scene === here && t.history?.length) keptTalk.current = { scene: here, history: t.history }; } catch { /* none kept */ }
+    }
     if (kept) heard.current = kept;
     else {
       const here = resumeAt(p, book);
@@ -2703,7 +2727,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
 
       {phase === "talk" && scene.conversation && (
         <section className="talk">
-          <div className="transcript">
+          <div className="transcript" ref={transcriptRef}>
             {/* Only the exchange in front of her: her last line (one line, dimmed) and what was said back. Everything
                 earlier is in the menu's "Lines so far" (owner, 2026-11-06: the whole screen was a wall of text). */}
             {history.slice(Math.max(0, history.map((h) => h.role).lastIndexOf("player"))).slice(vp.h < 520 ? -3 : -4).map((t, i) => (
@@ -2738,7 +2762,8 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
                 <WaitThread wait={30} />
               </p>
             )}
-            {!busy && voiceWait && phase === "talk" && (
+            {/* one wait note at a time: the picture's, while it draws (2026-12-02: both showed and pushed the talk up) */}
+            {!busy && voiceWait && phase === "talk" && drawingTalk === null && (
               <p className="typing voicing" aria-live="polite">
                 <span className="who">{voiceWait}</span> is about to speak<span className="dots" aria-hidden="true"><i /><i /><i /></span>
                 <span className="slow later">the voice is slow today: the words are above</span>
