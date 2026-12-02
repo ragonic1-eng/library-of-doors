@@ -89,7 +89,7 @@ test('a picture follows who the moment is about, never repeats its last pose, an
   assert.notEqual(poseFor('She sits on the low wall', 'x', 'garden|forcible|sit', 'forcible').name, 'sit', 'never the pose the last picture used');
   assert.notEqual(poseFor('', 'beat a', 'garden|forcible|stand', 'forcible').name, 'stand');
   assert.equal(poseFor('She sits', 'x', 'garden|spink|sit', 'forcible').name, 'sit', 'another person\'s last pose is no bar');
-  for (let i = 0; i < 40; i++) assert.match(poseFor('', `beat ${i}`, '', 'k').name, /^(sit|walk|back|lean|stand)$/);
+  for (let i = 0; i < 40; i++) assert.match(poseFor('', `beat ${i}`, '', 'k').name, /^(sit|walk|back|lean|kneel|profile|close|stand)$/);
   const pic = read('src/app/api/picture/route.ts');
   assert.match(pic, /if \(lastShot && lastShot === shotKey\) \{ console\.log\(`picture: the same shot as the last one/, 'the same shot again costs nothing');
   assert.match(pic, /"X-Shot": shotKey/);
@@ -245,7 +245,7 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /onlyLead\(plan\?\.moment \?\? ""\) \? plan!\.moment : onlyLead\(leadSaid\) \? leadSaid :/);
   assert.match(pic, /&& !others\.some\(\(p\) => named\(t, p\.key, p\.card\)\)\)\.join\("; "\);/, 'nor things naming them');
   assert.match(pic, /NOBODY ELSE is meant to be in this picture: any other person in it/, 'a stranger fails the gate');
-  assert.match(pic, /\? `\$\{who\.card\.name\} \(\$\{faceOnly\(who\.look \?\? who\.card\.name\)\}\), naked, \$\{pose\.text\}\.`/, 'Venice is told her face and hair, and her pose');
+  assert.match(pic, /\? `\$\{who\.card\.name\} \(\$\{faceOnly\(who\.look \?\? who\.card\.name\)\}\), naked, \$\{planPose \? `as the moment has them: \$\{planPose\}` : pose!\.text\}\.`/, 'Venice is told her face and hair, and her pose (the planned one, else a calm one)');
   assert.doesNotMatch(pic.slice(pic.indexOf('const pov = '), pic.indexOf('let v = await venice(images, vp,')), /facing her/, '"facing her" in Venice\'s prompt drew a her');
   assert.match(pic, /The near foreground is empty ground and air, with nobody and no body part in it/, 'Venice is not told what she looks like');
   assert.doesNotMatch(pic, /const pov = `[^`]*long straight black hair/);

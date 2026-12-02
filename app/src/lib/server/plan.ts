@@ -21,6 +21,10 @@ const POSES: { name: string; when: RegExp; text: string }[] = [
   { name: "walk", when: /\b(walk\w*|cross\w*|stroll\w*|pac\w*|step\w* (?:away|across|forward))\b/i, text: "walking slowly across the place a few steps from the camera, seen from the side, mid-stride, arms loose, looking ahead" },
   { name: "back", when: /\b(turn\w* away|looks? back|over (?:her|his|the) shoulder|back to)\b/i, text: "standing with the back half-turned to the camera a few steps away, looking back over one shoulder at it, arms loose at the sides" },
   { name: "lean", when: /\b(lean\w*|rests? (?:a|one|her|his) hand)\b/i, text: "standing in three-quarter view a few steps away, one hand resting on something beside them (a wall, a tree, a chair back), legs together, looking towards the camera" },
+  // Three more (owner, 2026-12-02: "almost no diff posture or pose"): five poses, most moments landing on "stand".
+  { name: "kneel", when: /\b(kneel\w*|knelt|crouch\w*|squat\w*)\b/i, text: "kneeling upright on the floor a few steps from the camera, sitting back on the heels, hands resting on the thighs, looking at the camera" },
+  { name: "profile", when: /\b(declaim\w*|recit\w*|speech|address\w*|turn\w* to (?:the|them))\b/i, text: "seen in profile a few steps away, chin lifted, one arm raised in a broad gesture as if speaking to someone off to the side" },
+  { name: "close", when: /\b(face|eyes|smil\w*|whisper\w*|lean\w* (?:in|close))\b/i, text: "a close shot from the shoulders up, a step from the camera, head tilted, looking straight into it with a faint smile" },
   { name: "stand", when: /\b(stand\w*|stood|wait\w*)\b/i, text: `a few steps from the camera, facing it, ${"standing straight and relaxed, weight on both feet, legs together, arms hanging loosely at the sides, hands empty and resting against the outer thighs, an ordinary calm expression"}` },
 ];
 export function poseFor(words: string, beat: string, last: string, who: string): { name: string; text: string } {
