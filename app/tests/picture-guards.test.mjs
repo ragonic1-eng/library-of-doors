@@ -93,3 +93,23 @@ test("the checker holes of 2026-12-03: no third vote keeps 'wrong person'; an un
   assert.equal((route.match(/, leadBare\) : null;|multiRefs, leadBare\);/g) ?? []).length, 2, "both Venice calls");
   assert.doesNotMatch(route, /MODEL_PICTURE_GATE_TIE \?\? "glm/, "GLM refuses nude pictures unseen");
 });
+
+test("no two different people share one sheet: the young doubles each have their own (2026-12-03: Young Miss Forcible's face was cut from a sheet of both actresses, and came out as Miss Spink's body)", async () => {
+  const { createHash } = await import("node:crypto");
+  const { readdirSync } = await import("node:fs");
+  const { DOUBLES } = await import("../scripts/split-doubles-sheet.mjs");
+  assert.deepEqual(Object.keys(DOUBLES).sort(), ["young-forcible", "young-spink"]);
+  // The same picture under two names is allowed only for one person at two moments (death / death-end, lucienne in two books).
+  const SAME_PERSON = [["lyta", "lyta-door"], ["orpheus", "orphea-dream"], ["dee", "dee-after"], ["death", "death-end"], ["delirium", "delirium-lost"], ["lucienne", "lucienne"]];
+  const seen = new Map();
+  for (const book of ["sandman", "neverwhere", "coraline"]) {
+    const dir = new URL(`../public/clips/${book}/sheets/`, import.meta.url);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((x) => x.endsWith(".jpg"))) {
+      const key = f.slice(0, -4), md5 = createHash("md5").update(readFileSync(new URL(f, dir))).digest("hex");
+      const other = seen.get(md5);
+      if (other) assert.ok(SAME_PERSON.some(([a, b]) => [a, b].includes(other) && [a, b].includes(key)), `${book}/${key} is the same picture as ${other}: two people on one sheet`);
+      seen.set(md5, key);
+    }
+  }
+});
