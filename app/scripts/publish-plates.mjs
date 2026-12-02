@@ -13,7 +13,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const APP = join(ROOT, "app");
+const APP = resolve(dirname(fileURLToPath(import.meta.url)), ".."); // the app folder itself: on Vercel it is /vercel/path0, not <root>/app
 const FILE = join(APP, "src", "content", "plates.json");
 const KEY = { neverwhere: "nw", coraline: "cr", sandman: "" };
 
