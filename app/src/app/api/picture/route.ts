@@ -92,9 +92,11 @@ const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 // When the two disagree on these, a third gate model decides. The heroine in the frame went from one model's word to the
 // majority on 2026-11-27 (owner's play, 13:42: Haiku alone failed Miss Forcible, rightly drawn, because "the naked woman
 // faces the camera", twice, and nothing was shown; at 00:47 it alone was right, which a third model can still confirm).
-const BY_MAJORITY = ["no_sex_act", "heroine_pov"];
-// Stands on ONE gate model's word: the wrong person (00:52 and 13:43: a blonde Miss Forcible was shown).
-const ONE_IS_ENOUGH = ["people_match"];
+// The wrong person stood on ONE model's word from 2026-11-27 (a blonde Miss Forcible was shown) to 2026-12-02 (owner's
+// play: Haiku alone failed four theatre pictures the other model passed, calling button-eyed faces "doll-like", and she
+// was shown nothing after 70 to 80 s each time): it too goes to the majority now.
+const BY_MAJORITY = ["no_sex_act", "heroine_pov", "people_match"];
+const ONE_IS_ENOUGH: string[] = [];
 const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);

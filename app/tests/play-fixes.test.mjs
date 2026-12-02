@@ -236,7 +236,7 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /const inPic = who \? \[who\] : withSheets;/);
   const venice = pic.slice(pic.indexOf('const inPic = '), pic.indexOf('let v = await venice(images, vp,'));
   assert.doesNotMatch(venice.split('\n').slice(1).join('\n'), /withSheets/, 'its prompt and gate name only who is in it');
-  assert.match(pic, /const ONE_IS_ENOUGH = \["people_match"\];/, "the wrong person stands on one model's word");
+  assert.match(pic, /const ONE_IS_ENOUGH: string\[\] = \[\];/, "nothing stands on one model's word (2026-12-02: Haiku alone threw four right pictures away)");
   // 2026-11-27 13:43: the instant named Miss Forcible first, Miss Spink (first on the list) was drawn, and the words still
   // had Miss Forcible in them: a blonde stranger was drawn as her and shown.
   assert.match(pic, /const who = namedFirst\(plan\?\.moment \?\? ""\) \?\? namedFirst\(lastSaid\) \?\?/, 'the person named first in the instant is drawn');
@@ -254,7 +254,7 @@ test('the quick jobs do not think, and no gate model can hang the others out of 
   assert.match(pic, /wearing nothing is right, judge the face, age, hair and build only/, 'someone the story undressed is not failed for her clothes');
   assert.match(pic, /gate\(empty, x\.data, x\.mime, x\.multi && multiRefs \? multiRefs\.moment : doing, x\.multi && multiRefs \? multiRefs\.looks : looksNow, "",/);
   assert.match(pic, /never a pin-up, glamour or sexual pose, nothing touched or offered\./, 'Venice is told the pose the gate will pass');
-  assert.match(pic, /const BY_MAJORITY = \["no_sex_act", "heroine_pov"\];/, 'a sexual act, or the heroine in the frame, is never one model\'s word, either way (13:42: Haiku alone refused a right picture twice)');
+  assert.match(pic, /const BY_MAJORITY = \["no_sex_act", "heroine_pov", "people_match"\];/, 'a sexual act, or the heroine in the frame, is never one model\'s word, either way (13:42: Haiku alone refused a right picture twice)');
   assert.match(pic, /for \(const f of split\) if \(third \? third\.includes\(f\) : f === "no_sex_act"\) found\.add\(f\);/);
   assert.match(pic, /const GATE_WAIT_MS = 12_000;/);
   assert.match(pic, /\?\? \["unchecked"\]\)/, 'a Venice picture nobody could look at is still not shown');
