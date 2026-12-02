@@ -296,10 +296,11 @@ async function collage(place: string, people: { img: string; height?: number }[]
     // The camera moves in on the person the moment is about: a medium shot from the knees up, a close one of head and
     // shoulders, cut from the collage around them, so the place stays the same place seen from nearer.
     const me = layers[Math.min(lead, layers.length - 1)];
-    if (size === "wide" || !me) return (await sharp(whole).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+    if (size === "wide") return (await sharp(whole).jpeg({ quality: 88 }).toBuffer()).toString("base64");
     const zoom = size === "close" ? 2.6 : 1.6, cw = Math.round(W / zoom), ch = Math.round(H / zoom);
-    const meW = (await sharp(me.input).metadata()).width ?? 0, cx = me.left + meW / 2;
-    const left = Math.max(0, Math.min(W - cw, Math.round(cx - cw / 2))), top = Math.max(0, Math.min(H - ch, me.top - Math.round(ch * 0.08)));
+    // around the person, or (the place alone) the middle of the frame, a little low, where people stand
+    const meW = me ? (await sharp(me.input).metadata()).width ?? 0 : 0, cx = me ? me.left + meW / 2 : W / 2;
+    const left = Math.max(0, Math.min(W - cw, Math.round(cx - cw / 2))), top = Math.max(0, Math.min(H - ch, me ? me.top - Math.round(ch * 0.08) : Math.round((H - ch) * 0.6)));
     return (await sharp(whole).extract({ left, top, width: cw, height: ch }).resize(W, H).jpeg({ quality: 88 }).toBuffer()).toString("base64");
   } catch (e) {
     console.error("picture: collage failed:", (e as Error).message.slice(0, 120));
@@ -588,7 +589,7 @@ export async function POST(req: Request) {
     const HARD = ["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"];
     // Whoever the story has undressed is judged on face, age, hair and build alone (live test, 2026-11-26 23:42: both
     // gate models failed Miss Forcible, naked as the story had her, for not wearing the gown her description names).
-    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ")
+    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: they must be shown NAKED, and drawn in any clothes is false; otherwise judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ")
       // and nobody else: a stranger in it fails it (2026-11-27 13:43: a blonde woman drawn as Miss Forcible was shown, as
       // only Miss Spink was described to the gate).
       + (plan?.extras.length ? ` | Also meant to be there (no one in particular, as the moment calls for): ${plan.extras.join("; ").slice(0, 200)}` : "")
@@ -617,15 +618,20 @@ export async function POST(req: Request) {
           " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
         return { moment: seenAs, images: [bodies[0], ...(head ? [head] : [])], prompt, looks: looksNow };
       }
-      const glued3 = await collage(empty, bodies.map((img, n) => ({ img, height: group[n].height })), size, 0);
+      // THE PLACE ALONE, then each person's figure and face as separate references (owner, 2026-12-02: "almost no diff
+      // posture or pose"): with each figure pasted standing into the place, the model kept them standing as pasted, front
+      // on, whatever the story had them do. The place is cut to the planned shot; the people are posed by the moment.
+      const glued3 = await collage(empty, [], size, 0);
       // the sheet's left panel is the face up close
       const heads = await Promise.all(group.map(async (p) => { try { const b = Buffer.from(p.sheet!, "base64"), m = await sharp(b).metadata(); return (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: m.height ?? 768 }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); } catch { return null; } }));
       if (!glued3) return undefined;
       const ageOf = (p: (typeof group)[number]) => (p.look ?? "").match(/\b(?:of )?about [a-z-]+(?: years old)?\b|\b(?:in (?:her|his) (?:early |late |mid-)?(?:twenties|thirties|forties|fifties|sixties))\b/)?.[0] ?? "the age of their reference";
-      const legend = group.map((p, i) => heads[i] ? ` IMAGE ${i + 2} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
-      const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them), in a calm ordinary pose.` : ` ${p.card.name} is dressed exactly as in their pasted figure.`).join("");
+      const n0 = 2 + group.length; // images: 1 the place, 2.. each figure, then each face
+      const figures = group.map((p, i) => ` IMAGE ${i + 2} shows ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m tall)` : ""} for their LOOK ONLY (face, hair, build${bare.includes(p.key) ? "" : ", clothes"}): never copy that standing pose or its plain backdrop.`).join("");
+      const legend = figures + group.map((p, i) => heads[i] ? ` IMAGE ${n0 + heads.slice(0, i).filter(Boolean).length} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
+      const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them): NOT the clothes of their reference.` : ` ${p.card.name} is dressed exactly as in their reference.`).join("");
       const prompt = [pov,
-        ` IMAGE 1 is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects, colours and light. The ${group.length > 1 ? `${group.length} people pasted in are` : "person pasted in is"} ${group.map((p) => p.card.name).join(", ")}: same faces, hair and builds, each once, standing or sitting where the moment puts them.`,
+        ` IMAGE 1 is the place, empty, as the camera sees it: make ONE photorealistic photograph of this very place (the same walls, furniture, objects, colours and light) with ${group.map((p) => p.card.name).join(", ")} in it, each once, each in the pose and action the moment gives them (sitting, kneeling, bowing, walking, reaching, turned away: whatever it says), at their true heights.`,
         legend, ` Show: ${doing.slice(0, 300)}`, framing, state,
         plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
         things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
@@ -633,7 +639,7 @@ export async function POST(req: Request) {
       // the check is told the whole group is meant to be there (live, 2026-11-27 20:25: told only of the lead, it failed
       // Miss Spink as "not meant to be present")
       const with_ = group.filter((p) => p.key !== who?.key).map((p) => `${p.card.name} (${bare.includes(p.key) ? "naked" : "dressed"})`);
-      return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
+      return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...bodies, ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: they must be shown NAKED, and drawn in any clothes is false; otherwise judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
     })();
     const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : seenAs, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
     let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs);
