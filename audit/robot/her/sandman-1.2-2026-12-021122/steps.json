@@ -1,0 +1,564 @@
+{
+ "at": "2026-12-02T11:28:31.314Z",
+ "site": "https://library-of-doors.vercel.app",
+ "book": "sandman",
+ "scene": "1.2",
+ "size": "844x390",
+ "model": "claude-haiku-5-5",
+ "steps": [
+  {
+   "n": 1,
+   "act": "tap",
+   "text": "Continue",
+   "think": "Ok nice, a save menu, let's just hit Continue and get back into the Sandman story.",
+   "did_what_i_asked": "yes",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 3.1,
+   "shown": [
+    "Lucienne is gathering the pages…",
+    "Chapter 1 · The Wrong Sister"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 2,
+   "act": "advance",
+   "text": "",
+   "think": "Ok the story's loading, let's see what Lucienne does with these pages.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [
+    "1x",
+    "Hours later, his followers have gone home. Burgess comes back down, alone."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 3,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, Burgess is alone now, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "He sets a lamp on the floor, just outside the chalk, and pulls up a chair."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 4,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, a lamp and a chair, what's he going to do with that, let's see.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "Burgess",
+    "Twenty years of books and blood, to draw that circle. Twenty years."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 5,
+   "act": "advance",
+   "text": "",
+   "think": "Ugh, long speech from Burgess, just tap through it.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "My boy Randall was nineteen. They sent me back his boots."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 6,
+   "act": "advance",
+   "text": "",
+   "think": "Boring sad bit, whose boots are these anyway, just get on with it.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "He leans close to the glass, closer than he would dare if he knew what you were."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 7,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, who is he leaning toward, and why is he so close to the glass, I need to see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 5,
+   "shown": [
+    "He still believes he has caught Death. Speak to him, or stay silent. He will remember either way."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 8,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, he thinks he caught Death, that's funny, let's see what the story does next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [
+    "BurgessSo, creature. You are mine now. Give me what I want, and you will see daylight again. Immortality. Power. My son. Well?",
+    "DRAW THIS",
+    "Say",
+    "Ideas"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 9,
+   "act": "type",
+   "text": "Blinkblinkalakazam, Burgess, you are not so scary now. Show me what you can really do.",
+   "think": "Ha, this creepy old man thinks he owns me, I want to see him squirm for once.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 3.5,
+   "shown": [
+    "YouBlinkblinkalakazam, Burgess, you are not so scary now. Show me what you can really do.",
+    "is thinking"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 10,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh he's actually thinking about it, come on big man show me something good.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "Burgess lifts the lamp and sets it down again, slowly, with a hand that is not quite steady, and begins to murmur in Latin beside the chalk.",
+    "BurgessBlinkblinkalakazam, is it? You mock a circle that has held you twenty years. Very well, creature. Watch what patience costs.",
+    "He grows quieter as he grows dangerous, and his hand trembles on the lamp. He is afraid of me, and he is hiding it.",
+    "is about to speak",
+    "the voice is slow today: the words are above",
+    "I press my palm to the glass and let the candle flames bow toward me.",
+    "Your circle is a cage, Roderick, and I have seen far older cages break.",
+    "Show me, then. Or admit your power is only the shape of your fear."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 11,
+   "act": "type",
+   "text": "*I lean closer to the glass and smirk.* Blinkblinkalakazam, Roderick. Now stop mumbling in Latin and do something.",
+   "think": "He's scared and pretending he isn't, and I love when a grown man's bluff shows.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 3.4,
+   "shown": [
+    "YouI lean closer to the glass and smirk. Blinkblinkalakazam, Roderick. Now stop mumbling in Latin and do something."
+   ],
+   "notes": [],
+   "covered": [
+    "Burgess lifts the lamp and sets it down again, slo  COVERED BY  button.hud-btn \"☰\"",
+    "He grows quieter as he grows dangerous, and his ha  COVERED BY  p.typing.voicing \"Burgess is about to speak the \""
+   ]
+  },
+  {
+   "n": 12,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, Burgess is thinking, let's see what he does with my spell.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 5,
+   "shown": [
+    "The lantern oil sputters, casting long, fractured shadows across the chalk lines on the stone floor.",
+    "BurgessYou test a tether you cannot see, creature, but light and breath are still at my command.",
+    "Ink is finding the paper",
+    "He mistakes iron for eternity, while I am the sleep that will outlive his bones.",
+    "I rest my palm against the cool glass, letting a single star of darkness drift against my skin.",
+    "You speak of power, Roderick, yet you tremble behind your glass like a child in a storm.",
+    "Tell me of your son, Roderick. Is that why you keep me here—to bargain with a ghost?"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 13,
+   "act": "tap",
+   "text": "Tell me of your son, Roderick. Is that why you keep me here—to bargain with a ghost?",
+   "think": "Ooh the ghost is getting sharp with Roderick, let me poke at his son, he will squirm.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "YouTell me of your son, Roderick. Is that why you keep me here—to bargain with a ghost?"
+   ],
+   "notes": [],
+   "covered": [
+    "You test a tether you cannot see, creature, but li  COVERED BY  button.hud-btn \"⤢\""
+   ]
+  },
+  {
+   "n": 14,
+   "act": "tap",
+   "text": "Ideas",
+   "think": "Wait, Burgess is still thinking, so I want to see what my options are before I say anything about Roderick.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "Burgess's hand tightens on the chair back, and the lamp flame bends toward the chalk as though it flinched.",
+    "BurgessRandall was nineteen. They sent me back his boots, creature. Boots. Do not speak his name again, or I shall have the lamps put out.",
+    "For the first time, Burgess cannot hold your gaze.",
+    "He carries the boots more than the boy. I can see the wound through the velvet.",
+    "Say nothing. Just stare at him.",
+    "When I am free, you will beg me for sleep.",
+    "Free me, and you shall have everything you ask.",
+    "You fool. I am not Death. I am Dream, her sister.",
+    "Hide"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 15,
+   "act": "tap",
+   "text": "DRAW THIS",
+   "think": "Ooh, Burgess looks properly creepy with the lamp bending, let me see what the picture looks like.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 47.4,
+   "shown": [
+    "The picture did not come out right. Tap Draw this to try again."
+   ],
+   "notes": [
+    "The picture did not come out right. Tap Draw this to try again."
+   ],
+   "covered": []
+  },
+  {
+   "n": 16,
+   "act": "tap",
+   "text": "DRAW THIS",
+   "think": "Come on, the picture broke, just draw it again already.",
+   "did_what_i_asked": "partly",
+   "confused": true,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 75.6,
+   "shown": [
+    "DRAWING…"
+   ],
+   "notes": [
+    "The picture did not come out right. Tap Draw this to try again."
+   ],
+   "covered": []
+  },
+  {
+   "n": 17,
+   "act": "tap",
+   "text": "Say nothing. Just stare at him.",
+   "think": "Ooh, the boots thing is creepy, I want to see what Dream does when she gets stared down.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "YouSay nothing. Just stare at him."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 18,
+   "act": "tap",
+   "text": "Say",
+   "think": "Okay, I'm not just staring at him forever, I want to say something to him now.",
+   "did_what_i_asked": "partly",
+   "confused": true,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 5,
+   "shown": [
+    "The lantern oil sputters in the draught, casting long, wavering shadows across the floorboards.",
+    "BurgessYou may keep your counsel in the dark, creature. But the circle is mine, and the night is long."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 19,
+   "act": "advance",
+   "text": "Blinkblinkalakazam, Burgess, put the lantern out and let me see what's in the circle",
+   "think": "Ooh the lantern is sputtering, I want Burgess to do something spooky and I want to talk back to him.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 20,
+   "act": "tap",
+   "text": "DRAW THIS",
+   "think": "Ooh, a picture of what's in the circle, that's what I want, show me the creature now.",
+   "did_what_i_asked": "partly",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 11.1,
+   "shown": [
+    "From now on you give him nothing. Not a word, not a flicker."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 21,
+   "act": "advance",
+   "text": "",
+   "think": "Ugh, what is this, a subtitle? Just let it go on.",
+   "did_what_i_asked": "n/a",
+   "confused": true,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "He leaves. He will come back every night for thirty years, and you will never answer him."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 22,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, creepy, he's coming back every night. Let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [
+    "CHAPTER 2 · SEVENTY YEARS",
+    "THE YEARS THAT FOLLOWED"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 23,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, the years that followed, let's see what happens to everyone now.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Season after season, you sit in the glass and do not move. Only your eyes follow the years."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 24,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, she's sitting still in the glass again, creepy, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Upstairs, Burgess never speaks Randall's name again."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 25,
+   "act": "advance",
+   "text": "",
+   "think": "Ugh, Burgess just goes quiet about Randall, sad. Tap on, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Without its queen, the Dreaming begins to fall apart. Your palace crumbles into sand."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 26,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh the palace is crumbling, okay, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "In the waking world, sleep goes wrong. Some people can never sleep again."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 27,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, the sleep thing is creepy, let's see where this goes.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [
+    "Others fall asleep, and cannot wake. The doctors call it the sleeping sickness."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 28,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh the sleeping sickness, creepy, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 5,
+   "shown": [
+    "One of them is a girl in Kent named Unity Kincaid. Beyond the walls of this house, hers is the only dream you can still reach: her sleep never closes, like a door left open, and you, alone in the glass, reach for company."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 29,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, a girl in Kent with a door that never shuts, let's see where this goes.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 30,
+   "act": "advance",
+   "text": "",
+   "think": "Ok the story's moving, what is Unity Kincaid on about, I'm tapping through.",
+   "did_what_i_asked": "n/a",
+   "confused": true,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6.1,
+   "shown": [
+    "From the glass you can still visit the dreams of the house above you. But you can only walk out through a grown dreamer asleep against the glass, and only once the wards wear thin. A child's dream is too small a door."
+   ],
+   "notes": [],
+   "covered": []
+  }
+ ],
+ "quitAt": null,
+ "pictures": {
+  "asked": 4,
+  "held": 0
+ },
+ "slow": [],
+ "events": [],
+ "errors": [],
+ "repeated": [],
+ "lookingBack": {
+  "best": [
+   "Step 9: typing the 'Blinkblinkalakazam' spell at Burgess and feeling the game react to her magic, she enjoyed making the creepy old man squirm.",
+   "Step 11: leaning toward the glass with a smirk and telling Roderick to stop mumbling in Latin, she loved seeing his bluff show.",
+   "Step 19: calling for the lantern to go out and wanting the spooky moment, she was playing along with the story's dark tone.",
+   "Step 7 and 8: the moment Burgess leans close to the glass and thinks he has caught Death made her curious and hooked."
+  ],
+  "annoyed": [
+   "Step 5: long speech from Burgess about Randall, she thought 'Ugh, long speech, just tap through it.'",
+   "Step 6: 'Boring sad bit, whose boots are these anyway, just get on with it.'",
+   "Step 15 and 16: the DRAW THIS picture failed and then took 75 seconds, she was impatient for it to just draw.",
+   "Step 21: a subtitle appeared and she thought 'Ugh, what is this, a subtitle? Just let it go on.'",
+   "Step 25: Burgess going quiet about Randall felt sad and slow, she wanted to keep tapping forward.",
+   "Step 10 and 12: Burgess's replies were slow and stiff, she wanted him to do something rather than keep talking."
+  ],
+  "confused": [
+   "Step 1: she was unsure what the save menu was for and just wanted to get back into the Sandman story.",
+   "Step 14: she wanted to know what her options were before speaking about Roderick, but the choices were unclear.",
+   "Step 19: she typed a spell to put out the lantern but the game gave no visible result, leaving her unsure whether it worked.",
+   "Step 28 to 30: the Unity Kincaid and child's dream door explanation was unclear to her, she just tapped through it wondering what it meant."
+  ],
+  "not_taken_up": [
+   "Step 9: her 'Blinkblinkalakazam' spell was answered by Burgess mocking the circle, not by any visible magic effect she could see working.",
+   "Step 19: her command to put the lantern out and show what's in the circle was ignored; the game just moved on with no lantern change and no reveal of the creature.",
+   "Step 13: her question about Roderick's son and bargaining with a ghost got only a short refusal to speak the name again, not the answer she wanted.",
+   "Step 20: she asked to see the creature with DRAW THIS but got a line about giving him nothing instead of the picture she wanted."
+  ],
+  "would_tell_husband": "The Burgess and Dream scenes were fun when my magic made him squirm, but I got bored of the long speeches and the drawing kept breaking. Next time let my spells actually do something, and skip the slow sad bits.",
+  "score": 5
+ }
+}

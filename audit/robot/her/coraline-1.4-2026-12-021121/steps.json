@@ -1,0 +1,180 @@
+{
+ "at": "2026-12-02T11:22:28.654Z",
+ "site": "https://library-of-doors.vercel.app",
+ "book": "coraline",
+ "scene": "1.4",
+ "size": "844x390",
+ "model": "claude-haiku-5-5",
+ "steps": [
+  {
+   "n": 1,
+   "act": "tap",
+   "text": "Continue",
+   "think": "Ok just pick up where i left off, no need to restart anything.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3.1,
+   "shown": [
+    "Lucienne is gathering the pages…",
+    "Chapter 2 · Tea leaves"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 2,
+   "act": "advance",
+   "text": "",
+   "think": "Ok the page is loading, just tap through it already.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 3,
+   "act": "advance",
+   "text": "",
+   "think": "Nothing to do here, so I'm just tapping through to see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "1x",
+    "You wake. The dream is gone, and the window is white with fog."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 4,
+   "act": "advance",
+   "text": "",
+   "think": "Ok the dream ended, let me see what happens when I tap through.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6.1,
+   "shown": [
+    "You pull them on, and go out into it."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 5,
+   "act": "advance",
+   "text": "",
+   "think": "no text box and no real choice, so i just tap to keep the story going, wonder what's out there.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 6,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, a fancy entrance, let's see what she does.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Miss Forcible, the other actress, is close behind with the shopping."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 7,
+   "act": "advance",
+   "text": "",
+   "think": "Ok, the shopping lady is coming, let's just see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Miss Forcible",
+    "You'd have to be an explorer to go out in this."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 8,
+   "act": "advance",
+   "text": "",
+   "think": "Miss Forcible in a dress for the rain, she's so pretty, let's see what she does next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 5,
+   "shown": [
+    "This part is yours. Type or tap what you do, and the story writes what happens next. It moves on by itself when you reach what comes next in the story, or walk away, or tap Walk on.",
+    "Got it",
+    "YOUR TURN",
+    "WALK ON ›",
+    "The fog is thick enough to lose the house in. The two actresses are in no hurry to go in. What do you do?",
+    "What was it like, being on the stage?",
+    "*I walk into the fog until the house disappears.*",
+    "*I climb the first few stone steps.*",
+    "Do it"
+   ],
+   "notes": [],
+   "covered": []
+  }
+ ],
+ "quitAt": null,
+ "pictures": {
+  "asked": 0,
+  "held": 0
+ },
+ "slow": [],
+ "events": [],
+ "errors": [],
+ "repeated": [],
+ "lookingBack": {
+  "best": [
+   "Step 5: Miss Spink's entrance out of the fog in burgundy velvet and fur felt like a fun reveal",
+   "Step 6: the fancy entrance and wanting to see what the other actress does next",
+   "Step 7: Miss Forcible looking pretty and the shopping lady coming through the fog"
+  ],
+  "annoyed": [
+   "Step 2: the page was just loading, so I had to keep tapping through it",
+   "Step 3: nothing to do here, just tapping through to see what happens",
+   "Step 4: tapping through after the dream ended, waiting for something to happen",
+   "Step 5: no text box and no real choice, so I kept tapping to keep it going",
+   "Step 8: the choices came up only at the very end, after a lot of tapping"
+  ],
+  "confused": [
+   "Step 1: what the game picked back up from, since I had to tap Continue without knowing where I was",
+   "Step 8: whether the typed box was mine to write in or just a prompt, and what 'Walk on' meant compared to the choices"
+  ],
+  "not_taken_up": [
+   "Step 8: 'What was it like, being on the stage?' was offered as a choice but nobody answered it when I was looking at the actresses, so it felt ignored",
+   "Step 8: I never got to type anything in the 'YOUR TURN' box, so my own words were never picked up at all"
+  ],
+  "would_tell_husband": "The fog and the entrances were pretty but I spent almost the whole thing just tapping through with no real say. Give me an actual choice earlier and I'd stay longer.",
+  "score": 4
+ }
+}

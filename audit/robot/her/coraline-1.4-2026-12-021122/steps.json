@@ -1,0 +1,578 @@
+{
+ "at": "2026-12-02T11:27:29.588Z",
+ "site": "https://library-of-doors.vercel.app",
+ "book": "coraline",
+ "scene": "1.4",
+ "size": "844x390",
+ "model": "claude-haiku-5-5",
+ "steps": [
+  {
+   "n": 1,
+   "act": "tap",
+   "text": "Continue",
+   "think": "Ok just pick up where i left off, no faff.",
+   "did_what_i_asked": "yes",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4.1,
+   "shown": [
+    "1x",
+    "You wake. The dream is gone, and the window is white with fog."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 2,
+   "act": "advance",
+   "text": "",
+   "think": "Okay the dream's gone, what's the window fog thing, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Blue hooded coat. Red scarf. Yellow wellingtons."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 3,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh a little blue hooded coat, I'm going to see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "You pull them on, and go out into it."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 4,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, the story's moving, I'll just tap to see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Miss Spink comes out of the fog in burgundy velvet and fur, making an entrance."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 5,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, Miss Spink making an entrance, let's see what she does.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "Miss Forcible, the other actress, is close behind with the shopping."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 6,
+   "act": "advance",
+   "text": "",
+   "think": "Ok, the shopping lady is coming, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "Miss Forcible",
+    "You'd have to be an explorer to go out in this."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 7,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh Miss Forcible's in an explorer outfit now, let's see where this goes.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 5,
+   "shown": [
+    "This part is yours. Type or tap what you do, and the story writes what happens next. It moves on by itself when you reach what comes next in the story, or walk away, or tap Walk on.",
+    "Got it",
+    "YOUR TURN",
+    "WALK ON ›",
+    "The fog is thick enough to lose the house in. The two actresses are in no hurry to go in. What do you do?",
+    "What was it like, being on the stage?",
+    "*I walk into the fog until the house disappears.*",
+    "*I climb the first few stone steps.*",
+    "Do it"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 8,
+   "act": "tap",
+   "text": "*I climb the first few stone steps.*",
+   "think": "Okay the fog is creepy but I want to see what's in that house, so up the steps I go.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "You*I climb the first few stone steps.*",
+    "The house is deciding what happens"
+   ],
+   "notes": [],
+   "covered": [
+    "Your turn  COVERED BY  div.deck-tray \"1x\"",
+    "The fog is thick enough to lose the house in. The   COVERED BY  div.deck-tray \"1x\""
+   ]
+  },
+  {
+   "n": 9,
+   "act": "advance",
+   "text": "WALK ON ›",
+   "think": "Okay, the steps are behind me now, let's see what this house does next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6.1,
+   "shown": [
+    "Miss SpinkMiss Auri—really, dear, if you mean to go up there, at least do not slip and break your pretty neck for an old man's nonsense, because then Miriam would say I let a perfectly good audience perish in the fog.",
+    "HEAR AGAIN",
+    "DRAW THIS"
+   ],
+   "notes": [],
+   "covered": [
+    "Type or tap what you do, and the story writes what  COVERED BY  button.deck-tab",
+    "Your turn  COVERED BY  div.deck-tray \"1x\""
+   ]
+  },
+  {
+   "n": 10,
+   "act": "tap",
+   "text": "DRAW THIS",
+   "think": "Ooh the old man's on a foggy stage and he wants me to draw something, let me see what I get.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "DRAWING…",
+    "Ink is finding the paper"
+   ],
+   "notes": [],
+   "covered": [
+    "This part is yours.  COVERED BY  button.deck-tab",
+    "Type or tap what you do, and the story writes what  COVERED BY  button.deck-tab",
+    "Your turn  COVERED BY  div.deck-tray \"1x\""
+   ]
+  },
+  {
+   "n": 11,
+   "act": "advance",
+   "text": "WALK ON ›",
+   "think": "Ugh, the drawing is still loading, I just want the story to keep going.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6,
+   "shown": [
+    "You go up three slick steps before the white closes round the turn of the stair. Below, Miss Spink's breath catches sharply. Miss Forcible has stopped by the cellar path and is looking up at you as if measuring the distance, not the warning."
+   ],
+   "notes": [],
+   "covered": [
+    "Your turn  COVERED BY  div.deck-tray \"1x\"",
+    "Miss Spink  COVERED BY  div.deck-tray \"1x\"",
+    "Miss Auri—really, dear, if you mean to go up there  COVERED BY  div.deck-tray \"1x\""
+   ]
+  },
+  {
+   "n": 12,
+   "act": "tap",
+   "text": "WALK ON ›",
+   "think": "Ooh the fog is creepy, let's see what's up those steps, go go.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Mr Bobo, from the top flat, comes slowly down the outside steps with a milk bottle, and comes to find you."
+   ],
+   "notes": [],
+   "covered": [
+    "Your turn  COVERED BY  div.deck-tray \"1x\"",
+    "Miss Spink  COVERED BY  div.deck-tray \"1x\"",
+    "Miss Auri—really, dear, if you mean to go up there  COVERED BY  div.steer-how \"This part is yours. Type or ta\"",
+    "Miss Auri—really, dear, if you mean to go up there  COVERED BY  div.deck-tray \"1x\"",
+    "Hear again  COVERED BY  button.deck-tab",
+    "You go up three slick steps before the white close  COVERED BY  div.deck-tray \"1x\""
+   ]
+  },
+  {
+   "n": 13,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, Mr Bobo is coming down with a milk bottle, let's see what he does.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 6.1,
+   "shown": [
+    "His moustache tickles your ear."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 14,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, his moustache tickling my ear, that's a bit silly, let's see what happens next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Mr Bobo",
+    "The mice have a message for you, Audrey."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 15,
+   "act": "advance",
+   "text": "",
+   "think": "Mr Bobo with a message for me, ha, what are the mice up to now.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Do not go through the door. Which door, they do not say."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 16,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, a warning about a door. Which door, though? Tap on, I want to know.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Audrey. No. The mice say Aurie. Mice are very particular."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 17,
+   "act": "advance",
+   "text": "",
+   "think": "Mice are very particular, fine, it's Aurie, I'll let it play.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Mr BoboThe mice are never wrong, Audrey. About doors. About names, perhaps.",
+    "Say",
+    "Ideas"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 18,
+   "act": "tap",
+   "text": "DRAW THIS",
+   "think": "Ooh Mr Bobo's talking about doors and names, I wanna see what picture the game makes of that.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 75.6,
+   "shown": [],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 19,
+   "act": "tap",
+   "text": "Say",
+   "think": "Ooh the mice know about doors and names, I wanna see what Mr Bobo says next.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 8.1,
+   "shown": [
+    "The picture did not come out right. Tap Draw this to try again."
+   ],
+   "notes": [
+    "The picture did not come out right. Tap Draw this to try again."
+   ],
+   "covered": []
+  },
+  {
+   "n": 20,
+   "act": "type",
+   "text": "Blinkblinkalakazam, draw me that picture again, Mr Bobo!",
+   "think": "Ugh the picture broke, fix it, I want to see the mice properly.",
+   "did_what_i_asked": "n/a",
+   "confused": true,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 3.5,
+   "shown": [
+    "YouBlinkblinkalakazam, draw me that picture again, Mr Bobo!",
+    "is thinking"
+   ],
+   "notes": [
+    "The picture did not come out right. Tap Draw this to try again."
+   ],
+   "covered": []
+  },
+  {
+   "n": 21,
+   "act": "advance",
+   "text": "",
+   "think": "Ooh, Mr Bobo's drawing again, let's see what he's done this time.",
+   "did_what_i_asked": "partly",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "still coming, one moment…"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 22,
+   "act": "advance",
+   "text": "",
+   "think": "Still loading, ugh, come on, I want to see Mr Bobo draw again.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "The old man's hand tightens on the milk bottle, and he glances up at his dark window. Water drips steadily from the trees into the fog.",
+    "Mr BoboBlinkblinkalakazam! Ha! You say it like a magician's girl. Very well, the picture. But the mice must agree first, Audrey, and they are artists, they sulk.",
+    "He is playing, and I am playing back. Fine. I can play.",
+    "is about to speak",
+    "the voice is slow today: the words are above",
+    "I hold out my hand for the picture.",
+    "Which picture, Mr Bobo? Show me first.",
+    "How do you train mice?"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 23,
+   "act": "type",
+   "text": "Mr Bobo i said Blinkblinkalakazam not Audrey. Now show me the picture or the mice get cooked",
+   "think": "He keeps calling me Audrey like the other one does, so I'll remind him who's holding the wand here.",
+   "did_what_i_asked": "partly",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3.5,
+   "shown": [
+    "YouMr Bobo i said Blinkblinkalakazam not Audrey. Now show me the picture or the mice get cooked"
+   ],
+   "notes": [],
+   "covered": [
+    "Blinkblinkalakazam! Ha! You say it like a magician  COVERED BY  button.hud-btn"
+   ]
+  },
+  {
+   "n": 24,
+   "act": "advance",
+   "text": "",
+   "think": "Ugh, he's still stalling, but I'll tap through and see if the picture finally shows up.",
+   "did_what_i_asked": "no",
+   "confused": false,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 6.1,
+   "shown": [],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 25,
+   "act": "advance",
+   "text": "",
+   "think": "Ugh, still waiting on Mr Bobo, just tap through.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 2,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "The old man's moustache lifts, and he tucks the milk bottle tighter under his arm. Water drips steadily from the bare trees onto the steps.",
+    "Mr BoboBlinkblinkalakazam! Yes, yes, forgive old Bobo. Will you wait on the steps with me, Aurie?"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 26,
+   "act": "tap",
+   "text": "DRAW THIS",
+   "think": "Ooh, Bobo's being all cute and sorry, I wanna see what he looks like when I draw him.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 4,
+   "quit": false,
+   "answeredIn": 9.1,
+   "shown": [
+    "YOUR CHOICE",
+    "It's Aurie. Not Audrey.",
+    "Undo"
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 27,
+   "act": "advance",
+   "text": "It's Aurie. Not Audrey.",
+   "think": "Ugh, they keep getting my name wrong, I'm tapping the right line so the story gets it.",
+   "did_what_i_asked": "partly",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 4,
+   "shown": [
+    "He goes back up the steps, very slowly."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 28,
+   "act": "advance",
+   "text": "",
+   "think": "Ok he's going back up the steps slowly, let it play.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "You follow the two actresses down to their flat."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 29,
+   "act": "advance",
+   "text": "",
+   "think": "Okay, the actresses are walking down to their flat, let's see where this goes.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "Miss Spink",
+    "Come in, dear, come in. Mind the dog."
+   ],
+   "notes": [],
+   "covered": []
+  },
+  {
+   "n": 30,
+   "act": "advance",
+   "text": "",
+   "think": "Oh it's Miss Spink, the dog's in the way, let's just see what she says.",
+   "did_what_i_asked": "n/a",
+   "confused": false,
+   "mood": 3,
+   "quit": false,
+   "answeredIn": 3,
+   "shown": [
+    "The flat below smells of furniture polish and dog."
+   ],
+   "notes": [],
+   "covered": []
+  }
+ ],
+ "quitAt": null,
+ "pictures": {
+  "asked": 5,
+  "held": 0
+ },
+ "slow": [],
+ "events": [],
+ "errors": [],
+ "repeated": [],
+ "lookingBack": {
+  "best": [
+   "Step 8: she chose to climb the stone steps and liked that the story responded to her pick.",
+   "Step 9-12: Miss Spink's warning and Mr Bobo coming down with the milk bottle pulled her forward into the mystery.",
+   "Step 20-23: she got to cast a Blinkblinkalakazam spell at Mr Bobo and enjoyed bossing him around when he stalled."
+  ],
+  "annoyed": [
+   "Step 1-2: the dream vanishing into fog felt abrupt, she wanted to pick up where she left off without a faff.",
+   "Step 18-22: the picture kept loading and breaking, 'ugh the picture broke, fix it', and the wait of 75 seconds was too long.",
+   "Step 22: the voice was slow and the words were above, 'still loading, ugh, come on'.",
+   "Step 24-25: Mr Bobo kept stalling with more talk when she wanted the picture now.",
+   "Step 15-17: the mice being fussy about her name, 'mice are very particular', felt like a joke that dragged."
+  ],
+  "confused": [
+   "Step 2: what the window fog thing meant after the dream was gone.",
+   "Step 15: which door the mice meant, 'which door, they do not say', she wanted to know which door.",
+   "Step 7: the fog and what the house was deciding, the 'house is deciding what happens' line left her unsure."
+  ],
+  "not_taken_up": [
+   "Step 20: her Blinkblinkalakazam spell to redraw the picture was ignored at first and the picture still didn't come out, she wanted it to work.",
+   "Step 23: her demand to show the picture or the mice get cooked was met with more stalling rather than the picture.",
+   "Step 27: she tapped the line correcting her name to Aurie, and the story moved on without really acknowledging it.",
+   "Step 19: 'The picture did not come out right' refused her the picture she wanted to see."
+  ],
+  "would_tell_husband": "The fog story was spooky and I liked the steps and Mr Bobo, but the drawings kept breaking and taking forever, which killed the mood. Fix the picture loading and let my spells actually work and I'll play it again.",
+  "score": 6
+ }
+}
