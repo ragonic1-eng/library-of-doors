@@ -112,7 +112,10 @@ const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 const BY_MAJORITY = ["no_sex_act", "heroine_pov", "people_match"];
 const ONE_IS_ENOUGH: string[] = [];
 // GLM left the default line on 2026-12-03: its gateway channel refuses every nude picture unseen ("sensitive content").
-const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "gemini-3.8-flash,qwen3.8-flash,grok-4.5").split(",").map((m) => m.trim()).filter(Boolean);
+// Timed the same day on three of the theatre's nude pictures: Gemini 3 Flash (preview) 4 s, Gemini 3 Flash 4 to 11 s,
+// Doubao Seed mini 5 to 8 s, Grok 4.5 7 to 18 s answered every time; Gemini 3.8 Flash took 10 s and was cut off live,
+// Qwen 3.8 Flash refuses nude pictures, GPT and Claude Haiku 4.5 refuse them, Grok 4.6 and 4.7 did not answer in 30 s.
+const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "gemini-3-flash-preview,gemini-3-flash,doubao-seed-2-0-mini-260428,grok-4.5").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 

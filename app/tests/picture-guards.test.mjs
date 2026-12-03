@@ -92,6 +92,9 @@ test("the checker holes of 2026-12-03: no third vote keeps 'wrong person'; an un
   assert.match(route, /const tries: \[string, object\]\[\] = onlyRefs && multi\.length \? multi :/);
   assert.equal((route.match(/, leadBare\) : null;|multiRefs, leadBare\);/g) ?? []).length, 2, "both Venice calls");
   assert.doesNotMatch(route, /MODEL_PICTURE_GATE_TIE \?\? "glm/, "GLM refuses nude pictures unseen");
+  const tie = route.match(/MODEL_PICTURE_GATE_TIE \?\? "([^"]+)"/)[1].split(",");
+  for (const m of ["qwen3.8-flash", "gemini-3.8-flash", "glm-5.3-flash"]) assert.ok(!tie.includes(m), `${m} refuses nude pictures or is too slow to break a tie`);
+  assert.equal(tie[0], "gemini-3-flash-preview", "the fastest that answered every time (4 s)");
 });
 
 test("no two different people share one sheet: the young doubles each have their own (2026-12-03: Young Miss Forcible's face was cut from a sheet of both actresses, and came out as Miss Spink's body)", async () => {
