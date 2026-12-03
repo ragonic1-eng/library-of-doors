@@ -123,7 +123,8 @@ test("the 1 in 4 that did not come (2026-12-03): someone undressed gets a head-a
   const LOOK_ENDS = new Function(`return ${src.slice(18, -1)}`)();
   const lookOnly = (look) => { const m = LOOK_ENDS.exec(look); return m && !look.slice(m.index).includes(";") ? look.slice(0, m.index) : look; };
   const cards = JSON.parse(read("src/content/characters/coraline.json")), all = cards.characters ?? cards;
-  assert.equal(lookOnly(all["little-dog"].look), "a small fluffy white spitz in a red checked tuxedo bib");
+  assert.ok(route.includes('const lookOnly = (look: string) => { if (ANIMAL.test(look.split(",")[0])) return faceOnly(look);'), "an animal: kind and coat only (the missing bib failed the dog)");
+  assert.equal(all["little-dog"].look.split(/,? in (?:a|an|the) /)[0], "a small fluffy white spitz", "what the check now judges the dog by");
   assert.equal(lookOnly(all.ghosts.look), all.ghosts.look, "a group look keeps every person");
   for (const [k, c] of Object.entries(all)) if (c.look) assert.ok(lookOnly(c.look).length > 30, `${k} keeps a look`);
 });

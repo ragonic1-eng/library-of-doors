@@ -70,7 +70,10 @@ const PLANNERS = (process.env.MODEL_PICTURE_PLAN ?? "gpt-5.4-mini,gemini-3.6-fla
 // spitz in a red checked tuxedo bib, sitting in a red velvet theatre seat, a little torch beside it"): the checker judged
 // that as the look, and failed every theatre picture where the dog stood on the stage ("wrong person", live 2026-12-03).
 const LOOK_ENDS = /,\s*(?:sitting|seated|standing|lying|kneeling|perched|leaning|holding|carrying|clutching|beside|next to|on (?:a|the|its|her|his) (?:seat|chair|lap|shoulder)|with (?:a|its|her|his) (?:little )?(?:torch|lamp|box|cup))\b|,\s*[a-z ]{0,20}\b(?:beside|next to) (?:it|her|him|them)\b/;
-const lookOnly = (look: string) => { const m = LOOK_ENDS.exec(look); return m && !look.slice(m.index).includes(";") ? look.slice(0, m.index) : look; }; // only the last clause: a group look goes on after ";" with the next person
+// An animal is judged by its kind and coat only, as the check itself says: "a red checked tuxedo bib" missing failed the
+// dog as "wrong person" in 3 of the 5 theatre pictures refused after the slip was fixed (live, 2026-12-03).
+const ANIMAL = /\b(?:dog|puppy|spitz|terrier|poodle|cat|kitten|rat|mouse|raven|crow|bird|fox|horse|owl)\b/i;
+const lookOnly = (look: string) => { if (ANIMAL.test(look.split(",")[0])) return faceOnly(look); const m = LOOK_ENDS.exec(look); return m && !look.slice(m.index).includes(";") ? look.slice(0, m.index) : look; }; // only the last clause: a group look goes on after ";" with the next person
 // The face, hair and build of a look, never its clothes. Cutting at "in a" / "wearing" was not enough: Young Miss
 // Forcible's look lists "an ivory silk slip gown with a sheer translucent bodice" in the same comma list as her face, so
 // Venice was told "Young Miss Forcible (... an ivory silk slip gown ...), naked" and drew the slip (live, 2026-12-03: most
