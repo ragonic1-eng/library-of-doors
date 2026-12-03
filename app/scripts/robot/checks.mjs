@@ -2,6 +2,9 @@
 /** Words that sit over other words: visible text boxes that overlap and are not one inside the other. */
 export const OVERLAP = `(() => {
   const boxes = [];
+  // Words scrolled out of a box that scrolls (free play's lines above the newest) are not shown, so not covered
+  // (2026-12-02: upright, her own scrolled-off line was reported under the how-to card).
+  const clipped = (el, r) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.overflowY === "visible" && s.overflowX === "visible") continue; const c = a.getBoundingClientRect(); const seen = Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top); if (seen < r.height * 0.5) return true; } return false; };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const t = n.textContent.replace(/\\s+/g, " ").trim(); if (t.length < 3) continue;
@@ -9,7 +12,7 @@ export const OVERLAP = `(() => {
     if (s.visibility === "hidden" || s.display === "none" || +s.opacity < 0.2) continue;
     let o = el, faded = false; while (o) { if (+getComputedStyle(o).opacity < 0.2) { faded = true; break; } o = o.parentElement; } if (faded) continue;
     const range = document.createRange(); range.selectNodeContents(n);
-    for (const r of range.getClientRects()) if (r.width > 4 && r.height > 6 && r.bottom > 0 && r.top < innerHeight) boxes.push({ el, t: t.slice(0, 50), r: { l: r.left, t: r.top, w: r.width, h: r.height } });
+    for (const r of range.getClientRects()) if (r.width > 4 && r.height > 6 && r.bottom > 0 && r.top < innerHeight && !clipped(el, r)) boxes.push({ el, t: t.slice(0, 50), r: { l: r.left, t: r.top, w: r.width, h: r.height } });
   }
   // Words under a full-screen layer (the title art, the scene's picture, the "turn your phone" screen) are hidden, not
   // overlapped: she cannot see them, so they are left out.
@@ -44,6 +47,7 @@ export const OVERLAP = `(() => {
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
     if (r.width < 4 || r.height < 4 || s.visibility === "hidden" || s.display === "none" || r.bottom < 0 || r.top > innerHeight) continue;
     let faded = false; for (let o = el; o; o = o.parentElement) if (+getComputedStyle(o).opacity < 0.2) { faded = true; break; } if (faded) continue;
+    if (clipped(el, r)) continue; // scrolled out of its box: not on screen to tap
     const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     if (!top || top === el || el.contains(top) || top.contains(el) || !paints(top)) continue;
     let hidden = false; for (let e = top; e && e !== document.body; e = e.parentElement) if (big(e) && !e.contains(el)) { hidden = true; break; } if (hidden) continue;

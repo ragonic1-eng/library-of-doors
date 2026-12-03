@@ -131,10 +131,11 @@ video.film { background: transparent; }
   background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 70%, transparent);
 }
 /* The talk never grows up under the round buttons (play as her, 2026-12-02: two wait notes, a thought, three offers and
-   the text box pushed Burgess's line under the eye button): it stops below them and the lines scroll, newest in view. */
-.talk:not(.imagine) { max-height: calc(100dvh - 2.5dvh - 64px - env(safe-area-inset-top)); display: flex; flex-direction: column; }
-.talk:not(.imagine) > * { flex-shrink: 0; }
-.talk:not(.imagine) > .transcript { flex: 0 1 auto; min-height: 2.6em; overflow-y: auto; overscroll-behavior: contain; }
+   the text box pushed Burgess's line under the eye button): it stops below them and the lines scroll, newest in view.
+   Free play too (robot, phone upright, 2026-12-02: its how-to card sat under the buttons). */
+.talk { max-height: calc(100dvh - 2.5dvh - 64px - env(safe-area-inset-top)); display: flex; flex-direction: column; }
+.talk > * { flex-shrink: 0; }
+.talk > .transcript { flex: 0 1 auto; min-height: 2.6em; overflow-y: auto; overscroll-behavior: contain; }
 .transcript p { margin: 0.35rem 0; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.45; text-shadow: 0 1px 4px #000; }
 .transcript .who { color: var(--accent); margin-right: 0.6em; font-variant: small-caps; letter-spacing: 0.05em; }
 /* A character's own line inside the film: their name, as in the talk, so she knows who is speaking. */
@@ -321,6 +322,8 @@ button.ghost { border-color: transparent; color: var(--dim); }
 .touch button { min-height: 44px; }
 .touch .options button { padding: 0.9rem 1rem; }
 .talk, .choose { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom)); padding-left: max(clamp(1rem, 6vw, 5rem), env(safe-area-inset-left)); padding-right: max(clamp(1rem, 6vw, 5rem), env(safe-area-inset-right)); }
+/* Phone upright: the drawer's tab (30 px, left edge) covered the first letters of a speaker's name. */
+@media (orientation: portrait) { .talk, .choose { padding-left: max(2.6rem, env(safe-area-inset-left)); } }
 .options { max-height: 42dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
 /* Short landscape phone (about 450px tall): tighter panel so the picture stays visible */

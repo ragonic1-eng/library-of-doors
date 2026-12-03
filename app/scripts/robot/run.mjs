@@ -72,11 +72,15 @@ async function walk(spec, [size, width, height]) {
     const save = { name: "Aurie", traits: { mercy: 0, loyalty: 0, courage: 0, faith: 0 }, relics: [], completed: [], flags: {}, vars: {}, memory: [], relations: {}, echoes: [], position: spec.scene ? { book: spec.book, scene: spec.scene } : null, places: spec.scene ? { [spec.book]: spec.scene } : {} };
     await evaluate(b.send, `localStorage.setItem("library-of-doors.profile.v1", ${JSON.stringify(JSON.stringify(save))}); localStorage.setItem("lod.dedication", "1"); true`);
     await b.send("Page.navigate", { url: spec.book ? `${SITE}/play/${spec.book}` : SITE }); await sleep(spec.settle ?? 4000);
+    // Upright, "Turn your phone sideways" can come after the step that would dismiss it (2026-12-02: the cellar and the
+    // cat walks stood behind it): it is dismissed whenever it is up, as she would.
+    const upright = async () => { try { if (height > width && (await evaluate(b.send, `document.body.innerText.includes("Carry on upright anyway")`))) { await tap(b.send, { text: "Carry on upright anyway" }); await sleep(1000); } } catch { /* page changing */ } };
     for (const [i, s] of spec.steps.entries()) {
       const where = `step ${i + 1}`;
+      await upright();
       if (s.tap) { if (!(await tap(b.send, typeof s.tap === "string" ? { text: s.tap } : s.tap)) && !s.optional) problems.push(`${where}: nothing to tap for ${JSON.stringify(s.tap)}`); await sleep(s.after ?? 800); }
       else if (s.wait) await sleep(s.wait);
-      else if (s.waitFor) { const t0 = Date.now(); let seen = false; while (Date.now() - t0 < (s.within ?? 60_000)) { if ((await evaluate(b.send, "document.body.innerText")).toLowerCase().includes(s.waitFor.toLowerCase())) { seen = true; break; } await sleep(500); } if (!seen && !s.optional) problems.push(`${where}: "${s.waitFor}" never appeared`); }
+      else if (s.waitFor) { const t0 = Date.now(); let seen = false; while (Date.now() - t0 < (s.within ?? 60_000)) { await upright(); if ((await evaluate(b.send, "document.body.innerText")).toLowerCase().includes(s.waitFor.toLowerCase())) { seen = true; break; } await sleep(500); } if (!seen && !s.optional) problems.push(`${where}: "${s.waitFor}" never appeared`); }
       else if (s.fill) { await tap(b.send, { selector: s.fill.selector ?? "textarea, input[type=text], input:not([type])" }); await b.send("Input.insertText", { text: s.fill.text }); await sleep(300); }
       else if (s.press) { await b.send("Input.dispatchKeyEvent", { type: "keyDown", key: s.press, code: s.press, windowsVirtualKeyCode: s.press === "Enter" ? 13 : 0 }); await b.send("Input.dispatchKeyEvent", { type: "keyUp", key: s.press, code: s.press }); await sleep(500); }
       else if (s.shot) {

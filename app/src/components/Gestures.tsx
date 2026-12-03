@@ -480,7 +480,7 @@ export function DuelPad({ prompt, foe, rounds, within, done, paused, onWrong, on
   prompt: string;
   done?: string;
   foe: string;
-  rounds: { line: string; options: string[]; answer: number }[];
+  rounds: { line: string; options: string[]; answer: number; also?: number[] }[];
   within: number;
   onWrong?: () => void;
   onFail?: () => void;
@@ -490,6 +490,7 @@ export function DuelPad({ prompt, foe, rounds, within, done, paused, onWrong, on
   const [tries, setTries] = useState(0); // a fresh shuffle and a fresh timer for every round of every attempt
   const [verdict, setVerdict] = useState<"right" | "wrong" | null>(null);
   const [won, setWon] = useState(false);
+  const [held, setHeld] = useState<number | null>(null); // the answer that won this round
   const over = useRef(false);
   const r = rounds[round];
   const [order, setOrder] = useState(() => shuffled(rounds[0].options.map((_, i) => i)));
@@ -506,7 +507,8 @@ export function DuelPad({ prompt, foe, rounds, within, done, paused, onWrong, on
   useClock(pace, !!paused, wrong, [round, tries, verdict], !!verdict);
   const pick = (i: number) => {
     if (over.current || verdict) return;
-    if (i !== r.answer) { wrong(); return; }
+    if (i !== r.answer && !(r.also ?? []).includes(i)) { wrong(); return; }
+    setHeld(i);
     setVerdict("right");
     uiSound("tap");
     setTimeout(() => {
@@ -519,11 +521,11 @@ export function DuelPad({ prompt, foe, rounds, within, done, paused, onWrong, on
       <p className="duel-prompt">{prompt}</p>
       {!verdict && <TimeBar key={`${round}-${tries}`} ms={pace} />}
       <p className="duel-round" aria-hidden="true">{rounds.map((_, i) => <i key={i} className={i < round || (i === round && verdict === "right") ? "won" : i === round ? "now" : ""} />)}</p>
-      <p className="duel-foe"><span className="duel-name">{foe}</span>{won ? done : verdict === "wrong" ? (onFail ? "That is not an answer." : "Wrong. Again, from the start.") : r.line}</p>
+      <p className="duel-foe"><span className="duel-name">{foe}</span>{won ? done : verdict === "wrong" ? (onFail ? "That is not an answer." : "Ha. Not good enough. Again, from the top.") : r.line}</p>
       <ul className="duel-options">
         {order.map((i) => (
           <li key={`${round}-${tries}-${i}`}>
-            <button type="button" className={verdict === "right" && i === r.answer ? "won" : ""} onClick={() => pick(i)} disabled={!!verdict}>{r.options[i]}</button>
+            <button type="button" className={verdict === "right" && i === held ? "won" : ""} onClick={() => pick(i)} disabled={!!verdict}>{r.options[i]}</button>
           </li>
         ))}
       </ul>

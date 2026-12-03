@@ -76,10 +76,18 @@ export function remember(p: Profile, note: string | null | undefined): Profile {
 const short = (s: string, n: number) => { const t = s.replace(/\*/g, "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t; };
 
 /** She said or did something in front of these people: it is kept, for them and for the storyteller (80 a book). */
-export function witness(p: Profile, bookId: string, sc: { id: string; title: string; where?: string }, by: string[], her: string, then?: string | null): Profile {
+export function witness(p: Profile, bookId: string, sc: { id: string; title: string; where?: string; conversation?: { where?: string } }, by: string[], her: string, then?: string | null): Profile {
   if (!short(her, 10)) return p;
-  const item = { id: sc.id, at: sc.where ?? sc.title, by: [...new Set(by)], her: short(her, 170), ...(then && short(then, 10) ? { then: short(then, 150) } : {}) };
+  const item = { id: sc.id, at: sc.conversation?.where ?? sc.where ?? sc.title, by: [...new Set(by)], her: short(her, 170), ...(then && short(then, 10) ? { then: short(then, 150) } : {}) };
   return { ...p, recall: { ...(p.recall ?? {}), [bookId]: [...(p.recall?.[bookId] ?? []), item].slice(-80) } };
+}
+
+/** A save from before talks had their own place: memories of a talk filed under its scene's room move to the talk's. */
+export function refile(p: Profile, book: Pick<Book, "id" | "scenes">): Profile {
+  const all = p.recall?.[book.id];
+  const talkAt = (r: { id?: string; at: string }) => { const sc = r.id ? book.scenes[r.id] : undefined; return sc?.conversation?.where && r.at === sc.where ? sc.conversation.where : null; };
+  if (!all?.some(talkAt)) return p;
+  return { ...p, recall: { ...p.recall, [book.id]: all.map((r) => ({ ...r, at: talkAt(r) ?? r.at })) } };
 }
 
 /** What is remembered of her in a book: all of it (the storyteller), or only what `who` was there for. */

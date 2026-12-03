@@ -81,6 +81,9 @@ export interface DuelRound {
   line: string; // what the foe says
   options: string[]; // her three answers, shown shuffled
   answer: number; // which of `options` wins
+  // other answers that also hold her ground, in another way (playthrough C25, 2026-11-15: a gentler or cheekier Aurie
+  // was told "Wrong" for an answer that stood up to them)
+  also?: number[];
 }
 /** A choice made with the body: keep holding to the end for one choice, let go early for another. */
 export interface HoldChoice {
@@ -151,6 +154,9 @@ export interface Conversation {
   suggestions?: string[]; // extra lines offered under Ideas that keep the talk going (questions, not exits)
   senses?: string[]; // what can be smelt, touched or heard in this room (second reply rules: one in every reply)
   watchers?: string[]; // who else remembers this talk: the people a joint character is made of, or someone listening
+  // Where the talk itself happens when it is not the scene's room (a dream she reaches into): memories of it are filed
+  // here (play, 2026-11-15 C24: old Alex placed the boy's kite "in the cellar, not the garden").
+  where?: string;
   // Sure-fire exits checked by the server after the model answers: when her line matches `player` (and the
   // character's previous line matches `afterCharacter`, if given), the scene ends on `exit` whatever the model said.
   triggers?: { exit: string; player: string; afterCharacter?: string }[];

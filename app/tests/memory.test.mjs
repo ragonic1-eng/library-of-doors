@@ -74,5 +74,5 @@ test('Alex at eight, at thirty-one and at seventy is one man with one memory of 
   const p = witness(newProfile(), 'sandman', other('sandman')['1.3a'], ['alex-child'], 'Your father keeps the key in the clock.');
   const person = (k) => cards[k]?.person ?? k;
   assert.equal(recallOf(p, 'sandman').filter((r) => r.by.some((w) => person(w) === person('alex-old'))).length, 1);
-  assert.equal(recallLine(recallOf(p, 'sandman')[0]).startsWith('- In the cellar at Fawney Rig'), true);
+  assert.equal(recallLine(recallOf(p, 'sandman')[0]).startsWith("- In Alex's dream of the walled garden"), true); // where it happened, not the scene's room (C24, the kite)
 });

@@ -437,8 +437,12 @@ function buildSystem(args: {
   const { body, card, charKey, scene, exits, consequences, mustDecide, intent, turnsSoFar, maxTurns, heard = null } = args;
   // The second rule set: she is not known here as the Queen of Dreams, and the reply follows the rules below.
   const two = getBook(body.bookId)?.replyRules === 2;
-  const her = two ? "a woman who has come through a door into a house that is almost her own" : "Dream of the Endless";
-  const herVoice = two ? "plain words, dry, stubborn; she is afraid and goes on anyway" : "the Queen of Dreams: calm, ancient, proud";
+  // Neverwhere: she has dreamed herself into Aurie Mayhew and does not know she is Dream (bridges.md §3); only Lucienne,
+  // at the library's door, still speaks to the queen (playthrough C21, 2026-11-15: her offers and thoughts spoke as the
+  // queen, "I have no map, only the dark behind my eyes").
+  const mayhew = /Mayhew/.test(getBook(body.bookId)?.hero ?? "") && charKey !== "lucienne";
+  const her = two ? "a woman who has come through a door into a house that is almost her own" : mayhew ? "Aurie Mayhew, an ordinary young woman with an office job off the Strand, fallen through the cracks into London Below; Dream underneath, but she does not know it" : "Dream of the Endless";
+  const herVoice = two ? "plain words, dry, stubborn; she is afraid and goes on anyway" : mayhew ? "an ordinary Londoner: polite, bewildered, wry, braver than she thinks; never a queen, never of dreams, realms or powers she has forgotten" : "the Queen of Dreams: calm, ancient, proud";
   // How hard to steer: gently at first, plainly near the end of the scene.
   const left = maxTurns > 0 ? maxTurns - (turnsSoFar + 1) : 99;
   const steering = left >= 2
@@ -462,7 +466,12 @@ function buildSystem(args: {
   // An answer already given is left out where she is saying the same thing again: it cannot then be given twice.
   const own = memoryLines(ownMemories(body, charKey, scene), body.mode === "talk" ? body.playerLine : undefined, recallLine, args.bare).join("\n");
   const rel = relationOf(p, charKey);
-  const known = (p.echoes ?? []).filter((e) => e.knownBy.includes(charKey)).map((e) => `- ${e.text}`).join("\n");
+  // Lucienne keeps every book: in a later book she knows what happened in the earlier ones, as this player lived them
+  // (playthrough C22, 2026-11-15: asked about Rachel at the start of Book Two, "I have no Rachel in the pages").
+  const books = charKey === "lucienne" ? [...new Set((p.journal ?? []).filter((j) => j.book !== body.bookId).map((j) => j.recap))].slice(-60).map((r) => `- (an earlier book, as she lived it) ${r}`) : [];
+  // only what is written there (a probe, 2026-12-02: "Rachel Bellamy", her father's study in Mayfair, all made up)
+  if (books.length) books.unshift("- (Of the earlier books you know exactly what is written below and nothing more. Call each person only by the name written here: a first name alone stays a first name, never with a surname added; add no place, number or detail that is not here.)");
+  const known = [...(p.echoes ?? []).filter((e) => e.knownBy.includes(charKey)).map((e) => `- ${e.text}`), ...books].join("\n");
   const menu = Object.entries(consequences).map(([tag, c]) => `- ${tag}: ${c.when}`).join("\n");
 
   const role = body.mode === "inner"
