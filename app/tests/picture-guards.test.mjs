@@ -113,3 +113,17 @@ test("no two different people share one sheet: the young doubles each have their
     }
   }
 });
+
+test("the 1 in 4 that did not come (2026-12-03): someone undressed gets a head-and-neck face, never the slip; the checker judges a look, not where the dog sits", () => {
+  const route = read("src/app/api/picture/route.ts");
+  assert.match(route, /height: bareOne \? Math\.floor\(H \* 0\.52\) : H/, "the face cut stops above the straps");
+  assert.equal((route.match(/faceOf\([a-z.]+sheet!, bare\.includes\([a-z.]+key\)\)/g) ?? []).length, 2, "both face cuts");
+  assert.equal((route.match(/lookOnly\(p\.look \?\? "as their sheet"\)/g) ?? []).length, 3, "every look the checker reads");
+  const src = route.split("\n").find((l) => l.startsWith("const LOOK_ENDS = "));
+  const LOOK_ENDS = new Function(`return ${src.slice(18, -1)}`)();
+  const lookOnly = (look) => { const m = LOOK_ENDS.exec(look); return m && !look.slice(m.index).includes(";") ? look.slice(0, m.index) : look; };
+  const cards = JSON.parse(read("src/content/characters/coraline.json")), all = cards.characters ?? cards;
+  assert.equal(lookOnly(all["little-dog"].look), "a small fluffy white spitz in a red checked tuxedo bib");
+  assert.equal(lookOnly(all.ghosts.look), all.ghosts.look, "a group look keeps every person");
+  for (const [k, c] of Object.entries(all)) if (c.look) assert.ok(lookOnly(c.look).length > 30, `${k} keeps a look`);
+});
