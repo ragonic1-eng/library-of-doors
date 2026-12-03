@@ -127,3 +127,23 @@ test("the 1 in 4 that did not come (2026-12-03): someone undressed gets a head-a
   assert.equal(lookOnly(all.ghosts.look), all.ghosts.look, "a group look keeps every person");
   for (const [k, c] of Object.entries(all)) if (c.look) assert.ok(lookOnly(c.look).length > 30, `${k} keeps a look`);
 });
+
+test("the slip and the bow (2026-12-03, second round): an undressed person's words never name their clothes; no bent-over guide for someone undressed", () => {
+  const route = read("src/app/api/picture/route.ts");
+  const line = (start) => route.split("\n").find((l) => l.startsWith(start));
+  const CLOTHES = new Function(`return ${line("const CLOTHES = ").slice(16, -1)}`)();
+  const faceOnly = (look) => look.split(/,? in (?:a|an|the) |,? wearing |\s*Clothing:|;\s/)[0].split(/,\s+/).filter((p) => !CLOTHES.test(p)).join(", ");
+  assert.ok(line("const faceOnly = ").includes(".filter((p) => !CLOTHES.test(p))"), "the route trims the same way");
+  for (const b of ["coraline", "sandman", "neverwhere"]) {
+    const c = JSON.parse(read(`src/content/characters/${b}.json`)), all = c.characters ?? c;
+    for (const [k, v] of Object.entries(all)) if (v?.look) {
+      const f = faceOnly(v.look);
+      assert.doesNotMatch(f, /\b(?:gown|slip|skirt|bodice|tunic|tights|boots|coat|jacket|shirt|trousers|cardigan)\b/i, `${b}/${k}: no clothes in the face-only words`);
+      assert.ok(f.length >= 15, `${b}/${k} keeps a face`);
+    }
+  }
+  const yf = JSON.parse(read("src/content/characters/coraline.json"));
+  assert.match(faceOnly((yf.characters ?? yf)["young-forcible"].look), /long glossy black waves with small white flowers/);
+  assert.match(route, /const BARE_NO_GUIDE = \["bow", "crouch", "recline"\];/);
+  assert.match(route, /const guideName = guideAny && leadBare && BARE_NO_GUIDE\.includes\(guideAny\) \? null : guideAny;/);
+});

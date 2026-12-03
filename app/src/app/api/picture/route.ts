@@ -71,7 +71,13 @@ const PLANNERS = (process.env.MODEL_PICTURE_PLAN ?? "gpt-5.4-mini,gemini-3.6-fla
 // that as the look, and failed every theatre picture where the dog stood on the stage ("wrong person", live 2026-12-03).
 const LOOK_ENDS = /,\s*(?:sitting|seated|standing|lying|kneeling|perched|leaning|holding|carrying|clutching|beside|next to|on (?:a|the|its|her|his) (?:seat|chair|lap|shoulder)|with (?:a|its|her|his) (?:little )?(?:torch|lamp|box|cup))\b|,\s*[a-z ]{0,20}\b(?:beside|next to) (?:it|her|him|them)\b/;
 const lookOnly = (look: string) => { const m = LOOK_ENDS.exec(look); return m && !look.slice(m.index).includes(";") ? look.slice(0, m.index) : look; }; // only the last clause: a group look goes on after ";" with the next person
-const faceOnly = (look: string) => look.split(/,? in (?:a|an|the) |,? wearing |\s*Clothing:|;\s/)[0];
+// The face, hair and build of a look, never its clothes. Cutting at "in a" / "wearing" was not enough: Young Miss
+// Forcible's look lists "an ivory silk slip gown with a sheer translucent bodice" in the same comma list as her face, so
+// Venice was told "Young Miss Forcible (... an ivory silk slip gown ...), naked" and drew the slip (live, 2026-12-03: most
+// of the theatre pictures that did not come). Any comma part naming a garment is dropped too.
+const CLOTHES = /\b(?:gowns?|slips?|dress(?:es)?|skirts?|bodices?|tunics?|belts?|tights|boots?|shoes?|sandals?|slippers?|coats?|jackets?|shirts?|blouses?|trousers|robes?|cloaks?|capes?|scarf|scarves|hats?|caps?|gloves?|stockings?|corsets?|lingerie|vests?|suits?|uniforms?|aprons?|sleeves?|jumpers?|sweaters?|cardigans?|waistcoats?|kimonos?|leotards?|bras?|knickers|petticoats?|frocks?|overalls|pyjamas|nightdress|nightgowns?|chemise|tuxedo|bib)\b/i;
+const BARE_NO_GUIDE = ["bow", "crouch", "recline"];
+const faceOnly = (look: string) => look.split(/,? in (?:a|an|the) |,? wearing |\s*Clothing:|;\s/)[0].split(/,\s+/).filter((p) => !CLOTHES.test(p)).join(", ");
 const SHEETS_MAX = 4; // reference sheets attached beside the room (each costs time; four people is a full frame)
 
 /** The questions the gate asks. `moment` and `looks` are this picture's own. */
@@ -575,7 +581,10 @@ export async function POST(req: Request) {
     // THE POSE GUIDE (owner, 2026-12-03: "pose guides for the actresses"): a grey mannequin in the pose the story gives
     // the person drawn, sent as a picture, since the model copies a body far better than it follows words. From the
     // story's own sentence first; never from sexual words (then the model poses them itself, and the gate still looks).
-    const guideName = who ? guideFor(...[lastSaid, leadSaid, plan?.moment ?? ""].filter((t) => !sexualIn(t))) : null;
+    // Never a bent-over, squatting or lying guide for someone undressed: drawn naked, the deep bow came out "bent forward,
+    // buttocks to the camera", which the check rightly refuses as a sexual pose (live, 2026-12-03); they bow as the model draws it.
+    const guideAny = who ? guideFor(...[lastSaid, leadSaid, plan?.moment ?? ""].filter((t) => !sexualIn(t))) : null;
+    const guideName = guideAny && leadBare && BARE_NO_GUIDE.includes(guideAny) ? null : guideAny;
     const guide = guideName ? await picture(`${base.slice(0, base.lastIndexOf("/"))}/poses/${guideName}.jpg`) : null;
     const guideSays = (k: number) => guide && who ? ` IMAGE ${k} is a POSE GUIDE only, a flat black silhouette: put ${who.card.name} in exactly that body position (the bend of every joint, the turn of the body, where the arms and legs are), and take NOTHING else from it: it is a shape, not a person, a colour or a place; ${who.card.name} stays a real person with real skin, as their face shows.` : "";
     if (guideName) console.log(`picture: pose guide ${guideName}${guide ? "" : " (not found)"}`);
