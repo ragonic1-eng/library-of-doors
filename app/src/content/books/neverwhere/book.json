@@ -2793,7 +2793,7 @@
                   "Because I'll pay them.",
                   "Because they owe me."
                 ],
-                "answer": 0
+                "answer": 0, "also": [1]
               },
               {
                 "line": "Upworlders don't walk out of this hall.",
@@ -2802,7 +2802,7 @@
                   "Then I'll be the first.",
                   "Then let me go now."
                 ],
-                "answer": 1
+                "answer": 1, "also": [2]
               }
             ]
           }
@@ -7244,7 +7244,7 @@
                   "I'm just passing through.",
                   "Ask her. She's the one keeping me."
                 ],
-                "answer": 2
+                "answer": 2, "also": [0]
               },
               {
                 "line": "London Below eats Upworlders, child.",
@@ -9631,7 +9631,7 @@
                   "She trusted you anyway.",
                   "Then you won't mind if she forgets you."
                 ],
-                "answer": 1
+                "answer": 1, "also": [2]
               }
             ]
           }

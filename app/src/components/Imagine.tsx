@@ -114,7 +114,7 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
   // Back where she was: the place she had walked to is shown again (its own still).
   useEffect(() => { const s = kept?.at && kept.at !== im.roam?.[0] ? book.places?.[kept.at]?.still : undefined; if (s) showStill(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // The newest paragraph is the one in view.
-  useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [shown, busy, drawing]);
+  useEffect(() => { box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" }); }, [shown, busy, drawing, howSeen]);
   // Where the tappable things are on screen right now (the picture is fitted to the screen and slowly zooms). A thing
   // that falls under the words is left out: it could not be seen or tapped there.
   useEffect(() => {
@@ -205,6 +205,9 @@ export default function Imagine({ book, scene, im, profile, commit, nameOf, fetc
     setParas([]);
     setShown(0);
     voices.current = [];
+    // Her first move shows she knows how this works: the how-to card goes, and the story gets its room (robot, phone
+    // sideways, 2026-12-02: with the talk kept below the buttons, the card left two lines for the story).
+    if (!howSeen) { setHowSeen(true); try { localStorage.setItem("lod.steerSeen", "1"); } catch { /* private mode */ } }
     if (!steer) { setHer(line); if (lost.current !== line) logLine("You", line); lost.current = null; before.current = latest.current; memoWas.current = memo.current; } else redone.current++;
     const said = steer ? turns.current.filter((x) => x.role === "player").at(-1)?.text ?? "" : line;
     let pictured = false; // this beat's picture is already asked for

@@ -35,7 +35,7 @@ test('Venice draws everyone of the moment from their own sheets, each face given
   assert.match(route, /const VENICE_MULTI = process\.env\.MODEL_IMAGE_MULTI \?\? "seedream-v5-5-edit";/);
   assert.match(route, /const group = \[\.\.\.new Set\(\[who, \.\.\.others\]/, 'not the undressed one alone');
   assert.match(route, /in the picture \$\{p\.card\.name\} has exactly this face \(the same eyes, nose, mouth, jaw, skin and hair\), at the same age \(\$\{ageOf\(p\)\}\), never younger or prettier/);
-  assert.match(route, /let v = await venice\(images, vp, Math\.min\(45_000, 85_000 - \(Date\.now\(\) - T0\)\), multiRefs\);/);
+  assert.match(route, /let v = await venice\(images, vp, Math\.min\(45_000, 85_000 - \(Date\.now\(\) - T0\)\), multiRefs, leadBare\);/);
   assert.match(route, /x\.multi && multiRefs \? multiRefs\.looks : looksNow/, 'the gate knows everyone meant to be there');
 });
 
@@ -43,5 +43,5 @@ test('whoever speaks in the beat, or is named in her line, is always in the pict
   // The plan that answered first had only Miss Forcible; Miss Spink, speaking beside her, vanished again.
   assert.ok(route.includes('const inFrame = plan ? people.filter((p) => !p.card.speakers && (plan.people.some((x) => x.key === p.key) || speaks(p)))'));
   assert.ok(route.includes('Object.values(getCharacter(book.id, b.who)?.speakers ?? {}).some((s) => s.name === p.card.name)'), 'each actress of the two-person talk counts as speaking');
-  assert.ok(route.includes('moment: `${doing}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`'), 'the check is told the whole group');
+  assert.ok(route.includes('moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`'), 'the check is told the whole group');
 });

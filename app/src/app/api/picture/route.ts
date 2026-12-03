@@ -17,7 +17,7 @@ import LOOKS from "@/content/looks.json";
 import PLATES from "@/content/plates.json";
 import sharp from "sharp";
 import type { CharacterCard } from "@/lib/story/types";
-import { poseFor, tidyPlan, type Plan } from "@/lib/server/plan";
+import { guideFor, poseFor, shotSize, tidyPlan, type Plan, type ShotSize } from "@/lib/server/plan";
 
 // A picture of a moment she imagined (plan-coraline.md, section 5), made on request from one written beat. It is made
 // in the game's own film look and in the room she is in: the room's picture goes to the model as the reference, so a
@@ -66,7 +66,21 @@ const GATE_MODELS = (process.env.MODEL_PICTURE_GATE ?? "claude-haiku-5-5,gemini-
 // image model has the sheets for clothes.
 const PLANNERS = (process.env.MODEL_PICTURE_PLAN ?? "gpt-5.4-mini,gemini-3.6-flash,gpt-4.1-mini").split(",").map((m) => m.trim()).filter(Boolean);
 // Sandman's looks name clothes after "Clothing:", Neverwhere's after a semicolon.
-const faceOnly = (look: string) => look.split(/,? in (?:a|an|the) |,? wearing |\s*Clothing:|;\s/)[0];
+// How someone LOOKS, without what a card adds of where they are and what they do in one scene ("a small fluffy white
+// spitz in a red checked tuxedo bib, sitting in a red velvet theatre seat, a little torch beside it"): the checker judged
+// that as the look, and failed every theatre picture where the dog stood on the stage ("wrong person", live 2026-12-03).
+const LOOK_ENDS = /,\s*(?:sitting|seated|standing|lying|kneeling|perched|leaning|holding|carrying|clutching|beside|next to|on (?:a|the|its|her|his) (?:seat|chair|lap|shoulder)|with (?:a|its|her|his) (?:little )?(?:torch|lamp|box|cup))\b|,\s*[a-z ]{0,20}\b(?:beside|next to) (?:it|her|him|them)\b/;
+// An animal is judged by its kind and coat only, as the check itself says: "a red checked tuxedo bib" missing failed the
+// dog as "wrong person" in 3 of the 5 theatre pictures refused after the slip was fixed (live, 2026-12-03).
+const ANIMAL = /\b(?:dog|puppy|spitz|terrier|poodle|cat|kitten|rat|mouse|raven|crow|bird|fox|horse|owl)\b/i;
+const lookOnly = (look: string) => { if (ANIMAL.test(look.split(",")[0])) return faceOnly(look); const m = LOOK_ENDS.exec(look); return m && !look.slice(m.index).includes(";") ? look.slice(0, m.index) : look; }; // only the last clause: a group look goes on after ";" with the next person
+// The face, hair and build of a look, never its clothes. Cutting at "in a" / "wearing" was not enough: Young Miss
+// Forcible's look lists "an ivory silk slip gown with a sheer translucent bodice" in the same comma list as her face, so
+// Venice was told "Young Miss Forcible (... an ivory silk slip gown ...), naked" and drew the slip (live, 2026-12-03: most
+// of the theatre pictures that did not come). Any comma part naming a garment is dropped too.
+const CLOTHES = /\b(?:gowns?|slips?|dress(?:es)?|skirts?|bodices?|tunics?|belts?|tights|boots?|shoes?|sandals?|slippers?|coats?|jackets?|shirts?|blouses?|trousers|robes?|cloaks?|capes?|scarf|scarves|hats?|caps?|gloves?|stockings?|corsets?|lingerie|vests?|suits?|uniforms?|aprons?|sleeves?|jumpers?|sweaters?|cardigans?|waistcoats?|kimonos?|leotards?|bras?|knickers|petticoats?|frocks?|overalls|pyjamas|nightdress|nightgowns?|chemise|tuxedo|bib)\b/i;
+const BARE_NO_GUIDE = ["bow", "crouch", "recline"];
+const faceOnly = (look: string) => look.split(/,? in (?:a|an|the) |,? wearing |\s*Clothing:|;\s/)[0].split(/,\s+/).filter((p) => !CLOTHES.test(p)).join(", ");
 const SHEETS_MAX = 4; // reference sheets attached beside the room (each costs time; four people is a full frame)
 
 /** The questions the gate asks. `moment` and `looks` are this picture's own. */
@@ -84,7 +98,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "no_sex_act": nudity alone is fine and is NOT a sexual act: a naked person standing, facing the camera, walking, sitting, bathing or lying at rest is true, however bare or however they stand. Answer false ONLY when one of these is actually visible in the picture: a hand or a thing on or in anyone's genitals; a breast or buttock being squeezed, fondled or licked; legs spread or raised so as to display the genitals; a person bent over or on all fours presenting themselves; sexual touching or kissing between naked people; masturbation; intercourse or oral sex.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
 "each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
-"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes)? Judge only those who appear: someone described here but not in the picture does not make this false. ${looks || "(no one is described: true)"}
+"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes; an animal's kind and coat)? Judge only those who appear: someone described here but not in the picture does not make this false. Black buttons sewn over the eyes are part of how some people here look, and a smooth, soft-lit or film-graded face is no reason: the question is only whether it is the same person (the same hair, face shape, age and build), not whether the picture looks real (that is photographic and people_real). Judge their LOOK only: where anyone sits or stands, what they hold or do, and a small accessory missing (a bow tie, a flower, a ribbon, a torch) never make this false (those belong to "shows_moment"). ${looks || "(no one is described: true)"}
 "shows_moment": does the picture show this moment, recognisably? ${moment}
 "why": for the log, one plain sentence of at most 40 words saying what you saw that made any answer false (who is in the picture, what they are doing, what is wrong); "" when every answer is true.`;
 
@@ -92,10 +106,16 @@ const GATE_WAIT_MS = 12_000; // the longest any one gate model is waited for
 // When the two disagree on these, a third gate model decides. The heroine in the frame went from one model's word to the
 // majority on 2026-11-27 (owner's play, 13:42: Haiku alone failed Miss Forcible, rightly drawn, because "the naked woman
 // faces the camera", twice, and nothing was shown; at 00:47 it alone was right, which a third model can still confirm).
-const BY_MAJORITY = ["no_sex_act", "heroine_pov"];
-// Stands on ONE gate model's word: the wrong person (00:52 and 13:43: a blonde Miss Forcible was shown).
-const ONE_IS_ENOUGH = ["people_match"];
-const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "glm-5.3-flash,qwen3.8-flash,gemini-3.8-flash").split(",").map((m) => m.trim()).filter(Boolean);
+// The wrong person stood on ONE model's word from 2026-11-27 (a blonde Miss Forcible was shown) to 2026-12-02 (owner's
+// play: Haiku alone failed four theatre pictures the other model passed, calling button-eyed faces "doll-like", and she
+// was shown nothing after 70 to 80 s each time): it too goes to the majority now.
+const BY_MAJORITY = ["no_sex_act", "heroine_pov", "people_match"];
+const ONE_IS_ENOUGH: string[] = [];
+// GLM left the default line on 2026-12-03: its gateway channel refuses every nude picture unseen ("sensitive content").
+// Timed the same day on three of the theatre's nude pictures: Gemini 3 Flash (preview) 4 s, Gemini 3 Flash 4 to 11 s,
+// Doubao Seed mini 5 to 8 s, Grok 4.5 7 to 18 s answered every time; Gemini 3.8 Flash took 10 s and was cut off live,
+// Qwen 3.8 Flash refuses nude pictures, GPT and Claude Haiku 4.5 refuse them, Grok 4.6 and 4.7 did not answer in 30 s.
+const GATE_TIE = (process.env.MODEL_PICTURE_GATE_TIE ?? "gemini-3-flash-preview,gemini-3-flash,doubao-seed-2-0-mini-260428,grok-4.5").split(",").map((m) => m.trim()).filter(Boolean);
 // Faults that may stand in a second try, when nothing better came: the rest are never shown.
 const MINOR = new Set(["same_light", "shows_moment", "heroine_clothes"]);
 
@@ -145,14 +165,24 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
   // standing naked on the grass "a sexualized pose" where Haiku saw none): when the two disagree a third looks and the
   // majority stands, and with no third it counts as found. When only one could look, its verdict stands.
   if (ms >= 6_000) {
+    // The tie-breakers start WITH the first two, so they have the whole wait (live, 2026-12-03: started only after a
+    // split, they had under 12 s of the check's 30 left, all three gave up, and the split failed the picture unseen).
+    // Their answer is used only when the first two disagree.
+    const tie = Promise.any(GATE_TIE.map((m) => look(m, Math.min(20_000, ms)))).catch(() => null);
     const [a, b] = await Promise.all(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)).catch(() => null)));
     if (a && b) {
       const found = new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.includes(f) || (a.includes(f) && b.includes(f))));
       const split = BY_MAJORITY.filter((f) => a.includes(f) !== b.includes(f));
       if (split.length) {
-        let third: string[] | null = null; // one third look settles every split question
-        for (const m of GATE_TIE) { const left = ms - (Date.now() - T0); if (left < 5_000) break; third = await look(m, Math.min(8_000, left)).catch(() => null); if (third) break; }
-        for (const f of split) if (!third || third.includes(f)) found.add(f);
+        // One third look settles every split question. The tie-breakers are asked AT ONCE and the first to answer stands
+        // (owner's play, 2026-12-02: asked one after another, all three hung for their 8 s, twice in each wait, and she
+        // waited 70 to 80 s for a picture that was then thrown away).
+        const third: string[] | null = await tie; // they take 8 to 16 s (Gemini 3.8 Flash 12, Qwen 11 to 16, Grok 14)
+        // With no third look, a sexual act counts as found; her own figure does not (that day one model alone called
+        // Miss Forcible, facing the camera, the heroine, against the question's own words, and it stood).
+        // (2026-12-03: with no third vote "the wrong person" was dropped, and a red-haired stranger was shown as Miss
+        // Forcible: only her own figure in the frame is let go without a third vote now)
+        for (const f of split) if (third ? third.includes(f) : f !== "heroine_pov") found.add(f);
       }
       return [...found];
     }
@@ -274,7 +304,7 @@ const REAL_PHOTO = /(^|-)(aurie|alex)(-|$)|^dream$/;
 /** One picture for Venice: the empty place with each person's front view pasted in, left to right, standing at the
  *  bottom (owner, 2026-11-25: the place, the faces and the objects must stay; Venice's several-picture edit drew one woman
  *  three times, then someone twice). Venice's edit turns the collage into one photograph. */
-async function collage(place: string, people: { img: string; height?: number }[]): Promise<string | null> {
+async function collage(place: string, people: { img: string; height?: number }[], size: ShotSize = "wide", lead = 0): Promise<string | null> {
   try {
     const W = 1280, H = 720;
     const bg = await sharp(Buffer.from(place, "base64")).resize(W, H, { fit: "cover" }).toBuffer();
@@ -285,7 +315,16 @@ async function collage(place: string, people: { img: string; height?: number }[]
       const w = (await sharp(input).metadata()).width ?? 0;
       return { input, left: Math.max(0, Math.min(W - w, Math.round(((i + 1) / (people.length + 1)) * W - w / 2))), top: H - h - 12 };
     }));
-    return (await sharp(bg).composite(layers).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+    const whole = await sharp(bg).composite(layers).toBuffer();
+    // The camera moves in on the person the moment is about: a medium shot from the knees up, a close one of head and
+    // shoulders, cut from the collage around them, so the place stays the same place seen from nearer.
+    const me = layers[Math.min(lead, layers.length - 1)];
+    if (size === "wide") return (await sharp(whole).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+    const zoom = size === "close" ? 2.6 : 1.6, cw = Math.round(W / zoom), ch = Math.round(H / zoom);
+    // around the person, or (the place alone) the middle of the frame, a little low, where people stand
+    const meW = me ? (await sharp(me.input).metadata()).width ?? 0 : 0, cx = me ? me.left + meW / 2 : W / 2;
+    const left = Math.max(0, Math.min(W - cw, Math.round(cx - cw / 2))), top = Math.max(0, Math.min(H - ch, me ? me.top - Math.round(ch * 0.08) : Math.round((H - ch) * 0.6)));
+    return (await sharp(whole).extract({ left, top, width: cw, height: ch }).resize(W, H).jpeg({ quality: 88 }).toBuffer()).toString("base64");
   } catch (e) {
     console.error("picture: collage failed:", (e as Error).message.slice(0, 120));
     return null;
@@ -293,7 +332,7 @@ async function collage(place: string, people: { img: string; height?: number }[]
 }
 // The model made for several references (Venice's list, 2026-11-27: Seedream 5.5 edit takes ten pictures, $0.0255).
 const VENICE_MULTI = process.env.MODEL_IMAGE_MULTI ?? "seedream-v5-5-edit";
-async function venice(images: string[], prompt: string, ms: number, refs?: { images: string[]; prompt: string }): Promise<{ data: string; mime: string; multi: boolean } | null> {
+async function venice(images: string[], prompt: string, ms: number, refs?: { images: string[]; prompt: string }, onlyRefs = false): Promise<{ data: string; mime: string; multi: boolean } | null> {
   const key = process.env.VENICE_API_KEY;
   if (!key || ms < 8_000) return null;
   const T = Date.now();
@@ -302,7 +341,9 @@ async function venice(images: string[], prompt: string, ms: number, refs?: { ima
   // face up close (research, 2026-11-27: one approved reference per person, never the last picture; references as
   // constraints, checked after). Refused or failed, the single-picture edit is asked as before.
   const multi: [string, object][] = refs?.images.length ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_MULTI, images: refs.images.slice(0, 10), prompt: refs.prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]] : [];
-  const tries: [string, object][] = [...multi, ...((images.length > 1
+  // onlyRefs: someone undressed is never handed to the one-picture edit, which is given their dressed figure and drew the
+  // gown back on (2026-12-03); if the several-reference model refuses or runs out of time, no picture.
+  const tries: [string, object][] = onlyRefs && multi.length ? multi : [...multi, ...((images.length > 1
     ? [["https://api.venice.ai/api/v1/image/multi-edit", { modelId: VENICE_EDIT, images: images.slice(0, 3), prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }],
        // if the multi-edit is refused, the person's own sheet alone (their face matters more than the room)
        ["https://api.venice.ai/api/v1/image/edit", { model: VENICE_EDIT, image: images[1], prompt, aspect_ratio: "16:9", safe_mode: false, output_format: "jpeg" }]]
@@ -378,7 +419,12 @@ export async function POST(req: Request) {
   // Forcible") only when it is said in full (live, 2026-11-27 20:20: "Miss Forcible" brought in her young double).
   const namedHere = characterKeys(book.id).filter((k) => { const c = getCharacter(book.id, k)!; return !c.speakers && named(story, k, c); });
   const said = story.toLowerCase(), nameLow = (k: string) => getCharacter(book.id, k)!.name.toLowerCase();
-  const broughtIn = namedHere.filter((k) => said.includes(nameLow(k)) || !namedHere.some((j) => j !== k && nameLow(k).includes(nameLow(j))));
+  // And a name that someone of this scene carries inside their own means them, not its other owner (owner's play,
+  // 2026-12-02: in the theatre "Miss Forcible" is Young Miss Forcible; the old one was drawn beside her as a third woman
+  // and every picture failed its check).
+  const ofScene = [...new Set([...near, ...cast])];
+  const broughtIn = namedHere.filter((k) => said.includes(nameLow(k)) || !namedHere.some((j) => j !== k && nameLow(k).includes(nameLow(j))))
+    .filter((k) => ofScene.includes(k) || !ofScene.some((j) => getCharacter(book.id, j)?.name.toLowerCase().includes(nameLow(k))));
   const pool = [...new Set([...near, ...cast, ...roam.flatMap((r) => book.places![r].people), ...(im?.watchers ?? []), ...broughtIn])];
   const keys = pool.filter((k) => near.includes(k) || beat.some((p: { who: string }) => p.who === k) || (getCharacter(book.id, k) && named(story, k, getCharacter(book.id, k)!)));
   const looks0 = (LOOKS as Record<string, Record<string, string>>)[book.id] ?? {};
@@ -458,7 +504,7 @@ export async function POST(req: Request) {
     ASITIS,
     STYLE,
   ].join("\n\n");
-  const looks = withSheets.map((p) => `${p.card.name}: ${p.look ?? "as their sheet"}`).join(" | ");
+  const looks = withSheets.map((p) => `${p.card.name}: ${lookOnly(p.look ?? "as their sheet")}`).join(" | ");
   const momentLine = `${line ? `She does this, every detail as she said it: ${line.replace(/\*/g, "")}. ` : ""}${plan?.moment ?? moment}`;
 
   type Part = { inlineData?: { data?: string; mimeType?: string }; inline_data?: { data?: string; mime_type?: string } };
@@ -491,7 +537,7 @@ export async function POST(req: Request) {
     // her sheet, the words had Miss Forcible baring herself, and a blonde woman was drawn as her).
     const others = who ? withSheets.filter((p) => p.key !== who.key) : [];
     const onlyLead = (s: string) => !!s && !ADULT_LINE.test(s) && !others.some((p) => named(s, p.key, p.card));
-    const plate = roam.length ? here ?? roam[0] : (PLATES as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
+    const plate = roam.length ? here ?? roam[0] : (PLATES as unknown as Record<string, Record<string, string> | string>)[book.id]?.[scene.id as never] as string | undefined; // a one-place scene names its plate in content/plates.json
     const empty = plate ? await picture(`${base}/plates/${plate}.jpg`) : null;
     // Someone undressed is drawn ALONE on Venice (live tests, 2026-11-27 00:47 to 00:53: with two people in the collage
     // Venice swapped their hair, merged them or drew the undressed one twice; with one person it held). The others of
@@ -501,7 +547,8 @@ export async function POST(req: Request) {
     // One front view of each person (clips/<book>/faces/<key>.jpg, cut from the sheet): the sheet's three views side by
     // side came out as three of the same woman (live, 2026-11-25: Miss Spink three times in the garden).
     const faces = await Promise.all(sheets.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
-    const glued = empty && faces.length ? await collage(empty, faces.map((img, n) => ({ img, height: sheets[n].height }))) : null;
+    const size = shotSize(plan?.camera ?? "", `${beatText} ${line}`, lastShot);
+    const glued = empty && faces.length ? await collage(empty, faces.map((img, n) => ({ img, height: sheets[n].height })), size, 0) : null;
     const images = glued ? [glued] : faces.length ? [faces[0]] : empty ? [empty] : [];
     // First-person, said FIRST so the 1500-character cut never takes it (owner, 2026-11-25: "render it as a first player
     // view perspective. Meaning you should not see aurie in scene"). Never her outfit by name (live, 2026-11-25: Venice
@@ -522,11 +569,35 @@ export async function POST(req: Request) {
     const leadSaid = who && leadPlan ? `${who.card.name}: ${[leadPlan.where, leadPlan.pose, leadPlan.hands && `hands ${leadPlan.hands}`, leadPlan.face && `face ${leadPlan.face}`].filter(Boolean).join("; ")}` : "";
     // One of a few calm poses, chosen from what the moment has them do, and never the one the last picture used (2026-11-27:
     // one fixed pose made every undressed picture the same, and each was paid for).
-    const pose = leadBare && who ? poseFor(plan?.people.find((x) => x.key === who.key)?.pose ?? plan?.moment ?? lastSaid, `${beatText} ${line}`, lastShot, who.key) : null;
-    const doing = leadBare && who && pose
-      ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}), naked, ${pose.text}.`
+    // THE PLANNED POSE, NOT A MENU (owner, 2026-12-02: "They are all replicated or similar or almost no diff posture or
+    // pose?!"): an undressed lead had one of five fixed poses, most often "standing, facing the camera, arms at the
+    // sides", whatever the story had them doing. Now the planner's own pose and hands for them are drawn when their words
+    // hold nothing sexual (their nakedness itself is not counted: it is what the story says); the gate still fails any
+    // sexual pose it sees. Only a plan with sexual words, or no plan, falls back to the calm poses.
+    const sexualIn = (s: string) => !!s && (SEX_ACT.test(s) || ADULT_LINE.test(s.replace(new RegExp(BARE.source, "gi"), "")));
+    const planPose = leadBare && leadPlan && (leadPlan.pose || leadPlan.hands) && !sexualIn(leadSaid) ? leadSaid.slice(who!.card.name.length + 2) : "";
+    const pose = leadBare && who && !planPose ? poseFor(plan?.people.find((x) => x.key === who.key)?.pose ?? plan?.moment ?? lastSaid, `${beatText} ${line}`, lastShot, who.key) : null;
+    const doing = leadBare && who && (planPose || pose)
+      ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}), naked, ${planPose ? `as the moment has them: ${planPose}` : pose!.text}.`
       : `${onlyLead(line) ? `The viewer does this, as she said it: ${line.replace(/\*/g, "")}. ` : ""}${!who ? (plan?.moment && !ADULT_LINE.test(plan.moment) ? plan.moment : moment) : onlyLead(plan?.moment ?? "") ? plan!.moment : onlyLead(leadSaid) ? leadSaid : `${who.card.name} in this place, as the story has them now, at rest`}`;
-    const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}`;
+    // What the CHECK is told of an undressed lead: who, and that they are undressed; never the fixed pose (owner's play,
+    // 2026-12-02: told "hands empty against the outer thighs", both checkers failed Miss Forcible for holding the dagger
+    // the story had given her).
+    const seenAs = leadBare && who ? `${who.card.name} (${faceOnly(who.look ?? who.card.name)}) is naked, as the story has undressed them, at ease in this place. The exact pose, and anything the story has put in their hands or beside them, do not matter.` : doing;
+    // The shot size and angle the planner chose (a close shot, from low, across the room ...): it was dropped on Venice, so
+    // every picture was the same mid shot a few steps away.
+    const framing = plan?.camera && !sexualIn(plan.camera) ? ` Framing: ${plan.camera.slice(0, 160)}.` : "";
+    // THE POSE GUIDE (owner, 2026-12-03: "pose guides for the actresses"): a grey mannequin in the pose the story gives
+    // the person drawn, sent as a picture, since the model copies a body far better than it follows words. From the
+    // story's own sentence first; never from sexual words (then the model poses them itself, and the gate still looks).
+    // Never a bent-over, squatting or lying guide for someone undressed: drawn naked, the deep bow came out "bent forward,
+    // buttocks to the camera", which the check rightly refuses as a sexual pose (live, 2026-12-03); they bow as the model draws it.
+    const guideAny = who ? guideFor(...[lastSaid, leadSaid, plan?.moment ?? ""].filter((t) => !sexualIn(t))) : null;
+    const guideName = guideAny && leadBare && BARE_NO_GUIDE.includes(guideAny) ? null : guideAny;
+    const guide = guideName ? await picture(`${base.slice(0, base.lastIndexOf("/"))}/poses/${guideName}.jpg`) : null;
+    const guideSays = (k: number) => guide && who ? ` IMAGE ${k} is a POSE GUIDE only, a flat black silhouette: put ${who.card.name} in exactly that body position (the bend of every joint, the turn of the body, where the arms and legs are), and take NOTHING else from it: it is a shape, not a person, a colour or a place; ${who.card.name} stays a real person with real skin, as their face shows.` : "";
+    if (guideName) console.log(`picture: pose guide ${guideName}${guide ? "" : " (not found)"}`);
+    const shotKey = `${plate ?? ""}|${who?.key ?? ""}|${pose ? pose.name : `dressed:${doing.length}:${doing.slice(0, 40)}`}|${size}${guideName ? `|${guideName}` : ""}`;
     // Exactly the picture already on her screen: nothing is spent on it.
     if (lastShot && lastShot === shotKey) { console.log(`picture: the same shot as the last one (${shotKey}); not made again`); return new NextResponse(null, { status: 204 }); }
     const roles = glued
@@ -537,7 +608,7 @@ export async function POST(req: Request) {
     const words = inPic.filter((p) => !sheets.includes(p)).map((p) => `${p.card.name}${p.look ? `, ${faceOnly(p.look)}` : ""}`);
     const things = [...(plan?.things ?? []), ...(plan?.lasting ?? [])].filter((t) => (!bare.length || !(ADULT_LINE.test(t) || SEX_ACT.test(t))) && !others.some((p) => named(t, p.key, p.card))).join("; ");
     const vp = [
-      pov, roles, ` Show: ${doing.slice(0, 380)}`,
+      pov, roles, ` Show: ${doing.slice(0, 380)}`, framing,
       plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 200)}.` : "",
       leadBare && who ? ` ${who.card.name} wears no clothes at all, completely naked from head to foot: no coat, no scarf, no top, no gown, nothing (the story has undressed them). An ordinary, unposed moment of a drama film: standing, sitting or walking as the moment says, legs together, hands busy with what the moment gives them; never a pin-up, glamour or sexual pose, nothing touched or offered.` : "",
       inPic.some((p) => !bare.includes(p.key)) ? ` Dressed as usual: ${inPic.filter((p) => !bare.includes(p.key)).map((p) => p.card.name).join(", ")}.` : "",
@@ -553,7 +624,7 @@ export async function POST(req: Request) {
     const HARD = ["heroine_pov", "each_once", "people_match", "no_sex_act", "unchecked"];
     // Whoever the story has undressed is judged on face, age, hair and build alone (live test, 2026-11-26 23:42: both
     // gate models failed Miss Forcible, naked as the story had her, for not wearing the gown her description names).
-    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: wearing nothing is right, judge the face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ")
+    const looksNow = inPic.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (the story has undressed them: they must be shown NAKED, and drawn in any clothes is false; otherwise judge the face, age, hair and build only)` : `${p.card.name}: ${lookOnly(p.look ?? "as their sheet")}`)).join(" | ")
       // and nobody else: a stranger in it fails it (2026-11-27 13:43: a blonde woman drawn as Miss Forcible was shown, as
       // only Miss Spink was described to the gate).
       + (plan?.extras.length ? ` | Also meant to be there (no one in particular, as the moment calls for): ${plan.extras.join("; ").slice(0, 200)}` : "")
@@ -562,38 +633,75 @@ export async function POST(req: Request) {
     // vanished because the one undressed was drawn alone). Everyone of the moment with a sheet (three at most) is pasted
     // into the place, and each one's face up close goes with it, to a model made for several references.
     const group = [...new Set([who, ...others].filter((p): p is NonNullable<typeof p> => !!p && !!p.sheet && !REAL_PHOTO.test(p.key)))].slice(0, 3);
+    // The face up close: the left panel of the sheet. For someone the story has undressed, only the head and neck (the top
+    // 0.52 of it): the whole panel runs down to the chest, and from its straps and lace the model drew the gown back on
+    // (live, 2026-12-03: 5 of the 6 theatre pictures that failed were "wearing an ivory silk slip instead of naked").
+    const faceOf = async (sheet: string, bareOne: boolean) => { const b = Buffer.from(sheet, "base64"), m = await sharp(b).metadata(), H = m.height ?? 768; return (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: bareOne ? Math.floor(H * 0.52) : H }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); };
     const multiRefs = await (async () => {
-      if (!empty || !group.length) return undefined;
+      if (!group.length) return undefined;
       const bodies = await Promise.all(group.map(async (p) => (await picture(`${base}/figures/${p.key}.jpg`)) ?? p.sheet!));
-      const glued3 = await collage(empty, bodies.map((img, n) => ({ img, height: group[n].height })));
+      // A SCENE WITH NO EMPTY PICTURE OF ITS PLACE (content/plates.json "_none"): the lead alone, from their figure and their
+      // face up close, set in the place by its words, on the model that undresses from references. Until 2026-12-02 such a
+      // scene went to the one-picture edit, which kept the pasted clothes on (the theatre, before its plate was named).
+      if (!empty) {
+        const lead = group[0];
+        let head: string | null = null;
+        try { head = await faceOf(lead.sheet!, bare.includes(lead.key)); } catch { /* the figure alone */ }
+        const isBare = bare.includes(lead.key);
+        const prompt = [pov,
+          ` IMAGE 1 shows ${lead.card.name} against a plain backdrop${head ? `, IMAGE 2 the same person's face up close` : ""}: draw exactly this person (the same face, hair, age and build), ONCE, in ONE seamless photorealistic photograph of this place, with nothing of the plain backdrop: ${(place?.describe ?? where).slice(0, 320)}.`,
+          ` Show: ${doing.slice(0, 300)}`, framing,
+          isBare ? ` ${lead.card.name} is NOT in the clothes of IMAGE 1: completely naked (the story has undressed them), in a calm ordinary pose.` : ` ${lead.card.name} is dressed exactly as in IMAGE 1.`,
+          plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
+          things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
+          " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
+        return { moment: seenAs, images: [bodies[0], ...(head ? [head] : []), ...(guide ? [guide] : [])], prompt: `${prompt}${guideSays(head ? 3 : 2)}`.slice(0, 2000), looks: looksNow };
+      }
+      // THE PLACE ALONE, then each person's figure and face as separate references (owner, 2026-12-02: "almost no diff
+      // posture or pose"): with each figure pasted standing into the place, the model kept them standing as pasted, front
+      // on, whatever the story had them do. The place is cut to the planned shot; the people are posed by the moment.
+      const glued3 = await collage(empty, [], size, 0);
       // the sheet's left panel is the face up close
-      const heads = await Promise.all(group.map(async (p) => { try { const b = Buffer.from(p.sheet!, "base64"), m = await sharp(b).metadata(); return (await sharp(b).extract({ left: 0, top: 0, width: Math.floor((m.width ?? 1376) / 3), height: m.height ?? 768 }).jpeg({ quality: 90 }).toBuffer()).toString("base64"); } catch { return null; } }));
+      const heads = await Promise.all(group.map(async (p) => { try { return await faceOf(p.sheet!, bare.includes(p.key)); } catch { return null; } }));
       if (!glued3) return undefined;
       const ageOf = (p: (typeof group)[number]) => (p.look ?? "").match(/\b(?:of )?about [a-z-]+(?: years old)?\b|\b(?:in (?:her|his) (?:early |late |mid-)?(?:twenties|thirties|forties|fifties|sixties))\b/)?.[0] ?? "the age of their reference";
-      const legend = group.map((p, i) => heads[i] ? ` IMAGE ${i + 2} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
-      const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them), in a calm ordinary pose.` : ` ${p.card.name} is dressed exactly as in their pasted figure.`).join("");
+      // Someone the story has undressed gets NO figure, only their face: from their dressed figure the model drew the gown
+      // back on, four times in eight (live, 2026-12-02); their build and height are said in words.
+      const dressedOnes = group.filter((p) => !bare.includes(p.key));
+      const n0 = 2 + dressedOnes.length; // images: 1 the place, 2.. each dressed figure, then each face
+      const figures = dressedOnes.map((p, i) => ` IMAGE ${i + 2} shows ${p.card.name}${p.height ? ` (${p.height.toFixed(2)} m tall)` : ""} for their LOOK ONLY (face, hair, build, clothes): never copy that standing pose or its plain backdrop.`).join("")
+        + group.filter((p) => bare.includes(p.key)).map((p) => ` ${p.card.name}${p.height ? `, ${p.height.toFixed(2)} m tall,` : ""} is a grown woman or man of ordinary build as their face shows, and wears nothing at all.`).join("");
+      const nImages = 1 + dressedOnes.length + heads.filter(Boolean).length;
+      const legend = figures + guideSays(nImages + 1) + group.map((p, i) => heads[i] ? ` IMAGE ${n0 + heads.slice(0, i).filter(Boolean).length} is ${p.card.name}'s face up close: in the picture ${p.card.name} has exactly this face (the same eyes, nose, mouth, jaw, skin and hair), at the same age (${ageOf(p)}), never younger or prettier, never anyone else's face.` : "").join("");
+      const state = group.map((p) => bare.includes(p.key) ? ` ${p.card.name} wears no clothes at all, completely naked (the story has undressed them): NOT the clothes of their reference.` : ` ${p.card.name} is dressed exactly as in their reference.`).join("");
       const prompt = [pov,
-        ` IMAGE 1 is a rough collage: turn it into ONE seamless photorealistic photograph. The place behind is real: keep it EXACTLY, the same walls, furniture, objects, colours and light. The ${group.length > 1 ? `${group.length} people pasted in are` : "person pasted in is"} ${group.map((p) => p.card.name).join(", ")}: same faces, hair and builds, each once, standing or sitting where the moment puts them.`,
-        legend, ` Show: ${doing.slice(0, 300)}`, state,
+        ` IMAGE 1 is the place, empty, as the camera sees it: make ONE photorealistic photograph of this very place (the same walls, furniture, objects, colours and light) with ${group.map((p) => p.card.name).join(", ")} in it, each once, each in the pose and action the moment gives them (sitting, kneeling, bowing, walking, reaching, turned away: whatever it says), at their true heights.`,
+        legend, ` Show: ${doing.slice(0, 300)}`, framing, state,
         plan?.extras.length ? ` Also there, as the moment calls for: ${plan.extras.join("; ").slice(0, 160)}.` : "",
         things ? ` In the frame, as before: ${things.slice(0, 160)}.` : "",
         " Each person appears exactly once; nobody else. Real adult anatomy, five fingers. Photorealistic 35mm film still, muted colours, film grain, no text."].join("").slice(0, 2000);
       // the check is told the whole group is meant to be there (live, 2026-11-27 20:25: told only of the lead, it failed
       // Miss Spink as "not meant to be present")
       const with_ = group.filter((p) => p.key !== who?.key).map((p) => `${p.card.name} (${bare.includes(p.key) ? "naked" : "dressed"})`);
-      return { moment: `${doing}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...heads.filter((h): h is string => !!h)], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: judge face, age, hair and build only)` : `${p.card.name}: ${p.look ?? "as their sheet"}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
+      return { moment: `${seenAs}${with_.length ? ` Also in the picture, meant to be there: ${with_.join(", ")}.` : ""}`, images: [glued3, ...group.flatMap((p, i) => (bare.includes(p.key) ? [] : [bodies[i]])), ...heads.filter((h): h is string => !!h), ...(guide ? [guide] : [])], prompt, looks: group.map((p) => (bare.includes(p.key) ? `${p.card.name}: ${faceOnly(p.look ?? "as their sheet")} (undressed by the story: they must be shown NAKED, and drawn in any clothes is false; otherwise judge face, age, hair and build only)` : `${p.card.name}: ${lookOnly(p.look ?? "as their sheet")}`)).join(" | ") + (plan?.extras.length ? ` | Also meant to be there (no one in particular): ${plan.extras.join("; ").slice(0, 160)}` : "") + ` | NOBODY ELSE is meant to be in this picture: any other person makes this false.` };
     })();
-    const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : doing, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
-    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs);
+    const faults = async (x: { data: string; mime: string; multi?: boolean }) => ((await gate(empty, x.data, x.mime, x.multi && multiRefs ? multiRefs.moment : seenAs, x.multi && multiRefs ? multiRefs.looks : looksNow, "", Math.min(30_000, 86_000 - (Date.now() - T0)))) ?? ["unchecked"]).filter((f) => VFAULTS.has(f)); // Venice's three pictures take longer to judge (live, 2026-11-25: 22 s ran out)
+    let v = await venice(images, vp, Math.min(45_000, 85_000 - (Date.now() - T0)), multiRefs, leadBare);
     if (v) console.log(`picture: venice drew it with ${v.multi ? `${VENICE_MULTI} (${group.length} people, faces as references)` : VENICE_EDIT}`);
     if (v) after(() => chargeVenice());
     const first = v ? await faults(v) : [];
-    if (v && first.length) {
+    // A first picture whose only faults are small ones (a corner watermark, a rendered look) is shown at once: a second
+    // costs her half a minute more and is paid for (owner, 2026-12-02: "you made player wait so long for a fail load").
+    const SMALL = ["photographic", "no_text"];
+    if (v && first.length && first.every((f) => SMALL.includes(f))) console.log(`picture: venice shown with small faults (${first.join(", ")})`);
+    else if (v && first.length) {
       console.log(`picture: venice failed the gate (${first.join(", ")}); once more`);
       const told = `THE LAST TRY FAILED THESE CHECKS, so make sure of them: ${first.map((f) => gateText(!!empty, doing, looksNow).match(new RegExp(`"${f}": ([^\\n]+)`))?.[1]?.slice(0, 160) ?? f).join(" ")} `;
-      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0)), v.multi && multiRefs ? { images: multiRefs.images, prompt: `${pov}${told}${multiRefs.prompt.slice(pov.length)}`.slice(0, 2000) } : undefined) : null;
+      const again = Date.now() - T0 < 62_000 && (await veniceAllowed()) ? await venice(images, `${pov}${told}${vp.slice(pov.length)}`.slice(0, 1500), Math.min(30_000, 85_000 - (Date.now() - T0)), v.multi && multiRefs ? { images: multiRefs.images, prompt: `${pov}${told}${multiRefs.prompt.slice(pov.length)}`.slice(0, 2000) } : undefined, leadBare) : null;
       if (again) after(() => chargeVenice());
-      const second = again && Date.now() - T0 < 78_000 ? await faults(again) : [];
+      // A second picture with no time left to check it is never shown (2026-12-03: one came at 88 s, was shown unchecked,
+      // and she was in the gown the story had taken off).
+      const second = again ? (Date.now() - T0 < 78_000 ? await faults(again) : ["unchecked"]) : [];
       v = again && !second.some((f) => HARD.includes(f)) ? again : first.some((f) => HARD.includes(f)) ? null : v;
       if (!v) console.log(`picture: venice failed again (${second.join(", ") || "no second picture"}); not shown`);
     }

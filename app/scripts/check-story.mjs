@@ -647,6 +647,17 @@ try {
   err(`the voice sheet fails its check (node scripts/voice-sheet.mjs --check): ${out.join("; ") || String(e.message).slice(0, 120)}`);
 }
 
+// Every scene where she can talk or play freely names the empty picture of its place, or the reason it has none
+// (owner's play, 2026-12-02: the theatre named none, Venice kept Miss Forcible's gown on, and she waited 70 to 80 s twice
+// for "The picture would not come"; owner: "I cannot believe your words until I see permanent fix"). A new scene, or a
+// new book, cannot be built without it.
+try {
+  execFileSync(process.execPath, [join(APP, "scripts", "publish-plates.mjs"), "--check"], { stdio: "pipe" });
+} catch (e) {
+  const out = String(e.stderr ?? "").trim().split("\n").filter((l) => l.includes("✗")).slice(0, 5).map((l) => l.trim());
+  err(`a scene has no empty picture of its place (node scripts/publish-plates.mjs --check): ${out.join("; ") || String(e.message).slice(0, 120)}`);
+}
+
 if (errors.length) {
   for (const e of errors) console.error(`  ✗ ${e}`);
   console.error(`\nStory check failed: ${errors.length} problem(s). Fix them before building.`);

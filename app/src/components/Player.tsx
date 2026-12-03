@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Beat, Book, Choice, DialogueReply, Fx, Gesture, Profile, Scene } from "@/lib/story/types";
-import { lean, namesIn, wearState, adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
+import { lean, namesIn, wearState, adjustRelation, applyConsequence, applyEffect, eraseProfile, flagOn, loadProfile, markVisited, meets, newProfile, bookOpenFor, refile, developerOn, remember, restartBook, resumeAt, route, saveProfile, visitedIn, withPlace, witness } from "@/lib/state/profile";
 import { lineFile, lineId } from "@/lib/story/lines";
 import { eraseLines, keepSaid, loadBacklog, loadHeard, saveBacklog, saveHeard, type Said } from "@/lib/state/backlog";
 import { threadsOf } from "@/lib/story/threads";
@@ -1859,7 +1859,7 @@ export default function Player({ book, next: nextBook, before }: { book: Book; n
   // ---------- lifecycle ----------
   // Load the saved profile and resume position once.
   useEffect(() => {
-    const p = loadProfile();
+    const p = refile(loadProfile(), book);
     // Test-play from the Developer menu (/play/<book>?from=<scene>) starts at that scene, even in a book still being built.
     const from = new URLSearchParams(window.location.search).get("from");
     if (from && book.scenes[from]) setSceneId(from);

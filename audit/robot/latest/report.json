@@ -1,35 +1,51 @@
 {
- "at": "2026-11-29T14:06:43.626Z",
- "site": "http://localhost:3001",
+ "at": "2026-12-02T14:22:43.931Z",
+ "site": "http://localhost:3111",
  "record": false,
  "results": [
   {
-   "walk": "cellar",
+   "walk": "fog",
    "size": "sideways",
    "problems": [],
    "shots": [
     {
-     "shot": "talk-open",
-     "changed": null
+     "shot": "title",
+     "changed": 1
+    },
+    {
+     "shot": "opening",
+     "changed": 9
+    },
+    {
+     "shot": "your-turn",
+     "changed": 9
     },
     {
      "shot": "after-reply",
-     "changed": null
+     "changed": 44
     }
    ]
   },
   {
-   "walk": "cellar",
+   "walk": "fog",
    "size": "upright",
    "problems": [],
    "shots": [
     {
-     "shot": "talk-open",
-     "changed": null
+     "shot": "title",
+     "changed": 2
+    },
+    {
+     "shot": "opening",
+     "changed": 13
+    },
+    {
+     "shot": "your-turn",
+     "changed": 18
     },
     {
      "shot": "after-reply",
-     "changed": null
+     "changed": 37
     }
    ]
   }
