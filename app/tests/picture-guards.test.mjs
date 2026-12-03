@@ -145,6 +145,7 @@ test("the slip and the bow (2026-12-03, second round): an undressed person's wor
   }
   const yf = JSON.parse(read("src/content/characters/coraline.json"));
   assert.match(faceOnly((yf.characters ?? yf)["young-forcible"].look), /long glossy black waves with small white flowers/);
+  assert.ok(route.includes("look(m, Math.min(20_000, left))"), "the tie-breakers get time to answer");
   assert.match(route, /const BARE_NO_GUIDE = \["bow", "crouch", "recline"\];/);
   assert.match(route, /const guideName = guideAny && leadBare && BARE_NO_GUIDE\.includes\(guideAny\) \? null : guideAny;/);
 });

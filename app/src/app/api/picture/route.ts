@@ -171,7 +171,7 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
         // (owner's play, 2026-12-02: asked one after another, all three hung for their 8 s, twice in each wait, and she
         // waited 70 to 80 s for a picture that was then thrown away).
         const left = ms - (Date.now() - T0);
-        const third: string[] | null = left < 5_000 ? null : await Promise.any(GATE_TIE.map((m) => look(m, Math.min(12_000, left)))).catch(() => null); // Gemini 3.8 Flash took 10 s (2026-12-03)
+        const third: string[] | null = left < 5_000 ? null : await Promise.any(GATE_TIE.map((m) => look(m, Math.min(20_000, left)))).catch(() => null); // they take 8 to 16 s (Gemini 3.8 Flash 12, Qwen 11 to 16, Grok 14): at 12 s all three gave up and a split vote failed the picture unseen (live, 2026-12-03)
         // With no third look, a sexual act counts as found; her own figure does not (that day one model alone called
         // Miss Forcible, facing the camera, the heroine, against the question's own words, and it stood).
         // (2026-12-03: with no third vote "the wrong person" was dropped, and a red-haired stranger was shown as Miss
