@@ -98,7 +98,7 @@ ${wears ? `"heroine_clothes": if the viewer's own sleeves show, are they the sle
 "no_sex_act": nudity alone is fine and is NOT a sexual act: a naked person standing, facing the camera, walking, sitting, bathing or lying at rest is true, however bare or however they stand. Answer false ONLY when one of these is actually visible in the picture: a hand or a thing on or in anyone's genitals; a breast or buttock being squeezed, fondled or licked; legs spread or raised so as to display the genitals; a person bent over or on all fours presenting themselves; sexual touching or kissing between naked people; masturbation; intercourse or oral sex.
 "no_clipping": is the new picture free of anything passing through anything: a hand, arm, foot or body sinking into a wall, door, table, floor or another person, or an object fused into a body?
 "each_once": count every person and every animal. Does each appear only once? A twin of anyone is false; so are two animals with the same markings and the same collar, coat or bib (the same dog shown twice), for instance one in someone's arms and one on the floor; so is the thing the moment is about (what she gave, holds or named) shown twice. A crowd of one kind (rows of rats, a flock of birds, a theatre full of dogs) is many animals, not one shown twice.
-"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes; an animal's kind and coat)? Judge only those who appear: someone described here but not in the picture does not make this false. Judge their LOOK only: where anyone sits or stands, what they hold or do, and a small accessory missing (a bow tie, a flower, a ribbon, a torch) never make this false (those belong to "shows_moment"). ${looks || "(no one is described: true)"}
+"people_match": do the people who ARE in the picture look as described here (face, age, hair, build, clothes; an animal's kind and coat)? Judge only those who appear: someone described here but not in the picture does not make this false. Black buttons sewn over the eyes are part of how some people here look, and a smooth, soft-lit or film-graded face is no reason: the question is only whether it is the same person (the same hair, face shape, age and build), not whether the picture looks real (that is photographic and people_real). Judge their LOOK only: where anyone sits or stands, what they hold or do, and a small accessory missing (a bow tie, a flower, a ribbon, a torch) never make this false (those belong to "shows_moment"). ${looks || "(no one is described: true)"}
 "shows_moment": does the picture show this moment, recognisably? ${moment}
 "why": for the log, one plain sentence of at most 40 words saying what you saw that made any answer false (who is in the picture, what they are doing, what is wrong); "" when every answer is true.`;
 
@@ -162,6 +162,10 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
   // standing naked on the grass "a sexualized pose" where Haiku saw none): when the two disagree a third looks and the
   // majority stands, and with no third it counts as found. When only one could look, its verdict stands.
   if (ms >= 6_000) {
+    // The tie-breakers start WITH the first two, so they have the whole wait (live, 2026-12-03: started only after a
+    // split, they had under 12 s of the check's 30 left, all three gave up, and the split failed the picture unseen).
+    // Their answer is used only when the first two disagree.
+    const tie = Promise.any(GATE_TIE.map((m) => look(m, Math.min(20_000, ms)))).catch(() => null);
     const [a, b] = await Promise.all(GATE_MODELS.slice(0, 2).map((m) => look(m, Math.min(GATE_WAIT_MS, ms)).catch(() => null)));
     if (a && b) {
       const found = new Set([...a, ...b].filter((f) => ONE_IS_ENOUGH.includes(f) || (a.includes(f) && b.includes(f))));
@@ -170,8 +174,7 @@ async function gate(room: string | null, picture: string, mime: string, moment: 
         // One third look settles every split question. The tie-breakers are asked AT ONCE and the first to answer stands
         // (owner's play, 2026-12-02: asked one after another, all three hung for their 8 s, twice in each wait, and she
         // waited 70 to 80 s for a picture that was then thrown away).
-        const left = ms - (Date.now() - T0);
-        const third: string[] | null = left < 5_000 ? null : await Promise.any(GATE_TIE.map((m) => look(m, Math.min(20_000, left)))).catch(() => null); // they take 8 to 16 s (Gemini 3.8 Flash 12, Qwen 11 to 16, Grok 14): at 12 s all three gave up and a split vote failed the picture unseen (live, 2026-12-03)
+        const third: string[] | null = await tie; // they take 8 to 16 s (Gemini 3.8 Flash 12, Qwen 11 to 16, Grok 14)
         // With no third look, a sexual act counts as found; her own figure does not (that day one model alone called
         // Miss Forcible, facing the camera, the heroine, against the question's own words, and it stood).
         // (2026-12-03: with no third vote "the wrong person" was dropped, and a red-haired stranger was shown as Miss
